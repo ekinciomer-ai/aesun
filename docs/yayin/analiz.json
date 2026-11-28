@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-11-28T18:39+03:00",
+ "olusturma": "2026-11-28T18:49+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -729,7 +729,7 @@
    "neden": "videoların %75'i tuttu (eşik 216 izlenme / 48 sa)",
    "olculen": 4,
    "erken": 0,
-   "medyan_48sa": 954,
+   "medyan_48sa": 952,
    "tutma_orani": 75,
    "izlenme_yuzde": 65,
    "en_iyi": {
@@ -766,7 +766,7 @@
    "izlenme_yuzde": 61,
    "en_iyi": {
     "baslik": "Mars'ta bir gün kaç saat, bir yıl kaç gün? 🔴🪐 #shorts",
-    "i48": 922
+    "i48": 917
    },
    "kaydirmadan_izleme_yuzde": 39
   },
@@ -915,12 +915,12 @@
    "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 1,
    "erken": 2,
-   "medyan_48sa": 1217,
+   "medyan_48sa": 1216,
    "tutma_orani": 100,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "Deniz bir anda 50 metre çekildi: Kalıp izler misin, tepeye mi koşarsın? 🌊⚠️ #shorts",
-    "i48": 1217
+    "i48": 1216
    }
   },
   {
@@ -957,15 +957,15 @@
   }
  ],
  "esikler": {
-  "Ancient Studio": 192,
+  "Yolu Seç !": 262,
+  "Kozmos Lab TR": 216,
+  "Kozmos Lab": 95,
   "Ömür Dediğin": 50,
   "Estudio Antiguo": 136,
-  "Kozmos Lab": 95,
-  "Yolu Seç !": 262,
+  "LVL MAX": 3315,
   "Nasıl Yapıldı": 183,
   "Antik Stüdyo": 637,
-  "LVL MAX": 3315,
-  "Kozmos Lab TR": 216
+  "Ancient Studio": 192
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1131,7 +1131,7 @@
   "Yolu Seç !": {
    "00:00": {
     "n": 1,
-    "medyan": 1217
+    "medyan": 1216
    },
    "13:00": {
     "n": 9,
@@ -1179,7 +1179,7 @@
    },
    "18:00": {
     "n": 4,
-    "medyan": 12
+    "medyan": 13
    },
    "22:00": {
     "n": 1,
@@ -1748,7 +1748,7 @@
   "Ömür Dediğin: en iyi yayın saati şimdilik 10:00 (medyan 167 izlenme, 3 video).",
   "Yolu Seç !: en iyi yayın saati şimdilik 17:00 (medyan 711 izlenme, 4 video).",
   "Nasıl Yapıldı: en iyi yayın saati şimdilik 13:00 (medyan 757 izlenme, 2 video).",
-  "LVL MAX: en iyi yayın saati şimdilik 18:00 (medyan 12 izlenme, 4 video).",
+  "LVL MAX: en iyi yayın saati şimdilik 18:00 (medyan 13 izlenme, 4 video).",
   "Ancient Studio: tutan Short'lar ortalama %66 izleniyor, tutmayanlar %53 → sorun ilk saniyelerde (kanca/kapak); izleyici videoyu bırakıyor.",
   "Ancient Studio: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %44 (hedef ≥%70).",
   "Antik Stüdyo: tutan Short'lar ortalama %61 izleniyor, tutmayanlar %60 → izleyen bitiriyor; sorun dağıtımda (konu/başlık ilgisi), kanca değil.",

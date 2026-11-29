@@ -1,0 +1,230 @@
+{
+ "kod": "KZ_MRK_32_MERDIVEN",
+ "no": "MERAK #32",
+ "tema": "acik",
+ "ses": "charon",
+ "ses_modu": "enerji",
+ "soru": {
+  "ust": "MERAK LAB",
+  "t": "BİR KAT MERDİVEN<br><i>KAÇ % ŞARJ?</i>"
+ },
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "merdiven",
+   "p": {
+    "mod": "soru"
+   },
+   "metin": "Bir kat merdiven çıktığında kaldırdığın enerji, telefonunun yüzde kaçını doldururdu? Tahminini aklında tut.",
+   "ekran": []
+  },
+  {
+   "id": "s02",
+   "sahne": "merdiven",
+   "p": {
+    "mod": "kutle",
+    "kart": 60
+   },
+   "metin": "Seksen kiloluk bir insan ve üç metrelik bir kat düşünelim. Yaklaşık on basamak.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "80 kg · 3 m 🧍",
+     "k": "Seksen"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "sahne": "merdiven",
+   "p": {
+    "mod": "formul",
+    "kart": 60
+   },
+   "metin": "Yukarı çıkmanın enerjisi basit: kütle çarpı yerçekimi çarpı yükseklik.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "E = m <em>×</em> g <em>×</em> h",
+     "k": "kütle"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "sahne": "merdiven",
+   "p": {
+    "mod": "hesap",
+    "kart": 52
+   },
+   "metin": "Seksen çarpı dokuz virgül sekiz bir çarpı üç: yaklaşık iki bin üç yüz elli jul.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "80 <em>×</em> 9,81 <em>×</em> 3",
+     "k": "Seksen"
+    },
+    {
+     "tip": "sayi",
+     "ust": "KALDIRMA ENERJİSİ",
+     "say": 2354,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": " J",
+     "k": "iki"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "sahne": "merdiven",
+   "p": {
+    "mod": "wh",
+    "kart": 52
+   },
+   "metin": "Jul küçük bir birim. Elektrik birimine çevirince bu, sadece sıfır virgül altmış beş vatsaat.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "2.354 <em>÷</em> 3.600",
+     "k": "Elektrik"
+    },
+    {
+     "tip": "sayi",
+     "ust": "ELEKTRİK BİRİMİYLE",
+     "say": 0.65,
+     "dec": 2,
+     "on": "≈ ",
+     "ek": " Wh",
+     "k": "sıfır"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "sahne": "merdiven",
+   "p": {
+    "mod": "telefon",
+    "kart": 60
+   },
+   "metin": "Telefon pili yaklaşık on dokuz vatsaat. Yani bir kat, şarjın yüzde üç buçuğu bile değil.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "0,65 <em>÷</em> 19,25 ≈ %3,4",
+     "k": "üç"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ %3,4 📱",
+     "k": "bile"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "sahne": "merdiven",
+   "p": {
+    "mod": "kaynat",
+    "kart": 60
+   },
+   "metin": "Mutfaktaki su ısıtıcısı aynı enerjiyi yaklaşık bir saniyede harcar. Göz açıp kapayıncaya kadar.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "2.354 J <em>÷</em> 2.000 W ≈ 1,2 sn",
+     "k": "bir"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ 1 saniye ☕",
+     "k": "saniyede"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "sahne": "merdiven",
+   "p": {
+    "mod": "otuz",
+    "kart": 60
+   },
+   "metin": "Telefonu tamamen doldurmak için otuz kat merdiven çıkman gerekirdi. Bu, yaklaşık doksan metre yükseklik.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "19,25 <em>÷</em> 0,65 ≈ 30",
+     "k": "otuz"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ 30 kat 🏢",
+     "k": "merdiven"
+    },
+    {
+     "tip": "etiket",
+     "y": "30 × 3 m = 90 m",
+     "k": "doksan"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "sahne": "merdiven",
+   "p": {
+    "mod": "isi",
+    "kart": 60
+   },
+   "metin": "Vücudun bu işte daha fazlasını ısı olarak harcar; biz burada yalnız kaldırma enerjisini saydık.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "yalnız kaldırma enerjisi",
+     "k": "yalnız"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "sahne": "merdiven",
+   "p": {
+    "mod": "son",
+    "kart": 58
+   },
+   "metin": "Cevap: bir kat merdiven, telefonun yaklaşık yüzde üç buçuğu. Sen günde kaç kat çıkıyorsun? Yorumlara yaz.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "1 kat ≈ 0,65 Wh ≈ %3,4 📱 ✅",
+     "k": "bir"
+    },
+    {
+     "tip": "etiket",
+     "y": "Yorumlara yaz 👇",
+     "k": "Yorumlara"
+    }
+   ]
+  }
+ ],
+ "yayin": {
+  "baslik": "Bir kat merdiven çıkmak telefonu yüzde kaç şarj eder? 🔋 #shorts",
+  "aciklama": "Bir şeyi yukarı kaldırmanın enerjisi E = m × g × h. 80 kg'lık bir insanı 3 m'lik bir kat yukarı kaldırmak: 80 × 9,81 × 3 ≈ 2.354 J ≈ 0,65 Wh. 19,25 Wh'lik bir telefon pilinin ≈ %3,4'ü. 2.000 W'lık bir su ısıtıcısı bu enerjiyi ≈ 1,2 saniyede harcar. Telefonu tamamen doldurmak için ≈ 19,25 ÷ 0,65 ≈ 30 kat çıkmak gerekirdi. Bu yalnız kaldırma (potansiyel) enerjisidir; vücut aynı işte daha fazla enerji harcar, fazlası ısıya gider. Sağlık ya da diyet tavsiyesi değildir.\n\nSen günde kaç kat çıkıyorsun? Yorumlara yaz 👇\n\nAnimasyon şematiktir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: NIST SI Kılavuzu / BIPM: standart yerçekimi ivmesi g = 9,80665 m/s²; 1 Wh = 3.600 J (SI tanımı). Varsayımlar: kişi 80 kg, kat yüksekliği 3 m, telefon pili 5.000 mAh × 3,85 V ≈ 19,25 Wh (#02, #20, #24, #30 ile aynı), su ısıtıcısı 2.000 W.\n\n#kozmoslab #enerji #fizik #elektrik #merdiven #mühendislik #merak #shorts",
+  "etiketler": [
+   "merdiven",
+   "potansiyel enerji",
+   "fizik",
+   "enerji",
+   "telefon şarjı",
+   "elektrik",
+   "merak lab",
+   "kozmos lab",
+   "shorts"
+  ]
+ },
+ "kaynaklar": [
+  "NIST Special Publication 330 / BIPM SI Brochure: standart yerçekimi ivmesi gn = 9,80665 m/s²; 1 W·h = 3.600 J",
+  "Potansiyel enerji E = m·g·h (OpenStax University Physics, Gravitational potential energy)",
+  "Varsayımlar: kişi 80 kg; kat yüksekliği 3 m; telefon pili 5.000 mAh × 3,85 V = 19,25 Wh (#02, #20, #24, #30 ile aynı); su ısıtıcısı 2.000 W",
+  "Hesap: 80 × 9,81 × 3 = 2.354 J; 2.354 / 3.600 = 0,654 Wh; 0,654 / 19,25 = %3,4; 2.354 / 2.000 = 1,18 sn; 19,25 / 0,654 = 29,4 ≈ 30 kat"
+ ]
+}

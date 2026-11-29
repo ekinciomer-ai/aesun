@@ -1,0 +1,227 @@
+{
+ "kod": "KZ_MRK_31_UZAKLAS",
+ "no": "MERAK #31",
+ "tema": "acik",
+ "ses": "charon",
+ "ses_modu": "uzay",
+ "soru": {
+  "ust": "MERAK LAB",
+  "t": "AY BİZDEN<br><i>KAÇIYOR MU?</i>"
+ },
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "uzak",
+   "p": {
+    "mod": "soru"
+   },
+   "metin": "Ay her yıl bizden biraz uzaklaşıyor. Sence ne kadar? Bir metre mi, bir kilometre mi? Tahminini aklında tut.",
+   "ekran": []
+  },
+  {
+   "id": "s02",
+   "sahne": "uzak",
+   "p": {
+    "mod": "mesafe",
+    "kart": 60
+   },
+   "metin": "Ay şu an ortalama üç yüz seksen beş bin kilometre uzakta. Arasına yan yana otuz Dünya sığar.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "DÜNYA–AY ARASI",
+     "say": 385000,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": " km",
+     "k": "üç"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ yan yana 30 Dünya 🌍",
+     "k": "otuz"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "sahne": "uzak",
+   "p": {
+    "mod": "ayna",
+    "kart": 62
+   },
+   "metin": "Bin dokuz yüz altmış dokuzda Apollo on bir astronotları Ay'ın yüzeyine bir ayna bıraktı.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "1969 · Apollo 11 aynası 🪞",
+     "k": "Apollo"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "sahne": "uzak",
+   "p": {
+    "mod": "lazer",
+    "kart": 60
+   },
+   "metin": "Dünya'dan atılan lazer bu aynadan geri döner. Dönüş süresi, mesafeyi yaklaşık üç santimetre hassasiyetle verir.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "lazer → ayna → geri",
+     "k": "lazer"
+    },
+    {
+     "tip": "etiket",
+     "y": "± 3 cm hassasiyet",
+     "k": "üç"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "sahne": "uzak",
+   "p": {
+    "mod": "hiz",
+    "kart": 60
+   },
+   "metin": "Sonuç: Ay her yıl yaklaşık üç virgül sekiz santimetre uzaklaşıyor.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "HER YIL",
+     "say": 3.8,
+     "dec": 1,
+     "on": "≈ ",
+     "ek": " cm",
+     "k": "üç"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "sahne": "uzak",
+   "p": {
+    "mod": "tirnak",
+    "kart": 60
+   },
+   "metin": "Bu, tırnağının bir yılda uzadığı kadar. Tırnak ayda yaklaşık üç buçuk milimetre uzar.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "3,47 mm <em>×</em> 12 ay ≈ 4,2 cm",
+     "k": "üç"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ tırnak hızı 💅",
+     "k": "tırnağının"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "sahne": "uzak",
+   "p": {
+    "mod": "kapi",
+    "kart": 60
+   },
+   "metin": "Ayna konalı elli yedi yıl oldu. Bu sürede Ay iki metreden fazla uzaklaştı; bir kapı boyu.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "57 <em>×</em> 3,8 cm ≈ 217 cm",
+     "k": "elli"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ bir kapı boyu 🚪",
+     "k": "kapı"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "sahne": "uzak",
+   "p": {
+    "mod": "neden",
+    "kart": 64
+   },
+   "metin": "Neden? Okyanuslardaki gelgit, Dünya'nın dönüşünü frenliyor. Bu sırada Ay, yavaş yavaş daha geniş bir yörüngeye kayıyor.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "gelgit freni 🌊",
+     "k": "gelgit"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "sahne": "uzak",
+   "p": {
+    "mod": "gun",
+    "kart": 60
+   },
+   "metin": "Bedelini biz ödüyoruz: günümüz her yüz yılda yaklaşık iki binde bir saniye uzuyor.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "+0,002 sn <em>/</em> 100 yıl",
+     "k": "iki"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ 50.000 yılda +1 saniye",
+     "k": "saniye"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "sahne": "uzak",
+   "p": {
+    "mod": "son",
+    "kart": 58
+   },
+   "metin": "Cevap: yılda yaklaşık üç virgül sekiz santimetre, tam tırnağın uzaması kadar. Sence Ay bir gün kaçar mı? Yorumlara yaz.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "Ay: her yıl ≈ 3,8 cm uzağa ✅",
+     "k": "üç"
+    },
+    {
+     "tip": "etiket",
+     "y": "Yorumlara yaz 👇",
+     "k": "Yorumlara"
+    }
+   ]
+  }
+ ],
+ "yayin": {
+  "baslik": "Ay her yıl bizden ne kadar uzaklaşıyor? 🌙 #shorts",
+  "aciklama": "1969'da Apollo 11 astronotları Ay'a bir lazer yansıtıcısı (ayna) bıraktı. Dünya'dan gönderilen lazer atımlarının gidiş-dönüş süresi, Dünya–Ay uzaklığını (ortalama ≈ 385.000 km) yaklaşık 3 cm hassasiyetle verir. Ölçümler Ay'ın her yıl yaklaşık 3,8 cm uzaklaştığını gösteriyor; bu, tırnağın bir yıldaki uzamasına yakın (ayda ≈ 3,47 mm → yılda ≈ 4,2 cm). 1969'dan bu yana 57 yıl × 3,8 cm ≈ 2,2 m. Sebep gelgitler: gelgit sürtünmesi Dünya'nın dönüşünü yavaşlatıyor (gün her yüzyılda ≈ 0,002 sn uzuyor), Ay ise yavaşça dışa doğru sarmal çiziyor. Etkiler çok yavaştır.\n\nSence Ay bir gün kaçar mı? Yorumlara yaz 👇\n\nAnimasyon şematiktir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: NASA GSFC, Measuring the Moon's Distance (LPI Bulletin 72): 3,8 cm/yıl, Apollo 11 yansıtıcısı 1969, ortalama uzaklık 385.000 km, ≈ 3 cm doğruluk. OpenStax Astronomy 2e, 4.6 Ocean Tides and the Moon: gelgit sürtünmesi, gün her yüzyılda ≈ 0,002 sn uzar. Yaemsiri ve ark., J Eur Acad Dermatol Venereol 2010 (PubMed 19744178): el tırnağı ayda ortalama 3,47 mm uzar. Dünya çapı ≈ 12.742 km (NASA).\n\n#kozmoslab #ay #uzay #astronomi #apollo #bilim #merak #shorts",
+  "etiketler": [
+   "ay",
+   "ay uzaklaşıyor",
+   "apollo 11",
+   "lazer",
+   "gelgit",
+   "uzay",
+   "astronomi",
+   "merak lab",
+   "kozmos lab",
+   "shorts"
+  ]
+ },
+ "kaynaklar": [
+  "NASA GSFC – Measuring the Moon's Distance (https://eclipse.gsfc.nasa.gov/help/ApolloLaser.html): 'the Moon is receding from Earth at a rate of about 3.8 centimeters per year'; 'first laser ranging retroreflector was positioned on the Moon in 1969 by the Apollo 11 astronauts'; 'average distance between the centers of the Earth and the Moon is 385,000 kilometers'; 'accuracy of about 3 centimeters'; 'ocean tides on Earth have a direct influence on the Moon's orbit'",
+  "OpenStax Astronomy 2e, 4.6 Ocean Tides and the Moon (https://openstax.org/books/astronomy-2e/pages/4-6-ocean-tides-and-the-moon): 'the friction of the tides is slowing down the rotation of Earth'; 'the Moon will slowly spiral outward'; 'Our day gets longer by about 0.002 second each century'",
+  "Yaemsiri S. ve ark., J Eur Acad Dermatol Venereol 2010;24(4):420-3 (PubMed 19744178): ortalama el tırnağı uzama hızı 3,47 mm/ay",
+  "Dünya ekvator çapı ≈ 12.742 km (NASA Earth Facts); 385.000 / 12.742 ≈ 30,2",
+  "Hesap: 3,47 × 12 = 41,6 mm ≈ 4,2 cm; 2026 − 1969 = 57; 57 × 3,8 = 216,6 cm; 1 sn / 0,002 sn × 100 yıl = 50.000 yıl"
+ ]
+}

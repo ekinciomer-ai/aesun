@@ -1,5 +1,5 @@
 #!/bin/bash
-# Mehmet Ali Sevinç için ayrı, kısıtlı sunucu hesabı (mehmetali).
+# Ek kullanıcı için ayrı, kısıtlı sunucu hesabı (mehmetali).
 # - Yalnız anahtarla giriş; root/sudo/docker yok; /opt, yedekler ve diğer uygulamalar ona kapalı (ACL).
 # - ~/gesfin: gesfin kodunun çalışma kopyası (.env, secrets, yedekler hariç). ~/evrak/{gelen,giden}: evrak alışverişi.
 # - Yayına alma yalnız `gesfin-yenile` ile: ön yedek + sürüm arşivi + derleme + sağlık kontrolü; başarısızsa eski sürüme döner.
@@ -9,7 +9,7 @@ KEY='ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEYRsGSXZ3QMml29cB5vaagbPhlEZPIX358N6mY
 command -v setfacl >/dev/null || { DEBIAN_FRONTEND=noninteractive apt-get install -y -qq acl >/dev/null; }
 command -v rsync >/dev/null || { DEBIAN_FRONTEND=noninteractive apt-get install -y -qq rsync >/dev/null; }
 
-id $U >/dev/null 2>&1 || useradd -m -s /bin/bash -c "Mehmet Ali Sevinc (gesfin)" $U
+id $U >/dev/null 2>&1 || useradd -m -s /bin/bash -c "gesfin ek kullanici" $U
 passwd -l $U >/dev/null 2>&1 || true; usermod -U -e "" $U 2>/dev/null; passwd -l $U >/dev/null 2>&1 || true
 chmod 700 $H
 install -d -m 700 -o $U -g $U $H/.ssh
@@ -41,7 +41,7 @@ fi
 # Yayına alma komutu
 cat > /usr/local/bin/gesfin-yenile <<'Y'
 #!/bin/bash
-# Mehmet Ali'nin ~/gesfin kopyasını canlıya alır. Güvenli: ön yedek, sürüm arşivi, sağlık kontrolü, otomatik geri dönüş.
+# Ek kullanıcının ~/gesfin kopyasını canlıya alır. Güvenli: ön yedek, sürüm arşivi, sağlık kontrolü, otomatik geri dönüş.
 [ "$(id -u)" = 0 ] || exec sudo -n /usr/local/bin/gesfin-yenile
 exec 9>/run/gesfin-yenile.lock; flock -n 9 || { echo "Başka bir yenileme sürüyor, biraz sonra tekrar deneyin."; exit 1; }
 L=/var/log/gesfin-yenile.log; T=$(date +%Y%m%d-%H%M%S); K=/home/mehmetali/gesfin; A=/var/lib/gesfin-surumler

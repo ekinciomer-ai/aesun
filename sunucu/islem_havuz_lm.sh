@@ -1,5 +1,5 @@
 #!/bin/bash
-# LVL MAX (LM, @lvlmaxtv, lvlmax.tv@gmail.com) kanalını Yükleme Yöneticisi'ne ekler: güncel yonetici.py + yeni hesap açılış tarihi (ilk 30 gün günde 1, 17:00).
+# LVL MAX (LM, @lvlmaxtv) kanalını Yükleme Yöneticisi'ne ekler: güncel yonetici.py + yeni hesap açılış tarihi (ilk 30 gün günde 1, 17:00).
 set -u
 install -m 755 sunucu/havuz/yonetici.py /opt/aesun/havuz/yonetici.py
 python3 - <<'PY'

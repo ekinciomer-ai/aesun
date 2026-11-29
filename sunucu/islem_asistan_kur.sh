@@ -15,7 +15,7 @@ rm -rf /opt/aesun/kod_aesun
 timeout 35 git clone -q --filter=blob:none --depth 1 "$REPO_URL" /opt/aesun/kod_aesun || true
 if [ -d /opt/aesun/kod_aesun/.git ]; then
   git -C /opt/aesun/kod_aesun config user.name "Antigravity Sunucu Asistani"
-  git -C /opt/aesun/kod_aesun config user.email "ekinci.omer@gmail.com"
+  git -C /opt/aesun/kod_aesun config user.email "aesun-bot@users.noreply.github.com"
   chmod 700 /opt/aesun/kod_aesun
   echo "NOT: kod_aesun hazir ($(git -C /opt/aesun/kod_aesun rev-parse --short HEAD))"
 fi

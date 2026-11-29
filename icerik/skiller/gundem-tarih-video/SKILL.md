@@ -5,7 +5,7 @@ description: "Gündem + tarih hayat hikâyesi videosu (Antik Stüdyo / Ancient S
 
 # Gündem + Tarih Video Üretimi
 
-Gündemdeki bir olayı, onunla bağlantılı tarihi bir kişinin hayat hikâyesiyle anlatan videolar. Kanallar: Antik Stüdyo (TR, @antikstudyo, arabas400.mrc hesabı) ve Ancient Studio (EN, @ancientstudiotv). Kullanıcı yazılımcı değil: teknik işi Claude yapar, sonucu sade Türkçe anlatır, uzun işlerde kısa ara durum mesajı verir. Her kanal kendi hesabında; hiçbir kanal/servis ekinci.omer hesabına bağlanmaz.
+Gündemdeki bir olayı, onunla bağlantılı tarihi bir kişinin hayat hikâyesiyle anlatan videolar. Kanallar: Antik Stüdyo (TR, @antikstudyo) ve Ancient Studio (EN, @ancientstudiotv). Kullanıcı yazılımcı değil: teknik işi Claude yapar, sonucu sade Türkçe anlatır, uzun işlerde kısa ara durum mesajı verir. Her kanal kendi hesabında; hiçbir kanal/servis ekinci.omer hesabına bağlanmaz.
 
 ## Kanal düzeni ve iş bölümü
 - Antik Stüdyo'da iki aktif seri: "Hayat Hikâyeleri" (bu skill; tarih Short'u her gün 19:00) ve "Tablo Yorumu" Short'ları (ünlü tablolar, her gün 20:00, dosyalar AntikStudyo_Claude\tablo\). Üçüncü seri "Tarih bugün yaşansaydı" henüz başlamadı.

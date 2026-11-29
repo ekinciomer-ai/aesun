@@ -8,7 +8,7 @@ Konsept: 65+ izleyiciye "bizim zamanımız" özlemini gururla anlatan, liste for
 
 | Alan | Karar |
 | --- | --- |
-| Kanal | Ömür Dediğin (arabas400 hesabı) |
+| Kanal | Ömür Dediğin |
 | Dil / hedef | Türkçe, Türkiye; sonra İspanyolca boşluğu denenecek |
 | Kitle | 1950–1965 doğumlular, 65+, çoğu TV'den izler |
 | Anlatıcı | Hatıra Dayı, Ömer'in klon sesi, sakin ve tanıdık müzikli giriş |

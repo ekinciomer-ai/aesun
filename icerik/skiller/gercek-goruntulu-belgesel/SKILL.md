@@ -9,7 +9,7 @@ description: "Antik Stüdyo için gerçek drone/stok görüntülü belgesel vide
 
 ## Değişmez kurallar
 - Her iş sunucuda (Cutkoda VPS) yapılır. Kullanıcının bilgisayarına bir şey kurulmaz, ondan dosya yüklemesi istenmez.
-- Antik Stüdyo ayrı bir markadır. CutkodA ve Aksaray Enerji ile karıştırılmaz. Yayın arabas400 hesabındaki Antik Stüdyo kanalından yapılır (kanal kimliği UC77LyY3gqWmBNAKp2lbsGBg).
+- Antik Stüdyo ayrı bir markadır. CutkodA ve Aksaray Enerji ile karıştırılmaz. Yayın kanal hesabındaki Antik Stüdyo kanalından yapılır (kanal kimliği UC77LyY3gqWmBNAKp2lbsGBg).
 - Telif:
   - Yalnız ticari kullanıma açık görüntüler kullanılır (Pixabay Lisansı, CC0, kamu malı).
   - Başka içerik üreticisinin görüntüsü ve sesi, maç görüntüsü, kulüp logosu kullanılmaz.
@@ -91,5 +91,5 @@ Stok görüntünün olmadığı ya da yanlış olacağı yerlerde (eski olay, ha
 
 ## Bilinen engeller
 - Sunucudan YouTube'dan video indirilemez (bot kontrolü). Bu kontrol aşılmaya çalışılmaz.
-- Pexels anahtarı panelde kayıtlı değil, Pixabay kullanılır. Şu an CutkodA panelindeki Pixabay anahtarı kullanılıyor; arabas400 hesabına ayrı bir Pixabay hesabı açılması önerilir.
+- Pexels anahtarı panelde kayıtlı değil, Pixabay kullanılır. Şu an CutkodA panelindeki Pixabay anahtarı kullanılıyor; kanal hesabına ayrı bir Pixabay hesabı açılması önerilir.
 - Pixabay'de Viyana ve Bratislava gibi bazı şehirlerin görüntüsü az. Bu durumda başka şehrin simgesi gösterilmez; ülkeye ve döneme uygun atmosfer görüntüsü seçilir.

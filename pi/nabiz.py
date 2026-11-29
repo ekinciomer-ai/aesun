@@ -182,6 +182,17 @@ def _yeni_gh_anahtar():
         return ""
 
 
+def ozel_ayar_durum(token):
+    """Gizli tesis ayarını (epias-ptf/ozel/tesis.json) indirip saklar; nabza yalnız durumunu yazar."""
+    try:
+        sys.path.insert(0, str(KOK / "toplayicilar"))
+        import ozel_ayar
+        ozel_ayar.guncelle(token)
+        return ozel_ayar.durum()
+    except Exception as e:
+        return {"hata": str(e)[:120]}
+
+
 def main():
     env = env_oku()
     token = _yeni_gh_anahtar() or env.get("GITHUB_TOKEN", "")
@@ -203,6 +214,7 @@ def main():
         "osos_son": son_satir(KOK / "osos.log"),
         # sürüm bekçisi (n8n Denetçi): Pi'deki aesun kodunun sürümü ve zamanı
         "kod_sha": komut("git", "-C", str(KOK), "rev-parse", "--short=10", "HEAD"),
+        "ozel_ayar": ozel_ayar_durum(token),
         "kod_zaman": komut("git", "-C", str(KOK), "log", "-1", "--format=%cI"),
         "ag": ag_sayac(),
         "kapasite": kapasite(),

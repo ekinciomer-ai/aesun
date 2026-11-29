@@ -3,6 +3,11 @@
 Portal → Özel Alan → 🎙️ Ses Üretim Atölyesi (`portal.aksarayenerji.net/ses-atolyesi/`).
 Model: OpenBMB VoxCPM2 (Apache-2.0, ticari kullanım serbest). Ücretsiz, anahtarsız.
 
+## Motorlar ve içerik sesi
+- Kütüphanede bütün sesler: Vox (ücretsiz, GitHub makinesinde), Gemini (Charon/Puck/Kore, sunucuda `diger_motor.py` → `islem_tts_kuyruk.sh`), ElevenLabs (ücretli, sunucuda → `islem_ses_kuyruk.sh`; voice_id'ler gizli depoda `epias-ptf/ozel/ses_kutuphane_ozel.json`).
+- İçerik sesi: atölyede ⭐ → sunucu `ses/varsayilan.json` → tetik `ses_varsayilan.yml`'i başlatır → depoda `sunucu/vox_kuyruk/VARSAYILAN.json`. Ses yazılmayan işler bunu kullanır (kanal bazında da).
+- Gemini/ElevenLabs işleri tetik zamanlayıcısında doğrudan sunucuda üretilir; GitHub makinesi yalnız Vox için açılır.
+
 ## Akış
 1. Portal sayfası → `aesun-api` (`sunucu/aesun/ses.py`, `/v1/ses/*`) → iş dosyası sunucuda `<aesun_veri>/ses/kuyruk/`.
 2. Sunucudaki `aesun-ses-tetik.timer` (dakikada bir, `/opt/aesun/ses/sunucu_ses.sh tetik`) kuyruğu görür, GitHub'da `ses_atolyesi.yml`'i başlatır.

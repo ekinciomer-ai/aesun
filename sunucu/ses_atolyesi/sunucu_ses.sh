@@ -6,7 +6,7 @@
 #   teslim <kod>  : stdin'deki tar'dan cikti/<kod>.mp3 + durum/<kod>.json'u yerleştirir
 #   kutuphane     : işçinin ürettiği tasarım sesi örneklerini kütüphaneye işler (yalnız ref alanı; diğer değişiklikleri ezmez)
 #   bitir <run>   : yarıda kalan işleri "hata" yapar, çalışıyor işaretini kaldırır
-#   say           : kuyruktaki iş sayısı
+#   say           : kuyruktaki Vox iş sayısı · diger_isle: Gemini/ElevenLabs işlerini sunucuda üretir · varsayilan_ver: içerik sesi
 #   analiz_ver    : sıradaki video analiz isteklerini verir (alındı yapar) · analiz_bitti <kod>
 #   depo_al       : stdin'deki tar'daki işleri (sohbetten gelen) kuyruğa ekler
 set -uo pipefail
@@ -19,7 +19,16 @@ py() { python3 - "$@"; }
 
 case "${1:-}" in
 tetik)
+  GHT=$(grep -h '^GH_TOKEN=' /opt/aesun/isler.env 2>/dev/null | head -1 | cut -d= -f2- | tr -d '\r"')
+  if [ -f $V/varsayilan.degisti ] && [ -n "$GHT" ]; then   # içerik sesi değişti: depodaki VARSAYILAN.json'u güncelle
+    k=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 -X POST -H "Authorization: Bearer $GHT" -H "Accept: application/vnd.github+json" \
+        https://api.github.com/repos/ekinciomer-ai/aesun/actions/workflows/ses_varsayilan.yml/dispatches -d '{"ref":"main"}')
+    [ "$k" = 204 ] && rm -f $V/varsayilan.degisti; echo "$(date -Is) varsayılan eşitleme: $k" >> $LOG
+  fi
   ls $V/kuyruk/*.json >/dev/null 2>&1 || exit 0
+  # Gemini/ElevenLabs işleri doğrudan burada (sunucuda) üretilir; GitHub makinesi yalnız Vox için açılır
+  flock -n /run/aesun_ses_diger.lock timeout 3000 python3 /opt/aesun/ses/diger_motor.py "$V" /opt/aesun/ses/motor >> $LOG 2>&1; sahip
+  [ "$(bash "$0" say)" -gt 0 ] 2>/dev/null || exit 0
   py "$V" <<'PY' || exit 0
 import json, sys, time, os
 p = os.path.join(sys.argv[1], "tetik.json")
@@ -40,7 +49,18 @@ PY
 al)
   RUN=${2:-0}
   printf '{"calisiyor": true, "t": %s, "run": "%s"}' "$(date +%s)" "$RUN" > $V/tetik.json
-  for f in $V/kuyruk/*.json; do [ -f "$f" ] || continue; mv "$f" $V/isleniyor/; done
+  py "$V" <<'PY'
+import json, os, sys
+V = sys.argv[1]
+try: k = {s["id"]: s for s in json.load(open(os.path.join(V, "kutuphane.json"), encoding="utf-8"))["sesler"]}
+except Exception: k = {}
+for f in os.listdir(os.path.join(V, "kuyruk")):
+    if not f.endswith(".json"): continue
+    try: j = json.load(open(os.path.join(V, "kuyruk", f), encoding="utf-8"))
+    except Exception: continue
+    if (k.get(j.get("ses")) or {}).get("motor", "vox") == "vox":   # Gemini/ElevenLabs işleri kuyrukta kalır (diger_isle)
+        os.replace(os.path.join(V, "kuyruk", f), os.path.join(V, "isleniyor", f))
+PY
   py "$V" <<'PY'
 import json, os, sys, time
 V = sys.argv[1]
@@ -110,9 +130,15 @@ depo_al)
   T=$(mktemp -d); tar xzf - -C $T
   for f in $T/*.json; do [ -f "$f" ] || continue
     b=$(basename $f); cp $f $V/kuyruk/$b
-    py "$f" "$V/durum/$b" <<'PY'
-import json, sys
+    py "$f" "$V/durum/$b" "$V" "$V/kuyruk/$b" <<'PY'
+import json, os, sys
 d = json.load(open(sys.argv[1], encoding="utf-8")); d["durum"] = "sırada"
+if not d.get("ses"):   # ses yazılmamışsa: kanalın içerik sesi, yoksa genel içerik sesi
+    try: vs = json.load(open(os.path.join(sys.argv[3], "varsayilan.json"), encoding="utf-8"))
+    except Exception: vs = {}
+    d["ses"] = (vs.get("kanallar") or {}).get(d.get("kanal") or "", "") or vs.get("genel") or "erkek_belgesel"
+    k = json.load(open(sys.argv[4], encoding="utf-8")); k["ses"] = d["ses"]
+    json.dump(k, open(sys.argv[4], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 json.dump(d, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 PY
   done
@@ -120,7 +146,51 @@ PY
   rm -rf $T; sahip
   ;;
 say)
-  ls $V/kuyruk/*.json 2>/dev/null | wc -l
+  # yalnız Vox (GitHub makinesinde üretilen) işleri sayar; Gemini/ElevenLabs işleri sunucuda diger_isle ile üretilir
+  py "$V" <<'PY'
+import json, os, sys
+V = sys.argv[1]
+try: k = {s["id"]: s for s in json.load(open(os.path.join(V, "kutuphane.json"), encoding="utf-8"))["sesler"]}
+except Exception: k = {}
+n = 0
+for f in os.listdir(os.path.join(V, "kuyruk")):
+    if f.endswith(".json"):
+        try: j = json.load(open(os.path.join(V, "kuyruk", f), encoding="utf-8"))
+        except Exception: continue
+        if (k.get(j.get("ses")) or {}).get("motor", "vox") == "vox": n += 1
+print(n)
+PY
+  ;;
+diger_isle)
+  python3 /opt/aesun/ses/diger_motor.py "$V" /opt/aesun/ses/motor; sahip
+  ;;
+durum_ver)
+  K=${2:?}; case "$K" in *[!a-z0-9_]*) exit 1;; esac
+  py "$V/durum/$K.json" <<'PY'
+import json, sys
+try: d = json.load(open(sys.argv[1], encoding="utf-8")); print(d.get("durum", "?"))
+except Exception: print("yok")
+PY
+  ;;
+mp3_ver)
+  K=${2:?}; case "$K" in *[!a-z0-9_]*) exit 1;; esac
+  cat $V/cikti/$K.mp3
+  ;;
+varsayilan_ver)
+  # içerik sesini adı ve motoruyla verir (gizli alanlar yok); depodaki VARSAYILAN.json buradan yazılır
+  py "$V" <<'PY'
+import json, os, sys
+V = sys.argv[1]
+try: vs = json.load(open(os.path.join(V, "varsayilan.json"), encoding="utf-8"))
+except Exception: vs = {}
+try: k = {s["id"]: s for s in json.load(open(os.path.join(V, "kutuphane.json"), encoding="utf-8"))["sesler"]}
+except Exception: k = {}
+ac = lambda i: {"id": i, "ad": (k.get(i) or {}).get("ad", i), "motor": (k.get(i) or {}).get("motor", "vox")} if i else None
+print(json.dumps({"genel": ac(vs.get("genel")), "kanallar": {a: ac(b) for a, b in (vs.get("kanallar") or {}).items()},
+                  "sesler": [{"id": i, "ad": s.get("ad"), "motor": s.get("motor", "vox")} for i, s in k.items()],
+                  "guncelleme": vs.get("guncelleme")}, ensure_ascii=False, indent=1))
+PY
+  rm -f $V/varsayilan.degisti
   ;;
 analiz_ver)
   # sıradaki analiz isteklerini stdout'a JSON listesi olarak verir ve "alındı" yapar (Claude/Anti/GPT işler)

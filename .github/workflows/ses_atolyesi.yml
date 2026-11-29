@@ -81,6 +81,21 @@ jobs:
               tar czf - -C /tmp/ses_cik kutuphane_guncel.json referans | $S "bash /opt/aesun/ses/sunucu_ses.sh kutuphane"
             fi
           done
+      - name: Sohbetten gelen Gemini/ElevenLabs işlerini bekle (sunucuda üretilir)
+        if: always()
+        run: |
+          set +e
+          ls /tmp/depo_isleri/*.json >/dev/null 2>&1 || exit 0
+          mkdir -p sunucu/vox_kuyruk/cikti
+          for f in /tmp/depo_isleri/*.json; do
+            K=$(basename $f .json); [ -f sunucu/vox_kuyruk/cikti/$K.mp3 ] && continue
+            for i in $(seq 1 90); do
+              d=$($S "bash /opt/aesun/ses/sunucu_ses.sh durum_ver $K"); case "$d" in hazır|hata) break;; esac; sleep 20
+            done
+            echo "::notice::$K: $d"
+            [ "$d" = "hazır" ] && $S "bash /opt/aesun/ses/sunucu_ses.sh mp3_ver $K" > sunucu/vox_kuyruk/cikti/$K.mp3
+            [ -s sunucu/vox_kuyruk/cikti/$K.mp3 ] || rm -f sunucu/vox_kuyruk/cikti/$K.mp3
+          done
       - name: Kapat
         if: always()
         run: |

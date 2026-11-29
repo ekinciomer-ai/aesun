@@ -25,6 +25,8 @@ textarea{min-height:170px;resize:vertical;line-height:1.5}
 .ses{border:1.5px solid var(--c);border-radius:12px;padding:9px 10px;cursor:pointer;position:relative;min-width:0}
 .ses.sec{border-color:var(--m);background:#F7EFF9}.ses b{display:block;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ses small{color:var(--i);font-size:11.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mt{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:10px;margin-top:4px}.mt.vox{background:#E3F4EA;color:#1F8A4C}.mt.gemini{background:#EEF2FA;color:#2463B5}.mt.elevenlabs{background:#FFF4E0;color:#B26A00}
+.yildiz{position:absolute;left:6px;top:4px;font-size:13px}
 .ses .oy{position:absolute;right:6px;top:6px;border:0;background:#fff;border-radius:50%;width:26px;height:26px;cursor:pointer;box-shadow:0 0 0 1px var(--c)}
 .satir{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.satir>*{flex:1;min-width:120px}
 input[type=range]{width:100%;accent-color:var(--m)}.deger{font-weight:700;color:var(--m)}
@@ -56,8 +58,9 @@ details{margin-top:10px}summary{cursor:pointer;font-size:13px;font-weight:600;co
   <h2>Yeni seslendirme <small>VoxCPM2 · ücretsiz · ticari kullanıma açık</small></h2>
   <label>Ses</label>
   <div class="sesler" id="sesler"></div>
-  <label for="ad">İş adı <span class="ince">(isteğe bağlı)</span></label>
-  <input type="text" id="ad" placeholder="ör. Ağrı Dağı Shorts">
+  <div class="satir"><div style="flex:2"><label for="ad">İş adı <span class="ince">(isteğe bağlı)</span></label>
+  <input type="text" id="ad" placeholder="ör. Ağrı Dağı Shorts"></div>
+  <div><label for="kanal">Kanal kodu <span class="ince">(isteğe bağlı)</span></label><input type="text" id="kanal" placeholder="ör. OD, NY, KZ" maxlength="20"></div></div>
   <label for="metin">Metin <span class="ince" id="sayac"></span></label>
   <div class="etiketler" id="tonlar" style="margin-bottom:6px"></div>
   <textarea id="metin" placeholder="Seslendirilecek metni yaz. Tonu değiştirmek için cümlenin önüne etiket ekle: [heyecan] Ve birinci… Duraklama için [dur 0.8]"></textarea>
@@ -144,7 +147,7 @@ const $ = id => document.getElementById(id);
 const TONLAR = [['heyecan','🔥 Heyecan'],['gizem','🌫️ Gizem'],['gerilim','⚡ Gerilim'],['soru','❓ Soru'],['vurgu','📢 Vurgu'],['sakin','🌿 Sakin'],['komik','😄 Komik'],['mutlu','😊 Mutlu'],['uzgun','😢 Üzgün'],['ciddi','🎩 Ciddi'],['fisilti','🤫 Fısıltı'],['hizli','⏩ Hızlı'],['yavas','⏪ Yavaş'],['normal','↩ Normal'],['dur 0.8','⏸ Duraklama']];
 const STILLER = [['documentary narrator, dramatic and curious','Belgesel'],['energetic social media narrator, excited','Sosyal medya'],['calm warm storyteller','Masal / hikâye'],['crisp confident news anchor','Haber'],['cinematic trailer voice, powerful','Fragman'],['friendly conversational, natural','Sohbet']];
 const RENK = [['deep warm voice','Derin sıcak'],['bright clear voice','Parlak net'],['rich baritone voice','Bariton'],['soft gentle voice','Yumuşak'],['energetic lively voice','Enerjik'],['raspy textured voice','Boğuk'],['authoritative voice','Otoriter']];
-let KUT = [], SECILI = null, ISLER = [], OYNAT = {}, KAYIT = null, KAYIT_BLOB = null;
+let VARS = {}, KUT = [], SECILI = null, ISLER = [], OYNAT = {}, KAYIT = null, KAYIT_BLOB = null;
 
 async function anahtar(yaz) {
   const S = window._AE_S, A = S.anahtarlar || {}, r = S.ka ? 'yonetici' : (yaz && A.oz_ses_y ? 'oz_ses_y' : 'oz_ses');
@@ -191,12 +194,15 @@ function sesSec(id) {
   if (s && s.hiz) { $('hiz').value = s.hiz; $('hiz').oninput(); }
   sesCiz();
 }
+const MOTOR_AD = { vox: 'Vox · ücretsiz', gemini: 'Gemini · ücretsiz kota', elevenlabs: 'ElevenLabs · ücretli' };
 function sesCiz() {
   if (!KUT.length) { $('sesler').innerHTML = '<span class="ince">Kütüphane boş.</span>'; return; }
-  if (!SECILI || !KUT.find(x => x.id === SECILI)) SECILI = KUT[0].id;
+  if (!SECILI || !KUT.find(x => x.id === SECILI)) SECILI = (KUT.find(x => x.id === VARS.genel) || KUT[0]).id;
   $('sesler').innerHTML = KUT.map(s => '<div class="ses' + (s.id === SECILI ? ' sec' : '') + '" onclick="sesSec(\'' + esc(s.id) + '\')">'
-    + (s.ref ? '<button class="oy" title="Örneği dinle" onclick="event.stopPropagation();ornek(\'' + esc(s.id) + '\',this)">▶</button>' : '')
-    + '<b>' + (s.tur === 'klon' ? '🧬 ' : '') + esc(s.ad) + '</b><small>' + esc(s.aciklama || (s.tur === 'tasarim' ? (s.ref ? 'tasarım sesi' : 'ilk işte örnek üretilecek') : 'klon')) + '</small></div>').join('');
+    + (s.id === VARS.genel ? '<span class="yildiz" title="Genel içerik sesi">⭐</span>' : '')
+    + ((s.ref || s.ornek) ? '<button class="oy" title="Örneği dinle" onclick="event.stopPropagation();ornek(\'' + esc(s.id) + '\',this)">▶</button>' : '')
+    + '<b>' + (s.tur === 'klon' ? '🧬 ' : '') + esc(s.ad) + '</b><small>' + esc(s.aciklama || (s.tur === 'tasarim' ? (s.ref ? 'tasarım sesi' : 'ilk işte örnek üretilecek') : 'klon')) + '</small>'
+    + '<span class="mt ' + esc(s.motor || 'vox') + '">' + MOTOR_AD[s.motor || 'vox'] + '</span></div>').join('');
 }
 let CALAN = null;
 async function ornek(id, btn) {
@@ -211,9 +217,11 @@ async function gonder() {
   const metin = $('metin').value.trim();
   if (!metin) return mesaj('Metin yaz');
   if (!SECILI) return mesaj('Ses seç');
+  const sv = KUT.find(x => x.id === SECILI) || {};
+  if (sv.motor === 'elevenlabs' && !confirm('ElevenLabs ücretli: bu metin yaklaşık ' + metin.replace(/\[[^\]]*\]/g, '').length + ' karakter kredi harcar. Devam edilsin mi?')) return;
   $('gonder').disabled = true;
   try {
-    const j = await api('/is', { ad: $('ad').value.trim(), metin, ses: SECILI, hiz: +$('hiz').value, ara: +$('ara').value, stil: $('stil').value.trim(), cfg: +$('cfg').value, adim: +$('adim').value, oto_ton: $('otoTon').checked });
+    const j = await api('/is', { ad: $('ad').value.trim(), metin, ses: SECILI, kanal: $('kanal').value.trim(), hiz: +$('hiz').value, ara: +$('ara').value, stil: $('stil').value.trim(), cfg: +$('cfg').value, adim: +$('adim').value, oto_ton: $('otoTon').checked });
     mesaj('Sıraya alındı ✓ Hazır olunca İşler listesinde çıkar', 5000); await yukle();
   } catch (e) { mesaj('Gönderilemedi: ' + e.message, 6000); }
   $('gonder').disabled = false;
@@ -247,6 +255,7 @@ async function tekrar(kod) {
     const i = (await api('/is/' + kod)).is;
     if (i.metin) $('metin').value = i.metin; else mesaj('Metin sunucuda saklanıyor; ayarlar yüklendi, metni kontrol et');
     $('ad').value = i.ad || ''; if (KUT.find(x => x.id === i.ses)) { SECILI = i.ses; sesCiz(); }
+    $('kanal').value = i.kanal || '';
     for (const k of ['hiz', 'ara', 'cfg', 'adim']) if (i[k] != null) { $(k).value = i[k]; $(k).oninput(); }
     $('stil').value = i.stil || ''; $('otoTon').checked = i.oto_ton !== false; tahmin();
     window.scrollTo({ top: 0, behavior: 'smooth' }); mesaj('Ayarlar forma yüklendi; değiştirip yeniden seslendir');
@@ -255,7 +264,7 @@ async function tekrar(kod) {
 async function yukle() {
   try {
     const d = await api('/durum');
-    KUT = d.kutuphane || []; ISLER = d.isler || []; sesCiz(); isCiz(); kutYonet();
+    KUT = d.kutuphane || []; ISLER = d.isler || []; VARS = d.varsayilan || {}; sesCiz(); isCiz(); kutYonet();
     const isl = ISLER.filter(i => i.durum === 'işleniyor').length;
     $('durumRozet').innerHTML = d.calisiyor || isl ? '⚙️ Üretim çalışıyor' + (d.sirada ? ' · ' + d.sirada + ' sırada' : '') : (d.sirada ? '⏳ ' + d.sirada + ' iş sırada · birazdan başlar' : '🟢 Hazır');
     $('isOzet').textContent = ISLER.length ? ISLER.filter(i => i.durum === 'hazır').length + ' hazır' : '';
@@ -265,7 +274,20 @@ async function yukle() {
 // ---- kütüphane ----
 function sekme(n) { for (const i of [1, 2, 3]) { $('p' + i).style.display = i === n && $('p' + i).style.display === 'none' ? 'block' : 'none'; } }
 function kutYonet() {
-  $('kutYonet').innerHTML = KUT.map(s => '<div class="is"><div class="ust"><b>' + (s.tur === 'klon' ? '🧬 ' : '🎨 ') + esc(s.ad) + '</b><button class="btn ik kc" style="flex:0" onclick="sil(\'' + esc(s.id) + '\',\'' + esc(s.ad) + '\')">Kaldır</button></div><div class="ince">' + esc(s.tarif || s.aciklama || '') + '</div></div>').join('') || 'Kütüphane boş.';
+  const kn = Object.entries(VARS.kanallar || {});
+  $('kutYonet').innerHTML = '<div class="uyari" style="margin-bottom:8px">⭐ <b>İçerik sesi</b>: ' + esc((KUT.find(x => x.id === VARS.genel) || {}).ad || '—')
+    + (kn.length ? '<br>Kanal sesleri: ' + kn.map(([k, v]) => esc(k) + ' → ' + esc((KUT.find(x => x.id === v) || {}).ad || v) + ' <a href="#" onclick="varsayilan(\'\',\'' + esc(k) + '\');return false">✕</a>').join(' · ') : '')
+    + '<br><span class="ince">Bir sesi içerik sesi yapınca yeni içerikler o sesle üretilir (Claude, Anti, GPT de buna uyar). Kanal kodu yazarsan yalnız o kanal için geçerli olur.</span></div>'
+    + '<label>Kanal kodu (boş = bütün içerik)</label><input type="text" id="vKanal" placeholder="ör. OD" maxlength="20" style="margin-bottom:8px">'
+    + KUT.map(s => '<div class="is"><div class="ust"><b>' + (s.id === VARS.genel ? '⭐ ' : '') + esc(s.ad) + '</b><span class="mt ' + esc(s.motor || 'vox') + '">' + MOTOR_AD[s.motor || 'vox'] + '</span>'
+      + '<button class="btn ik kc" style="flex:0;white-space:nowrap" onclick="varsayilan(\'' + esc(s.id) + '\')">⭐ İçerik sesi yap</button>'
+      + '<button class="btn ik kc" style="flex:0" onclick="sil(\'' + esc(s.id) + '\',\'' + esc(s.ad) + '\')">Kaldır</button></div><div class="ince">' + esc(s.tarif || s.aciklama || '') + '</div></div>').join('') || 'Kütüphane boş.';
+}
+async function varsayilan(id, kanal) {
+  kanal = kanal != null ? kanal : (($('vKanal') || {}).value || '').trim();
+  try { const j = await api('/varsayilan', { id, kanal }); VARS = j.varsayilan || VARS; sesCiz(); kutYonet();
+    mesaj(id ? '⭐ ' + ((KUT.find(x => x.id === id) || {}).ad || id) + (kanal ? ' → ' + kanal + ' kanalının' : ' →') + ' içerik sesi oldu' : kanal + ' kanal ayarı kaldırıldı', 4500); }
+  catch (e) { mesaj('Kaydedilemedi: ' + e.message, 6000); }
 }
 async function sil(id, ad) {
   if (!confirm('"' + ad + '" kütüphaneden kaldırılsın mı? (Dosyası arşive alınır, geri getirilebilir.)')) return;

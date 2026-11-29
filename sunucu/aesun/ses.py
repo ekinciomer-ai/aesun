@@ -76,9 +76,12 @@ def durum(request: Request):
             d["mp3"] = (KOK / "cikti" / f"{p.stem}.mp3").is_file()
             isler.append(d)
     tetik = _joku(KOK / "tetik.json", {}) or {}
-    return JSONResponse({"tamam": True, "kutuphane": _kutuphane().get("sesler", []), "isler": isler,
+    varsayilan = _joku(KOK / "varsayilan.json", {}) or {}
+    gizli = {"voice_id", "ayar", "ref_metin"}
+    kut = [{k: v for k, v in x.items() if k not in gizli} for x in _kutuphane().get("sesler", [])]
+    return JSONResponse({"tamam": True, "kutuphane": kut, "isler": isler,
                          "sirada": len(list((KOK / "kuyruk").glob("*.json"))), "calisiyor": bool(tetik.get("calisiyor")),
-                         "tetik": tetik}, headers=BAS)
+                         "tetik": tetik, "varsayilan": varsayilan}, headers=BAS)
 
 
 @router.get("/v1/ses/is/{kod}")
@@ -101,6 +104,10 @@ async def is_ekle(request: Request):
     if not metin or len(metin) > 8000:
         raise HTTPException(400, "metin 1–8000 karakter olmalı")
     ses = str(g.get("ses") or "")
+    kanal = re.sub(r"[^A-Za-z0-9_]", "", str(g.get("kanal") or ""))[:20]
+    if not ses:   # ses seçilmediyse: kanalın içerik sesi, yoksa genel içerik sesi
+        vs = _joku(KOK / "varsayilan.json", {}) or {}
+        ses = (vs.get("kanallar") or {}).get(kanal, "") or vs.get("genel") or ""
     if ses not in {s.get("id") for s in _kutuphane().get("sesler", [])}:
         raise HTTPException(400, "ses kütüphanede yok")
     def sayi(k, v, a, b):
@@ -113,7 +120,7 @@ async def is_ekle(request: Request):
     is_ = {"kod": kod, "ad": str(g.get("ad") or "")[:80] or kod, "ses": ses, "metin": metin,
            "hiz": sayi("hiz", 1.0, 0.6, 1.6), "cfg": sayi("cfg", 2.0, 1.0, 3.5), "adim": int(sayi("adim", 10, 4, 30)),
            "stil": str(g.get("stil") or "")[:200], "oto_ton": bool(g.get("oto_ton", True)),
-           "ara": sayi("ara", 0.25, 0.0, 1.5), "zaman": int(time.time())}
+           "ara": sayi("ara", 0.25, 0.0, 1.5), "kanal": kanal, "zaman": int(time.time())}
     _jyaz(KOK / "kuyruk" / f"{kod}.json", is_)
     _jyaz(KOK / "durum" / f"{kod}.json", {**{k: v for k, v in is_.items()}, "durum": "sırada"})
     return JSONResponse({"tamam": True, "kod": kod}, headers=BAS)
@@ -204,9 +211,10 @@ def ornek(sid: str, request: Request):
     """Kütüphanedeki sesin örnek/referans kaydı (dinlemek için)."""
     _yetki(request, False)
     s = next((x for x in _kutuphane().get("sesler", []) if x.get("id") == sid), None)
-    if not s or not s.get("ref"):
+    dosya = s.get("ornek") or s.get("ref") if s else None
+    if not dosya:
         raise HTTPException(404, "örnek yok")
-    p = KOK / "referans" / s["ref"]
+    p = KOK / "referans" / dosya
     if not p.is_file():
         raise HTTPException(404, "örnek yok")
     tur = {"mp3": "audio/mpeg", "wav": "audio/wav", "webm": "audio/webm", "ogg": "audio/ogg", "m4a": "audio/mp4"}.get(p.suffix[1:], "application/octet-stream")
@@ -235,3 +243,28 @@ def analiz_liste(request: Request):
     _yetki(request, False)
     out = [d for d in (_joku(p, {}) for p in sorted((KOK / "analiz").glob("*.json"), reverse=True)[:60]) if d]
     return JSONResponse({"tamam": True, "analizler": out}, headers=BAS)
+
+
+@router.post("/v1/ses/varsayilan")
+async def varsayilan_yap(request: Request):
+    """İçerik sesi: {id, kanal?}. kanal boşsa genel içerik sesi; id boşsa kanal ayarı kaldırılır.
+    Sunucudaki tetik bunu depodaki sunucu/vox_kuyruk/VARSAYILAN.json'a yansıtır (Claude/Anti/GPT oradan okur)."""
+    _yetki(request, True)
+    g = await _govde(request, 2048)
+    sid = str(g.get("id") or "")
+    kanal = re.sub(r"[^A-Za-z0-9_]", "", str(g.get("kanal") or ""))[:20]
+    if sid and sid not in {x.get("id") for x in _kutuphane().get("sesler", [])}:
+        raise HTTPException(400, "ses kütüphanede yok")
+    v = _joku(KOK / "varsayilan.json", {}) or {}
+    if kanal:
+        k = v.setdefault("kanallar", {})
+        if sid: k[kanal] = sid
+        else: k.pop(kanal, None)
+    else:
+        if not sid:
+            raise HTTPException(400, "genel içerik sesi boş olamaz")
+        v["genel"] = sid
+    v["guncelleme"] = int(time.time())
+    _jyaz(KOK / "varsayilan.json", v)
+    (KOK / "varsayilan.degisti").write_text("1")
+    return JSONResponse({"tamam": True, "varsayilan": v}, headers=BAS)

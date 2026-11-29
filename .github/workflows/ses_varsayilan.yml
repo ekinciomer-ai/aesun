@@ -1,0 +1,29 @@
+name: Ses Atölyesi · içerik sesini depoya yaz
+# Atölyede "⭐ İçerik sesi yap" denince sunucudaki tetik bu işi başlatır. Sonuç: sunucu/vox_kuyruk/VARSAYILAN.json
+# (yalnız ses kimliği, adı, motoru; gizli alan yok). Claude / Anti / GPT içerik üretirken sesi buradan okur.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: ses-varsayilan, cancel-in-progress: false }
+jobs:
+  yaz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Al ve yaz
+        env:
+          ANAHTAR: ${{ secrets.SUNUCU_SSH }}
+          ADRES: ${{ secrets.SUNUCU_ADRES }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s' "$ANAHTAR" | python3 -c "import sys,re; t=sys.stdin.read().replace(chr(13),''); m=re.search(r'-----BEGIN ([A-Z ]+)-----(.*?)-----END \\1-----', t, re.S); g=re.sub(r'\\s+','',m.group(2)); print('-----BEGIN '+m.group(1)+'-----'); [print(g[i:i+70]) for i in range(0,len(g),70)]; print('-----END '+m.group(1)+'-----')" > ~/.ssh/k
+          chmod 600 ~/.ssh/k
+          ssh -i ~/.ssh/k -o StrictHostKeyChecking=accept-new -o BatchMode=yes root@$ADRES "bash /opt/aesun/ses/sunucu_ses.sh varsayilan_ver" > /tmp/v.json
+          rm -f ~/.ssh/k
+          python3 -c "import json;d=json.load(open('/tmp/v.json'));assert d.get('genel');print('::notice::içerik sesi:',d['genel']['ad'])"
+          mkdir -p sunucu/vox_kuyruk && cp /tmp/v.json sunucu/vox_kuyruk/VARSAYILAN.json
+          git config user.name "aesun-yayin"; git config user.email "yayin@aksarayenerji.net"
+          git add sunucu/vox_kuyruk/VARSAYILAN.json; git diff --cached --quiet && exit 0
+          git commit -qm "Ses Atölyesi: içerik sesi güncellendi"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

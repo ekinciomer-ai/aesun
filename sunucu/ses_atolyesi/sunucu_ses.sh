@@ -86,7 +86,7 @@ for s in k.get("sesler", []):
     if y and y.get("ref") and not s.get("ref"):
         src = os.path.join(T, "referans", y["ref"])
         if os.path.isfile(src):
-            shutil.copy(src, os.path.join(V, "referans", y["ref"])); s["ref"] = y["ref"]
+            shutil.copy(src, os.path.join(V, "referans", y["ref"])); s["ref"] = y["ref"]; s["ref_metin"] = y.get("ref_metin", "")
 json.dump(k, open(p + ".tmp", "w", encoding="utf-8"), ensure_ascii=False, indent=1); os.replace(p + ".tmp", p)
 PY
   rm -rf $T; sahip

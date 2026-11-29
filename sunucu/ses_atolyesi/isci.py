@@ -54,10 +54,11 @@ def parcala(metin, oto):
                 c = c.strip()
                 if not c:
                     continue
-                t = ton
+                t, o = ton, False
                 if oto and ton == "normal":
                     t = "soru" if c.endswith("?") else "heyecan" if c.endswith("!") else "gizem" if c.endswith("…") else "normal"
-                out.append(("c", t, c))
+                    o = t != "normal"
+                out.append(("c", t, c, o))
             out.append(("p", 0.35))   # paragraf arası
         if out and out[-1][0] == "p":
             out.pop()
@@ -73,6 +74,23 @@ def parcala(metin, oto):
             ton = e
         konum = m.end()
     cumleler(metin[konum:], ton)
+    return out
+
+
+def grupla(parcalar, tam_klon, sinir=260):
+    """Aynı tondaki ardışık cümleleri tek parçada birleştirir (daha az parça = ses kaymaz, daha hızlı).
+    Tam klon modunda otomatik (noktalamadan gelen) tonlar kaldırılır: model tonlamayı referanstan ve noktalamadan alır."""
+    out = []
+    for p in parcalar:
+        if p[0] == "p":
+            out.append(p); continue
+        _, ton, c, oto = p
+        if tam_klon and oto:
+            ton = "normal"
+        if out and out[-1][0] == "c" and out[-1][1] == ton and len(out[-1][2]) + len(c) < sinir:
+            out[-1] = ("c", ton, out[-1][2] + " " + c)
+        else:
+            out.append(("c", ton, c))
     return out
 
 
@@ -104,7 +122,7 @@ def main():
             wav = model.generate(text=f"({s['tarif']}){ORNEK_METIN}", cfg_value=2.0, inference_timesteps=10)
             p = os.path.join(CIK, "referans", s["id"] + ".wav")
             sf.write(p, wav, SR)
-            s["ref"] = s["id"] + ".wav"; guncel = True
+            s["ref"] = s["id"] + ".wav"; s["ref_metin"] = ORNEK_METIN; guncel = True
             gunluk(f"tasarım sesi örneği üretildi: {s['id']}")
             return wav_yap(p, os.path.join(CIK, "_ref_" + s["id"] + ".wav"))
         return None
@@ -122,7 +140,7 @@ def main():
             ref = referans(s)
             ref_metin = (s.get("ref_metin") or "").strip()
             stil = (js.get("stil") or "").strip()
-            parcalar = parcala(js["metin"], js.get("oto_ton", True))
+            parcalar = grupla(parcala(js["metin"], js.get("oto_ton", True)), bool(ref and ref_metin))
             ara = np.zeros(int(SR * float(js.get("ara", 0.25))), dtype=np.float32)
             ses_parca, n = [], sum(1 for p in parcalar if p[0] == "c")
             torch.manual_seed(1234)
@@ -130,7 +148,7 @@ def main():
             for p in parcalar:
                 if p[0] == "p":
                     ses_parca.append(np.zeros(int(SR * p[1]), dtype=np.float32)); continue
-                _, ton, cumle = p
+                _, ton, cumle = p[:3]
                 tarif = ", ".join(x for x in (stil, TON.get(ton, "")) if x)
                 if not ref and s.get("tarif"):
                     tarif = ", ".join(x for x in (s["tarif"], tarif) if x)

@@ -6,6 +6,7 @@
 #   teslim <kod>  : stdin'deki tar'dan cikti/<kod>.mp3 + durum/<kod>.json'u yerleştirir
 #   kutuphane     : işçinin ürettiği tasarım sesi örneklerini kütüphaneye işler (yalnız ref alanı; diğer değişiklikleri ezmez)
 #   bitir <run>   : yarıda kalan işleri "hata" yapar, çalışıyor işaretini kaldırır
+#   say           : kuyruktaki iş sayısı
 #   depo_al       : stdin'deki tar'daki işleri (sohbetten gelen) kuyruğa ekler
 set -uo pipefail
 V=$(docker volume inspect aesun_aesun_veri -f '{{.Mountpoint}}' 2>/dev/null)/ses
@@ -114,7 +115,11 @@ d = json.load(open(sys.argv[1], encoding="utf-8")); d["durum"] = "sırada"
 json.dump(d, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 PY
   done
+  printf '{"calisiyor": true, "t": %s, "kaynak": "depo"}' "$(date +%s)" > $V/tetik.json   # iş akışı zaten çalışıyor; tetik ikinciyi başlatmasın
   rm -rf $T; sahip
+  ;;
+say)
+  ls $V/kuyruk/*.json 2>/dev/null | wc -l
   ;;
 *) echo "kullanım: tetik|al|teslim|kutuphane|bitir|depo_al" >&2; exit 1;;
 esac

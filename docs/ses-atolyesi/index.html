@@ -106,7 +106,7 @@ details{margin-top:10px}summary{cursor:pointer;font-size:13px;font-weight:600;co
   </div>
   <div class="kart ince">
     <b style="color:var(--g)">Ton etiketleri</b><br>Etiket, bir sonraki etikete kadar geçerli olur. <code>[normal]</code> ile geri dönersin. <code>[dur 0.8]</code> 0,8 saniye susar.
-    Boş satır paragraf arası kısa nefes bırakır. Üretimi ayrı ve ücretsiz bir makine yapar; ilk iş yaklaşık 4 dakikada başlar, sonra 1 sn ses ≈ 7 sn sürer.
+    Boş satır paragraf arası kısa nefes bırakır. Üretimi ayrı ve ücretsiz bir makine yapar; ilk iş yaklaşık 4 dakikada başlar; 1 sn ses 7–50 sn sürer (makineye göre). Uzun metinleri öncesinden gönder.
   </div>
 </section>
 </main>
@@ -184,7 +184,7 @@ $('metin').oninput = tahmin;
 function tahmin() {
   const t = $('metin').value.replace(/\[[^\]]*\]/g, '').trim(), n = t.length, sn = n / 14 / (+$('hiz').value);
   $('sayac').textContent = n ? n + ' karakter · ≈ ' + Math.max(1, Math.round(sn)) + ' sn ses' : '';
-  $('tahmin').textContent = n ? 'Tahmini hazır olma: ' + Math.round(4 + sn * 7.5 * (+$('adim').value / 10) / 60) + ' dk' : '';
+  $('tahmin').textContent = n ? 'Tahmini hazır olma: ' + Math.round(4 + sn * 8 * (+$('adim').value / 10) / 60) + '–' + Math.round(4 + sn * 50 * (+$('adim').value / 10) / 60) + ' dk' : '';
 }
 function sesSec(id) {
   SECILI = id; const s = KUT.find(x => x.id === id);

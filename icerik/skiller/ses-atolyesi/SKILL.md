@@ -23,7 +23,7 @@ description: "Ücretsiz VoxCPM2 seslendirme (Ses ve Video Üretim Atölyesi): Ge
 {"ad": "Agri Shorts", "ses": "erkek_belgesel", "hiz": 1.15, "stil": "", "oto_ton": true,
  "metin": "Türkiye'nin çatısı neresi? [gizem] Onuncu sıradan başlıyoruz… [heyecan] Ve birinci… Ağrı Dağı!"}
 ```
-- Push, `ses_atolyesi.yml` işini başlatır. Açılış ~4 dk, sonra 1 sn ses ≈ 7 sn.
+- Push, `ses_atolyesi.yml` işini başlatır. Açılış ~4 dk; sonra 1 sn ses ≈ 7–50 sn (GitHub makinesine göre değişir, klonlu seste daha yavaş). 1 dk ses için 10–50 dk ayır.
 - Çıktı: `sunucu/vox_kuyruk/cikti/<YYYYMMDD_HHMMSS>_<ad>.mp3` (aynı iş portalın İşler listesinde de görünür). İş bitince depoya commit edilir: `git pull` ile al.
 - Bekleme: iş durumunu `https://api.github.com/repos/ekinciomer-ai/aesun/actions/workflows/ses_atolyesi.yml/runs?per_page=1` ile izle; `sleep` zinciri yerine döngüyle bak.
 - İş dosyası işlendikten sonra `sunucu/vox_kuyruk/alindi/` altına taşınır.

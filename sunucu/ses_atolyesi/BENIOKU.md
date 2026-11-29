@@ -31,4 +31,4 @@ Klon: yalnız kendi sesi ya da açık izinli ses (portal izin kutusu zorunlu). S
 
 ## Kurulum / güncelleme
 `sunucu/islem_ses_kur.sh` push edilince `ses_kur.yml` çalışır (ön yedek + api güncelle + sağlık + geri alma).
-Hız: 1 sn ses ≈ 7 sn üretim + ~4 dk açılış. Günlük: `/var/log/aesun-ses.log`.
+Hız: 1 sn ses ≈ 7–50 sn üretim (makineye göre) + ~4 dk açılış. Günlük: `/var/log/aesun-ses.log`.

@@ -1,0 +1,84 @@
+name: Ses Üretim Atölyesi (VoxCPM2)
+# Portal → Özel Alan → Ses Üretim Atölyesi işlerini seslendirir. Sunucudaki ses_tetik.sh kuyruğu görünce bu işi başlatır.
+# Sohbetten iş: sunucu/ses_kuyruk/<kod>.json push edilir → sunucu kuyruğuna taşınır; mp3 sunucu/ses_kuyruk/cikti/ altına da yazılır.
+# Metinler ve klon sesler depoya ve günlüğe yazılmaz (yalnız sunucuda durur). Ayrıntı: sunucu/ses_atolyesi/BENIOKU.md
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['sunucu/ses_kuyruk/*.json']
+permissions:
+  contents: write
+concurrency: { group: ses-atolyesi, cancel-in-progress: false }
+jobs:
+  uret:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sunucu bağlantısı
+        env:
+          ANAHTAR: ${{ secrets.SUNUCU_SSH }}
+          ADRES: ${{ secrets.SUNUCU_ADRES }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s' "$ANAHTAR" | python3 -c "import sys,re; t=sys.stdin.read().replace(chr(13),''); m=re.search(r'-----BEGIN ([A-Z ]+)-----(.*?)-----END \\1-----', t, re.S); g=re.sub(r'\\s+','',m.group(2)); print('-----BEGIN '+m.group(1)+'-----'); [print(g[i:i+70]) for i in range(0,len(g),70)]; print('-----END '+m.group(1)+'-----')" > ~/.ssh/k
+          chmod 600 ~/.ssh/k
+          echo "S=ssh -i $HOME/.ssh/k -o StrictHostKeyChecking=accept-new -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=30 root@$ADRES" >> $GITHUB_ENV
+          echo "ADRES=$ADRES" >> $GITHUB_ENV
+      - name: Depodaki işleri sunucu kuyruğuna taşı
+        run: |
+          ls sunucu/ses_kuyruk/*.json >/dev/null 2>&1 || exit 0
+          python3 sunucu/ses_atolyesi/depo_isi.py sunucu/ses_kuyruk /tmp/depo_isleri
+          tar czf - -C /tmp/depo_isleri . | $S "bash /opt/aesun/ses/sunucu_ses.sh depo_al"
+          git config user.name "aesun-yayin"; git config user.email "yayin@aksarayenerji.net"
+          mkdir -p sunucu/ses_kuyruk/alindi; git mv sunucu/ses_kuyruk/*.json sunucu/ses_kuyruk/alindi/ 2>/dev/null || true
+          git commit -qm "Ses Atölyesi: depodaki işler sunucu kuyruğuna alındı" || true
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Model önbelleği
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: voxcpm2-model-v1
+      - name: Kur
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q voxcpm==2.0.3
+      - name: Seslendir (kuyruk boşalana kadar)
+        env: { HF_HUB_DISABLE_TELEMETRY: '1', GRADIO_ANALYTICS_ENABLED: 'False' }
+        run: |
+          set -uo pipefail
+          echo "OMP_NUM_THREADS=$(nproc)" >> $GITHUB_ENV; export OMP_NUM_THREADS=$(nproc)
+          cat > /tmp/teslim.sh <<'SH'
+          #!/bin/bash
+          # bir iş bitince: mp3 + durum sunucuya, depo işiyse mp3 depoya da
+          K=$1; C=/tmp/ses_cik
+          tar czf - -C $C cikti/$K.mp3 durum/$K.json 2>/dev/null | $S "bash /opt/aesun/ses/sunucu_ses.sh teslim $K"
+          if grep -q '"kaynak": "depo"' $C/durum/$K.json 2>/dev/null && [ -f $C/cikti/$K.mp3 ]; then mkdir -p $GITHUB_WORKSPACE/sunucu/ses_kuyruk/cikti; cp $C/cikti/$K.mp3 $GITHUB_WORKSPACE/sunucu/ses_kuyruk/cikti/; fi
+          SH
+          chmod +x /tmp/teslim.sh; export S
+          for tur in 1 2 3 4 5 6; do
+            rm -rf /tmp/ses_gir /tmp/ses_cik; mkdir -p /tmp/ses_gir /tmp/ses_cik
+            $S "bash /opt/aesun/ses/sunucu_ses.sh al ${{ github.run_id }}" | tar xzf - -C /tmp/ses_gir || { echo "::warning::sunucudan iş alınamadı"; break; }
+            n=$(ls /tmp/ses_gir/kuyruk/*.json 2>/dev/null | wc -l)
+            [ "$n" = 0 ] && { echo "::notice::kuyruk boş (tur $tur)"; break; }
+            echo "::notice::tur $tur: $n iş"
+            TESLIM=/tmp/teslim.sh python sunucu/ses_atolyesi/isci.py /tmp/ses_gir /tmp/ses_cik 2>&1 | grep -E '^NOT:|Error|error' | grep -v -i warning | sed 's/^NOT: *//' | while IFS= read -r l; do echo "::notice::$l"; done
+            if [ -f /tmp/ses_cik/kutuphane_guncel.json ]; then
+              tar czf - -C /tmp/ses_cik kutuphane_guncel.json referans | $S "bash /opt/aesun/ses/sunucu_ses.sh kutuphane"
+            fi
+          done
+      - name: Kapat
+        if: always()
+        run: |
+          $S "bash /opt/aesun/ses/sunucu_ses.sh bitir ${{ github.run_id }}" || true
+          rm -f ~/.ssh/k
+          ls sunucu/ses_kuyruk/cikti/*.mp3 >/dev/null 2>&1 || exit 0
+          git config user.name "aesun-yayin"; git config user.email "yayin@aksarayenerji.net"
+          git add -A sunucu/ses_kuyruk/cikti
+          git diff --cached --quiet && exit 0
+          git commit -qm "Ses Atölyesi: seslendirmeler $(TZ=Europe/Istanbul date +'%d.%m %H:%M')"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

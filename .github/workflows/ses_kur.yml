@@ -1,0 +1,30 @@
+name: Ses Atölyesi kurulumu (sunucu)
+# sunucu/islem_ses_kur.sh değişince sunucuda çalışır. sunucu_islem.yml ile aynı düzen: sunucu kilidi + değişiklik öncesi yedek.
+on:
+  push:
+    branches: [main]
+    paths: ['sunucu/islem_ses_kur.sh']
+  workflow_dispatch:
+concurrency: { group: ses-kur, cancel-in-progress: false }
+jobs:
+  kur:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kur
+        env:
+          ANAHTAR: ${{ secrets.SUNUCU_SSH }}
+          ADRES: ${{ secrets.SUNUCU_ADRES }}
+        run: |
+          set -o pipefail
+          mkdir -p ~/.ssh
+          printf '%s' "$ANAHTAR" | python3 -c "import sys,re; t=sys.stdin.read().replace(chr(13),''); m=re.search(r'-----BEGIN ([A-Z ]+)-----(.*?)-----END \\1-----', t, re.S); g=re.sub(r'\\s+','',m.group(2)); print('-----BEGIN '+m.group(1)+'-----'); [print(g[i:i+70]) for i in range(0,len(g),70)]; print('-----END '+m.group(1)+'-----')" > ~/.ssh/k
+          chmod 600 ~/.ssh/k
+          S="ssh -i $HOME/.ssh/k -o StrictHostKeyChecking=accept-new -o BatchMode=yes -o ConnectTimeout=20 root@$ADRES"
+          tar --exclude='sunucu/yt_kuyruk/*.mp4' --exclude='sunucu/tts_kuyruk/cikti/*.mp3' --exclude='sunucu/ses_kuyruk/cikti/*.mp3' --exclude='sunucu/ses_kuyruk/cikti/*.mp3' -czf /tmp/paket.tgz sunucu izleme
+          ON="if [ -x /opt/aesun/yedek/yedekle.sh ]; then timeout 900 /opt/aesun/yedek/yedekle.sh on_degisiklik && echo 'NOT: ön yedek alındı' || { echo 'NOT: HATA ön yedek alınamadı, işlem durduruldu'; exit 1; }; fi;"
+          $S "exec 9>/var/lock/aesun_islem.lock; flock -w 10800 9 || { echo 'NOT: HATA sıra beklendi'; exit 1; }; PK=/tmp/aesun_paket_\$\$; mkdir -p \"\$PK\" && tar xzf - -C \"\$PK\" && cd \"\$PK\" && $ON bash sunucu/islem_ses_kur.sh; k=\$?; rm -rf \"\$PK\"; exit \$k" < /tmp/paket.tgz 2>&1 | tee /tmp/cikti.txt
+          kod=${PIPESTATUS[0]}
+          grep '^NOT:' /tmp/cikti.txt | sed 's/^NOT: *//' | while IFS= read -r l; do echo "::notice::$l"; done
+          rm -f ~/.ssh/k
+          exit $kod

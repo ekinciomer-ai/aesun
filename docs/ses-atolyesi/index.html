@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Ses Üretim Atölyesi · Aksaray Enerji</title>
+<link rel="icon" href="../favicon.svg">
+<script>(function(){var S=null;try{var o=JSON.parse(localStorage.getItem('ae_portal')||'null');if(o&&o.S&&Date.now()<(o.son||0))S=o.S;}catch(e){}if(!S||!(S.ka||(S.anahtarlar||{}).oz_ses)){location.replace('../portal/?git=ses');return;}window._AE_S=S;})();</script>
+<style>
+:root{--k:#D32027;--m:#8E3B9E;--g:#2B2F35;--i:#6B7480;--c:#E2E5EA;--z:#F5F6F8;--y:#1F8A4C}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--z);color:var(--g);font-size:14.5px}
+header{background:#fff;border-bottom:1px solid var(--c);padding:12px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header a{color:var(--g);text-decoration:none;font-size:13px;border:1px solid var(--c);border-radius:9px;padding:6px 10px;white-space:nowrap}
+header b{font-size:16.5px}#durumRozet{margin-left:auto;font-size:12.5px;color:var(--i);text-align:right}
+main{max-width:1100px;margin:0 auto;padding:14px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.kart{background:#fff;border:1px solid var(--c);border-radius:14px;padding:14px;min-width:0}
+h2{font-size:15.5px;margin:0 0 10px;display:flex;align-items:center;gap:8px}h2 small{font-weight:400;color:var(--i);font-size:12px}
+label{display:block;font-size:12.5px;font-weight:600;margin:12px 0 5px;color:#444}
+input[type=text],textarea,select{width:100%;font:inherit;padding:9px 11px;border:1px solid #CCD2DA;border-radius:10px;background:#fff;color:var(--g)}
+textarea{min-height:170px;resize:vertical;line-height:1.5}
+.btn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 16px;background:var(--k);color:#fff;cursor:pointer}
+.btn.ik{background:#fff;color:var(--g);border:1px solid var(--c);font-weight:500}.btn.mor{background:var(--m)}.btn:disabled{opacity:.5;cursor:default}
+.btn.kc{padding:6px 10px;font-size:12.5px}
+.etiketler{display:flex;flex-wrap:wrap;gap:6px}.et{font-size:12px;border:1px solid var(--c);background:var(--z);border-radius:20px;padding:5px 10px;cursor:pointer;user-select:none}
+.et:hover{border-color:var(--m);color:var(--m)}.et.sec{background:var(--m);color:#fff;border-color:var(--m)}
+.sesler{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.ses{border:1.5px solid var(--c);border-radius:12px;padding:9px 10px;cursor:pointer;position:relative;min-width:0}
+.ses.sec{border-color:var(--m);background:#F7EFF9}.ses b{display:block;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ses small{color:var(--i);font-size:11.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ses .oy{position:absolute;right:6px;top:6px;border:0;background:#fff;border-radius:50%;width:26px;height:26px;cursor:pointer;box-shadow:0 0 0 1px var(--c)}
+.satir{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.satir>*{flex:1;min-width:120px}
+input[type=range]{width:100%;accent-color:var(--m)}.deger{font-weight:700;color:var(--m)}
+.ince{color:var(--i);font-size:12.5px;line-height:1.45}
+.is{border-bottom:1px solid var(--c);padding:10px 0;display:flex;flex-direction:column;gap:6px}.is:last-child{border:0}
+.is .ust{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.is b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rz{font-size:11.5px;padding:2px 8px;border-radius:20px;font-weight:600;white-space:nowrap}
+.rz.hazir{background:#E3F4EA;color:var(--y)}.rz.sira{background:#EEF2FA;color:#2463B5}.rz.isl{background:#FFF4E0;color:#B26A00}.rz.hata{background:#FDECEC;color:var(--k)}
+audio{width:100%;height:36px}
+details{margin-top:10px}summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--i)}
+.sekme{display:flex;gap:6px;margin-bottom:10px}.sekme button{flex:1}
+.uyari{background:#FFF8E6;border:1px solid #F2D9A0;border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.45}
+#mesaj{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--g);color:#fff;padding:10px 16px;border-radius:10px;font-size:13.5px;display:none;z-index:20;max-width:92vw}
+.kayit{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--k);animation:y 1s infinite}@keyframes y{50%{opacity:.2}}
+</style></head><body>
+<header><a href="../">← Portal</a><b>🎙️ Ses Üretim Atölyesi</b><span id="durumRozet">yükleniyor…</span></header>
+<main>
+<section class="kart">
+  <h2>Yeni seslendirme <small>VoxCPM2 · ücretsiz · ticari kullanıma açık</small></h2>
+  <label>Ses</label>
+  <div class="sesler" id="sesler"></div>
+  <label for="ad">İş adı <span class="ince">(isteğe bağlı)</span></label>
+  <input type="text" id="ad" placeholder="ör. Ağrı Dağı Shorts">
+  <label for="metin">Metin <span class="ince" id="sayac"></span></label>
+  <div class="etiketler" id="tonlar" style="margin-bottom:6px"></div>
+  <textarea id="metin" placeholder="Seslendirilecek metni yaz. Tonu değiştirmek için cümlenin önüne etiket ekle: [heyecan] Ve birinci… Duraklama için [dur 0.8]"></textarea>
+  <div class="satir" style="margin-top:4px">
+    <div><label>Hız <span class="deger" id="hizD">1.00×</span></label><input type="range" id="hiz" min="0.7" max="1.5" step="0.05" value="1"></div>
+    <div><label>Cümle arası boşluk <span class="deger" id="araD">0.25 sn</span></label><input type="range" id="ara" min="0" max="1" step="0.05" value="0.25"></div>
+  </div>
+  <label>Genel anlatım tarzı <span class="ince">(bütün metne uygulanır)</span></label>
+  <div class="etiketler" id="stiller"></div>
+  <input type="text" id="stil" style="margin-top:6px" placeholder="ya da kendin yaz (İngilizce daha iyi çalışır): dramatic documentary narrator">
+  <label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="otoTon" checked> Otomatik ton: soru (?) merakla, ünlem (!) heyecanla, üç nokta (…) gizemle okunsun</label>
+  <details><summary>Gelişmiş ayarlar</summary>
+    <div class="satir">
+      <div><label>Sese bağlılık <span class="deger" id="cfgD">2.0</span></label><input type="range" id="cfg" min="1" max="3.5" step="0.1" value="2"><div class="ince">Yüksek: metne/sese daha sadık, düşük: daha serbest ve doğal.</div></div>
+      <div><label>Kalite adımı <span class="deger" id="adimD">10</span></label><input type="range" id="adim" min="6" max="20" step="1" value="10"><div class="ince">Yüksek: biraz daha temiz ama daha yavaş.</div></div>
+    </div>
+  </details>
+  <div class="satir" style="margin-top:14px"><button class="btn mor" id="gonder" onclick="gonder()">🎙️ Seslendir</button><span class="ince" id="tahmin" style="flex:2"></span></div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:14px;min-width:0">
+  <div class="kart"><h2>İşler <small id="isOzet"></small><button class="btn ik kc" style="margin-left:auto" onclick="yukle()">↻</button></h2><div id="isler" class="ince">yükleniyor…</div></div>
+  <div class="kart">
+    <h2>Ses kütüphanesi</h2>
+    <div class="sekme"><button class="btn ik kc" id="sk1" onclick="sekme(1)">🧬 Klon ekle</button><button class="btn ik kc" id="sk2" onclick="sekme(2)">🎨 Ses tasarla</button><button class="btn ik kc" id="sk3" onclick="sekme(3)">📚 Yönet</button></div>
+    <div id="p1" style="display:none">
+      <div class="uyari">Yalnız <b>kendi sesini</b> ya da <b>açık izin aldığın</b> bir sesi klonla. Ünlü sesleri ve izinsiz sesleri klonlamak telif ve yayın yasağı riski taşır.</div>
+      <label>Ses adı</label><input type="text" id="kAd" placeholder="ör. Ömer anlatıcı">
+      <label>Ses kaydı <span class="ince">(5–20 sn, tek kişi, gürültüsüz)</span></label>
+      <div class="satir"><input type="file" id="kDosya" accept="audio/*,video/mp4"><button class="btn ik kc" id="kayitBtn" onclick="kayit()" style="flex:0">⏺ Kaydet</button></div>
+      <div id="kOnizle" style="margin-top:6px"></div>
+      <label>Kayıtta söylenen metin <span class="ince">(isteğe bağlı; yazarsan benzerlik artar)</span></label><input type="text" id="kMetin">
+      <label style="display:flex;gap:8px;align-items:flex-start;font-weight:500"><input type="checkbox" id="kOnay" style="margin-top:3px"> Bu ses benim ya da sahibinden açık izin aldım.</label>
+      <button class="btn mor" style="margin-top:10px" onclick="klonEkle()">Kütüphaneye ekle</button>
+    </div>
+    <div id="p2" style="display:none">
+      <div class="ince">Tarife göre yeni bir ses üretilir. İlk işte bir örnek kaydedilir, sonraki her işte aynı ses kullanılır.</div>
+      <div class="satir"><div><label>Cinsiyet</label><select id="tC"><option value="man">Erkek</option><option value="woman">Kadın</option></select></div>
+      <div><label>Yaş</label><select id="tY"><option value="in his/her 20s">20'li</option><option value="in his/her 30s" selected>30'lu</option><option value="in his/her 40s">40'lı</option><option value="in his/her 50s">50'li</option><option value="elderly">Yaşlı</option></select></div></div>
+      <label>Ses rengi</label><div class="etiketler" id="tRenk"></div>
+      <label>Ses adı</label><input type="text" id="tAd" placeholder="ör. Genç Dinamik Anlatıcı">
+      <label>Tarif <span class="ince">(otomatik oluşur, düzenleyebilirsin)</span></label><textarea id="tTarif" style="min-height:70px"></textarea>
+      <button class="btn mor" style="margin-top:10px" onclick="tasarimEkle()">Sesi oluştur</button>
+    </div>
+    <div id="p3" style="display:none"><div id="kutYonet" class="ince"></div></div>
+  </div>
+  <div class="kart ince">
+    <b style="color:var(--g)">Ton etiketleri</b><br>Etiket, bir sonraki etikete kadar geçerli olur. <code>[normal]</code> ile geri dönersin. <code>[dur 0.8]</code> 0,8 saniye susar.
+    Boş satır paragraf arası kısa nefes bırakır. Üretimi ayrı ve ücretsiz bir makine yapar; ilk iş yaklaşık 4 dakikada başlar, sonra 1 sn ses ≈ 7 sn sürer.
+  </div>
+</section>
+</main>
+<div id="mesaj"></div>
+<script>
+const API = 'https://api.aksarayenerji.net/v1/ses';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const TONLAR = [['heyecan','🔥 Heyecan'],['gizem','🌫️ Gizem'],['gerilim','⚡ Gerilim'],['soru','❓ Soru'],['vurgu','📢 Vurgu'],['sakin','🌿 Sakin'],['komik','😄 Komik'],['mutlu','😊 Mutlu'],['uzgun','😢 Üzgün'],['ciddi','🎩 Ciddi'],['fisilti','🤫 Fısıltı'],['hizli','⏩ Hızlı'],['yavas','⏪ Yavaş'],['normal','↩ Normal'],['dur 0.8','⏸ Duraklama']];
+const STILLER = [['documentary narrator, dramatic and curious','Belgesel'],['energetic social media narrator, excited','Sosyal medya'],['calm warm storyteller','Masal / hikâye'],['crisp confident news anchor','Haber'],['cinematic trailer voice, powerful','Fragman'],['friendly conversational, natural','Sohbet']];
+const RENK = [['deep warm voice','Derin sıcak'],['bright clear voice','Parlak net'],['rich baritone voice','Bariton'],['soft gentle voice','Yumuşak'],['energetic lively voice','Enerjik'],['raspy textured voice','Boğuk'],['authoritative voice','Otoriter']];
+let KUT = [], SECILI = null, ISLER = [], OYNAT = {}, KAYIT = null, KAYIT_BLOB = null;
+
+async function anahtar(yaz) {
+  const S = window._AE_S, A = S.anahtarlar || {}, r = S.ka ? 'yonetici' : (yaz && A.oz_ses_y ? 'oz_ses_y' : 'oz_ses');
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('aesun-api|' + r + '|' + (S.ka || A[r] || '')));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+async function api(yol, govde) {
+  const r = await fetch(API + yol, { method: govde ? 'POST' : 'GET', cache: 'no-store',
+    headers: { 'X-AE-Anahtar': await anahtar(!!govde), ...(govde ? { 'Content-Type': 'application/json' } : {}) }, ...(govde ? { body: JSON.stringify(govde) } : {}) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.tamam === false) throw new Error(j.detail || j.hata || ('HTTP ' + r.status));
+  return j;
+}
+async function sesBlob(yol) {
+  if (OYNAT[yol]) return OYNAT[yol];
+  const r = await fetch(API + yol, { headers: { 'X-AE-Anahtar': await anahtar(false) }, cache: 'no-store' });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return OYNAT[yol] = URL.createObjectURL(await r.blob());
+}
+function mesaj(t, ms) { const m = $('mesaj'); m.textContent = t; m.style.display = 'block'; clearTimeout(m._t); m._t = setTimeout(() => m.style.display = 'none', ms || 3500); }
+
+// ---- form ----
+$('tonlar').innerHTML = TONLAR.map(([k, a]) => '<span class="et" onclick="etiket(\'' + k + '\')">' + a + '</span>').join('');
+$('stiller').innerHTML = STILLER.map(([k, a]) => '<span class="et" data-s="' + esc(k) + '" onclick="stilSec(this)">' + a + '</span>').join('');
+$('tRenk').innerHTML = RENK.map(([k, a], i) => '<span class="et' + (i ? '' : ' sec') + '" data-r="' + esc(k) + '" onclick="renkSec(this)">' + a + '</span>').join('');
+function etiket(k) { const t = $('metin'), a = t.selectionStart, e = '[' + k + '] '; t.value = t.value.slice(0, a) + e + t.value.slice(t.selectionEnd); t.focus(); t.selectionStart = t.selectionEnd = a + e.length; tahmin(); }
+function stilSec(el) { const ac = !el.classList.contains('sec'); document.querySelectorAll('#stiller .et').forEach(x => x.classList.remove('sec')); if (ac) { el.classList.add('sec'); $('stil').value = el.dataset.s; } else $('stil').value = ''; }
+function renkSec(el) { document.querySelectorAll('#tRenk .et').forEach(x => x.classList.remove('sec')); el.classList.add('sec'); tarifYap(); }
+function tarifYap() {
+  const c = $('tC').value, y = $('tY').value.replace('his/her', c === 'man' ? 'his' : 'her'), r = (document.querySelector('#tRenk .sec') || {}).dataset?.r || '';
+  $('tTarif').value = 'A Turkish ' + c + ' ' + y + ', ' + r + ', clear Turkish pronunciation, expressive, not monotone';
+}
+['tC', 'tY'].forEach(i => $(i).onchange = tarifYap); tarifYap();
+for (const [i, f] of [['hiz', v => (+v).toFixed(2) + '×'], ['ara', v => (+v).toFixed(2) + ' sn'], ['cfg', v => (+v).toFixed(1)], ['adim', v => v]])
+  $(i).oninput = () => { $(i + 'D').textContent = f($(i).value); tahmin(); };
+$('metin').oninput = tahmin;
+function tahmin() {
+  const t = $('metin').value.replace(/\[[^\]]*\]/g, '').trim(), n = t.length, sn = n / 14 / (+$('hiz').value);
+  $('sayac').textContent = n ? n + ' karakter · ≈ ' + Math.max(1, Math.round(sn)) + ' sn ses' : '';
+  $('tahmin').textContent = n ? 'Tahmini hazır olma: ' + Math.round(4 + sn * 7.5 * (+$('adim').value / 10) / 60) + ' dk' : '';
+}
+function sesSec(id) {
+  SECILI = id; const s = KUT.find(x => x.id === id);
+  if (s && s.hiz) { $('hiz').value = s.hiz; $('hiz').oninput(); }
+  sesCiz();
+}
+function sesCiz() {
+  if (!KUT.length) { $('sesler').innerHTML = '<span class="ince">Kütüphane boş.</span>'; return; }
+  if (!SECILI || !KUT.find(x => x.id === SECILI)) SECILI = KUT[0].id;
+  $('sesler').innerHTML = KUT.map(s => '<div class="ses' + (s.id === SECILI ? ' sec' : '') + '" onclick="sesSec(\'' + esc(s.id) + '\')">'
+    + (s.ref ? '<button class="oy" title="Örneği dinle" onclick="event.stopPropagation();ornek(\'' + esc(s.id) + '\',this)">▶</button>' : '')
+    + '<b>' + (s.tur === 'klon' ? '🧬 ' : '') + esc(s.ad) + '</b><small>' + esc(s.aciklama || (s.tur === 'tasarim' ? (s.ref ? 'tasarım sesi' : 'ilk işte örnek üretilecek') : 'klon')) + '</small></div>').join('');
+}
+let CALAN = null;
+async function ornek(id, btn) {
+  try {
+    if (CALAN) { CALAN.pause(); if (CALAN._id === id) { CALAN = null; btn.textContent = '▶'; return; } }
+    document.querySelectorAll('.ses .oy').forEach(b => b.textContent = '▶');
+    btn.textContent = '…'; const a = new Audio(await sesBlob('/ornek/' + encodeURIComponent(id))); a._id = id; CALAN = a;
+    a.onended = () => { btn.textContent = '▶'; CALAN = null; }; await a.play(); btn.textContent = '⏸';
+  } catch (e) { btn.textContent = '▶'; mesaj('Örnek açılamadı: ' + e.message); }
+}
+async function gonder() {
+  const metin = $('metin').value.trim();
+  if (!metin) return mesaj('Metin yaz');
+  if (!SECILI) return mesaj('Ses seç');
+  $('gonder').disabled = true;
+  try {
+    const j = await api('/is', { ad: $('ad').value.trim(), metin, ses: SECILI, hiz: +$('hiz').value, ara: +$('ara').value, stil: $('stil').value.trim(), cfg: +$('cfg').value, adim: +$('adim').value, oto_ton: $('otoTon').checked });
+    mesaj('Sıraya alındı ✓ Hazır olunca İşler listesinde çıkar', 5000); await yukle();
+  } catch (e) { mesaj('Gönderilemedi: ' + e.message, 6000); }
+  $('gonder').disabled = false;
+}
+
+// ---- işler ----
+const RZ = { 'hazır': ['hazir', '✓ Hazır'], 'sırada': ['sira', '⏳ Sırada'], 'işleniyor': ['isl', '⚙️ Üretiliyor'], 'hata': ['hata', '⚠ Hata'] };
+function zaman(t) { if (!t) return ''; const d = new Date(t * 1000); return d.toLocaleDateString('tr-TR', { day: '2-digit', month: '2-digit' }) + ' ' + d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }); }
+function isCiz() {
+  const ad = id => (KUT.find(x => x.id === id) || {}).ad || id;
+  $('isler').innerHTML = ISLER.length ? ISLER.map(i => {
+    const [c, t] = RZ[i.durum] || ['sira', i.durum];
+    return '<div class="is"><div class="ust"><b title="' + esc(i.ad) + '">' + esc(i.ad) + '</b><span class="rz ' + c + '">' + t + '</span></div>'
+      + '<div class="ince">' + esc(ad(i.ses)) + ' · ' + (+i.hiz || 1).toFixed(2) + '× · ' + zaman(i.zaman) + (i.sure ? ' · ' + i.sure + ' sn ses' : '') + (i.uretim_sn ? ' · ' + Math.round(i.uretim_sn / 60) + ' dk üretim' : '') + '</div>'
+      + (i.hata ? '<div class="ince" style="color:var(--k)">' + esc(i.hata) + '</div>' : '')
+      + (i.mp3 ? '<div class="satir"><button class="btn ik kc" style="flex:0" onclick="dinle(\'' + esc(i.kod) + '\',this)">▶ Dinle</button><button class="btn ik kc" style="flex:0" onclick="indir(\'' + esc(i.kod) + '\')">⬇ İndir</button><button class="btn ik kc" style="flex:0" onclick="tekrar(\'' + esc(i.kod) + '\')">↺ Ayarla ve tekrar</button></div><div id="o_' + esc(i.kod) + '"></div>'
+        : (i.durum === 'hata' ? '<div><button class="btn ik kc" onclick="tekrar(\'' + esc(i.kod) + '\')">↺ Tekrar dene</button></div>' : ''))
+      + '</div>';
+  }).join('') : 'Henüz iş yok.';
+}
+async function dinle(kod) {
+  try { const u = await sesBlob('/dosya/' + kod + '.mp3'); $('o_' + kod).innerHTML = '<audio controls autoplay src="' + u + '"></audio>'; }
+  catch (e) { mesaj('Açılamadı: ' + e.message); }
+}
+async function indir(kod) {
+  try { const u = await sesBlob('/dosya/' + kod + '.mp3'), a = document.createElement('a'); a.href = u; a.download = kod + '.mp3'; a.click(); }
+  catch (e) { mesaj('İndirilemedi: ' + e.message); }
+}
+async function tekrar(kod) {
+  try {
+    const i = (await api('/is/' + kod)).is;
+    if (i.metin) $('metin').value = i.metin; else mesaj('Metin sunucuda saklanıyor; ayarlar yüklendi, metni kontrol et');
+    $('ad').value = i.ad || ''; if (KUT.find(x => x.id === i.ses)) { SECILI = i.ses; sesCiz(); }
+    for (const k of ['hiz', 'ara', 'cfg', 'adim']) if (i[k] != null) { $(k).value = i[k]; $(k).oninput(); }
+    $('stil').value = i.stil || ''; $('otoTon').checked = i.oto_ton !== false; tahmin();
+    window.scrollTo({ top: 0, behavior: 'smooth' }); mesaj('Ayarlar forma yüklendi; değiştirip yeniden seslendir');
+  } catch (e) { mesaj('Yüklenemedi: ' + e.message); }
+}
+async function yukle() {
+  try {
+    const d = await api('/durum');
+    KUT = d.kutuphane || []; ISLER = d.isler || []; sesCiz(); isCiz(); kutYonet();
+    const isl = ISLER.filter(i => i.durum === 'işleniyor').length;
+    $('durumRozet').innerHTML = d.calisiyor || isl ? '⚙️ Üretim çalışıyor' + (d.sirada ? ' · ' + d.sirada + ' sırada' : '') : (d.sirada ? '⏳ ' + d.sirada + ' iş sırada · birazdan başlar' : '🟢 Hazır');
+    $('isOzet').textContent = ISLER.length ? ISLER.filter(i => i.durum === 'hazır').length + ' hazır' : '';
+  } catch (e) { $('durumRozet').textContent = 'Sunucuya ulaşılamadı: ' + e.message; }
+}
+
+// ---- kütüphane ----
+function sekme(n) { for (const i of [1, 2, 3]) { $('p' + i).style.display = i === n && $('p' + i).style.display === 'none' ? 'block' : 'none'; } }
+function kutYonet() {
+  $('kutYonet').innerHTML = KUT.map(s => '<div class="is"><div class="ust"><b>' + (s.tur === 'klon' ? '🧬 ' : '🎨 ') + esc(s.ad) + '</b><button class="btn ik kc" style="flex:0" onclick="sil(\'' + esc(s.id) + '\',\'' + esc(s.ad) + '\')">Kaldır</button></div><div class="ince">' + esc(s.tarif || s.aciklama || '') + '</div></div>').join('') || 'Kütüphane boş.';
+}
+async function sil(id, ad) {
+  if (!confirm('"' + ad + '" kütüphaneden kaldırılsın mı? (Dosyası arşive alınır, geri getirilebilir.)')) return;
+  try { await api('/kutuphane/sil', { id }); mesaj('Kaldırıldı'); yukle(); } catch (e) { mesaj('Kaldırılamadı: ' + e.message); }
+}
+async function kayit() {
+  if (KAYIT) { KAYIT.stop(); return; }
+  try {
+    const akis = await navigator.mediaDevices.getUserMedia({ audio: true }), parca = [];
+    KAYIT = new MediaRecorder(akis); KAYIT.ondataavailable = e => parca.push(e.data);
+    KAYIT.onstop = () => {
+      akis.getTracks().forEach(t => t.stop()); KAYIT_BLOB = new Blob(parca, { type: KAYIT.mimeType || 'audio/webm' }); KAYIT = null;
+      $('kayitBtn').innerHTML = '⏺ Kaydet'; $('kOnizle').innerHTML = '<audio controls src="' + URL.createObjectURL(KAYIT_BLOB) + '"></audio>'; $('kDosya').value = '';
+    };
+    KAYIT.start(); $('kayitBtn').innerHTML = '<span class="kayit"></span> Durdur';
+    setTimeout(() => KAYIT && KAYIT.stop(), 25000);
+  } catch (e) { mesaj('Mikrofon açılamadı: ' + e.message); }
+}
+$('kDosya').onchange = () => { KAYIT_BLOB = null; const f = $('kDosya').files[0]; $('kOnizle').innerHTML = f ? '<audio controls src="' + URL.createObjectURL(f) + '"></audio>' : ''; };
+const b64 = blob => new Promise((ok, red) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = red; r.readAsDataURL(blob); });
+async function klonEkle() {
+  const ad = $('kAd').value.trim(), f = $('kDosya').files[0], blob = f || KAYIT_BLOB;
+  if (!ad) return mesaj('Ses adı yaz'); if (!blob) return mesaj('Ses dosyası seç ya da kaydet'); if (!$('kOnay').checked) return mesaj('İzin onayını işaretle');
+  if (blob.size > 9 * 1024 * 1024) return mesaj('Dosya 9 MB\'tan küçük olmalı');
+  const uz = f ? (f.name.split('.').pop() || 'wav').toLowerCase() : ((blob.type.match(/ogg|webm|mp4/) || ['webm'])[0].replace('mp4', 'm4a'));
+  try {
+    await api('/kutuphane', { tur: 'klon', ad, onay: true, uzanti: uz, dosya_b64: await b64(blob), ref_metin: $('kMetin').value.trim(), aciklama: 'klon ses' });
+    mesaj('Klon ses kütüphaneye eklendi ✓'); ['kAd', 'kMetin'].forEach(i => $(i).value = ''); $('kDosya').value = ''; $('kOnizle').innerHTML = ''; $('kOnay').checked = false; KAYIT_BLOB = null; yukle();
+  } catch (e) { mesaj('Eklenemedi: ' + e.message, 6000); }
+}
+async function tasarimEkle() {
+  const ad = $('tAd').value.trim(), tarif = $('tTarif').value.trim();
+  if (!ad || !tarif) return mesaj('Ad ve tarif gerekli');
+  try { await api('/kutuphane', { tur: 'tasarim', ad, tarif, aciklama: 'tasarım: ' + $('tC').selectedOptions[0].text + ', ' + $('tY').selectedOptions[0].text });
+    mesaj('Ses oluşturuldu ✓ İlk seslendirmede örneği kaydedilecek'); $('tAd').value = ''; yukle(); }
+  catch (e) { mesaj('Eklenemedi: ' + e.message, 6000); }
+}
+yukle(); tahmin(); setInterval(() => { if (!document.hidden) yukle(); }, 20000);
+</script>
+</body></html>

@@ -243,6 +243,9 @@ _kasa.bagla(roller)
 import davalar as _davalar   # UYAP dava evrakları (yalnız yönetici, şifreli)
 app.include_router(_davalar.router)
 _davalar.bagla(roller)
+import ses as _ses   # Ses Üretim Atölyesi (Özel Alan · VoxCPM2)
+app.include_router(_ses.router)
+_ses.bagla(roller)
 
 # ---- Müşteri Monitoring (AEMonitoring'den ayrı veri: /musteri, aesun-musteri kapsayıcısı yazar) ----
 MUSTERI = Path(os.environ.get("MUSTERI_VERI", "/musteri"))

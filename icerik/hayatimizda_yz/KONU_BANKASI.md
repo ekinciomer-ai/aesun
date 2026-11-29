@@ -18,17 +18,17 @@ Durum: [ ] sırada · [x] KOD teslim · [-] atlandı (neden)
 - [-] 11 · Evde · Duman ve kötü havayı algılayınca öten hava kalitesi alarmı, MQ-135 (C: tiktok.com/@corecortex_uk/video/7711341302213889302) · ATLANDI 28.11: C kaynağı TikTok bu ortamda okunamıyor (05, 08 gibi)
 - [x] KZ_HAYAT_07_ISYERI · İş yerinde · Kayıp telefon: Bul özelliği şirket ayarıyla kapalı, 30 dk arama, yapay zekâ ~1 dakikada Bluetooth sinyal ölçer yazdı, masanın yanında bulundu (A: x.com/un1c0rnioz/status/2084686552299634805 + Business Today 06.08.2026)
 - [x] KZ_HAYAT_08_INTERNET · Evde · Yavaş internet: 4,54 → 799 Mbps; yapay zekâ bağlantı hızının 10 Mbps olduğunu yakaladı, sorun eski kablo (A: reddit.com/r/ClaudeAI/comments/1uwtn3m + Wccftech 16.07.2026; modem fotoğraflı/çok adımlı sürümün bireysel YZ kaynağı bulunamadı, kablo örneği kullanıldı)
-- [ ] 14 · Evde · Alevi bulup radar ekranında gösteren yangın dedektörü (C: tiktok.com/@corecortex_uk/video/7710863022025198870)
-- [ ] 15 · Çocuğumuzla · Dili bilmediği oyunu 4 yaşındaki oğlu için ücretsiz yerel ses modelleriyle yeniden seslendirdi (A)
-- [ ] 16 · Gökyüzünde · NASA'nın 7 yıllık açık verisinde 1000+ küçük programla gezegen adayı; 74 analizle kendi bulgusunu çürütmeye çalıştı (A)
-- [ ] 17 · Banyoda · El yaklaşınca su veren, çekilince kapanan musluk: su tasarrufu (C: tiktok.com/@corecortex_uk/video/7630897495484239127)
-- [ ] 18 · Masamızda · Oyuncak trafik lambası → yapay zekâ durum ışığı (kırmızı çalışıyor, sarı soru soruyor, yeşil bitti) + 3D baskı kapak (A)
-- [ ] 19 · Evde · Yedek telefon + dron kumandası → bahçede devriye gezen ev bekçisi, buluta bağlı değil (A)
-- [ ] 20 · Telefonumuzda · Telefondan 4 ev cihazını açıp kapatan röle panosu (C: tiktok.com/@corecortex_uk/video/7706558671798455574)
-- [ ] 21 · Ailede · Dedesinin doğum kaydından 5 kuşak soy ağacı; Türkiye'de e-Devlet alt-üst soy + arşiv belgeleriyle nasıl uzatılır (A)
-- [ ] 22 · Evde · 2012'den kalma eski tablet → akıllı ev duvar paneli (planlı eskitmeye karşı) (A)
-- [ ] 23 · Dükkânda · Telefonda parmakla çizilen harfi LED panoya gönderen tabela (C: tiktok.com/@corecortex_uk/video/7711549360407940374)
-- [ ] 24 · Masamızda · Ucuz fiş yazıcısı → her sabah kâğıt gazete, telefonda kaydırma yok (A)
+- [-] 14 · Evde · Alevi bulup radar ekranında gösteren yangın dedektörü (C: tiktok.com/@corecortex_uk/video/7710863022025198870) · ATLANDI 29.11: C kaynağı TikTok bu ortamda okunamıyor
+- [-] 15 · Çocuğumuzla · Dili bilmediği oyunu 4 yaşındaki oğlu için ücretsiz yerel ses modelleriyle yeniden seslendirdi (A) · ATLANDI 29.11: orijinal X paylaşımı (x.com/KooKiz/status/2099413431199690796) bu ortamda okunamadı, ikincil kaynak yok
+- [x] KZ_HAYAT_09_GEZEGEN · Gökyüzünde · NASA'nın 7 yıllık açık verisinde 1000+ küçük programla gezegen adayı; 74 analizle kendi bulgusunu çürütmeye çalıştı (A) — TESS verisi, ~116 ışık yılı, 3,18 gün, 1000+ program, 74 test, ~1,4 Dünya ADAYI; kasım TESS gözleminin sonucu bekleniyor (x.com/p_rabtsevich/status/2107803696058822742 + Reddit r/ClaudeAI + Gizmodo)
+- [-] 17 · Banyoda · El yaklaşınca su veren, çekilince kapanan musluk: su tasarrufu (C: tiktok.com/@corecortex_uk/video/7630897495484239127) · ATLANDI 29.11: C kaynağı TikTok okunamıyor
+- [-] 18 · Masamızda · Oyuncak trafik lambası → yapay zekâ durum ışığı (kırmızı çalışıyor, sarı soru soruyor, yeşil bitti) + 3D baskı kapak (A) · ATLANDI 29.11: oyuncak lambalı orijinal bulunamadı; benzerleri (BroGlow, vibecoding-signal-light) oyuncak değil, renk anlamları farklı
+- [-] 19 · Evde · Yedek telefon + dron kumandası → bahçede devriye gezen ev bekçisi, buluta bağlı değil (A) · ATLANDI 29.11: orijinal bireysel paylaşım bulunamadı
+- [-] 20 · Telefonumuzda · Telefondan 4 ev cihazını açıp kapatan röle panosu (C: tiktok.com/@corecortex_uk/video/7706558671798455574) · ATLANDI 29.11: C kaynağı TikTok okunamıyor
+- [ ] 21 · Ailede · Dedesinin doğum kaydından 5 kuşak soy ağacı; Türkiye'de e-Devlet alt-üst soy + arşiv belgeleriyle nasıl uzatılır (A) · 29.11 kısa aramada orijinal bulunamadı, sonraki turda tekrar ara
+- [-] 22 · Evde · 2012'den kalma eski tablet → akıllı ev duvar paneli (planlı eskitmeye karşı) (A) · ATLANDI 29.11: bulunan proje (HaRetroPanel, Home Assistant forumu) yapay zekâ kullanımını belirtmiyor
+- [-] 23 · Dükkânda · Telefonda parmakla çizilen harfi LED panoya gönderen tabela (C: tiktok.com/@corecortex_uk/video/7711549360407940374) · ATLANDI 29.11: C kaynağı TikTok okunamıyor
+- [x] KZ_HAYAT_10_GAZETE · Masamızda · Ucuz fiş yazıcısı → her sabah kâğıt gazete, telefonda kaydırma yok (A) — tek sayfalık sabah çıktısı, kodu Claude Code yazdı, "kâğıtta sonsuz kaydırma olmaz" (cruftbox.com/2026/05/18/firstlight-you-cant-doomscroll-a-piece-of-paper + github.com/cruftbox/firstlight; fiş yazıcısı değil ağ yazıcısı)
 - [ ] 25 · Arabada · Babasının arabasına ucuz arıza okuyucu → hız ve motor verisini canlı gösteren panel (A)
 - [ ] 26 · Masamızda · Kendi masaüstü yapay zekâ asistanını kuran genç (C: tiktok.com/@corecortex_uk/video/7711723950279019798)
 - [ ] 27 · Arabada · Ucuz yan sanayi multimedya ekranında gizli ses kaydedici + konum servisi + uzaktan giriş kapısı bulundu (A) — marka gösterilmez

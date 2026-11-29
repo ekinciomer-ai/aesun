@@ -10,6 +10,12 @@ URL = "https://api.github.com/repos/ekinciomer-ai/epias-ptf/contents/ozel/tesis.
 
 
 def _belirtec():
+    try:   # kasa üzerinden gelen güncel anahtar (nabız da bunu kullanır); osos.env'deki eski olabilir
+        t = (json.loads((Path.home() / ".aesun" / "gh_anahtar.json").read_text()).get("t") or "").strip()
+        if t:
+            return t
+    except Exception:
+        pass
     for f in (Path.home() / ".aesun/osos.env",):
         if f.exists():
             for s in f.read_text().splitlines():
@@ -18,10 +24,13 @@ def _belirtec():
     return os.environ.get("GITHUB_TOKEN", "")
 
 
+GEREKLI = ("tesisat", "osos_wiring", "inv", "key", "ad")
+
+
 def guncelle(belirtec=None, en_eski_sn=6 * 3600):
-    """Kopya yoksa ya da eskiyse indirir. Hata olursa eski kopya kalır; asla istisna fırlatmaz."""
+    """Kopya yoksa, eskiyse ya da gerekli bir alanı eksikse indirir. Hata olursa eski kopya kalır; asla istisna fırlatmaz."""
     try:
-        if YOL.exists() and time.time() - YOL.stat().st_mtime < en_eski_sn:
+        if YOL.exists() and time.time() - YOL.stat().st_mtime < en_eski_sn and all(oku().get(a) for a in GEREKLI):
             return True
         b = belirtec or _belirtec()
         if not b:
@@ -55,4 +64,4 @@ def durum():
         return {"var": False}
     v = oku()
     return {"var": bool(v.get("tesisat")), "yas_sa": round((time.time() - YOL.stat().st_mtime) / 3600, 1),
-            "tesis": len(v.get("tesisat") or {})}
+            "tesis": len(v.get("tesisat") or {}), "eksik": [a for a in GEREKLI if not v.get(a)]}

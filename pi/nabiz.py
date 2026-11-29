@@ -187,7 +187,7 @@ def ozel_ayar_durum(token):
     try:
         sys.path.insert(0, str(KOK / "toplayicilar"))
         import ozel_ayar
-        ozel_ayar.guncelle(token)
+        ozel_ayar.guncelle(_yeni_gh_anahtar() or token)
         return ozel_ayar.durum()
     except Exception as e:
         return {"hata": str(e)[:120]}

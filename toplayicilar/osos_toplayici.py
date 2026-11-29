@@ -34,20 +34,15 @@ import sunucu  # noqa: E402  Aksaray Enerji sunucusu
 
 BASE = "https://osos.meramedas.com.tr"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0 Safari/537.36"
-# tesisat, kısa ad, OSOS wiringId (None = sayfadan bulunur), çarpan, 2026_osos_endeks.json anahtarı.
-# Tesisat numaraları, sayaç kimlikleri ve müşteri anahtarları açık depoda tutulmaz: gizli ayardan (ozel_ayar) okunur.
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import ozel_ayar  # noqa: E402
-ozel_ayar.guncelle()
-_OZ = ozel_ayar.oku()
-if not _OZ.get("osos_wiring"):            # yeni alan henüz önbellekte yoksa hemen tazele
-    ozel_ayar.guncelle(en_eski_sn=0); _OZ = ozel_ayar.oku()
-_T, _W, _K = _OZ.get("tesisat") or {}, _OZ.get("osos_wiring") or {}, _OZ.get("key") or {}
-ABONE = [(_T[k], k, _W.get(k), c, a) for k, c, a in (
-    ("AE", 1575, "aksaray_enerji"), ("T1", 1890, "tekyildiz_1"), ("T2", 1890, "tekyildiz_2"),
-    ("Anka", 6300, _K.get("Anka")), ("YD", 1260, _K.get("YD")), ("A3", 3150, "aksaray_3")) if _T.get(k) and a]
-if not ABONE:
-    sys.exit("gizli tesis ayarı yok (~/.aesun/tesis.json): toplama yapılmadı")
+# tesisat, kısa ad, OSOS wiringId (None = sayfadan bulunur), çarpan, 2026_osos_endeks.json anahtarı
+ABONE = [
+    ("80010874", "AE", "29456", 1575, "aksaray_enerji"),
+    ("11116344", "T1", "138134", 1890, "tekyildiz_1"),
+    ("11116968", "T2", "203573", 1890, "tekyildiz_2"),
+    ("11111411", "Anka", "71195", 6300, "anka_mineral"),
+    ("11201655", "YD", "26904", 1260, "yilmaz_darilmaz"),
+    ("11200108", "A3", "11657", 3150, "aksaray_3"),
+]
 GH_DOSYA = "https://api.github.com/repos/ekinciomer-ai/epias-ptf/contents/2026_osos_endeks.json"
 KOLON = ["ProfileDateTime", "ActiveEndex", "ActiveEndexDiff", "ActiveEndexOut", "ActiveEndexOutDiff", "ActiveEnergy",
          "InstantActiveDemand", "InstantActiveDemandOut", "InstantReactiveDemand", "InstantReactiveDemandOut",

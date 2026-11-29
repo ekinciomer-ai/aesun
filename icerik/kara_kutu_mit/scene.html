@@ -3688,6 +3688,165 @@ window.renderMitSd4=function(t){const sc=S[12];const lt=ltSd4(t);const st=sc.upd
  if(t>=TSd4.slow&&t<TSd4.karar&&d<-.05){tg+=tag3(st.doc,.35,'DAVA DÜŞER Mİ?','#ffd60a','#111')}
  tags.innerHTML=tg;return true};
 
+const TSd1=await (await fetch('tl/mitSd1_tl.json?'+Date.now())).json();
+function ltSd1(t){const M=TSd1.map;if(t<TSd1.kaza)return 0.5+t*.2;if(t<TSd1.poll){for(let i=0;i<M.length-1;i++){if(t<=M[i+1][0])return lerp(M[i][1],M[i+1][1],(t-M[i][0])/(M[i+1][0]-M[i][0]))}return M[M.length-1][1]}
+ const lf=M[M.length-1][1];if(t<TSd1.rew)return lf;if(t<TSd1.rew+TSd1.rewDur)return lerp(lf,TSd1.rwTo,sm((t-TSd1.rew)/TSd1.rewDur));if(t<TSd1.slow)return TSd1.rwTo;if(t<TSd1.karar)return TSd1.rwTo+(t-TSd1.slow)*TSd1.slowRate;const l2=TSd1.rwTo+(TSd1.karar-TSd1.slow)*TSd1.slowRate;return l2+(t-TSd1.karar)*.15}
+function pbarSd1(t){const st=[['İDDİA',0],['KAZA',TSd1.kaza],['OYLA',TSd1.poll],['KARAR',TSd1.karar],['DERS',TSd1.ders]];let cur=0;st.forEach((s,i)=>{if(t>=s[1])cur=i});
+ return `<div style="position:absolute;left:5%;right:5%;top:10.2%;display:flex;gap:2%">`+st.map((s,i)=>{const nx=st[i+1]?st[i+1][1]:TSd1.end;const f=i<cur?100:i===cur?Math.min(1,(t-s[1])/(nx-s[1]))*100:0;return `<div style="flex:1;text-align:center;font-size:calc(var(--W)*0.024);font-weight:800;letter-spacing:.06em;opacity:${i<=cur?1:.45}"><div style="height:5px;border-radius:3px;margin-bottom:4px;background:linear-gradient(90deg,#ff7a00 ${f}%,rgba(255,255,255,.25) 0)"></div>${s[0]}</div>`}).join('')+`</div>`}
+function hookSd1(t){const e=TSd1.kaza;if(t>e)return '';const o=1-sm((t-e+.4)/.4);const s1=fadeIn(t,.2,.3),s2=fadeIn(t,3.4,.3);const st=clamp((t-4.4)/.25,0,1);
+ return `<div style="position:absolute;left:6%;right:6%;top:22%;opacity:${o};text-align:center;font-family:'Anton';line-height:1.05">
+ <div style="display:inline-block;background:#ff7a00;color:#111;padding:.1em .5em;font-size:calc(var(--W)*0.045);letter-spacing:.1em;opacity:${s1}">SİBER DOLANDIRICILIK #1</div>
+ <div style="font-size:calc(var(--W)*0.09);margin-top:.3em;opacity:${s1};transform:scale(${lerp(1.15,1,sm((t-.2)/.4))});text-shadow:0 4px 20px #000">“HESABIMI<br>KİRALADIM<br><span style="color:#ffb15c;font-size:1.25em">BANA BİR ŞEY</span><br>OLMAZ”</div>
+ <div style="font-size:calc(var(--W)*0.06);margin-top:.5em;opacity:${s2};text-shadow:0 4px 20px #000;font-family:'Fira Sans';font-weight:900">Peki mahkeme<br><span style="color:#ff453a">ne dedi?</span></div>
+ <div style="display:inline-block;margin-top:.4em;border:5px solid #ffd60a;color:#ffd60a;padding:.05em .4em;font-size:calc(var(--W)*0.09);border-radius:10px;opacity:${st};transform:rotate(-8deg) scale(${lerp(2.2,1,sm(st))})">GERÇEK DAVA</div></div>`}
+function pollSd1(t){const a=TSd1.poll,e=TSd1.rew;if(t<a||t>e)return '';const o=fadeIn(t,a,.3)*(1-sm((t-e+.35)/.35));
+ const opts=[['A', 'Hayır, dolandıran o değil'], ['B', 'Evet, hapis cezası'], ['C', 'Sadece para cezası']];
+ const cd=TSd1.cd0,left=Math.max(0,Math.ceil(3-(t-cd)));const prog=clamp((t-cd)/3,0,1);const R=34,C=2*Math.PI*R;
+ let h=`<div id="card" style="top:20%;opacity:${o};text-align:left"><div class="hd" style="font-size:calc(var(--W)*0.066)">CEZA ALDI MI?</div>`;
+ opts.forEach(([k,txt],i)=>{const oi=fadeIn(t,a+.5+i*.45,.3);const pulse=t>cd?1+.04*Math.sin(t*9+i):1;h+=`<div style="display:flex;align-items:center;gap:4%;margin:.45em 0;padding:.45em .6em;border-radius:12px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);opacity:${oi};transform:translateX(${(1-oi)*40}px) scale(${pulse});font-size:calc(var(--W)*0.047);font-weight:800"><span style="flex:none;width:1.6em;height:1.6em;border-radius:50%;background:#ff7a00;color:#111;display:flex;align-items:center;justify-content:center;font-family:'Anton'">${k}</span>${txt}</div>`});
+ h+=`<div style="display:flex;align-items:center;justify-content:space-between;margin-top:.6em;opacity:${fadeIn(t,cd-.2)}"><div style="font-size:calc(var(--W)*0.045);font-weight:800;color:#ffd60a">💬 Harfini yoruma yaz!</div>
+ <svg width="${W*0.17}" height="${W*0.17}" viewBox="0 0 80 80"><circle cx="40" cy="40" r="${R}" fill="rgba(0,0,0,.5)" stroke="rgba(255,255,255,.2)" stroke-width="7"/><circle cx="40" cy="40" r="${R}" fill="none" stroke="#ff7a00" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*prog}" transform="rotate(-90 40 40)"/><text x="40" y="51" text-anchor="middle" font-family="Anton" font-size="32" fill="#fff">${left}</text></svg></div></div>`;return h}
+function rewSd1(t){const a=TSd1.rew,e=a+TSd1.rewDur;if(t<a||t>e+.2)return '';const o=1-sm((t-e)/.2);
+ return `<div style="position:absolute;inset:0;opacity:${o};background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 2px,transparent 2px 5px)"></div><div style="position:absolute;left:6%;top:24%;font-family:'Anton';font-size:calc(var(--W)*0.11);color:#fff;text-shadow:3px 0 #ff2d55,-3px 0 #0af;opacity:${o*(Math.floor(t*6)%2?1:.75)}">◀◀ GERİ SAR</div>`}
+function verdictSd1(t){const a=TSd1.karar,e=TSd1.ders;if(t<a||t>e)return '';const o=fadeIn(t,a)*(1-sm((t-e+.4)/.4));
+ let h=`<div id="card" style="top:18%;opacity:${o}"><div class="hd">MAHKEMENİN GEREKÇESİ</div>`;
+ TSd1.reasons.forEach(([b,txt])=>{if(t<b)return;const u=fadeIn(t,b);h+=`<div style="display:flex;gap:3%;align-items:center;font-size:calc(var(--W)*0.04);font-weight:700;padding:.25em 0;opacity:${u};transform:translateX(${(1-u)*30}px)"><span style="color:#34c759;font-weight:900">✓</span>${txt}</div>`});
+ if(t>=TSd1.hukum){const u=fadeIn(t,TSd1.hukum);h+=`<div style="display:flex;justify-content:space-between;align-items:center;margin-top:.5em;opacity:${u};font-size:calc(var(--W)*0.042);font-weight:900"><span>SONUÇ: 6 YILDAN FAZLA HAPİS</span><span style="background:#34c759;color:#111;border-radius:6px;padding:.05em .45em;font-size:.8em">Doğru şık: B</span></div>`}
+ return h+'</div>'+(t>=TSd1.onay?stampH(t,TSd1.onay,'YARGITAY<br>ONADI','#34c759',e).replace('class="stamp" style="','class="stamp" style="top:69.5%;right:auto;left:18%;font-size:calc(var(--W)*0.06);'):'')}
+function dersSd1(t){const a=TSd1.ders;if(t<a)return '';const o=fadeIn(t,a);const n=fadeIn(t,TSd1.next);
+ return `<div id="card" style="top:20%;opacity:${o}"><div class="hd">İDDİA ÇÖKTÜ</div><div style="font-size:calc(var(--W)*0.047);font-weight:700;line-height:1.3">Hesap kiralamak <b style="color:#ffb15c">ortaklıktır.</b></div><div style="margin-top:.8em;padding:.6em .7em;border-radius:10px;background:rgba(52,199,89,.15);border:1px solid #34c759;opacity:${n};font-size:calc(var(--W)*0.042);font-weight:800">💸 Komisyon teklifine<br><b style="color:#34c759">kanma.</b></div></div>`}
+function capSd1(t){for(const [a,b,txt] of TSd1.caps){if(t>=a&&t<b){const o=fadeIn(t,a,.15)*(1-sm((t-b+.15)/.15));return `<div id="cap" style="opacity:${o};bottom:7%">${txt}</div>`}}return ''}
+
+
+let LAMPSSd1=null,ARRSd1=null;
+window.renderMitSd1=function(t){const sc=S[12];const lt=ltSd1(t);const st=sc.upd(lt);
+ if(false){LAMPSSd1=[];ARRSd1=[];sc.s.traverse(o=>{if(o.isMesh&&o.material&&o.material.emissive&&o.geometry&&o.geometry.type==='CircleGeometry')LAMPSSd1.push(o.material);if(o.isMesh&&o.material&&o.material.isMeshBasicMaterial&&o.geometry&&o.geometry.type==='PlaneGeometry'&&o.material.transparent&&(o.material.color.getHex()===0xff3b30||o.material.color.getHex()===0x34c759))ARRSd1.push(o.material)})}
+ 
+ let P,L,f=46;
+ if(t<TSd1.kaza){if(!window.__dSd1){S[12].setSet('restoran','giris','isci');S[12].setDoc("ANLAŞMA",["Banka hesabı", "kullanım karşılığı", "komisyon ödenecek.", "İmza: ............"],'');window.__dSd1=1}const c=CAMSHOT('genis',sm(t/TSd1.kaza),st);P=c[0];L=c[1];f=c[2];}
+ else{if(!window.__dSd1){S[12].setSet('restoran','giris','isci');S[12].setDoc("ANLAŞMA",["Banka hesabı", "kullanım karşılığı", "komisyon ödenecek.", "İmza: ............"],'');window.__dSd1=1}const c=CAMSEQ(t,TSd1,st,[["genis", "kaza"], ["yan_sol", "kaza", 2.5], ["omuz_patron", "_imp", -1.6], ["tepe", "rew"], ["yorunge", "slow"], ["yan", "karar"], ["genis", "ders"]]);P=c[0];L=c[1];f=c[2];if(t>=TSd1.karar){}}
+ camera.position.copy(P);camera.fov=f;camera.updateProjectionMatrix();camera.lookAt(L);renderer.toneMappingExposure=1.0;renderer.render(sc.s,camera);
+ let dim=0;if(t>=TSd1.poll&&t<TSd1.rew)dim=.45*fadeIn(t,TSd1.poll,.4);if(t>=TSd1.karar)dim=.3;
+ let blk=1-sm(t/.3);const d=st.dt;if(t<TSd1.poll&&d>=0){blk=Math.max(blk,d<.5?1:1-sm((d-.5)/.4))}
+ if(t>=TSd1.slow&&t<TSd1.karar&&d>=0)blk=Math.max(blk,1);
+ flash.style.background='#000';flash.style.opacity=Math.max(dim,blk);
+ let h=`<div id="brand"><div class="dot"></div><div>KARA KUTU<small>SİBER DOLANDIRICILIK · CEZA HUKUKU</small></div></div>`+pbarSd1(t)+hookSd1(t)+pollSd1(t)+rewSd1(t)+verdictSd1(t)+dersSd1(t)+capSd1(t);
+ if(t>=TSd1.kaza&&t<TSd1.poll)h+=`<div style="position:absolute;right:6%;top:15%;font-weight:900;font-size:calc(var(--W)*0.03);background:rgba(0,0,0,.6);border:1px solid #fff;padding:.2em .6em;border-radius:6px">TEMSİLİ CANLANDIRMA</div>`;
+ if(t>=TSd1.poll&&t<TSd1.rew)h+=`<div style="position:absolute;right:6%;top:15%;font-weight:900;font-size:calc(var(--W)*0.036);background:rgba(255,255,255,.9);color:#111;padding:.2em .6em;border-radius:6px">❚❚ DURDURULDU</div>`;
+ if(t>=TSd1.slow&&t<TSd1.karar)h+=`<div style="position:absolute;right:6%;top:15%;opacity:${fadeIn(t,TSd1.slow)};font-weight:900;font-size:calc(var(--W)*0.036);background:#ff2d55;padding:.2em .6em;border-radius:6px">● YAVAŞ ÇEKİM</div>`;
+ if(t>=TSd1.slow&&t<TSd1.karar){TSd1.clues.forEach(([b,txt],i)=>{if(t<b)return;h+=`<div style="position:absolute;left:6%;right:6%;top:${22+i*6.2}%;opacity:${fadeIn(t,b)};transform:translateX(${(1-fadeIn(t,b))*-30}px);background:rgba(12,12,14,.85);border-left:5px solid #ffd60a;border-radius:8px;padding:.35em .6em;font-weight:800;font-size:calc(var(--W)*0.04)">🔎 ${txt}</div>`})}
+ if(t<TSd1.poll&&t>=TSd1._imp+.4){h+=`<div style="position:absolute;z-index:20;left:6%;right:6%;top:40%;text-align:center;font-family:'Anton';font-size:calc(var(--W)*0.085);opacity:${fadeIn(t,TSd1._imp+.4)};text-shadow:0 3px 14px #000">HESABA<br><span style="color:#ff453a">PARA DÜŞTÜ</span><br><span style="font-size:.55em">“kripto işi” denmişti</span></div>`}
+ h+=`<div class="src" style="bottom:2.6%">Kaynak: Yargıtay kararı · Kişi, kurum ve yer bilgisi verilmemiştir.</div>`;ui.innerHTML=h;
+ let tg='';if(t>=TSd1.kaza&&t<TSd1.poll&&d<-.05){tg+=tag3(st.wkr,2.0,'HESAP SAHİBİ','#ffd60a','#111');tg+=tag3(st.boss,2.0,'ARACI','#ff453a')}
+ if(t>=TSd1.slow&&t<TSd1.karar&&d<-.05){tg+=tag3(st.doc,.35,'ORTAK MI?','#ffd60a','#111')}
+ tags.innerHTML=tg;return true};
+
+const TSd2=await (await fetch('tl/mitSd2_tl.json?'+Date.now())).json();
+function ltSd2(t){const M=TSd2.map;if(t<TSd2.kaza)return 0.5+t*.2;if(t<TSd2.poll){for(let i=0;i<M.length-1;i++){if(t<=M[i+1][0])return lerp(M[i][1],M[i+1][1],(t-M[i][0])/(M[i+1][0]-M[i][0]))}return M[M.length-1][1]}
+ const lf=M[M.length-1][1];if(t<TSd2.rew)return lf;if(t<TSd2.rew+TSd2.rewDur)return lerp(lf,TSd2.rwTo,sm((t-TSd2.rew)/TSd2.rewDur));if(t<TSd2.slow)return TSd2.rwTo;if(t<TSd2.karar)return TSd2.rwTo+(t-TSd2.slow)*TSd2.slowRate;const l2=TSd2.rwTo+(TSd2.karar-TSd2.slow)*TSd2.slowRate;return l2+(t-TSd2.karar)*.15}
+function pbarSd2(t){const st=[['İDDİA',0],['KAZA',TSd2.kaza],['OYLA',TSd2.poll],['KARAR',TSd2.karar],['DERS',TSd2.ders]];let cur=0;st.forEach((s,i)=>{if(t>=s[1])cur=i});
+ return `<div style="position:absolute;left:5%;right:5%;top:10.2%;display:flex;gap:2%">`+st.map((s,i)=>{const nx=st[i+1]?st[i+1][1]:TSd2.end;const f=i<cur?100:i===cur?Math.min(1,(t-s[1])/(nx-s[1]))*100:0;return `<div style="flex:1;text-align:center;font-size:calc(var(--W)*0.024);font-weight:800;letter-spacing:.06em;opacity:${i<=cur?1:.45}"><div style="height:5px;border-radius:3px;margin-bottom:4px;background:linear-gradient(90deg,#ff7a00 ${f}%,rgba(255,255,255,.25) 0)"></div>${s[0]}</div>`}).join('')+`</div>`}
+function hookSd2(t){const e=TSd2.kaza;if(t>e)return '';const o=1-sm((t-e+.4)/.4);const s1=fadeIn(t,.2,.3),s2=fadeIn(t,3.4,.3);const st=clamp((t-4.4)/.25,0,1);
+ return `<div style="position:absolute;left:6%;right:6%;top:22%;opacity:${o};text-align:center;font-family:'Anton';line-height:1.05">
+ <div style="display:inline-block;background:#ff7a00;color:#111;padding:.1em .5em;font-size:calc(var(--W)*0.045);letter-spacing:.1em;opacity:${s1}">SİBER DOLANDIRICILIK #2</div>
+ <div style="font-size:calc(var(--W)*0.09);margin-top:.3em;opacity:${s1};transform:scale(${lerp(1.15,1,sm((t-.2)/.4))});text-shadow:0 4px 20px #000">“KÜÇÜK<br>KAPORA<br><span style="color:#ffb15c;font-size:1.25em">BASİT</span><br>SUÇ”</div>
+ <div style="font-size:calc(var(--W)*0.06);margin-top:.5em;opacity:${s2};text-shadow:0 4px 20px #000;font-family:'Fira Sans';font-weight:900">Peki mahkeme<br><span style="color:#ff453a">ne dedi?</span></div>
+ <div style="display:inline-block;margin-top:.4em;border:5px solid #ffd60a;color:#ffd60a;padding:.05em .4em;font-size:calc(var(--W)*0.09);border-radius:10px;opacity:${st};transform:rotate(-8deg) scale(${lerp(2.2,1,sm(st))})">GERÇEK DAVA</div></div>`}
+function pollSd2(t){const a=TSd2.poll,e=TSd2.rew;if(t<a||t>e)return '';const o=fadeIn(t,a,.3)*(1-sm((t-e+.35)/.35));
+ const opts=[['A', 'Basit, tutar küçük'], ['B', 'Nitelikli dolandırıcılık'], ['C', 'Suç yok, alacak davası']];
+ const cd=TSd2.cd0,left=Math.max(0,Math.ceil(3-(t-cd)));const prog=clamp((t-cd)/3,0,1);const R=34,C=2*Math.PI*R;
+ let h=`<div id="card" style="top:20%;opacity:${o};text-align:left"><div class="hd" style="font-size:calc(var(--W)*0.066)">BASİT Mİ, NİTELİKLİ Mİ?</div>`;
+ opts.forEach(([k,txt],i)=>{const oi=fadeIn(t,a+.5+i*.45,.3);const pulse=t>cd?1+.04*Math.sin(t*9+i):1;h+=`<div style="display:flex;align-items:center;gap:4%;margin:.45em 0;padding:.45em .6em;border-radius:12px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);opacity:${oi};transform:translateX(${(1-oi)*40}px) scale(${pulse});font-size:calc(var(--W)*0.047);font-weight:800"><span style="flex:none;width:1.6em;height:1.6em;border-radius:50%;background:#ff7a00;color:#111;display:flex;align-items:center;justify-content:center;font-family:'Anton'">${k}</span>${txt}</div>`});
+ h+=`<div style="display:flex;align-items:center;justify-content:space-between;margin-top:.6em;opacity:${fadeIn(t,cd-.2)}"><div style="font-size:calc(var(--W)*0.045);font-weight:800;color:#ffd60a">💬 Harfini yoruma yaz!</div>
+ <svg width="${W*0.17}" height="${W*0.17}" viewBox="0 0 80 80"><circle cx="40" cy="40" r="${R}" fill="rgba(0,0,0,.5)" stroke="rgba(255,255,255,.2)" stroke-width="7"/><circle cx="40" cy="40" r="${R}" fill="none" stroke="#ff7a00" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*prog}" transform="rotate(-90 40 40)"/><text x="40" y="51" text-anchor="middle" font-family="Anton" font-size="32" fill="#fff">${left}</text></svg></div></div>`;return h}
+function rewSd2(t){const a=TSd2.rew,e=a+TSd2.rewDur;if(t<a||t>e+.2)return '';const o=1-sm((t-e)/.2);
+ return `<div style="position:absolute;inset:0;opacity:${o};background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 2px,transparent 2px 5px)"></div><div style="position:absolute;left:6%;top:24%;font-family:'Anton';font-size:calc(var(--W)*0.11);color:#fff;text-shadow:3px 0 #ff2d55,-3px 0 #0af;opacity:${o*(Math.floor(t*6)%2?1:.75)}">◀◀ GERİ SAR</div>`}
+function verdictSd2(t){const a=TSd2.karar,e=TSd2.ders;if(t<a||t>e)return '';const o=fadeIn(t,a)*(1-sm((t-e+.4)/.4));
+ let h=`<div id="card" style="top:18%;opacity:${o}"><div class="hd">MAHKEMENİN GEREKÇESİ</div>`;
+ TSd2.reasons.forEach(([b,txt])=>{if(t<b)return;const u=fadeIn(t,b);h+=`<div style="display:flex;gap:3%;align-items:center;font-size:calc(var(--W)*0.04);font-weight:700;padding:.25em 0;opacity:${u};transform:translateX(${(1-u)*30}px)"><span style="color:#34c759;font-weight:900">✓</span>${txt}</div>`});
+ if(t>=TSd2.hukum){const u=fadeIn(t,TSd2.hukum);h+=`<div style="display:flex;justify-content:space-between;align-items:center;margin-top:.5em;opacity:${u};font-size:calc(var(--W)*0.042);font-weight:900"><span>SONUÇ: NİTELİKLİ DOLANDIRICILIK</span><span style="background:#34c759;color:#111;border-radius:6px;padding:.05em .45em;font-size:.8em">Doğru şık: B</span></div>`}
+ return h+'</div>'+(t>=TSd2.onay?stampH(t,TSd2.onay,'YARGITAY<br>ONADI','#34c759',e).replace('class="stamp" style="','class="stamp" style="top:69.5%;right:auto;left:18%;font-size:calc(var(--W)*0.06);'):'')}
+function dersSd2(t){const a=TSd2.ders;if(t<a)return '';const o=fadeIn(t,a);const n=fadeIn(t,TSd2.next);
+ return `<div id="card" style="top:20%;opacity:${o}"><div class="hd">İDDİA ÇÖKTÜ</div><div style="font-size:calc(var(--W)*0.047);font-weight:700;line-height:1.3">Tutar küçük olsa da <b style="color:#ffb15c">suç ağır.</b></div><div style="margin-top:.8em;padding:.6em .7em;border-radius:10px;background:rgba(52,199,89,.15);border:1px solid #34c759;opacity:${n};font-size:calc(var(--W)*0.042);font-weight:800">🚗 Aracı görmeden<br><b style="color:#34c759">para gönderme.</b></div></div>`}
+function capSd2(t){for(const [a,b,txt] of TSd2.caps){if(t>=a&&t<b){const o=fadeIn(t,a,.15)*(1-sm((t-b+.15)/.15));return `<div id="cap" style="opacity:${o};bottom:7%">${txt}</div>`}}return ''}
+
+
+let LAMPSSd2=null,ARRSd2=null;
+window.renderMitSd2=function(t){const sc=S[12];const lt=ltSd2(t);const st=sc.upd(lt);
+ if(false){LAMPSSd2=[];ARRSd2=[];sc.s.traverse(o=>{if(o.isMesh&&o.material&&o.material.emissive&&o.geometry&&o.geometry.type==='CircleGeometry')LAMPSSd2.push(o.material);if(o.isMesh&&o.material&&o.material.isMeshBasicMaterial&&o.geometry&&o.geometry.type==='PlaneGeometry'&&o.material.transparent&&(o.material.color.getHex()===0xff3b30||o.material.color.getHex()===0x34c759))ARRSd2.push(o.material)})}
+ 
+ let P,L,f=46;
+ if(t<TSd2.kaza){if(!window.__dSd2){S[12].setSet('ofis2','masa','ofis');S[12].setDoc("İLAN",["Satılık araç", "Uygun fiyat", "Kapora: 200 TL", "Hemen ara!"],'');window.__dSd2=1}const c=CAMSHOT('tepe',sm(t/TSd2.kaza),st);P=c[0];L=c[1];f=c[2];}
+ else{if(!window.__dSd2){S[12].setSet('ofis2','masa','ofis');S[12].setDoc("İLAN",["Satılık araç", "Uygun fiyat", "Kapora: 200 TL", "Hemen ara!"],'');window.__dSd2=1}const c=CAMSEQ(t,TSd2,st,[["genis", "kaza"], ["omuz_isci", "_imp", -1.8], ["yan_sol", "rew"], ["alcak", "slow"], ["yorunge", "karar"], ["genis", "ders"]]);P=c[0];L=c[1];f=c[2];if(t>=TSd2.karar){}}
+ camera.position.copy(P);camera.fov=f;camera.updateProjectionMatrix();camera.lookAt(L);renderer.toneMappingExposure=1.0;renderer.render(sc.s,camera);
+ let dim=0;if(t>=TSd2.poll&&t<TSd2.rew)dim=.45*fadeIn(t,TSd2.poll,.4);if(t>=TSd2.karar)dim=.3;
+ let blk=1-sm(t/.3);const d=st.dt;if(t<TSd2.poll&&d>=0){blk=Math.max(blk,d<.5?1:1-sm((d-.5)/.4))}
+ if(t>=TSd2.slow&&t<TSd2.karar&&d>=0)blk=Math.max(blk,1);
+ flash.style.background='#000';flash.style.opacity=Math.max(dim,blk);
+ let h=`<div id="brand"><div class="dot"></div><div>KARA KUTU<small>SİBER DOLANDIRICILIK · CEZA HUKUKU</small></div></div>`+pbarSd2(t)+hookSd2(t)+pollSd2(t)+rewSd2(t)+verdictSd2(t)+dersSd2(t)+capSd2(t);
+ if(t>=TSd2.kaza&&t<TSd2.poll)h+=`<div style="position:absolute;right:6%;top:15%;font-weight:900;font-size:calc(var(--W)*0.03);background:rgba(0,0,0,.6);border:1px solid #fff;padding:.2em .6em;border-radius:6px">TEMSİLİ CANLANDIRMA</div>`;
+ if(t>=TSd2.poll&&t<TSd2.rew)h+=`<div style="position:absolute;right:6%;top:15%;font-weight:900;font-size:calc(var(--W)*0.036);background:rgba(255,255,255,.9);color:#111;padding:.2em .6em;border-radius:6px">❚❚ DURDURULDU</div>`;
+ if(t>=TSd2.slow&&t<TSd2.karar)h+=`<div style="position:absolute;right:6%;top:15%;opacity:${fadeIn(t,TSd2.slow)};font-weight:900;font-size:calc(var(--W)*0.036);background:#ff2d55;padding:.2em .6em;border-radius:6px">● YAVAŞ ÇEKİM</div>`;
+ if(t>=TSd2.slow&&t<TSd2.karar){TSd2.clues.forEach(([b,txt],i)=>{if(t<b)return;h+=`<div style="position:absolute;left:6%;right:6%;top:${22+i*6.2}%;opacity:${fadeIn(t,b)};transform:translateX(${(1-fadeIn(t,b))*-30}px);background:rgba(12,12,14,.85);border-left:5px solid #ffd60a;border-radius:8px;padding:.35em .6em;font-weight:800;font-size:calc(var(--W)*0.04)">🔎 ${txt}</div>`})}
+ if(t<TSd2.poll&&t>=TSd2._imp+.4){h+=`<div style="position:absolute;z-index:20;left:6%;right:6%;top:40%;text-align:center;font-family:'Anton';font-size:calc(var(--W)*0.085);opacity:${fadeIn(t,TSd2._imp+.4)};text-shadow:0 3px 14px #000">KAPORA<br><span style="color:#ff453a">200 TL</span><br><span style="font-size:.55em">satıcı kayıp</span></div>`}
+ h+=`<div class="src" style="bottom:2.6%">Kaynak: Yargıtay kararı · Kişi, kurum ve yer bilgisi verilmemiştir.</div>`;ui.innerHTML=h;
+ let tg='';if(t>=TSd2.kaza&&t<TSd2.poll&&d<-.05){tg+=tag3(st.wkr,2.0,'ALICI','#ffd60a','#111');tg+=tag3(st.boss,2.0,'SAHTE SATICI','#ff453a')}
+ if(t>=TSd2.slow&&t<TSd2.karar&&d<-.05){tg+=tag3(st.doc,.35,'BASİT Mİ?','#ffd60a','#111')}
+ tags.innerHTML=tg;return true};
+
+const TSd3=await (await fetch('tl/mitSd3_tl.json?'+Date.now())).json();
+function ltSd3(t){const M=TSd3.map;if(t<TSd3.kaza)return 0.5+t*.2;if(t<TSd3.poll){for(let i=0;i<M.length-1;i++){if(t<=M[i+1][0])return lerp(M[i][1],M[i+1][1],(t-M[i][0])/(M[i+1][0]-M[i][0]))}return M[M.length-1][1]}
+ const lf=M[M.length-1][1];if(t<TSd3.rew)return lf;if(t<TSd3.rew+TSd3.rewDur)return lerp(lf,TSd3.rwTo,sm((t-TSd3.rew)/TSd3.rewDur));if(t<TSd3.slow)return TSd3.rwTo;if(t<TSd3.karar)return TSd3.rwTo+(t-TSd3.slow)*TSd3.slowRate;const l2=TSd3.rwTo+(TSd3.karar-TSd3.slow)*TSd3.slowRate;return l2+(t-TSd3.karar)*.15}
+function pbarSd3(t){const st=[['İDDİA',0],['KAZA',TSd3.kaza],['OYLA',TSd3.poll],['KARAR',TSd3.karar],['DERS',TSd3.ders]];let cur=0;st.forEach((s,i)=>{if(t>=s[1])cur=i});
+ return `<div style="position:absolute;left:5%;right:5%;top:10.2%;display:flex;gap:2%">`+st.map((s,i)=>{const nx=st[i+1]?st[i+1][1]:TSd3.end;const f=i<cur?100:i===cur?Math.min(1,(t-s[1])/(nx-s[1]))*100:0;return `<div style="flex:1;text-align:center;font-size:calc(var(--W)*0.024);font-weight:800;letter-spacing:.06em;opacity:${i<=cur?1:.45}"><div style="height:5px;border-radius:3px;margin-bottom:4px;background:linear-gradient(90deg,#ff7a00 ${f}%,rgba(255,255,255,.25) 0)"></div>${s[0]}</div>`}).join('')+`</div>`}
+function hookSd3(t){const e=TSd3.kaza;if(t>e)return '';const o=1-sm((t-e+.4)/.4);const s1=fadeIn(t,.2,.3),s2=fadeIn(t,3.4,.3);const st=clamp((t-4.4)/.25,0,1);
+ return `<div style="position:absolute;left:6%;right:6%;top:22%;opacity:${o};text-align:center;font-family:'Anton';line-height:1.05">
+ <div style="display:inline-block;background:#ff7a00;color:#111;padding:.1em .5em;font-size:calc(var(--W)*0.045);letter-spacing:.1em;opacity:${s1}">SİBER DOLANDIRICILIK #3</div>
+ <div style="font-size:calc(var(--W)*0.09);margin-top:.3em;opacity:${s1};transform:scale(${lerp(1.15,1,sm((t-.2)/.4))});text-shadow:0 4px 20px #000">“BİRKAÇ<br>YÜZ LİRA<br><span style="color:#ffb15c;font-size:1.25em">CİDDİ</span><br>DEĞİL”</div>
+ <div style="font-size:calc(var(--W)*0.06);margin-top:.5em;opacity:${s2};text-shadow:0 4px 20px #000;font-family:'Fira Sans';font-weight:900">Peki mahkeme<br><span style="color:#ff453a">ne dedi?</span></div>
+ <div style="display:inline-block;margin-top:.4em;border:5px solid #ffd60a;color:#ffd60a;padding:.05em .4em;font-size:calc(var(--W)*0.09);border-radius:10px;opacity:${st};transform:rotate(-8deg) scale(${lerp(2.2,1,sm(st))})">GERÇEK DAVA</div></div>`}
+function pollSd3(t){const a=TSd3.poll,e=TSd3.rew;if(t<a||t>e)return '';const o=fadeIn(t,a,.3)*(1-sm((t-e+.35)/.35));
+ const opts=[['A', 'Ceza yok, tutar küçük'], ['B', 'Basit dolandırıcılık'], ['C', 'Nitelikli dolandırıcılık']];
+ const cd=TSd3.cd0,left=Math.max(0,Math.ceil(3-(t-cd)));const prog=clamp((t-cd)/3,0,1);const R=34,C=2*Math.PI*R;
+ let h=`<div id="card" style="top:20%;opacity:${o};text-align:left"><div class="hd" style="font-size:calc(var(--W)*0.066)">NE CEZA ALDI?</div>`;
+ opts.forEach(([k,txt],i)=>{const oi=fadeIn(t,a+.5+i*.45,.3);const pulse=t>cd?1+.04*Math.sin(t*9+i):1;h+=`<div style="display:flex;align-items:center;gap:4%;margin:.45em 0;padding:.45em .6em;border-radius:12px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);opacity:${oi};transform:translateX(${(1-oi)*40}px) scale(${pulse});font-size:calc(var(--W)*0.047);font-weight:800"><span style="flex:none;width:1.6em;height:1.6em;border-radius:50%;background:#ff7a00;color:#111;display:flex;align-items:center;justify-content:center;font-family:'Anton'">${k}</span>${txt}</div>`});
+ h+=`<div style="display:flex;align-items:center;justify-content:space-between;margin-top:.6em;opacity:${fadeIn(t,cd-.2)}"><div style="font-size:calc(var(--W)*0.045);font-weight:800;color:#ffd60a">💬 Harfini yoruma yaz!</div>
+ <svg width="${W*0.17}" height="${W*0.17}" viewBox="0 0 80 80"><circle cx="40" cy="40" r="${R}" fill="rgba(0,0,0,.5)" stroke="rgba(255,255,255,.2)" stroke-width="7"/><circle cx="40" cy="40" r="${R}" fill="none" stroke="#ff7a00" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*prog}" transform="rotate(-90 40 40)"/><text x="40" y="51" text-anchor="middle" font-family="Anton" font-size="32" fill="#fff">${left}</text></svg></div></div>`;return h}
+function rewSd3(t){const a=TSd3.rew,e=a+TSd3.rewDur;if(t<a||t>e+.2)return '';const o=1-sm((t-e)/.2);
+ return `<div style="position:absolute;inset:0;opacity:${o};background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 2px,transparent 2px 5px)"></div><div style="position:absolute;left:6%;top:24%;font-family:'Anton';font-size:calc(var(--W)*0.11);color:#fff;text-shadow:3px 0 #ff2d55,-3px 0 #0af;opacity:${o*(Math.floor(t*6)%2?1:.75)}">◀◀ GERİ SAR</div>`}
+function verdictSd3(t){const a=TSd3.karar,e=TSd3.ders;if(t<a||t>e)return '';const o=fadeIn(t,a)*(1-sm((t-e+.4)/.4));
+ let h=`<div id="card" style="top:18%;opacity:${o}"><div class="hd">MAHKEMENİN GEREKÇESİ</div>`;
+ TSd3.reasons.forEach(([b,txt])=>{if(t<b)return;const u=fadeIn(t,b);h+=`<div style="display:flex;gap:3%;align-items:center;font-size:calc(var(--W)*0.04);font-weight:700;padding:.25em 0;opacity:${u};transform:translateX(${(1-u)*30}px)"><span style="color:#34c759;font-weight:900">✓</span>${txt}</div>`});
+ if(t>=TSd3.hukum){const u=fadeIn(t,TSd3.hukum);h+=`<div style="display:flex;justify-content:space-between;align-items:center;margin-top:.5em;opacity:${u};font-size:calc(var(--W)*0.042);font-weight:900"><span>SONUÇ: NİTELİKLİ DOLANDIRICILIK</span><span style="background:#34c759;color:#111;border-radius:6px;padding:.05em .45em;font-size:.8em">Doğru şık: C</span></div>`}
+ return h+'</div>'+(t>=TSd3.onay?stampH(t,TSd3.onay,'YARGITAY<br>ONADI','#34c759',e).replace('class="stamp" style="','class="stamp" style="top:69.5%;right:auto;left:18%;font-size:calc(var(--W)*0.06);'):'')}
+function dersSd3(t){const a=TSd3.ders;if(t<a)return '';const o=fadeIn(t,a);const n=fadeIn(t,TSd3.next);
+ return `<div id="card" style="top:20%;opacity:${o}"><div class="hd">İDDİA ÇÖKTÜ</div><div style="font-size:calc(var(--W)*0.047);font-weight:700;line-height:1.3">Hesap ele geçirip para istemek <b style="color:#ffb15c">nitelikli suçtur.</b></div><div style="margin-top:.8em;padding:.6em .7em;border-radius:10px;background:rgba(52,199,89,.15);border:1px solid #34c759;opacity:${n};font-size:calc(var(--W)*0.042);font-weight:800">📞 Para isteyeni<br><b style="color:#34c759">önce telefonla ara.</b></div></div>`}
+function capSd3(t){for(const [a,b,txt] of TSd3.caps){if(t>=a&&t<b){const o=fadeIn(t,a,.15)*(1-sm((t-b+.15)/.15));return `<div id="cap" style="opacity:${o};bottom:7%">${txt}</div>`}}return ''}
+
+
+let LAMPSSd3=null,ARRSd3=null;
+window.renderMitSd3=function(t){const sc=S[12];const lt=ltSd3(t);const st=sc.upd(lt);
+ if(false){LAMPSSd3=[];ARRSd3=[];sc.s.traverse(o=>{if(o.isMesh&&o.material&&o.material.emissive&&o.geometry&&o.geometry.type==='CircleGeometry')LAMPSSd3.push(o.material);if(o.isMesh&&o.material&&o.material.isMeshBasicMaterial&&o.geometry&&o.geometry.type==='PlaneGeometry'&&o.material.transparent&&(o.material.color.getHex()===0xff3b30||o.material.color.getHex()===0x34c759))ARRSd3.push(o.material)})}
+ 
+ let P,L,f=46;
+ if(t<TSd3.kaza){if(!window.__dSd3){S[12].setSet('okul','masa','kadin');S[12].setDoc("MESAJ",["Kuzenim, acil", "para lazım,", "hesaba atar mısın?", "Borcum var."],'');window.__dSd3=1}const c=CAMSHOT('yan',sm(t/TSd3.kaza),st);P=c[0];L=c[1];f=c[2];}
+ else{if(!window.__dSd3){S[12].setSet('okul','masa','kadin');S[12].setDoc("MESAJ",["Kuzenim, acil", "para lazım,", "hesaba atar mısın?", "Borcum var."],'');window.__dSd3=1}const c=CAMSEQ(t,TSd3,st,[["genis", "kaza"], ["omuz_patron", "kaza", 3], ["belge", "_imp", -1.2], ["yan_sol", "rew"], ["tepe", "slow"], ["genis", "karar"], ["yorunge", "ders"]]);P=c[0];L=c[1];f=c[2];if(t>=TSd3.karar){}}
+ camera.position.copy(P);camera.fov=f;camera.updateProjectionMatrix();camera.lookAt(L);renderer.toneMappingExposure=1.0;renderer.render(sc.s,camera);
+ let dim=0;if(t>=TSd3.poll&&t<TSd3.rew)dim=.45*fadeIn(t,TSd3.poll,.4);if(t>=TSd3.karar)dim=.3;
+ let blk=1-sm(t/.3);const d=st.dt;if(t<TSd3.poll&&d>=0){blk=Math.max(blk,d<.5?1:1-sm((d-.5)/.4))}
+ if(t>=TSd3.slow&&t<TSd3.karar&&d>=0)blk=Math.max(blk,1);
+ flash.style.background='#000';flash.style.opacity=Math.max(dim,blk);
+ let h=`<div id="brand"><div class="dot"></div><div>KARA KUTU<small>SİBER DOLANDIRICILIK · CEZA HUKUKU</small></div></div>`+pbarSd3(t)+hookSd3(t)+pollSd3(t)+rewSd3(t)+verdictSd3(t)+dersSd3(t)+capSd3(t);
+ if(t>=TSd3.kaza&&t<TSd3.poll)h+=`<div style="position:absolute;right:6%;top:15%;font-weight:900;font-size:calc(var(--W)*0.03);background:rgba(0,0,0,.6);border:1px solid #fff;padding:.2em .6em;border-radius:6px">TEMSİLİ CANLANDIRMA</div>`;
+ if(t>=TSd3.poll&&t<TSd3.rew)h+=`<div style="position:absolute;right:6%;top:15%;font-weight:900;font-size:calc(var(--W)*0.036);background:rgba(255,255,255,.9);color:#111;padding:.2em .6em;border-radius:6px">❚❚ DURDURULDU</div>`;
+ if(t>=TSd3.slow&&t<TSd3.karar)h+=`<div style="position:absolute;right:6%;top:15%;opacity:${fadeIn(t,TSd3.slow)};font-weight:900;font-size:calc(var(--W)*0.036);background:#ff2d55;padding:.2em .6em;border-radius:6px">● YAVAŞ ÇEKİM</div>`;
+ if(t>=TSd3.slow&&t<TSd3.karar){TSd3.clues.forEach(([b,txt],i)=>{if(t<b)return;h+=`<div style="position:absolute;left:6%;right:6%;top:${22+i*6.2}%;opacity:${fadeIn(t,b)};transform:translateX(${(1-fadeIn(t,b))*-30}px);background:rgba(12,12,14,.85);border-left:5px solid #ffd60a;border-radius:8px;padding:.35em .6em;font-weight:800;font-size:calc(var(--W)*0.04)">🔎 ${txt}</div>`})}
+ if(t<TSd3.poll&&t>=TSd3._imp+.4){h+=`<div style="position:absolute;z-index:20;left:6%;right:6%;top:40%;text-align:center;font-family:'Anton';font-size:calc(var(--W)*0.085);opacity:${fadeIn(t,TSd3._imp+.4)};text-shadow:0 3px 14px #000">YAZAN<br><span style="color:#ff453a">KUZENİ DEĞİL</span><br><span style="font-size:.55em">toplam 380 TL</span></div>`}
+ h+=`<div class="src" style="bottom:2.6%">Kaynak: Yargıtay kararı · Kişi, kurum ve yer bilgisi verilmemiştir.</div>`;ui.innerHTML=h;
+ let tg='';if(t>=TSd3.kaza&&t<TSd3.poll&&d<-.05){tg+=tag3(st.wkr,2.0,'KUZEN','#ffd60a','#111');tg+=tag3(st.boss,2.0,'HESAP HIRSIZI','#ff453a')}
+ if(t>=TSd3.slow&&t<TSd3.karar&&d<-.05){tg+=tag3(st.doc,.35,'KİM YAZDI?','#ffd60a','#111')}
+ tags.innerHTML=tg;return true};
+
 const T10=await (await fetch('tl/mit10_tl.json?'+Date.now())).json();
 function lt10(t){const M=T10.map;if(t<T10.kaza)return 0.5+t*.2;if(t<T10.poll){for(let i=0;i<M.length-1;i++){if(t<=M[i+1][0])return lerp(M[i][1],M[i+1][1],(t-M[i][0])/(M[i+1][0]-M[i][0]))}return M[M.length-1][1]}
  const lf=M[M.length-1][1];if(t<T10.rew)return lf;if(t<T10.rew+T10.rewDur)return lerp(lf,T10.rwTo,sm((t-T10.rew)/T10.rewDur));if(t<T10.slow)return T10.rwTo;if(t<T10.karar)return T10.rwTo+(t-T10.slow)*T10.slowRate;const l2=T10.rwTo+(T10.karar-T10.slow)*T10.slowRate;return l2+(t-T10.karar)*.15}

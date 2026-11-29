@@ -33,6 +33,7 @@ jobs:
           case "$ISLEM" in *_bak|*bak|durum*|envanter|*tani*|kapasite*|*_tur|veri_tani|yedek_kur|yedek_*) ON="";;
             *) ON="if [ -x /opt/aesun/yedek/yedekle.sh ]; then timeout 900 /opt/aesun/yedek/yedekle.sh on_degisiklik && echo 'NOT: ön yedek alındı' || { echo 'NOT: HATA ön yedek alınamadı, işlem durduruldu'; exit 1; }; fi;";; esac
           echo "NOT: sırada bekleniyor (sunucu kilidi)"
+          set +e  # hata olsa da NOT satırları duyuruya düşsün
           $S "exec 9>/var/lock/aesun_islem.lock; flock -w 10800 9 || { echo 'NOT: HATA 3 saat sıra beklendi, işlem başlamadı'; exit 1; }; PK=/tmp/aesun_paket_\$\$; mkdir -p \"\$PK\" && tar xzf - -C \"\$PK\" && cd \"\$PK\" && $ON bash sunucu/islem_${ISLEM}.sh; k=\$?; rm -rf \"\$PK\"; exit \$k" < /tmp/paket.tgz 2>&1 | tee /tmp/cikti.txt
           kod=${PIPESTATUS[0]}
           grep '^NOT:' /tmp/cikti.txt | sed 's/^NOT: *//' | head -40 | while IFS= read -r l; do echo "::notice::$l"; done

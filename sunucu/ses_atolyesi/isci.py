@@ -152,7 +152,8 @@ def main():
                 tarif = ", ".join(x for x in (stil, TON.get(ton, "")) if x)
                 if not ref and s.get("tarif"):
                     tarif = ", ".join(x for x in (s["tarif"], tarif) if x)
-                metin = f"({tarif}){cumle}" if tarif else cumle
+                # Klon/referans seste parantezli tarif okunur (İngilizce karışır): yalnız referanssız tasarım sesinde ver
+                metin = f"({tarif}){cumle}" if (tarif and not ref) else cumle
                 kw = dict(text=metin, cfg_value=float(js.get("cfg", 2.0)), inference_timesteps=int(js.get("adim", 10)))
                 if ref:
                     kw["reference_wav_path"] = ref

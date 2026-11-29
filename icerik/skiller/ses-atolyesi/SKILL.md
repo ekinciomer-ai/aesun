@@ -38,7 +38,7 @@ description: "Ses ve Video Üretim Atölyesi: bütün sesler (Vox ücretsiz, Gem
 | `ses` | kütüphane id | boş = içerik sesi. Örnek id'ler: Vox `erkek_belgesel` (hız 1.15), `eb2_*` (5 erkek), `kadin_enerjik`, `erkek_gizem`, `benim_sesim_vox`; Gemini `gm_charon`, `gm_puck`, `gm_kore`; ElevenLabs `el_benim2`, `el_umit_dogan`, `el_ugur`, `el_seyfullah`, `el_dogan`… (tam liste VARSAYILAN.json) |
 | `hiz` | 0.6–1.6 | Tonu bozmadan hızlandırır |
 | `ara` | 0–1.5 sn | Cümle arası boşluk (varsayılan 0.25) |
-| `stil` | metin | Bütün metne anlatım tarzı, İngilizce daha iyi: `documentary narrator, dramatic and curious` |
+| `stil` | metin | Yalnız referanssız (tasarım) seste uygulanır. Klon/hazır seste parantezli tarif sesli okunur, bu yüzden isci.py artık göndermez; Türkçe metinde `stil` boş bırak, ton etiketi kullanma |
 | `cfg` | 1–3.5 | Sese bağlılık (varsayılan 2) |
 | `adim` | 4–30 | Kalite (varsayılan 10) |
 | `oto_ton` | true/false | `?` merak, `!` heyecan, `…` gizem |

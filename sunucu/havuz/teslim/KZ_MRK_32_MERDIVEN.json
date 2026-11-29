@@ -1,0 +1,44 @@
+{
+ "kod": "KZ_MRK_32_MERDIVEN",
+ "kanal": "KZ_TR",
+ "platformlar": [
+  "youtube"
+ ],
+ "format": "Short",
+ "seri": "Merak Lab",
+ "dil": "tr",
+ "kategori": "27",
+ "sentetik": true,
+ "ekran_yazisi": "tasarim",
+ "ureten": "Claude",
+ "hedef_kitle": "Türkiye, 16-45, bilim/teknoloji/enerji meraklıları",
+ "konu": "Bir kat merdiven çıkmak telefonu yüzde kaç şarj eder? 🔋 #shorts",
+ "grup": "KZ_MRK",
+ "amac": "Merak Lab serisi: soru kancası + 3D mekanizma + adım adım hesap + net cevap (chionglab formatının Kozmos Lab uyarlaması). Ölçüt: izlemeyi seçme ≥%55, ortalama izleme ≥%70, yorum sayısı.",
+ "baslik": "Bir kat merdiven çıkmak telefonu yüzde kaç şarj eder? 🔋 #shorts",
+ "aciklama": "Bir şeyi yukarı kaldırmanın enerjisi E = m × g × h. 80 kg'lık bir insanı 3 m'lik bir kat yukarı kaldırmak: 80 × 9,81 × 3 ≈ 2.354 J ≈ 0,65 Wh. 19,25 Wh'lik bir telefon pilinin ≈ %3,4'ü. 2.000 W'lık bir su ısıtıcısı bu enerjiyi ≈ 1,2 saniyede harcar. Telefonu tamamen doldurmak için ≈ 19,25 ÷ 0,65 ≈ 30 kat çıkmak gerekirdi. Bu yalnız kaldırma (potansiyel) enerjisidir; vücut aynı işte daha fazla enerji harcar, fazlası ısıya gider. Sağlık ya da diyet tavsiyesi değildir.\n\nSen günde kaç kat çıkıyorsun? Yorumlara yaz 👇\n\nAnimasyon şematiktir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: NIST SI Kılavuzu / BIPM: standart yerçekimi ivmesi g = 9,80665 m/s²; 1 Wh = 3.600 J (SI tanımı). Varsayımlar: kişi 80 kg, kat yüksekliği 3 m, telefon pili 5.000 mAh × 3,85 V ≈ 19,25 Wh (#02, #20, #24, #30 ile aynı), su ısıtıcısı 2.000 W.\n\n#kozmoslab #enerji #fizik #elektrik #merdiven #mühendislik #merak #shorts",
+ "etiketler": [
+  "merdiven",
+  "potansiyel enerji",
+  "fizik",
+  "enerji",
+  "telefon şarjı",
+  "elektrik",
+  "merak lab",
+  "kozmos lab",
+  "shorts"
+ ],
+ "kaynaklar": [
+  "NIST Special Publication 330 / BIPM SI Brochure: standart yerçekimi ivmesi gn = 9,80665 m/s²; 1 W·h = 3.600 J",
+  "Potansiyel enerji E = m·g·h (OpenStax University Physics, Gravitational potential energy)",
+  "Varsayımlar: kişi 80 kg; kat yüksekliği 3 m; telefon pili 5.000 mAh × 3,85 V = 19,25 Wh (#02, #20, #24, #30 ile aynı); su ısıtıcısı 2.000 W",
+  "Hesap: 80 × 9,81 × 3 = 2.354 J; 2.354 / 3.600 = 0,654 Wh; 0,654 / 19,25 = %3,4; 2.354 / 2.000 = 1,18 sn; 19,25 / 0,654 = 29,4 ≈ 30 kat"
+ ],
+ "lisans": {
+  "muzik": "özgün, kodla sentez (numpy) atmosfer + efektler, telif yok",
+  "gorsel": "kodla üretilmiş özgün 3D animasyon (three.js); gezegen dokuları kodla üretildi (kara maskesi: global-land-mask/GLOBE, kamu malı veri)",
+  "ses": "Google Gemini TTS (onaylı ses kütüphanesi), yapay zekâ sesi"
+ },
+ "kaynak_dosya": "/opt/aesun/video_bekleyen/KZ_MRK_32_MERDIVEN.mp4",
+ "kaynak_url": "https://raw.githubusercontent.com/ekinciomer-ai/aesun/video-onizleme/KZ_MRK_32_MERDIVEN.mp4"
+}

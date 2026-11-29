@@ -66,5 +66,8 @@ systemctl daemon-reload && systemctl enable --now aesun-ses-tetik.timer >/dev/nu
 echo "NOT: tetik zamanlayıcısı: $(systemctl is-active aesun-ses-tetik.timer)"
 grep -q '^GH_TOKEN=' /opt/aesun/isler.env 2>/dev/null && echo "NOT: GitHub belirteci mevcut (değer yazdırılmadı)" || echo "NOT: UYARI isler.env içinde GH_TOKEN yok, otomatik başlatma çalışmaz"
 bash sunucu/islem_api_guncelle.sh || exit 1
+echo "NOT: tetik günlüğü (son 6): $(tail -6 /var/log/aesun-ses.log 2>/dev/null | cut -c1-90 | tr '\n' '|')"
+GHT=$(grep -h '^GH_TOKEN=' /opt/aesun/isler.env 2>/dev/null | head -1 | cut -d= -f2- | tr -d '\r"')
+echo "NOT: belirteç aesun erişimi: $(curl -s -o /dev/null -w '%{http_code}' --max-time 15 -H "Authorization: Bearer $GHT" https://api.github.com/repos/ekinciomer-ai/aesun/actions/workflows/ses_varsayilan.yml) (200 beklenir)"; unset GHT
 k=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 https://api.aksarayenerji.net/v1/ses/durum)
 echo "NOT: /v1/ses/durum yetkisiz: $k (401 beklenir)"

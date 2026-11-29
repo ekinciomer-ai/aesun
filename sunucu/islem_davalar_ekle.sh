@@ -56,6 +56,18 @@ for yeni in ek.get("davalar", []):
         mevcut["davalar"][esas_idx[e]] = yeni   # aynı esas → güncelle
     else:
         mevcut["davalar"].append(yeni); eklenen += 1
+# 3b) mevcut davaya klasör ekle (29.11.2026): [{"kalip":"2026/664","klasor":{"ad":..,"evraklar":[..]}}]
+#     Davanın diğer klasörlerine DOKUNULMAZ; aynı adlı klasör varsa yalnız o klasör yenilenir.
+klasor_eklenen = 0
+for ke in ek.get("klasor_ekle", []):
+    kalip, kl = ke.get("kalip"), ke.get("klasor") or {}
+    if not kalip or not kl.get("ad"): continue
+    for d in mevcut["davalar"]:
+        if kalip in (str(d.get("esas", "")) + " " + str(d.get("baslik", ""))):
+            ks = d.setdefault("klasorler", [])
+            ks[:] = [k for k in ks if k.get("ad") != kl["ad"]] + [kl]
+            klasor_eklenen += 1
+            break
 # 4) evrak haritasını birleştir (yeni kazanır)
 mevcut["evrak"].update(ek.get("evrak", {}))
 if ek.get("guncel"): mevcut["guncel"] = ek["guncel"]
@@ -72,7 +84,7 @@ tmp.write_bytes(sifrele_bayt(json.dumps(mevcut, ensure_ascii=False).encode()))
 try: (sunum / "dizin.sifreli").replace(sunum / "dizin.sifreli.onceki")
 except Exception: pass
 tmp.replace(sunum / "dizin.sifreli")
-print(json.dumps({"eklenen_dava": eklenen, "yeni_evrak": yeni_ev, "toplam_dava": len(mevcut["davalar"]), "toplam_evrak": len(mevcut["evrak"])}))
+print(json.dumps({"eklenen_dava": eklenen, "klasor_eklenen": klasor_eklenen, "yeni_evrak": yeni_ev, "toplam_dava": len(mevcut["davalar"]), "toplam_evrak": len(mevcut["evrak"])}))
 P
 chmod -R a+rX "$T/ac" "$T/birlestir.py"
 IMG=$(docker inspect -f '{{.Image}}' aesun-api)

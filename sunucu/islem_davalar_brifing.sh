@@ -1,5 +1,5 @@
 #!/bin/bash
-# Davalar → Brifing / Yorumlar / grup notları (<gkod>_<ad>.md; ad: brifing|yorumlar|bekleyen|karsi|ithamlar|claude): API'yi günceller (/v1/davalar/brifing), ardından brifing metnini gizli epias-ptf deposunun
+# Davalar → Brifing / Yorumlar / grup notları (<gkod>_<ad>.md; ad: brifing|yorumlar|bekleyen|karsi|ithamlar|claude|mevzuat; <gkod>_<ad>.blok.md = mevcut nota blok ekle/değiştir): API'yi günceller (/v1/davalar/brifing), ardından brifing metnini gizli epias-ptf deposunun
 # geçici dalından alır (sunucu açık anahtarıyla sarılı), dava anahtarıyla (AES-256-GCM) şifreleyip
 # /opt/aesun/ozel/davalar/brifing.sifreli ve sunum/brifing.sifreli olarak koyar. Açık metin diske kalmaz.
 set -euo pipefail
@@ -30,15 +30,34 @@ from pathlib import Path
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 a = AESGCM(Path("/k").read_bytes()[:32])
 import re
+NOTRE = r"[a-z0-9_]{1,30}_(brifing|yorumlar|bekleyen|karsi|ithamlar|claude|mevzuat)"
+def coz(p):
+    b = p.read_bytes(); return a.decrypt(b[:12], b[12:], None).decode()
 for f in sorted(Path("/ac").glob("*.md")):
     ad = f.stem
-    # eski genel notlar (brifing, yorumlar) ya da grup notu: <gkod>_<brifing|yorumlar|bekleyen|karsi|ithamlar|claude>
-    if ad in ("brifing", "yorumlar") or re.fullmatch(r"[a-z0-9_]{1,30}_(brifing|yorumlar|bekleyen|karsi|ithamlar|claude)", ad):
+    # BLOK modu (29.11.2026): <gkod>_<ad>.blok.md → mevcut notu SİLMEZ; içindeki <!-- BLOK:x --> … <!-- /BLOK:x --> blokları
+    # mevcut metinde varsa yerinde değiştirilir, yoksa sona eklenir. Mevcut not /mevcut altında (salt okunur) çözülür.
+    if ad.endswith(".blok"):
+        ad = ad[:-5]
+        if not re.fullmatch(NOTRE, ad): continue
+        eski = ""
+        mp = Path(f"/mevcut/{ad}.sifreli")
+        if mp.is_file():
+            eski = coz(mp)
+        yeni = f.read_text()
+        for m in re.finditer(r"<!-- BLOK:([a-z0-9_]+) -->.*?<!-- /BLOK:\1 -->", yeni, re.S):
+            bl, ic = m.group(1), m.group(0)
+            r = re.compile(r"<!-- BLOK:" + bl + r" -->.*?<!-- /BLOK:" + bl + r" -->", re.S)
+            eski = r.sub(lambda _: ic, eski) if r.search(eski) else (eski.rstrip() + "\n\n" + ic + "\n").lstrip()
+        n = os.urandom(12); Path(f"/yeni/{ad}.sifreli").write_bytes(n + a.encrypt(n, eski.encode(), None)); print(ad, "(blok)")
+        continue
+    # eski genel notlar (brifing, yorumlar) ya da grup notu: <gkod>_<brifing|yorumlar|bekleyen|karsi|ithamlar|claude|mevzuat>
+    if ad in ("brifing", "yorumlar") or re.fullmatch(NOTRE, ad):
         n = os.urandom(12); Path(f"/yeni/{ad}.sifreli").write_bytes(n + a.encrypt(n, f.read_bytes(), None)); print(ad)
 P
 chown -R 1001:1001 "$T/yeni"; chmod 755 "$T"; chmod -R a+rX "$T/ac" "$T/s.py"
 IMG=$(docker inspect -f '{{.Image}}' aesun-api)
-docker run --rm --network none --user 1001 -v "$D/anahtar.bin":/k:ro -v "$T/ac":/ac:ro -v "$T/yeni":/yeni -v "$T/s.py":/s.py:ro "$IMG" python /s.py
+docker run --rm --network none --user 1001 -v "$D/anahtar.bin":/k:ro -v "$D":/mevcut:ro -v "$T/ac":/ac:ro -v "$T/yeni":/yeni -v "$T/s.py":/s.py:ro "$IMG" python /s.py
 rm -rf "$T/ac"
 for f in "$T"/yeni/*.sifreli; do
   n=$(basename "$f")

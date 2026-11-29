@@ -289,7 +289,7 @@ function mimariDugumleriHesapla() {
   const piSorun = piSorunList.length > 0 || (piYas != null && piYas > 45);
   const piDurum = piYas == null ? 'bilinmiyor' : (piSorun ? 'sorun' : 'ok');
 
-  // 2. GES Santralleri (Sera, Darılmaz, HG, Aksaray)
+  // 2. GES Santralleri (Sera, YD, Anka, Aksaray)
   const gesOzet = (aesunSon && aesunSon.ozet) || {};
   const gesGecikme = gecikenBul('n8n/sungrow_son.json') || gecikenBul('n8n/fusionsolar_son.json') || gecikenBul('n8n/inavitas_son.json');
   const gesSorun = !!(gesGecikme || (bildirimDurum && bildirimDurum.aktif && (bildirimDurum.aktif['kaynak:sungrow'] || bildirimDurum.aktif['kaynak:fusion'] || bildirimDurum.aktif['kaynak:inavitas'])));
@@ -705,7 +705,7 @@ function yapilanIslerCiz() {
     ['Pi Şefi (pi_sef.py)', '10 dk'],
     ['Cihaz Yönetimi & PTF Kararı (cihaz_yonetimi.py)', '5 dk'],
     ['Antminer Cihaz Bekçisi (cihaz_bekci.py)', '5 dk'],
-    ['Sungrow Toplayıcı (Darılmaz & HG)', '5 dk'],
+    ['Sungrow Toplayıcı (YD & Anka)', '5 dk'],
     ['FusionSolar Toplayıcı (Sera-1/2)', '5 dk'],
     ['Inavitas Toplayıcı (Aksaray GES)', '5 dk'],
     ['MEDAŞ 6 OSOS Sayaç Okuma', '15 dk'],

@@ -112,6 +112,33 @@ table.tb thead th[aria-sort=descending]::after{content:" ▼";font-size:10px}
 <script>
 // ===== Portal girişi ve yetkiler: oturum portal sayfasından (aynı site, localStorage 'ae_portal') okunur =====
 const PORTAL = (() => { try { const o = JSON.parse(localStorage.getItem('ae_portal') || 'null'); if (o && o.S && Date.now() < (o.son || 0)) return o.S; } catch (e) {} return null; })();
+
+// Gizli tesis bilgileri (santral kimlikleri, tesisat numaraları, müşteri adları) açık depoda tutulmaz:
+// açılışta yetkili girişle api.aksarayenerji.net/v1/dosya/ozel/tesis.json'dan okunur. Giriş yoksa boş kalır (veri de gelmez).
+const OZ = (() => {
+  const sha = m => { const K = [], H = [1779033703, -1150833019, 1013904242, -1521486534, 1359893119, -1694144372, 528734635, 1541459225];
+    for (let i = 0, n = 2; i < 64; n++) { let p = 1; for (let d = 2; d * d <= n; d++) if (n % d === 0) { p = 0; break; } if (p) K[i++] = (Math.pow(n, 1 / 3) % 1) * 4294967296 | 0; }
+    const b = unescape(encodeURIComponent(m)), l = b.length, w = [];
+    for (let i = 0; i < l; i++) w[i >> 2] |= b.charCodeAt(i) << (24 - (i % 4) * 8);
+    w[l >> 2] |= 0x80 << (24 - (l % 4) * 8); w[(((l + 8) >> 6) + 1) * 16 - 1] = l * 8;
+    for (let j = 0; j < w.length; j += 16) { const W = Array.from({ length: 16 }, (_, t) => w[j + t] | 0); let [a, bb, c, d, e, f, g, h] = H;
+      for (let i = 0; i < 64; i++) { if (i >= 16) { const x = W[i - 15], y = W[i - 2]; W[i] = (W[i - 16] + ((x >>> 7 | x << 25) ^ (x >>> 18 | x << 14) ^ (x >>> 3)) + W[i - 7] + ((y >>> 17 | y << 15) ^ (y >>> 19 | y << 13) ^ (y >>> 10))) | 0; }
+        const t1 = (h + ((e >>> 6 | e << 26) ^ (e >>> 11 | e << 21) ^ (e >>> 25 | e << 7)) + ((e & f) ^ (~e & g)) + K[i] + W[i]) | 0, t2 = (((a >>> 2 | a << 30) ^ (a >>> 13 | a << 19) ^ (a >>> 22 | a << 10)) + ((a & bb) ^ (a & c) ^ (bb & c))) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = bb; bb = a; a = (t1 + t2) | 0; }
+      H[0] = H[0] + a | 0; H[1] = H[1] + bb | 0; H[2] = H[2] + c | 0; H[3] = H[3] + d | 0; H[4] = H[4] + e | 0; H[5] = H[5] + f | 0; H[6] = H[6] + g | 0; H[7] = H[7] + h | 0; }
+    return H.map(x => (x >>> 0).toString(16).padStart(8, '0')).join(''); };
+  try {
+    const P = PORTAL || {}; let k = null;
+    if (P.ka) k = sha('aesun-api|yonetici|' + P.ka);
+    else if (P.parasal && P.parasal.d) k = sha('aesun-api|parasal|' + P.parasal.d);
+    else if (P.anahtarlar && P.anahtarlar.monitoring) k = sha('aesun-api|monitoring|' + P.anahtarlar.monitoring);
+    if (!k) return {};
+    const x = new XMLHttpRequest(); x.open('GET', 'https://api.aksarayenerji.net/v1/dosya/ozel/tesis.json', false); x.setRequestHeader('X-AE-Anahtar', k); x.send();
+    return x.status === 200 ? JSON.parse(x.responseText) : {};
+  } catch (e) { return {}; }
+})();
+const OZI = k => (OZ.inv || {})[k] || '', OZK = k => (OZ.key || {})[k] || ('abone_' + k.toLowerCase()), OZA = (k, d) => (OZ.ad || {})[k] || d;
+const OZS = k => OZI(k).split(':').slice(1).join(':');   // 'sungrow:123' → '123'
 if (!PORTAL || !(PORTAL.ka || (PORTAL.anahtarlar && PORTAL.anahtarlar.monitoring))) location.replace('../portal/?git=monitoring');
 const YONETICI = !!(PORTAL && PORTAL.ka);
 const IZIN = YONETICI ? null : new Set((((PORTAL || {}).izinler || {}).monitoring) || []);
@@ -175,13 +202,13 @@ const suEt = d => SUSUZ(d) ? 'kart' : 'su';
 const SICAK_SINIR = d => SUSUZ(d) ? 85 : 75;
 const sicakUyari = d => (d.health_issues || []).some(h => h.severity === 'high' && !(SUSUZ(d) && /HOT/.test(h.code || '') && (d.temp_max || 0) < 85));
 const LIMIT_2026 = 2905914;
-const ESLE = { T1: 'fusionsolar:NE=59224704', T2: 'fusionsolar:NE=73686040', YD: 'sungrow:5064453', Anka: 'sungrow:5038906', AE: 'inavitas:189' }, ESLE_KISA = { T1: 'Sera-1', T2: 'Sera-2' };
+const ESLE = { T1: OZI('T1'), T2: OZI('T2'), YD: OZI('YD'), Anka: OZI('Anka'), AE: OZI('AE') }, ESLE_KISA = { T1: 'Sera-1', T2: 'Sera-2' };
 const SAYAC = [
   { key: 'tekyildiz_1', kod: 'T1', ad: 'Tekyıldız 1', renk: '#2a78d6', mahsup: true, uretir: true },
   { key: 'tekyildiz_2', kod: 'T2', ad: 'Tekyıldız 2', renk: '#eb6834', mahsup: true, uretir: true },
   { key: 'aksaray_3', kod: 'A3', ad: 'Aksaray 3', renk: '#1baf7a', mahsup: true, uretir: false },
-  { key: 'yilmaz_darilmaz', kod: 'YD', ad: 'Yılmaz Darılmaz', renk: '#C98500', mahsup: false, uretir: true },
-  { key: 'anka_mineral', kod: 'Anka', ad: 'Anka Mineral', renk: '#d55181', mahsup: false, uretir: true },
+  { key: OZK('YD'), kod: 'YD', ad: OZA('YD', 'YD Santrali'), renk: '#C98500', mahsup: false, uretir: true },
+  { key: OZK('Anka'), kod: 'Anka', ad: OZA('Anka', 'Anka Santrali'), renk: '#d55181', mahsup: false, uretir: true },
   { key: 'aksaray_enerji', kod: 'AE', ad: 'Aksaray Enerji Üretim', renk: '#6b5bd6', mahsup: false, uretir: true }
 ];
 const AYLAR = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
@@ -904,7 +931,7 @@ function cizSayac() {
       + kar.map(r => '<tr><td class="sol"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:' + r.sc.renk + ';margin-right:6px"></span><b>' + r.kod + '</b> ' + esc(r.sc.ad) + '</td>'
         + '<td class="ayr">' + (r.ig == null ? '—' : say(r.ig)) + '</td><td>' + (r.gv ? say(r.gv.veris) : '—') + '</td><td>' + (r.ig != null && r.gv ? say(r.ig - r.gv.veris) : '—') + '</td><td>' + (r.ig != null && r.gv ? pc(r.ig, r.gv.veris) : '—') + '</td>'
         + '<td class="ayr">' + (r.n ? say(r.yI) : '—') + '</td><td>' + (r.n ? say(r.yV) : '—') + '</td><td><b>' + (r.n ? say(r.yI - r.yV) : '—') + '</b></td><td>' + r.n + '</td></tr>').join('')
-      + '</tbody></table></div><div class="k">İç tüketim = inverter üretimi − sayaç verişi; üretim saatlerinde sayaç arkasında tüketilen enerji ile trafo/kablo kayıplarını içerir. Oran, inverterin sayaçtan ne kadar fazla gösterdiğidir. Bugün için yalnız iki tarafın da verisi tamamlanmış saatler karşılaştırılır. T1/T2 FusionSolar (Sera-1/Sera-2), YD Sungrow Darılmaz, Anka Sungrow HG YATIRIM AŞ, AE Inavitas Aksaray_GES verisidir; YD, Anka ve AE\'nin bugünkü saatlik verisi Pi\'nin canlı toplayıcısından (Sungrow/Inavitas, 10 dk), geçmiş günler günlük arşivden gelir. ' + (INV_CACHE[yilS] ? '' : 'İnverter verisi yükleniyor…') + '</div>';
+      + '</tbody></table></div><div class="k">İç tüketim = inverter üretimi − sayaç verişi; üretim saatlerinde sayaç arkasında tüketilen enerji ile trafo/kablo kayıplarını içerir. Oran, inverterin sayaçtan ne kadar fazla gösterdiğidir. Bugün için yalnız iki tarafın da verisi tamamlanmış saatler karşılaştırılır. T1/T2 FusionSolar (Sera-1/Sera-2), YD ve Anka Sungrow, AE Inavitas Aksaray_GES verisidir; YD, Anka ve AE\'nin bugünkü saatlik verisi Pi\'nin canlı toplayıcısından (Sungrow/Inavitas, 10 dk), geçmiş günler günlük arşivden gelir. ' + (INV_CACHE[yilS] ? '' : 'İnverter verisi yükleniyor…') + '</div>';
   } else if (sekme === 'fatura' && PARA) {
     govde = '<div id="mfBolum"><div class="k">Faturalar yükleniyor…</div></div>';
   } else {
@@ -951,10 +978,10 @@ function cizSayac() {
   document.getElementById('icerik').innerHTML = '<div style="display:flex;flex-direction:column;gap:20px">' + sekmeHtml + govde + '</div>';
   if (sekme === 'fatura' && PARA) mfCiz();
 }
-// ===== Mahsup › Fatura: A3 (Aksaray 3, tesisat 11200108) tedarikçi faturası + saatlik mahsup → mahsuplu fatura (KDV dahil)
+// ===== Mahsup › Fatura: A3 (Aksaray 3) tedarikçi faturası + saatlik mahsup → mahsuplu fatura (KDV dahil)
 // Kaynaklar: 1) elle / PDF'ten eklenen kayıt (epias-ptf n8n/fatura/mahsup_A3.json, öncelikli) 2) fatura sistemi (gesfin) faturası.
 // Hesap: Net enerji = aktif enerji − mahsup kWh × 2,909687; BTV %1 net enerjiden; KDV %20. Gecikme bedeli iki taraftan da çıkarılır.
-const MF_B = 2.909687, MF_TES = '11200108', MF_YOL = 'n8n/fatura/mahsup_A3.json';
+const MF_B = 2.909687, MF_TES = (OZ.tesisat || {}).A3 || '', MF_YOL = 'n8n/fatura/mahsup_A3.json';
 const MF = { kayit: null, gesfin: null, yuklendi: false, ay: null, form: null, durum: '' };
 const mfSayi = s => { if (s == null) return null; const t = String(s).trim().replace(/\s/g, ''); if (!t) return null; const n = Number(/,/.test(t) ? t.replace(/\./g, '').replace(',', '.') : t); return isFinite(n) ? n : null; };
 function mfGesfin(fg) {
@@ -1085,7 +1112,7 @@ async function mfYaz(fn, mesaj) {
   const g = await fetch(url + '?t=' + Date.now(), { headers: hd, cache: 'no-store' });
   if (!g.ok && g.status !== 404) throw new Error('okuma HTTP ' + g.status + (g.status === 401 || g.status === 403 ? ' (anahtar geçersiz ya da yetkisi yok)' : ''));
   const j = g.ok ? await g.json() : null;
-  const eski = j ? JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g, ''))))) : { aciklama: 'A3 (11200108) tedarikçi faturaları, mahsuplu fatura hesabı için (monitoring › Mahsup › Fatura). Tutarlar KDV hariç.', aylar: {} };
+  const eski = j ? JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g, ''))))) : { aciklama: 'A3 tedarikçi faturaları, mahsuplu fatura hesabı için (monitoring › Mahsup › Fatura). Tutarlar KDV hariç.', aylar: {} };
   eski.aylar = fn(eski.aylar || {}); eski.guncellendi = new Date().toISOString();
   const icerik = btoa(unescape(encodeURIComponent(JSON.stringify(eski, null, 1) + '\n')));
   const r = await fetch(url, { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, hd), body: JSON.stringify(Object.assign({ message: mesaj, content: icerik }, j ? { sha: j.sha } : {})) });
@@ -2591,11 +2618,11 @@ function ayToplam(o, m) {
 }
 // ===== Analiz: fatura (tüketim/üretim) ↔ sayaç (OSOS) ↔ inverter karşılaştırması =====
 const AN_AB = [
-  { kod: 'T1', ad: 'Tek Yıldız 1 (Sera-1)', osos: 'tekyildiz_1', inv: 'fusionsolar:NE=59224704', not: 'Sayaç arkasında yük yok: inverter − veriş ≈ trafo + kablo kaybı (%1–3 beklenir).' },
-  { kod: 'T2', ad: 'Tek Yıldız 2 (Sera-2)', osos: 'tekyildiz_2', inv: 'fusionsolar:NE=73686040', maden: true, not: 'Sayaç arkasında madencilik var: iç tüketim = inverter + çekiş − veriş = madencilik + kayıp.' },
-  { kod: 'YD', ad: 'Yılmaz Darılmaz', osos: 'yilmaz_darilmaz', inv: 'sungrow:5064453', yuk: true, not: 'Sayaç arkasında tesis tüketimi var (sadece izleme).' },
-  { kod: 'Anka', ad: 'Anka Mineral', osos: 'anka_mineral', inv: 'sungrow:5038906', not: 'Sayaç arkasında yük yok: inverter − veriş ≈ kayıp.' },
-  { kod: 'AE', ad: 'Aksaray Enerji', osos: 'aksaray_enerji', inv: 'inavitas:189', not: 'Inavitas günlük üretimi ile karşılaştırılır.' },
+  { kod: 'T1', ad: 'Tek Yıldız 1 (Sera-1)', osos: 'tekyildiz_1', inv: OZI('T1'), not: 'Sayaç arkasında yük yok: inverter − veriş ≈ trafo + kablo kaybı (%1–3 beklenir).' },
+  { kod: 'T2', ad: 'Tek Yıldız 2 (Sera-2)', osos: 'tekyildiz_2', inv: OZI('T2'), maden: true, not: 'Sayaç arkasında madencilik var: iç tüketim = inverter + çekiş − veriş = madencilik + kayıp.' },
+  { kod: 'YD', ad: OZA('YD', 'YD Santrali'), osos: OZK('YD'), inv: OZI('YD'), yuk: true, not: 'Sayaç arkasında tesis tüketimi var (sadece izleme).' },
+  { kod: 'Anka', ad: OZA('Anka', 'Anka Santrali'), osos: OZK('Anka'), inv: OZI('Anka'), not: 'Sayaç arkasında yük yok: inverter − veriş ≈ kayıp.' },
+  { kod: 'AE', ad: 'Aksaray Enerji', osos: 'aksaray_enerji', inv: OZI('AE'), not: 'Inavitas günlük üretimi ile karşılaştırılır.' },
   { kod: 'A3', ad: 'Aksaray 3 (tüketici)', osos: 'aksaray_3', inv: null, not: 'Üretim yok; tüketim faturası ve sayaç karşılaştırılır.' },
 ];
 const anSec = { ab: 'T2', ay: null };
@@ -2737,7 +2764,7 @@ async function cizAnaliz() {
   return h;
 }
 // ===== Fatura analizi: fatura.aksarayenerji.net (gesfin) faturaları ↔ sayaç (OSOS) ↔ inverter =====
-const FAT_TES = { '80010874': 'AE', '11116344': 'T1', '11116968': 'T2', '11111411': 'Anka', '11201655': 'YD', '11200108': 'A3' };
+const FAT_TES = Object.fromEntries(Object.entries(OZ.tesisat || {}).map(([k, v]) => [v, k]));
 const fatSec = { ab: 'hepsi', yil: null, ay: null, sekme: 'genel', rAy: null };
 let FATG = null;
 async function fatYukle() {
@@ -2777,11 +2804,11 @@ function fatKalem(k) {
 }
 const FAT_TUR = { uretim: ['Üretim satışı', '#1E7A3C'], tuketim: ['Tüketim (enerji + dağıtım)', '#D92D20'], sistem: ['Sistem kullanım bedeli', '#B25E00'], reaktif: ['Reaktif bedeli', '#6941C6'], yansitma: ['Yansıtma (iç)', '#0E7490'], isletim: ['İşletim bedeli', '#475467'], diger: ['Diğer', '#98A2B3'] };
 // ===== Fatura analizi › Reaktif: abone başına reaktif oranları (OSOS), saatlik profil, faturadaki cezalar, sorun ve çözüm =====
-const FAT_AD_YEDEK = { T1: 'Tek Yıldız-1 GES (Sera-1)', T2: 'Tek Yıldız-2 GES (Sera-2)', A3: 'Aksaray 3 (tüketim)', AE: 'Aksaray Enerji GES', YD: 'Yılmaz Darılmaz GES', Anka: 'Anka Mineral GES (Bağlıkaya)' };
+const FAT_AD_YEDEK = { T1: 'Tek Yıldız-1 GES (Sera-1)', T2: 'Tek Yıldız-2 GES (Sera-2)', A3: 'Aksaray 3 (tüketim)', AE: 'Aksaray Enerji GES', YD: OZA('YD_GES', 'YD GES'), Anka: OZA('Anka_GES', 'Anka GES') };
 const FAT_AD = {};
 const fatAd = kod => FAT_AD[kod] || FAT_AD_YEDEK[kod] || kod;
 const fatAdKod = kod => esc(fatAd(kod)) + ' <span style="font-size:.78em;font-weight:600;color:#667085;background:#EEF2F6;border-radius:5px;padding:1px 6px">' + esc(kod) + '</span>';
-const RK_OS = { T1: 'tekyildiz_1', T2: 'tekyildiz_2', A3: 'aksaray_3', AE: 'aksaray_enerji', YD: 'yilmaz_darilmaz', Anka: 'anka_mineral' };
+const RK_OS = { T1: 'tekyildiz_1', T2: 'tekyildiz_2', A3: 'aksaray_3', AE: 'aksaray_enerji', YD: OZK('YD'), Anka: OZK('Anka') };
 const RK_BILGI = {
   T1: { inv: 'Huawei (FusionSolar) · SmartLogger', bizim: true }, T2: { inv: 'Huawei (FusionSolar) · SmartLogger', bizim: true },
   AE: { inv: 'Inavitas izlemeli inverterler', bizim: true }, YD: { inv: 'Sungrow', bizim: false }, Anka: { inv: 'Sungrow', bizim: false }, A3: { inv: 'üretim yok (tüketim abonesi)', bizim: true }
@@ -2908,8 +2935,8 @@ async function cizFatura() {
   if (!fatSec.yil || !yillar.includes(fatSec.yil)) fatSec.yil = yillar[yillar.length - 1];
   const sec = FT.filter(f => (fatSec.ab === 'hepsi' || f.kod === fatSec.ab) && f.tarih.startsWith(fatSec.yil));
   // sayaç ay toplamları (veriş / çekiş) ve inverter
-  const OSK = { T1: 'tekyildiz_1', T2: 'tekyildiz_2', A3: 'aksaray_3', AE: 'aksaray_enerji', YD: 'yilmaz_darilmaz', Anka: 'anka_mineral' };
-  const INVK = { T1: 'fusionsolar:NE=59224704', T2: 'fusionsolar:NE=73686040', AE: 'inavitas:189', YD: 'sungrow:5064453', Anka: 'sungrow:5038906' };
+  const OSK = { T1: 'tekyildiz_1', T2: 'tekyildiz_2', A3: 'aksaray_3', AE: 'aksaray_enerji', YD: OZK('YD'), Anka: OZK('Anka') };
+  const INVK = { T1: OZI('T1'), T2: OZI('T2'), AE: OZI('AE'), YD: OZI('YD'), Anka: OZI('Anka') };
   const sayAy = (kod, m) => { const v = ((osos[OSK[kod]] || {}).veri) || {}; let c = 0, ve = 0, n = 0; for (const [g, s] of Object.entries(v)) if (g.startsWith(m)) for (const x of Object.values(s)) { c += +x.cekis || 0; ve += +x.veris || 0; n++; } return n ? { c, v: ve, n } : null; };
   const invAy = (kod, m) => { const s = S[INVK[kod]]; return s ? ayToplam(s, m) : null; };
   const ayEkle = (m, n) => { let [y, a] = m.split('-').map(Number); a += n; while (a < 1) { a += 12; y--; } while (a > 12) { a -= 12; y++; } return y + '-' + String(a).padStart(2, '0'); };
@@ -3742,7 +3769,7 @@ function kmpSema(K) {
   // eyleyiciler
   const ey = [
     ['tekyildiz_2', 'SmartLogger · Sera-2', 'fusionsolar'], ['tekyildiz_1', 'SmartLogger · Sera-1', 'fusionsolar'],
-    [['yilmaz_darilmaz', 'anka_mineral'], 'Sungrow · YD / Anka', 'sungrow'], [['aksaray_enerji', 'aksaray_3'], 'Yalnız sayaç · AE / A3', null]];
+    [[OZK('YD'), OZK('Anka')], 'Sungrow · YD / Anka', 'sungrow'], [['aksaray_enerji', 'aksaray_3'], 'Yalnız sayaç · AE / A3', null]];
   ey.forEach(([k, b, y_], i) => {
     const y = 30 + i * 84, ks = Array.isArray(k) ? k : [k], v = ks.map(x => A[x]).filter(Boolean), yaz = y_ && yz[y_] && yz[y_].dogrulandi && K.mod === 'otomatik';
     const d = v.length ? ['asim', 'dikkat', 'iyi'].find(s => v.some(x => kmpKotu(x) === s)) || 'yok' : 'yok';
@@ -3976,7 +4003,7 @@ function thBolum(cfg) {
 }
 // ===== İnverter detayı (prensip şemada kutuya tıklayınca): canlı değerler + proje tasarımı (inverter/tasarim.json) + string tablosu + son 14 gün
 let TAS = null; const INVY = {};
-const INV_SAN = { fusionsolar: { 'Sera-1': 'NE=59224704', 'Sera-2': 'NE=73686040' }, sungrow: { YD: '5064453', Anka: '5038906' }, inavitas: { AE: '189' } };
+const INV_SAN = { fusionsolar: { 'Sera-1': OZS('T1'), 'Sera-2': OZS('T2') }, sungrow: { YD: OZS('YD'), Anka: OZS('Anka') }, inavitas: { AE: OZS('AE') } };
 async function invDetayAc(kay, san, id) {
   let dl = document.getElementById('invDlg');
   if (!dl) { dl = document.createElement('dialog'); dl.id = 'invDlg'; dl.style.cssText = 'border:0;border-radius:14px;padding:0;max-width:min(1040px,96vw);width:96vw;box-shadow:0 20px 60px rgba(16,35,63,.35)'; dl.addEventListener('click', e => { if (e.target === dl) dl.close(); }); document.body.appendChild(dl); }
@@ -4494,9 +4521,9 @@ async function cizMiningPrensip() {
 }
 // Diğer santraller ve abonelikler: her biri bağımsız tek hat
 const TH_DIGER = [
-  { ab: 'YD', key: 'yilmaz_darilmaz', kaynak: 'sungrow', id: '5064453', ad: 'Yılmaz Darılmaz GES' },
-  { ab: 'Anka', key: 'anka_mineral', kaynak: 'sungrow', id: '5038906', ad: 'Anka Mineral GES (HG Yatırım)' },
-  { ab: 'AE', key: 'aksaray_enerji', kaynak: 'inavitas', id: '189', ad: 'Aksaray Enerji Üretim GES (Sapmaz)' },
+  { ab: 'YD', key: OZK('YD'), kaynak: 'sungrow', id: OZS('YD'), ad: OZA('YD_GES', 'YD GES') },
+  { ab: 'Anka', key: OZK('Anka'), kaynak: 'sungrow', id: OZS('Anka'), ad: OZA('Anka_GES_tam', 'Anka GES') },
+  { ab: 'AE', key: 'aksaray_enerji', kaynak: 'inavitas', id: OZS('AE'), ad: 'Aksaray Enerji Üretim GES (Sapmaz)' },
   { ab: 'A3', key: 'aksaray_3', ad: 'Aksaray 3 · tüketim aboneliği' }];
 // Tüketim aboneliği (A3): seçilen OSOS gününün saatlik çekişi (aşağı yönde kırmızı) + önceki gün (kesik çizgi) + saatin PTF'si
 const TUK_GUN = {};

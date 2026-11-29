@@ -16,6 +16,7 @@ description: "Ücretsiz VoxCPM2 seslendirme (Ses ve Video Üretim Atölyesi): Ge
 - **Bir videoda tek ses:** Videonun ortasında ses değiştirme. Bir videonun bütün parçaları aynı `ses` ile üretilir. Charon'la başlayan videoyu Vox'la bitirme; ya hepsini yeniden üret ya da bekle.
 - Klon: yalnız Ömer'in kendi sesi ya da açık izinli ses. Ünlü/izinsiz ses klonlanmaz (telif + yayın yasağı riski).
 - Metinde rakamları yazıyla yaz ("beş bin yüz otuz yedi"); kısaltmaları aç.
+- `sunucu/ses_kuyruk/` ElevenLabs (ücretli) kuyruğudur; Vox işleri oraya KONMAZ, yalnız `sunucu/vox_kuyruk/`.
 
 ## Sohbetten iş (Claude / Anti / GPT)
 `ekinciomer-ai/aesun` deposuna `sunucu/vox_kuyruk/<ad>.json` push et (ad: küçük harf, rakam, `_`):
@@ -45,6 +46,10 @@ description: "Ücretsiz VoxCPM2 seslendirme (Ses ve Video Üretim Atölyesi): Ge
 - Portal → Ses Atölyesi → **Klon ekle** (dosya ya da tarayıcıdan kayıt, 5–20 sn, izin kutusu zorunlu) / **Ses tasarla** (cinsiyet, yaş, renk → tarif).
 - Tutarlılık: her iş, sesin referans kaydından klonlanır. Tasarım sesinde ilk işte örnek üretilip kaydedilir, sonra hep o kullanılır.
 - Kütüphane sunucuda: `<aesun_veri>/ses/kutuphane.json` + `referans/`. Ses kaldırılınca dosyası `referans/arsiv/`'e gider.
+
+## Video analizi (aynı atölye)
+- Portal → Video ve Skiller → "Videoyu analiz et" istekleri sunucuda birikir. Ömer "analizleri işle" deyince: `icerik/analiz/AL` dosyasını değiştirip push et → `analiz_al.yml` istekleri `icerik/analiz/kuyruk/` altına alır (her sabah da kendiliğinden).
+- `video-dna-cikar` yöntemiyle analiz et, `icerik/analiz/sonuc/<kod>.md` yaz (ilk satır `# Başlık`), kuyruk dosyasını sil. Yeni stilse `icerik/skiller/<ad>/SKILL.md` + `icerik/VIDEO_FORMATLARI.md` satırı ekle ve Ömer'e skill öneri kartı çıkar. Push → `katalog.yml` kataloğu ve portalı günceller.
 
 ## Teknik
 - API: `sunucu/aesun/ses.py` (`/v1/ses/durum`, `/is`, `/kutuphane`, `/dosya/<kod>.mp3`, `/ornek/<id>`). Yetki: `yonetici`, `oz_ses`, `oz_ses_y`.

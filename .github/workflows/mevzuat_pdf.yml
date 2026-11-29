@@ -1,0 +1,46 @@
+name: Mevzuat ve karar PDF indir
+# Davalar → Mevzuat sekmesi için resmî metinleri PDF olarak indirir (kamuya açık kaynaklar):
+#   kanun:<no>      → mevzuat.gov.tr kanun PDF'i
+#   yon:<no>        → mevzuat.gov.tr kurum yönetmeliği PDF'i
+#   karar:<lexara document_id> → Lexara karar sayfası, Chrome ile PDF'e basılır
+# Çıktı: "mevzuat_pdf" çalışma eseri (3 gün). Gizli bilgi yok; yalnız kamuya açık mevzuat ve yargı kararları.
+on:
+  workflow_dispatch:
+    inputs:
+      liste:
+        description: "boşlukla ayrılmış: kanun:6446 yon:18985 karar:21760576 …"
+        required: true
+permissions:
+  contents: read
+jobs:
+  indir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: İndir
+        env:
+          LISTE: ${{ inputs.liste }}
+        run: |
+          mkdir -p cikti; cd cikti
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
+          for x in $LISTE; do
+            case "$x" in
+              kanun:[0-9]*) n=${x#kanun:}; curl -sL -A "$UA" --max-time 90 -o "kanun_$n.pdf" "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.$n.pdf" || true ;;
+              yon:[0-9]*) n=${x#yon:}; curl -sL -A "$UA" --max-time 90 -o "yon_$n.pdf" "https://www.mevzuat.gov.tr/File/GeneratePdf?mevzuatNo=$n&mevzuatTur=KurumVeKurulusYonetmeligi&mevzuatTertip=5" || true ;;
+              karar:[0-9]*) n=${x#karar:}
+                timeout 120 google-chrome --headless=new --no-sandbox --disable-gpu --virtual-time-budget=15000 --user-agent="$UA" --print-to-pdf="karar_$n.pdf" --no-pdf-header-footer "https://lexara.com.tr/karar/$n" >/dev/null 2>&1 || true
+                timeout 120 google-chrome --headless=new --no-sandbox --disable-gpu --virtual-time-budget=15000 --user-agent="$UA" --dump-dom "https://lexara.com.tr/karar/$n" > "karar_$n.html" 2>/dev/null || true ;;
+              *) echo "::warning::geçersiz: $x" ;;
+            esac
+          done
+          sudo apt-get -qq install -y poppler-utils >/dev/null 2>&1 || true
+          for f in *.pdf; do
+            [ -s "$f" ] || { echo "::warning::$f boş"; continue; }
+            t=$(file -b "$f" | cut -c1-20); s=$(pdfinfo "$f" 2>/dev/null | awk '/^Pages/{print $2}'); w=$(pdftotext "$f" - 2>/dev/null | wc -w)
+            echo "::notice::$f — $t — $s sayfa — $w kelime"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mevzuat_pdf
+          path: cikti/
+          retention-days: 3

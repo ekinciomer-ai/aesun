@@ -4,6 +4,8 @@ name: Ses Üretim Atölyesi (VoxCPM2)
 # Metinler ve klon sesler depoya ve günlüğe yazılmaz (yalnız sunucuda durur). Ayrıntı: sunucu/ses_atolyesi/BENIOKU.md
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '*/5 * * * *'   # sunucu kuyruğunu yoklar (portal işleri, içerik sesi); iş yoksa saniyeler içinde kapanır
   push:
     branches: [main]
     paths: ['sunucu/vox_kuyruk/*.json']
@@ -34,6 +36,17 @@ jobs:
           git config user.name "aesun-yayin"; git config user.email "yayin@aksarayenerji.net"
           mkdir -p sunucu/vox_kuyruk/alindi; git mv sunucu/vox_kuyruk/*.json sunucu/vox_kuyruk/alindi/ 2>/dev/null || true
           git commit -qm "Ses Atölyesi: depodaki işler sunucu kuyruğuna alındı" || true
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+      - name: İçerik sesi değiştiyse depoya yaz
+        run: |
+          set +e
+          [ "$($S "bash /opt/aesun/ses/sunucu_ses.sh varsayilan_degisti")" = 1 ] || exit 0
+          $S "bash /opt/aesun/ses/sunucu_ses.sh varsayilan_ver" > /tmp/v.json
+          python3 -c "import json;d=json.load(open('/tmp/v.json'));assert d.get('genel');print('::notice::içerik sesi:',d['genel']['ad'])" || exit 0
+          mkdir -p sunucu/vox_kuyruk && cp /tmp/v.json sunucu/vox_kuyruk/VARSAYILAN.json
+          git config user.name "aesun-yayin"; git config user.email "yayin@aksarayenerji.net"
+          git add sunucu/vox_kuyruk/VARSAYILAN.json; git diff --cached --quiet && exit 0
+          git commit -qm "Ses Atölyesi: içerik sesi güncellendi"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
       - name: Kuyruk boş mu?
         id: k

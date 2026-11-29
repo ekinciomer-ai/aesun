@@ -20,7 +20,7 @@ py() { python3 - "$@"; }
 case "${1:-}" in
 tetik)
   GHT=$(grep -h '^GH_TOKEN=' /opt/aesun/isler.env 2>/dev/null | head -1 | cut -d= -f2- | tr -d '\r"')
-  if [ -f $V/varsayilan.degisti ] && [ -n "$GHT" ]; then   # içerik sesi değişti: depodaki VARSAYILAN.json'u güncelle
+  if [ -f $V/varsayilan.degisti ] && [ -n "$GHT" ] && [ "$(date +%M)" = "07" ]; then   # içerik sesi değişti: depodaki VARSAYILAN.json'u güncelle
     k=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 -X POST -H "Authorization: Bearer $GHT" -H "Accept: application/vnd.github+json" \
         https://api.github.com/repos/ekinciomer-ai/aesun/actions/workflows/ses_varsayilan.yml/dispatches -d '{"ref":"main"}')
     [ "$k" = 204 ] && rm -f $V/varsayilan.degisti; echo "$(date -Is) varsayılan eşitleme: $k" >> $LOG
@@ -175,6 +175,9 @@ PY
 mp3_ver)
   K=${2:?}; case "$K" in *[!a-z0-9_]*) exit 1;; esac
   cat $V/cikti/$K.mp3
+  ;;
+varsayilan_degisti)
+  [ -f $V/varsayilan.degisti ] && echo 1 || echo 0
   ;;
 varsayilan_ver)
   # içerik sesini adı ve motoruyla verir (gizli alanlar yok); depodaki VARSAYILAN.json buradan yazılır

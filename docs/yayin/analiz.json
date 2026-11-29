@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-11-29T12:37+03:00",
+ "olusturma": "2026-11-29T12:57+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -681,7 +681,7 @@
    "neden": "videoların %67'i tuttu (eşik 216 izlenme / 48 sa)",
    "olculen": 3,
    "erken": 0,
-   "medyan_48sa": 650,
+   "medyan_48sa": 651,
    "tutma_orani": 67,
    "izlenme_yuzde": 56,
    "en_iyi": {
@@ -852,10 +852,10 @@
    "kanal": "Nasıl Yapıldı",
    "seri": "Sistem Nasıl Çalışır?",
    "karar": "ARTIR",
-   "neden": "videoların %80'i tuttu (eşik 207 izlenme / 48 sa)",
+   "neden": "videoların %80'i tuttu (eşik 208 izlenme / 48 sa)",
    "olculen": 5,
    "erken": 1,
-   "medyan_48sa": 654,
+   "medyan_48sa": 665,
    "tutma_orani": 80,
    "izlenme_yuzde": 40,
    "en_iyi": {
@@ -915,7 +915,7 @@
    "neden": "videoların %67'i tuttu (eşik 262 izlenme / 48 sa)",
    "olculen": 3,
    "erken": 0,
-   "medyan_48sa": 268,
+   "medyan_48sa": 269,
    "tutma_orani": 67,
    "izlenme_yuzde": 87,
    "en_iyi": {
@@ -958,15 +958,15 @@
   }
  ],
  "esikler": {
-  "Ancient Studio": 192,
+  "Estudio Antiguo": 136,
   "Antik Stüdyo": 637,
-  "Nasıl Yapıldı": 207,
-  "Kozmos Lab": 95,
-  "LVL MAX": 3315,
-  "Kozmos Lab TR": 216,
-  "Ömür Dediğin": 50,
   "Yolu Seç !": 262,
-  "Estudio Antiguo": 136
+  "Ancient Studio": 192,
+  "Ömür Dediğin": 50,
+  "Kozmos Lab": 95,
+  "Nasıl Yapıldı": 208,
+  "LVL MAX": 3315,
+  "Kozmos Lab TR": 216
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1144,7 +1144,7 @@
    },
    "17:00": {
     "n": 5,
-    "medyan": 268
+    "medyan": 269
    },
    "20:00": {
     "n": 5,
@@ -1158,7 +1158,7 @@
   "Nasıl Yapıldı": {
    "13:00": {
     "n": 3,
-    "medyan": 654
+    "medyan": 665
    },
    "19:00": {
     "n": 2,
@@ -1696,7 +1696,7 @@
   "Kozmos Lab: son 6 Short'tan 0 tanesi tuttu (eşik 95 izlenme / 48 sa).",
   "Kozmos Lab TR: son 6 Short'tan 4 tanesi tuttu (eşik 216 izlenme / 48 sa).",
   "LVL MAX: son 6 Short'tan 0 tanesi tuttu (eşik 3315 izlenme / 48 sa).",
-  "Nasıl Yapıldı: son 5 Short'tan 4 tanesi tuttu (eşik 207 izlenme / 48 sa).",
+  "Nasıl Yapıldı: son 5 Short'tan 4 tanesi tuttu (eşik 208 izlenme / 48 sa).",
   "Yolu Seç !: son 6 Short'tan 2 tanesi tuttu (eşik 262 izlenme / 48 sa).",
   "Ömür Dediğin: son 3 Short'tan 2 tanesi tuttu (eşik 50 izlenme / 48 sa).",
   "Ancient Studio · Tarihi Magazin: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
@@ -1714,7 +1714,7 @@
   "Kozmos Lab TR · Gezegen Kartları: ARTIR — videoların %75'i tuttu (eşik 216 izlenme / 48 sa).",
   "Kozmos Lab TR · Merak Lab: ARTIR — videoların %57'i tuttu (eşik 216 izlenme / 48 sa).",
   "LVL MAX · Gündem + Tarih: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %12.",
-  "Nasıl Yapıldı · Sistem Nasıl Çalışır?: ARTIR — videoların %80'i tuttu (eşik 207 izlenme / 48 sa).",
+  "Nasıl Yapıldı · Sistem Nasıl Çalışır?: ARTIR — videoların %80'i tuttu (eşik 208 izlenme / 48 sa).",
   "Yolu Seç ! · Kara Kutu · Hukuk Dosyaları: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
   "Yolu Seç ! · Yolu Seç · Hayatta Kalma İkilemi: ARTIR — videoların %67'i tuttu (eşik 262 izlenme / 48 sa).",
   "Yolu Seç ! · Yolu Seç · Isınma Turu: ARTIR — videoların %58'i tuttu (eşik 262 izlenme / 48 sa).",

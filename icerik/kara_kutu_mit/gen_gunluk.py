@@ -1,0 +1,62 @@
+# Günlük bölüm üreteci: bolumler_<..>.json → vm<N>/V*.wav kırpma, tl/mit<N>_tl.json, scene.html'e renderMit<N>
+# Kullanım: AESUN=... python3 gen_gunluk.py bolumler_mit25_27.json [N ...]
+import json,sys,os,re,subprocess
+import mk_tl,mk_ep
+AESUN=os.environ.get('AESUN','/home/claude/aesun')
+mk_tl.DISP.update({'sekiz bin dokuz yüz elli beş lirayı':'8.955 lirayı','yüzde yüz':'%100','on metre':'10 metre','on ay':'10 ay','üç ay':'3 ay','iki bin beş yüz lira':'2.500 lira'})
+def disp(x):
+  for a,b in mk_tl.DISP.items(): x=x.replace(a,b)
+  return x
+def find(caps,a,b,key):
+  key=disp(key).lower()
+  for i,(s0,s1,t) in enumerate(caps):
+    tt=t.replace('<br>',' ').lower()
+    if s0>=a-.01 and s0<b and key in tt: return i,s0+(s1-s0)*tt.index(key)/max(1,len(tt))
+  raise SystemExit(f'anahtar yok: {key}')
+E=json.load(open(sys.argv[1]));sel=[int(x) for x in sys.argv[2:]]
+s=open('scene.html').read()
+for e in E:
+  N=e['N']
+  if sel and N not in sel: continue
+  os.makedirs(f'vm{N}',exist_ok=True)
+  for i in range(1,8):
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f"{AESUN}/sunucu/tts_kuyruk/cikti/{e['kod']}__V{i}.mp3",'-af','silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse','-ar','44100','-ac','1',f'vm{N}/V{i}.wav'],check=True)
+  tiL=e['tiL']
+  def mapf(S,D,T):
+    caps=mk_tl.caps_for([p['metin'] for p in json.load(open(f"{AESUN}/sunucu/tts_kuyruk/tamam/{e['kod']}.json"))['parcalar']],S,D)
+    _,imp=find(caps,S[2],T['poll'],e['impKey'])
+    rw=tiL-2.6
+    return {'_imp':imp,'map':[[T['kaza'],1.8],[S[2],tiL-2],[imp,tiL],[T['poll'],tiL+1.4]],'rwTo':rw,'slowRate':(tiL-.2-rw)/(T['karar']-T['slow'])}
+  out=f'tl/mit{N}_tl.json'
+  T=mk_tl.build(e['kod'],f'vm{N}',out,mapf,[(1,'x')]*3,[(0,'x')]+[0,1.7])
+  C=T['caps'];S=T['_starts']
+  cl=[]
+  for k,txt in e['clues']:
+    i,_=find(C,S[4],T['karar'],k);s0,s1,tx=C[i];tt=tx.replace('<br>',' ');j=tt.lower().index(disp(k).lower())+len(k)+1
+    tc=s0+(s1-s0)*j/len(tt) if len(tt)-j>6 else C[min(i+1,len(C)-1)][0]
+    cl.append((round(tc+.15-S[4],2),txt))
+  rs=[]
+  for k,txt in e['reasons']:
+    _,t0=find(C,S[5],T['ders'],k);rs.append((round(max(0,t0-S[5]),2),txt))
+  _,th=find(C,S[5],T['ders'],e['hukumKey'])
+  T=mk_tl.build(e['kod'],f'vm{N}',out,mapf,cl,rs+[round(th-S[5],2),1.7])
+  # uzun altyazıyı (>50 karakter) ikiye böl
+  NC=[]
+  for a,b,tx in T['caps']:
+    tt=tx.replace('<br>',' ')
+    if len(tt)>50:
+      w=tt.split();h=min(range(2,len(w)-1),key=lambda h:abs(len(' '.join(w[:h]))-len(' '.join(w[h:]))));p1,p2=' '.join(w[:h]),' '.join(w[h:]);m=a+(b-a)*len(p1)/len(tt)
+      for q,(x0,x1) in [(p1,(a,m)),(p2,(m,b))]:
+        ww=q.split();hh=min(range(1,len(ww)),key=lambda h:abs(len(' '.join(ww[:h]))-len(' '.join(ww[h:])))) if len(q)>24 and len(ww)>2 else len(ww)
+        NC.append([round(x0,2),round(x1,2),' '.join(ww[:hh])+('<br>'+' '.join(ww[hh:]) if hh<len(ww) else '')])
+    else: NC.append([a,b,tx])
+  T['caps']=NC;json.dump(T,open(out,'w'),ensure_ascii=False)
+  print(N,'end',round(T['end'],1),'imp',round(T['_imp'],2),'kaza',round(T['kaza'],2),'poll',round(T['poll'],2),'karar',round(T['karar'],2),'ders',round(T['ders'],2))
+  # eski bloğu sil (yeniden üretim)
+  a=s.find(f"const T{N}=await")
+  if a>=0:
+    b=s.index("tags.innerHTML=tg;return true};",s.index(f"window.renderMit{N}=",a))+len("tags.innerHTML=tg;return true};");s=s[:a].rstrip('\n')+'\n'+s[b:].lstrip('\n')
+  ders=('<div id="card" style="top:20%;opacity:${o}"><div class="hd">MİT ÇÖKTÜ</div><div style="font-size:calc(var(--W)*0.047);font-weight:700;line-height:1.3">'+e['ders1']+
+   '</div><div style="margin-top:.8em;padding:.6em .7em;border-radius:10px;background:rgba(52,199,89,.15);border:1px solid #34c759;opacity:${n};font-size:calc(var(--W)*0.042);font-weight:800">'+e['ders2']+'</div></div>')
+  s=mk_ep.mk(s,str(N),e['sc'],e['upd'],e['hookNo'],e['hookMain'],'Peki mahkeme<br><span style="color:#ff453a">ne dedi?</span>',e['pollQ'],str(e['opts']),'MAHKEMENİN GEREKÇESİ',e['sonuc'],e['dogru'],ders,'if(t<T'+str(N)+'.kaza){'+e['camKaza']+'}',e['camRest'],e['camKarar'],'',e['black'],e['tagsK'],e['tagsS'],src=e['src'],stamp=e.get('stamp'))
+open('scene.html','w').write(s);print('scene.html yazıldı')

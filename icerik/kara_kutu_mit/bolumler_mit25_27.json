@@ -1,0 +1,194 @@
+[
+ {
+  "N": 26,
+  "kod": "KK_MIT_25",
+  "havuz": "KK_MIT_25_SU_BIRIKINTISI",
+  "hookNo": "MİT #25",
+  "src": "Danıştay",
+  "stamp": "'DANIŞTAY<br>ONADI'",
+  "sahne": "S[3].upd4 (29.11 yeni: gündüz otoyol, sol şeritte su birikintisi; araç kayıp orta ayırıcıda durur)",
+  "pollQ": "ZARARI KİM ÖDEDİ?",
+  "opts": [
+   [
+    "A",
+    "Sürücü, kendi kusuru"
+   ],
+   [
+    "B",
+    "Yarı yarıya paylaştılar"
+   ],
+   [
+    "C",
+    "Yoldan sorumlu idare"
+   ]
+  ],
+  "dogru": "Doğru şık: C",
+  "sonuc": "SONUÇ: İDARE 8.955 TL ÖDER",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Hasarı kasko ödedi"
+   ],
+   [
+    "İkinci ipucu",
+    "Sigorta, parayı idareden istedi"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Adli Tıp kusur oranını belirledi"
+   ]
+  ],
+  "reasons": [
+   [
+    "Mahkemeye göre",
+    "Adli Tıp: idare %100 kusurlu"
+   ]
+  ],
+  "hukumKey": "8.955",
+  "ders1": "Su birikintisi kazasında <b style=\"color:#ffb15c\">yoldan sorumlu idare de</b> ödeme yapabilir.",
+  "ders2": "🌧️ Suyu görünce<br><b style=\"color:#34c759\">hemen yavaşla.</b>",
+  "black": "ARAÇ ORTA AYIRICIYA<br><span style=\"color:#ff453a\">SAVRULDU</span>",
+  "sc": 3,
+  "upd": "upd4",
+  "tiL": 6.0,
+  "impKey": "orta ayırıcıda",
+  "hookMain": "“SUYA GİRİP<br>KAZA YAPTIYSAN<br><span style=\"color:#ffb15c;font-size:1.25em\">SUÇ</span><br>SENİNDİR”",
+  "camKaza": "const cz=Math.min(st.car.position.z,sc.M26.zW+34);P=new THREE.Vector3(2,10,cz-15);L=new THREE.Vector3(5.5,0,cz+10);f=50;",
+  "camRest": "const cz=Math.min(st.car.position.z,sc.M26.zW+34);P=new THREE.Vector3(2,10,cz-15);L=new THREE.Vector3(5.5,0,cz+10);f=50;",
+  "camKarar": "P=new THREE.Vector3(-1,12,sc.M26.zW+16);L=new THREE.Vector3(5,0,sc.M26.zW+36);f=50;",
+  "tagsK": "tg+=tag3(st.car,1.9,'SÜRÜCÜ','#ffd60a','#111');tg+=tag3(st.WG,.8,'SU BİRİKİNTİSİ','#0a84ff')",
+  "tagsS": "tg+=tag3(st.WG,.8,'KİM ÖDER?','#ffd60a','#111')"
+ },
+ {
+  "N": 27,
+  "kod": "KK_MIT_26",
+  "havuz": "KK_MIT_26_ANA_YOL",
+  "hookNo": "MİT #26",
+  "src": "Yargıtay",
+  "stamp": null,
+  "sahne": "S[4].upd7 (29.11 yeni: gece, ışıksız kavşak, sağda ara sokak + YOL VER / ANA YOL levhaları, motosiklet; çarpma anı siyah ekran)",
+  "pollQ": "OTOMOBİL SÜRÜCÜSÜNE NE OLDU?",
+  "opts": [
+   [
+    "A",
+    "Kusursuz, beraat etti"
+   ],
+   [
+    "B",
+    "Tali kusurlu, ertelenmiş hapis"
+   ],
+   [
+    "C",
+    "Tam kusurlu, hapse girdi"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: 10 AY HAPİS, ERTELENDİ",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Geçiş hakkı otomobilindi"
+   ],
+   [
+    "İkinci ipucu",
+    "Kavşakta hızını azaltmadı"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Far ya da kornayla uyarmadı"
+   ]
+  ],
+  "reasons": [
+   [
+    "Mahkemeye göre",
+    "Yol vermeyen motosikletli asli kusurlu"
+   ],
+   [
+    "Ama hızını",
+    "Hızını azaltmayan sürücü tali kusurlu"
+   ],
+   [
+    "Ehliyeti de",
+    "Ehliyet 3 ay geri alındı"
+   ]
+  ],
+  "hukumKey": "10 ay",
+  "ders1": "Geçiş hakkı, <b style=\"color:#ffb15c\">kavşakta yavaşlama</b> görevini kaldırmaz.",
+  "ders2": "⚠️ Işıksız kavşağa<br><b style=\"color:#34c759\">yavaşlayarak gir.</b>",
+  "black": "MOTOSİKLET SÜRÜCÜSÜ<br><span style=\"color:#ff453a\">AĞIR YARALANDI</span>",
+  "sc": 4,
+  "upd": "upd7",
+  "tiL": 5.4,
+  "impKey": "motosiklete çarpıyor",
+  "hookMain": "“ANA YOLDAYSAN<br>KAZADA<br><span style=\"color:#ffb15c;font-size:1.25em\">SUÇLU</span><br>SEN OLMAZSIN”",
+  "camKaza": "const cz=Math.min(st.car.position.z,sc.M27.zC-5);P=new THREE.Vector3(4,11,cz-16);L=new THREE.Vector3(-4,0,cz+11);f=50;",
+  "camRest": "const cz=Math.min(st.car.position.z,sc.M27.zC-5);P=new THREE.Vector3(4,11,cz-16);L=new THREE.Vector3(-4,0,cz+11);f=50;",
+  "camKarar": "P=new THREE.Vector3(4,13,sc.M27.zC-15);L=new THREE.Vector3(-4,0,sc.M27.zC+2);f=50;",
+  "tagsK": "tg+=tag3(st.car,1.9,'ANA YOL · OTOMOBİL','#ffd60a','#111');tg+=tag3(st.moto,1.9,'ARA SOKAK · MOTOSİKLET','#ff453a')",
+  "tagsS": "tg+=tag3(st.car,1.9,'KUSUR?','#ffd60a','#111')"
+ },
+ {
+  "N": 28,
+  "kod": "KK_MIT_27",
+  "havuz": "KK_MIT_27_DEGER_KAYBI",
+  "hookNo": "MİT #27",
+  "src": "Yargıtay",
+  "stamp": null,
+  "sahne": "S[5].upd3 (29.11 yeni: gündüz şehir içi, yol kenarında park halindeki araçlar; geçen otomobil sol arka köşeye çarpar)",
+  "pollQ": "DEĞER KAYBINI ALABİLDİ Mİ?",
+  "opts": [
+   [
+    "A",
+    "Hayır, sadece tamir parası"
+   ],
+   [
+    "B",
+    "Evet, çarpan sürücü öder"
+   ],
+   [
+    "C",
+    "Hayır, onu yalnız sigorta öder"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: 2.500 TL DEĞER KAYBI",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Araç sahibi: değeri düştü"
+   ],
+   [
+    "İkinci ipucu",
+    "Sürücü: hasar küçük"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Sürücü: sigorta ödesin"
+   ]
+  ],
+  "reasons": [
+   [
+    "Mahkeme davayı",
+    "Dava kabul edildi"
+   ],
+   [
+    "Sürücünün itirazları",
+    "Sürücünün itirazları reddedildi"
+   ]
+  ],
+  "hukumKey": "2.500",
+  "ders1": "Kaza aracının değerini düşürdüyse <b style=\"color:#ffb15c\">bu kaybı da isteyebilirsin.</b>",
+  "ders2": "🧾 Hasarı<br><b style=\"color:#34c759\">bilirkişiye tespit ettir.</b>",
+  "black": "PARK HALİNDEKİ ARACA<br><span style=\"color:#ff453a\">ÇARPTI</span>",
+  "sc": 5,
+  "upd": "upd3",
+  "tiL": 5.0,
+  "impKey": "araca çarpıyor",
+  "hookMain": "“KAZADAN SONRA<br>ARACIN<br><span style=\"color:#ffb15c;font-size:1.25em\">DEĞER KAYBI</span><br>İSTENEMEZ”",
+  "camKaza": "const cz=Math.min(st.car.position.z,sc.M28.zP-3);P=new THREE.Vector3(3,9,cz-14);L=new THREE.Vector3(-3,0,cz+8);f=48;",
+  "camRest": "const cz=Math.min(st.car.position.z,sc.M28.zP-3);P=new THREE.Vector3(3,9,cz-14);L=new THREE.Vector3(-3,0,cz+8);f=48;",
+  "camKarar": "P=new THREE.Vector3(2,10,sc.M28.zP-12);L=new THREE.Vector3(-4,0,sc.M28.zP+1);f=48;",
+  "tagsK": "tg+=tag3(st.car,1.9,'ÇARPAN ARAÇ','#ff453a');tg+=tag3(st.PC,1.9,'PARK HALİNDEKİ ARAÇ','#ffd60a','#111')",
+  "tagsS": "tg+=tag3(st.PC,1.9,'DEĞER KAYBI?','#ffd60a','#111')"
+ }
+]

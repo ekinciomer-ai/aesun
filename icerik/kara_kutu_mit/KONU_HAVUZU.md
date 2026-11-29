@@ -39,6 +39,9 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 27. Kırmızıda geçen yayaya çarpan sürücü suçsuzdur — KK_MIT_22 · teslim 28.11 (Yargıtay 12. CD E.2025/1139 K.2026/390, onama: yeşilde yavaşlamayan sürücü tali kusurlu, 1 yıl 8 ay hapis, ertelendi) https://lexara.com.tr/karar/21295917
 28. Otobüste ayaktayken düştüysen şoför sorumlu değildir — KK_MIT_23 · teslim 28.11 (Yargıtay 17. HD E.2015/13102 K.2016/7657, onama: ani kalkış + fren, 3.469 TL maddi + 5.000 TL manevi) https://lexara.com.tr/karar/4823910
 29. Otoyolda yoldaki taşlara çarptıysan zarar sana kalır — KK_MIT_24 · teslim 28.11 (Danıştay 15. D E.2014/627 K.2017/619, onama: idare hizmet kusuru, 9.500 TL) https://lexara.com.tr/karar/18748163
+30. Yolda biriken suya girip kaza yaptıysan suç senindir — KK_MIT_25 · teslim 29.11 (Danıştay 15. D E.2014/618 K.2017/790, onama: Adli Tıp idare %100 kusurlu, 8.955 TL) https://lexara.com.tr/karar/18748156
+31. Ana yoldaysan kazada suçlu olmazsın — KK_MIT_26 · teslim 29.11 (Yargıtay 12. CD E.2023/5137 K.2023/2577, onama: hızını azaltmayan anayol sürücüsü tali kusurlu, 10 ay hapis ertelendi, ehliyet 3 ay) https://lexara.com.tr/karar/318524
+32. Kazadan sonra aracın değer kaybı istenemez — KK_MIT_27 · teslim 29.11 (Yargıtay 17. HD E.2015/2044 K.2015/10094, onama: 2.500 TL değer kaybı) https://lexara.com.tr/karar/3797739
 
 ## Bekleyen (öncelik sırası)
 6. Park halindeki araca çarpıp gitmek önemsizdir — park halindeki araca çarpıp kaçma, tazminat/ceza
@@ -53,5 +56,4 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 22. Sarı ışıkta kavşağa girmek serbesttir — sarı ışıkta kavşağa giriş, kusur (28.11 eklendi)
 23. Geri manevra yaparken çarpan her zaman tam kusurludur — geri manevra, kusur paylaşımı (28.11 eklendi)
 24. Park etmiş aracın kapısını açarken çarpılırsa kapıyı açan sorumlu olmaz — kapı açma, bisikletli/motosikletli, kusur (28.11 eklendi)
-25. Yolda biriken suya girip kaza yaptıysan suç senindir — su birikintisi, idarenin hizmet kusuru (28.11 eklendi)
-26. Kazadan sonra aracın değer kaybı istenemez — değer kaybı tazminatı, sigorta (28.11 eklendi)
+27. Işıksız kavşakta sağdan gelen her zaman haklıdır — kontrolsüz kavşak, sağdan gelene yol verme, kusur (29.11 eklendi)

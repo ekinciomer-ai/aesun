@@ -1,5 +1,5 @@
 #!/bin/bash
-# Ses Üretim Atölyesi kurulumu (29.11.2026; güncelleme: say + depo_al tetik kilidi): sunucu betiği + dakikalık tetik zamanlayıcısı + tohum ses kütüphanesi + aesun-api (ses.py).
+# Ses Üretim Atölyesi kurulumu (29.11.2026; güncelleme: say + depo_al tetik kilidi + video analiz kuyruğu): sunucu betiği + dakikalık tetik zamanlayıcısı + tohum ses kütüphanesi + aesun-api (ses.py).
 # Var olan kütüphane/işler korunur (tohum yalnız kütüphane yoksa yazılır). API güncellemesi islem_api_guncelle.sh ile (yedek + sağlık + geri alma).
 set -uo pipefail
 mkdir -p /opt/aesun/ses

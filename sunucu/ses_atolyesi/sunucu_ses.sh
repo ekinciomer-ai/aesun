@@ -7,6 +7,7 @@
 #   kutuphane     : işçinin ürettiği tasarım sesi örneklerini kütüphaneye işler (yalnız ref alanı; diğer değişiklikleri ezmez)
 #   bitir <run>   : yarıda kalan işleri "hata" yapar, çalışıyor işaretini kaldırır
 #   say           : kuyruktaki iş sayısı
+#   analiz_ver    : sıradaki video analiz isteklerini verir (alındı yapar) · analiz_bitti <kod>
 #   depo_al       : stdin'deki tar'daki işleri (sohbetten gelen) kuyruğa ekler
 set -uo pipefail
 V=$(docker volume inspect aesun_aesun_veri -f '{{.Mountpoint}}' 2>/dev/null)/ses
@@ -120,6 +121,31 @@ PY
   ;;
 say)
   ls $V/kuyruk/*.json 2>/dev/null | wc -l
+  ;;
+analiz_ver)
+  # sıradaki analiz isteklerini stdout'a JSON listesi olarak verir ve "alındı" yapar (Claude/Anti/GPT işler)
+  mkdir -p $V/analiz
+  py "$V" <<'PY'
+import json, os, sys, time
+V = os.path.join(sys.argv[1], "analiz"); out = []
+for f in sorted(os.listdir(V)):
+    if not f.endswith(".json"): continue
+    p = os.path.join(V, f); d = json.load(open(p, encoding="utf-8"))
+    if d.get("durum") == "sırada":
+        out.append(dict(d)); d.update(durum="alındı", alindi=int(time.time()))
+        json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+print(json.dumps(out, ensure_ascii=False))
+PY
+  sahip
+  ;;
+analiz_bitti)
+  K=${2:?}; case "$K" in *[!a-z0-9_]*) exit 1;; esac
+  py "$V/analiz/$K.json" <<'PY'
+import json, sys, time
+p = sys.argv[1]; d = json.load(open(p, encoding="utf-8")); d.update(durum="tamam", bitti=int(time.time()))
+json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+PY
+  sahip
   ;;
 *) echo "kullanım: tetik|al|teslim|kutuphane|bitir|depo_al" >&2; exit 1;;
 esac

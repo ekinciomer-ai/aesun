@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>Ses Üretim Atölyesi · Aksaray Enerji</title>
+<title>Ses ve Video Üretim Atölyesi · Aksaray Enerji</title>
 <link rel="icon" href="../favicon.svg">
 <script>(function(){var S=null;try{var o=JSON.parse(localStorage.getItem('ae_portal')||'null');if(o&&o.S&&Date.now()<(o.son||0))S=o.S;}catch(e){}if(!S||!(S.ka||(S.anahtarlar||{}).oz_ses)){location.replace('../portal/?git=ses');return;}window._AE_S=S;})();</script>
 <style>
@@ -39,9 +39,19 @@ details{margin-top:10px}summary{cursor:pointer;font-size:13px;font-weight:600;co
 .uyari{background:#FFF8E6;border:1px solid #F2D9A0;border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.45}
 #mesaj{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--g);color:#fff;padding:10px 16px;border-radius:10px;font-size:13.5px;display:none;z-index:20;max-width:92vw}
 .kayit{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--k);animation:y 1s infinite}@keyframes y{50%{opacity:.2}}
+.sekmeler{max-width:1100px;margin:12px auto 0;padding:0 14px;display:flex;gap:8px}
+.sekmeler button{flex:1;max-width:240px;font:inherit;font-weight:600;padding:10px;border-radius:11px;border:1px solid var(--c);background:#fff;cursor:pointer}
+.sekmeler button.ak{background:var(--g);color:#fff;border-color:var(--g)}
+.skg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.sk{border:1px solid var(--c);border-radius:12px;padding:11px;display:flex;flex-direction:column;gap:6px;min-width:0;background:#fff}
+.sk b{font-size:13.5px}.sk p{margin:0;font-size:12.5px;color:#4A5160;line-height:1.45;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.sk .alt{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}.tg{font-size:11px;padding:2px 7px;border-radius:20px;background:var(--z);border:1px solid var(--c)}
+.tg.u{background:#E3F4EA;color:var(--y);border-color:#BFE3CC}.tg.k{background:#FFF4E0;color:#B26A00;border-color:#F2D9A0}
+.puan{font-size:11px;color:var(--m);font-weight:700}
 </style></head><body>
-<header><a href="../">← Portal</a><b>🎙️ Ses Üretim Atölyesi</b><span id="durumRozet">yükleniyor…</span></header>
-<main>
+<header><a href="../">← Portal</a><b>🎙️ Ses ve Video Üretim Atölyesi</b><span id="durumRozet">yükleniyor…</span></header>
+<nav class="sekmeler"><button id="sb1" class="ak" onclick="anaSekme(1)">🎙️ Ses</button><button id="sb2" onclick="anaSekme(2)">🎬 Video ve Skiller</button></nav>
+<main id="sekSes">
 <section class="kart">
   <h2>Yeni seslendirme <small>VoxCPM2 · ücretsiz · ticari kullanıma açık</small></h2>
   <label>Ses</label>
@@ -98,6 +108,32 @@ details{margin-top:10px}summary{cursor:pointer;font-size:13px;font-weight:600;co
     <b style="color:var(--g)">Ton etiketleri</b><br>Etiket, bir sonraki etikete kadar geçerli olur. <code>[normal]</code> ile geri dönersin. <code>[dur 0.8]</code> 0,8 saniye susar.
     Boş satır paragraf arası kısa nefes bırakır. Üretimi ayrı ve ücretsiz bir makine yapar; ilk iş yaklaşık 4 dakikada başlar, sonra 1 sn ses ≈ 7 sn sürer.
   </div>
+</section>
+</main>
+<main id="sekVideo" style="display:none">
+<section style="display:flex;flex-direction:column;gap:14px;min-width:0">
+  <div class="kart">
+    <h2>Ne üretmek istiyorsun? <small>kayıtlı skill ve formatlardan öneri</small></h2>
+    <textarea id="istem" style="min-height:90px" placeholder="ör. Ağrı Dağı'nın oluşumunu anlatan 60 sn Shorts, 3D sahne, heyecanlı anlatım"></textarea>
+    <div class="satir" style="margin-top:8px"><button class="btn mor" style="flex:0;white-space:nowrap" onclick="oner()">✨ Uygun skill'leri göster</button><span class="ince" style="flex:2">Seçtiğin skill'in komutunu kopyalayıp Claude'a, Anti'ye ya da GPT'ye ver. Hepsi aynı skill dosyasını kullanır.</span></div>
+    <div id="oneriler" style="margin-top:12px"></div>
+  </div>
+  <div class="kart">
+    <h2>Kütüphane <small id="katBilgi"></small></h2>
+    <div class="etiketler" id="katFiltre" style="margin-bottom:10px"></div>
+    <div class="skg" id="katalog"><span class="ince">yükleniyor…</span></div>
+  </div>
+</section>
+<section style="display:flex;flex-direction:column;gap:14px;min-width:0">
+  <div class="kart">
+    <h2>Videoyu analiz et <small>DNA çıkar → skill olarak kaydet</small></h2>
+    <label>Video adresi (TikTok, YouTube, Instagram…)</label><input type="text" id="aUrl" placeholder="https://www.tiktok.com/@hesap/video/…">
+    <label>Not <span class="ince">(neyi beğendin, hangi kanalda kullanılacak)</span></label><textarea id="aNot" style="min-height:70px"></textarea>
+    <label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="aSkill" checked> Yeni bir stilse skill olarak kaydedilsin</label>
+    <button class="btn mor" style="margin-top:10px" onclick="analizGonder()">🔍 Analize gönder</button>
+    <div class="ince" style="margin-top:8px">Analizi Claude yapar (Anti ya da GPT de yapabilir). Sohbette "analizleri işle" demen yeterli; ayrıca her sabah kuyruk kendiliğinden toplanır. Video dosyası analiz ettireceksen dosyayı sohbete gönder.</div>
+  </div>
+  <div class="kart"><h2>Analizler <button class="btn ik kc" style="margin-left:auto" onclick="analizYukle()">↻</button></h2><div id="analizler" class="ince">yükleniyor…</div></div>
 </section>
 </main>
 <div id="mesaj"></div>
@@ -267,6 +303,72 @@ async function tasarimEkle() {
     mesaj('Ses oluşturuldu ✓ İlk seslendirmede örneği kaydedilecek'); $('tAd').value = ''; yukle(); }
   catch (e) { mesaj('Eklenemedi: ' + e.message, 6000); }
 }
+
+// ---- Video ve Skiller ----
+const DEPO = 'https://github.com/ekinciomer-ai/aesun/blob/main/', HAM = 'https://raw.githubusercontent.com/ekinciomer-ai/aesun/main/';
+let KAT = { kayitlar: [], analizler: [] }, FILTRE = 'hepsi';
+const TURAD = { hepsi: 'Tümü', video: '🎬 Video', format: '🧩 Formatlar', fikir: '💡 Fikir / senaryo', analiz: '🔍 Analiz', kanal: '📺 Kanal', ses: '🎙️ Ses' };
+function anaSekme(n) { $('sekSes').style.display = n === 1 ? '' : 'none'; $('sekVideo').style.display = n === 2 ? '' : 'none'; $('sb1').classList.toggle('ak', n === 1); $('sb2').classList.toggle('ak', n === 2); if (n === 2 && !KAT.kayitlar.length) katYukle(); try { localStorage.setItem('ae_atolye_sekme', n); } catch (e) {} }
+const kucuk = t => String(t || '').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
+function maliyetTg(m) { m = String(m || ''); return '<span class="tg ' + (/ücretsiz/i.test(m) && !/kredi/i.test(m) ? 'u' : /kredi/i.test(m) ? 'k' : '') + '">' + esc(m.slice(0, 22) || '—') + '</span>'; }
+function kartHTML(x, puan) {
+  return '<div class="sk"><b>' + esc(x.ad) + '</b>' + (puan ? '<span class="puan">uyum ' + puan + '</span>' : '') + '<p>' + esc(x.aciklama) + '</p>'
+    + (x.arac ? '<p style="-webkit-line-clamp:2"><b style="font-size:12px">Araç:</b> ' + esc(x.arac) + '</p>' : '')
+    + '<div class="alt"><span class="tg">' + esc(x.tip === 'format' ? 'format' : x.tur) + '</span>' + maliyetTg(x.maliyet)
+    + '<a class="btn ik kc" style="text-decoration:none" target="_blank" rel="noopener" href="' + DEPO + esc(x.yol) + '">📄 Aç</a>'
+    + '<button class="btn ik kc" onclick="komutKopyala(\'' + esc(x.id) + '\')">📋 Komut</button></div></div>';
+}
+async function katYukle() {
+  try {
+    const r = await fetch(HAM + 'icerik/skiller/katalog.json?t=' + Date.now(), { cache: 'no-store' }); KAT = await r.json();
+    $('katBilgi').textContent = KAT.kayitlar.filter(x => x.tip === 'skill').length + ' skill · ' + KAT.kayitlar.filter(x => x.tip === 'format').length + ' format · güncelleme ' + (KAT.guncelleme || '');
+    $('katFiltre').innerHTML = Object.entries(TURAD).map(([k, a]) => '<span class="et' + (k === FILTRE ? ' sec' : '') + '" onclick="FILTRE=\'' + k + '\';katCiz()">' + a + '</span>').join('');
+    katCiz(); analizYukle();
+  } catch (e) { $('katalog').textContent = 'Katalog açılamadı: ' + e.message; }
+}
+function katCiz() {
+  document.querySelectorAll('#katFiltre .et').forEach((el, i) => el.classList.toggle('sec', Object.keys(TURAD)[i] === FILTRE));
+  const L = KAT.kayitlar.filter(x => FILTRE === 'hepsi' || (FILTRE === 'format' ? x.tip === 'format' : x.tip === 'skill' && x.tur === FILTRE));
+  $('katalog').innerHTML = L.map(x => kartHTML(x)).join('') || '<span class="ince">Bu türde kayıt yok.</span>';
+}
+const EK = { '3d': ['3d', 'uc boyut', 'three'], 'tablo': ['tablo', 'resim', 'yagliboya'], 'futbol': ['futbol', 'spor', 'efsane'], 'karanlik': ['gece', 'karanlik', 'yagmur', 'orman', 'ambiyans'],
+  'tarih': ['tarih', 'antik', 'osmanli', 'savas'], 'belgesel': ['belgesel', 'drone', 'gercek goruntu'], 'cizgi': ['cizgi', '2d', 'karikatur', 'animasyon'], 'analiz': ['analiz', 'dna', 'link', 'cozumle'] };
+function oner() {
+  const q = kucuk($('istem').value); if (!q.trim()) return mesaj('Ne üretmek istediğini yaz');
+  const kel = [...new Set(q.split(/[^a-z0-9]+/).filter(w => w.length > 2))];
+  for (const [k, ler] of Object.entries(EK)) if (ler.some(w => q.includes(w))) kel.push(...ler);
+  const sonuc = KAT.kayitlar.map(x => {
+    const ad = kucuk(x.ad + ' ' + x.id), ac = kucuk(x.aciklama + ' ' + (x.arac || '') + ' ' + (x.ornek || '')), tt = kucuk((x.tetik || []).join(' '));
+    let p = 0; for (const w of kel) { if (ad.includes(w)) p += 3; if (tt.includes(w)) p += 4; if (ac.includes(w)) p += 1; }
+    if (/ucretsiz/.test(kucuk(x.maliyet)) && !/kredi/.test(kucuk(x.maliyet))) p += 0.5;   // eşitlikte ücretsiz öne
+    return [p, x];
+  }).filter(([p]) => p >= 2).sort((a, b) => b[0] - a[0]).slice(0, 6);
+  $('oneriler').innerHTML = sonuc.length ? '<div class="skg">' + sonuc.map(([p, x]) => kartHTML(x, Math.round(p))).join('') + '</div>'
+    : '<div class="ince">Doğrudan eşleşen skill yok. Bu yeni bir tarz olabilir: örnek video linki varsa sağdan analize gönder.</div>';
+}
+function komutKopyala(id) {
+  const x = KAT.kayitlar.find(k => k.id === id), istek = $('istem').value.trim() || '(isteğini yaz)';
+  const t = x.tip === 'format' ? 'İstek: ' + istek + '\nFormat: ' + x.ad + ' (icerik/VIDEO_FORMATLARI.md). Bu formatın aracını ve skill\'ini kullanarak üret. Kurallar: icerik/skiller/BENIOKU.md'
+    : 'İstek: ' + istek + '\nSkill: ' + x.id + ' → ekinciomer-ai/aesun deposundaki ' + x.yol + ' dosyasını oku ve adımlarını uygula. Kurallar: icerik/skiller/BENIOKU.md';
+  navigator.clipboard.writeText(t).then(() => mesaj('Komut kopyalandı ✓ Claude, Anti ya da GPT\'ye yapıştır'), () => prompt('Kopyala:', t));
+}
+async function analizGonder() {
+  const url = $('aUrl').value.trim(); if (!/^https?:\/\//.test(url)) return mesaj('Geçerli bir video adresi gir');
+  try { await api('/analiz', { url, not: $('aNot').value.trim(), skill_yap: $('aSkill').checked }); $('aUrl').value = ''; $('aNot').value = ''; mesaj('Analiz kuyruğuna eklendi ✓', 4500); analizYukle(); }
+  catch (e) { mesaj('Gönderilemedi: ' + e.message, 6000); }
+}
+async function analizYukle() {
+  let L = []; try { L = (await api('/analiz')).analizler || []; } catch (e) {}
+  const bitti = Object.fromEntries((KAT.analizler || []).map(a => [a.kod, a]));
+  const RA = { 'sırada': ['sira', '⏳ Sırada'], 'alındı': ['isl', '🔍 İnceleniyor'], 'tamam': ['hazir', '✓ Hazır'] };
+  const satir = L.map(a => { const b = bitti[a.kod], [c, t] = b ? RA['tamam'] : (RA[a.durum] || ['sira', a.durum]);
+    return '<div class="is"><div class="ust"><b title="' + esc(a.url) + '">' + esc(b ? b.baslik : a.url.replace(/^https?:\/\/(www\.)?/, '')) + '</b><span class="rz ' + c + '">' + t + '</span></div>'
+      + '<div class="ince">' + zaman(a.zaman) + (a.not ? ' · ' + esc(a.not.slice(0, 120)) : '') + '</div>'
+      + (b ? '<div class="ince">' + esc(b.ozet) + '</div><div><a class="btn ik kc" style="text-decoration:none" target="_blank" rel="noopener" href="' + DEPO + esc(b.yol) + '">📄 DNA kartını aç</a></div>' : '') + '</div>'; });
+  const eski = (KAT.analizler || []).filter(a => !L.find(x => x.kod === a.kod)).map(b => '<div class="is"><div class="ust"><b>' + esc(b.baslik) + '</b><span class="rz hazir">✓ Hazır</span></div><div class="ince">' + esc(b.ozet) + '</div><div><a class="btn ik kc" style="text-decoration:none" target="_blank" rel="noopener" href="' + DEPO + esc(b.yol) + '">📄 DNA kartını aç</a></div></div>');
+  $('analizler').innerHTML = satir.concat(eski).join('') || 'Henüz analiz yok.';
+}
+try { if (localStorage.getItem('ae_atolye_sekme') === '2') anaSekme(2); } catch (e) {}
 yukle(); tahmin(); setInterval(() => { if (!document.hidden) yukle(); }, 20000);
 </script>
 </body></html>

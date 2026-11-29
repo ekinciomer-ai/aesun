@@ -211,3 +211,27 @@ def ornek(sid: str, request: Request):
         raise HTTPException(404, "örnek yok")
     tur = {"mp3": "audio/mpeg", "wav": "audio/wav", "webm": "audio/webm", "ogg": "audio/ogg", "m4a": "audio/mp4"}.get(p.suffix[1:], "application/octet-stream")
     return FileResponse(p, media_type=tur, headers=BAS)
+
+
+# ---- Video analiz kuyruğu: portal link gönderir; Claude (ya da Anti/GPT) analiz edip icerik/analiz/sonuc/<kod>.md yazar ----
+URL = re.compile(r"^https?://[^\s<>\"']{6,500}$")
+
+
+@router.post("/v1/ses/analiz")
+async def analiz_ekle(request: Request):
+    _yetki(request, True)
+    g = await _govde(request, 8192)
+    url = str(g.get("url") or "").strip()
+    if not URL.match(url):
+        raise HTTPException(400, "geçerli bir video adresi gir (https://…)")
+    kod = time.strftime("%Y%m%d_%H%M%S") + "_" + secrets.token_hex(2)
+    _jyaz(KOK / "analiz" / f"{kod}.json", {"kod": kod, "url": url, "not": str(g.get("not") or "")[:600],
+                                           "skill_yap": bool(g.get("skill_yap", True)), "durum": "sırada", "zaman": int(time.time())})
+    return JSONResponse({"tamam": True, "kod": kod}, headers=BAS)
+
+
+@router.get("/v1/ses/analiz")
+def analiz_liste(request: Request):
+    _yetki(request, False)
+    out = [d for d in (_joku(p, {}) for p in sorted((KOK / "analiz").glob("*.json"), reverse=True)[:60]) if d]
+    return JSONResponse({"tamam": True, "analizler": out}, headers=BAS)

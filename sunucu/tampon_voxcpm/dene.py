@@ -11,11 +11,12 @@ OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 METIN = ("Türkiye’nin çatısı neresi? Gelin, en yüksek on dağı haritada tek tek dolaşalım. "
          "Onuncu sıradan başlıyoruz… Ve birinci… Ağrı Dağı! Beş bin yüz otuz yedi metre ile Türkiye’nin zirvesi.")
-SESLER = {
-    "vox_erkek_belgesel": "A Turkish man in his 40s, deep warm voice, documentary narrator, dramatic and curious, clear Turkish pronunciation, expressive not monotone",
-    "vox_kadin_enerjik": "A Turkish woman in her 30s, energetic and friendly voice, lively social media narrator, clear Turkish pronunciation, expressive",
-    "vox_erkek_gizem": "A Turkish man, low calm voice, mysterious storyteller, slow pace, suspenseful",
-    "vox_tasarimsiz": None,
+SESLER = {  # 2. tur (29.11): erkek belgesel sesinin versiyonları, hepsi biraz hızlı
+    "vox_eb2_derin_hizli": "A Turkish man in his 40s, deep warm voice, documentary narrator, slightly fast pace, dramatic and curious, clear Turkish pronunciation, expressive",
+    "vox_eb2_genc_dinamik": "A Turkish man in his late 20s, bright energetic voice, fast-paced documentary narrator, excited and engaging, clear Turkish pronunciation",
+    "vox_eb2_bariton_sinematik": "A Turkish man in his 50s, rich baritone voice, cinematic trailer narrator, brisk pace, powerful and dramatic, clear Turkish pronunciation",
+    "vox_eb2_sicak_samimi": "A Turkish man in his 30s, warm friendly voice, storytelling YouTube narrator, lively brisk pace, natural and conversational, clear Turkish pronunciation",
+    "vox_eb2_haber_net": "A Turkish male news anchor, crisp authoritative voice, quick confident pace, clear Turkish pronunciation, engaging intonation",
 }
 gunluk = open(os.path.join(OUT, "gunluk.txt"), "w")
 def yaz(s):

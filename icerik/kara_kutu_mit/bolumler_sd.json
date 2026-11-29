@@ -1,0 +1,125 @@
+[
+ {
+  "n": 4,
+  "kod": "KK_SD_04",
+  "havuz": "KK_SD_04_PARA_IADE",
+  "w": "ofis",
+  "set": "banka",
+  "mode": "kalkis",
+  "v": [
+   "Gönderilen para geri döndüyse dolandırıcılık davası düşer. Genelde böyle bilinir. Peki mahkeme ne dedi?",
+   "Bir kişiye, arkadaşının sosyal medya hesabından mesaj geliyor. Arkadaşı kira borcu için dört yüz elli lira istiyor.",
+   "Para gönderiliyor. Ama aynı gün, para yatırılan hesaptan, bana ait değil açıklamasıyla geri iade ediliyor.",
+   "Sizce dava ne oldu? A, düştü, para geri döndü. B, teşebbüsten hapis cezası. C, sadece para cezası. Cevabını yoruma yaz.",
+   "Geri saralım. Sanık, arkadaşın sosyal medya profilini ele geçirmiş. Arkadaş listesindeki şikâyetçiye yazıp para istemiş. Şikâyetçi sonra arkadaşını arayınca gerçek ortaya çıkmış.",
+   "Mahkeme dedi ki: Para geri döndüğü için suç teşebbüs aşamasında kaldı. Ama dava düşmedi. Sanık bir yıl altı ay hapis cezası aldı. Yargıtay onadı.",
+   "Para geri dönse de dolandırıcılık cezasız kalmaz. Sen hangi şıkkı seçtin?"
+  ],
+  "impKey": "geri iade",
+  "hook": "“PARA<br>GERİ DÖNDÜ<br><span style=\"color:#ffb15c;font-size:1.25em\">DAVA</span><br>DÜŞER”",
+  "pollQ": "DAVA NE OLDU?",
+  "opts": [
+   [
+    "A",
+    "Düştü, para döndü"
+   ],
+   [
+    "B",
+    "Teşebbüsten hapis"
+   ],
+   [
+    "C",
+    "Sadece para cezası"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: 1 YIL 6 AY HAPİS",
+  "ders1": "Para dönse de <b style=\"color:#ffb15c\">dava düşmez.</b>",
+  "ders2": "⚖️ Teşebbüs de<br><b style=\"color:#34c759\">cezalandırılır.</b>",
+  "doc": [
+   "DEKONT",
+   [
+    "Havale: 450 TL",
+    "Açıklama:",
+    "“Bana ait değil”",
+    "İADE"
+   ]
+  ],
+  "black": "PARA<br><span style=\"color:#ff453a\">İADE EDİLDİ</span><br><span style=\"font-size:.55em\">aynı gün</span>",
+  "tagW": "ŞİKÂYETÇİ",
+  "tagB": "HESAP HIRSIZI",
+  "tagD": "DAVA DÜŞER Mİ?",
+  "clues": [
+   [
+    "Sanık, arkadaşın",
+    "Profil ele geçirilmiş"
+   ],
+   [
+    "Arkadaş listesindeki",
+    "Para istenmiş"
+   ],
+   [
+    "Şikâyetçi sonra",
+    "Gerçek ortaya çıkmış"
+   ]
+  ],
+  "reasons": [
+   [
+    "Para geri döndüğü",
+    "Teşebbüs aşaması"
+   ],
+   [
+    "Ama dava",
+    "Dava düşmedi"
+   ]
+  ],
+  "hukumKey": "bir yıl altı ay",
+  "baslik": "Dolandırıcılıkta Para İade Edilirse Dava Düşer mi? | Yargıtay",
+  "lex": "https://lexara.com.tr/karar/689210",
+  "cam": [
+   [
+    "alcak",
+    "kaza"
+   ],
+   [
+    "yaklas",
+    "kaza",
+    3.5
+   ],
+   [
+    "omuz_patron",
+    "_imp",
+    -1.5
+   ],
+   [
+    "genis",
+    "rew"
+   ],
+   [
+    "omuz_isci",
+    "slow"
+   ],
+   [
+    "yorunge",
+    "karar"
+   ],
+   [
+    "tepe",
+    "ders"
+   ]
+  ],
+  "camK": "yan_sol",
+  "N": "Sd4",
+  "sc": 12,
+  "upd": "upd",
+  "tiL": 6.0,
+  "hookNo": "SİBER DOLANDIRICILIK #4",
+  "hookMain": "“PARA<br>GERİ DÖNDÜ<br><span style=\"color:#ffb15c;font-size:1.25em\">DAVA</span><br>DÜŞER”",
+  "camKaza": "if(!window.__dSd4){S[12].setSet('banka','kalkis','ofis');S[12].setDoc(\"DEKONT\",[\"Havale: 450 TL\", \"Açıklama:\", \"“Bana ait değil”\", \"İADE\"],'');window.__dSd4=1}const c=CAMSHOT('yan_sol',sm(t/TSd4.kaza),st);P=c[0];L=c[1];f=c[2];",
+  "camRest": "if(!window.__dSd4){S[12].setSet('banka','kalkis','ofis');S[12].setDoc(\"DEKONT\",[\"Havale: 450 TL\", \"Açıklama:\", \"“Bana ait değil”\", \"İADE\"],'');window.__dSd4=1}const c=CAMSEQ(t,TSd4,st,[[\"alcak\", \"kaza\"], [\"yaklas\", \"kaza\", 3.5], [\"omuz_patron\", \"_imp\", -1.5], [\"genis\", \"rew\"], [\"omuz_isci\", \"slow\"], [\"yorunge\", \"karar\"], [\"tepe\", \"ders\"]]);P=c[0];L=c[1];f=c[2];",
+  "camKarar": "",
+  "exp": 1.0,
+  "tagsK": "tg+=tag3(st.wkr,2.0,'ŞİKÂYETÇİ','#ffd60a','#111');tg+=tag3(st.boss,2.0,'HESAP HIRSIZI','#ff453a')",
+  "tagsS": "tg+=tag3(st.doc,.35,'DAVA DÜŞER Mİ?','#ffd60a','#111')"
+ }
+]

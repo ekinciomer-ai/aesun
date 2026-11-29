@@ -1,74 +1,441 @@
 [
-{"n":1,"kod":"KK_SD_01","havuz":"KK_SD_01_HESAP_KIRALAMA","w":"isci","set":"restoran","mode":"giris",
- "v":["Hesabını kiraya verirsen sana bir şey olmaz, dolandıran başkası. Genelde böyle bilinir. Peki mahkeme ne dedi?",
-  "Bir genç kafede otururken yanına iki kişi geliyor. Kripto işleri için banka hesabın lazım, komisyon veririz diyorlar.",
-  "Genç banka hesabını veriyor. Birkaç gün sonra o hesaba, dolandırılan birinin parası geçiyor.",
-  "Sizce hesabını veren genç ceza aldı mı? A, hayır, dolandıran o değil. B, evet, hapis cezası. C, sadece para cezası. Cevabını yoruma yaz.",
-  "Geri saralım. Dolandırıcılar mağduru telefonla arayıp kendilerini başkomiser ve savcı olarak tanıtmış. Mağdur yüz yirmi iki bin lirayı başka bir hesaba göndermiş. Paranın bir kısmı gencin hesabına aktarılmış. Genç ifadesinde, dolandırıcı olabileceğini düşündüğünü ama paraya ihtiyacı olduğu için sustuğunu söylüyor.",
-  "Mahkeme dedi ki: Banka kayıtları, telefon kayıtları ve ifadeler birlikte değerlendirildi. Hesabını veren genç de nitelikli dolandırıcılıktan mahkûm oldu. Altı yıldan fazla hapis cezası verildi. Yargıtay onadı.",
-  "Hesabını kiraya vermek, dolandırıcılığa ortak olmaktır. Komisyon teklifine kanma. Sen hangi şıkkı seçtin?"],
- "impKey":"dolandırılan birinin","hook":"“HESABIMI<br>KİRALADIM<br><span style=\"color:#ffb15c;font-size:1.25em\">BANA BİR ŞEY</span><br>OLMAZ”",
- "pollQ":"CEZA ALDI MI?","opts":[["A","Hayır, dolandıran o değil"],["B","Evet, hapis cezası"],["C","Sadece para cezası"]],"dogru":"B",
- "sonuc":"SONUÇ: 6 YILDAN FAZLA HAPİS","ders1":"Hesap kiralamak <b style=\"color:#ffb15c\">ortaklıktır.</b>","ders2":"💸 Komisyon teklifine<br><b style=\"color:#34c759\">kanma.</b>",
- "doc":["ANLAŞMA",["Banka hesabı","kullanım karşılığı","komisyon ödenecek.","İmza: ............"]],
- "black":"HESABA<br><span style=\"color:#ff453a\">PARA DÜŞTÜ</span><br><span style=\"font-size:.55em\">“kripto işi” denmişti</span>",
- "tagW":"HESAP SAHİBİ","tagB":"ARACI","tagD":"ORTAK MI?",
- "clues":[["Dolandırıcılar mağduru","Sahte polis ve savcı"],["Paranın bir kısmı","Para gencin hesabına"],["Genç ifadesinde","“Şüphelendim, sustum”"]],
- "reasons":[["Banka kayıtları","Kayıtlar birlikte incelendi"],["Hesabını veren genç","Hesap sahibi de mahkûm"]],"hukumKey":"Altı yıldan fazla",
- "baslik":"Banka Hesabını Kiraya Vermenin Cezası Ne? IBAN Kiralama | Yargıtay","lex":"https://lexara.com.tr/karar/397758",
- "cam":[["genis","kaza"],["yan_sol","kaza",2.5],["omuz_patron","_imp",-1.6],["tepe","rew"],["yorunge","slow"],["yan","karar"],["genis","ders"]],"camK":"genis"},
-{"n":2,"kod":"KK_SD_02","havuz":"KK_SD_02_KAPORA","w":"ofis","set":"ofis2","mode":"masa",
- "v":["Küçük bir kapora dolandırıcılığı, basit bir suçtur. Genelde böyle bilinir. Peki mahkeme ne dedi?",
-  "Bir adam ikinci el araç arıyor. İnternette uygun fiyatlı bir ilan görüp ilandaki numarayı arıyor.",
-  "Satıcı kapora istiyor. Adam iki yüz lirayı satıcının verdiği hesaba yatırıyor. Sonra satıcıya bir daha ulaşamıyor.",
-  "Sizce bu basit dolandırıcılık mı? A, evet, tutar küçük. B, hayır, nitelikli dolandırıcılık. C, suç yok, alacak davası açılır. Cevabını yoruma yaz.",
-  "Geri saralım. Mahkeme ödeme dekontuna, ilan sitesinin yazısına ve internet bağlantısının tespitine bakıyor. İlanı sanığın verdiği ve parayı onun hesabına aldığı ortaya çıkıyor.",
-  "Mahkeme dedi ki: İnternetten ilan verip kapora toplamak, bilişim sistemleri kullanılarak işlenen nitelikli dolandırıcılıktır. Tutar sadece iki yüz lira olsa da satıcı nitelikli dolandırıcılıktan mahkûm oldu. Yargıtay onadı.",
-  "Kapora küçük olsa da suç ağır. Aracı görmeden para gönderme. Sen hangi şıkkı seçtin?"],
- "impKey":"bir daha ulaşamıyor","hook":"“KÜÇÜK<br>KAPORA<br><span style=\"color:#ffb15c;font-size:1.25em\">BASİT</span><br>SUÇ”",
- "pollQ":"BASİT Mİ, NİTELİKLİ Mİ?","opts":[["A","Basit, tutar küçük"],["B","Nitelikli dolandırıcılık"],["C","Suç yok, alacak davası"]],"dogru":"B",
- "sonuc":"SONUÇ: NİTELİKLİ DOLANDIRICILIK","ders1":"Tutar küçük olsa da <b style=\"color:#ffb15c\">suç ağır.</b>","ders2":"🚗 Aracı görmeden<br><b style=\"color:#34c759\">para gönderme.</b>",
- "doc":["İLAN",["Satılık araç","Uygun fiyat","Kapora: 200 TL","Hemen ara!"]],
- "black":"KAPORA<br><span style=\"color:#ff453a\">200 TL</span><br><span style=\"font-size:.55em\">satıcı kayıp</span>",
- "tagW":"ALICI","tagB":"SAHTE SATICI","tagD":"BASİT Mİ?",
- "clues":[["ödeme dekontuna","Ödeme dekontu"],["ilan sitesinin","İlan sitesinin yazısı"],["İlanı sanığın","İlan ve hesap sanığın"]],
- "reasons":[["İnternetten ilan","İnternet ilanı = bilişim"],["Tutar sadece","200 TL yine nitelikli"]],"hukumKey":"satıcı nitelikli",
- "baslik":"Kapora Dolandırıcılığı Cezası | Sahte İlan Yargıtay Kararı","lex":"https://lexara.com.tr/karar/21180240",
- "cam":[["genis","kaza"],["omuz_isci","_imp",-1.8],["yan_sol","rew"],["alcak","slow"],["yan_sol","karar"],["genis","ders"]],"camK":"tepe"},
-{"n":3,"kod":"KK_SD_03","havuz":"KK_SD_03_HESAP_CALMA","w":"kadin","set":"okul","mode":"masa",
- "v":["Arkadaşının hesabından birkaç yüz lira istemek ciddi bir suç değildir. Genelde böyle bilinir. Peki mahkeme ne dedi?",
-  "Bir genç kadına, kuzeninin sosyal medya hesabından mesaj geliyor. Kuzeni borçları olduğunu, biraz para lazım olduğunu yazıyor.",
-  "Yardım etmek için iki kez para gönderiyor. Toplam üç yüz seksen lira. Sonra yazışanın kuzeni olmadığı ortaya çıkıyor.",
-  "Sizce hesabı ele geçiren ne ceza aldı? A, ceza yok, tutar küçük. B, basit dolandırıcılık. C, nitelikli dolandırıcılık. Cevabını yoruma yaz.",
-  "Geri saralım. Sanık, kuzenin sosyal medya hesabını hukuka aykırı şekilde ele geçirmiş. Kendini kuzen gibi tanıtıp yazışmış. Para, sanığın eşine ait banka hesabına yatırılmış.",
-  "Mahkeme dedi ki: Başkasının sosyal medya hesabını ele geçirip para istemek, bilişim sistemleri kullanılarak işlenen nitelikli dolandırıcılıktır. Sanık mahkûm oldu. Yargıtay onadı.",
-  "Tanıdığın biri mesajla para isterse önce onu telefonla ara. Sen hangi şıkkı seçtin?"],
- "impKey":"kuzeni olmadığı","hook":"“BİRKAÇ<br>YÜZ LİRA<br><span style=\"color:#ffb15c;font-size:1.25em\">CİDDİ</span><br>DEĞİL”",
- "pollQ":"NE CEZA ALDI?","opts":[["A","Ceza yok, tutar küçük"],["B","Basit dolandırıcılık"],["C","Nitelikli dolandırıcılık"]],"dogru":"C",
- "sonuc":"SONUÇ: NİTELİKLİ DOLANDIRICILIK","ders1":"Hesap ele geçirip para istemek <b style=\"color:#ffb15c\">nitelikli suçtur.</b>","ders2":"📞 Para isteyeni<br><b style=\"color:#34c759\">önce telefonla ara.</b>",
- "doc":["MESAJ",["Kuzenim, acil","para lazım,","hesaba atar mısın?","Borcum var."]],
- "black":"YAZAN<br><span style=\"color:#ff453a\">KUZENİ DEĞİL</span><br><span style=\"font-size:.55em\">toplam 380 TL</span>",
- "tagW":"KUZEN","tagB":"HESAP HIRSIZI","tagD":"KİM YAZDI?",
- "clues":[["Sanık, kuzenin","Hesap ele geçirilmiş"],["Kendini kuzen","Kuzen gibi yazışmış"],["Para, sanığın","Para sanığa gitmiş"]],
- "reasons":[["Başkasının sosyal","Hesap ele geçirme = bilişim"],["Sanık mahkûm","Mahkûmiyet"]],"hukumKey":"Sanık mahkûm",
- "baslik":"Sosyal Medya Hesabım Çalındı, Arkadaşlarımdan Para İstendi | Yargıtay","lex":"https://lexara.com.tr/karar/2232971",
- "cam":[["genis","kaza"],["omuz_patron","kaza",3],["belge","_imp",-1.2],["yan_sol","rew"],["tepe","slow"],["yaklas","karar"],["yorunge","ders"]],"camK":"yan"},
-{"n":4,"kod":"KK_SD_04","havuz":"KK_SD_04_PARA_IADE","w":"ofis","set":"banka","mode":"kalkis",
- "v":["Gönderilen para geri döndüyse dolandırıcılık davası düşer. Genelde böyle bilinir. Peki mahkeme ne dedi?",
-  "Bir kişiye, arkadaşının sosyal medya hesabından mesaj geliyor. Arkadaşı kira borcu için dört yüz elli lira istiyor.",
-  "Para gönderiliyor. Ama aynı gün, para yatırılan hesaptan, bana ait değil açıklamasıyla geri iade ediliyor.",
-  "Sizce dava ne oldu? A, düştü, para geri döndü. B, teşebbüsten hapis cezası. C, sadece para cezası. Cevabını yoruma yaz.",
-  "Geri saralım. Sanık, arkadaşın sosyal medya profilini ele geçirmiş. Arkadaş listesindeki şikâyetçiye yazıp para istemiş. Şikâyetçi sonra arkadaşını arayınca gerçek ortaya çıkmış.",
-  "Mahkeme dedi ki: Para geri döndüğü için suç teşebbüs aşamasında kaldı. Ama dava düşmedi. Sanık bir yıl altı ay hapis cezası aldı. Yargıtay onadı.",
-  "Para geri dönse de dolandırıcılık cezasız kalmaz. Sen hangi şıkkı seçtin?"],
- "impKey":"geri iade","hook":"“PARA<br>GERİ DÖNDÜ<br><span style=\"color:#ffb15c;font-size:1.25em\">DAVA</span><br>DÜŞER”",
- "pollQ":"DAVA NE OLDU?","opts":[["A","Düştü, para döndü"],["B","Teşebbüsten hapis"],["C","Sadece para cezası"]],"dogru":"B",
- "sonuc":"SONUÇ: 1 YIL 6 AY HAPİS","ders1":"Para dönse de <b style=\"color:#ffb15c\">dava düşmez.</b>","ders2":"⚖️ Teşebbüs de<br><b style=\"color:#34c759\">cezalandırılır.</b>",
- "doc":["DEKONT",["Havale: 450 TL","Açıklama:","“Bana ait değil”","İADE"]],
- "black":"PARA<br><span style=\"color:#ff453a\">İADE EDİLDİ</span><br><span style=\"font-size:.55em\">aynı gün</span>",
- "tagW":"ŞİKÂYETÇİ","tagB":"HESAP HIRSIZI","tagD":"DAVA DÜŞER Mİ?",
- "clues":[["Sanık, arkadaşın","Profil ele geçirilmiş"],["Arkadaş listesindeki","Para istenmiş"],["Şikâyetçi sonra","Gerçek ortaya çıkmış"]],
- "reasons":[["Para geri döndüğü","Teşebbüs aşaması"],["Ama dava","Dava düşmedi"]],"hukumKey":"bir yıl altı ay",
- "baslik":"Dolandırıcılıkta Para İade Edilirse Dava Düşer mi? | Yargıtay","lex":"https://lexara.com.tr/karar/689210",
- "cam":[["alcak","kaza"],["yaklas","kaza",3.5],["omuz_patron","_imp",-1.5],["genis","rew"],["belge","slow"],["yan","karar"],["tepe","ders"]],"camK":"yan_sol"}
+ {
+  "n": 1,
+  "kod": "KK_SD_01",
+  "havuz": "KK_SD_01_HESAP_KIRALAMA",
+  "w": "isci",
+  "set": "restoran",
+  "mode": "giris",
+  "v": [
+   "Hesabını kiraya verirsen sana bir şey olmaz, dolandıran başkası. Genelde böyle bilinir. Peki mahkeme ne dedi?",
+   "Bir genç kafede otururken yanına iki kişi geliyor. Kripto işleri için banka hesabın lazım, komisyon veririz diyorlar.",
+   "Genç banka hesabını veriyor. Birkaç gün sonra o hesaba, dolandırılan birinin parası geçiyor.",
+   "Sizce hesabını veren genç ceza aldı mı? A, hayır, dolandıran o değil. B, evet, hapis cezası. C, sadece para cezası. Cevabını yoruma yaz.",
+   "Geri saralım. Dolandırıcılar mağduru telefonla arayıp kendilerini başkomiser ve savcı olarak tanıtmış. Mağdur yüz yirmi iki bin lirayı başka bir hesaba göndermiş. Paranın bir kısmı gencin hesabına aktarılmış. Genç ifadesinde, dolandırıcı olabileceğini düşündüğünü ama paraya ihtiyacı olduğu için sustuğunu söylüyor.",
+   "Mahkeme dedi ki: Banka kayıtları, telefon kayıtları ve ifadeler birlikte değerlendirildi. Hesabını veren genç de nitelikli dolandırıcılıktan mahkûm oldu. Altı yıldan fazla hapis cezası verildi. Yargıtay onadı.",
+   "Hesabını kiraya vermek, dolandırıcılığa ortak olmaktır. Komisyon teklifine kanma. Sen hangi şıkkı seçtin?"
+  ],
+  "impKey": "dolandırılan birinin",
+  "hook": "“HESABIMI<br>KİRALADIM<br><span style=\"color:#ffb15c;font-size:1.25em\">BANA BİR ŞEY</span><br>OLMAZ”",
+  "pollQ": "CEZA ALDI MI?",
+  "opts": [
+   [
+    "A",
+    "Hayır, dolandıran o değil"
+   ],
+   [
+    "B",
+    "Evet, hapis cezası"
+   ],
+   [
+    "C",
+    "Sadece para cezası"
+   ]
+  ],
+  "dogru": "B",
+  "sonuc": "SONUÇ: 6 YILDAN FAZLA HAPİS",
+  "ders1": "Hesap kiralamak <b style=\"color:#ffb15c\">ortaklıktır.</b>",
+  "ders2": "💸 Komisyon teklifine<br><b style=\"color:#34c759\">kanma.</b>",
+  "doc": [
+   "ANLAŞMA",
+   [
+    "Banka hesabı",
+    "kullanım karşılığı",
+    "komisyon ödenecek.",
+    "İmza: ............"
+   ]
+  ],
+  "black": "HESABA<br><span style=\"color:#ff453a\">PARA DÜŞTÜ</span><br><span style=\"font-size:.55em\">“kripto işi” denmişti</span>",
+  "tagW": "HESAP SAHİBİ",
+  "tagB": "ARACI",
+  "tagD": "ORTAK MI?",
+  "clues": [
+   [
+    "Dolandırıcılar mağduru",
+    "Sahte polis ve savcı"
+   ],
+   [
+    "Paranın bir kısmı",
+    "Para gencin hesabına"
+   ],
+   [
+    "Genç ifadesinde",
+    "“Şüphelendim, sustum”"
+   ]
+  ],
+  "reasons": [
+   [
+    "Banka kayıtları",
+    "Kayıtlar birlikte incelendi"
+   ],
+   [
+    "Hesabını veren genç",
+    "Hesap sahibi de mahkûm"
+   ]
+  ],
+  "hukumKey": "Altı yıldan fazla",
+  "baslik": "Banka Hesabını Kiraya Vermenin Cezası Ne? IBAN Kiralama | Yargıtay",
+  "lex": "https://lexara.com.tr/karar/397758",
+  "cam": [
+   [
+    "genis",
+    "kaza"
+   ],
+   [
+    "yan_sol",
+    "kaza",
+    2.5
+   ],
+   [
+    "omuz_patron",
+    "_imp",
+    -1.6
+   ],
+   [
+    "tepe",
+    "rew"
+   ],
+   [
+    "yorunge",
+    "slow"
+   ],
+   [
+    "yan",
+    "karar"
+   ],
+   [
+    "genis",
+    "ders"
+   ]
+  ],
+  "camK": "genis"
+ },
+ {
+  "n": 2,
+  "kod": "KK_SD_02",
+  "havuz": "KK_SD_02_KAPORA",
+  "w": "ofis",
+  "set": "ofis2",
+  "mode": "masa",
+  "v": [
+   "Küçük bir kapora dolandırıcılığı, basit bir suçtur. Genelde böyle bilinir. Peki mahkeme ne dedi?",
+   "Bir adam ikinci el araç arıyor. İnternette uygun fiyatlı bir ilan görüp ilandaki numarayı arıyor.",
+   "Satıcı kapora istiyor. Adam iki yüz lirayı satıcının verdiği hesaba yatırıyor. Sonra satıcıya bir daha ulaşamıyor.",
+   "Sizce bu basit dolandırıcılık mı? A, evet, tutar küçük. B, hayır, nitelikli dolandırıcılık. C, suç yok, alacak davası açılır. Cevabını yoruma yaz.",
+   "Geri saralım. Mahkeme ödeme dekontuna, ilan sitesinin yazısına ve internet bağlantısının tespitine bakıyor. İlanı sanığın verdiği ve parayı onun hesabına aldığı ortaya çıkıyor.",
+   "Mahkeme dedi ki: İnternetten ilan verip kapora toplamak, bilişim sistemleri kullanılarak işlenen nitelikli dolandırıcılıktır. Tutar sadece iki yüz lira olsa da satıcı nitelikli dolandırıcılıktan mahkûm oldu. Yargıtay onadı.",
+   "Kapora küçük olsa da suç ağır. Aracı görmeden para gönderme. Sen hangi şıkkı seçtin?"
+  ],
+  "impKey": "bir daha ulaşamıyor",
+  "hook": "“KÜÇÜK<br>KAPORA<br><span style=\"color:#ffb15c;font-size:1.25em\">BASİT</span><br>SUÇ”",
+  "pollQ": "BASİT Mİ, NİTELİKLİ Mİ?",
+  "opts": [
+   [
+    "A",
+    "Basit, tutar küçük"
+   ],
+   [
+    "B",
+    "Nitelikli dolandırıcılık"
+   ],
+   [
+    "C",
+    "Suç yok, alacak davası"
+   ]
+  ],
+  "dogru": "B",
+  "sonuc": "SONUÇ: NİTELİKLİ DOLANDIRICILIK",
+  "ders1": "Tutar küçük olsa da <b style=\"color:#ffb15c\">suç ağır.</b>",
+  "ders2": "🚗 Aracı görmeden<br><b style=\"color:#34c759\">para gönderme.</b>",
+  "doc": [
+   "İLAN",
+   [
+    "Satılık araç",
+    "Uygun fiyat",
+    "Kapora: 200 TL",
+    "Hemen ara!"
+   ]
+  ],
+  "black": "KAPORA<br><span style=\"color:#ff453a\">200 TL</span><br><span style=\"font-size:.55em\">satıcı kayıp</span>",
+  "tagW": "ALICI",
+  "tagB": "SAHTE SATICI",
+  "tagD": "BASİT Mİ?",
+  "clues": [
+   [
+    "ödeme dekontuna",
+    "Ödeme dekontu"
+   ],
+   [
+    "ilan sitesinin",
+    "İlan sitesinin yazısı"
+   ],
+   [
+    "İlanı sanığın",
+    "İlan ve hesap sanığın"
+   ]
+  ],
+  "reasons": [
+   [
+    "İnternetten ilan",
+    "İnternet ilanı = bilişim"
+   ],
+   [
+    "Tutar sadece",
+    "200 TL yine nitelikli"
+   ]
+  ],
+  "hukumKey": "satıcı nitelikli",
+  "baslik": "Kapora Dolandırıcılığı Cezası | Sahte İlan Yargıtay Kararı",
+  "lex": "https://lexara.com.tr/karar/21180240",
+  "cam": [
+   [
+    "genis",
+    "kaza"
+   ],
+   [
+    "omuz_isci",
+    "_imp",
+    -1.8
+   ],
+   [
+    "yan_sol",
+    "rew"
+   ],
+   [
+    "alcak",
+    "slow"
+   ],
+   [
+    "yan_sol",
+    "karar"
+   ],
+   [
+    "genis",
+    "ders"
+   ]
+  ],
+  "camK": "tepe"
+ },
+ {
+  "n": 3,
+  "kod": "KK_SD_03",
+  "havuz": "KK_SD_03_HESAP_CALMA",
+  "w": "kadin",
+  "set": "okul",
+  "mode": "masa",
+  "v": [
+   "Arkadaşının hesabından birkaç yüz lira istemek ciddi bir suç değildir. Genelde böyle bilinir. Peki mahkeme ne dedi?",
+   "Bir genç kadına, kuzeninin sosyal medya hesabından mesaj geliyor. Kuzeni borçları olduğunu, biraz para lazım olduğunu yazıyor.",
+   "Yardım etmek için iki kez para gönderiyor. Toplam üç yüz seksen lira. Sonra yazışanın kuzeni olmadığı ortaya çıkıyor.",
+   "Sizce hesabı ele geçiren ne ceza aldı? A, ceza yok, tutar küçük. B, basit dolandırıcılık. C, nitelikli dolandırıcılık. Cevabını yoruma yaz.",
+   "Geri saralım. Sanık, kuzenin sosyal medya hesabını hukuka aykırı şekilde ele geçirmiş. Kendini kuzen gibi tanıtıp yazışmış. Para, sanığın eşine ait banka hesabına yatırılmış.",
+   "Mahkeme dedi ki: Başkasının sosyal medya hesabını ele geçirip para istemek, bilişim sistemleri kullanılarak işlenen nitelikli dolandırıcılıktır. Sanık mahkûm oldu. Yargıtay onadı.",
+   "Tanıdığın biri mesajla para isterse önce onu telefonla ara. Sen hangi şıkkı seçtin?"
+  ],
+  "impKey": "kuzeni olmadığı",
+  "hook": "“BİRKAÇ<br>YÜZ LİRA<br><span style=\"color:#ffb15c;font-size:1.25em\">CİDDİ</span><br>DEĞİL”",
+  "pollQ": "NE CEZA ALDI?",
+  "opts": [
+   [
+    "A",
+    "Ceza yok, tutar küçük"
+   ],
+   [
+    "B",
+    "Basit dolandırıcılık"
+   ],
+   [
+    "C",
+    "Nitelikli dolandırıcılık"
+   ]
+  ],
+  "dogru": "C",
+  "sonuc": "SONUÇ: NİTELİKLİ DOLANDIRICILIK",
+  "ders1": "Hesap ele geçirip para istemek <b style=\"color:#ffb15c\">nitelikli suçtur.</b>",
+  "ders2": "📞 Para isteyeni<br><b style=\"color:#34c759\">önce telefonla ara.</b>",
+  "doc": [
+   "MESAJ",
+   [
+    "Kuzenim, acil",
+    "para lazım,",
+    "hesaba atar mısın?",
+    "Borcum var."
+   ]
+  ],
+  "black": "YAZAN<br><span style=\"color:#ff453a\">KUZENİ DEĞİL</span><br><span style=\"font-size:.55em\">toplam 380 TL</span>",
+  "tagW": "KUZEN",
+  "tagB": "HESAP HIRSIZI",
+  "tagD": "KİM YAZDI?",
+  "clues": [
+   [
+    "Sanık, kuzenin",
+    "Hesap ele geçirilmiş"
+   ],
+   [
+    "Kendini kuzen",
+    "Kuzen gibi yazışmış"
+   ],
+   [
+    "Para, sanığın",
+    "Para sanığa gitmiş"
+   ]
+  ],
+  "reasons": [
+   [
+    "Başkasının sosyal",
+    "Hesap ele geçirme = bilişim"
+   ],
+   [
+    "Sanık mahkûm",
+    "Mahkûmiyet"
+   ]
+  ],
+  "hukumKey": "Sanık mahkûm",
+  "baslik": "Sosyal Medya Hesabım Çalındı, Arkadaşlarımdan Para İstendi | Yargıtay",
+  "lex": "https://lexara.com.tr/karar/2232971",
+  "cam": [
+   [
+    "genis",
+    "kaza"
+   ],
+   [
+    "omuz_patron",
+    "kaza",
+    3
+   ],
+   [
+    "belge",
+    "_imp",
+    -1.2
+   ],
+   [
+    "yan_sol",
+    "rew"
+   ],
+   [
+    "tepe",
+    "slow"
+   ],
+   [
+    "yaklas",
+    "karar"
+   ],
+   [
+    "yorunge",
+    "ders"
+   ]
+  ],
+  "camK": "yan"
+ },
+ {
+  "n": 4,
+  "kod": "KK_SD_04",
+  "havuz": "KK_SD_04_PARA_IADE",
+  "w": "ofis",
+  "set": "banka",
+  "mode": "kalkis",
+  "v": [
+   "Gönderilen para geri döndüyse dolandırıcılık davası düşer. Genelde böyle bilinir. Peki mahkeme ne dedi?",
+   "Bir kişiye, arkadaşının sosyal medya hesabından mesaj geliyor. Arkadaşı kira borcu için dört yüz elli lira istiyor.",
+   "Para gönderiliyor. Ama aynı gün, para yatırılan hesaptan, bana ait değil açıklamasıyla geri iade ediliyor.",
+   "Sizce dava ne oldu? A, düştü, para geri döndü. B, teşebbüsten hapis cezası. C, sadece para cezası. Cevabını yoruma yaz.",
+   "Geri saralım. Sanık, arkadaşın sosyal medya profilini ele geçirmiş. Arkadaş listesindeki şikâyetçiye yazıp para istemiş. Şikâyetçi sonra arkadaşını arayınca gerçek ortaya çıkmış.",
+   "Mahkeme dedi ki: Para geri döndüğü için suç teşebbüs aşamasında kaldı. Ama dava düşmedi. Sanık bir yıl altı ay hapis cezası aldı. Yargıtay onadı.",
+   "Para geri dönse de dolandırıcılık cezasız kalmaz. Sen hangi şıkkı seçtin?"
+  ],
+  "impKey": "geri iade",
+  "hook": "“PARA<br>GERİ DÖNDÜ<br><span style=\"color:#ffb15c;font-size:1.25em\">DAVA</span><br>DÜŞER”",
+  "pollQ": "DAVA NE OLDU?",
+  "opts": [
+   [
+    "A",
+    "Düştü, para döndü"
+   ],
+   [
+    "B",
+    "Teşebbüsten hapis"
+   ],
+   [
+    "C",
+    "Sadece para cezası"
+   ]
+  ],
+  "dogru": "B",
+  "sonuc": "SONUÇ: 1 YIL 6 AY HAPİS",
+  "ders1": "Para dönse de <b style=\"color:#ffb15c\">dava düşmez.</b>",
+  "ders2": "⚖️ Teşebbüs de<br><b style=\"color:#34c759\">cezalandırılır.</b>",
+  "doc": [
+   "DEKONT",
+   [
+    "Havale: 450 TL",
+    "Açıklama:",
+    "“Bana ait değil”",
+    "İADE"
+   ]
+  ],
+  "black": "PARA<br><span style=\"color:#ff453a\">İADE EDİLDİ</span><br><span style=\"font-size:.55em\">aynı gün</span>",
+  "tagW": "ŞİKÂYETÇİ",
+  "tagB": "HESAP HIRSIZI",
+  "tagD": "DAVA DÜŞER Mİ?",
+  "clues": [
+   [
+    "Sanık, arkadaşın",
+    "Profil ele geçirilmiş"
+   ],
+   [
+    "Arkadaş listesindeki",
+    "Para istenmiş"
+   ],
+   [
+    "Şikâyetçi sonra",
+    "Gerçek ortaya çıkmış"
+   ]
+  ],
+  "reasons": [
+   [
+    "Para geri döndüğü",
+    "Teşebbüs aşaması"
+   ],
+   [
+    "Ama dava",
+    "Dava düşmedi"
+   ]
+  ],
+  "hukumKey": "bir yıl altı ay",
+  "baslik": "Dolandırıcılıkta Para İade Edilirse Dava Düşer mi? | Yargıtay",
+  "lex": "https://lexara.com.tr/karar/689210",
+  "cam": [
+   [
+    "alcak",
+    "kaza"
+   ],
+   [
+    "yaklas",
+    "kaza",
+    3.5
+   ],
+   [
+    "omuz_patron",
+    "_imp",
+    -1.5
+   ],
+   [
+    "genis",
+    "rew"
+   ],
+   [
+    "omuz_isci",
+    "slow"
+   ],
+   [
+    "yorunge",
+    "karar"
+   ],
+   [
+    "tepe",
+    "ders"
+   ]
+  ],
+  "camK": "yan_sol"
+ }
 ]

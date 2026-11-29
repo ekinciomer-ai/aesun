@@ -1,9 +1,9 @@
 # Kara Kutu · "Siber Dolandırıcılık" serisi üretici (kaynak: bolumler_sd_kaynak.json): mk_ep2 şablonunu kullanır, seri etiketlerini değiştirir.
 # Kullanım: python3 mk_sd.py [--tl] [Sd1 Sd2 ...]  (yalnız sesi hazır bölümleri ver)
-import json, sys
+import json, sys, os
 import mk_ep2, mk_tl
 # HIZLI KURGU (Ömer 23.11): ses %12 hızlı, cümle içi uzun duraksamalar kırpılır, parçalar arası boşluklar kısa, geri sayım 3 sn
-SESFILTRE='silenceremove=start_periods=1:start_threshold=-45dB,silenceremove=stop_periods=-1:stop_duration=0.22:stop_threshold=-42dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,atempo=1.12'
+SESFILTRE='silenceremove=start_periods=1:start_threshold=-45dB,silenceremove=stop_periods=-1:stop_duration=0.22:stop_threshold=-42dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,atempo='+os.environ.get('ATEMPO','1.40')
 import os, subprocess
 def trim(N, kod):
   os.makedirs(f'vm{N}', exist_ok=True)

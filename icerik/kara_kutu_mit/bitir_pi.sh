@@ -7,7 +7,7 @@
 set -e
 N=$1; TK=$2; HK=$3; AESUN=${AESUN:-/home/claude/aesun}; cd "$(dirname "$0")"
 pgrep -f "http.server 8765" >/dev/null || (nohup python3 -m http.server 8765 >/tmp/http.log 2>&1 &) ; sleep 1
-mkdir -p vm$N; for i in 1 2 3 4 5 6 7; do ffmpeg -y -loglevel error -i $AESUN/sunucu/tts_kuyruk/cikti/${TK}__V$i.mp3 -af "silenceremove=start_periods=1:start_threshold=-45dB,silenceremove=stop_periods=-1:stop_duration=0.22:stop_threshold=-42dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,atempo=1.12" -ar 44100 -ac 1 vm$N/V$i.wav; done
+mkdir -p vm$N; for i in 1 2 3 4 5 6 7; do ffmpeg -y -loglevel error -i $AESUN/sunucu/tts_kuyruk/cikti/${TK}__V$i.mp3 -af "silenceremove=start_periods=1:start_threshold=-45dB,silenceremove=stop_periods=-1:stop_duration=0.22:stop_threshold=-42dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,atempo=${ATEMPO:-1.12}" -ar 44100 -ac 1 vm$N/V$i.wav; done
 END=$(python3 -c "import json;print(round(json.load(open('tl/mit${N}_tl.json'))['end'],2))")
 python3 - $N $END <<'PY'
 import re,sys

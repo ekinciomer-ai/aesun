@@ -50,7 +50,7 @@ else
     [ "$NABIZ" = 1 ] && echo "*/5 * * * * flock -w 90 /tmp/aesun_cy.lock python3 $KOK/pi/cihaz_yonetimi.py >> $KOK/cihaz_yonetimi.log 2>&1"
     [ "$NABIZ" = 1 ] && echo "* * * * * flock -n /tmp/aesun_cy.lock python3 $KOK/pi/cihaz_yonetimi.py --tetik >> $KOK/cihaz_yonetimi.log 2>&1"
     [ "$NABIZ" = 1 ] && echo "* * * * * flock -n /tmp/aesun_og.lock python3 $KOK/pi/cihaz_ogrenme.py >> $KOK/cihaz_ogrenme.log 2>&1"
-    echo "*/30 * * * * git -C $KOK pull -q --ff-only >> $KOK/guncelle.log 2>&1 # aesun pull"
+    echo "*/30 * * * * cd $KOK && { git pull -q --ff-only || { git fetch -q origin main && git branch -f yedek-oto HEAD && git reset -q --hard origin/main && echo \"\$(date) onarildi: yerel ayrisma yedek-oto dalina alindi\"; }; } >> $KOK/guncelle.log 2>&1 # aesun pull"
     [ "$NABIZ" = 1 ] && echo "3,18,33,48 * * * * flock -n /tmp/aesun_ag.lock python3 $KOK/pi/ag_tara.py >> $KOK/ag_tara.log 2>&1"
     VPY="$EV/SAHA/antminer/venv/bin/python"; [ -x "$VPY" ] || VPY=python3
     [ "$NABIZ" = 1 ] && echo "2-59/5 * * * * flock -n /tmp/aesun_detay.lock $VPY $KOK/pi/cihaz_detay.py >> $KOK/cihaz_detay.log 2>&1"

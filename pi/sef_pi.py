@@ -3,7 +3,9 @@
 Pi'de toplayıcılar crontab + flock ile çalışır: bir süreç takılırsa kilidi tutar, sonraki çalışmalar atlanır ve veri bayatlar.
 Şef bunları çözer (sudo gerekmez, yalnız kendi süreçleri):
   takili    süresini aşmış toplayıcı sürecini durdurur (TERM, gerekirse KILL) → bir sonraki dakikada cron temiz başlatır
-  kod       git pull (yerel değişiklik / ayrık dal yüzünden) başarısızsa yerel değişikliği kenara alıp güncel koda geçer
+  kod       git pull (yerel değişiklik / ayrık dal yüzünden) başarısızsa yerel değişikliği kenara alıp güncel koda geçer;
+            yerel commit varsa yedek-oto-* dalına alır
+  koruma    Pi kopyasına pre-commit kancası + crontab'da kendini onaran 30 dk'lık pull satırı
   disk      disk %90'ı aşarsa büyük günlük dosyalarını kırpar
 Çözemediğini 'acik' olarak yazar. Çıktı: epias-ptf n8n/sef_pi.json (yalnız eylem olunca ya da saatte bir) — ns1 şefi ve panel okur.
 """
@@ -28,6 +30,43 @@ def sh(*a, t=120):
         return r.returncode, (r.stdout or "").strip(), (r.stderr or "").strip()
     except Exception as e:
         return 99, "", str(e)
+
+
+HOOK = """#!/bin/sh
+# aesun koruması (sef_pi.py kurar): saha Pi'sindeki bu kopya yalnız GitHub'dan güncellenir, burada commit yapılmaz.
+# 26 Kas'taki yerel commit Pi'nin tüm işlerini 3 gün durdurdu. Başka işler için ayrı klon kullanın.
+# Gerçekten gerekirse: AESUN_PI_COMMIT=1 git commit ...
+[ "$AESUN_PI_COMMIT" = 1 ] && exit 0
+echo "aesun (saha Pi): bu kopyada commit yapılmaz — ayrı bir klon kullanın." >&2
+exit 1
+"""
+
+
+def pull_satiri():
+    k = str(KOK)
+    return (f"*/30 * * * * cd {k} && {{ git pull -q --ff-only || {{ git fetch -q origin main && git branch -f yedek-oto HEAD"
+            f" && git reset -q --hard origin/main && echo \"$(date) onarildi: yerel ayrisma yedek-oto dalina alindi\"; }}; }}"
+            f" >> {k}/guncelle.log 2>&1 # aesun pull")
+
+
+def koruma_kur(kayit):
+    """1) .git/hooks/pre-commit: Pi kopyasında commit'i engeller. 2) crontab'daki 30 dk'lık pull satırını, ayrışmada kendini
+    onaran sürümle değiştirir — pi/ betikleri silinse bile kod geri gelsin (bu şef de o zaman çalışamaz)."""
+    hk = KOK / ".git" / "hooks" / "pre-commit"
+    if (KOK / ".git").is_dir() and (not hk.exists() or hk.read_text() != HOOK):
+        hk.parent.mkdir(parents=True, exist_ok=True)
+        hk.write_text(HOOK); os.chmod(hk, 0o755)
+        kayit("koruma", "Pi'deki aesun kopyasında commit koruması yoktu", "pre-commit kancası kuruldu", True)
+    k, o, _ = sh("crontab", "-l", t=20)
+    if k or "# aesun pull" not in o:
+        return
+    yeni = pull_satiri()
+    satirlar = o.splitlines()
+    degisti = [yeni if "# aesun pull" in x else x for x in satirlar]
+    if degisti != satirlar:
+        r = subprocess.run(["crontab", "-"], input="\n".join(degisti) + "\n", text=True, capture_output=True, timeout=20)
+        kayit("koruma", "crontab'daki kod güncellemesi ayrışmada duruyordu", "kendini onaran pull satırı kuruldu" if not r.returncode
+              else f"crontab yazılamadı: {(r.stderr or '')[-100:]}", not r.returncode)
 
 
 def main():
@@ -71,9 +110,27 @@ def main():
                     kayit("takili", f"{betik} takılı", f"durdurulamadı: {e}", False)
                 break
 
+    # 2a) koruma: Pi'deki çalışma kopyasında commit yapılmasın; cron'daki 30 dk'lık pull kendi kendini onarsın
+    try:
+        koruma_kur(kayit)
+    except Exception as e:
+        log("koruma kurulamadı:", e)
+
     # 2) kod güncellemesi
     k, _, e = sh("git", "-C", str(KOK), "fetch", "-q", "origin", "main", t=90)
     if not k:
+        # 29 Kas: başka bir oturum Pi'deki ~/aesun'da yerel commit yaptı (deponun çoğu silinmiş görünüyordu); pull --ff-only
+        # 3 gün reddedildi, pi/ betikleri yok olduğu için bu şef de çalışamadı. Yerel commit varsa yedek dala al, güncel koda dön.
+        _, ileri, _ = sh("git", "-C", str(KOK), "rev-list", "--count", "origin/main..HEAD")
+        if ileri.isdigit() and int(ileri) > 0:
+            _, kisa, _ = sh("git", "-C", str(KOK), "log", "-1", "--format=%h %an: %s", "HEAD")
+            dal = "yedek-oto-" + simdi.strftime("%Y%m%d%H%M")
+            sh("git", "-C", str(KOK), "branch", "-f", dal, "HEAD")
+            k3, _, e3 = sh("git", "-C", str(KOK), "reset", "-q", "--hard", "origin/main", t=300)
+            kayit("kod", f"Pi'deki kodda {ileri} yerel commit vardı ({kisa[:80]}); güncelleme engelleniyordu",
+                  f"yerel commit {dal} dalına alındı, güncel koda dönüldü" if not k3 else f"geri dönülemedi: {e3[-120:]}", not k3)
+            acik.append({"sorun": f"Pi'deki aesun kopyasında yerel commit bulundu ({kisa[:60]})",
+                         "neden": f"{dal} dalına yedeklendi; Pi'de aesun'a commit yapılmamalı (ayrı klon kullanın)"})
         _, geri, _ = sh("git", "-C", str(KOK), "rev-list", "--count", "HEAD..origin/main")
         _, son, _ = sh("git", "-C", str(KOK), "log", "-1", "--format=%ct", "origin/main")
         if int(geri or 0) > 0 and son.isdigit() and ts - int(son) > 45 * 60:     # 30 dk'lık pull iki kez kaçtı

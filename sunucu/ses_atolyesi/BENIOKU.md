@@ -12,11 +12,11 @@ Model: OpenBMB VoxCPM2 (Apache-2.0, ticari kullanım serbest). Ücretsiz, anahta
 Metinler ve klon sesler GitHub'a ve iş günlüğüne yazılmaz; yalnız sunucuda durur.
 
 ## Sohbetten iş (Claude)
-`sunucu/ses_kuyruk/<ad>.json` push et:
+`sunucu/vox_kuyruk/<ad>.json` push et:
 ```json
 {"ad": "Agri Shorts", "ses": "erkek_belgesel", "hiz": 1.15, "metin": "Türkiye'nin çatısı neresi? [gizem] Onuncu sıradan başlıyoruz…", "stil": "", "oto_ton": true}
 ```
-mp3: `sunucu/ses_kuyruk/cikti/<kod>.mp3` (kod: `YYYYMMDD_HHMMSS_<ad>`). İş portalın İşler listesinde de görünür.
+mp3: `sunucu/vox_kuyruk/cikti/<kod>.mp3` (kod: `YYYYMMDD_HHMMSS_<ad>`). İş portalın İşler listesinde de görünür.
 
 ## Ayarlar
 - `hiz` 0.6–1.6 (ses tonunu bozmadan hızlandırır), `ara` cümle arası boşluk (sn), `cfg` sese bağlılık 1–3.5, `adim` kalite 4–30.

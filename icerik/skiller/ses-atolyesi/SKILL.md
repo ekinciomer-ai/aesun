@@ -18,15 +18,15 @@ description: "Ücretsiz VoxCPM2 seslendirme (Ses ve Video Üretim Atölyesi): Ge
 - Metinde rakamları yazıyla yaz ("beş bin yüz otuz yedi"); kısaltmaları aç.
 
 ## Sohbetten iş (Claude / Anti / GPT)
-`ekinciomer-ai/aesun` deposuna `sunucu/ses_kuyruk/<ad>.json` push et (ad: küçük harf, rakam, `_`):
+`ekinciomer-ai/aesun` deposuna `sunucu/vox_kuyruk/<ad>.json` push et (ad: küçük harf, rakam, `_`):
 ```json
 {"ad": "Agri Shorts", "ses": "erkek_belgesel", "hiz": 1.15, "stil": "", "oto_ton": true,
  "metin": "Türkiye'nin çatısı neresi? [gizem] Onuncu sıradan başlıyoruz… [heyecan] Ve birinci… Ağrı Dağı!"}
 ```
 - Push, `ses_atolyesi.yml` işini başlatır. Açılış ~4 dk, sonra 1 sn ses ≈ 7 sn.
-- Çıktı: `sunucu/ses_kuyruk/cikti/<YYYYMMDD_HHMMSS>_<ad>.mp3` (aynı iş portalın İşler listesinde de görünür). İş bitince depoya commit edilir: `git pull` ile al.
+- Çıktı: `sunucu/vox_kuyruk/cikti/<YYYYMMDD_HHMMSS>_<ad>.mp3` (aynı iş portalın İşler listesinde de görünür). İş bitince depoya commit edilir: `git pull` ile al.
 - Bekleme: iş durumunu `https://api.github.com/repos/ekinciomer-ai/aesun/actions/workflows/ses_atolyesi.yml/runs?per_page=1` ile izle; `sleep` zinciri yerine döngüyle bak.
-- İş dosyası işlendikten sonra `sunucu/ses_kuyruk/alindi/` altına taşınır.
+- İş dosyası işlendikten sonra `sunucu/vox_kuyruk/alindi/` altına taşınır.
 
 ## Ayarlar
 | Alan | Aralık | Not |

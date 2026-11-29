@@ -1,12 +1,12 @@
 name: Ses Üretim Atölyesi (VoxCPM2)
 # Portal → Özel Alan → Ses Üretim Atölyesi işlerini seslendirir. Sunucudaki ses_tetik.sh kuyruğu görünce bu işi başlatır.
-# Sohbetten iş: sunucu/ses_kuyruk/<kod>.json push edilir → sunucu kuyruğuna taşınır; mp3 sunucu/ses_kuyruk/cikti/ altına da yazılır.
+# Sohbetten iş: sunucu/vox_kuyruk/<kod>.json push edilir → sunucu kuyruğuna taşınır; mp3 sunucu/vox_kuyruk/cikti/ altına da yazılır.
 # Metinler ve klon sesler depoya ve günlüğe yazılmaz (yalnız sunucuda durur). Ayrıntı: sunucu/ses_atolyesi/BENIOKU.md
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['sunucu/ses_kuyruk/*.json']
+    paths: ['sunucu/vox_kuyruk/*.json']
 permissions:
   contents: write
 concurrency: { group: ses-atolyesi, cancel-in-progress: false }
@@ -28,11 +28,11 @@ jobs:
           echo "ADRES=$ADRES" >> $GITHUB_ENV
       - name: Depodaki işleri sunucu kuyruğuna taşı
         run: |
-          ls sunucu/ses_kuyruk/*.json >/dev/null 2>&1 || exit 0
-          python3 sunucu/ses_atolyesi/depo_isi.py sunucu/ses_kuyruk /tmp/depo_isleri
+          ls sunucu/vox_kuyruk/*.json >/dev/null 2>&1 || exit 0
+          python3 sunucu/ses_atolyesi/depo_isi.py sunucu/vox_kuyruk /tmp/depo_isleri
           tar czf - -C /tmp/depo_isleri . | $S "bash /opt/aesun/ses/sunucu_ses.sh depo_al"
           git config user.name "aesun-yayin"; git config user.email "yayin@aksarayenerji.net"
-          mkdir -p sunucu/ses_kuyruk/alindi; git mv sunucu/ses_kuyruk/*.json sunucu/ses_kuyruk/alindi/ 2>/dev/null || true
+          mkdir -p sunucu/vox_kuyruk/alindi; git mv sunucu/vox_kuyruk/*.json sunucu/vox_kuyruk/alindi/ 2>/dev/null || true
           git commit -qm "Ses Atölyesi: depodaki işler sunucu kuyruğuna alındı" || true
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
       - name: Kuyruk boş mu?
@@ -58,15 +58,16 @@ jobs:
       - name: Seslendir (kuyruk boşalana kadar)
         if: steps.k.outputs.n != '0'
         env: { HF_HUB_DISABLE_TELEMETRY: '1', GRADIO_ANALYTICS_ENABLED: 'False' }
+        shell: bash
         run: |
-          set -uo pipefail
+          set +e -u   # boş kuyrukta ls'in hata kodu adımı düşürmesin
           echo "OMP_NUM_THREADS=$(nproc)" >> $GITHUB_ENV; export OMP_NUM_THREADS=$(nproc)
           cat > /tmp/teslim.sh <<'SH'
           #!/bin/bash
           # bir iş bitince: mp3 + durum sunucuya, depo işiyse mp3 depoya da
           K=$1; C=/tmp/ses_cik
           tar czf - -C $C cikti/$K.mp3 durum/$K.json 2>/dev/null | $S "bash /opt/aesun/ses/sunucu_ses.sh teslim $K"
-          if grep -q '"kaynak": "depo"' $C/durum/$K.json 2>/dev/null && [ -f $C/cikti/$K.mp3 ]; then mkdir -p $GITHUB_WORKSPACE/sunucu/ses_kuyruk/cikti; cp $C/cikti/$K.mp3 $GITHUB_WORKSPACE/sunucu/ses_kuyruk/cikti/; fi
+          if grep -q '"kaynak": "depo"' $C/durum/$K.json 2>/dev/null && [ -f $C/cikti/$K.mp3 ]; then mkdir -p $GITHUB_WORKSPACE/sunucu/vox_kuyruk/cikti; cp $C/cikti/$K.mp3 $GITHUB_WORKSPACE/sunucu/vox_kuyruk/cikti/; fi
           SH
           chmod +x /tmp/teslim.sh; export S
           for tur in 1 2 3 4 5 6; do
@@ -85,9 +86,9 @@ jobs:
         run: |
           $S "bash /opt/aesun/ses/sunucu_ses.sh bitir ${{ github.run_id }}" || true
           rm -f ~/.ssh/k
-          ls sunucu/ses_kuyruk/cikti/*.mp3 >/dev/null 2>&1 || exit 0
+          ls sunucu/vox_kuyruk/cikti/*.mp3 >/dev/null 2>&1 || exit 0
           git config user.name "aesun-yayin"; git config user.email "yayin@aksarayenerji.net"
-          git add -A sunucu/ses_kuyruk/cikti
+          git add -A sunucu/vox_kuyruk/cikti
           git diff --cached --quiet && exit 0
           git commit -qm "Ses Atölyesi: seslendirmeler $(TZ=Europe/Istanbul date +'%d.%m %H:%M')"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

@@ -1,6 +1,6 @@
-"""Sohbetten gelen işleri (sunucu/ses_kuyruk/<ad>.json) sunucu kuyruğu biçimine çevirir.
+"""Sohbetten gelen işleri (sunucu/vox_kuyruk/<ad>.json) sunucu kuyruğu biçimine çevirir.
 Girdi: {"ad": "...", "ses": "erkek_belgesel", "metin": "...", "hiz": 1.15, "stil": "", "oto_ton": true}
-Çıktı: <kod>.json (kaynak: depo). mp3, iş bitince sunucu/ses_kuyruk/cikti/<kod>.mp3 olarak depoya da yazılır."""
+Çıktı: <kod>.json (kaynak: depo). mp3, iş bitince sunucu/vox_kuyruk/cikti/<kod>.mp3 olarak depoya da yazılır."""
 import json, os, re, sys, time
 
 src, dst = sys.argv[1], sys.argv[2]

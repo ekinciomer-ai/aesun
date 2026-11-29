@@ -9,6 +9,8 @@ for f in sorted(os.listdir(src)):
     if not f.endswith(".json"):
         continue
     g = json.load(open(os.path.join(src, f), encoding="utf-8"))
+    if not isinstance(g, dict) or not g.get("metin"):
+        continue  # ayar dosyası (ör. VARSAYILAN.json) iş değildir
     ad = re.sub(r"[^a-z0-9_]", "", os.path.splitext(f)[0].lower())[:40] or "is"
     kod = (g.get("kod") and re.sub(r"[^a-z0-9_]", "", str(g["kod"]).lower())[:60]) or f"{time.strftime('%Y%m%d_%H%M%S')}_{ad}"
     clamp = lambda v, a, b, d: max(a, min(b, float(g.get(v, d))))

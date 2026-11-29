@@ -34,7 +34,7 @@ jobs:
           python3 sunucu/ses_atolyesi/depo_isi.py sunucu/vox_kuyruk /tmp/depo_isleri
           tar czf - -C /tmp/depo_isleri . | $S "bash /opt/aesun/ses/sunucu_ses.sh depo_al"
           git config user.name "aesun-yayin"; git config user.email "yayin@aksarayenerji.net"
-          mkdir -p sunucu/vox_kuyruk/alindi; git mv sunucu/vox_kuyruk/*.json sunucu/vox_kuyruk/alindi/ 2>/dev/null || true
+          mkdir -p sunucu/vox_kuyruk/alindi; for f in sunucu/vox_kuyruk/*.json; do grep -q '"metin"' "$f" && git mv "$f" sunucu/vox_kuyruk/alindi/; done 2>/dev/null || true
           git commit -qm "Ses Atölyesi: depodaki işler sunucu kuyruğuna alındı" || true
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
       - name: İçerik sesi değiştiyse depoya yaz

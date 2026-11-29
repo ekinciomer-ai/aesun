@@ -560,15 +560,15 @@
     "tur": "img"
    },
    {
-    "f": "https://raw.githubusercontent.com/atuizz/posewear/main/docs/lightbox.jpg",
-    "tur": "img"
-   },
-   {
     "f": "https://raw.githubusercontent.com/atuizz/posewear/main/docs/studio.jpg",
     "tur": "img"
    },
    {
-    "f": "https://raw.githubusercontent.com/atuizz/posewear/main/docs/home.jpg",
+    "f": "https://raw.githubusercontent.com/atuizz/posewear/main/docs/compare.jpg",
+    "tur": "img"
+   },
+   {
+    "f": "https://raw.githubusercontent.com/atuizz/posewear/main/docs/lightbox.jpg",
     "tur": "img"
    }
   ],
@@ -942,16 +942,6 @@
   ],
   "donanim": "cpu",
   "kaynak": "https://github.com/JGRFW/comfyui-AICG3D"
- },
- "wquguru/shisei": {
-  "dosyalar": [
-   {
-    "f": "https://raw.githubusercontent.com/wquguru/shisei/main/docs/screenshot.png",
-    "tur": "img"
-   }
-  ],
-  "donanim": "cpu",
-  "kaynak": "https://github.com/wquguru/shisei"
  },
  "storytold/filmcraft": {
   "dosyalar": [
@@ -1363,15 +1353,15 @@
     "tur": "img"
    },
    {
-    "f": "https://raw.githubusercontent.com/gserect-gif/cutout-app/main/docs/screenshot-gpu-auto.png",
+    "f": "https://raw.githubusercontent.com/gserect-gif/cutout-app/main/docs/screenshot-erase-button.png",
     "tur": "img"
    },
    {
-    "f": "https://raw.githubusercontent.com/gserect-gif/cutout-app/main/docs/screenshot-gpu-on.png",
+    "f": "https://raw.githubusercontent.com/gserect-gif/cutout-app/main/docs/screenshot-erase.png",
     "tur": "img"
    },
    {
-    "f": "https://raw.githubusercontent.com/gserect-gif/cutout-app/main/docs/screenshot-gpu-off.png",
+    "f": "https://raw.githubusercontent.com/gserect-gif/cutout-app/main/docs/screenshot-erase-result.png",
     "tur": "img"
    }
   ],
@@ -1539,20 +1529,6 @@
   "donanim": "cpu",
   "kaynak": "https://github.com/fengyuanchen/cropperjs"
  },
- "Quill400/windows-image-viewer": {
-  "dosyalar": [
-   {
-    "f": "https://raw.githubusercontent.com/Quill400/windows-image-viewer/main/assets/banner.png",
-    "tur": "img"
-   },
-   {
-    "f": "https://raw.githubusercontent.com/Quill400/windows-image-viewer/main/assets/features.png",
-    "tur": "img"
-   }
-  ],
-  "donanim": "cpu",
-  "kaynak": "https://github.com/Quill400/windows-image-viewer"
- },
  "Codelab781/windows-clipboard-sync-manager": {
   "dosyalar": [
    {
@@ -1566,6 +1542,20 @@
   ],
   "donanim": "cpu",
   "kaynak": "https://github.com/Codelab781/windows-clipboard-sync-manager"
+ },
+ "Quill400/windows-image-viewer": {
+  "dosyalar": [
+   {
+    "f": "https://raw.githubusercontent.com/Quill400/windows-image-viewer/main/assets/banner.png",
+    "tur": "img"
+   },
+   {
+    "f": "https://raw.githubusercontent.com/Quill400/windows-image-viewer/main/assets/features.png",
+    "tur": "img"
+   }
+  ],
+  "donanim": "cpu",
+  "kaynak": "https://github.com/Quill400/windows-image-viewer"
  },
  "Red2076-arch/waifu2x-image-upscaler-windows": {
   "dosyalar": [
@@ -1588,8 +1578,22 @@
     "tur": "img"
    }
   ],
-  "donanim": "cpu",
+  "donanim": "gpu",
   "kaynak": "https://github.com/jessolmstead/greycard"
+ },
+ "sdcb/SimdCodecs": {
+  "dosyalar": [
+   {
+    "f": "https://cv-public.sdcb.ai/simdcodecs/readme/showcase-v1.jpg",
+    "tur": "img"
+   },
+   {
+    "f": "https://cv-public.sdcb.ai/simdcodecs/readme/speed-v1-light.png",
+    "tur": "img"
+   }
+  ],
+  "donanim": "cpu",
+  "kaynak": "https://github.com/sdcb/SimdCodecs"
  },
  "bewCloud": {
   "dosyalar": [],

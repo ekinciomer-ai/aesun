@@ -93,3 +93,10 @@ Her parti: 3 konu kartı + 3 TTS metni + 3 önizleme isteği tek commit. Ömer �
 - [x] NY_SQ_08_ADA · Bilgi şıklı soru "Bu ada hangi ilde?": Marmara Adası (Balıkesir), Gökçeada (Çanakkale), Bozcaada (Çanakkale) — kanca: "Bu adada tek bir köy bile yok"
 - Not: Kağıt kebabı (Hatay ve Malatya ayrı tescilli) ve büryan (Siirt/Bitlis tartışmalı) çelişkili olduğu için kullanılmadı. "Türkiye'nin en kuzey noktası" (Sinop İnceburun / Kırklareli Kofçaz) kaynaklarda çelişkili, bilgi videosu bu yüzden ada sorusuna çevrildi. Urfa soğan kebabının serbest lisanslı fotoğrafı yok.
 - Not: Süreler 64/62/58 sn; havuza teslim, plan 01-03.01 13:00 (onay bekliyor).
+
+## Parti 16 — Karışık formatlar (2026-11-29)
+- [x] NY_EN_09_UCUS · En yoğun 3 havalimanı (DHMİ 2025): Antalya 39.160.491, Sabiha Gökçen 48.420.757, İstanbul 84.457.421 — kanca: "Trafiğin üçte birinden fazlası tek bir havalimanında". Esenboğa'nın 2025 yıllık rakamı bulunamadı (4. sıra belirsiz), liste 3'le sınırlandı.
+- [x] NY_BL_08_SAAT · 76 dakikalık yerel saat farkı: en batı Çanakkale (Gökçeada, 26° D), 19 meridyen × 4 dk, tuzak Hakkari → en doğu Iğdır (45° D); 2016'dan beri tek saat — kanca: "En doğudaki il hangisi?"
+- [x] NY_HF_09_GOZ · Görsel hafıza "Gözün ne kadar keskin?": Giresun, Malatya, Aydın (+Tekirdağ, Kahramanmaraş) — yeşil/turuncu/mor soruldu; bilgiler AB tescilli lezzetler (fındık, kayısı, incir)
+- Not: "İki denize kıyısı olan iller" (Tekirdağ/Muğla kaynaklarda çelişkili) ve Isparta gül yağı AB tescili (net değil) kullanılmadı.
+- Not: Süreler 59/58/60 sn (Gemini Charon/Puck); havuza teslim, plan 04-06.01 13:00 (onay bekliyor).

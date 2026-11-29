@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sungrow keşif: bir santralin (varsayılan Anka, 5038906) cihazlarından okunabilen TÜM ölçüm noktalarını çıkarır.
+"""Sungrow keşif: bir santralin (varsayılan Anka santrali) cihazlarından okunabilen TÜM ölçüm noktalarını çıkarır.
 
 - Cihaz listesi (tür, ad, model, iletişim/arıza durumu; seri no yalnız son 4 hane)
 - Nokta adları: /openapi/getOpenPointInfo (destekleniyorsa)
@@ -59,7 +59,11 @@ def nokta_adlari(cli, tur):
     return {}, {"hata": locals().get("hata")}
 
 
-def main(ps="5038906"):
+def main(ps=None):
+    if not ps:
+        import ozel_ayar
+        ozel_ayar.guncelle()
+        ps = (((ozel_ayar.oku().get("inv") or {}).get("Anka", "")).split(":", 1) + [""])[1]
     import sungrow_collector as S
     cli = S.SungrowClient()
     simdi = datetime.now(TR)
@@ -121,4 +125,4 @@ def main(ps="5038906"):
 
 if __name__ == "__main__":
     import saha_inverter  # noqa: F401  (osos.env yükler)
-    main(sys.argv[1] if len(sys.argv) > 1 else "5038906")
+    main(sys.argv[1] if len(sys.argv) > 1 else None)

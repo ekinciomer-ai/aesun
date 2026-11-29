@@ -1,7 +1,7 @@
 """AEMonitoring · Sungrow (YD, Anka) ve Inavitas (AE) canlı inverter toplayıcı — 10 dakikada bir (crontab).
 
 Çıktı (epias-ptf):
-  n8n/sungrow_son.json   {"guncelleme", "santraller": {"5064453": {ad, anlik_kw, bugun_kwh, saatlik_bugun{"HH": kWh}, inverterler[]}, ...}}
+  n8n/sungrow_son.json   {"guncelleme", "santraller": {"<santral>": {ad, anlik_kw, bugun_kwh, saatlik_bugun{"HH": kWh}, inverterler[]}, ...}}
   n8n/inavitas_son.json  aynı şema, santral "189"
 Sungrow saatlik: santralin "günlük üretim" sayacının (83022) 10 dk'lık artışları okunduğu saate yazılır (~yerel durum
 ~/.aesun/sungrow_saat.json). Inavitas saatlik: portalın saatlik grafiği (GetPlantGraphic, D).
@@ -28,7 +28,11 @@ def env_yukle():
 env_yukle()
 os.environ.setdefault("SUNGROW_TOKEN_FILE", str(AESUN / "sungrow_token.json"))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "toplayicilar"))
-SG_ADLAR = {"5064453": "Yılmaz Darılmaz GES", "5038906": "Anka Mineral GES (HG Yatırım)"}
+import ozel_ayar  # noqa: E402  gizli tesis ayarı (santral kimlikleri, adlar açık depoda tutulmaz)
+ozel_ayar.guncelle()
+_OZ = ozel_ayar.oku()
+_SG = lambda k: ((_OZ.get("inv") or {}).get(k, "").split(":", 1) + [""])[1]
+SG_ADLAR = {_SG(k): (_OZ.get("ad") or {}).get(a, k + " GES") for k, a in (("YD", "YD_GES"), ("Anka", "Anka_GES_tam")) if _SG(k)}
 DURUM = AESUN / "sungrow_saat.json"
 
 
@@ -37,7 +41,7 @@ def _yaz(yol, veri, mesaj):
     gh(yol, veri, sha, mesaj)
 
 
-# Sungrow inverter ayrıntı noktaları (keşif: inverter/sungrow_kesif_5038906.json)
+# Sungrow inverter ayrıntı noktaları (keşif: inverter/sungrow_kesif_<santral>.json)
 DETAY_ADLAR = {
     "1": "Bugün Wh", "2": "Toplam Wh", "4": "İç sıcaklık °C", "14": "DC güç W", "18": "Faz A V", "19": "Faz B V", "20": "Faz C V",
     "21": "Faz A A", "22": "Faz B A", "23": "Faz C A", "24": "Aktif güç W", "25": "Reaktif güç var", "26": "Güç faktörü",
@@ -185,7 +189,7 @@ def main():
             n = int(isaret.read_text() or 0) if isaret.exists() else 0
             if 0 <= n < 3:
                 isaret.write_text(str(n + 1))
-                K.main("5038906")
+                K.main(_SG("Anka"))
                 isaret.write_text("-1")
         except Exception as e:
             log("Sungrow keşif HATA:", str(e)[:300])

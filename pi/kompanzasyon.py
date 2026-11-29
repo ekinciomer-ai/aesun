@@ -25,6 +25,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ortak import AESUN, TR, gh, log, zaman
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "toplayicilar"))
+import ozel_ayar  # noqa: E402  müşteri adları ve santral kimlikleri açık depoda tutulmaz
+ozel_ayar.guncelle()
+_OZ = ozel_ayar.oku()
+_OK, _OA = _OZ.get("key") or {}, _OZ.get("ad") or {}
+_SG = lambda k: ((_OZ.get("inv") or {}).get(k, "").split(":", 1) + [""])[1]
 
 AYAR_YOL = "kompanzasyon.json"
 DURUM_YOL = "n8n/kompanzasyon_durum.json"
@@ -45,8 +51,8 @@ VARSAYILAN = {
     "aboneler": {
         "tekyildiz_2": {"ad": "Tekyıldız 2 (Sera-2)", "eyleyici": "fusionsolar", "tesis": "Sera-2", "logger": "NE=73686042", "ip": None, "q_sinir_kvar": 30},
         "tekyildiz_1": {"ad": "Tekyıldız 1 (Sera-1)", "eyleyici": "fusionsolar", "tesis": "Sera-1", "logger": "NE=59224706", "ip": None, "q_sinir_kvar": 30},
-        "yilmaz_darilmaz": {"ad": "Yılmaz Darılmaz", "eyleyici": "sungrow", "santral": "5064453", "q_sinir_kvar": 20},
-        "anka_mineral": {"ad": "Anka Mineral", "eyleyici": "sungrow", "santral": "5038906", "q_sinir_kvar": 20},
+        **{_OK[k]: {"ad": _OA.get(k, k + " Santrali"), "eyleyici": "sungrow", "santral": _SG(k), "q_sinir_kvar": 20}
+           for k in ("YD", "Anka") if _OK.get(k) and _SG(k)},
         "aksaray_enerji": {"ad": "Aksaray Enerji Üretim", "eyleyici": None},
         "aksaray_3": {"ad": "Aksaray 3", "eyleyici": None},
     },

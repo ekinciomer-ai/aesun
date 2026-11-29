@@ -82,7 +82,10 @@ def _ekle(hedef, kaynak):
         hedef[k] += kaynak[k]
 
 
-def hesapla(endeks, izleme_keys=("yilmaz_darilmaz", "anka_mineral", "aksaray_enerji"), yil="2026"):
+def hesapla(endeks, izleme_keys=None, yil="2026"):
+    if izleme_keys is None:   # mahsup dışı (yalnız izlenen) aboneler; müşteri anahtarları gizli ayardan
+        from .aboneler import ABONELER
+        izleme_keys = tuple(a["key"] for a in ABONELER if not a["mahsup"])
     """endeks: 2026_osos_endeks.json icerigi.
     Donus: {ay: {uretim, tuketim, mahsup, mahsup_dag, sonra, bedelli, izleme:{key:{u,t}}, gunler:{gun:{...,saatler:{..}}}}}"""
     aylar = {}

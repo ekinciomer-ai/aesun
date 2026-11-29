@@ -260,7 +260,8 @@ def sinir_al(kanal):
         pass
     ara = float(ayar.get("ara_saat", MIN_ARA_SAAT))
     if "gunluk" in ayar:
-        return min(int(ayar["gunluk"]), SINIR_KANAL_UST), ara, "ayar"
+        # kanal bazında üst sınır ayar dosyasında "ust" ile açılabilir (Ömer 29.11.2026: Antik Stüdyo bazen 6/gün)
+        return min(int(ayar["gunluk"]), int(ayar.get("ust", SINIR_KANAL_UST))), ara, "ayar"
     acilis = zaman_oku(ayar.get("acilis")) if ayar.get("acilis") else None
     if acilis and datetime.now(IST) - acilis < timedelta(days=YENI_HESAP_GUN):
         return SINIR_YENI, ara, f"yeni hesap (açılış {acilis:%d.%m.%Y})"

@@ -25,7 +25,6 @@ Facebook - https://goo.gl/XTWWGp
 Twitter - https://goo.gl/jg3TiX
 Snapchat: gokeroloji
 -------------------------------------------------------------
-mail: higoker@gmail.com
 
 #HalilİbrahimGöker
 Arkadaşlar selam, ben Halil İbrahim Göker, kanalıma ve videoma hoşgeldiniz. Bu bölümde, **eski dinler** deki inanışları ve **negatif enerji** kavramını **belgesel** tadında inceliyoruz. **Ottoman empire** döneminden günümüze ulaşan bu **tarih** kokan inanışlar hakkında **bilgi** edinecek, hatta bazı **haberler** niteliğinde detaylara ulaşacaksınız!

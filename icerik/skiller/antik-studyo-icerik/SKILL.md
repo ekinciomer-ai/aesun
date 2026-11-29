@@ -24,7 +24,7 @@ Yüzü görünmeyen tarih kanalları için konu seçer, bilgiyi kaynaktan doğru
 | Ancient Studio @ancientstudiotv | EN | İngiltere/ABD ya da genel küresel izleyici (Türkiye dışı) |
 | Estudio Antiguo @estudioantiguo | ES | İspanya + Latin Amerika |
 
-Hepsi arabas400.mrc@gmail.com altında marka kanalıdır. "YouTube TR" denince @antikstudyo kastedilir. Global kanalların konusu Türkiye gündeminden değil, hedef ülkenin gündeminden seçilir. Konular gelirin yüksek olduğu ülkelere göre, ülkeler arasında taşınabilir seçilir.
+Hepsi aynı Google hesabı altında marka kanalıdır. "YouTube TR" denince @antikstudyo kastedilir. Global kanalların konusu Türkiye gündeminden değil, hedef ülkenin gündeminden seçilir. Konular gelirin yüksek olduğu ülkelere göre, ülkeler arasında taşınabilir seçilir.
 
 ## Formatlar (konu × anlatım matrisi)
 

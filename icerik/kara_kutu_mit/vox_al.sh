@@ -12,3 +12,8 @@ for f in sunucu/vox_kuyruk/cikti/*_kk_sd_0*_v[1-7]_r.mp3; do
   [ -f "$f" ] || continue; k=$(basename $f .mp3 | grep -o "kk_sd_0[0-9]_v[1-7]"); e=${k%_v*}; v=${k##*_v}
   cp -f "$f" sunucu/tts_kuyruk/cikti/${e^^}__V$v.mp3; echo "yeniden: ${e^^} V$v"
 done
+# yalın Türkçe yeniden üretim (_t) en son ve geçerli sürümdür
+for f in ../../sunucu/vox_kuyruk/cikti/*_kk_sd_0*_v[1-7]_t.mp3 sunucu/vox_kuyruk/cikti/*_kk_sd_0*_v[1-7]_t.mp3; do
+  [ -f "$f" ] || continue; k=$(basename $f .mp3 | grep -o "kk_sd_0[0-9]_v[1-7]"); e=${k%_v*}; v=${k##*_v}
+  cp -f "$f" /home/claude/aesun/sunucu/tts_kuyruk/cikti/${e^^}__V$v.mp3; echo "T: ${e^^} V$v"
+done

@@ -57,7 +57,7 @@ for f in sorted(Path("/ac").glob("*.md")):
 P
 chown -R 1001:1001 "$T/yeni"; chmod 755 "$T"; chmod -R a+rX "$T/ac" "$T/s.py"
 IMG=$(docker inspect -f '{{.Image}}' aesun-api)
-docker run --rm --network none --user 1001 -v "$D/anahtar.bin":/k:ro -v "$D":/mevcut:ro -v "$T/ac":/ac:ro -v "$T/yeni":/yeni -v "$T/s.py":/s.py:ro "$IMG" python /s.py
+docker run --rm --network none --user 1001 -v "$D/anahtar.bin":/k:ro -v "$D/sunum":/mevcut:ro -v "$T/ac":/ac:ro -v "$T/yeni":/yeni -v "$T/s.py":/s.py:ro "$IMG" python /s.py
 rm -rf "$T/ac"
 for f in "$T"/yeni/*.sifreli; do
   n=$(basename "$f")

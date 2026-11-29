@@ -2,7 +2,9 @@ name: Mevzuat ve karar PDF indir
 # Davalar → Mevzuat sekmesi için resmî metinleri PDF olarak indirir (kamuya açık kaynaklar):
 #   kanun:<no>      → mevzuat.gov.tr kanun PDF'i
 #   yon:<no>        → mevzuat.gov.tr kurum yönetmeliği PDF'i
-#   karar:<lexara document_id> → Lexara karar sayfası, Chrome ile PDF'e basılır
+#   karar:<lexara document_id> → Lexara karar sayfası, Chrome ile PDF'e basılır (giriş isteyebilir)
+#   dt:<daire_no>_<esasyil>_<esasno>_<kararyil>_<kararno> → Danıştay karar arama (karararama.danistay.gov.tr), Chrome ile PDF
+# Çıktı ayrıca 'gecici-mevzuat-pdf' dalına itilir (yalnız kamuya açık metinler); alan taraf dalı siler.
 # Çıktı: "mevzuat_pdf" çalışma eseri (3 gün). Gizli bilgi yok; yalnız kamuya açık mevzuat ve yargı kararları.
 on:
   workflow_dispatch:
@@ -11,7 +13,7 @@ on:
         description: "boşlukla ayrılmış: kanun:6446 yon:18985 karar:21760576 …"
         required: true
 permissions:
-  contents: read
+  contents: write
 jobs:
   indir:
     runs-on: ubuntu-latest
@@ -30,6 +32,18 @@ jobs:
               karar:[0-9]*) n=${x#karar:}
                 timeout 120 google-chrome --headless=new --no-sandbox --disable-gpu --virtual-time-budget=15000 --user-agent="$UA" --print-to-pdf="karar_$n.pdf" --no-pdf-header-footer "https://lexara.com.tr/karar/$n" >/dev/null 2>&1 || true
                 timeout 120 google-chrome --headless=new --no-sandbox --disable-gpu --virtual-time-budget=15000 --user-agent="$UA" --dump-dom "https://lexara.com.tr/karar/$n" > "karar_$n.html" 2>/dev/null || true ;;
+              dt:*) IFS=_ read -r dd ey en ky kn <<< "${x#dt:}"
+                B="{\"data\":{\"andKelimeler\":[],\"orKelimeler\":[],\"notAndKelimeler\":[],\"notOrKelimeler\":[],\"daire\":\"$dd. Daire\",\"esasYil\":\"$ey\",\"esasIlkSiraNo\":\"$en\",\"esasSonSiraNo\":\"$en\",\"kararYil\":\"$ky\",\"kararIlkSiraNo\":\"$kn\",\"kararSonSiraNo\":\"$kn\",\"baslangicTarihi\":\"\",\"bitisTarihi\":\"\",\"mevzuatNumarasi\":\"\",\"mevzuatAdi\":\"\",\"madde\":\"\",\"siralama\":\"1\",\"siralamaDirection\":\"desc\",\"pageSize\":10,\"pageNumber\":1}}"
+                [ "$dd" = "iddk" ] && B=$(echo "$B" | sed 's/"iddk. Daire"/"İdari Dava Daireleri Kurulu"/')
+                R=$(curl -s -A "$UA" --max-time 60 -H 'Content-Type: application/json; charset=UTF-8' -H 'X-Requested-With: XMLHttpRequest' -X POST https://karararama.danistay.gov.tr/detayliArama -d "$B" || true)
+                id=$(printf '%s' "$R" | python3 -c 'import sys,json
+try:
+  d=json.load(sys.stdin)["data"]["data"]; print(d[0]["id"] if d else "")
+except Exception: print("")')
+                if [ -n "$id" ]; then
+                  curl -s -A "$UA" --max-time 60 -o "dt_${x#dt:}.html" "https://karararama.danistay.gov.tr/getDokuman?id=$id" || true
+                  timeout 120 google-chrome --headless=new --no-sandbox --disable-gpu --print-to-pdf="dt_${x#dt:}.pdf" --no-pdf-header-footer "file://$PWD/dt_${x#dt:}.html" >/dev/null 2>&1 || true
+                else echo "::warning::bulunamadı $x — $(printf '%s' "$R" | head -c 200)"; fi ;;
               *) echo "::warning::geçersiz: $x" ;;
             esac
           done
@@ -37,10 +51,14 @@ jobs:
           for f in *.pdf; do
             [ -s "$f" ] || { echo "::warning::$f boş"; continue; }
             t=$(file -b "$f" | cut -c1-20); s=$(pdfinfo "$f" 2>/dev/null | awk '/^Pages/{print $2}'); w=$(pdftotext "$f" - 2>/dev/null | wc -w)
-            echo "::notice::$f — $t — $s sayfa — $w kelime"
+            echo "$f — $t — $s sayfa — $w kelime" | tee -a OZET.txt
           done
       - uses: actions/upload-artifact@v4
         with:
           name: mevzuat_pdf
           path: cikti/
           retention-days: 3
+      - name: Dala it
+        run: |
+          cd cikti && rm -f *.html && git init -q && git checkout -q -b gecici-mevzuat-pdf && git add . && git -c user.name=bot -c user.email=bot@x commit -qm pdf
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" gecici-mevzuat-pdf

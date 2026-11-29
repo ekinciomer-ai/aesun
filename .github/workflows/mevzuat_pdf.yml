@@ -36,10 +36,7 @@ jobs:
                 B="{\"data\":{\"andKelimeler\":[],\"orKelimeler\":[],\"notAndKelimeler\":[],\"notOrKelimeler\":[],\"daire\":\"$dd. Daire\",\"esasYil\":\"$ey\",\"esasIlkSiraNo\":\"$en\",\"esasSonSiraNo\":\"$en\",\"kararYil\":\"$ky\",\"kararIlkSiraNo\":\"$kn\",\"kararSonSiraNo\":\"$kn\",\"baslangicTarihi\":\"\",\"bitisTarihi\":\"\",\"mevzuatNumarasi\":\"\",\"mevzuatAdi\":\"\",\"madde\":\"\",\"siralama\":\"1\",\"siralamaDirection\":\"desc\",\"pageSize\":10,\"pageNumber\":1}}"
                 [ "$dd" = "iddk" ] && B=$(echo "$B" | sed 's/"iddk. Daire"/"İdari Dava Daireleri Kurulu"/')
                 R=$(curl -s -A "$UA" --max-time 60 -H 'Content-Type: application/json; charset=UTF-8' -H 'X-Requested-With: XMLHttpRequest' -X POST https://karararama.danistay.gov.tr/detayliArama -d "$B" || true)
-                id=$(printf '%s' "$R" | python3 -c 'import sys,json
-try:
-  d=json.load(sys.stdin)["data"]["data"]; print(d[0]["id"] if d else "")
-except Exception: print("")')
+                id=$(printf '%s' "$R" | python3 -c 'import sys,json;d=(json.load(sys.stdin).get("data") or {}).get("data") or [];print(d[0]["id"] if d else "")' 2>/dev/null || true)
                 if [ -n "$id" ]; then
                   curl -s -A "$UA" --max-time 60 -o "dt_${x#dt:}.html" "https://karararama.danistay.gov.tr/getDokuman?id=$id" || true
                   timeout 120 google-chrome --headless=new --no-sandbox --disable-gpu --print-to-pdf="dt_${x#dt:}.pdf" --no-pdf-header-footer "file://$PWD/dt_${x#dt:}.html" >/dev/null 2>&1 || true

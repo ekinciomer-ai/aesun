@@ -79,7 +79,7 @@ mark{background:#FDE68A;color:#000}
     <button data-s="x">Bekleyen İşler</button>
     <button data-s="k">Karşı Avukat Gözü</button>
     <button data-s="c">Claude Karşı Avukat</button>
-    <button data-s="f">Film</button>
+    <button data-s="f">Medya</button>
     <button data-s="m">Mevzuat</button>
   </div>
   <div id="dsy"><input class="ara" id="ara" type="search" placeholder="Dava, taraf ya da evrak ara…" autocomplete="off">
@@ -89,7 +89,7 @@ mark{background:#FDE68A;color:#000}
   <div id="bek" class="notpane"><div class="bilgi">Bekleyen işler yükleniyor…</div></div>
   <div id="kar" class="notpane"><div class="bilgi">Karşı avukat gözü yükleniyor…</div></div>
   <div id="cla" class="notpane"><div class="bilgi">Claude karşı avukat yükleniyor…</div></div>
-  <div id="flm" class="notpane"><div class="bilgi">Film listesi yükleniyor…</div></div>
+  <div id="flm" class="notpane"><div class="bilgi">Medya listesi yükleniyor…</div></div>
   <div id="mev" class="notpane"><div class="bilgi">Mevzuat yükleniyor…</div></div>
 </div>
 </main>
@@ -120,7 +120,7 @@ mark{background:#FDE68A;color:#000}
   var DIGER=[{gkod:'diger_medas',grup:'MEDAŞ · işçilik, tazminat, MEDAŞ\'ın açtığı davalar'},{gkod:'diger_ozel',grup:'Özel şirketler · PTM Elektrik ve diğerleri'}];
   function grupBul(gk){for(var i=0;i<GRUPLAR.length;i++)if(GRUPLAR[i].gkod===gk)return GRUPLAR[i];return null;}
   var SEKAD={d:'dosyalar',b:'brifing',y:'yorumlar',x:'bekleyen',k:'karsi',c:'claude',f:'film',m:'mevzuat'};
-  var SEKREV={dosyalar:'d',brifing:'b',yorumlar:'y',bekleyen:'x',karsi:'k',claude:'c',film:'f',mevzuat:'m'};
+  var SEKREV={dosyalar:'d',brifing:'b',yorumlar:'y',bekleyen:'x',karsi:'k',claude:'c',film:'f',medya:'f',mevzuat:'m'};
 
   // ---------- klasör ekranı ----------
   function klasorleriCiz(){
@@ -314,13 +314,13 @@ mark{background:#FDE68A;color:#000}
   function filmGoster(g){
     var el=document.getElementById('flm');
     if(FILM[g.gkod]){filmCiz(el,g);return;}
-    el.innerHTML='<div class="bilgi">Film listesi yükleniyor…</div>';
+    el.innerHTML='<div class="bilgi">Medya listesi yükleniyor…</div>';
     al('grup/'+encodeURIComponent(g.gkod)+'/filmler',g.ti).then(function(r){return r.json();}).then(function(j){FILM[g.gkod]=j.filmler||[];filmCiz(el,g);})
-    .catch(function(e){el.innerHTML='<div class="bilgi">Film listesi alınamadı: '+esc(e.message)+'</div>';});
+    .catch(function(e){el.innerHTML='<div class="bilgi">Medya listesi alınamadı: '+esc(e.message)+'</div>';});
   }
   function filmCiz(el,g){
     var L=FILM[g.gkod];
-    if(!L.length){el.innerHTML='<div class="bilgi">Bu klasör için henüz film eklenmedi.</div>';return;}
+    if(!L.length){el.innerHTML='<div class="bilgi">Bu klasör için henüz medya eklenmedi.</div>';return;}
     el.innerHTML=L.slice().reverse().map(function(f){
       return '<div class="kart acik" style="padding:12px 14px"><b>'+esc(f.baslik)+'</b><small style="display:block;color:var(--s);margin:2px 0 8px">'+esc([f.tarih,f.sure,boyut(f.boy)].filter(Boolean).join(' · '))+'</small>'
         +(f.aciklama?'<div class="ozet">'+esc(f.aciklama)+'</div>':'')

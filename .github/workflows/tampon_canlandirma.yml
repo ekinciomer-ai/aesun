@@ -33,10 +33,11 @@ jobs:
           ls -R pretrained_weights | head -40
           python inference.py --help 2>&1 | grep -i -A1 cpu || true
           mkdir -p /tmp/cikti/liveportrait
-          for src in /tmp/cikti/gorsel/haydar_portre.* /tmp/cikti/gorsel/h_haydar_sofor.*; do for d in d0.mp4 d6.pkl; do
+          python -c "from PIL import Image;import glob;[Image.open(f).convert('RGB').resize((1280,int(1280*Image.open(f).height/Image.open(f).width))).save(f.rsplit('.',1)[0]+'_k.jpg',quality=92) for f in glob.glob('/tmp/cikti/gorsel/*haydar_portre.*')+glob.glob('/tmp/cikti/gorsel/h_haydar_sofor.*')]"
+          for src in /tmp/cikti/gorsel/haydar_portre_k.jpg /tmp/cikti/gorsel/h_haydar_sofor_k.jpg; do for d in d0.mp4 d6.pkl; do
             [ -f assets/examples/driving/$d ] || continue
             timeout 1500 python inference.py -s "$src" -d assets/examples/driving/$d -o /tmp/cikti/liveportrait --flag-force-cpu 2>&1 | grep -v -E '━|warmup|warn' | tail -60 || true
-            ls -la /tmp/cikti/liveportrait animations 2>/dev/null; cp -f animations/*.mp4 /tmp/cikti/liveportrait/ 2>/dev/null || true
+            ls -la /tmp/cikti/liveportrait || true; free -m || true
           done; done
           ls -la /tmp/cikti/liveportrait || true
           echo "NOT: LivePortrait bitti: $(ls /tmp/cikti/liveportrait 2>/dev/null | wc -l) dosya"

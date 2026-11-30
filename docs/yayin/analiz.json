@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-11-30T04:56+03:00",
+ "olusturma": "2026-11-30T05:06+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -126,7 +126,9 @@
     "Yolu Seç · Isınma Turu": 2,
     "Yolu Seç · Hayatta Kalma İkilemi": 2
    },
-   "durdurulan": []
+   "durdurulan": [
+    "Kara Kutu · Hukuk Dosyaları"
+   ]
   },
   "LVL MAX": {
    "gunluk_short_kotasi": 1,
@@ -310,11 +312,11 @@
    "kanal": "Antik Stüdyo",
    "seri": "Gündem + Tarih",
    "karar": "SÜRDÜR",
-   "neden": "tutma oranı %41",
-   "olculen": 27,
-   "erken": 3,
-   "medyan_48sa": 440,
-   "tutma_orani": 41,
+   "neden": "tutma oranı %39",
+   "olculen": 28,
+   "erken": 2,
+   "medyan_48sa": 402,
+   "tutma_orani": 39,
    "izlenme_yuzde": 55,
    "en_iyi": {
     "baslik": "Mimar Sinan Süleymaniye inşaatını neden 1 yıl durdurdu? 🕌 | Cevahir Minaresi #shorts",
@@ -852,11 +854,11 @@
    "kanal": "Nasıl Yapıldı",
    "seri": "Sistem Nasıl Çalışır?",
    "karar": "ARTIR",
-   "neden": "videoların %80'i tuttu (eşik 210 izlenme / 48 sa)",
-   "olculen": 5,
-   "erken": 1,
-   "medyan_48sa": 700,
-   "tutma_orani": 80,
+   "neden": "videoların %83'i tuttu (eşik 210 izlenme / 48 sa)",
+   "olculen": 6,
+   "erken": 0,
+   "medyan_48sa": 499,
+   "tutma_orani": 83,
    "izlenme_yuzde": 37,
    "en_iyi": {
     "baslik": "Marshmallow Testi Bir Yalan mıydı? 🍬 İrade Efsanesinin Çöküşü #shorts",
@@ -879,12 +881,12 @@
   {
    "kanal": "Yolu Seç !",
    "seri": "Kara Kutu · Hukuk Dosyaları",
-   "karar": "DEĞİŞTİR",
-   "neden": "son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir",
-   "olculen": 5,
-   "erken": 1,
-   "medyan_48sa": 149,
-   "tutma_orani": 20,
+   "karar": "DURDUR",
+   "neden": "son 3 videonun hiçbiri tutmadı, tutma oranı %17",
+   "olculen": 6,
+   "erken": 0,
+   "medyan_48sa": 114,
+   "tutma_orani": 17,
    "izlenme_yuzde": 57,
    "en_iyi": {
     "baslik": "Evi Boyatmadan Çıktı, Depozitosunu Geri Aldı! | KARA KUTU #1",
@@ -994,15 +996,15 @@
   }
  ],
  "esikler": {
-  "Estudio Antiguo": 136,
-  "Ömür Dediğin": 50,
-  "Ancient Studio": 219,
   "Nasıl Yapıldı": 210,
-  "LVL MAX": 3315,
+  "Estudio Antiguo": 136,
   "Kozmos Lab TR": 216,
+  "Ancient Studio": 219,
   "Kozmos Lab": 95,
-  "Yolu Seç !": 262,
-  "Antik Stüdyo": 637
+  "Ömür Dediğin": 50,
+  "Antik Stüdyo": 637,
+  "LVL MAX": 3315,
+  "Yolu Seç !": 262
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1027,8 +1029,8 @@
     "medyan": 708
    },
    "13:00": {
-    "n": 7,
-    "medyan": 1071
+    "n": 8,
+    "medyan": 718
    },
    "14:00": {
     "n": 9,
@@ -1179,8 +1181,8 @@
     "medyan": 1236
    },
    "13:00": {
-    "n": 10,
-    "medyan": 176
+    "n": 11,
+    "medyan": 149
    },
    "14:00": {
     "n": 3,
@@ -1201,8 +1203,8 @@
   },
   "Nasıl Yapıldı": {
    "13:00": {
-    "n": 3,
-    "medyan": 700
+    "n": 4,
+    "medyan": 499
    },
    "19:00": {
     "n": 2,
@@ -1646,6 +1648,27 @@
    "neden": "2026-11-05 20:00 planlıydı, hâlâ yayında görünmüyor"
   },
   {
+   "tur": "ERTELE",
+   "kanal": "Yolu Seç !",
+   "vid": "eRprX-lhSyo",
+   "baslik": "Baret Takmayan İşçi Düştü: 2026 Yargıtay Kararı Kimi Kusurlu Buldu? | KARA KUTU #10",
+   "neden": "'Kara Kutu · Hukuk Dosyaları' serisi durduruldu; bu slotu Yolu Seç · Isınma Turu, Yolu Seç · Hayatta Kalma İkilemi kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Yolu Seç !",
+   "vid": "BBpRoKBKH10",
+   "baslik": "Fabrikada Kalp Krizi Geçirdi: 2025 Yargıtay Kararı Ne Dedi? | KARA KUTU #11",
+   "neden": "'Kara Kutu · Hukuk Dosyaları' serisi durduruldu; bu slotu Yolu Seç · Isınma Turu, Yolu Seç · Hayatta Kalma İkilemi kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Yolu Seç !",
+   "vid": "ap3Yx2qkxgQ",
+   "baslik": "HAGB Aldım Ama Ehliyetim Neden Alındı? (2 Kritik Yargıtay Kuralı) | KARA KUTU #12",
+   "neden": "'Kara Kutu · Hukuk Dosyaları' serisi durduruldu; bu slotu Yolu Seç · Isınma Turu, Yolu Seç · Hayatta Kalma İkilemi kullanır"
+  },
+  {
    "tur": "HAFTALIK_KOTA",
    "kanal": "Kozmos Lab TR",
    "vid": "H1btzbOdl1U",
@@ -1686,7 +1709,7 @@
   "Kozmos Lab: son 6 Short'tan 0 tanesi tuttu (eşik 95 izlenme / 48 sa).",
   "Kozmos Lab TR: son 6 Short'tan 5 tanesi tuttu (eşik 216 izlenme / 48 sa).",
   "LVL MAX: son 6 Short'tan 0 tanesi tuttu (eşik 3315 izlenme / 48 sa).",
-  "Nasıl Yapıldı: son 5 Short'tan 4 tanesi tuttu (eşik 210 izlenme / 48 sa).",
+  "Nasıl Yapıldı: son 6 Short'tan 5 tanesi tuttu (eşik 210 izlenme / 48 sa).",
   "Yolu Seç !: son 6 Short'tan 2 tanesi tuttu (eşik 262 izlenme / 48 sa).",
   "Ömür Dediğin: son 3 Short'tan 2 tanesi tuttu (eşik 50 izlenme / 48 sa).",
   "Ancient Studio · Tarihi Magazin: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
@@ -1705,19 +1728,19 @@
   "Kozmos Lab TR · Merak Lab: ARTIR — videoların %62'i tuttu (eşik 216 izlenme / 48 sa).",
   "Kozmos Lab TR · Uzay Akışı: ARTIR — videoların %100'i tuttu (eşik 216 izlenme / 48 sa).",
   "LVL MAX · Gündem + Tarih: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %12.",
-  "Nasıl Yapıldı · Sistem Nasıl Çalışır?: ARTIR — videoların %80'i tuttu (eşik 210 izlenme / 48 sa).",
-  "Yolu Seç ! · Kara Kutu · Hukuk Dosyaları: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
+  "Nasıl Yapıldı · Sistem Nasıl Çalışır?: ARTIR — videoların %83'i tuttu (eşik 210 izlenme / 48 sa).",
+  "Yolu Seç ! · Kara Kutu · Hukuk Dosyaları: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %17.",
   "Yolu Seç ! · Yolu Seç · Hayatta Kalma İkilemi: ARTIR — videoların %67'i tuttu (eşik 262 izlenme / 48 sa).",
   "Yolu Seç ! · Yolu Seç · Isınma Turu: ARTIR — videoların %58'i tuttu (eşik 262 izlenme / 48 sa).",
   "Ömür Dediğin · Eskiden Nasıl Yapılırdı?: ARTIR — videoların %67'i tuttu (eşik 50 izlenme / 48 sa).",
-  "Antik Stüdyo: en iyi yayın saati şimdilik 13:00 (medyan 1071 izlenme, 7 video).",
+  "Antik Stüdyo: en iyi yayın saati şimdilik 02:00 (medyan 1060 izlenme, 3 video).",
   "Ancient Studio: en iyi yayın saati şimdilik 23:00 (medyan 213 izlenme, 2 video).",
   "Estudio Antiguo: en iyi yayın saati şimdilik 23:00 (medyan 67 izlenme, 7 video).",
   "Kozmos Lab TR: en iyi yayın saati şimdilik 21:00 (medyan 968 izlenme, 12 video).",
   "Kozmos Lab: en iyi yayın saati şimdilik 02:00 (medyan 34 izlenme, 10 video).",
   "Ömür Dediğin: en iyi yayın saati şimdilik 10:00 (medyan 167 izlenme, 3 video).",
   "Yolu Seç !: en iyi yayın saati şimdilik 21:00 (medyan 401 izlenme, 2 video).",
-  "Nasıl Yapıldı: en iyi yayın saati şimdilik 13:00 (medyan 700 izlenme, 3 video).",
+  "Nasıl Yapıldı: en iyi yayın saati şimdilik 19:00 (medyan 674 izlenme, 2 video).",
   "LVL MAX: en iyi yayın saati şimdilik 18:00 (medyan 13 izlenme, 4 video).",
   "Ancient Studio: tutan Short'lar ortalama %64 izleniyor, tutmayanlar %53 → sorun ilk saniyelerde (kanca/kapak); izleyici videoyu bırakıyor.",
   "Ancient Studio: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %44 (hedef ≥%70).",

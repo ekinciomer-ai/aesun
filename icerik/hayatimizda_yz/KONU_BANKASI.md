@@ -25,13 +25,13 @@ Durum: [ ] sırada · [x] KOD teslim · [-] atlandı (neden)
 - [-] 18 · Masamızda · Oyuncak trafik lambası → yapay zekâ durum ışığı (kırmızı çalışıyor, sarı soru soruyor, yeşil bitti) + 3D baskı kapak (A) · ATLANDI 29.11: oyuncak lambalı orijinal bulunamadı; benzerleri (BroGlow, vibecoding-signal-light) oyuncak değil, renk anlamları farklı
 - [-] 19 · Evde · Yedek telefon + dron kumandası → bahçede devriye gezen ev bekçisi, buluta bağlı değil (A) · ATLANDI 29.11: orijinal bireysel paylaşım bulunamadı
 - [-] 20 · Telefonumuzda · Telefondan 4 ev cihazını açıp kapatan röle panosu (C: tiktok.com/@corecortex_uk/video/7706558671798455574) · ATLANDI 29.11: C kaynağı TikTok okunamıyor
-- [ ] 21 · Ailede · Dedesinin doğum kaydından 5 kuşak soy ağacı; Türkiye'de e-Devlet alt-üst soy + arşiv belgeleriyle nasıl uzatılır (A) · 29.11 kısa aramada orijinal bulunamadı, sonraki turda tekrar ara
+- [x] KZ_HAYAT_11_SOYAGACI · Ailede · Oğlunun araması dedelerde kopunca baba yapay zekâya tek döngü öğretti (kayıt ara, el yazısını oku, ağaca ekle, kaynağı yaz): <1 ayda 600+ kişi, bazı kollarda 12 kuşak, sonra 1200+; her bağ resmî belgeyle doğrulanır (B: hackernoon.com/how-i-used-ai-to-trace-12-generations-of-my-family-tree + devam yazısı; özgün 'dedenin doğum kaydı' örneği bulunamadı, bu bireysel örnek kullanıldı) + e-Devlet alt-üst soy adımı
 - [-] 22 · Evde · 2012'den kalma eski tablet → akıllı ev duvar paneli (planlı eskitmeye karşı) (A) · ATLANDI 29.11: bulunan proje (HaRetroPanel, Home Assistant forumu) yapay zekâ kullanımını belirtmiyor
 - [-] 23 · Dükkânda · Telefonda parmakla çizilen harfi LED panoya gönderen tabela (C: tiktok.com/@corecortex_uk/video/7711549360407940374) · ATLANDI 29.11: C kaynağı TikTok okunamıyor
 - [x] KZ_HAYAT_10_GAZETE · Masamızda · Ucuz fiş yazıcısı → her sabah kâğıt gazete, telefonda kaydırma yok (A) — tek sayfalık sabah çıktısı, kodu Claude Code yazdı, "kâğıtta sonsuz kaydırma olmaz" (cruftbox.com/2026/05/18/firstlight-you-cant-doomscroll-a-piece-of-paper + github.com/cruftbox/firstlight; fiş yazıcısı değil ağ yazıcısı)
-- [ ] 25 · Arabada · Babasının arabasına ucuz arıza okuyucu → hız ve motor verisini canlı gösteren panel (A)
-- [ ] 26 · Masamızda · Kendi masaüstü yapay zekâ asistanını kuran genç (C: tiktok.com/@corecortex_uk/video/7711723950279019798)
-- [ ] 27 · Arabada · Ucuz yan sanayi multimedya ekranında gizli ses kaydedici + konum servisi + uzaktan giriş kapısı bulundu (A) — marka gösterilmez
+- [-] 25 · Arabada · Babasının arabasına ucuz arıza okuyucu → canlı panel (A) · ATLANDI 30.11: bulunan yazı (dev.to, OBD2 + MCP) şirket kurucusunun blogu, canlı panel yok, veriler sahte (mock) modda
+- [-] 26 · Masamızda · Kendi masaüstü yapay zekâ asistanını kuran genç (C: tiktok.com/@corecortex_uk/video/7711723950279019798) · ATLANDI 30.11: C kaynağı TikTok okunamıyor
+- [x] KZ_HAYAT_12_MULTIMEDYA · Arabada · Ucuz yan sanayi multimedya ekranı Claude Code'a inceletildi: boşta ~⅓ işlemci kullanan sesli asistan, konum servisi, arama kaydedici, silineni geri yükleyen betik; kaldırıldı (A: reddit.com/r/ClaudeCode/comments/1xf2lur + The Drive 28.10.2026; marka gösterilmedi; Motor16'nın ek iddiaları kullanılmadı)
 - [ ] 28 · Çocuğumuzla · 9 yaşındaki çocuk konuşarak en sevdiği kitapların sitesini yaptı (A)
 - [ ] 29 · Atölyede · Satın almak yerine kendi yaptığı dijital multimetre (C: tiktok.com/@corecortex_uk/video/7711313787260849430)
 - [ ] 30 · Atölyede · LEGO robotu: 1113 gerçek parça, 3204 bağlantı kontrolü, 141 sayfalık yapım kitapçığı, parça siparişi (A) — marka adı/logo gösterilmez, "yapı parçası"

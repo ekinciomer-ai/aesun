@@ -58,7 +58,7 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: true
-      max-parallel: 15
+      max-parallel: 20
       matrix:
         p: ${{ fromJSON(needs.hazirla.outputs.parcalar) }}
     steps:

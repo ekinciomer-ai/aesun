@@ -1,25 +1,35 @@
 {
- "olusturma": "2026-11-30T03:41+03:00",
+ "olusturma": "2026-11-30T03:51+03:00",
  "aciklama": "Kanca Bekçisi: Shorts ilk saniye performansı. ≥%55 İYİ, %45–55 ORTA, <%45 ZAYIF. Erken sinyal 1/3/24. saat izlenmesi kanal normuyla.",
  "esikler": {
   "iyi": 55.0,
   "zayif": 45.0
  },
  "ozet": [
-  "SERİ UYARISI · Ancient Studio · Gündem + Tarih: son 4 videoda izlemeyi seçen ortanca %31.1 — kanca yenilenmeli",
+  "SERİ UYARISI · Ancient Studio · Gündem + Tarih: son 4 videoda izlemeyi seçen ortanca %30.9 — kanca yenilenmeli",
   "SERİ UYARISI · Antik Stüdyo · Tarihin Deneyleri: son 3 videoda izlemeyi seçen ortanca %44.2 — kanca yenilenmeli",
-  "SERİ UYARISI · Antik Stüdyo · Tarihi Magazin: son 5 videoda izlemeyi seçen ortanca %36.1 — kanca yenilenmeli",
+  "SERİ UYARISI · Antik Stüdyo · Tarihi Magazin: son 5 videoda izlemeyi seçen ortanca %36.5 — kanca yenilenmeli",
+  "SERİ UYARISI · Antik Stüdyo · Tablo Serisi: son 5 videoda izlemeyi seçen ortanca %35.3 — kanca yenilenmeli",
   "SERİ UYARISI · Antik Stüdyo · Gündem + Tarih: son 5 videoda izlemeyi seçen ortanca %32.6 — kanca yenilenmeli",
   "SERİ UYARISI · Kozmos Lab · Did you know?: son 4 videoda izlemeyi seçen ortanca %13.1 — kanca yenilenmeli",
   "SERİ UYARISI · Kozmos Lab TR · Enerji Üretim Kaynakları: son 3 videoda izlemeyi seçen ortanca %42.9 — kanca yenilenmeli",
-  "SERİ UYARISI · Kozmos Lab TR · Gezegen Kartları: son 3 videoda izlemeyi seçen ortanca %41.1 — kanca yenilenmeli",
-  "SERİ UYARISI · Kozmos Lab TR · Merak Lab: son 5 videoda izlemeyi seçen ortanca %39 — kanca yenilenmeli",
-  "SERİ UYARISI · Nasıl Yapıldı · Sistem Nasıl Çalışır?: son 4 videoda izlemeyi seçen ortanca %42.3 — kanca yenilenmeli",
+  "SERİ UYARISI · Kozmos Lab TR · Gezegen Kartları: son 3 videoda izlemeyi seçen ortanca %41.2 — kanca yenilenmeli",
+  "SERİ UYARISI · Kozmos Lab TR · Merak Lab: son 5 videoda izlemeyi seçen ortanca %41.1 — kanca yenilenmeli",
+  "SERİ UYARISI · Kozmos Lab TR · Uzay Akışı: son 3 videoda izlemeyi seçen ortanca %37.1 — kanca yenilenmeli",
+  "SERİ UYARISI · Kozmos Lab TR · Drone Nerede Çalışır?: son 3 videoda izlemeyi seçen ortanca %28.1 — kanca yenilenmeli",
+  "SERİ UYARISI · Nasıl Yapıldı · Sistem Nasıl Çalışır?: son 5 videoda izlemeyi seçen ortanca %41.9 — kanca yenilenmeli",
   "SERİ UYARISI · Yolu Seç ! · Yolu Seç · Isınma Turu: son 5 videoda izlemeyi seçen ortanca %38 — kanca yenilenmeli",
   "SERİ UYARISI · Yolu Seç ! · Mühürlü Dosya · Bilgi Kartları: son 5 videoda izlemeyi seçen ortanca %34.9 — kanca yenilenmeli",
-  "SERİ UYARISI · Yolu Seç ! · Kara Kutu · Hukuk Dosyaları: son 4 videoda izlemeyi seçen ortanca %32.7 — kanca yenilenmeli"
+  "SERİ UYARISI · Yolu Seç ! · Kara Kutu · Hukuk Dosyaları: son 4 videoda izlemeyi seçen ortanca %30.3 — kanca yenilenmeli"
  ],
  "seriler": [
+  {
+   "kanal": "Ancient Studio",
+   "seri": "Tablo Serisi",
+   "son_video": 1,
+   "ortanca_tutma": 44.6,
+   "durum": "ZAYIF"
+  },
   {
    "kanal": "Ancient Studio",
    "seri": "Spor + Tarih",
@@ -31,7 +41,7 @@
    "kanal": "Ancient Studio",
    "seri": "Gündem + Tarih",
    "son_video": 4,
-   "ortanca_tutma": 31.1,
+   "ortanca_tutma": 30.9,
    "durum": "ZAYIF"
   },
   {
@@ -39,13 +49,6 @@
    "seri": "Gece Yasakları",
    "son_video": 4,
    "ortanca_tutma": 48.5,
-   "durum": "ORTA"
-  },
-  {
-   "kanal": "Antik Stüdyo",
-   "seri": "Tablo Serisi",
-   "son_video": 5,
-   "ortanca_tutma": 47.0,
    "durum": "ORTA"
   },
   {
@@ -66,7 +69,14 @@
    "kanal": "Antik Stüdyo",
    "seri": "Tarihi Magazin",
    "son_video": 5,
-   "ortanca_tutma": 36.1,
+   "ortanca_tutma": 36.5,
+   "durum": "ZAYIF"
+  },
+  {
+   "kanal": "Antik Stüdyo",
+   "seri": "Tablo Serisi",
+   "son_video": 5,
+   "ortanca_tutma": 35.3,
    "durum": "ZAYIF"
   },
   {
@@ -101,7 +111,7 @@
    "kanal": "Estudio Antiguo",
    "seri": "Gündem + Tarih",
    "son_video": 1,
-   "ortanca_tutma": 61.3,
+   "ortanca_tutma": 61.2,
    "durum": "İYİ"
   },
   {
@@ -129,7 +139,7 @@
    "kanal": "Kozmos Lab TR",
    "seri": "Çalınan Dikkat",
    "son_video": 1,
-   "ortanca_tutma": 56.8,
+   "ortanca_tutma": 56.5,
    "durum": "İYİ"
   },
   {
@@ -171,14 +181,21 @@
    "kanal": "Kozmos Lab TR",
    "seri": "Gezegen Kartları",
    "son_video": 3,
-   "ortanca_tutma": 41.1,
+   "ortanca_tutma": 41.2,
    "durum": "ZAYIF"
   },
   {
    "kanal": "Kozmos Lab TR",
    "seri": "Merak Lab",
    "son_video": 5,
-   "ortanca_tutma": 39.0,
+   "ortanca_tutma": 41.1,
+   "durum": "ZAYIF"
+  },
+  {
+   "kanal": "Kozmos Lab TR",
+   "seri": "Uzay Akışı",
+   "son_video": 3,
+   "ortanca_tutma": 37.1,
    "durum": "ZAYIF"
   },
   {
@@ -190,23 +207,16 @@
   },
   {
    "kanal": "Kozmos Lab TR",
-   "seri": "Uzay Akışı",
-   "son_video": 2,
-   "ortanca_tutma": 34.5,
-   "durum": "ZAYIF"
-  },
-  {
-   "kanal": "Kozmos Lab TR",
    "seri": "Drone Nerede Çalışır?",
-   "son_video": 2,
-   "ortanca_tutma": 24.4,
+   "son_video": 3,
+   "ortanca_tutma": 28.1,
    "durum": "ZAYIF"
   },
   {
    "kanal": "Nasıl Yapıldı",
    "seri": "Sistem Nasıl Çalışır?",
-   "son_video": 4,
-   "ortanca_tutma": 42.3,
+   "son_video": 5,
+   "ortanca_tutma": 41.9,
    "durum": "ZAYIF"
   },
   {
@@ -214,13 +224,6 @@
    "seri": "Yolu Seç · Isınma Turu",
    "son_video": 5,
    "ortanca_tutma": 38.0,
-   "durum": "ZAYIF"
-  },
-  {
-   "kanal": "Yolu Seç !",
-   "seri": "Yolu Seç · Hayatta Kalma İkilemi",
-   "son_video": 1,
-   "ortanca_tutma": 35.2,
    "durum": "ZAYIF"
   },
   {
@@ -234,14 +237,21 @@
    "kanal": "Yolu Seç !",
    "seri": "Kara Kutu · Hukuk Dosyaları",
    "son_video": 4,
-   "ortanca_tutma": 32.7,
+   "ortanca_tutma": 30.3,
+   "durum": "ZAYIF"
+  },
+  {
+   "kanal": "Yolu Seç !",
+   "seri": "Yolu Seç · Hayatta Kalma İkilemi",
+   "son_video": 2,
+   "ortanca_tutma": 26.4,
    "durum": "ZAYIF"
   },
   {
    "kanal": "Ömür Dediğin",
    "seri": "Eskiden Nasıl Yapılırdı?",
    "son_video": 2,
-   "ortanca_tutma": 40.7,
+   "ortanca_tutma": 40.6,
    "durum": "ZAYIF"
   }
  ],
@@ -252,8 +262,8 @@
    "seri": "Gezegen Kartları",
    "baslik": "Merkür: hem en sıcak hem en soğuk ☄️ #shorts",
    "yayin": "2026-11-28T21:00+03:00",
-   "yas_saat": 30.7,
-   "izlenme": 210,
+   "yas_saat": 30.9,
+   "izlenme": 213,
    "saat_noktalari": {
     "1": 2,
     "3": 52,
@@ -269,7 +279,7 @@
    "seri": "Uzay Akışı",
    "baslik": "Uzayın Sonsuzluğu 🌌 #shorts",
    "yayin": "2026-11-28T21:00+03:00",
-   "yas_saat": 30.7,
+   "yas_saat": 30.9,
    "izlenme": 265,
    "saat_noktalari": {
     "1": 2,
@@ -286,7 +296,7 @@
    "seri": "Mühürlü Dosya #01 · Bölüm 3 Destek",
    "baslik": "Mağarada 7 yıl çürüyen ses cihazından 2019 kaydı nasıl sağlam çıktı? 💾✨ #shorts",
    "yayin": "2026-11-28T20:16+03:00",
-   "yas_saat": 31.4,
+   "yas_saat": 31.6,
    "izlenme": 38,
    "saat_noktalari": {
     "3": 12
@@ -301,7 +311,7 @@
    "seri": "Mühürlü Dosya #01 · Bölüm 3 Destek",
    "baslik": "2019 ses kaydında halat koptu! Mert’in son saniyelerinde ne duyuldu? 🎙️🕳️ #shorts",
    "yayin": "2026-11-28T20:16+03:00",
-   "yas_saat": 31.4,
+   "yas_saat": 31.6,
    "izlenme": 896,
    "saat_noktalari": {
     "1": 13,
@@ -317,7 +327,7 @@
    "seri": "Mühürlü Dosya #01 · Bölüm 3 Destek",
    "baslik": "Telsiz kapalıyken mağara kuyusu arkadaşının sesini taklit etse ne yaparsın? 📻😨 #shorts",
    "yayin": "2026-11-28T20:16+03:00",
-   "yas_saat": 31.4,
+   "yas_saat": 31.6,
    "izlenme": 196,
    "saat_noktalari": {
     "24": 0,
@@ -334,7 +344,7 @@
    "seri": "Mühürlü Dosya #01 · Bölüm 2 Destek",
    "baslik": "7 yıldır kapalı taş kapıdan kamera uzattık: Oda neden BOMBOŞ çıktı? 🐍🔦 #shorts",
    "yayin": "2026-11-28T13:18+03:00",
-   "yas_saat": 38.4,
+   "yas_saat": 38.6,
    "izlenme": 311,
    "saat_noktalari": {
     "1": 48,
@@ -351,7 +361,7 @@
    "seri": "Mühürlü Dosya #01 · Bölüm 2 Destek",
    "baslik": "Mağara kuyusundan az önce söylediğin KENDİ SESİN yankılansa ne yaparsın? 🕳️🔊 #shorts",
    "yayin": "2026-11-28T13:18+03:00",
-   "yas_saat": 38.4,
+   "yas_saat": 38.6,
    "izlenme": 460,
    "saat_noktalari": {
     "3": 0,
@@ -368,7 +378,7 @@
    "seri": "Mühürlü Dosya #01 · Bölüm 2 Destek",
    "baslik": "Kör kuyunun ucunda 7 yıllık ses cihazı buldun: Alır mısın, kuyuya mı inersin? 💾🐍 #shorts",
    "yayin": "2026-11-28T13:18+03:00",
-   "yas_saat": 38.4,
+   "yas_saat": 38.6,
    "izlenme": 668,
    "saat_noktalari": {
     "1": 1,
@@ -385,16 +395,16 @@
    "seri": "Uzay Akışı",
    "baslik": "Uzayın Sessizliği 🌌 #shorts",
    "yayin": "2026-11-27T21:00+03:00",
-   "yas_saat": 54.7,
+   "yas_saat": 54.9,
    "izlenme": 995,
    "saat_noktalari": {
     "1": 4,
     "3": 404,
     "24": 952
    },
-   "tutma": null,
-   "durum": "GÜÇLÜ BAŞLANGIÇ",
-   "neden": "24. saatte 952 izlenme; kanal normunun 3.3 katı"
+   "tutma": 40.1,
+   "durum": "ZAYIF KANCA",
+   "neden": "izlemeyi seçen yalnız %40.1; izleyici ilk saniyede kaydırıyor"
   },
   {
    "vid": "G-ixoZgcbk8",
@@ -402,16 +412,16 @@
    "seri": "Yolu Seç · Hayatta Kalma İkilemi",
    "baslik": "Deniz bir anda 50 metre çekildi: Kalıp izler misin, tepeye mi koşarsın? 🌊⚠️ #shorts",
    "yayin": "2026-11-27T00:43+03:00",
-   "yas_saat": 75.0,
+   "yas_saat": 75.1,
    "izlenme": 1239,
    "saat_noktalari": {
     "1": 40,
     "3": 755,
     "24": 1122
    },
-   "tutma": 35.2,
+   "tutma": 35.4,
    "durum": "ZAYIF KANCA",
-   "neden": "izlemeyi seçen yalnız %35.2; izleyici ilk saniyede kaydırıyor"
+   "neden": "izlemeyi seçen yalnız %35.4; izleyici ilk saniyede kaydırıyor"
   },
   {
    "vid": "xZOlxuooUCo",
@@ -419,15 +429,15 @@
    "seri": "Yolu Seç · Hayatta Kalma İkilemi",
    "baslik": "Asansör halatı koptu ve düşüyorsun: Zıplar mısın, yere mi uzanırsın? 🛗⚡ #shorts",
    "yayin": "2026-11-27T00:43+03:00",
-   "yas_saat": 75.0,
+   "yas_saat": 75.1,
    "izlenme": 269,
    "saat_noktalari": {
     "3": 4,
     "24": 264
    },
-   "tutma": null,
-   "durum": "GÜÇLÜ BAŞLANGIÇ",
-   "neden": "24. saatte 264 izlenme; kanal normunun 2.1 katı"
+   "tutma": 17.4,
+   "durum": "ZAYIF KANCA",
+   "neden": "izlemeyi seçen yalnız %17.4; izleyici ilk saniyede kaydırıyor"
   },
   {
    "vid": "D3-KgYw-_ik",
@@ -435,14 +445,14 @@
    "seri": "Yolu Seç · Hayatta Kalma İkilemi",
    "baslik": "Açık alanda saçların bir anda DİMDİK kalktı: Yere mi yatarsın, çömelir misin? ⚡😨 #shorts",
    "yayin": "2026-11-27T00:43+03:00",
-   "yas_saat": 75.0,
+   "yas_saat": 75.1,
    "izlenme": 25,
    "saat_noktalari": {
     "1": 2,
     "3": 2,
     "24": 14
    },
-   "tutma": null,
+   "tutma": 40.0,
    "durum": "ZAYIF BAŞLANGIÇ",
    "neden": "24. saatte 14 izlenme; kanal normu 125 (%11)"
   },
@@ -452,7 +462,7 @@
    "seri": "Merak Lab",
    "baslik": "Bir baraj türbininden saniyede kaç ton su geçer? 💧⚡ #shorts",
    "yayin": "2026-11-27T00:21+03:00",
-   "yas_saat": 75.3,
+   "yas_saat": 75.5,
    "izlenme": 62,
    "saat_noktalari": {},
    "tutma": null,
@@ -465,7 +475,7 @@
    "seri": "Merak Lab",
    "baslik": "Ay neden hep aynı yüzünü gösterir? 🌕 #shorts",
    "yayin": "2026-11-27T00:20+03:00",
-   "yas_saat": 75.4,
+   "yas_saat": 75.5,
    "izlenme": 460,
    "saat_noktalari": {
     "1": 0,
@@ -482,16 +492,16 @@
    "seri": "Gezegen Kartları",
    "baslik": "Mars neden kırmızı? 🔴 #shorts",
    "yayin": "2026-11-26T21:00+03:00",
-   "yas_saat": 78.7,
+   "yas_saat": 78.9,
    "izlenme": 939,
    "saat_noktalari": {
     "1": 9,
     "3": 187,
     "24": 494
    },
-   "tutma": 36.8,
+   "tutma": 40.7,
    "durum": "ZAYIF KANCA",
-   "neden": "izlemeyi seçen yalnız %36.8; izleyici ilk saniyede kaydırıyor"
+   "neden": "izlemeyi seçen yalnız %40.7; izleyici ilk saniyede kaydırıyor"
   },
   {
    "vid": "OqZD4HbeDu0",
@@ -499,7 +509,7 @@
    "seri": "Gündem + Tarih",
    "baslik": "Japonya'da Sakurajima Yanardağı Patladı! Kül Bulutu 1000 Metreye Yükseldi #shorts",
    "yayin": "2026-11-26T18:00+03:00",
-   "yas_saat": 81.7,
+   "yas_saat": 81.9,
    "izlenme": 38,
    "saat_noktalari": {
     "1": 0,
@@ -516,7 +526,7 @@
    "seri": "Gündem + Tarih",
    "baslik": "AVM Merdivenlerinde Çıkan Arbedeye Polis Anında Müdahale Etti! #shorts",
    "yayin": "2026-11-26T12:00+03:00",
-   "yas_saat": 87.7,
+   "yas_saat": 87.9,
    "izlenme": 2,
    "saat_noktalari": {
     "1": 0,
@@ -533,7 +543,7 @@
    "seri": "Tablo Serisi",
    "baslik": "Dev Dalga Kurtarma Anında Tekneyi 360 Derece Takla Attırdı! #shorts",
    "yayin": "2026-11-26T06:00+03:00",
-   "yas_saat": 93.7,
+   "yas_saat": 93.9,
    "izlenme": 13,
    "saat_noktalari": {
     "1": 0,
@@ -550,7 +560,7 @@
    "seri": "Merak Lab",
    "baslik": "Trafo neden uğuldar? 🔊⚡ #shorts",
    "yayin": "2026-11-26T00:34+03:00",
-   "yas_saat": 99.1,
+   "yas_saat": 99.3,
    "izlenme": 210,
    "saat_noktalari": {
     "1": 0,
@@ -567,16 +577,16 @@
    "seri": "Merak Lab",
    "baslik": "Mars'ta bir gün kaç saat, bir yıl kaç gün? 🔴🪐 #shorts",
    "yayin": "2026-11-26T00:33+03:00",
-   "yas_saat": 99.1,
+   "yas_saat": 99.3,
    "izlenme": 927,
    "saat_noktalari": {
     "1": 103,
     "3": 223,
     "24": 661
    },
-   "tutma": 45.0,
+   "tutma": 48.9,
    "durum": "ORTA",
-   "neden": "izlemeyi seçen %45 (hedef ≥%55)"
+   "neden": "izlemeyi seçen %48.9 (hedef ≥%55)"
   },
   {
    "vid": "o0g1NJt4fpo",
@@ -584,14 +594,14 @@
    "seri": "Merak Lab",
    "baslik": "Güneş paneli tozlanınca ne kadar kaybeder? ☀️🧹 #shorts",
    "yayin": "2026-11-26T00:33+03:00",
-   "yas_saat": 99.1,
+   "yas_saat": 99.3,
    "izlenme": 69,
    "saat_noktalari": {
     "24": 53
    },
-   "tutma": null,
-   "durum": "ZAYIF BAŞLANGIÇ",
-   "neden": "24. saatte 53 izlenme; kanal normu 289.5 (%18)"
+   "tutma": 35.8,
+   "durum": "ZAYIF KANCA",
+   "neden": "izlemeyi seçen yalnız %35.8; izleyici ilk saniyede kaydırıyor"
   },
   {
    "vid": "W2Q-sYPQTCE",
@@ -599,16 +609,16 @@
    "seri": "Merak Lab",
    "baslik": "Güneş'e uçakla gitsek kaç yıl sürer? ✈️☀️ #shorts",
    "yayin": "2026-11-26T00:33+03:00",
-   "yas_saat": 99.1,
+   "yas_saat": 99.3,
    "izlenme": 952,
    "saat_noktalari": {
     "1": 5,
     "3": 241,
     "24": 752
    },
-   "tutma": null,
-   "durum": "GÜÇLÜ BAŞLANGIÇ",
-   "neden": "24. saatte 752 izlenme; kanal normunun 2.6 katı"
+   "tutma": 41.5,
+   "durum": "ZAYIF KANCA",
+   "neden": "izlemeyi seçen yalnız %41.5; izleyici ilk saniyede kaydırıyor"
   },
   {
    "vid": "_pWhfvt52bM",
@@ -616,7 +626,7 @@
    "seri": "Gündem + Tarih",
    "baslik": "Daracık Kanyonda Mahsur Kalan Yaralı Helikopterle Böyle Kurtarıldı! #shorts",
    "yayin": "2026-11-26T00:00+03:00",
-   "yas_saat": 99.7,
+   "yas_saat": 99.9,
    "izlenme": 4,
    "saat_noktalari": {
     "1": 0,
@@ -633,16 +643,16 @@
    "seri": "Tarihin Deneyleri",
    "baslik": "Kendini İnek Sanan Prensi İbn-i Sînâ Bıçakla Nasıl İyileştirdi? 🐄🗡️ | Tarihin Deneyleri #shorts",
    "yayin": "2026-11-25T20:00+03:00",
-   "yas_saat": 103.7,
+   "yas_saat": 103.9,
    "izlenme": 612,
    "saat_noktalari": {
     "1": 1,
     "3": 97,
     "24": 426
    },
-   "tutma": 48.6,
+   "tutma": 49.9,
    "durum": "ORTA",
-   "neden": "izlemeyi seçen %48.6 (hedef ≥%55)"
+   "neden": "izlemeyi seçen %49.9 (hedef ≥%55)"
   },
   {
    "vid": "OO8Gy_RvAtY",
@@ -650,16 +660,16 @@
    "seri": "Tarihi Magazin",
    "baslik": "Bu kraliçe güzel görünmek için yüzünü kurşunla boyadı 💄☠️ #shorts",
    "yayin": "2026-11-25T19:30+03:00",
-   "yas_saat": 104.2,
+   "yas_saat": 104.4,
    "izlenme": 1091,
    "saat_noktalari": {
     "1": 24,
     "3": 249,
     "24": 934
    },
-   "tutma": 47.3,
+   "tutma": 47.7,
    "durum": "ORTA",
-   "neden": "izlemeyi seçen %47.3 (hedef ≥%55)"
+   "neden": "izlemeyi seçen %47.7 (hedef ≥%55)"
   },
   {
    "vid": "lae7Be0EDKE",
@@ -667,16 +677,16 @@
    "seri": "Drone Nerede Çalışır?",
    "baslik": "Tarlayı drone ilaçlarsa 🌾 #shorts",
    "yayin": "2026-11-25T19:00+03:00",
-   "yas_saat": 104.7,
+   "yas_saat": 104.9,
    "izlenme": 789,
    "saat_noktalari": {
     "1": 3,
     "3": 176,
     "24": 494
    },
-   "tutma": 27.9,
+   "tutma": 28.1,
    "durum": "ZAYIF KANCA",
-   "neden": "izlemeyi seçen yalnız %27.9; izleyici ilk saniyede kaydırıyor"
+   "neden": "izlemeyi seçen yalnız %28.1; izleyici ilk saniyede kaydırıyor"
   },
   {
    "vid": "jJ2fRuutLP8",
@@ -684,7 +694,7 @@
    "seri": "Gündem + Tarih",
    "baslik": "Elektrikli Araç Dükkâna Dalıp Alev Aldı! İzinli İtfaiye Kaptanı AVM'yi Kurtardı #shorts",
    "yayin": "2026-11-25T18:00+03:00",
-   "yas_saat": 105.7,
+   "yas_saat": 105.9,
    "izlenme": 4,
    "saat_noktalari": {
     "1": 2,
@@ -701,7 +711,7 @@
    "seri": "Gündem + Tarih",
    "baslik": "İki Polisin Elinden Ceketini Bırakıp Kaçtı! Kelepçeler Yerde Kaldı #shorts",
    "yayin": "2026-11-25T12:00+03:00",
-   "yas_saat": 111.7,
+   "yas_saat": 111.9,
    "izlenme": 26,
    "saat_noktalari": {
     "1": 0,
@@ -718,7 +728,7 @@
    "seri": "Gündem + Tarih",
    "baslik": "Dev TIR'la Polisten Kaçtı, Ters Şeride Girdi ve Araçları Biçti! (Houston) #shorts",
    "yayin": "2026-11-25T06:00+03:00",
-   "yas_saat": 117.7,
+   "yas_saat": 117.9,
    "izlenme": 1201,
    "saat_noktalari": {
     "1": 96,
@@ -735,16 +745,16 @@
    "seri": "Tarihi Magazin",
    "baslik": "Galata Kulesi'nden uçan adam neden sürgün edildi?",
    "yayin": "2026-11-25T03:03+03:00",
-   "yas_saat": 120.6,
+   "yas_saat": 120.8,
    "izlenme": 456,
    "saat_noktalari": {
     "1": 0,
     "3": 6,
     "24": 188
    },
-   "tutma": 26.0,
+   "tutma": 25.9,
    "durum": "ZAYIF KANCA",
-   "neden": "izlemeyi seçen yalnız %26; izleyici ilk saniyede kaydırıyor"
+   "neden": "izlemeyi seçen yalnız %25.9; izleyici ilk saniyede kaydırıyor"
   },
   {
    "vid": "20oQAn1Z8To",
@@ -752,16 +762,16 @@
    "seri": "Tablo Serisi",
    "baslik": "Vermeer'in sildiklerini geri çizdik 🫖🖼️ #shorts",
    "yayin": "2026-11-25T03:02+03:00",
-   "yas_saat": 120.7,
+   "yas_saat": 120.8,
    "izlenme": 1062,
    "saat_noktalari": {
     "1": 2,
     "3": 249,
     "24": 982
    },
-   "tutma": 47.0,
+   "tutma": 46.7,
    "durum": "ORTA",
-   "neden": "izlemeyi seçen %47 (hedef ≥%55)"
+   "neden": "izlemeyi seçen %46.7 (hedef ≥%55)"
   },
   {
    "vid": "RzJLRfbqtwE",
@@ -769,14 +779,14 @@
    "seri": "Sistem Nasıl Çalışır?",
    "baslik": "Hileli Monopoly Deneyi: 15 Dakikada Kibir Nasıl Üretilir? 🎲 #shorts",
    "yayin": "2026-11-25T01:06+03:00",
-   "yas_saat": 122.6,
+   "yas_saat": 122.8,
    "izlenme": 289,
    "saat_noktalari": {
     "24": 170
    },
-   "tutma": 42.8,
+   "tutma": 44.7,
    "durum": "ZAYIF KANCA",
-   "neden": "izlemeyi seçen yalnız %42.8; izleyici ilk saniyede kaydırıyor"
+   "neden": "izlemeyi seçen yalnız %44.7; izleyici ilk saniyede kaydırıyor"
   },
   {
    "vid": "5-s2gi9byRw",
@@ -784,14 +794,14 @@
    "seri": "Sistem Nasıl Çalışır?",
    "baslik": "10.000 Saat Kuralı Yalan mıydı? ⏱️ Çok Çalışmak Neden Yetmiyor? #shorts",
    "yayin": "2026-11-25T01:06+03:00",
-   "yas_saat": 122.6,
+   "yas_saat": 122.8,
    "izlenme": 700,
    "saat_noktalari": {
     "24": 320
    },
-   "tutma": null,
-   "durum": "NORMAL",
-   "neden": "24. saatte 320 izlenme (norm 285.5)"
+   "tutma": 32.8,
+   "durum": "ZAYIF KANCA",
+   "neden": "izlemeyi seçen yalnız %32.8; izleyici ilk saniyede kaydırıyor"
   },
   {
    "vid": "KClYXe0mxkM",
@@ -799,8 +809,8 @@
    "seri": "Sistem Nasıl Çalışır?",
    "baslik": "Metroda 3,5 Milyon Dolarlık Keman Çaldı: Kaç Kişi Durdu? 🎻 #shorts",
    "yayin": "2026-11-25T01:06+03:00",
-   "yas_saat": 122.6,
-   "izlenme": 296,
+   "yas_saat": 122.8,
+   "izlenme": 294,
    "saat_noktalari": {
     "1": 1,
     "3": 96,
@@ -816,14 +826,14 @@
    "seri": "Merak Lab",
    "baslik": "Dünya bir anda dursa kaç km/sa savrulurdun? 🌍 #shorts",
    "yayin": "2026-11-25T01:05+03:00",
-   "yas_saat": 122.6,
+   "yas_saat": 122.8,
    "izlenme": 593,
    "saat_noktalari": {
     "24": 471
    },
-   "tutma": 41.2,
+   "tutma": 41.1,
    "durum": "ZAYIF KANCA",
-   "neden": "izlemeyi seçen yalnız %41.2; izleyici ilk saniyede kaydırıyor"
+   "neden": "izlemeyi seçen yalnız %41.1; izleyici ilk saniyede kaydırıyor"
   },
   {
    "vid": "MGHKUd_Klb8",
@@ -831,16 +841,16 @@
    "seri": "Bu Matematik Hayatında Nerede?",
    "baslik": "Fotoğraf neden 10 kat küçülür? JPEG'in 8×8 sırrı 📸",
    "yayin": "2026-11-25T01:05+03:00",
-   "yas_saat": 122.6,
+   "yas_saat": 122.8,
    "izlenme": 106,
    "saat_noktalari": {
     "1": 4,
     "3": 0,
     "24": 74
    },
-   "tutma": 55.2,
-   "durum": "İYİ",
-   "neden": "izlemeyi seçen %55.2"
+   "tutma": 54.3,
+   "durum": "ORTA",
+   "neden": "izlemeyi seçen %54.3 (hedef ≥%55)"
   },
   {
    "vid": "LqKm5Xn5dJc",
@@ -848,14 +858,14 @@
    "seri": "Merak Lab",
    "baslik": "Ampulü 1 saat yakmak için kaç dakika pedal çevirmelisin? 🚲💡 #shorts",
    "yayin": "2026-11-25T01:05+03:00",
-   "yas_saat": 122.6,
+   "yas_saat": 122.8,
    "izlenme": 766,
    "saat_noktalari": {
     "24": 555
    },
-   "tutma": 33.5,
+   "tutma": 36.4,
    "durum": "ZAYIF KANCA",
-   "neden": "izlemeyi seçen yalnız %33.5; izleyici ilk saniyede kaydırıyor"
+   "neden": "izlemeyi seçen yalnız %36.4; izleyici ilk saniyede kaydırıyor"
   },
   {
    "vid": "C2k7-yv-EDM",
@@ -863,14 +873,14 @@
    "seri": "Tablo Serisi",
    "baslik": "Rembrandt'ın tablosundaki ceset kimdi? 🩻 #shorts",
    "yayin": "2026-11-25T01:03+03:00",
-   "yas_saat": 122.6,
+   "yas_saat": 122.8,
    "izlenme": 1090,
    "saat_noktalari": {
     "24": 1052
    },
-   "tutma": 53.9,
+   "tutma": 54.1,
    "durum": "ORTA",
-   "neden": "izlemeyi seçen %53.9 (hedef ≥%55)"
+   "neden": "izlemeyi seçen %54.1 (hedef ≥%55)"
   },
   {
    "vid": "FLXtUWyeVgU",
@@ -878,14 +888,14 @@
    "seri": "Tarihi Magazin",
    "baslik": "Bu yeşil elbise hayranlarını zehirleyebilirdi 💚☠️ #shorts",
    "yayin": "2026-11-25T01:03+03:00",
-   "yas_saat": 122.6,
+   "yas_saat": 122.8,
    "izlenme": 255,
    "saat_noktalari": {
     "24": 176
    },
-   "tutma": 36.1,
+   "tutma": 36.5,
    "durum": "ZAYIF KANCA",
-   "neden": "izlemeyi seçen yalnız %36.1; izleyici ilk saniyede kaydırıyor"
+   "neden": "izlemeyi seçen yalnız %36.5; izleyici ilk saniyede kaydırıyor"
   },
   {
    "vid": "p1W3JDA6kz4",
@@ -893,7 +903,7 @@
    "seri": "Gündem + Tarih",
    "baslik": "Polis Kovalamacasında Hareket Halindeki SUV'nin Tavanında Dans Etti! #shorts",
    "yayin": "2026-11-24T23:30+03:00",
-   "yas_saat": 124.2,
+   "yas_saat": 124.4,
    "izlenme": 42,
    "saat_noktalari": {
     "1": 1,
@@ -910,16 +920,16 @@
    "seri": "Bu Matematik Hayatında Nerede?",
    "baslik": "Kripto şifreler nasıl kırılmaz? Sır iki asal sayıda 🔐",
    "yayin": "2026-11-24T19:30+03:00",
-   "yas_saat": 128.2,
+   "yas_saat": 128.4,
    "izlenme": 265,
    "saat_noktalari": {
     "1": 0,
     "3": 34,
     "24": 124
    },
-   "tutma": 22.5,
+   "tutma": 22.6,
    "durum": "ZAYIF KANCA",
-   "neden": "izlemeyi seçen yalnız %22.5; izleyici ilk saniyede kaydırıyor"
+   "neden": "izlemeyi seçen yalnız %22.6; izleyici ilk saniyede kaydırıyor"
   },
   {
    "vid": "lkak4EDvgQE",
@@ -927,7 +937,7 @@
    "seri": "Gündem + Tarih",
    "baslik": "Polise Çalım Atıp BMX Bisikletini Geri Aldı ve Kaçtı! #shorts",
    "yayin": "2026-11-24T18:00+03:00",
-   "yas_saat": 129.7,
+   "yas_saat": 129.9,
    "izlenme": 44895,
    "saat_noktalari": {
     "1": 180,
@@ -944,7 +954,7 @@
    "seri": "Gündem + Tarih",
    "baslik": "Atatürk'e neden Başöğretmen denir? 📚 #shorts",
    "yayin": "2026-11-24T09:00+03:00",
-   "yas_saat": 138.7,
+   "yas_saat": 138.9,
    "izlenme": 808,
    "saat_noktalari": {
     "1": 0,
@@ -961,7 +971,7 @@
    "seri": "Tablo Serisi",
    "baslik": "Ressam bu tablo için morgdan ceset parçası taşıdı 🌊 #shorts",
    "yayin": "2026-11-24T02:50+03:00",
-   "yas_saat": 144.9,
+   "yas_saat": 145.0,
    "izlenme": 344,
    "saat_noktalari": {
     "1": 3,
@@ -978,12 +988,12 @@
    "seri": "Kara Kutu · Hukuk Dosyaları",
    "baslik": "Kapıda Ödeme Kutusundan Taş Çıktı: Paran Yandı mı? | KARA KUTU #5",
    "yayin": "2026-11-24T00:58+03:00",
-   "yas_saat": 146.7,
-   "izlenme": 19,
+   "yas_saat": 146.9,
+   "izlenme": 20,
    "saat_noktalari": {
     "24": 14
    },
-   "tutma": null,
+   "tutma": 28.6,
    "durum": "ZAYIF BAŞLANGIÇ",
    "neden": "24. saatte 14 izlenme; kanal normu 125 (%11)"
   },
@@ -993,8 +1003,8 @@
    "seri": "Kara Kutu · Hukuk Dosyaları",
    "baslik": "Gece Hesabını Boşalttılar, Banka Sorumlu Değiliz Dedi! | KARA KUTU #6",
    "yayin": "2026-11-24T00:58+03:00",
-   "yas_saat": 146.7,
-   "izlenme": 56,
+   "yas_saat": 146.9,
+   "izlenme": 59,
    "saat_noktalari": {
     "1": 0,
     "3": 2,
@@ -1010,7 +1020,7 @@
    "seri": "Kara Kutu · Tarihin Mahkeme Dosyaları",
    "baslik": "Kazayla Kedi Öldürdü, Firavun Bile Kurtaramadı! | KARA KUTU #7",
    "yayin": "2026-11-24T00:58+03:00",
-   "yas_saat": 146.7,
+   "yas_saat": 146.9,
    "izlenme": 82,
    "saat_noktalari": {},
    "tutma": null,
@@ -1023,14 +1033,14 @@
    "seri": "Sistem Nasıl Çalışır?",
    "baslik": "Skinner Kutusu: Neden Nefret Ettiğin İşe Gidiyorsun? 🎰 #shorts",
    "yayin": "2026-11-24T00:56+03:00",
-   "yas_saat": 146.8,
+   "yas_saat": 146.9,
    "izlenme": 1226,
    "saat_noktalari": {
     "24": 1163
    },
-   "tutma": 57.0,
+   "tutma": 56.8,
    "durum": "İYİ",
-   "neden": "izlemeyi seçen %57"
+   "neden": "izlemeyi seçen %56.8"
   },
   {
    "vid": "xk_746RUkMg",
@@ -1038,16 +1048,16 @@
    "seri": "Tablo Serisi",
    "baslik": "Bu tabloda ölüm bir ordu kurmuş 💀⚔️ #shorts",
    "yayin": "2026-11-24T00:52+03:00",
-   "yas_saat": 146.8,
+   "yas_saat": 147.0,
    "izlenme": 437,
    "saat_noktalari": {
     "1": 0,
     "3": 93,
     "24": 294
    },
-   "tutma": null,
-   "durum": "NORMAL",
-   "neden": "24. saatte 294 izlenme (norm 307.5)"
+   "tutma": 33.5,
+   "durum": "ZAYIF KANCA",
+   "neden": "izlemeyi seçen yalnız %33.5; izleyici ilk saniyede kaydırıyor"
   },
   {
    "vid": "xWjiTBj8h9o",
@@ -1055,14 +1065,14 @@
    "seri": "Tablo Serisi",
    "baslik": "Freud ve Lenin'in duvarındaki ürkütücü tablo 🏝️⚰️ #shorts",
    "yayin": "2026-11-24T00:51+03:00",
-   "yas_saat": 146.8,
+   "yas_saat": 147.0,
    "izlenme": 263,
    "saat_noktalari": {
     "24": 146
    },
-   "tutma": null,
-   "durum": "NORMAL",
-   "neden": "24. saatte 146 izlenme (norm 307.5)"
+   "tutma": 35.3,
+   "durum": "ZAYIF KANCA",
+   "neden": "izlemeyi seçen yalnız %35.3; izleyici ilk saniyede kaydırıyor"
   },
   {
    "vid": "ahaOUvPtYXk",
@@ -1070,7 +1080,7 @@
    "seri": "Gündem + Tarih",
    "baslik": "Polis Yakalama Ağı (Grappler) Ters Tepti! Araç Bahçeye Uçtu",
    "yayin": "2026-11-24T00:00+03:00",
-   "yas_saat": 147.7,
+   "yas_saat": 147.9,
    "izlenme": 2,
    "saat_noktalari": {
     "1": 0,
@@ -1087,7 +1097,7 @@
    "seri": "Gündem + Tarih",
    "baslik": "Asfalttan Çıkıp Tarlaya ve Ormana Daldı! Polis Motorundan İnanılmaz Kaçış #shorts",
    "yayin": "2026-11-23T22:10+03:00",
-   "yas_saat": 149.5,
+   "yas_saat": 149.7,
    "izlenme": 6847,
    "saat_noktalari": {
     "1": 196,
@@ -1104,7 +1114,7 @@
    "seri": "Gökyüzünde Bu Hafta",
    "baslik": "Yarın gece Süper Ay: ne zaman, nereye bakmalı? 🌕 #shorts",
    "yayin": "2026-11-23T21:00+03:00",
-   "yas_saat": 150.7,
+   "yas_saat": 150.9,
    "izlenme": 956,
    "saat_noktalari": {
     "1": 0,
@@ -1121,7 +1131,7 @@
    "seri": "Bu Matematik Hayatında Nerede?",
    "baslik": "Wi-Fi duvarın içinden nasıl geçiyor? Fikir uzaydan geldi 📶",
    "yayin": "2026-11-23T19:30+03:00",
-   "yas_saat": 152.2,
+   "yas_saat": 152.4,
    "izlenme": 171,
    "saat_noktalari": {
     "1": 12,
@@ -1138,7 +1148,7 @@
    "seri": "Kara Kutu · Hukuk Dosyaları",
    "baslik": "Evi Boyatmadan Çıktı, Depozitosunu Geri Aldı! | KARA KUTU #1",
    "yayin": "2026-11-23T13:00+03:00",
-   "yas_saat": 158.7,
+   "yas_saat": 158.9,
    "izlenme": 999,
    "saat_noktalari": {
     "1": 0,
@@ -1155,7 +1165,7 @@
    "seri": "Gündem + Tarih",
    "baslik": "112 km/s Hızla Araca Çarpan Motosikletli Böyle Yakalandı! | SkyFox",
    "yayin": "2026-11-23T12:00+03:00",
-   "yas_saat": 159.7,
+   "yas_saat": 159.9,
    "izlenme": 0,
    "saat_noktalari": {
     "1": 0,
@@ -1172,7 +1182,7 @@
    "seri": "Gündem + Tarih",
    "baslik": "Otoyolda Kaçan Silahlı Motosikletli Araca Çarpıp Havaya Savruldu!",
    "yayin": "2026-11-23T06:00+03:00",
-   "yas_saat": 165.7,
+   "yas_saat": 165.9,
    "izlenme": 0,
    "saat_noktalari": {
     "1": 0,
@@ -1189,7 +1199,7 @@
    "seri": "Kara Kutu · Hukuk Dosyaları",
    "baslik": "Boş Kağıda İmza Attı, Evden Çıkarıldı! | KARA KUTU #2",
    "yayin": "2026-11-23T04:06+03:00",
-   "yas_saat": 167.6,
+   "yas_saat": 167.8,
    "izlenme": 155,
    "saat_noktalari": {
     "24": 144
@@ -1204,7 +1214,7 @@
    "seri": "Kara Kutu · Hukuk Dosyaları",
    "baslik": "Her Yıl Yasal Zammı Ödedi, Kirası Yine Katlandı! | KARA KUTU #3",
    "yayin": "2026-11-23T04:06+03:00",
-   "yas_saat": 167.6,
+   "yas_saat": 167.8,
    "izlenme": 204,
    "saat_noktalari": {
     "24": 196
@@ -1219,14 +1229,14 @@
    "seri": "Kara Kutu · Hukuk Dosyaları",
    "baslik": "Arkadaşına IBAN'ını Verdi, Kapısına Polis Geldi! | KARA KUTU #4",
    "yayin": "2026-11-23T04:06+03:00",
-   "yas_saat": 167.6,
+   "yas_saat": 167.8,
    "izlenme": 88,
    "saat_noktalari": {
     "24": 47
    },
-   "tutma": 40.4,
+   "tutma": 35.6,
    "durum": "ZAYIF KANCA",
-   "neden": "izlemeyi seçen yalnız %40.4; izleyici ilk saniyede kaydırıyor"
+   "neden": "izlemeyi seçen yalnız %35.6; izleyici ilk saniyede kaydırıyor"
   },
   {
    "vid": "QJyWWhjxDL4",
@@ -1234,7 +1244,7 @@
    "seri": "Merak Lab",
    "baslik": "Güneş şu an yok olsa, ne zaman fark ederdin? ☀️ #shorts",
    "yayin": "2026-11-23T04:00+03:00",
-   "yas_saat": 167.7,
+   "yas_saat": 167.9,
    "izlenme": 42,
    "saat_noktalari": {
     "1": 8,
@@ -1250,7 +1260,7 @@
    "seri": "Gündem + Tarih",
    "baslik": "1621'de İstanbul Boğazı dondu, insanlar yürüyerek geçti ❄️",
    "yayin": "2026-11-23T03:57+03:00",
-   "yas_saat": 167.7,
+   "yas_saat": 167.9,
    "izlenme": 332,
    "saat_noktalari": {
     "1": 8,
@@ -1267,7 +1277,7 @@
    "seri": "Gündem + Tarih",
    "baslik": "Türkiye'nin ilk uçağı için ceza mı verildi? ✈️",
    "yayin": "2026-11-23T03:57+03:00",
-   "yas_saat": 167.7,
+   "yas_saat": 167.9,
    "izlenme": 705,
    "saat_noktalari": {
     "1": 4,
@@ -1284,7 +1294,7 @@
    "seri": "Gündem + Tarih",
    "baslik": "Esir düştüğü adadan yüzerek kaçan Türk pilot",
    "yayin": "2026-11-23T03:57+03:00",
-   "yas_saat": 167.7,
+   "yas_saat": 167.9,
    "izlenme": 692,
    "saat_noktalari": {},
    "tutma": null,
@@ -1297,15 +1307,15 @@
    "seri": "Gezegen Kartları",
    "baslik": "Jüpiter'in Dünya'dan büyük fırtınası 🌪️ #shorts",
    "yayin": "2026-11-22T21:00+03:00",
-   "yas_saat": 174.7,
+   "yas_saat": 174.9,
    "izlenme": 1025,
    "saat_noktalari": {
     "1": 0,
     "3": 0
    },
-   "tutma": 41.1,
+   "tutma": 41.2,
    "durum": "ZAYIF KANCA",
-   "neden": "izlemeyi seçen yalnız %41.1; izleyici ilk saniyede kaydırıyor"
+   "neden": "izlemeyi seçen yalnız %41.2; izleyici ilk saniyede kaydırıyor"
   },
   {
    "vid": "fe1xIdsG8CE",
@@ -1313,14 +1323,14 @@
    "seri": "Eskiden Nasıl Yapılırdı?",
    "baslik": "Ninemin güneşte salçası 🍅 Eskiden salça nasıl yapılırdı?",
    "yayin": "2026-11-22T20:13+03:00",
-   "yas_saat": 175.5,
+   "yas_saat": 175.6,
    "izlenme": 263,
    "saat_noktalari": {
     "24": 102
    },
-   "tutma": 53.9,
+   "tutma": 53.7,
    "durum": "ORTA",
-   "neden": "izlemeyi seçen %53.9 (hedef ≥%55)"
+   "neden": "izlemeyi seçen %53.7 (hedef ≥%55)"
   },
   {
    "vid": "lugneFqrxj4",
@@ -1328,7 +1338,7 @@
    "seri": "Drone Nasıl Çalışır?",
    "baslik": "Drone havada nasıl durur? 🚁 #shorts",
    "yayin": "2026-11-22T19:00+03:00",
-   "yas_saat": 176.7,
+   "yas_saat": 176.9,
    "izlenme": 600,
    "saat_noktalari": {
     "3": 74
@@ -1343,7 +1353,7 @@
    "seri": "Merak Lab",
    "baslik": "Uzay İstasyonu Türkiye'yi kaç saniyede geçer? 🛰️ #shorts",
    "yayin": "2026-11-22T18:59+03:00",
-   "yas_saat": 176.7,
+   "yas_saat": 176.9,
    "izlenme": 177,
    "saat_noktalari": {
     "24": 128
@@ -1358,7 +1368,7 @@
    "seri": "Merak Lab",
    "baslik": "Elektrikli araba 1 kWh elektrikle kaç km gider? 🚗⚡ #shorts",
    "yayin": "2026-11-22T18:59+03:00",
-   "yas_saat": 176.7,
+   "yas_saat": 176.9,
    "izlenme": 147,
    "saat_noktalari": {
     "24": 84
@@ -1373,7 +1383,7 @@
    "seri": "Gündem + Tarih",
    "baslik": "Çalıntı Araçla Kavşağa Daldı, İçinde 2 Çocuk Varken Kaçmaya Çalıştı!",
    "yayin": "2026-11-22T18:00+03:00",
-   "yas_saat": 177.7,
+   "yas_saat": 177.9,
    "izlenme": 1,
    "saat_noktalari": {
     "1": 0
@@ -1388,7 +1398,7 @@
    "seri": "Türkiye'nin En'leri",
    "baslik": "Fırat 2.800 km ama Türkiye'nin en uzun nehri değil! Neden?",
    "yayin": "2026-11-22T17:02+03:00",
-   "yas_saat": 178.7,
+   "yas_saat": 178.8,
    "izlenme": 534,
    "saat_noktalari": {},
    "tutma": null,
@@ -1401,7 +1411,7 @@
    "seri": "Tablo Serisi",
    "baslik": "Bu tablodaki gizli ölüyü görebiliyor musun? 💀 #shorts",
    "yayin": "2026-11-22T16:57+03:00",
-   "yas_saat": 178.7,
+   "yas_saat": 178.9,
    "izlenme": 1307,
    "saat_noktalari": {
     "24": 607
@@ -1416,16 +1426,16 @@
    "seri": "Tablo Serisi",
    "baslik": "Bu adam neden küvette öldürüldü? 🛁🔪 #shorts",
    "yayin": "2026-11-22T16:57+03:00",
-   "yas_saat": 178.7,
+   "yas_saat": 178.9,
    "izlenme": 665,
    "saat_noktalari": {
     "1": 129,
     "3": 226,
     "24": 392
    },
-   "tutma": 32.6,
+   "tutma": 38.8,
    "durum": "ZAYIF KANCA",
-   "neden": "izlemeyi seçen yalnız %32.6; izleyici ilk saniyede kaydırıyor"
+   "neden": "izlemeyi seçen yalnız %38.8; izleyici ilk saniyede kaydırıyor"
   },
   {
    "vid": "HifzvKml59c",
@@ -1433,7 +1443,7 @@
    "seri": "Gündem + Tarih",
    "baslik": "150 km/s Hızla Otoyol Çıkışını Kaçırdı, Doğrudan Duvara Çakıldı!",
    "yayin": "2026-11-22T12:00+03:00",
-   "yas_saat": 183.7,
+   "yas_saat": 183.9,
    "izlenme": 9,
    "saat_noktalari": {
     "1": 0,
@@ -1450,7 +1460,7 @@
    "seri": "Gündem + Tarih",
    "baslik": "Kıvılcım Saçarak Kaçan Kamyonet Kavşakta Araçlara Daldı! | Polis Kovalamacası",
    "yayin": "2026-11-22T06:00+03:00",
-   "yas_saat": 189.7,
+   "yas_saat": 189.9,
    "izlenme": 3,
    "saat_noktalari": {
     "1": 0,
@@ -1467,7 +1477,7 @@
    "seri": "Mühürlü Dosya · Bilgi Kartları",
    "baslik": "Paslanmaz çelikte 3 derin çizik var: Aşağı iner misin? 🔪🔬 #shorts",
    "yayin": "2026-11-22T00:44+03:00",
-   "yas_saat": 195.0,
+   "yas_saat": 195.1,
    "izlenme": 40,
    "saat_noktalari": {
     "24": 12
@@ -1482,7 +1492,7 @@
    "seri": "Gündem + Tarih",
    "baslik": "İlk Türk uçağını yapan adam neden ceza aldı? ✈️",
    "yayin": "2026-11-22T00:43+03:00",
-   "yas_saat": 195.0,
+   "yas_saat": 195.1,
    "izlenme": 453,
    "saat_noktalari": {
     "3": 47,
@@ -1498,7 +1508,7 @@
    "seri": "Bu Matematik Hayatında Nerede?",
    "baslik": "Navigasyon en kısa yolu nasıl buluyor? Kızılay'dan Anıtkabir'e 🗺️",
    "yayin": "2026-11-22T00:43+03:00",
-   "yas_saat": 195.0,
+   "yas_saat": 195.1,
    "izlenme": 439,
    "saat_noktalari": {
     "3": 40,
@@ -1514,7 +1524,7 @@
    "seri": "Gündem + Tarih",
    "baslik": "186 km/s Hızla Kaçarken Kamyona Çarptı! | Polis Kovalamacası",
    "yayin": "2026-11-22T00:00+03:00",
-   "yas_saat": 195.7,
+   "yas_saat": 195.9,
    "izlenme": 5,
    "saat_noktalari": {
     "1": 1,
@@ -1531,7 +1541,7 @@
    "seri": "Mühürlü Dosya · Bilgi Kartları",
    "baslik": "Kuyunun ağzında tozlar aşağı çekiliyor: İner misin, kaçar mısın? 🌪️🕳️ #shorts",
    "yayin": "2026-11-21T02:19+03:00",
-   "yas_saat": 217.4,
+   "yas_saat": 217.5,
    "izlenme": 557,
    "saat_noktalari": {},
    "tutma": 47.0,
@@ -1544,7 +1554,7 @@
    "seri": "Mühürlü Dosya · Bilgi Kartları",
    "baslik": "-72 metrede kilidi DIŞARIDA bir taş kapı buldun: Açar mısın? 🪨⚠️ #shorts",
    "yayin": "2026-11-21T02:19+03:00",
-   "yas_saat": 217.4,
+   "yas_saat": 217.5,
    "izlenme": 111,
    "saat_noktalari": {
     "24": 72
@@ -1559,7 +1569,7 @@
    "seri": "Bu Matematik Hayatında Nerede?",
    "baslik": "Instagram filtresi yüzünü nasıl takip ediyor? 468 nokta 😎",
    "yayin": "2026-11-21T02:18+03:00",
-   "yas_saat": 217.4,
+   "yas_saat": 217.6,
    "izlenme": 373,
    "saat_noktalari": {
     "1": 50,
@@ -1576,7 +1586,7 @@
    "seri": "Yolu Seç · Isınma Turu",
    "baslik": "-55 metrede taş kapıdan 3 vuruş geldi: İlk kararın ne? 🔦⏳ #shorts",
    "yayin": "2026-11-20T20:30+03:00",
-   "yas_saat": 223.2,
+   "yas_saat": 223.4,
    "izlenme": 1141,
    "saat_noktalari": {
     "3": 1,
@@ -1592,7 +1602,7 @@
    "seri": "Yolu Seç · Isınma Turu",
    "baslik": "7 yıl çürümüş ses cihazı buldun, 15 saniyen var: Bırakır mısın? 💾⚠️ #shorts",
    "yayin": "2026-11-20T02:10+03:00",
-   "yas_saat": 241.5,
+   "yas_saat": 241.7,
    "izlenme": 99,
    "saat_noktalari": {
     "1": 15,
@@ -1608,7 +1618,7 @@
    "seri": "Yolu Seç · Isınma Turu",
    "baslik": "Mühürlü kapının arkasından ses geldi: Krikoyla kırar mısın? ⚖️🚨 #shorts",
    "yayin": "2026-11-20T02:09+03:00",
-   "yas_saat": 241.5,
+   "yas_saat": 241.7,
    "izlenme": 321,
    "saat_noktalari": {
     "24": 39
@@ -1623,7 +1633,7 @@
    "seri": "Tarihi Magazin",
    "baslik": "Keops Piramidi'nin Tepesi Nerede? 4.500 Yıllık Kayıp 🔺",
    "yayin": "2026-11-20T02:09+03:00",
-   "yas_saat": 241.5,
+   "yas_saat": 241.7,
    "izlenme": 59,
    "saat_noktalari": {
     "3": 1,
@@ -1639,7 +1649,7 @@
    "seri": "Bu Matematik Hayatında Nerede?",
    "baslik": "Telefonun yüzünü nasıl tanıyor? Yüzün aslında 128 sayı 🤳",
    "yayin": "2026-11-20T02:09+03:00",
-   "yas_saat": 241.5,
+   "yas_saat": 241.7,
    "izlenme": 466,
    "saat_noktalari": {
     "3": 76,
@@ -1655,7 +1665,7 @@
    "seri": "Mühürlü Dosya · Bilgi Kartları",
    "baslik": "4 tonluk krikoyu taş kapıya dayadın: Bastırır mısın, durur musun? ⚙️🪨 #shorts",
    "yayin": "2026-11-20T02:09+03:00",
-   "yas_saat": 241.5,
+   "yas_saat": 241.7,
    "izlenme": 152,
    "saat_noktalari": {
     "3": 57,
@@ -1671,7 +1681,7 @@
    "seri": "Gündem + Tarih",
    "baslik": "Fatih Sultan Mehmed bir bilim insanına neden günlük 200 altın verdi? 🌙🔭 | Ali Kuşçu #shorts",
    "yayin": "2026-11-19T14:00+03:00",
-   "yas_saat": 253.7,
+   "yas_saat": 253.9,
    "izlenme": 122,
    "saat_noktalari": {
     "1": 3,
@@ -1688,7 +1698,7 @@
    "seri": "Yolu Seç · Isınma Turu",
    "baslik": "Taş kapıyı kilitledin ama fısıltı hâlâ kulağında: Ne yaparsın? 🔊⚠️ #shorts",
    "yayin": "2026-11-19T03:44+03:00",
-   "yas_saat": 264.0,
+   "yas_saat": 264.1,
    "izlenme": 110,
    "saat_noktalari": {
     "3": 0
@@ -1703,7 +1713,7 @@
    "seri": "Yolu Seç · Isınma Turu",
    "baslik": "Kapıda kırık kil mühür buldun, 20 saniyen var: Açar mısın? 🏺⚠️ #shorts",
    "yayin": "2026-11-19T03:43+03:00",
-   "yas_saat": 264.0,
+   "yas_saat": 264.1,
    "izlenme": 586,
    "saat_noktalari": {
     "24": 446
@@ -1718,7 +1728,7 @@
    "seri": "Yolu Seç · Isınma Turu",
    "baslik": "Telsizin kapalı ama arkadaşının sesi geliyor: Gider misin? 📻⚠️ #shorts",
    "yayin": "2026-11-19T03:43+03:00",
-   "yas_saat": 264.0,
+   "yas_saat": 264.1,
    "izlenme": 163,
    "saat_noktalari": {
     "1": 1,
@@ -1735,7 +1745,7 @@
    "seri": "Mühürlü Dosya · Bilgi Kartları",
    "baslik": "Bölüm 1’deki 3 saniyelik o detayı fark ettin mi? 🔍📸 #shorts",
    "yayin": "2026-11-19T03:43+03:00",
-   "yas_saat": 264.0,
+   "yas_saat": 264.1,
    "izlenme": 252,
    "saat_noktalari": {
     "24": 228
@@ -1750,7 +1760,7 @@
    "seri": "Mühürlü Dosya · Bilgi Kartları",
    "baslik": "Ev duvarın yıkıldı, altından 18 katlı şehir çıktı: İner misin? 🏛️🔦 #shorts",
    "yayin": "2026-11-19T03:42+03:00",
-   "yas_saat": 264.0,
+   "yas_saat": 264.2,
    "izlenme": 88,
    "saat_noktalari": {
     "24": 76
@@ -1765,15 +1775,15 @@
    "seri": "Sistem Nasıl Çalışır?",
    "baslik": "Marshmallow Testi Bir Yalan mıydı? 🍬 İrade Efsanesinin Çöküşü #shorts",
    "yayin": "2026-11-19T02:47+03:00",
-   "yas_saat": 264.9,
+   "yas_saat": 265.1,
    "izlenme": 1248,
    "saat_noktalari": {
     "3": 8,
     "24": 1104
    },
-   "tutma": 40.9,
+   "tutma": 40.8,
    "durum": "ZAYIF KANCA",
-   "neden": "izlemeyi seçen yalnız %40.9; izleyici ilk saniyede kaydırıyor"
+   "neden": "izlemeyi seçen yalnız %40.8; izleyici ilk saniyede kaydırıyor"
   },
   {
    "vid": "FDLqeW-uBbU",
@@ -1781,7 +1791,7 @@
    "seri": "Sistem Nasıl Çalışır?",
    "baslik": "Çok Çalışan Herkes Zengin Olsaydı Ne Olurdu? ✈️ Düşen Uçaklar Gerçeği #shorts",
    "yayin": "2026-11-19T02:46+03:00",
-   "yas_saat": 264.9,
+   "yas_saat": 265.1,
    "izlenme": 117,
    "saat_noktalari": {
     "1": 7,
@@ -1797,7 +1807,7 @@
    "seri": "Bu Matematik Hayatında Nerede?",
    "baslik": "QR kod yırtılsa bile neden okunur? %30 hasar kuralı 📱",
    "yayin": "2026-11-19T00:11+03:00",
-   "yas_saat": 267.5,
+   "yas_saat": 267.7,
    "izlenme": 219,
    "saat_noktalari": {
     "1": 28,
@@ -1813,7 +1823,7 @@
    "seri": "Yolu Seç · Isınma Turu",
    "baslik": "Yıllardır kapalı bir mağara kapısını aralarsan dışarı ilk ne sızar? ⚠️🌫️ #shorts",
    "yayin": "2026-11-18T02:32+03:00",
-   "yas_saat": 289.2,
+   "yas_saat": 289.3,
    "izlenme": 1403,
    "saat_noktalari": {
     "1": 26,
@@ -1830,16 +1840,16 @@
    "seri": "Yolu Seç · Isınma Turu",
    "baslik": "Tek bir yanlış seçim sonunu değiştiriyor! Yolu Seç nasıl oynanır? 🌳🔦 #shorts",
    "yayin": "2026-11-18T02:32+03:00",
-   "yas_saat": 289.2,
+   "yas_saat": 289.3,
    "izlenme": 43,
    "saat_noktalari": {
     "1": 0,
     "3": 0,
     "24": 25
    },
-   "tutma": 29.3,
+   "tutma": 31.0,
    "durum": "ZAYIF KANCA",
-   "neden": "izlemeyi seçen yalnız %29.3; izleyici ilk saniyede kaydırıyor"
+   "neden": "izlemeyi seçen yalnız %31; izleyici ilk saniyede kaydırıyor"
   },
   {
    "vid": "SSWnBsrAjQU",
@@ -1847,7 +1857,7 @@
    "seri": "Did you know?",
    "baslik": "Leonids tonight + Voyager 1 hits one light-day 🚀 #shorts",
    "yayin": "2026-11-18T02:00+03:00",
-   "yas_saat": 289.7,
+   "yas_saat": 289.9,
    "izlenme": 72,
    "saat_noktalari": {
     "1": 60,
@@ -1864,7 +1874,7 @@
    "seri": "Yolu Seç · Isınma Turu",
    "baslik": "12 metreküp kapalı bir taş odada en fazla kaç saat nefes alabilirsin? 🫁⏱️ #shorts",
    "yayin": "2026-11-18T01:45+03:00",
-   "yas_saat": 289.9,
+   "yas_saat": 290.1,
    "izlenme": 1264,
    "saat_noktalari": {},
    "tutma": 52.4,
@@ -1877,7 +1887,7 @@
    "seri": "Gündem + Tarih",
    "baslik": "Osmanlı'da Black Friday olsaydı? Fiyatı devlet koyardı: NARH 🏷️",
    "yayin": "2026-11-18T01:25+03:00",
-   "yas_saat": 290.3,
+   "yas_saat": 290.4,
    "izlenme": 98,
    "saat_noktalari": {},
    "tutma": 25.5,
@@ -1890,15 +1900,15 @@
    "seri": "Gündem + Tarih",
    "baslik": "Hileli esnafa Osmanlı cezası: Tahta külah! ⚖️",
    "yayin": "2026-11-18T01:25+03:00",
-   "yas_saat": 290.3,
+   "yas_saat": 290.4,
    "izlenme": 56,
    "saat_noktalari": {
     "1": 2,
     "24": 24
    },
-   "tutma": 20.0,
+   "tutma": 21.4,
    "durum": "ZAYIF KANCA",
-   "neden": "izlemeyi seçen yalnız %20; izleyici ilk saniyede kaydırıyor"
+   "neden": "izlemeyi seçen yalnız %21.4; izleyici ilk saniyede kaydırıyor"
   },
   {
    "vid": "hJk7pJ-7kVI",
@@ -1906,7 +1916,7 @@
    "seri": "Eskiden Nasıl Yapılırdı?",
    "baslik": "Ninemin tarhanası 🥣 Eskiden tarhana nasıl yapılırdı?",
    "yayin": "2026-11-18T01:18+03:00",
-   "yas_saat": 290.4,
+   "yas_saat": 290.6,
    "izlenme": 17,
    "saat_noktalari": {
     "24": 7
@@ -1921,7 +1931,7 @@
    "seri": "Bu Matematik Hayatında Nerede?",
    "baslik": "GPS seni nasıl buluyor? 3 çember ve Einstein 🛰️",
    "yayin": "2026-11-18T01:17+03:00",
-   "yas_saat": 290.4,
+   "yas_saat": 290.6,
    "izlenme": 400,
    "saat_noktalari": {
     "1": 48,
@@ -1937,7 +1947,7 @@
    "seri": "Gece Yasakları",
    "baslik": "Gece Tırnak Kesmenin Asıl Yasak Sebebi #shorts",
    "yayin": "2026-11-17T22:30+03:00",
-   "yas_saat": 293.2,
+   "yas_saat": 293.4,
    "izlenme": 1825,
    "saat_noktalari": {
     "3": 965
@@ -1952,7 +1962,7 @@
    "seri": "Uzay Akışı",
    "baslik": "Uzayın Derinliği 🌌 #shorts",
    "yayin": "2026-11-17T21:00+03:00",
-   "yas_saat": 294.7,
+   "yas_saat": 294.9,
    "izlenme": 992,
    "saat_noktalari": {
     "3": 0,
@@ -1968,7 +1978,7 @@
    "seri": "Gökyüzünde Bu Hafta",
    "baslik": "Bu gece Leonidler + Voyager 1 bir ışık günü uzakta 🚀 #shorts",
    "yayin": "2026-11-17T21:00+03:00",
-   "yas_saat": 294.7,
+   "yas_saat": 294.9,
    "izlenme": 1037,
    "saat_noktalari": {
     "3": 1,
@@ -1984,7 +1994,7 @@
    "seri": "Yolu Seç · Isınma Turu",
    "baslik": "Mağarada çakmak çaktığında alev DİMDİK duruyorsa ne anlama gelir? 🔥 #shorts",
    "yayin": "2026-11-17T20:30+03:00",
-   "yas_saat": 295.2,
+   "yas_saat": 295.4,
    "izlenme": 1333,
    "saat_noktalari": {
     "1": 1,
@@ -2000,7 +2010,7 @@
    "seri": "Bu Matematik Hayatında Nerede?",
    "baslik": "Gürültü önleyici kulaklık sesi nasıl yok eder? 🎧 +1 −1 = 0",
    "yayin": "2026-11-17T19:30+03:00",
-   "yas_saat": 296.2,
+   "yas_saat": 296.4,
    "izlenme": 662,
    "saat_noktalari": {
     "1": 26,
@@ -2016,7 +2026,7 @@
    "seri": "Yolu Seç · Isınma Turu",
    "baslik": "Derinkuyu’daki 420 kiloluk taş kapı dışarıdan neden AÇILAMAZ? ⚙️🪨 #shorts",
    "yayin": "2026-11-17T17:00+03:00",
-   "yas_saat": 298.7,
+   "yas_saat": 298.9,
    "izlenme": 1313,
    "saat_noktalari": {
     "3": 0,
@@ -2032,7 +2042,7 @@
    "seri": "Gündem + Tarih",
    "baslik": "Osmanlı savaş gemilerinin en altına neden kuru nohut çuvalı dizilirdi? ⚓⛵ #shorts",
    "yayin": "2026-11-17T14:00+03:00",
-   "yas_saat": 301.7,
+   "yas_saat": 301.9,
    "izlenme": 480,
    "saat_noktalari": {},
    "tutma": 28.1,
@@ -2045,7 +2055,7 @@
    "seri": "Yolu Seç · Isınma Turu",
    "baslik": "Bu kanalda videoyu izlemiyorsun, kararı SEN veriyorsun! 🔦🪨 #shorts",
    "yayin": "2026-11-17T13:00+03:00",
-   "yas_saat": 302.7,
+   "yas_saat": 302.9,
    "izlenme": 116,
    "saat_noktalari": {},
    "tutma": 51.8,
@@ -2058,7 +2068,7 @@
    "seri": "Eskiden Nasıl Yapılırdı?",
    "baslik": "Eskiden pekmez nasıl yapılırdı? 🍇 Bağdan kazana",
    "yayin": "2026-11-17T10:30+03:00",
-   "yas_saat": 305.2,
+   "yas_saat": 305.4,
    "izlenme": 171,
    "saat_noktalari": {
     "24": 119
@@ -2073,7 +2083,7 @@
    "seri": "Pürdikkat Hikâyeleri",
    "baslik": "6 saatlik işini tek tuşa indirip neden ertesi gün istifa etti? 💻🗺️ | Pürdikkat #shorts",
    "yayin": "2026-11-17T00:24+03:00",
-   "yas_saat": 315.3,
+   "yas_saat": 315.5,
    "izlenme": 60,
    "saat_noktalari": {
     "1": 0,
@@ -2089,7 +2099,7 @@
    "seri": "Ateş Akıncı",
    "baslik": "What would an Ottoman raider ride today? 🔥 #shorts",
    "yayin": "2026-11-16T21:00+03:00",
-   "yas_saat": 318.7,
+   "yas_saat": 318.9,
    "izlenme": 11,
    "saat_noktalari": {
     "1": 0,
@@ -2106,7 +2116,7 @@
    "seri": "Bu Matematik Hayatında Nerede?",
    "baslik": "Shazam şarkıyı nasıl tanır? Bir takımyıldız haritası ✨",
    "yayin": "2026-11-16T19:30+03:00",
-   "yas_saat": 320.2,
+   "yas_saat": 320.4,
    "izlenme": 466,
    "saat_noktalari": {
     "3": 73,
@@ -2122,7 +2132,7 @@
    "seri": "Enerji Üretim Kaynakları",
    "baslik": "Nükleer santral elektriği nasıl üretir? ⚛️ #shorts",
    "yayin": "2026-11-16T19:00+03:00",
-   "yas_saat": 320.7,
+   "yas_saat": 320.9,
    "izlenme": 459,
    "saat_noktalari": {
     "3": 32,
@@ -2138,7 +2148,7 @@
    "seri": "İnanç & Kültür Tarihi",
    "baslik": "Hapşırınca neden \"Çok yaşa\" deriz? 🤧 #shorts",
    "yayin": "2026-11-16T18:00+03:00",
-   "yas_saat": 321.7,
+   "yas_saat": 321.9,
    "izlenme": 388,
    "saat_noktalari": {
     "24": 357
@@ -2153,7 +2163,7 @@
    "seri": "Ateş Akıncı",
    "baslik": "Akıncı ruhu bir motorcuya geçerse? 🔥 #shorts",
    "yayin": "2026-11-16T15:00+03:00",
-   "yas_saat": 324.7,
+   "yas_saat": 324.9,
    "izlenme": 168,
    "saat_noktalari": {
     "24": 112

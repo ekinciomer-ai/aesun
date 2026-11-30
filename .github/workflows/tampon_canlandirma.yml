@@ -7,7 +7,7 @@ on:
     paths: ['sunucu/tampon_canlandirma/istek.json']
   workflow_dispatch:
 permissions: {contents: write}
-concurrency: {group: tampon-canlandirma, cancel-in-progress: false}
+concurrency: {group: 'tampon-canlandirma-${{ github.sha }}', cancel-in-progress: false}
 jobs:
   dene:
     runs-on: ubuntu-22.04
@@ -17,6 +17,7 @@ jobs:
       - name: Görselleri indir
         run: python3 sunucu/tampon_canlandirma/indir.py sunucu/tampon_canlandirma/istek.json /tmp/cikti/gorsel; ls -la /tmp/cikti/gorsel
       - name: LivePortrait (CPU)
+        if: ${{ !contains(github.event.head_commit.message, '[sadece-indir]') }}
         continue-on-error: true
         timeout-minutes: 170
         run: |

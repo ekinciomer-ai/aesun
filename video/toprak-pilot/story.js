@@ -44,12 +44,12 @@ function stoneTex(base = '#c2b8a8', seed = 21, rep = [2, 2]) {
     for (let x = off; x < 512; x += 96) { g.beginPath(); g.moveTo(x + (R() - .5) * 6, y); g.lineTo(x + (R() - .5) * 6, y + 64); g.stroke(); } }
   return tx(c, rep);
 }
-function dirtTex(base = '#a88a64', seed = 5, rep = [8, 8]) {
+function dirtTex(base = '#d2b88e', seed = 5, rep = [8, 8]) {
   const [c, g] = cnv(512, 512); g.fillStyle = base; g.fillRect(0, 0, 512, 512);
-  dab(g, 512, 512, base, 520, 26, .2, seed, .25); dab(g, 512, 512, '#8c7a58', 160, 14, .2, seed + 3, .2); return tx(c, rep);
+  dab(g, 512, 512, base, 520, 26, .2, seed, .25); dab(g, 512, 512, '#b8a07a', 160, 14, .2, seed + 3, .2); return tx(c, rep);
 }
 function hayTex(rep = [6, 6]) {
-  const [c, g] = cnv(512, 512); g.fillStyle = '#7a6236'; g.fillRect(0, 0, 512, 512); const R = rng(9);
+  const [c, g] = cnv(512, 512); g.fillStyle = '#c8a462'; g.fillRect(0, 0, 512, 512); const R = rng(9);
   for (let i = 0; i < 900; i++) { g.strokeStyle = sh('#c8a45a', .7 + R() * .5); g.globalAlpha = .5; g.lineWidth = 2; const x = R() * 512, y = R() * 512, a = R() * 3.14; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * 26, y + Math.sin(a) * 26); g.stroke(); }
   g.globalAlpha = 1; return tx(c, rep);
 }
@@ -57,11 +57,11 @@ function plankTex(base = '#6e4a30', rep = [3, 1]) { return woodTex({ base, rep, 
 function skyTex() {
   const w = 2048, h = 1024, [c, g] = cnv(w, h);
   const sky = g.createLinearGradient(0, 0, 0, h * .7);
-  sky.addColorStop(0, D('#6f9ccc')); sky.addColorStop(.5, D('#e8c8a0')); sky.addColorStop(1, D('#f4dcb4'));
+  sky.addColorStop(0, D('#5c94d0')); sky.addColorStop(.55, D('#99c5e8')); sky.addColorStop(1, D('#d6e8f4'));
   g.fillStyle = sky; g.fillRect(0, 0, w, h);
   const R = rng(17);
-  for (let i = 0; i < 10; i++) { g.fillStyle = D('#fbe8d0', .55); g.beginPath(); g.ellipse(R() * w, h * (.12 + R() * .25), 90 + R() * 160, 18 + R() * 16, 0, 0, 6.29); g.fill(); }
-  for (const [y0, amp, col] of [[h * .64, 60, '#9a8a8a'], [h * .70, 44, '#a89a7a'], [h * .77, 26, '#b8a274']]) {
+  for (let i = 0; i < 10; i++) { g.fillStyle = D('#f2f8fc', .6); g.beginPath(); g.ellipse(R() * w, h * (.12 + R() * .25), 90 + R() * 160, 18 + R() * 16, 0, 0, 6.29); g.fill(); }
+  for (const [y0, amp, col] of [[h * .64, 60, '#7e9ab4'], [h * .70, 44, '#8aa47c'], [h * .77, 26, '#b4a678']]) {
     g.fillStyle = D(col); g.beginPath(); g.moveTo(0, h); g.lineTo(0, y0);
     for (let x = 0; x <= w; x += 64) g.lineTo(x, y0 - Math.abs(Math.sin(x * .0035 + y0)) * amp - Math.cos(x * .008) * amp * .3);
     g.lineTo(w, h); g.closePath(); g.fill();
@@ -83,17 +83,17 @@ function buildAvlu(scene) {
   const g = new THREE.Group(); scene.add(g);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), painted(dirtTex())); floor.rotation.x = -Math.PI / 2; g.add(floor);
   // sol: taş ev
-  const stone = painted(stoneTex('#d4c6ae', 12, [3, 2]));
+  const stone = painted(stoneTex('#ece2d0', 12, [3, 2]));
   box(g, 4.6, 3.1, .5, stone, -2.9, 1.55, -3.1);
   box(g, 5.0, .26, 1.3, flat('#a85434'), -2.9, 3.2, -2.95);
   box(g, .95, 1.95, .1, painted(woodTex({ base: '#5c3a22' })), -3.4, .98, -2.82);
-  const win = box(g, .8, .7, .08, flat('#ffd890'), -2.0, 1.8, -2.82); win.userData.noShadow = true;
+  const win = box(g, .8, .7, .08, flat('#bfe0f6'), -2.0, 1.8, -2.82); win.userData.noShadow = true;
   box(g, .92, .08, .14, flat('#5c3a22'), -2.0, 1.42, -2.8);
   // sağ: ahşap ahır cephesi (ön yüz z = -2.0)
-  const plank = painted(plankTex('#7a5232', [4, 1]));
+  const plank = painted(plankTex('#9a6c44', [4, 1]));
   box(g, 3.6, 2.7, 2.4, plank, 2.7, 1.35, -3.2);
   box(g, 4.0, .24, 2.9, flat('#7c4a2e'), 2.7, 2.82, -3.2);
-  const gap = box(g, 1.0, 1.95, .04, flat('#0c0806'), 2.05, .98, -1.99); gap.userData.noShadow = true;
+  const gap = box(g, 1.0, 1.95, .04, flat('#4a3626'), 2.05, .98, -1.99); gap.userData.noShadow = true;
   const hinge = new THREE.Group(); hinge.position.set(1.55, 0, -1.96); g.add(hinge);
   const door = new THREE.Mesh(new THREE.BoxGeometry(1.0, 1.95, .08), painted(plankTex('#5e3c24', [2, 1]))); door.position.set(.5, .98, 0); hinge.add(door);
   dyn.door = hinge;
@@ -121,9 +121,9 @@ function buildAvlu(scene) {
   const far = new THREE.Mesh(new THREE.CylinderGeometry(45, 45, 38, 40, 1, true), vistaMat(skyTex(), { yaw: Math.PI, az: Math.PI * 2, el: [-14 * Math.PI / 180, 34 * Math.PI / 180], gain: .95 }));
   far.material.side = THREE.BackSide; far.position.set(0, 5, 0); g.add(far);
   const L = new THREE.Group();
-  L.add(new THREE.HemisphereLight('#f2ead8', '#8a7a62', 1.6));
-  const dir = [.55, -.5, -.62]; dyn.aSun = V(...dir).normalize();
-  const s = sun('#ffe4c0', 2.2, dir, [0, 1, -1.5], { ext: 9 }); L.add(s); L.add(s.target);
+  L.add(new THREE.HemisphereLight('#e2f0fc', '#c8b89a', 2.4));
+  const dir = [.38, -.72, -.58]; dyn.aSun = V(...dir).normalize();
+  const s = sun('#fff3dc', 2.35, dir, [0, 1, -1.5], { ext: 9 }); L.add(s); L.add(s.target);
   scene.add(L); sets.avlu = { g, L }; shadows(g);
   water.castShadow = false;
 }
@@ -132,12 +132,13 @@ function buildAvlu(scene) {
 function buildAhir(scene) {
   const g = new THREE.Group(); g.position.x = 100; scene.add(g);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), painted(hayTex())); floor.rotation.x = -Math.PI / 2; g.add(floor);
-  const plank = painted(plankTex('#3e2a1c', [5, 1]));
+  const plank = painted(plankTex('#c49a6c', [5, 1]));
   box(g, 7, 3.2, .2, plank, 0, 1.6, -2.6);
   box(g, .2, 3.2, 6, plank, -3.2, 1.6, 0);
   box(g, .2, 3.2, 6, plank, 2.6, 1.6, 0);
-  for (const x of [-2.2, -.6, 1.0]) box(g, .16, 3.2, .16, flat('#2c1e14'), x, 1.6, -2.4);
-  box(g, 7, .16, .16, flat('#2c1e14'), 0, 2.7, -2.4);
+  for (const x of [-2.2, -.6, 1.0]) box(g, .16, 3.2, .16, flat('#6a4a30'), x, 1.6, -2.4);
+  box(g, 7, .16, .16, flat('#6a4a30'), 0, 2.7, -2.4);
+  const pen = box(g, 1.1, .7, .05, new THREE.MeshBasicMaterial({ color: '#cfe8ff' }), .9, 2.0, -2.48); pen.userData.noShadow = true;
   // saman balyaları
   const hay = painted(hayTex([1, 1]));
   for (const [x, z, y] of [[-2.4, -1.9, .3], [-1.6, -2.0, .3], [-2.0, -1.95, .9], [1.9, -2.0, .3]]) box(g, .8, .6, .55, hay, x, y, z);
@@ -147,11 +148,11 @@ function buildAhir(scene) {
   const bs = new THREE.Mesh(new THREE.BoxGeometry(.36, .34, .32), flat('#4a3226')); bs.position.set(.78, .98, 0); inek.add(bs);
   for (const [x, z] of [[-.48, -.2], [-.48, .2], [.48, -.2], [.48, .2]]) { const l = new THREE.Mesh(new THREE.BoxGeometry(.12, .5, .12), flat('#3a261c')); l.position.set(x, .25, z); inek.add(l); }
   // kapı aralığından sızan bayram sabahı ışığı
-  dyn.ray = beam(scene, [102.5, 2.3, -.2], [100.6, 0, .2], { r0: .06, r1: .55, color: '#ffc884', strength: .55 });
+  dyn.ray = beam(scene, [102.5, 2.3, -.2], [100.6, 0, .2], { r0: .08, r1: .65, color: '#fff2cc', strength: .45 });
   const crack = box(g, .05, 2.0, .9, new THREE.MeshBasicMaterial({ color: '#ffe2b0' }), 2.48, 1.0, -.2); crack.userData.noShadow = true;
   const L = new THREE.Group();
-  L.add(new THREE.HemisphereLight('#8a7a90', '#4a3828', 1.05));
-  const sp = new THREE.SpotLight('#ffc27a', 40, 10, .6, .6, 1.2); sp.position.set(102.4, 2.2, -.2); sp.target.position.set(100.2, .4, -.6);
+  L.add(new THREE.HemisphereLight('#fff4e6', '#c8a87e', 2.4));
+  const sp = new THREE.SpotLight('#fff0d0', 34, 10, .7, .6, 1.2); sp.position.set(102.4, 2.2, -.2); sp.target.position.set(100.2, .4, -.6);
   sp.castShadow = true; sp.shadow.mapSize.set(1024, 1024); sp.shadow.bias = -.0008; L.add(sp); L.add(sp.target);
   dyn.hSun = V(-.7, -.6, -.2).normalize();
   scene.add(L); sets.ahir = { g, L }; shadows(g);
@@ -207,7 +208,7 @@ export async function setup(ctx) {
   DUR = Math.ceil((lastEnd + 2.6) * FPS) / FPS;
   dyn.lines = [];   // konuşan satırlar (isim etiketi + ağız)
   for (const w of ctx.words) { const l = dyn.lines[dyn.lines.length - 1]; if (l && l.part === w.part && l.kar === w.kar) l.e = w.end; else dyn.lines.push({ part: w.part, kar: w.kar, s: w.start, e: w.end }); }
-  const { scene } = ctx; scene.background = new THREE.Color('#e8c8a0');
+  const { scene } = ctx; scene.background = new THREE.Color('#9ac5e6');
   buildAvlu(scene); buildAhir(scene);
   for (const n of Object.keys(LOOK)) cast[n] = new Toon(LOOK[n], scene);
   const hash = (i, k) => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
@@ -222,7 +223,7 @@ export async function setup(ctx) {
 
 // ---------------------------------------------------------------- KARE KARE
 const vis = (s, on) => { sets[s].g.visible = on; sets[s].L.visible = on; };
-const WARM = '#ffcf96', COOL = '#c8cde6';
+const WARM = '#f2cc92', COOL = '#cfd6ec';
 export function frame(t, ctx) {
   const { cam } = ctx, st = dyn.cam.apply(cam, t);
   const here = cam.position.x > 50 ? 'ahir' : 'avlu'; dyn.here = here;
@@ -232,7 +233,7 @@ export function frame(t, ctx) {
   const talking = kar => dyn.lines.some(l => l.kar === kar && t >= l.s && t <= l.e + .05);
   const mouth = kar => talking(kar) ? flap(env, t) : 0;
   const bl = (seed, ...sw) => blinkAt(t, seed, sw);
-  const tint = here === 'ahir' ? [.86, .82, .82] : [.95, .93, .9];
+  const tint = here === 'ahir' ? [.96, .95, .94] : [.98, .98, .98];
   const { baba, osman, mahmut, komsu, cocuk } = cast;
   dyn.koc.visible = t < PS(6);
   // çeşme suyu: baba elini yıkarken (kanca ve P12-P13)
@@ -275,7 +276,7 @@ export function frame(t, ctx) {
         armL: [26, 16], armR: talking('MURAT') ? [50 + Math.sin(t * 5) * 10, 28] : [24, 16], lit: 1, shade: COOL, rim: { color: WARM, a: .22 } });
       osman.castFrom(dyn.aSun, true);
       if (op > .3) {   // kapı aralığında Mahmut'un karanlık silüeti
-        mahmut.show(); mahmut.place(2.05, 0, -2.35, cam, [.2, .17, .2]);
+        mahmut.show(); mahmut.place(2.05, 0, -2.35, cam, [.55, .52, .55]);
         mahmut.draw({ expr: 'angry', look: -.6, blink: 0, propR: 'tufek', armR: [62, 58], armL: [70, 62], lit: -1, shade: '#3a3440' });
       }
     }
@@ -284,7 +285,7 @@ export function frame(t, ctx) {
     mahmut.show(); mahmut.place(100.2, 0, -.9, cam, tint);
     const sp = talking('YUSUF');
     mahmut.draw({ expr: sp ? 'smug' : 'angry', look: .85, mouth: mouth('YUSUF'), blink: bl(3), lean: -4,
-      propR: 'tufek', armR: [62, 58], armL: [70, 62], lit: 1, shade: '#8a7c9a', rim: { color: WARM, a: .55, w: 1.4 } });
+      propR: 'tufek', armR: [62, 58], armL: [70, 62], lit: 1, shade: COOL, rim: { color: WARM, a: .3 } });
     mahmut.castFrom(dyn.hSun, true);
     dyn.ray.material.uniforms.uT.value = t;
   }
@@ -293,18 +294,18 @@ export function frame(t, ctx) {
   const focusOn = (p, coc, range) => ({ focus: cam.position.distanceTo(p), coc, range });
   let look;
   if (here === 'avlu') {
-    look = { ...focusOn(V(0, 1.2, -1.5), 3.2, 4.5), sat: 1.1, lift: [.06, .05, .04], bloom: .2, vignette: .16, tint: [1.0, .98, .95] };
-    C.scene.fog = new THREE.FogExp2('#efe0c8', .012);
+    look = { ...focusOn(V(0, 1.2, -1.5), 3.2, 4.5), sat: 1.12, lift: [.09, .095, .1], bloom: .16, vignette: .08, tint: [.98, .98, .98] };
+    C.scene.fog = new THREE.FogExp2('#d4e4f0', .01);
   } else {
-    look = { ...focusOn(V(100.2, 1.3, -.9), 3.2, 3.5), sat: 1.0, lift: [.05, .04, .06], bloom: .28, vignette: .34, tint: [.92, .88, .92] };
-    C.scene.fog = new THREE.FogExp2('#2a2024', .035);
+    look = { ...focusOn(V(100.2, 1.3, -.9), 3.2, 3.5), sat: 1.1, lift: [.09, .09, .095], bloom: .18, vignette: .1, tint: [.98, .97, .96] };
+    C.scene.fog = new THREE.FogExp2('#e6d8c4', .018);
   }
   // başlık kartı sırasında arka plan bulanık
   if (t >= PS(2) && t < PE(2) + .3) { look.coc = 10; look.range = .5; }
   // flaşlar (ani zoomlar)
   for (const ft of [P(1, .90), P(9, .62), P(13, .35)]) { const d = t - ft; if (d > 0 && d < .25) look.flash = Math.max(look.flash || 0, (1 - d / .25) * .5); }
   // son: kapı açılınca donan kare, renk çekilir
-  const fr = ramp(t, P(13, .7), P(13, .9)); if (fr > 0) { look.sat = 1 - fr * .85; look.vignette = .2 + fr * .4; }
+  const fr = ramp(t, P(13, .7), P(13, .9)); if (fr > 0) { look.sat = 1.1 - fr * .7; look.vignette = .1 + fr * .2; }
   look.blur = st.moving > .15 ? 14 : 0;
   return look;
 }

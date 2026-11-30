@@ -1,0 +1,115 @@
+name: Yumurta stili render (yatay 16:9, paralel)
+# video/<proje> klasöründe hazır voice/ (words.json, env.json, voice.m4a) + story.js + mix.py + motor/yatay.patch bulunur.
+on:
+  workflow_dispatch:
+    inputs:
+      proje: { description: "video/<proje>", required: true, default: "toprak-pilot" }
+      mod: { description: "stills veya render", required: true, default: "render" }
+      scale: { description: "0.5 taslak / 1 final", required: false, default: "1" }
+      parca: { description: "paralel parça", required: false, default: "15" }
+      stills_t: { description: "stills saniyeleri", required: false, default: "2,8,15,24,31,38,45,58,61,76" }
+permissions:
+  contents: read
+jobs:
+  hazirla:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      parcalar: ${{ steps.plan.outputs.parcalar }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            video/${{ inputs.proje }}
+            video/pumpkin2/motor
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Kurulum, cues, mix, stills
+        env: { PROJE: "${{ inputs.proje }}", MOD: "${{ inputs.mod }}", STILLS_T: "${{ inputs.stills_t }}" }
+        run: |
+          set -e
+          command -v ffmpeg >/dev/null || (sudo apt-get -qq update && sudo apt-get -qq install -y --no-install-recommends ffmpeg >/dev/null)
+          python3 -c "import numpy" 2>/dev/null || sudo python3 -m pip install --break-system-packages -q numpy >/dev/null
+          git clone --depth 1 https://github.com/kodlaciz/yumurta-stili.git /tmp/yumurta
+          cd /tmp/yumurta/engine && npm ci --no-audit --no-fund >/dev/null
+          patch -p0 < "$GITHUB_WORKSPACE/video/pumpkin2/motor/toon_pumpkin.patch"
+          patch -p0 < "$GITHUB_WORKSPACE/video/pumpkin2/motor/faces_full.patch"
+          patch -p0 < "$GITHUB_WORKSPACE/video/$PROJE/motor/yatay.patch"
+          mkdir -p "/tmp/yumurta/stories/$PROJE" && cp -r "$GITHUB_WORKSPACE/video/$PROJE/." "/tmp/yumurta/stories/$PROJE/"
+          export CHROME_PATH=$(which google-chrome chromium chromium-browser 2>/dev/null | head -1)
+          node render.mjs "$PROJE" --ar=169 --cues
+          python3 -I "/tmp/yumurta/stories/$PROJE/mix.py" "/tmp/yumurta/stories/$PROJE"
+          if [ "$MOD" = "stills" ]; then node render.mjs "$PROJE" --ar=169 --stills="$STILLS_T" --scale=0.5 --name=stills.jpg; fi
+          mkdir -p /tmp/hazir_out && cp -r "/tmp/yumurta/stories/$PROJE/audio" /tmp/hazir_out/
+          cp "/tmp/yumurta/stories/$PROJE/out/stills.jpg" /tmp/hazir_out/ 2>/dev/null || true
+      - id: plan
+        run: |
+          python3 - /tmp/hazir_out/audio/cues.json "${{ inputs.parca }}" <<'PY' >> "$GITHUB_OUTPUT"
+          import json, sys
+          dur = float(json.load(open(sys.argv[1]))["DUR"]); P = max(1, int(sys.argv[2])); s = dur / P
+          print("parcalar=" + json.dumps([{"i": i, "a": round(i * s, 4), "b": round(min(dur, (i + 1) * s), 4)} for i in range(P)]))
+          PY
+      - uses: actions/upload-artifact@v4
+        with: { name: "hazir-${{ inputs.proje }}", path: /tmp/hazir_out, retention-days: 7 }
+  kayit:
+    needs: hazirla
+    if: inputs.mod == 'render'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: true
+      max-parallel: 15
+      matrix:
+        p: ${{ fromJSON(needs.hazirla.outputs.parcalar) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            video/${{ inputs.proje }}
+            video/pumpkin2/motor
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Parça render (${{ matrix.p.i }})
+        env: { PROJE: "${{ inputs.proje }}", SCALE: "${{ inputs.scale }}", A: "${{ matrix.p.a }}", B: "${{ matrix.p.b }}", IDX: "${{ matrix.p.i }}" }
+        run: |
+          set -e
+          command -v ffmpeg >/dev/null || (sudo apt-get -qq update && sudo apt-get -qq install -y --no-install-recommends ffmpeg >/dev/null)
+          git clone --depth 1 https://github.com/kodlaciz/yumurta-stili.git /tmp/yumurta
+          cd /tmp/yumurta/engine && npm ci --no-audit --no-fund >/dev/null
+          patch -p0 < "$GITHUB_WORKSPACE/video/pumpkin2/motor/toon_pumpkin.patch"
+          patch -p0 < "$GITHUB_WORKSPACE/video/pumpkin2/motor/faces_full.patch"
+          patch -p0 < "$GITHUB_WORKSPACE/video/$PROJE/motor/yatay.patch"
+          mkdir -p "/tmp/yumurta/stories/$PROJE" && cp -r "$GITHUB_WORKSPACE/video/$PROJE/." "/tmp/yumurta/stories/$PROJE/"
+          rm -rf "/tmp/yumurta/stories/$PROJE/audio"
+          export CHROME_PATH=$(which google-chrome chromium chromium-browser 2>/dev/null | head -1)
+          PAD=$(printf "%02d" "$IDX")
+          node render.mjs "$PROJE" --ar=169 --scale="$SCALE" --from="$A" --to="$B" --name="parca_$PAD"
+          mkdir -p /tmp/parca_out && cp "/tmp/yumurta/stories/$PROJE/out/parca_${PAD}.mp4" /tmp/parca_out/
+      - uses: actions/upload-artifact@v4
+        with: { name: "parca-${{ inputs.proje }}-${{ matrix.p.i }}", path: /tmp/parca_out, retention-days: 1 }
+  birlestir:
+    needs: [hazirla, kayit]
+    if: inputs.mod == 'render'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: "hazir-${{ inputs.proje }}", path: /tmp/hazir_in }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "parca-${{ inputs.proje }}-*", path: /tmp/parcalar, merge-multiple: true }
+      - name: Birleştir 1920x1080 + önizleme
+        env: { PROJE: "${{ inputs.proje }}" }
+        run: |
+          set -e
+          command -v ffmpeg >/dev/null || (sudo apt-get -qq update && sudo apt-get -qq install -y --no-install-recommends ffmpeg >/dev/null)
+          mkdir -p /tmp/final_out && cd /tmp/parcalar
+          ls parca_*.mp4 | sort | sed "s/^/file '/;s/$/'/" > liste.txt
+          ffmpeg -y -v error -f concat -safe 0 -i liste.txt -i /tmp/hazir_in/audio/mix.wav -map 0:v -map 1:a \
+            -vf "scale=1920:1080:flags=lanczos" -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p -movflags +faststart \
+            -c:a aac -b:a 256k -shortest "/tmp/final_out/${PROJE}_final.mp4"
+          ffmpeg -y -v error -i "/tmp/final_out/${PROJE}_final.mp4" -vf "fps=1/2,scale=320:-2,tile=6x6" -frames:v 1 /tmp/final_out/kontak.jpg
+          ffmpeg -y -v error -i "/tmp/final_out/${PROJE}_final.mp4" -vf "scale=1280:-2" -c:v libx264 -preset veryfast -crf 26 -c:a aac -b:a 128k -movflags +faststart /tmp/onizleme.mp4
+          ls -la /tmp/final_out /tmp/onizleme.mp4
+          echo "VIDEO_BASLA"; base64 -w 0 /tmp/onizleme.mp4; echo; echo "VIDEO_BITIS"
+      - uses: actions/upload-artifact@v4
+        with: { name: "video-${{ inputs.proje }}", path: /tmp/final_out, retention-days: 7 }

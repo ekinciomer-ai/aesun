@@ -1,0 +1,50 @@
+--- src/main.js
++++ src/main.js
+@@ -7,7 +7,8 @@
+ const q = new URLSearchParams(location.search);
+ const STORY = q.get('story') || 'is-odasi';
+ const SCALE = parseFloat(q.get('scale') || '1');
+-const W = Math.round(1080 * SCALE), H = Math.round(1920 * SCALE);
++const AR = q.get('ar') || '916';
++const W = Math.round((AR === '169' ? 1920 : 1080) * SCALE), H = Math.round((AR === '169' ? 1080 : 1920) * SCALE);
+ 
+ const glc = document.getElementById('gl'), out = document.getElementById('out');
+ glc.width = W; glc.height = H; out.width = W; out.height = H;
+--- src/captions.js
++++ src/captions.js
+@@ -18,7 +18,7 @@
+   if (!c) return;
+   const text = c.text.replace(/^"|"$/g, '').replace(/"/g, '');
+   const age = t - c.start, pop = age < .07 ? 1.06 - age / .07 * .06 : 1;
+-  const s = size * W / 1080 * pop;
++  const s = size * Math.min(W, H) / 1080 * pop * (W > H ? .82 : 1); if (W > H) y = .87;
+   g.save();
+   g.font = `900 ${s}px ${font}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+   g.lineJoin = 'round'; g.miterLimit = 2;
+--- src/toon.js
++++ src/toon.js
+@@ -90,6 +90,10 @@
+ 
+ // ---------- props held in a hand (drawn in design units around the hand point) ----------
+ const PROPS = {
++  tufek(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(-1.45 * s); g.strokeStyle = PLUM; g.lineWidth = 6; g.lineJoin = 'round';
++    g.fillStyle = '#9a6234'; g.beginPath(); g.moveTo(-14, 10); g.lineTo(14, 10); g.lineTo(20, 120); g.lineTo(-6, 128); g.closePath(); g.fill(); g.stroke();
++    g.fillStyle = '#7a808c'; g.beginPath(); g.roundRect(-7, -250, 14, 268, 5); g.fill(); g.stroke();
++    g.beginPath(); g.roundRect(4, -250, 9, 250, 4); g.fill(); g.stroke(); g.restore(); },
+   brush(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(-.5 * s); g.fillStyle = '#9a6a3a'; g.strokeStyle = PLUM; g.lineWidth = 6;
+     g.beginPath(); g.roundRect(-6, -70, 12, 90, 5); g.fill(); g.stroke(); g.fillStyle = '#f2e6c8'; g.beginPath(); g.roundRect(-14, -112, 28, 46, 8); g.fill(); g.stroke(); g.restore(); },
+   trowel(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(.9 * s); g.fillStyle = '#7a5a3a'; g.strokeStyle = PLUM; g.lineWidth = 6;
+--- render.mjs
++++ render.mjs
+@@ -22,8 +22,9 @@
+ const page = await browser.newPage();
+ page.on('pageerror', e => console.log('PAGEERROR', e.message));
+ page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.log('CONSOLE', m.text()); });
+-await page.setViewport({ width: 540, height: 960 });
+-await page.goto(`http://127.0.0.1:${port}/engine/index.html?story=${story}&capture=1&scale=${scale}`, { waitUntil: 'load' });
++const AR = args.ar || '916';
++await page.setViewport(AR === '169' ? { width: 960, height: 540 } : { width: 540, height: 960 });
++await page.goto(`http://127.0.0.1:${port}/engine/index.html?story=${story}&capture=1&scale=${scale}&ar=${AR}`, { waitUntil: 'load' });
+ await page.waitForFunction(() => window.__ready, { timeout: 120000 });
+ const meta = await page.evaluate(() => window.__meta);
+ fs.mkdirSync(path.join(SD, 'audio'), { recursive: true });

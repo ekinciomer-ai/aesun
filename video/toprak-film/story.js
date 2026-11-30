@@ -236,7 +236,7 @@ function planBlocks() {
     b.cast = cs.filter((k, i) => cs.indexOf(k) === i && LOOK[k]);
     const X = SETX[b.set] ?? 400; const xs = slots(b.cast.length, X); b.pos = {};
     b.cast.forEach((k, i) => { b.pos[k] = [xs[i], b.set === 'mahkeme' ? (k === 'HAKIM' ? -2.3 : ['SAVCI', 'AVUKAT'].includes(k) ? -.9 : .9) : -1.35 - (i % 2) * .12]; });
-    if (b.set === 'mahkeme') { const order = b.cast.filter(k => !['HAKIM', 'SAVCI', 'AVUKAT'].includes(k)); const fx = slots(order.length, X); order.forEach((k, i) => b.pos[k] = [fx[i], .6]);
+    if (b.set === 'mahkeme') { const order = b.cast.filter(k => !['HAKIM', 'SAVCI', 'AVUKAT'].includes(k)); const fx = slots(order.length, X + 1.0); order.forEach((k, i) => b.pos[k] = [fx[i], .9]);
       if (b.pos.HAKIM) b.pos.HAKIM = [X, -2.6]; if (b.pos.SAVCI) b.pos.SAVCI = [X - 3.2, -.9]; if (b.pos.AVUKAT) b.pos.AVUKAT = [X + 3.2, -.9]; }
   }
 }

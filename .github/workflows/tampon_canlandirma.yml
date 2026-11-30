@@ -26,20 +26,21 @@ jobs:
           python3 -m venv /tmp/vlp && . /tmp/vlp/bin/activate
           pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
           pip install -q -r requirements_base.txt || pip install -q -r requirements.txt
-          pip install -q "huggingface_hub[cli]"
-          huggingface-cli download KwaiVGI/LivePortrait --local-dir pretrained_weights --exclude "*.git*" "README.md" "docs" -q || true
-          python inference.py --help | grep -i cpu || true
-          src=$(ls /tmp/cikti/gorsel/haydar_portre.* | head -1)
+          pip install -q onnxruntime "huggingface_hub>=0.24"
+          python -c "from huggingface_hub import snapshot_download as s; s('KwaiVGI/LivePortrait', local_dir='pretrained_weights', ignore_patterns=['*.git*','README.md','docs/*'])"
+          ls -R pretrained_weights | head -40
+          python inference.py --help 2>&1 | grep -i -A1 cpu || true
           mkdir -p /tmp/cikti/liveportrait
-          for d in d0.mp4 d6.pkl d3.mp4; do
+          for src in /tmp/cikti/gorsel/haydar_portre.* /tmp/cikti/gorsel/h_haydar_sofor.*; do for d in d0.mp4 d6.pkl; do
             [ -f assets/examples/driving/$d ] || continue
             timeout 1500 python inference.py -s "$src" -d assets/examples/driving/$d -o /tmp/cikti/liveportrait --flag-force-cpu 2>&1 | tail -20 || true
-          done
+          done; done
           ls -la /tmp/cikti/liveportrait || true
           echo "NOT: LivePortrait bitti: $(ls /tmp/cikti/liveportrait 2>/dev/null | wc -l) dosya"
       - uses: actions/setup-python@v5
         with: {python-version: '3.8'}
       - name: AnimatedDrawings
+        if: false
         continue-on-error: true
         timeout-minutes: 70
         env: {PYOPENGL_PLATFORM: osmesa}

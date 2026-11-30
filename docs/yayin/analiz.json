@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-11-30T21:08+03:00",
+ "olusturma": "2026-11-30T21:19+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -831,7 +831,7 @@
     "baslik": "Telefonuna 2 saniye bakmanın gerçek bedeli neden 23 dakika? 🧠📱 #shorts",
     "i48": 1006
    },
-   "kaydirmadan_izleme_yuzde": 56
+   "kaydirmadan_izleme_yuzde": 57
   },
   {
    "kanal": "LVL MAX",
@@ -1012,15 +1012,15 @@
   }
  ],
  "esikler": {
-  "Estudio Antiguo": 136,
-  "Kozmos Lab": 95,
-  "LVL MAX": 3315,
-  "Yolu Seç !": 262,
-  "Ancient Studio": 219,
+  "Ömür Dediğin": 50,
   "Antik Stüdyo": 637,
+  "Estudio Antiguo": 136,
   "Nasıl Yapıldı": 210,
-  "Kozmos Lab TR": 216,
-  "Ömür Dediğin": 50
+  "Yolu Seç !": 262,
+  "Kozmos Lab": 95,
+  "Ancient Studio": 219,
+  "LVL MAX": 3315,
+  "Kozmos Lab TR": 216
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1257,10 +1257,18 @@
  "takvim_aciklari": [
   {
    "kanal": "Antik Stüdyo",
-   "tarih": "2026-12-02",
-   "planli_short": 2,
+   "tarih": "2026-12-01",
+   "planli_short": 1,
    "hedef_kota": 2,
-   "eksik": 0,
+   "eksik": 1,
+   "uyari": "1 Short slotu boş"
+  },
+  {
+   "kanal": "Antik Stüdyo",
+   "tarih": "2026-12-02",
+   "planli_short": 1,
+   "hedef_kota": 2,
+   "eksik": 1,
    "uyari": "19:00 Gündem+Tarih slotu BOŞ"
   }
  ],
@@ -1270,12 +1278,12 @@
    "uzun_vid": "sMHq7klzw2Q",
    "uzun_baslik": "7 famous paintings and the details almost everyone misses",
    "uzun_durum": "Yayında",
-   "uzun_izlenme": 6,
+   "uzun_izlenme": 7,
    "baglanacak_shortlar": [
     {
      "vid": "Lcvm_LATwkc",
      "baslik": "The man in The Scream isn't screaming 😱 #shorts",
-     "izlenme": 383,
+     "izlenme": 384,
      "durum": "Yayında"
     },
     {
@@ -1332,7 +1340,7 @@
    "uzun_vid": "AhCF-oLUCDM",
    "uzun_baslik": "How the Ottomans tried to lock 5 of the world's sea gates",
    "uzun_durum": "Yayında",
-   "uzun_izlenme": 0,
+   "uzun_izlenme": 1,
    "baglanacak_shortlar": [
     {
      "vid": "815rbPENM9w",
@@ -1371,7 +1379,7 @@
     {
      "vid": "AtvyZhEtBkk",
      "baslik": "Kızıldeniz ve Babülmendep 471 yıl önce nasıl kilitlendi? ⚓ | Özdemir Paşa #shorts",
-     "izlenme": 2794,
+     "izlenme": 2795,
      "durum": "Yayında"
     },
     {
@@ -1439,7 +1447,7 @@
     {
      "vid": "AtvyZhEtBkk",
      "baslik": "Kızıldeniz ve Babülmendep 471 yıl önce nasıl kilitlendi? ⚓ | Özdemir Paşa #shorts",
-     "izlenme": 2794,
+     "izlenme": 2795,
      "durum": "Yayında"
     },
     {
@@ -1457,7 +1465,7 @@
     {
      "vid": "oLDtCVjcee4",
      "baslik": "1621'de İstanbul Boğazı dondu, insanlar yürüyerek geçti ❄️",
-     "izlenme": 326,
+     "izlenme": 383,
      "durum": "Yayında"
     },
     {
@@ -1479,7 +1487,7 @@
     {
      "vid": "AtvyZhEtBkk",
      "baslik": "Kızıldeniz ve Babülmendep 471 yıl önce nasıl kilitlendi? ⚓ | Özdemir Paşa #shorts",
-     "izlenme": 2794,
+     "izlenme": 2795,
      "durum": "Yayında"
     },
     {
@@ -1497,7 +1505,7 @@
     {
      "vid": "oLDtCVjcee4",
      "baslik": "1621'de İstanbul Boğazı dondu, insanlar yürüyerek geçti ❄️",
-     "izlenme": 326,
+     "izlenme": 383,
      "durum": "Yayında"
     },
     {
@@ -1519,7 +1527,7 @@
     {
      "vid": "wjPmU9N2eAQ",
      "baslik": "Çığlık'taki adam aslında çığlık atmıyor 😱 #shorts",
-     "izlenme": 2994,
+     "izlenme": 3002,
      "durum": "Yayında"
     },
     {
@@ -1602,7 +1610,7 @@
    "uzun_vid": "oKb9BFM4jRg",
    "uzun_baslik": "How Does a Wind Turbine Work? A Piece-by-Piece 3D Teardown | NREL 5 MW",
    "uzun_durum": "Yayında",
-   "uzun_izlenme": 18,
+   "uzun_izlenme": 19,
    "baglanacak_shortlar": [
     {
      "vid": "cfbwB6z1_cA",
@@ -1624,7 +1632,7 @@
    "uzun_vid": "dNERFLZ93rA",
    "uzun_baslik": "Kumdan Elektriğe: Bir Güneş Paneli Nasıl Üretilir? | Adım Adım 3D Anlatım",
    "uzun_durum": "Yayında",
-   "uzun_izlenme": 14,
+   "uzun_izlenme": 15,
    "baglanacak_shortlar": [
     {
      "vid": "MSOsi_wK55Q",
@@ -1639,16 +1647,16 @@
      "durum": "Yayında"
     },
     {
+     "vid": "H1btzbOdl1U",
+     "baslik": "Tek bir güneş paneli günde kaç telefon şarj eder? 🔋 #shorts",
+     "izlenme": 129,
+     "durum": "Yayında"
+    },
+    {
      "vid": "o0g1NJt4fpo",
      "baslik": "Güneş paneli tozlanınca ne kadar kaybeder? ☀️🧹 #shorts",
      "izlenme": 69,
      "durum": "Yayında"
-    },
-    {
-     "vid": "H1btzbOdl1U",
-     "baslik": "Tek bir güneş paneli günde kaç telefon şarj eder? 🔋 #shorts",
-     "izlenme": 0,
-     "durum": "Planlı"
     }
    ],
    "etki": "YouTube Studio → Shorts → 'İlgili Video (Related Video)' alanından bu uzun videoya bağlayın"
@@ -1662,41 +1670,6 @@
    "vid": "",
    "baslik": "Yüzlerine GLADYATÖR TERİ süren zengin kadınlar?! ⚔️🏺 (Antik Roma Kremi)",
    "neden": "2026-11-05 20:00 planlıydı, hâlâ yayında görünmüyor"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "Antik Stüdyo",
-   "vid": "SobzvfRZTOM",
-   "baslik": "Bu 4 ayın adı 80 yıl önce yoktu! Ocak, Ekim, Kasım, Aralık 🗓️",
-   "neden": "'Takvimin İsimleri' serisi durduruldu; bu slotu Gündem + Tarih (19:00, her gün), Tablo Serisi / Tarihi Magazin (18:00, gün aşırı) kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "Antik Stüdyo",
-   "vid": "A4H1gPx911A",
-   "baslik": "Eskiden \"yaz\" ilkbahar demekti! Mevsim adlarının sırrı 🍂",
-   "neden": "'Takvimin İsimleri' serisi durduruldu; bu slotu Gündem + Tarih (19:00, her gün), Tablo Serisi / Tarihi Magazin (18:00, gün aşırı) kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "Yolu Seç !",
-   "vid": "eRprX-lhSyo",
-   "baslik": "Baret Takmayan İşçi Düştü: 2026 Yargıtay Kararı Kimi Kusurlu Buldu? | KARA KUTU #10",
-   "neden": "'Kara Kutu · Hukuk Dosyaları' serisi durduruldu; bu slotu Mühürlü Dosya #01 · Bölüm 2 Destek, Yolu Seç · Isınma Turu kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "Yolu Seç !",
-   "vid": "BBpRoKBKH10",
-   "baslik": "Fabrikada Kalp Krizi Geçirdi: 2025 Yargıtay Kararı Ne Dedi? | KARA KUTU #11",
-   "neden": "'Kara Kutu · Hukuk Dosyaları' serisi durduruldu; bu slotu Mühürlü Dosya #01 · Bölüm 2 Destek, Yolu Seç · Isınma Turu kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "Yolu Seç !",
-   "vid": "ap3Yx2qkxgQ",
-   "baslik": "HAGB Aldım Ama Ehliyetim Neden Alındı? (2 Kritik Yargıtay Kuralı) | KARA KUTU #12",
-   "neden": "'Kara Kutu · Hukuk Dosyaları' serisi durduruldu; bu slotu Mühürlü Dosya #01 · Bölüm 2 Destek, Yolu Seç · Isınma Turu kullanır"
   },
   {
    "tur": "HAFTALIK_KOTA",
@@ -1773,7 +1746,7 @@
   "Yolu Seç !: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %38 (hedef ≥%70).",
   "Ömür Dediğin: tutan Short'lar ortalama %45 izleniyor, tutmayanlar %69 → izleyen bitiriyor; sorun dağıtımda (konu/başlık ilgisi), kanca değil.",
   "Ömür Dediğin: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %34 (hedef ≥%70).",
-  "Uzun videolar (14 yayında): medyan 13 izlenme → özel kapak (telefon doğrulaması) ve Shorts 'İlgili Video' köprüsü (13 eşleşme hazır) kritik.",
+  "Uzun videolar (14 yayında): medyan 14 izlenme → özel kapak (telefon doğrulaması) ve Shorts 'İlgili Video' köprüsü (13 eşleşme hazır) kritik.",
   "TAKViM UYARISI · Antik Stüdyo 19:00 Gündem+Tarih slotu şu günlerde boş: 2026-12-02."
  ],
  "en_iyi": [

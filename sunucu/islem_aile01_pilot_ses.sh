@@ -7,7 +7,7 @@ grep -l '"durum": "hata"' $V/durum/*_aile01_*.json 2>/dev/null | head -5 | sed '
 T=/tmp/pilot_ses; rm -rf $T; mkdir -p $T
 for n in 000 001 002 010 105 106 107 108 109 110 111 112 113 114 115 116 117; do
   f=$(ls -t $V/cikti/*aile01_${n}_r.mp3 2>/dev/null | head -1); [ -n "$f" ] || f=$(ls -t $V/cikti/*_aile01_${n}.mp3 2>/dev/null | head -1)
-  [ -n "$f" ] && cp "$f" $T/aile01_${n}.mp3 || echo "NOT: eksik $n"
+  [ -n "$f" ] && { cp "$f" $T/aile01_${n}.mp3; echo "NOT: $n <- $(basename $f)"; } || echo "NOT: eksik $n"
 done
 echo "NOT: pilot için hazır: $(ls $T | wc -l)/17"
 echo "SES_BASLA"; tar czf - -C $T . | base64 -w 0; echo; echo "SES_BITIS"; rm -rf $T

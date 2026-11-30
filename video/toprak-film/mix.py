@@ -4,7 +4,7 @@
 import sys, json, subprocess, pathlib
 import numpy as np
 
-SR = 48000
+SR = 44100
 story = pathlib.Path(sys.argv[1])
 cues = json.load(open(story / 'audio' / 'cues.json', encoding='utf-8'))
 W = json.load(open(story / 'voice' / 'words.json', encoding='utf-8'))['words']
@@ -30,7 +30,7 @@ def tone(f, d, harm=(1, .5, .25), a=.01, dec=None):
     n = int(d * SR); t = np.arange(n) / SR; x = sum(h * np.sin(2 * np.pi * f * (k + 1) * t) for k, h in enumerate(harm))
     return x * ad(n, a, dec or d * .6)
 def pad(f, d, amp=1):
-    n = int(d * SR); t = np.arange(n) / SR
+    n = int(d * SR); t = (np.arange(n) / SR).astype(np.float32)
     x = sum(np.sin(2 * np.pi * f * m * t + np.sin(t * .7 + m) * .4) for m in (1, 1.003, 2.001, 3.0)) / 4
     e = np.minimum(1, t / 1.2) * np.minimum(1, (d - t) / 1.2); return x * e * amp
 def noise(d): return rng.standard_normal(int(d * SR))
@@ -56,7 +56,7 @@ def heart(t0, t1, g):   # nabız: çift vuruş
     t = t0
     while t < t1: put(music, t, kick(), g); put(music, t + .22, kick(), g * .6); t += .9
 
-music = np.zeros(N); sfx = np.zeros(N)
+music = np.zeros(N, np.float32); sfx = np.zeros(N, np.float32)
 PLAN = {p['i']: p for p in json.load(open(story / 'plan.json', encoding='utf-8'))}
 LN = []
 for k, (a, b) in sorted(part.items()):
@@ -94,9 +94,10 @@ for c in cues['cues']:
     elif ty == 'rewind':
         n = int(.9 * SR); tt = np.arange(n) / SR; f = 2000 - 1600 * tt / .9
         put(sfx, t, np.sin(2 * np.pi * np.cumsum(f) / SR) * .25 * np.minimum(1, (.9 - tt) / .2) + band(noise(.9), 800, 6000) * .2, .8)
+vp = story / 'voice' / 'voice.wav'; vp = vp if vp.exists() else story / 'voice' / 'voice.m4a'
 voice = load(vp); voice = np.pad(voice, (0, max(0, N - len(voice))))[:N]
 def rms(x): return np.sqrt(np.mean(x ** 2) + 1e-12)
-venv = np.convolve(np.abs(voice), np.ones(int(.25 * SR)) / int(.25 * SR), 'same')
+_k = int(.25 * SR); _c = np.cumsum(np.abs(voice).astype(np.float64)); venv = ((_c[_k:] - _c[:-_k]) / _k).astype(np.float32); venv = np.pad(venv, (_k // 2, len(voice) - len(venv) - _k // 2), mode='edge')
 duck = 1 - .55 * np.clip(venv / (venv.max() * .25 + 1e-9), 0, 1)
 vr = rms(voice[voice != 0]) if (voice != 0).any() else .1
 music *= (vr / rms(music)) * 10 ** (-15 / 20)

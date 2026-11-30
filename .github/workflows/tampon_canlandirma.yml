@@ -1,0 +1,83 @@
+name: Tampon bölge – kodla karakter canlandırma (LivePortrait + AnimatedDrawings)
+# Ayrıntı: sunucu/tampon_canlandirma/BENIOKU.md. GitHub'ın ayrı makinesinde çalışır (sunucuya yük yok).
+# Çıktılar ayrı "tampon-ham" dalına (canlandirma/) yazılır; ana dal ve diğer işler etkilenmez.
+on:
+  push:
+    branches: [main]
+    paths: ['sunucu/tampon_canlandirma/istek.json']
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: tampon-canlandirma, cancel-in-progress: false}
+jobs:
+  dene:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Görselleri indir
+        run: python3 sunucu/tampon_canlandirma/indir.py sunucu/tampon_canlandirma/istek.json /tmp/cikti/gorsel; ls -la /tmp/cikti/gorsel
+      - name: LivePortrait (CPU)
+        continue-on-error: true
+        timeout-minutes: 80
+        run: |
+          set -x
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          cd /tmp && git clone -q --depth 1 https://github.com/KwaiVGI/LivePortrait lp && cd lp
+          python3 -m venv /tmp/vlp && . /tmp/vlp/bin/activate
+          pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -r requirements_base.txt || pip install -q -r requirements.txt
+          pip install -q "huggingface_hub[cli]"
+          huggingface-cli download KwaiVGI/LivePortrait --local-dir pretrained_weights --exclude "*.git*" "README.md" "docs" -q || true
+          python inference.py --help | grep -i cpu || true
+          src=$(ls /tmp/cikti/gorsel/haydar_portre.* | head -1)
+          mkdir -p /tmp/cikti/liveportrait
+          for d in d0.mp4 d6.pkl d3.mp4; do
+            [ -f assets/examples/driving/$d ] || continue
+            timeout 1500 python inference.py -s "$src" -d assets/examples/driving/$d -o /tmp/cikti/liveportrait --flag-force-cpu 2>&1 | tail -20 || true
+          done
+          ls -la /tmp/cikti/liveportrait || true
+          echo "NOT: LivePortrait bitti: $(ls /tmp/cikti/liveportrait 2>/dev/null | wc -l) dosya"
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.8'}
+      - name: AnimatedDrawings
+        continue-on-error: true
+        timeout-minutes: 70
+        env: {PYOPENGL_PLATFORM: osmesa}
+        run: |
+          set -x
+          sudo apt-get install -y -qq libosmesa6-dev freeglut3-dev > /dev/null || true
+          cd /tmp && git clone -q --depth 1 https://github.com/facebookresearch/AnimatedDrawings ad && cd ad
+          pip install -q -e . 
+          (cd torchserve && docker build -q -t docker_torchserve . && docker run -d --name ts -p 8080:8080 -p 8081:8081 docker_torchserve)
+          for i in $(seq 1 60); do curl -s http://localhost:8080/ping | grep -q Healthy && break; sleep 10; done
+          src=$(ls /tmp/cikti/gorsel/haydar_boy.* | head -1)
+          python examples/image_to_annotations.py "$src" /tmp/ad_char
+          mkdir -p /tmp/cikti/animateddrawings; cp /tmp/ad_char/*.png /tmp/cikti/animateddrawings/ 2>/dev/null || true
+          for m in wave_hello zombie jumping; do
+            cat > /tmp/mvc_$m.yaml <<Y
+          scene:
+            ANIMATED_CHARACTERS:
+              - character_cfg: /tmp/ad_char/char_cfg.yaml
+                motion_cfg: examples/config/motion/$m.yaml
+                retarget_cfg: examples/config/retarget/fair1_ppf.yaml
+          view:
+            USE_MESA: True
+          controller:
+            MODE: video_render
+            OUTPUT_VIDEO_PATH: /tmp/cikti/animateddrawings/$m.mp4
+          Y
+            sed -i 's/^          //' /tmp/mvc_$m.yaml
+            timeout 900 python -c "from animated_drawings import render; render.start('/tmp/mvc_$m.yaml')" 2>&1 | tail -15 || true
+          done
+          ls -la /tmp/cikti/animateddrawings || true
+          echo "NOT: AnimatedDrawings bitti: $(ls /tmp/cikti/animateddrawings 2>/dev/null | wc -l) dosya"
+      - name: tampon-ham dalına koy
+        if: always()
+        run: |
+          cd /tmp && rm -rf o && mkdir o && cd o && git init -q
+          git config user.name "aesun-yayin"; git config user.email "yayin@aksarayenerji.net"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          if git fetch -q --depth 1 origin tampon-ham; then git checkout -q -b tampon-ham FETCH_HEAD; else git checkout -q --orphan tampon-ham; fi
+          mkdir -p canlandirma && cp -r /tmp/cikti/* canlandirma/ 2>/dev/null || true
+          git add -A && git commit -qm "Tampon: kodla canlandırma denemesi $(TZ=Europe/Istanbul date +'%d.%m %H:%M')" || exit 0
+          for i in 1 2 3; do git push -q origin HEAD:tampon-ham && break; sleep 5; git pull -q --rebase origin tampon-ham || true; done

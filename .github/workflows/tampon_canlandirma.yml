@@ -11,14 +11,14 @@ concurrency: {group: tampon-canlandirma, cancel-in-progress: false}
 jobs:
   dene:
     runs-on: ubuntu-22.04
-    timeout-minutes: 180
+    timeout-minutes: 200
     steps:
       - uses: actions/checkout@v4
       - name: Görselleri indir
         run: python3 sunucu/tampon_canlandirma/indir.py sunucu/tampon_canlandirma/istek.json /tmp/cikti/gorsel; ls -la /tmp/cikti/gorsel
       - name: LivePortrait (CPU)
         continue-on-error: true
-        timeout-minutes: 80
+        timeout-minutes: 170
         run: |
           set -x
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
@@ -34,9 +34,9 @@ jobs:
           python inference.py --help 2>&1 | grep -i -A1 cpu || true
           mkdir -p /tmp/cikti/liveportrait
           python -c "from PIL import Image;import glob;[Image.open(f).convert('RGB').resize((1280,int(1280*Image.open(f).height/Image.open(f).width))).save(f.rsplit('.',1)[0]+'_k.jpg',quality=92) for f in glob.glob('/tmp/cikti/gorsel/*haydar_portre.*')+glob.glob('/tmp/cikti/gorsel/h_haydar_sofor.*')]"
-          for src in /tmp/cikti/gorsel/haydar_portre_k.jpg /tmp/cikti/gorsel/h_haydar_sofor_k.jpg; do for d in d0.mp4 d6.pkl; do
+          for src in /tmp/cikti/gorsel/haydar_portre_k.jpg; do for d in d0.mp4; do
             [ -f assets/examples/driving/$d ] || continue
-            timeout 1500 python inference.py -s "$src" -d assets/examples/driving/$d -o /tmp/cikti/liveportrait --flag-force-cpu 2>&1 | grep -v -E '━|warmup|warn' | tail -60 || true
+            timeout 9000 python inference.py -s "$src" -d assets/examples/driving/$d -o /tmp/cikti/liveportrait --flag-force-cpu 2>&1 | grep -v -E '━|warmup|warn' | tail -60 || true
             ls -la /tmp/cikti/liveportrait || true; free -m || true
           done; done
           ls -la /tmp/cikti/liveportrait || true

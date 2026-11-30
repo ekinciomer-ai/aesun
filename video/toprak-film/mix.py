@@ -101,8 +101,13 @@ _k = int(.25 * SR); _c = np.cumsum(np.abs(voice).astype(np.float64)); venv = ((_
 duck = 1 - .55 * np.clip(venv / (venv.max() * .25 + 1e-9), 0, 1)
 vr = rms(voice[voice != 0]) if (voice != 0).any() else .1
 music *= (vr / rms(music)) * 10 ** (-15 / 20)
-sfx *= (vr / (np.abs(sfx).max() + 1e-9)) * 2.2
+sfx *= (vr / (np.abs(sfx).max() + 1e-9)) * 1.2
 mix = voice + music * duck + sfx
 save(story / 'audio' / 'premix.wav', mix)
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(story / 'audio' / 'premix.wav'), '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', str(story / 'audio' / 'mix.wav')], check=True)
+# iki geçişli doğrusal loudnorm (dinamik mod sesi pompalıyor/bozuyordu)
+import json as _j, re as _r
+_o = subprocess.run(['ffmpeg', '-hide_banner', '-i', str(story / 'audio' / 'premix.wav'), '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
+_m = _j.loads(_r.search(r'\{[^{}]*\}\s*$', _o).group(0))
+_f = f"loudnorm=I=-14:TP=-1.5:LRA=11:linear=true:measured_I={_m['input_i']}:measured_TP={_m['input_tp']}:measured_LRA={_m['input_lra']}:measured_thresh={_m['input_thresh']}:offset={_m['target_offset']}"
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(story / 'audio' / 'premix.wav'), '-af', _f, '-ar', '48000', str(story / 'audio' / 'mix.wav')], check=True)
 print('mix ok', round(DUR, 1), 'sn')

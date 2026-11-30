@@ -466,7 +466,8 @@ export function overlay(g, t, ctx) {
       const ws = c.w.map(w => ({ w, tx: w.word.replace(/"/g, ''), wd: 0 })); ws.forEach(x => x.wd = g.measureText(x.tx).width);
       const tot = ws.reduce((a, x) => a + x.wd, 0) + sp * (ws.length - 1), y = H * .855; let x = (W - tot) / 2;
       const a = ramp(t, c.s - .05, c.s + .08); g.globalAlpha = a; rr(g, x - 22 * u, y - fs * .82, tot + 44 * u, fs * 1.64, 10 * u, 'rgba(12,10,18,.72)');
-      for (const it of ws) { g.fillStyle = t >= it.w.start - .03 ? (t < it.w.end + .05 ? '#ffd23f' : '#ffffff') : 'rgba(255,255,255,.55)'; g.fillText(it.tx, x, y); x += it.wd + sp; }
+      let cur = -1; ws.forEach((x, j) => { if (t >= x.w.start - .03) cur = j; }); const hot = cur >= 0 && t < ws[cur].w.end + .25 ? cur : -1;
+      for (const [j, it] of ws.entries()) { g.fillStyle = j === hot ? '#ffd23f' : j <= cur ? '#ffffff' : 'rgba(255,255,255,.55)'; g.fillText(it.tx, x, y); x += it.wd + sp; }
       g.globalAlpha = 1; } }
   g.restore();
 }

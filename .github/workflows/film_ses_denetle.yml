@@ -1,0 +1,63 @@
+name: Film ses denetimi (satır satır yazıya döküm + gerçek kelime zamanları)
+# <klasor>/voice/voice.m4a + words.json (part=L###) -> her satırı faster-whisper ile döker,
+# senaryo metniyle karşılaştırır (CER), gerçek kelime zamanlarını <klasor>/voice/denetim/parca_<n>.json'a yazar.
+on:
+  workflow_dispatch:
+    inputs:
+      klasor: { description: 'Film klasörü (ör. video/toprak-film)', required: true }
+permissions:
+  contents: write
+jobs:
+  denetle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: { parca: [0, 1, 2, 3, 4, 5] }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q faster-whisper "av==13.1.0" numpy
+      - name: Denetle
+        env: { KLASOR: '${{ inputs.klasor }}', PARCA: '${{ matrix.parca }}', TOPLAM: '6' }
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess, unicodedata, numpy as np
+          from faster_whisper import WhisperModel
+          kl, p, n = os.environ["KLASOR"], int(os.environ["PARCA"]), int(os.environ["TOPLAM"])
+          W = json.load(open(f"{kl}/voice/words.json", encoding="utf-8"))["words"]
+          sat = {}
+          for w in W: sat.setdefault(w["part"], []).append(w)
+          adlar = sorted(sat)[p::n]
+          SR = 16000
+          a = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f"{kl}/voice/voice.m4a", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout, np.float32)
+          m = WhisperModel("small", device="cpu", compute_type="int8")
+          def nm(s):
+              s = s.replace("İ", "i").replace("I", "ı").lower()
+              return re.sub(r"[^a-zçğıöşü0-9 ]", "", s).split()
+          def cer(r, h):
+              r, h = " ".join(r), " ".join(h)
+              d = list(range(len(h) + 1))
+              for i, c in enumerate(r, 1):
+                  pr, d[0] = d[0], i
+                  for j, e in enumerate(h, 1):
+                      pr, d[j] = d[j], min(d[j] + 1, d[j - 1] + 1, pr + (c != e))
+              return d[-1] / max(1, len(r))
+          out = []
+          for ad in adlar:
+              ws = sat[ad]; b, s = max(0, ws[0]["start"] - .15), ws[-1]["end"] + .3
+              seg = a[int(b * SR):int(s * SR)]
+              segs, _ = m.transcribe(seg, language="tr", word_timestamps=True, vad_filter=False)
+              kel = [{"k": x.word.strip(), "b": round(b + x.start, 3), "s": round(b + x.end, 3)} for sg in segs for x in sg.words]
+              ref = " ".join(w["word"] for w in ws); hyp = " ".join(k["k"] for k in kel)
+              c = cer(nm(ref), nm(hyp))
+              out.append({"part": ad, "kar": ws[0].get("kar"), "b": round(b, 3), "s": round(s, 3), "cer": round(c, 3), "ref": ref, "hyp": hyp, "kel": kel})
+              print(f"SATIR {ad} {ws[0].get('kar')} cer={c:.2f} | REF: {ref} | DUY: {hyp}", flush=True)
+          os.makedirs(f"{kl}/voice/denetim", exist_ok=True)
+          json.dump(out, open(f"{kl}/voice/denetim/parca_{p}.json", "w", encoding="utf-8"), ensure_ascii=False)
+          PY
+      - name: Kaydet
+        run: |
+          git config user.name "aesun-yayin"; git config user.email "yayin@aksarayenerji.net"
+          git add -A "${{ inputs.klasor }}/voice/denetim"; git diff --cached --quiet && exit 0
+          git commit -qm "Film ses denetimi: parça ${{ matrix.parca }}"
+          for i in 1 2 3 4 5 6; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep $((RANDOM % 10 + 3)); done

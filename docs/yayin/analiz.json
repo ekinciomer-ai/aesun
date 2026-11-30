@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-11-30T05:17+03:00",
+ "olusturma": "2026-11-30T05:27+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -315,7 +315,7 @@
    "neden": "tutma oranı %39",
    "olculen": 28,
    "erken": 2,
-   "medyan_48sa": 402,
+   "medyan_48sa": 404,
    "tutma_orani": 39,
    "izlenme_yuzde": 55,
    "en_iyi": {
@@ -910,13 +910,16 @@
    "kanal": "Yolu Seç !",
    "seri": "Mühürlü Dosya #01 · Bölüm 2 Destek",
    "karar": "DENE",
-   "neden": "0 ölçülmüş video var, karar için en az 3 gerekli",
-   "olculen": 0,
-   "erken": 3,
-   "medyan_48sa": null,
-   "tutma_orani": null,
+   "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
+   "olculen": 1,
+   "erken": 2,
+   "medyan_48sa": 312,
+   "tutma_orani": 100,
    "izlenme_yuzde": null,
-   "en_iyi": null
+   "en_iyi": {
+    "baslik": "7 yıldır kapalı taş kapıdan kamera uzattık: Oda neden BOMBOŞ çıktı? 🐍🔦 #shorts",
+    "i48": 312
+   }
   },
   {
    "kanal": "Yolu Seç !",
@@ -996,13 +999,13 @@
   }
  ],
  "esikler": {
-  "Antik Stüdyo": 637,
-  "Yolu Seç !": 262,
-  "Nasıl Yapıldı": 210,
   "Ancient Studio": 219,
-  "LVL MAX": 3315,
-  "Ömür Dediğin": 50,
+  "Nasıl Yapıldı": 210,
   "Kozmos Lab": 95,
+  "Ömür Dediğin": 50,
+  "LVL MAX": 3315,
+  "Yolu Seç !": 262,
+  "Antik Stüdyo": 637,
   "Estudio Antiguo": 136,
   "Kozmos Lab TR": 216
  },
@@ -1030,7 +1033,7 @@
    },
    "13:00": {
     "n": 8,
-    "medyan": 718
+    "medyan": 720
    },
    "14:00": {
     "n": 9,
@@ -1181,8 +1184,8 @@
     "medyan": 1236
    },
    "13:00": {
-    "n": 11,
-    "medyan": 149
+    "n": 12,
+    "medyan": 176
    },
    "14:00": {
     "n": 3,
@@ -1710,7 +1713,7 @@
   "Kozmos Lab TR: son 6 Short'tan 5 tanesi tuttu (eşik 216 izlenme / 48 sa).",
   "LVL MAX: son 6 Short'tan 0 tanesi tuttu (eşik 3315 izlenme / 48 sa).",
   "Nasıl Yapıldı: son 6 Short'tan 5 tanesi tuttu (eşik 210 izlenme / 48 sa).",
-  "Yolu Seç !: son 6 Short'tan 2 tanesi tuttu (eşik 262 izlenme / 48 sa).",
+  "Yolu Seç !: son 6 Short'tan 3 tanesi tuttu (eşik 262 izlenme / 48 sa).",
   "Ömür Dediğin: son 3 Short'tan 2 tanesi tuttu (eşik 50 izlenme / 48 sa).",
   "Ancient Studio · Tarihi Magazin: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Ancient Studio · Tarihin Patileri: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",

@@ -1,0 +1,199 @@
+[
+ {
+  "N": 29,
+  "kod": "KK_MIT_28",
+  "havuz": "KK_MIT_28_SARI_ISIK",
+  "hookNo": "MİT #28",
+  "src": "Yargıtay",
+  "stamp": null,
+  "sahne": "S[0].upd5 (30.11 yeni: gece, aydınlatmasız ışık kontrollü kavşak; A yönüne yanıp sönen sarı, soldan gelen yola yanıp sönen kırmızı + DUR levhası; farları kapalı beyaz otomobil, soldan geçen kırmızı otomobilin sağ arka yanına çarpar)",
+  "pollQ": "SARIDAN GELEN SÜRÜCÜYE NE OLDU?",
+  "opts": [
+   [
+    "A",
+    "Geçiş hakkı vardı, beraat"
+   ],
+   [
+    "B",
+    "Kusur paylaşıldı, para cezası"
+   ],
+   [
+    "C",
+    "Asli kusurlu, hapis cezası"
+   ]
+  ],
+  "dogru": "Doğru şık: C",
+  "sonuc": "SONUÇ: 1 YIL 1 AY 10 GÜN HAPİS",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Farlarını yakmamıştı"
+   ],
+   [
+    "İkinci ipucu",
+    "Kavşağa yavaşlamadan girdi"
+   ],
+   [
+    "Üçüncü ipucu",
+    "2,64 promil alkollü çıktı"
+   ]
+  ],
+  "reasons": [
+   [
+    "Bilirkişiye göre",
+    "Sarıdaki sürücü asli kusurlu"
+   ],
+   [
+    "İlk mahkeme",
+    "İlk mahkeme: para cezası"
+   ],
+   [
+    "İstinaf",
+    "İstinaf: bilinçli taksir, ertelenmedi"
+   ]
+  ],
+  "hukumKey": "1 yıl 1 ay 10 gün",
+  "ders1": "Yanıp sönen sarı <b style=\"color:#ffb15c\">“dikkatli geç”</b> demektir, geçiş izni değil.",
+  "ders2": "⚠️ Sarıda da<br><b style=\"color:#34c759\">yavaşla, kontrol et.</b>",
+  "black": "ÜÇ KİŞİ<br><span style=\"color:#ff453a\">YARALANDI</span>",
+  "sc": 0,
+  "upd": "upd5",
+  "tiL": 5.4,
+  "impKey": "sağ arka yanına",
+  "hookMain": "“YANIP SÖNEN<br>SARIDA<br><span style=\"color:#ffb15c;font-size:1.25em\">SUÇLU</span><br>SEN OLMAZSIN”",
+  "camKaza": "const az=Math.min(st.car.position.z,-6);P=new THREE.Vector3(7,11,az-15);L=new THREE.Vector3(-3,0,az+10);f=50;",
+  "camRest": "const az=Math.min(st.car.position.z,-6);P=new THREE.Vector3(7,11,az-15);L=new THREE.Vector3(-3,0,az+10);f=50;",
+  "camKarar": "P=new THREE.Vector3(8,13,-24);L=new THREE.Vector3(-2,0,-2);f=50;",
+  "tagsK": "tg+=tag3(st.car,1.9,'SARI · FARLAR KAPALI','#ffd60a','#111');tg+=tag3(st.C,1.9,'DUR · KIRMIZI','#ff453a');tg+=tag3(st.TLm,1.0,'YANIP SÖNEN SARI','#ff9f0a','#111')",
+  "tagsS": "tg+=tag3(st.car,1.9,'KUSUR?','#ffd60a','#111')",
+  "chips": "if(t>=TN.kaza&&t<TN.poll){const bl=(Math.floor(t*1.6)%2)===0;h+=`<div style=\"position:absolute;left:5%;top:21%;font-weight:800;font-size:calc(var(--W)*0.032);background:rgba(0,0,0,.72);border-radius:8px;padding:.35em .6em;line-height:1.5\"><div><span style=\"display:inline-block;width:.8em;height:.8em;border-radius:50%;background:#ffb000;opacity:${bl?1:.15};margin-right:.4em\"></span>Beyaz araca: <b style=\"color:#ffb000\">yanıp sönen SARI</b></div><div><span style=\"display:inline-block;width:.8em;height:.8em;border-radius:50%;background:#ff2d20;opacity:${bl?1:.15};margin-right:.4em\"></span>Soldaki yola: <b style=\"color:#ff453a\">yanıp sönen KIRMIZI + DUR</b></div></div>`}"
+ },
+ {
+  "N": 30,
+  "kod": "KK_MIT_29",
+  "havuz": "KK_MIT_29_KAPI_ACMA",
+  "hookNo": "MİT #29",
+  "src": "Yargıtay",
+  "stamp": null,
+  "sahne": "S[5].upd4 (30.11 yeni: şehir içi cadde, yol kenarında park halindeki araçlar; mavi otomobilin sürücü kapısı aniden açılır, arkadan gelen motosiklet kapıya çarpar)",
+  "pollQ": "MOTOSİKLETLİNİN ZARARINI KİM ÖDEDİ?",
+  "opts": [
+   [
+    "A",
+    "Kimse, araç park halindeydi"
+   ],
+   [
+    "B",
+    "Motosikletli kendisi"
+   ],
+   [
+    "C",
+    "Kapıyı açan sürücü ve işleten"
+   ]
+  ],
+  "dogru": "Doğru şık: C",
+  "sonuc": "SONUÇ: 69.617 TL + 7.500 TL TAZMİNAT",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Kapıyı sürücüsü açtı"
+   ],
+   [
+    "İkinci ipucu",
+    "Kapı aniden açıldı"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Bilirkişi kusuru ve zararı hesapladı"
+   ]
+  ],
+  "reasons": [
+   [
+    "Mahkeme bilirkişi",
+    "Bilirkişi raporu esas alındı"
+   ],
+   [
+    "Kapıyı açan sürücü",
+    "Sürücü ve işleten birlikte öder"
+   ]
+  ],
+  "hukumKey": "69.617",
+  "ders1": "Araç park halinde olsa bile <b style=\"color:#ffb15c\">kapıyı açan sorumlu</b> olabilir.",
+  "ders2": "🚪 Kapıyı açmadan<br><b style=\"color:#34c759\">aynaya ve arkana bak.</b>",
+  "black": "MOTOSİKLETLİ<br><span style=\"color:#ff453a\">YARALANDI</span>",
+  "sc": 5,
+  "upd": "upd4",
+  "tiL": 5.0,
+  "impKey": "açılan kapıya",
+  "hookMain": "“KAPIYI AÇTIN,<br>BİRİ ÇARPTI:<br><span style=\"color:#ffb15c;font-size:1.25em\">SORUMLU</span><br>SEN OLMAZSIN”",
+  "camKaza": "const mz=Math.min(st.car.position.z,sc.M28.zP-1);P=new THREE.Vector3(1.5,8,mz-12);L=new THREE.Vector3(-4,0,mz+8);f=48;",
+  "camRest": "const mz=Math.min(st.car.position.z,sc.M28.zP-1);P=new THREE.Vector3(1.5,8,mz-12);L=new THREE.Vector3(-4,0,mz+8);f=48;",
+  "camKarar": "P=new THREE.Vector3(1,9,sc.M28.zP-11);L=new THREE.Vector3(-4,0,sc.M28.zP+1);f=48;",
+  "tagsK": "tg+=tag3(st.PC,1.9,'PARK HALİNDEKİ ARAÇ','#ffd60a','#111');tg+=tag3(st.moto,1.9,'MOTOSİKLET','#ff453a')",
+  "tagsS": "tg+=tag3(st.PC,1.9,'KİM ÖDER?','#ffd60a','#111')"
+ },
+ {
+  "N": 31,
+  "kod": "KK_MIT_30",
+  "havuz": "KK_MIT_30_ROGAR",
+  "hookNo": "MİT #30",
+  "src": "Danıştay",
+  "stamp": "'DANIŞTAY<br>ONADI'",
+  "sahne": "S[5].upd5 (30.11 yeni: şehir içi yol, şeritte yerinden oynamış rögar kapağı; otomobil üzerinden geçerken çarpar)",
+  "pollQ": "İDARE NE KADAR ÖDEDİ?",
+  "opts": [
+   [
+    "A",
+    "16.000 TL, tamamını"
+   ],
+   [
+    "B",
+    "4.000 TL, kusuru kadar"
+   ],
+   [
+    "C",
+    "Hiçbir şey ödemedi"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: İDARE 4.000 TL ÖDER",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Rögar kapağı idareye aitti"
+   ],
+   [
+    "İkinci ipucu",
+    "Bakım, onarım, gözetim yapılmamıştı"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Bilirkişi kusuru yüzdeyle hesapladı"
+   ]
+  ],
+  "reasons": [
+   [
+    "Bilirkişiye göre",
+    "Bilirkişi: idare %25 kusurlu"
+   ],
+   [
+    "Mahkeme zararı",
+    "Zarar kusur oranına göre hesaplandı"
+   ]
+  ],
+  "hukumKey": "4.000 lira",
+  "ders1": "İdare sorumlu olsa bile <b style=\"color:#ffb15c\">yalnız kendi kusuru oranında</b> öder.",
+  "ders2": "⚠️ Rögar kapaklarına dikkat,<br><b style=\"color:#34c759\">hızını yola göre ayarla.</b>",
+  "black": "ARAÇTA<br><span style=\"color:#ff453a\">16.000 TL HASAR</span>",
+  "sc": 5,
+  "upd": "upd5",
+  "tiL": 5.0,
+  "impKey": "rögar kapağına çarpıyor",
+  "hookMain": "“RÖGAR KAPAĞI<br>HASARINI<br><span style=\"color:#ffb15c;font-size:1.25em\">TAMAMEN</span><br>İDARE ÖDER”",
+  "camKaza": "const cz=Math.min(st.car.position.z,sc.M31.zR-3);P=new THREE.Vector3(.5,6.5,cz-10);L=new THREE.Vector3(-4.5,0,cz+8);f=48;",
+  "camRest": "const cz=Math.min(st.car.position.z,sc.M31.zR-3);P=new THREE.Vector3(.5,6.5,cz-10);L=new THREE.Vector3(-4.5,0,cz+8);f=48;",
+  "camKarar": "P=new THREE.Vector3(.5,7,sc.M31.zR-9);L=new THREE.Vector3(-4,0,sc.M31.zR+1);f=48;",
+  "tagsK": "tg+=tag3(st.car,1.9,'OTOMOBİL','#ffd60a','#111');tg+=tag3(st.RG,.9,'RÖGAR KAPAĞI','#ff453a')",
+  "tagsS": "tg+=tag3(st.RG,.9,'KİM ÖDER?','#ffd60a','#111')"
+ }
+]

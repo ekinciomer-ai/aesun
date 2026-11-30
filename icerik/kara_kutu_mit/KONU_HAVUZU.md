@@ -43,6 +43,10 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 31. Ana yoldaysan kazada suçlu olmazsın — KK_MIT_26 · teslim 29.11 (Yargıtay 12. CD E.2023/5137 K.2023/2577, onama: hızını azaltmayan anayol sürücüsü tali kusurlu, 10 ay hapis ertelendi, ehliyet 3 ay) https://lexara.com.tr/karar/318524
 32. Kazadan sonra aracın değer kaybı istenemez — KK_MIT_27 · teslim 29.11 (Yargıtay 17. HD E.2015/2044 K.2015/10094, onama: 2.500 TL değer kaybı) https://lexara.com.tr/karar/3797739
 
+33. Yanıp sönen sarıda geçiş hakkı sendedir — KK_MIT_28 · teslim 30.11 (Yargıtay 12. CD E.2025/8104 K.2026/2975, onama: farsız, 2,64 promil, sarıdan giren asli kusurlu, 1 yıl 1 ay 10 gün hapis, ertelenmedi) https://lexara.com.tr/karar/21314564
+34. Park halindeki aracın kapısını açarken çarpılırsa kapıyı açan sorumlu olmaz — KK_MIT_29 · teslim 30.11 (Yargıtay 17. HD E.2013/8895 K.2014/8331, onama: 69.617 TL maddi + 7.500 TL manevi) https://lexara.com.tr/karar/4447891
+35. Rögar kapağı yüzünden hasarı idare tamamen öder — KK_MIT_30 · teslim 30.11 (Danıştay 15. D E.2013/13602 K.2016/2582, onama: idare %25 kusurlu, 4.000 TL) https://lexara.com.tr/karar/18746989
+
 ## Bekleyen (öncelik sırası)
 6. Park halindeki araca çarpıp gitmek önemsizdir — park halindeki araca çarpıp kaçma, tazminat/ceza
 7. Ambulansa yol verirken kırmızıda geçen cezalandırılır — geçiş üstünlüğü olan araç, kusur
@@ -53,7 +57,7 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 15. Sollama yaparken hız sınırını aşmak serbesttir — sollama, hız, kusur
 16. Karşıdan gelen far yaktı, kör oldum: kusur bende değil — gece uzun far, kamaşma, kusur
 21. Emniyet şeridine park etmek, çarpanı tek suçlu yapar — emniyet şeridinde park, tali kusur
-22. Sarı ışıkta kavşağa girmek serbesttir — sarı ışıkta kavşağa giriş, kusur (28.11 eklendi)
 23. Geri manevra yaparken çarpan her zaman tam kusurludur — geri manevra, kusur paylaşımı (28.11 eklendi)
-24. Park etmiş aracın kapısını açarken çarpılırsa kapıyı açan sorumlu olmaz — kapı açma, bisikletli/motosikletli, kusur (28.11 eklendi)
 27. Işıksız kavşakta sağdan gelen her zaman haklıdır — kontrolsüz kavşak, sağdan gelene yol verme, kusur (29.11 eklendi)
+28. Yayaya yol vermek için duran araca arkadan çarpan tek suçludur — yaya geçidinde duran araç, zincirleme, kusur (30.11 eklendi)
+29. Okul servisinde kemer takılmazsa sorumluluk yalnız veliye aittir — servis aracı, çocuk yolcu, tazminat (30.11 eklendi)

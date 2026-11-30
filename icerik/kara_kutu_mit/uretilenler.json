@@ -1,6 +1,6 @@
 {
- "son_mit_no": 27,
- "son_render_no": 28,
+ "son_mit_no": 30,
+ "son_render_no": 31,
  "not": "Yeni bölüm: mit_no=son_mit_no+1 (ekrandaki MİT #), render_no=son_render_no+1 (renderMit<N>, tl/mit<N>_tl.json), TTS kodu KK_MIT_<mit_no 2 hane> | 24.11.2026: MİT #15-17 için render_no 16-18 kullanıldı (iptal edilen eski #15/#16'nın render 16/17 numaraları sahnede hiç kullanılmamıştı); TTS kodları KK_MIT_15/16/17 (tamam/ içindeki eski KK_MIT_15.json üzerine yazıldı).",
  "bolumler": [
   {
@@ -217,11 +217,41 @@
    "ses": "V1-V4 KK_MIT_27_B, V5 _C, V6 _D, V7 _E (hepsi gemini-3.1-flash-tts-preview/charon; ilk iş KK_MIT_27 kotaya takıldı); birleştirmede KK_MIT_27__V1..V7",
    "sahne": "S[5].upd3 (29.11 yeni: gündüz şehir içi, yol kenarında park halindeki 3 araç)",
    "teslim": "2026-11-29 (islem_havuz_kk_gunluk_20261129)"
+  },
+  {
+   "kod": "KK_MIT_28_SARI_ISIK",
+   "mit": "Yanıp sönen sarıda geçiş hakkı sendedir, kazada suçlu olmazsın",
+   "mit_no": 28,
+   "render_no": 29,
+   "kaynak": "Yargıtay 12. CD E.2025/8104 K.2026/2975 (onama; farsız + 2,64 promil sarıdan giren sanık asli, DUR'da durmayan tali; TCK 89/4, 22/3: 1 yıl 1 ay 10 gün hapis, ertelenmedi) https://lexara.com.tr/karar/21314564",
+   "ses": "KK_MIT_28__V1..V7 (gemini-3.1-flash-tts-preview/charon)",
+   "sahne": "S[0].upd5 (30.11 yeni: gece, aydınlatmasız ışıklı kavşak, yanıp sönen sarı/kırmızı + DUR levhası, farları kapalı beyaz otomobil; ekranda ışık durumu çipi)",
+   "teslim": "2026-11-30 (islem_havuz_kk_gunluk_20261130)"
+  },
+  {
+   "kod": "KK_MIT_29_KAPI_ACMA",
+   "mit": "Park halindeki aracının kapısını açarken biri çarparsa sorumlu sen olmazsın",
+   "mit_no": 29,
+   "render_no": 30,
+   "kaynak": "Yargıtay 17. HD E.2013/8895 K.2014/8331 (onama; işleten + sürücü 69.617,99 TL maddi + 7.500 TL manevi) https://lexara.com.tr/karar/4447891",
+   "ses": "KK_MIT_29__V1..V7 (gemini-3.1-flash-tts-preview/charon; V4-V7 ikinci anahtarla, aynı model/ses)",
+   "sahne": "S[5].upd4 (30.11 yeni: park halindeki mavi otomobilin sürücü kapısı açılır, arkadan gelen motosiklet çarpar)",
+   "teslim": "2026-11-30 (islem_havuz_kk_gunluk_20261130)"
+  },
+  {
+   "kod": "KK_MIT_30_ROGAR",
+   "mit": "Rögar kapağı yüzünden aracın hasar gördüyse idare zararın tamamını öder",
+   "mit_no": 30,
+   "render_no": 31,
+   "kaynak": "Danıştay 15. D E.2013/13602 K.2016/2582 (onama; idare %25 kusurlu, 16.000 TL'nin 4.000 TL'si kabul) https://lexara.com.tr/karar/18746989",
+   "ses": "KK_MIT_30__V1..V7 (gemini-3.1-flash-tts-preview/charon)",
+   "sahne": "S[5].upd5 (30.11 yeni: şehir içi yol, şeritte yerinden oynamış rögar kapağı)",
+   "teslim": "2026-11-30 (islem_havuz_kk_gunluk_20261130)"
   }
  ],
  "ertelenen": [],
- "ertelenen_not": "29.11.2026: ertelenen yok.",
- "son_gun": "2026-11-29: #25, #26, #27 teslim (tek oturum; kota nedeniyle #26 V7 ve #27 parçaları aynı modelle B/C/D/E işleriyle tamamlandı). Üretim betiği: gen_gunluk.py + bolumler_mit25_27.json.",
+ "ertelenen_not": "30.11.2026: ertelenen yok.",
+ "son_gun": "2026-11-30: #28, #29, #30 teslim (tek oturum; 21 parçanın hepsi gemini-3.1-flash-tts-preview/charon). Üretim betiği: gen_gunluk.py + bolumler_mit28_30.json (yeni: 'chips' alanı).",
  "iptal": [
   {
    "kod": "KK_MIT_15_KACMAK",

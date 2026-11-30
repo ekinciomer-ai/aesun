@@ -3,7 +3,7 @@
 import json,sys,os,re,subprocess
 import mk_tl,mk_ep
 AESUN=os.environ.get('AESUN','/home/claude/aesun')
-mk_tl.DISP.update({'sekiz bin dokuz yüz elli beş lirayı':'8.955 lirayı','yüzde yüz':'%100','on metre':'10 metre','on ay':'10 ay','üç ay':'3 ay','iki bin beş yüz lira':'2.500 lira'})
+mk_tl.DISP.update({'sekiz bin dokuz yüz elli beş lirayı':'8.955 lirayı','yüzde yüz':'%100','on metre':'10 metre','on ay':'10 ay','üç ay':'3 ay','iki bin beş yüz lira':'2.500 lira','iki virgül altmış dört promil':'2,64 promil','bir yıl bir ay on gün':'1 yıl 1 ay 10 gün','altmış dokuz bin altı yüz on yedi lira':'69.617 lira','yedi bin beş yüz lira':'7.500 lira','on altı bin liralık':'16.000 liralık','yüzde yirmi beş':'%25','on iki bin lira':'12.000 lira','dört bin lira':'4.000 lira','Üç kişi':'3 kişi'})
 def disp(x):
   for a,b in mk_tl.DISP.items(): x=x.replace(a,b)
   return x
@@ -58,5 +58,5 @@ for e in E:
     b=s.index("tags.innerHTML=tg;return true};",s.index(f"window.renderMit{N}=",a))+len("tags.innerHTML=tg;return true};");s=s[:a].rstrip('\n')+'\n'+s[b:].lstrip('\n')
   ders=('<div id="card" style="top:20%;opacity:${o}"><div class="hd">MİT ÇÖKTÜ</div><div style="font-size:calc(var(--W)*0.047);font-weight:700;line-height:1.3">'+e['ders1']+
    '</div><div style="margin-top:.8em;padding:.6em .7em;border-radius:10px;background:rgba(52,199,89,.15);border:1px solid #34c759;opacity:${n};font-size:calc(var(--W)*0.042);font-weight:800">'+e['ders2']+'</div></div>')
-  s=mk_ep.mk(s,str(N),e['sc'],e['upd'],e['hookNo'],e['hookMain'],'Peki mahkeme<br><span style="color:#ff453a">ne dedi?</span>',e['pollQ'],str(e['opts']),'MAHKEMENİN GEREKÇESİ',e['sonuc'],e['dogru'],ders,'if(t<T'+str(N)+'.kaza){'+e['camKaza']+'}',e['camRest'],e['camKarar'],'',e['black'],e['tagsK'],e['tagsS'],src=e['src'],stamp=e.get('stamp'))
+  s=mk_ep.mk(s,str(N),e['sc'],e['upd'],e['hookNo'],e['hookMain'],'Peki mahkeme<br><span style="color:#ff453a">ne dedi?</span>',e['pollQ'],str(e['opts']),'MAHKEMENİN GEREKÇESİ',e['sonuc'],e['dogru'],ders,'if(t<T'+str(N)+'.kaza){'+e['camKaza']+'}',e['camRest'],e['camKarar'],e.get('chips','').replace('TN','T'+str(N)),e['black'],e['tagsK'],e['tagsS'],src=e['src'],stamp=e.get('stamp'))
 open('scene.html','w').write(s);print('scene.html yazıldı')

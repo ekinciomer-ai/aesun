@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-11-30T12:28+03:00",
+ "olusturma": "2026-11-30T12:38+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -123,8 +123,8 @@
   "Yolu Seç !": {
    "gunluk_short_kotasi": 4,
    "seri_dagilimi": {
-    "Yolu Seç · Isınma Turu": 2,
-    "Yolu Seç · Hayatta Kalma İkilemi": 2
+    "Mühürlü Dosya #01 · Bölüm 2 Destek": 2,
+    "Yolu Seç · Isınma Turu": 2
    },
    "durdurulan": [
     "Kara Kutu · Hukuk Dosyaları"
@@ -762,7 +762,7 @@
    "karar": "ARTIR",
    "neden": "videoların %67'i tuttu (eşik 216 izlenme / 48 sa)",
    "olculen": 9,
-   "erken": 2,
+   "erken": 3,
    "medyan_48sa": 484,
    "tutma_orani": 67,
    "izlenme_yuzde": 66,
@@ -909,16 +909,16 @@
   {
    "kanal": "Yolu Seç !",
    "seri": "Mühürlü Dosya #01 · Bölüm 2 Destek",
-   "karar": "DENE",
-   "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
-   "olculen": 2,
-   "erken": 1,
-   "medyan_48sa": 389,
+   "karar": "ARTIR",
+   "neden": "videoların %100'i tuttu (eşik 262 izlenme / 48 sa)",
+   "olculen": 3,
+   "erken": 0,
+   "medyan_48sa": 465,
    "tutma_orani": 100,
    "izlenme_yuzde": null,
    "en_iyi": {
-    "baslik": "Mağara kuyusundan az önce söylediğin KENDİ SESİN yankılansa ne yaparsın? 🕳️🔊 #shorts",
-    "i48": 466
+    "baslik": "Kör kuyunun ucunda 7 yıllık ses cihazı buldun: Alır mısın, kuyuya mı inersin? 💾🐍 #shorts",
+    "i48": 670
    }
   },
   {
@@ -999,15 +999,15 @@
   }
  ],
  "esikler": {
-  "Nasıl Yapıldı": 210,
-  "LVL MAX": 3315,
   "Yolu Seç !": 262,
-  "Ömür Dediğin": 50,
+  "Nasıl Yapıldı": 210,
   "Kozmos Lab": 95,
-  "Antik Stüdyo": 637,
   "Kozmos Lab TR": 216,
+  "LVL MAX": 3315,
+  "Antik Stüdyo": 637,
+  "Ancient Studio": 219,
   "Estudio Antiguo": 136,
-  "Ancient Studio": 219
+  "Ömür Dediğin": 50
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1193,11 +1193,11 @@
    },
    "17:00": {
     "n": 6,
-    "medyan": 368
+    "medyan": 367
    },
    "20:00": {
-    "n": 5,
-    "medyan": 103
+    "n": 6,
+    "medyan": 386
    },
    "21:00": {
     "n": 2,
@@ -1655,29 +1655,21 @@
    "kanal": "Yolu Seç !",
    "vid": "eRprX-lhSyo",
    "baslik": "Baret Takmayan İşçi Düştü: 2026 Yargıtay Kararı Kimi Kusurlu Buldu? | KARA KUTU #10",
-   "neden": "'Kara Kutu · Hukuk Dosyaları' serisi durduruldu; bu slotu Yolu Seç · Isınma Turu, Yolu Seç · Hayatta Kalma İkilemi kullanır"
+   "neden": "'Kara Kutu · Hukuk Dosyaları' serisi durduruldu; bu slotu Mühürlü Dosya #01 · Bölüm 2 Destek, Yolu Seç · Isınma Turu kullanır"
   },
   {
    "tur": "ERTELE",
    "kanal": "Yolu Seç !",
    "vid": "BBpRoKBKH10",
    "baslik": "Fabrikada Kalp Krizi Geçirdi: 2025 Yargıtay Kararı Ne Dedi? | KARA KUTU #11",
-   "neden": "'Kara Kutu · Hukuk Dosyaları' serisi durduruldu; bu slotu Yolu Seç · Isınma Turu, Yolu Seç · Hayatta Kalma İkilemi kullanır"
+   "neden": "'Kara Kutu · Hukuk Dosyaları' serisi durduruldu; bu slotu Mühürlü Dosya #01 · Bölüm 2 Destek, Yolu Seç · Isınma Turu kullanır"
   },
   {
    "tur": "ERTELE",
    "kanal": "Yolu Seç !",
    "vid": "ap3Yx2qkxgQ",
    "baslik": "HAGB Aldım Ama Ehliyetim Neden Alındı? (2 Kritik Yargıtay Kuralı) | KARA KUTU #12",
-   "neden": "'Kara Kutu · Hukuk Dosyaları' serisi durduruldu; bu slotu Yolu Seç · Isınma Turu, Yolu Seç · Hayatta Kalma İkilemi kullanır"
-  },
-  {
-   "tur": "HAFTALIK_KOTA",
-   "kanal": "Kozmos Lab TR",
-   "vid": "H1btzbOdl1U",
-   "baslik": "Tek bir güneş paneli günde kaç telefon şarj eder? 🔋 #shorts",
-   "tarih": "2026-11-30",
-   "neden": "odak dönemi: Kozmos Lab TR haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
+   "neden": "'Kara Kutu · Hukuk Dosyaları' serisi durduruldu; bu slotu Mühürlü Dosya #01 · Bölüm 2 Destek, Yolu Seç · Isınma Turu kullanır"
   },
   {
    "tur": "HAFTALIK_KOTA",
@@ -1713,7 +1705,7 @@
   "Kozmos Lab TR: son 6 Short'tan 5 tanesi tuttu (eşik 216 izlenme / 48 sa).",
   "LVL MAX: son 6 Short'tan 0 tanesi tuttu (eşik 3315 izlenme / 48 sa).",
   "Nasıl Yapıldı: son 6 Short'tan 5 tanesi tuttu (eşik 210 izlenme / 48 sa).",
-  "Yolu Seç !: son 6 Short'tan 3 tanesi tuttu (eşik 262 izlenme / 48 sa).",
+  "Yolu Seç !: son 6 Short'tan 4 tanesi tuttu (eşik 262 izlenme / 48 sa).",
   "Ömür Dediğin: son 3 Short'tan 2 tanesi tuttu (eşik 50 izlenme / 48 sa).",
   "Ancient Studio · Tarihi Magazin: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Ancient Studio · Tarihin Patileri: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
@@ -1733,6 +1725,7 @@
   "LVL MAX · Gündem + Tarih: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %12.",
   "Nasıl Yapıldı · Sistem Nasıl Çalışır?: ARTIR — videoların %83'i tuttu (eşik 210 izlenme / 48 sa).",
   "Yolu Seç ! · Kara Kutu · Hukuk Dosyaları: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %17.",
+  "Yolu Seç ! · Mühürlü Dosya #01 · Bölüm 2 Destek: ARTIR — videoların %100'i tuttu (eşik 262 izlenme / 48 sa).",
   "Yolu Seç ! · Yolu Seç · Hayatta Kalma İkilemi: ARTIR — videoların %67'i tuttu (eşik 262 izlenme / 48 sa).",
   "Yolu Seç ! · Yolu Seç · Isınma Turu: ARTIR — videoların %58'i tuttu (eşik 262 izlenme / 48 sa).",
   "Ömür Dediğin · Eskiden Nasıl Yapılırdı?: ARTIR — videoların %67'i tuttu (eşik 50 izlenme / 48 sa).",

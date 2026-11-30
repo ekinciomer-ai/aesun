@@ -1,0 +1,46 @@
+{
+ "kod": "KZ_MRK_34_RUZGAR",
+ "kanal": "KZ_TR",
+ "platformlar": [
+  "youtube"
+ ],
+ "format": "Short",
+ "seri": "Merak Lab",
+ "dil": "tr",
+ "kategori": "27",
+ "sentetik": true,
+ "ekran_yazisi": "tasarim",
+ "ureten": "Claude",
+ "hedef_kitle": "Türkiye, 16-45, bilim/teknoloji/enerji meraklıları",
+ "konu": "Rüzgâr 2 kat hızlı eserse türbin kaç kat güç alır? 🌬️ #shorts",
+ "grup": "KZ_MRK",
+ "amac": "Merak Lab serisi: soru kancası + 3D mekanizma + adım adım hesap + net cevap (chionglab formatının Kozmos Lab uyarlaması). Ölçüt: izlemeyi seçme ≥%55, ortalama izleme ≥%70, yorum sayısı.",
+ "baslik": "Rüzgâr 2 kat hızlı eserse türbin kaç kat güç alır? 🌬️ #shorts",
+ "aciklama": "Rüzgârın taşıdığı güç P = ½ × ρ × A × v³. Hız iki katına çıkınca her saniye rotordan iki kat hava geçer ve her kilo havanın kinetik enerjisi (½ m v²) dört kat olur: 2 × 4 = 8 kat güç. Örnek: 126 m çaplı 5 MW'lık referans türbin, süpürülen alan π × 63² ≈ 12.469 m², hava yoğunluğu 1,225 kg/m³. 5 m/sn'de saniyede ≈ 76 ton hava geçer, rüzgârın gücü ≈ 0,95 MW (≈ 500 adet 2.000 W'lık su ısıtıcısı); 10 m/sn'de ≈ 153 ton/sn ve ≈ 7,6 MW. Türbin bu gücün yalnızca bir kısmını elektriğe çevirir ve anma hızının üstünde (bu türbinde 11,4 m/sn) çıkışını sınırlar; küp kuralı, devreye girme ile anma hızı arasında geçerlidir. Fren mesafesi örneği: İngiltere Karayolu Kuralları, 20 mph (32 km/sa) ≈ 6 m, 40 mph (64 km/sa) ≈ 24 m.\n\nSenin tahminin kaç kattı? Yorumlara yaz 👇\n\nAnimasyon şematiktir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: Iowa State University, Wind Energy Manual – Wind Power ('hız iki katına çıkarsa güç sekiz katına çıkar'); Energy Education (University of Calgary) – Wind power; NREL, Jonkman ve ark. 2009, NREL/TP-500-38060 (126 m rotor, 5 MW, anma hızı 11,4 m/s); ICAO Standart Atmosfer (deniz seviyesi ρ = 1,225 kg/m³); UK Highway Code, Kural 126 (duruş mesafeleri); FIFA/IFAB Oyun Kuralları (105 × 68 m saha).\n\n#kozmoslab #enerji #rüzgar #rüzgarenerjisi #fizik #mühendislik #merak #shorts",
+ "etiketler": [
+  "rüzgar türbini",
+  "rüzgar enerjisi",
+  "yenilenebilir enerji",
+  "fizik",
+  "mühendislik",
+  "enerji",
+  "merak lab",
+  "kozmos lab",
+  "shorts"
+ ],
+ "kaynaklar": [
+  "Iowa State University, Wind Energy Manual – Wind Power: güç hava yoğunluğu, kanat uzunluğunun karesi ve rüzgâr hızının küpüyle orantılı; 'if the wind velocity were to double, the power generated would be multiplied by eight'",
+  "Energy Education (University of Calgary), Wind power: 'if wind speed doubles, the power output will increase 8 times'; ilişki devreye girme ile anma hızı arasında geçerli",
+  "Jonkman ve ark. (2009) NREL/TP-500-38060 'Definition of a 5-MW Reference Wind Turbine': rotor çapı 126 m, anma gücü 5 MW, anma rüzgâr hızı 11,4 m/s (#04 ile aynı türbin)",
+  "ICAO Standart Atmosfer: deniz seviyesinde hava yoğunluğu 1,225 kg/m³; rüzgâr gücü P = ½ ρ A v³ (kinetik enerji akısı)",
+  "UK Highway Code, Kural 126: fren mesafesi 20 mph'de 6 m, 40 mph'de 24 m; FIFA/IFAB: saha 105 × 68 m = 7.140 m²",
+  "Hesap: A = π × 63² = 12.469 m² (12.469 / 7.140 = 1,75 saha); 5 m/s: 1,225 × 12.469 × 5 = 76.372 kg/s; P = ½ × 76.372 × 25 = 954,6 kW (÷ 2.000 W ≈ 477 su ısıtıcısı); 10 m/s: 152.745 kg/s, P = 7.637 kW; 1 L su ≈ 1 kg"
+ ],
+ "lisans": {
+  "muzik": "özgün, kodla sentez (numpy) atmosfer + efektler, telif yok",
+  "gorsel": "kodla üretilmiş özgün 3D animasyon (three.js); gezegen dokuları kodla üretildi (kara maskesi: global-land-mask/GLOBE, kamu malı veri)",
+  "ses": "Google Gemini TTS (onaylı ses kütüphanesi), yapay zekâ sesi"
+ },
+ "kaynak_dosya": "/opt/aesun/video_bekleyen/KZ_MRK_34_RUZGAR.mp4",
+ "kaynak_url": "https://raw.githubusercontent.com/ekinciomer-ai/aesun/video-onizleme/KZ_MRK_34_RUZGAR.mp4"
+}

@@ -1,0 +1,116 @@
+{
+ "kanal": "NY",
+ "seri": "İllere Göre Yemekler",
+ "dil": "tr",
+ "kod": "NY_YM_09_PEYNIR",
+ "baslik_bant": "BU PEYNİR HANGİ İLİN?",
+ "tip": "quiz",
+ "abartma": 11,
+ "tema": "illustre",
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "3 PEYNİR",
+   "ust": "BİRİ AB'DEN TESCİL ALAN İLK TÜRK PEYNİRİ",
+   "alt": "HANGİ İLİN? CEVAP SONDA",
+   "alt_kelime": "ilk"
+  },
+  {
+   "id": "s02",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU PEYNİR HANGİ İLİN?",
+   "siklar": [
+    "Malatya",
+    "Van",
+    "Kayseri",
+    "Sivas"
+   ],
+   "dogru": 1,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/otlu_peynir.jpg"
+  },
+  {
+   "id": "s03",
+   "sahne": "q_cevap",
+   "il": "Van"
+  },
+  {
+   "id": "s04",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU PEYNİR HANGİ İLİN?",
+   "siklar": [
+    "Erzurum",
+    "Erzincan",
+    "Bayburt",
+    "Gümüşhane"
+   ],
+   "dogru": 1,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/erzincan_tulum.jpg"
+  },
+  {
+   "id": "s05",
+   "sahne": "q_cevap",
+   "il": "Erzincan"
+  },
+  {
+   "id": "s06",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU PEYNİR HANGİ İLİN?",
+   "siklar": [
+    "Balıkesir",
+    "Edirne",
+    "Tekirdağ",
+    "Çanakkale"
+   ],
+   "dogru": 3,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/ezine_peyniri.jpg"
+  },
+  {
+   "id": "s07",
+   "sahne": "q_cevap",
+   "il": "Çanakkale"
+  },
+  {
+   "id": "s08",
+   "sahne": "kapanis",
+   "cta": "KAÇ DOĞRU YAPTIN?",
+   "cta_alt": "EN SEVDİĞİN PEYNİRİ YORUMA YAZ ↓"
+  }
+ ],
+ "kaynaklar": [
+  "Posta – Van'ın otlu peyniri 'coğrafi işaret' aldı https://www.posta.com.tr/ekonomi/vanin-otlu-peyniri-cografi-isaret-aldi-2079537",
+  "Memurlar.net – Van'ın otlu peyniri tescillendi https://www.memurlar.net/haber/775782/van-in-otlu-peyniri-tescillendi.html",
+  "NTV (27.05.2025) – Erzincan tulum peyniri Avrupa Birliği'nden coğrafi işaret tescili aldı https://www.ntv.com.tr/n-life/n-lezzetler/erzincan-tulum-peyniri-avrupa-birliginden-cografi-isaret-tescili-aldi,WerO_-1bNUCGWaXA-ut_dQ",
+  "Diken – Erzincan tulum peynirine AB'den coğrafi işaret https://www.diken.com.tr/sarigul-mutlu-erzincan-tulum-peynirine-abden-cografi-isaret/",
+  "CNN Türk (07.12.2023) – Ezine peyniri, Türkiye'de Avrupa Birliği'nden coğrafi işaret tescili alan ilk peynir oldu; koyun, keçi ve inek sütü https://cnnturk.com/yasam/ezine-peyniri-turkiyede-avrupa-birliginden-cografi-isaret-tescili-alan-ilk-peynir-oldu-2068554",
+  "AB Türkiye Delegasyonu – Çanakkale'nin Ezine peyniri AB tarafından tanındı https://eeas.europa.eu/delegations/t%C3%BCrkiye/%C3%A7anakkalenin-ezine-peyniri-ab-taraf%C4%B1ndan-tan%C4%B1nd%C4%B1_tr",
+  "Fotoğraflar: Wikimedia Commons serbest lisanslı (lisans/yazar açıklamaya otomatik eklenir)",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Avrupa'dan tescil alan ilk Türk peyniri! Hangi ilin biliyor musun?",
+  "aciklama": "Biri içinde dağ otlarıyla yapılan coğrafi işaretli bir peynir, biri Avrupa Birliği tescilli bir tulum peyniri, biri de Avrupa Birliği'nden coğrafi işaret alan ilk Türk peyniri. Bu üç peynir hangi illerin? Cevaplar videoda.\n\n💬 Kaç doğru yaptın? En sevdiğin peyniri yorumlara yaz.",
+  "etiketler": [
+   "peynir",
+   "yöresel lezzetler",
+   "türk mutfağı",
+   "hangi ilin",
+   "ezine peyniri",
+   "erzincan tulum peyniri",
+   "van otlu peyniri",
+   "quiz",
+   "shorts"
+  ],
+  "tiktok_metin": "Avrupa'dan tescil alan ilk Türk peyniri 🧀 Hangi ilin? Cevap sonda! #peynir #yöreselyemek #quiz",
+  "amac": "İllere göre yemekler serisi; tescilli peynirler, sona saklanan cevap ve yorum etkileşimi",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

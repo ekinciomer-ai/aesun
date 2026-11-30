@@ -1,0 +1,115 @@
+{
+ "kanal": "NY",
+ "seri": "Bilgi Şıklı Soru",
+ "dil": "tr",
+ "kod": "NY_SQ_09_KANYON",
+ "baslik_bant": "BU KANYON HANGİ İLDE?",
+ "tip": "quiz",
+ "abartma": 11,
+ "tema": "illustre",
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "CAM TERAS",
+   "ust": "BİRİNİN TEPESİNDE",
+   "alt": "HANGİ İLDE? CEVAP SONDA",
+   "alt_kelime": "cam"
+  },
+  {
+   "id": "s02",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "KÖPRÜLÜ KANYON HANGİ İLDE?",
+   "siklar": [
+    "Mersin",
+    "Isparta",
+    "Antalya",
+    "Muğla"
+   ],
+   "dogru": 2,
+   "bekle": 3,
+   "il": "Antalya"
+  },
+  {
+   "id": "s03",
+   "sahne": "q_cevap",
+   "il": "Antalya"
+  },
+  {
+   "id": "s04",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "VALLA KANYONU HANGİ İLDE?",
+   "siklar": [
+    "Sinop",
+    "Bartın",
+    "Karabük",
+    "Kastamonu"
+   ],
+   "dogru": 3,
+   "bekle": 3,
+   "il": "Kastamonu"
+  },
+  {
+   "id": "s05",
+   "sahne": "q_cevap",
+   "il": "Kastamonu"
+  },
+  {
+   "id": "s06",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "ULUBEY KANYONU HANGİ İLDE?",
+   "siklar": [
+    "Denizli",
+    "Uşak",
+    "Kütahya",
+    "Manisa"
+   ],
+   "dogru": 1,
+   "bekle": 3,
+   "il": "Uşak"
+  },
+  {
+   "id": "s07",
+   "sahne": "q_cevap",
+   "il": "Uşak"
+  },
+  {
+   "id": "s08",
+   "sahne": "kapanis",
+   "cta": "KAÇ DOĞRU YAPTIN?",
+   "cta_alt": "PUANINI YORUMA YAZ ↓"
+  }
+ ],
+ "kaynaklar": [
+  "Wikipedia – Köprülü Canyon: Antalya ili Manavgat ilçesi; kanyon duvarları Köprü Çayı boyunca 14 km; milli park 12 Aralık 1973 https://en.wikipedia.org/wiki/K%C3%B6pr%C3%BCl%C3%BC_Canyon",
+  "T.C. Kültür ve Turizm Bakanlığı – Antalya, Köprülü Kanyon Milli Parkı https://www.ktb.gov.tr/EN-99777/antalya---koprulu-canyon-national-park.html",
+  "NTV (10.11.2020) – Kastamonu Pınarbaşı ilçesindeki 12 kilometre uzunluğundaki Valla Kanyonu https://www.ntv.com.tr/galeri/seyahat/dunyanin-en-derin-ikinci-kanyonu-kastamonu-valla-kanyonu,YKbvMGMgA0a6MaBd8N7JiA",
+  "T.C. Tarım ve Orman Bakanlığı 10. Bölge – Küre Dağları Milli Parkı (Kastamonu–Bartın) https://bolge10.tarimorman.gov.tr/Menu/39/Kure-Daglari-Milli-Parki",
+  "Wikipedia – Ulubey Canyon Nature Park: Uşak (Ulubey, Karahallı); 2013 tabiat parkı; 2015'te açılan 135 m² cam zeminli seyir terası https://en.wikipedia.org/wiki/Ulubey_Canyon_Nature_Park",
+  "Hürriyet Daily News – Glass terrace boosts interest in huge canyon in western Turkey (Uşak) https://hurriyetdailynews.com/glass-terrace-boosts-interest-in-huge-canyon-in-western-turkey--117180",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Bu kanyonun tepesinde camdan bir terasta yürüyebilirsin! Hangi ilde?",
+  "aciklama": "Biri 1973'ten beri milli park, biri ormanların arasında 12 kilometre uzanıyor, birinin tepesinde ise camdan bir seyir terası var. Bu üç kanyon hangi illerde? Cevaplar videoda.\n\n💬 Kaç doğru yaptın? Puanını yorumlara yaz.",
+  "etiketler": [
+   "kanyon",
+   "köprülü kanyon",
+   "valla kanyonu",
+   "ulubey kanyonu",
+   "türkiye",
+   "coğrafya",
+   "hangi ilde",
+   "quiz",
+   "shorts"
+  ],
+  "tiktok_metin": "Bu kanyonun tepesinde camdan bir teras var 😱 Hangi ilde? Cevap sonda! #kanyon #türkiye #quiz",
+  "amac": "Bilgi şıklı soru serisi; Türkiye'nin kanyonları, sona saklanan cevap ve yorum etkileşimi",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

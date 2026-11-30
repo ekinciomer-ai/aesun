@@ -12,6 +12,7 @@ export const NAME = 'toprak-film';
 export const FPS = 24;
 export let DUR = 60;
 export const CUES = [];
+const SUB = [];
 
 // ---------------------------------------------------------------- KADRO
 const K = (o) => ({ headW: 258, headH: 244, collar: true, bodyW: 196, height: 1.72, ...o });
@@ -194,8 +195,8 @@ const SETS = {
   berber: g => { room(g, '#e8f0f0', plainTex('#d8d8d4', 25, [6, 6]), { kilim: false, pencere: false }); const ayna = box(g, 2.4, 1.2, .05, new THREE.MeshLambertMaterial({ color: '#cfe0ec' }), 0, 1.6, -2.48); ayna.userData.noShadow = true; dyn.ayna = ayna;
     cyl(g, .32, .32, .1, flat('#8a1a24'), 0, .6, -1.5); cyl(g, .08, .12, .5, flat('#aaaaaa'), 0, .3, -1.5, 10); box(g, .7, .7, .12, flat('#8a1a24'), 0, .95, -1.85);
     box(g, 3, .1, .5, flat('#f4f4f2'), 0, 1.0, -2.35); const cam = box(g, .05, 2.2, 3, glowMat('#dff0ff'), 3.4, 1.4, -.5); cam.userData.noShadow = true; },
-  mahkeme: g => { room(g, '#e8dcc4', plainTex('#9a7a58', 26, [6, 6]), { kilim: false, pencere: false }); box(g, 5.5, 1.1, 1.0, painted(woodTex({ base: '#7a4e2e' })), 0, .55, -2.0);
-    box(g, 6, .6, 1.2, painted(woodTex({ base: '#6a4228' })), 0, .3, -2.1); const bay = box(g, 2.6, 1.6, .05, new THREE.MeshBasicMaterial({ map: bayrakTex() }), 0, 2.4, -2.46); bay.userData.noShadow = true; for (const x of [-3.2, 3.2]) box(g, 1.6, .8, .7, painted(woodTex({ base: '#8a5a36' })), x, .4, -.6);
+  mahkeme: g => { room(g, '#e8dcc4', plainTex('#9a7a58', 26, [6, 6]), { kilim: false, pencere: false }); box(g, 5.5, 1.1, 1.0, painted(woodTex({ base: '#7a4e2e' })), 0, .55, -1.3);
+    box(g, 6, .6, 1.2, painted(woodTex({ base: '#6a4228' })), 0, .3, -1.4); const bay = box(g, 2.6, 1.6, .05, new THREE.MeshBasicMaterial({ map: bayrakTex() }), 0, 2.4, -2.46); bay.userData.noShadow = true; for (const x of [-3.2, 3.2]) box(g, 1.6, .8, .7, painted(woodTex({ base: '#8a5a36' })), x, .4, -.6);
     for (let i = 0; i < 4; i++) box(g, .5, .5, .5, flat('#4a3a2e'), -1.2 + i * .8, .25, 1.4); },
   kepce: g => { ground(g, plainTex('#5a5444', 38, [10, 10])); const k = new THREE.Group(); k.position.set(0, 0, -2.2); g.add(k); box(k, 2.2, 1.1, 1.3, flat('#2a2622'), 0, .9, 0); box(k, 1.0, 1.0, 1.1, flat('#2a2622'), -.5, 1.9, 0);
     box(k, 1.6, .18, .25, flat('#1e1a18'), 1.6, 1.6, 0).rotation.z = -.4; box(k, .6, .5, .9, flat('#1e1a18'), 2.4, .8, 0); dyn.kepce = k; vista(g, 'gece'); },
@@ -214,7 +215,7 @@ const SETOPT = { ahir: { hemi: ['#fff4e6', '#c8a87e', 2.4], sunc: '#fff0d0', si:
 // ---------------------------------------------------------------- ZAMAN ÇİZELGESİ
 const isTalk = k => k !== 'ANL';
 const ALIAS = { MURAT_C: 'MURAT', YUSUF_C: 'YUSUF' }; const who2 = (b, k) => (b.sahne === 'cocukluk' && (k === 'MURAT' || k === 'YUSUF')) ? k + '_C' : k;
-function slots(n, X) { const sp = n > 4 ? .62 : .78; return Array.from({ length: n }, (_, i) => X + (i - (n - 1) / 2) * sp); }
+function slots(n, X) { const sp = n > 4 ? .82 : 1.05; return Array.from({ length: n }, (_, i) => X + (i - (n - 1) / 2) * sp); }
 function planBlocks() {
   let cur = null;
   for (const l of LINES) {
@@ -236,8 +237,9 @@ function planBlocks() {
     b.cast = cs.filter((k, i) => cs.indexOf(k) === i && LOOK[k]);
     const X = SETX[b.set] ?? 400; const xs = slots(b.cast.length, X); b.pos = {};
     b.cast.forEach((k, i) => { b.pos[k] = [xs[i], b.set === 'mahkeme' ? (k === 'HAKIM' ? -2.3 : ['SAVCI', 'AVUKAT'].includes(k) ? -.9 : .9) : -1.35 - (i % 2) * .12]; });
-    if (b.set === 'mahkeme') { const order = b.cast.filter(k => !['HAKIM', 'SAVCI', 'AVUKAT'].includes(k)); const fx = slots(order.length, X + 1.0); order.forEach((k, i) => b.pos[k] = [fx[i], .9]);
-      if (b.pos.HAKIM) b.pos.HAKIM = [X, -2.6]; if (b.pos.SAVCI) b.pos.SAVCI = [X - 3.2, -.9]; if (b.pos.AVUKAT) b.pos.AVUKAT = [X + 3.2, -.9]; }
+    if (b.gece && b.pos.ELIF) b.pos.ELIF[0] += .7;
+    if (b.set === 'mahkeme') { const order = b.cast.filter(k => !['HAKIM', 'SAVCI', 'AVUKAT'].includes(k)); const fx = slots(order.length, X + 1.9); order.forEach((k, i) => b.pos[k] = [fx[i], .9]);
+      if (b.pos.HAKIM) b.pos.HAKIM = [X, -2.25]; if (b.pos.SAVCI) b.pos.SAVCI = [X - 3.2, -1.3]; if (b.pos.AVUKAT) b.pos.AVUKAT = [X + 3.2, -1.3]; }
   }
 }
 // flash satırları: anahtar kelimeye göre hangi set
@@ -245,25 +247,36 @@ function flashSet(m) {
   const R = [[/arife|lamba|tüfek ve fişek/i, 'ev'], [/ahır/i, 'ahir'], [/kahve/i, 'kahve'], [/çeşme|ateş/i, 'avlu'], [/barış masası|sıkışılan/i, 'baris'], [/berber/i, 'sokak'], [/önü kesilen|araç|araba/i, 'sokak'], [/telefon/i, 'koy']];
   for (const [r, s] of R) if (r.test(m)) return s; return 'koy';
 }
-const FRAG = [['koy'], ['tarla'], ['ev'], ['meydan'], ['kahve'], ['kahve'], ['evbaba'], ['avlu'], ['kepce'], ['kepce'], ['baris'], ['baris'], ['ev2'], ['sokak'], ['sokak'], ['cami'], ['ev2'], ['mahkeme'], ['mahkeme'], ['koy']];
+const FRAG = [['koy'], ['tarla'], ['ev'], ['meydan'], ['kahve'], ['kahve'], ['evbaba'], ['avlu'], ['kepce'], ['kepce'], ['baris'], ['baris'], ['ev2'], ['berber'], ['sokak'], ['cami'], ['ev2'], ['mahkeme'], ['mahkeme'], ['koy']];
 function shotFor(l, b, k) {
   // döndürür: {set, look:[x,y,z], pos:[x,y,z], fov, move, dur}
   let set = b.set;
   if (b.sahne === 'flash') set = flashSet(l.metin);
   if (b.sahne === 'fragman') set = (FRAG[k] || ['koy'])[0];
   const X = SETX[set] ?? 400;
+  if (b.sahne === 'fragman') {
+    const ref = BLOCKS.find(r => r.set === set && !['fragman', 'flash', 'cocukluk', 'karar', 'soru'].includes(r.sahne) && r.cast.length); l.fref = ref || null; const a = k % 3;
+    if (isTalk(l.kar)) {
+      let p = ref && ref.pos[l.kar]; l.fsolo = !p; if (!p) p = set === 'mahkeme' && l.kar === 'HAKIM' ? [X, -2.25] : [X, -1.35]; l.fpos = p;
+      const hy = (LOOK[l.kar]?.height || 1.72) * .8;
+      return { set, pos: [p[0] + (k % 2 ? .45 : -.45), hy + .12, p[1] + (l.kar === 'HAKIM' ? 3.0 : 2.7)], look: [p[0], hy - .08, p[1]], fov: 32, who: l.kar };
+    }
+    if (set === 'mahkeme') return { set, pos: [X - 1.4, 2.7, 5.4], look: [X, 1.5, -2.2], fov: 46 };
+    return { set, pos: [X + (a - 1) * .8, 1.75, 4.6 - a * .4], look: [X, 1.1, -1.4], fov: 44 };
+  }
   const wk = who2(b, l.kar); const who = isTalk(l.kar) && b.pos[wk] ? wk : null;
   if (['koy', 'final', 'kapanis', 'baslik', 'p2_baslik'].includes(b.sahne)) {
     const a = k % 3; return { set, pos: [X - 2 + a * 2, 2.4 + a * .3, 7.5 - a], look: [X + a - 1, 1.2, -5], fov: 46 };
   }
   if (b.sahne === 'siyah') return { set: 'siyah', pos: [SETX.siyah, 1.5, 4], look: [SETX.siyah, 1.2, -1], fov: 44 };
-  if (b.sahne === 'soru') return { set: 'mahkeme', pos: [SETX.mahkeme, 2.2, 5.5], look: [SETX.mahkeme, 1.3, -2], fov: 46 };
+  if (b.sahne === 'soru') return { set: 'mahkeme', pos: [SETX.mahkeme - 1.4, 2.7, 5.4], look: [SETX.mahkeme, 1.5, -2.2], fov: 46 };
   if (who) {
     const [cx, cz] = b.pos[who]; const side = (k % 2 ? 1 : -1) * .5, hy = (LOOK[who].height || 1.72) * .8;
     return { set, pos: [cx + side, hy + .12, cz + (b.set === 'mahkeme' && who === 'HAKIM' ? 3.0 : 2.7)], look: [cx, hy - .08, cz], fov: 32, who };
   }
   // anlatıcı: geniş ya da kadronun ilkine orta plan
   const f = b.cast.find(c => b.pos[c]); const a = k % 3;
+  if (set === 'mahkeme') return { set, pos: [X - 1.6 + a * .4, 2.9, 5.4], look: [X + .3, 1.4, -2.2], fov: 48 };
   if (f && a === 1) { const [cx, cz] = b.pos[f]; return { set, pos: [cx + .6, 1.6, cz + 3.0], look: [cx, 1.3, cz], fov: 36 }; }
   return { set, pos: [X + (a - 1) * .8, 1.75, 4.6 - a * .4], look: [X, 1.1, -1.4], fov: 44 };
 }
@@ -276,12 +289,13 @@ function cameraPath() {
       const sh = shotFor(l, b, k); l.shot = sh;
       const newSet = sh.set !== prevSet; const move = newSet ? 'whip' : (sh.who || k % 2 ? 'cut' : 'glide');
       keys.push({ t: Math.max(0, l.s - .08), dur: move === 'whip' ? .28 : move === 'cut' ? .02 : .6, move: move === 'cut' ? 'cut' : move, pos: sh.pos, look: sh.look, fov: sh.fov, creep: .25, drift: .05 });
-      if (punchy(l) && (l.e - l.s) > 1.2) { const v = V(...sh.pos).lerp(V(...sh.look), .35);
-        keys.push({ t: l.s + .25, dur: .14, move: 'whip', pos: [v.x, v.y, v.z], look: sh.look, fov: sh.fov * .78, creep: .4 }); l.punch = l.s + .25; }
+      if (punchy(l) && (l.e - l.s) > 1.2) { const v = V(...sh.pos).lerp(V(...sh.look), .18);
+        keys.push({ t: l.s + .25, dur: .14, move: 'whip', pos: [v.x, v.y, v.z], look: sh.look, fov: sh.fov * .9, creep: .4 }); l.punch = l.s + .25; }
       if ((l.e - l.s) > 5 && !sh.who) keys.push({ t: (l.s + l.e) / 2, dur: 1.2, pos: [sh.pos[0] + .5, sh.pos[1] - .1, sh.pos[2] - .7], look: sh.look, fov: sh.fov - 4, creep: .2 });
       prevSet = sh.set; k++;
     }
   }
+  if (keys.length) keys.unshift({ ...keys[0], t: 0, move: 'cut', dur: .02 });
   keys.sort((a, b) => a.t - b.t);
   const cp = new CamPath(keys, { fps: FPS });
   for (const l of LINES) if (l.punch) cp.kick(l.punch + .12, .6);
@@ -304,6 +318,10 @@ export async function setup(ctx) {
   fx.ates.wisps.push({ n: 140, size: .09, alpha: .8, speed: .6, on: () => dyn.here === 'kepce', path: (u, t, i) => [SETX.kepce + (hash(i, 1) - .5) * 2.6, .5 + u * 3.2, -2.2 + (hash(i, 3) - .5) * 1.2] });
   fx.toz = new Smoke(ctx.scene, { color: '#fff0c8', maxPoints: 80, H: ctx.H, near: .8 });
   fx.toz.wisps.push({ n: 60, size: .02, alpha: .5, speed: .08, on: () => dyn.here === 'ahir', path: (u, t, i) => [101.5 - hash(i, 1) * 1.6, .2 + ((u + hash(i, 2)) % 1) * 2.0, -.6 + hash(i, 3) * .9] });
+  { let cur = null; for (const w of ctx.words) {
+      if (!cur || cur.part !== w.part || cur.w.length >= 8 || (cur.w.length >= 3 && /[.!?]$/.test(cur.w[cur.w.length - 1].word))) { cur = { part: w.part, w: [] }; SUB.push(cur); }
+      cur.w.push(w); }
+    for (let i = 0; i < SUB.length; i++) { const c = SUB[i]; c.s = c.w[0].start; c.e = c.w[c.w.length - 1].end + .25; const n = SUB[i + 1]; if (n && n.w[0].start < c.e) c.e = n.w[0].start; } }
   const cue = (t, type) => CUES.push({ t: +t.toFixed(3), type });
   let ps = null; for (const l of LINES) { if (l.shot.set !== ps) cue(l.s - .1, 'whoosh'); ps = l.shot.set; if (l.punch) cue(l.punch, 'hit'); }
   for (const b of BLOCKS) { if (['baslik', 'p2_baslik', 'karar'].includes(b.sahne)) cue(b.s, 'sting'); if (b.sahne === 'flash') cue(b.s, 'rewind'); if (b.sahne === 'siyah') cue(b.s, 'boom'); }
@@ -325,7 +343,7 @@ export function frame(t, ctx) {
   for (const [n, s] of Object.entries(sets)) { const on = n === here; s.g.visible = on; s.L.visible = on; }
   for (const c of Object.values(cast)) c.hide();
   const gece = b.gece && here === b.set;
-  const S = sets[here]; S.hemi.intensity = gece ? 1.0 : (SETOPT[here]?.hemi?.[2] ?? 2.4); S.sun.intensity = gece ? .35 : (SETOPT[here]?.si ?? 2.3);
+  const S = sets[here]; S.hemi.intensity = gece ? 1.8 : (SETOPT[here]?.hemi?.[2] ?? 2.4); S.sun.intensity = gece ? .8 : (SETOPT[here]?.si ?? 2.3);
   if (dyn.win) for (const w of dyn.win) w.material.color.set(gece ? '#2a3a6a' : '#cfe8ff');
   dyn.lamba && (dyn.lamba.visible = gece);
   // sahne nesneleri
@@ -340,10 +358,13 @@ export function frame(t, ctx) {
   // oyuncular
   const showCast = b.sahne !== 'flash' && b.sahne !== 'fragman' && here === b.set;
   const talk = k => (ALIAS[k] || k) === l.kar && t <= l.e + .05;
-  const tint = gece ? [.62, .62, .74] : [.98, .97, .96];
-  if (showCast) for (const k of b.cast) {
-    const p = b.pos[k]; if (!p) continue; const c = cast[k]; c.show(); c.place(p[0], 0, p[1], cam, tint);
-    const sp = talk(k), wk = who2(b, l.kar), spk = isTalk(l.kar) && b.pos[wk] ? b.pos[wk][0] : null;
+  const tint = gece ? [.82, .82, .9] : [.98, .97, .96];
+  let roster = showCast ? b.cast.map(k => [k, b.pos[k]]) : [];
+  if (b.sahne === 'fragman') { const r = l.fref; roster = r ? r.cast.filter(k => !/_C$/.test(k)).map(k => [k, r.pos[k]]) : []; if (l.fsolo) roster.push([l.kar, l.fpos]); }
+  const posOf = k => (roster.find(x => x[0] === k) || [])[1];
+  for (const [k, p] of roster) {
+    if (!p) continue; const c = cast[k]; c.show(); c.place(p[0], 0, p[1], cam, tint);
+    const sp = talk(k), wk = who2(b, l.kar), spk = isTalk(l.kar) && posOf(wk) ? posOf(wk)[0] : null;
     const look = spk !== null && !sp ? clamp((spk - p[0]) * 1.2, -.9, .9) : 0;
     let prop = null, arm = [24, 16], armL = [24, 16];
     if (k === 'YUSUF' && ['gece', 'ahir'].includes(b.sahne) && /tüfe|bekli|Gelin|Sus/.test(l.metin + (b.sahne === 'ahir' ? 'bekli' : ''))) { prop = 'tufek'; arm = [62, 58]; armL = [70, 62]; }
@@ -356,13 +377,13 @@ export function frame(t, ctx) {
   }
   // görünüm
   const foc = l.shot.look; const look = { focus: cam.position.distanceTo(V(...foc)), coc: 3.2, range: 4.2, sat: 1.12, lift: [.08, .085, .09], bloom: .16, vignette: .09, tint: [.98, .98, .98] };
-  C.scene.fog = new THREE.FogExp2(gece ? '#2a3046' : '#dde8f0', gece ? .03 : .01);
-  if (gece) { look.lift = [.03, .03, .06]; look.vignette = .3; look.bloom = .3; }
+  C.scene.fog = new THREE.FogExp2(gece ? '#2a3046' : '#dde8f0', gece ? .016 : .01);
+  if (gece) { look.lift = [.1, .095, .13]; look.vignette = .2; look.bloom = .26; }
   if (b.sahne === 'flash') { look.sat = .25; look.tint = [1.02, .96, .86]; look.vignette = .3; }
   if (b.sahne === 'siyah') { look.sat = .2; look.lift = [0, 0, 0]; look.vignette = .6; }
   if (['baslik', 'p2_baslik', 'karar', 'soru', 'final', 'kapanis'].includes(b.sahne)) { look.coc = 9; look.range = .5; }
   if (l.punch) { const d = t - l.punch; if (d > 0 && d < .22) look.flash = (1 - d / .22) * .45; }
-  look.blur = st.moving > .15 ? 8 : 0;
+  look.blur = st.moving > .15 ? 8 : 0; look.captions = false;
   dyn.t = t; dyn.l = l; dyn.b = b;
   return look;
 }
@@ -411,7 +432,11 @@ export function overlay(g, t, ctx) {
   if (b.sahne === 'sandik' && /Osman/.test(l.metin) && l.kar === 'ANL') obj('SANDIKTAKİ KÂĞIT', ['OSMAN ...', '█████ ████ ████', '██████ ███'], 0);
   if (b.sahne === 'sonrasi' && l.kar === 'ANNE' && /kuzey tarla/.test(l.metin)) obj('SANDIKTAKİ KÂĞIT', ['Kuzey tarla Osman\'a,', 'dere kenarı Mahmut\'a kalsın.', 'Kardeşler birbirine küsmesin.'], 1);
   if (b.sahne === 'baris' && /Dört yüz bin/.test(l.metin)) obj('BARIŞ ŞARTI', ['400.000 TL', 'Kavgalı araziler satılacak'], 0);
-  if (b.sahne === 'berber' && /otuz üç|bir dakika/i.test(l.metin)) { const blk = b.lines.find(x => /bir dakika/i.test(x.metin)) || l; const m = clamp((t - blk.s) / Math.max(.1, (b.lines.find(x => /otuz üç dakika\./i.test(x.metin))?.e ?? blk.e) - blk.s), 0, 1) * 33;
+  if (b.sahne === 'berber' && /otuz üç|bir dakika/i.test(l.metin)) { const blk = b.lines.find(x => /bir dakika/i.test(x.metin)) || l; const ks = [[blk.s, 0]]; const SAY = { bir: 1, beş: 5, on: 10, yirmi: 20 };
+    for (const w of C.words) if (w.part === 'L' + String(blk.i).padStart(3, '0')) { const v = SAY[w.word.replace(/[^\p{L}]/gu, '').toLocaleLowerCase('tr')]; if (v) ks.push([w.start, v]); }
+    const o = b.lines.find(x => /^Tam otuz üç/i.test(x.metin)); if (o) ks.push([o.s + .2, 33]);
+    let m = ks[ks.length - 1][1]; for (let i = 0; i < ks.length - 1; i++) if (t < ks[i + 1][0]) { const d = Math.max(.2, Math.min(.9, ks[i + 1][0] - ks[i][0])); m = ks[i][1] + (ks[i + 1][1] - ks[i][1]) * clamp((t - (ks[i + 1][0] - d)) / d, 0, 1); break; }
+    m = Math.min(m, 33);
     const mm = String(Math.floor(m)).padStart(2, '0'), ss = String(Math.floor((m % 1) * 60)).padStart(2, '0'); rr(g, W / 2 - 220 * u, 120 * u, 440 * u, 130 * u, 10 * u, 'rgba(14,10,18,.85)'); font(g, 92 * u); g.fillStyle = '#ff5a4a'; g.textAlign = 'center'; g.fillText(`${mm}:${ss}`, W / 2, 188 * u); g.textAlign = 'left'; }
   // isim etiketi (dosyada ilk konuşmada)
   if (AD[l.kar] && !['karar'].includes(b.sahne)) { const key = b.dosya + l.kar; if (!seenName.has(key) && t >= l.s) { if (t > l.s + 3) seenName.add(key); }
@@ -435,5 +460,13 @@ export function overlay(g, t, ctx) {
     font(g, 46 * u, 800); g.fillStyle = '#fff'; wrap(g, l.metin.replace(/^(Birinci|İkinci) soru: /, ''), W * .6).forEach((s, i) => g.fillText(s, W * .12 + 200 * u, H * .3 + i * 62 * u)); g.globalAlpha = 1; }
   if (b.sahne === 'kapanis' && l === b.lines[b.lines.length - 1]) { const a = ramp(t, l.s, l.s + .5); g.globalAlpha = a; g.fillStyle = 'rgba(12,10,18,.75)'; g.fillRect(0, 0, W, H);
     font(g, 72 * u); g.fillStyle = '#fff'; g.textAlign = 'center'; g.fillText('Toprak bekler.', W / 2, H * .42); g.fillStyle = '#ff6a5a'; g.fillText('Giden insan geri gelmez.', W / 2, H * .54); g.textAlign = 'left'; g.globalAlpha = 1; }
+  // altyazı: cümle parçası + konuşulan kelime sarı (yatay uzun video)
+  { const c = SUB.find(x => t >= x.s - .05 && t < x.e);
+    if (c && !['karar', 'soru'].includes(b.sahne)) { const fs = 40 * u; font(g, fs, 800); const sp = g.measureText(' ').width;
+      const ws = c.w.map(w => ({ w, tx: w.word.replace(/"/g, ''), wd: 0 })); ws.forEach(x => x.wd = g.measureText(x.tx).width);
+      const tot = ws.reduce((a, x) => a + x.wd, 0) + sp * (ws.length - 1), y = H * .855; let x = (W - tot) / 2;
+      const a = ramp(t, c.s - .05, c.s + .08); g.globalAlpha = a; rr(g, x - 22 * u, y - fs * .82, tot + 44 * u, fs * 1.64, 10 * u, 'rgba(12,10,18,.72)');
+      for (const it of ws) { g.fillStyle = t >= it.w.start - .03 ? (t < it.w.end + .05 ? '#ffd23f' : '#ffffff') : 'rgba(255,255,255,.55)'; g.fillText(it.tx, x, y); x += it.wd + sp; }
+      g.globalAlpha = 1; } }
   g.restore();
 }

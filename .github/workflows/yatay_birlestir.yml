@@ -1,0 +1,34 @@
+name: Yatay render · yalnız birleştir (önceki çalıştırmanın parçalarından)
+on:
+  workflow_dispatch:
+    inputs:
+      run_id: { description: "parçaları üreten çalıştırma", required: true }
+      proje: { description: "video/<proje>", required: true, default: "toprak-film" }
+permissions:
+  contents: read
+  actions: read
+jobs:
+  birlestir:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: "hazir-${{ inputs.proje }}", path: /tmp/hazir_in, run-id: "${{ inputs.run_id }}", github-token: "${{ github.token }}" }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "parca-${{ inputs.proje }}-*", path: /tmp/parcalar, merge-multiple: true, run-id: "${{ inputs.run_id }}", github-token: "${{ github.token }}" }
+      - name: Birleştir 1920x1080 + önizleme
+        env: { PROJE: "${{ inputs.proje }}" }
+        run: |
+          set -e
+          command -v ffmpeg >/dev/null || (sudo apt-get -qq update && sudo apt-get -qq install -y --no-install-recommends ffmpeg >/dev/null)
+          mkdir -p /tmp/final_out && cd /tmp/parcalar && ls parca_*.mp4 | wc -l
+          ls parca_*.mp4 | sort | sed "s/^/file '/;s/$/'/" > liste.txt
+          ffmpeg -y -v error -f concat -safe 0 -i liste.txt -i /tmp/hazir_in/audio/mix.wav -map 0:v -map 1:a \
+            -vf "scale=1920:1080:flags=lanczos" -c:v libx264 -crf 19 -preset veryfast -pix_fmt yuv420p -movflags +faststart \
+            -c:a aac -b:a 192k -shortest "/tmp/final_out/${PROJE}_final.mp4"
+          ffmpeg -y -v error -i "/tmp/final_out/${PROJE}_final.mp4" -vf "fps=1/30,scale=320:-2,tile=8x6" -frames:v 1 /tmp/final_out/kontak.jpg
+          ffmpeg -y -v error -i "/tmp/final_out/${PROJE}_final.mp4" -vf "scale=1024:-2" -c:v libx264 -preset veryfast -crf 30 -c:a aac -b:a 96k -movflags +faststart /tmp/onizleme.mp4
+          ls -la /tmp/final_out /tmp/onizleme.mp4
+          echo "VIDEO_BASLA"; base64 -w 4000000 /tmp/onizleme.mp4; echo; echo "VIDEO_BITIS"
+      - uses: actions/upload-artifact@v4
+        with: { name: "video-${{ inputs.proje }}", path: /tmp/final_out, retention-days: 14 }

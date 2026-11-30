@@ -1,0 +1,211 @@
+{
+ "kod": "KZ_MRK_34_RUZGAR",
+ "no": "MERAK #34",
+ "tema": "acik",
+ "ses": "charon",
+ "ses_modu": "enerji",
+ "soru": {
+  "ust": "MERAK LAB",
+  "t": "RÜZGÂR 2 KAT<br><i>GÜÇ KAÇ KAT?</i>"
+ },
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "ruzgar",
+   "p": {
+    "mod": "soru"
+   },
+   "metin": "Rüzgâr iki kat hızlı eserse türbin kaç kat güç alır? İki kat mı? Tahminini aklında tut.",
+   "ekran": []
+  },
+  {
+   "id": "s02",
+   "sahne": "ruzgar",
+   "p": {
+    "mod": "alan",
+    "kart": 52
+   },
+   "metin": "Yüz yirmi altı metre çaplı bir türbin alalım. Kanatları on iki bin beş yüz metrekarelik bir daire süpürür: iki futbol sahasına yakın.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "SÜPÜRÜLEN ALAN",
+     "say": 12469,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": " m²",
+     "k": "on"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ 1,7 futbol sahası ⚽",
+     "k": "iki"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "sahne": "ruzgar",
+   "p": {
+    "mod": "hava",
+    "kart": 54
+   },
+   "metin": "Rüzgâr saniyede beş metre eserse, bu daireden her saniye yetmiş altı ton hava geçer. Yetmiş altı bin şişe su ağırlığında.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "HER SANİYE",
+     "say": 76,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": " ton hava",
+     "k": "yetmiş"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ 76.000 şişe su (1 L) 💧",
+     "k": "şişe"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "sahne": "ruzgar",
+   "p": {
+    "mod": "iki",
+    "kart": 60
+   },
+   "metin": "Şimdi rüzgâr iki katına, saniyede on metreye çıksın. Önce, her saniye iki kat hava gelir.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "76 <em>×</em> 2 ≈ 153 ton/sn",
+     "k": "iki"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "sahne": "ruzgar",
+   "p": {
+    "mod": "kare",
+    "kart": 60
+   },
+   "metin": "Üstelik her kilo havanın enerjisi hızın karesiyle büyür: dört kat. Arabada fren mesafesi de bu yüzden dört katına çıkar.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "2 <em>×</em> 2 = 4",
+     "k": "karesiyle"
+    },
+    {
+     "tip": "etiket",
+     "y": "32 → 64 km/sa: fren 6 m → 24 m 🚗",
+     "k": "Arabada"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "sahne": "ruzgar",
+   "p": {
+    "mod": "sekiz",
+    "kart": 60
+   },
+   "metin": "İkisini çarpalım: iki kat hava, çarpı dört kat enerji. Sonuç sekiz kat güç.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "2 <em>×</em> 4 = 8",
+     "k": "İkisini"
+    },
+    {
+     "tip": "etiket",
+     "y": "güç ∝ hız³",
+     "k": "sekiz"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "sahne": "ruzgar",
+   "p": {
+    "mod": "guc",
+    "kart": 58
+   },
+   "metin": "Saniyede beş metrede rüzgârın gücü yaklaşık bir megavat, beş yüz su ısıtıcısı kadar. On metrede yedi buçuk megavatı geçer.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "5 m/sn ≈ 0,95 MW ≈ 500 su ısıtıcısı",
+     "k": "bir"
+    },
+    {
+     "tip": "etiket",
+     "y": "10 m/sn ≈ 7,6 MW",
+     "k": "yedi"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "sahne": "ruzgar",
+   "p": {
+    "mod": "yari",
+    "kart": 60
+   },
+   "metin": "Tersi de geçerli: rüzgâr yarıya düşerse güç sekizde bire iner. Türbinler bu yüzden rüzgârlı yerlere kurulur.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "½ <em>×</em> ½ <em>×</em> ½ = ⅛",
+     "k": "yarıya"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "sahne": "ruzgar",
+   "p": {
+    "mod": "son",
+    "kart": 58
+   },
+   "metin": "Cevap: rüzgâr iki kat, güç sekiz kat. Senin tahminin kaç kattı? Yorumlara yaz.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "2 × rüzgâr = 8 × güç ✅",
+     "k": "rüzgâr"
+    },
+    {
+     "tip": "etiket",
+     "y": "Yorumlara yaz 👇",
+     "k": "Yorumlara"
+    }
+   ]
+  }
+ ],
+ "yayin": {
+  "baslik": "Rüzgâr 2 kat hızlı eserse türbin kaç kat güç alır? 🌬️ #shorts",
+  "aciklama": "Rüzgârın taşıdığı güç P = ½ × ρ × A × v³. Hız iki katına çıkınca her saniye rotordan iki kat hava geçer ve her kilo havanın kinetik enerjisi (½ m v²) dört kat olur: 2 × 4 = 8 kat güç. Örnek: 126 m çaplı 5 MW'lık referans türbin, süpürülen alan π × 63² ≈ 12.469 m², hava yoğunluğu 1,225 kg/m³. 5 m/sn'de saniyede ≈ 76 ton hava geçer, rüzgârın gücü ≈ 0,95 MW (≈ 500 adet 2.000 W'lık su ısıtıcısı); 10 m/sn'de ≈ 153 ton/sn ve ≈ 7,6 MW. Türbin bu gücün yalnızca bir kısmını elektriğe çevirir ve anma hızının üstünde (bu türbinde 11,4 m/sn) çıkışını sınırlar; küp kuralı, devreye girme ile anma hızı arasında geçerlidir. Fren mesafesi örneği: İngiltere Karayolu Kuralları, 20 mph (32 km/sa) ≈ 6 m, 40 mph (64 km/sa) ≈ 24 m.\n\nSenin tahminin kaç kattı? Yorumlara yaz 👇\n\nAnimasyon şematiktir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: Iowa State University, Wind Energy Manual – Wind Power ('hız iki katına çıkarsa güç sekiz katına çıkar'); Energy Education (University of Calgary) – Wind power; NREL, Jonkman ve ark. 2009, NREL/TP-500-38060 (126 m rotor, 5 MW, anma hızı 11,4 m/s); ICAO Standart Atmosfer (deniz seviyesi ρ = 1,225 kg/m³); UK Highway Code, Kural 126 (duruş mesafeleri); FIFA/IFAB Oyun Kuralları (105 × 68 m saha).\n\n#kozmoslab #enerji #rüzgar #rüzgarenerjisi #fizik #mühendislik #merak #shorts",
+  "etiketler": [
+   "rüzgar türbini",
+   "rüzgar enerjisi",
+   "yenilenebilir enerji",
+   "fizik",
+   "mühendislik",
+   "enerji",
+   "merak lab",
+   "kozmos lab",
+   "shorts"
+  ]
+ },
+ "kaynaklar": [
+  "Iowa State University, Wind Energy Manual – Wind Power: güç hava yoğunluğu, kanat uzunluğunun karesi ve rüzgâr hızının küpüyle orantılı; 'if the wind velocity were to double, the power generated would be multiplied by eight'",
+  "Energy Education (University of Calgary), Wind power: 'if wind speed doubles, the power output will increase 8 times'; ilişki devreye girme ile anma hızı arasında geçerli",
+  "Jonkman ve ark. (2009) NREL/TP-500-38060 'Definition of a 5-MW Reference Wind Turbine': rotor çapı 126 m, anma gücü 5 MW, anma rüzgâr hızı 11,4 m/s (#04 ile aynı türbin)",
+  "ICAO Standart Atmosfer: deniz seviyesinde hava yoğunluğu 1,225 kg/m³; rüzgâr gücü P = ½ ρ A v³ (kinetik enerji akısı)",
+  "UK Highway Code, Kural 126: fren mesafesi 20 mph'de 6 m, 40 mph'de 24 m; FIFA/IFAB: saha 105 × 68 m = 7.140 m²",
+  "Hesap: A = π × 63² = 12.469 m² (12.469 / 7.140 = 1,75 saha); 5 m/s: 1,225 × 12.469 × 5 = 76.372 kg/s; P = ½ × 76.372 × 25 = 954,6 kW (÷ 2.000 W ≈ 477 su ısıtıcısı); 10 m/s: 152.745 kg/s, P = 7.637 kW; 1 L su ≈ 1 kg"
+ ]
+}

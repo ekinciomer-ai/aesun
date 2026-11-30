@@ -1,0 +1,219 @@
+{
+ "kod": "KZ_MRK_33_VOYAGER",
+ "no": "MERAK #33",
+ "tema": "acik",
+ "ses": "charon",
+ "ses_modu": "uzay",
+ "soru": {
+  "ust": "MERAK LAB",
+  "t": "VOYAGER 1<br><i>NE KADAR UZAKTA?</i>"
+ },
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "voyager",
+   "p": {
+    "mod": "soru"
+   },
+   "metin": "On sekiz Kasım'da Voyager Bir sondası bir rekor kırdı: ona yolladığımız mesaj artık tam bir günde varıyor. Sence ne kadar uzakta? Tahminini aklında tut.",
+   "ekran": []
+  },
+  {
+   "id": "s02",
+   "sahne": "voyager",
+   "p": {
+    "mod": "yil",
+    "kart": 60
+   },
+   "metin": "Bin dokuz yüz yetmiş yedide fırlatıldı. Kırk dokuz yıldır hiç durmadan bizden uzaklaşıyor.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "1977 → 2026 🚀",
+     "k": "Bin"
+    },
+    {
+     "tip": "etiket",
+     "y": "49 yıldır yolda",
+     "k": "Kırk"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "sahne": "voyager",
+   "p": {
+    "mod": "isik",
+    "kart": 52
+   },
+   "metin": "Işık saniyede yaklaşık üç yüz bin kilometre gider. Bir saniyede Dünya'nın çevresini yedi buçuk kez dolanır.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "IŞIK HIZI",
+     "say": 299792,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": " km/sn",
+     "k": "üç"
+    },
+    {
+     "tip": "etiket",
+     "y": "1 saniyede ≈ 7,5 tur 🌍",
+     "k": "yedi"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "sahne": "voyager",
+   "p": {
+    "mod": "gun",
+    "kart": 60
+   },
+   "metin": "Bir günde ise seksen altı bin dört yüz saniye var.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "24 <em>×</em> 60 <em>×</em> 60 = 86.400 sn",
+     "k": "seksen"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "sahne": "voyager",
+   "p": {
+    "mod": "mesafe",
+    "kart": 52
+   },
+   "metin": "Çarpalım: yaklaşık yirmi beş virgül dokuz milyar kilometre. Buna bir ışık günü denir.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "299.792 <em>×</em> 86.400",
+     "k": "Çarpalım"
+    },
+    {
+     "tip": "sayi",
+     "ust": "BİR IŞIK GÜNÜ",
+     "say": 25.9,
+     "dec": 1,
+     "on": "≈ ",
+     "ek": " milyar km",
+     "k": "yirmi"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "sahne": "voyager",
+   "p": {
+    "mod": "gunes",
+    "kart": 60
+   },
+   "metin": "Bu, Güneş ile Dünya arasının yüz yetmiş üç katı. Güneş'in ışığı bize sekiz dakikada gelir, Voyager'a ise bir günde.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "25,9 milyar <em>÷</em> 150 milyon ≈ 173",
+     "k": "yüz"
+    },
+    {
+     "tip": "etiket",
+     "y": "☀️ 8 dk · 🛰️ 1 gün",
+     "k": "sekiz"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "sahne": "voyager",
+   "p": {
+    "mod": "hiz",
+    "kart": 52
+   },
+   "metin": "Voyager saatte yaklaşık altmış bir bin kilometreyle gidiyor. İstanbul'dan Ankara'ya yarım dakikada varırdı.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "VOYAGER 1 HIZI",
+     "say": 61155,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": " km/sa",
+     "k": "altmış"
+    },
+    {
+     "tip": "etiket",
+     "y": "İstanbul–Ankara ≈ 26 sn",
+     "k": "İstanbul"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "sahne": "voyager",
+   "p": {
+    "mod": "komut",
+    "kart": 60
+   },
+   "metin": "Ona bir komut yollayıp cevabını almak iki gün sürüyor: bir gün gidiş, bir gün dönüş.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "📨 cevap 2 gün sonra",
+     "k": "iki"
+    },
+    {
+     "tip": "formul",
+     "y": "24 sa <em>+</em> 24 sa = 48 sa",
+     "k": "gidiş"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "sahne": "voyager",
+   "p": {
+    "mod": "son",
+    "kart": 58
+   },
+   "metin": "Cevap: yaklaşık yirmi beş virgül dokuz milyar kilometre, tam bir ışık günü. Sen ne tahmin etmiştin? Yorumlara yaz.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "1 ışık günü ≈ 25,9 milyar km ✅",
+     "k": "yirmi"
+    },
+    {
+     "tip": "etiket",
+     "y": "Yorumlara yaz 👇",
+     "k": "Yorumlara"
+    }
+   ]
+  }
+ ],
+ "yayin": {
+  "baslik": "Voyager 1 ne kadar uzakta? Mesaj tam 1 günde gidiyor 🛰️ #shorts",
+  "aciklama": "18 Kasım 2026'da NASA'nın Voyager 1 sondası Dünya'dan bir ışık günü uzaklığa ulaştı: oraya yollanan bir komut yaklaşık 24 saatte varıyor, cevabı da 24 saatte dönüyor. Işık saniyede ≈ 299.792 km gider; bir günde 86.400 saniye var: 299.792 × 86.400 ≈ 25,9 milyar km. Bu, Güneş–Dünya uzaklığının (≈ 150 milyon km) ≈ 173 katı. Voyager 1 5 Eylül 1977'de fırlatıldı; saatte ≈ 61.000 km hızla yol alıyor (İstanbul–Ankara ≈ 450 km'yi ≈ 26 saniyede geçerdi).\n\nSen ne tahmin etmiştin? Yorumlara yaz 👇\n\nAnimasyon şematiktir, ölçeksizdir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: NASA Scientific Visualization Studio, 'How Far Away Is Voyager 1? One Light-Day, Explained' (svs.gsfc.nasa.gov/15120); NASA JPL haber bülteni (Kasım 2026): 18 Kasım'da ≈ 25,89 milyar km, ≈ 61.155 km/sa, toplam 48 saat iletişim gecikmesi; EarthSky (18.11.2026): 1 ışık günü ≈ 25,9 milyar km ≈ 173,14 AU, fırlatma 5 Eylül 1977; BIPM SI: ışık hızı 299.792,458 km/s; IAU: 1 AU = 149.597.870,7 km.\n\n#kozmoslab #uzay #voyager #nasa #astronomi #ışıkhızı #merak #shorts",
+  "etiketler": [
+   "voyager 1",
+   "ışık günü",
+   "nasa",
+   "uzay",
+   "ışık hızı",
+   "astronomi",
+   "merak lab",
+   "kozmos lab",
+   "shorts"
+  ]
+ },
+ "kaynaklar": [
+  "NASA SVS, 'How Far Away Is Voyager 1? One Light-Day, Explained' (svs.gsfc.nasa.gov/15120, 12.11.2026): 18 Kasım 2026'da bir ışık günü; komut 24 saatte gider, cevap 24 saatte döner; 2012'de yıldızlararası uzaya geçti",
+  "NASA JPL bülteni (ScienceDaily, 3.11.2026): 18 Kasım'da 16,09 milyar mil (25,89 milyar km); ≈ 38.000 mph (61.155 km/sa); toplam 48 saat iletişim gecikmesi",
+  "EarthSky (18.11.2026): 1 ışık günü ≈ 25,9 milyar km ≈ 173,14 AU; 18 Kasım 10:16 UTC'de ulaştı; fırlatma 5 Eylül 1977",
+  "BIPM SI Broşürü: c = 299.792.458 m/s; IAU 2012: 1 AU = 149.597.870,7 km; Dünya ekvator çevresi ≈ 40.075 km (NASA Earth Fact Sheet)",
+  "Hesap: 299.792,458 × 86.400 = 25,90 milyar km; 25,90e9 / 149,6e6 = 173; 299.792 / 40.075 = 7,48 tur; İstanbul–Ankara ≈ 450 km (KGM): 450 / 61.155 × 3.600 ≈ 26,5 sn; Güneş ışığı 149,6e6 / 299.792 ≈ 499 sn ≈ 8 dk 19 sn"
+ ]
+}

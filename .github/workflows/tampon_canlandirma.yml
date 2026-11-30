@@ -35,7 +35,8 @@ jobs:
           mkdir -p /tmp/cikti/liveportrait
           for src in /tmp/cikti/gorsel/haydar_portre.* /tmp/cikti/gorsel/h_haydar_sofor.*; do for d in d0.mp4 d6.pkl; do
             [ -f assets/examples/driving/$d ] || continue
-            timeout 1500 python inference.py -s "$src" -d assets/examples/driving/$d -o /tmp/cikti/liveportrait --flag-force-cpu 2>&1 | tail -20 || true
+            timeout 1500 python inference.py -s "$src" -d assets/examples/driving/$d -o /tmp/cikti/liveportrait --flag-force-cpu 2>&1 | grep -v -E '━|warmup|warn' | tail -60 || true
+            ls -la /tmp/cikti/liveportrait animations 2>/dev/null; cp -f animations/*.mp4 /tmp/cikti/liveportrait/ 2>/dev/null || true
           done; done
           ls -la /tmp/cikti/liveportrait || true
           echo "NOT: LivePortrait bitti: $(ls /tmp/cikti/liveportrait 2>/dev/null | wc -l) dosya"

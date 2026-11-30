@@ -100,3 +100,11 @@ Her parti: 3 konu kartı + 3 TTS metni + 3 önizleme isteği tek commit. Ömer �
 - [x] NY_HF_09_GOZ · Görsel hafıza "Gözün ne kadar keskin?": Giresun, Malatya, Aydın (+Tekirdağ, Kahramanmaraş) — yeşil/turuncu/mor soruldu; bilgiler AB tescilli lezzetler (fındık, kayısı, incir)
 - Not: "İki denize kıyısı olan iller" (Tekirdağ/Muğla kaynaklarda çelişkili) ve Isparta gül yağı AB tescili (net değil) kullanılmadı.
 - Not: Süreler 59/58/60 sn (Gemini Charon/Puck); havuza teslim, plan 04-06.01 13:00 (onay bekliyor).
+
+## Parti 17 — Karışık formatlar (2026-11-30)
+- [x] NY_YM_09_PEYNIR · Bu peynir hangi ilin: Van otlu peyniri (Van), Erzincan tulum (Erzincan, AB 2025), Ezine (Çanakkale, AB'den tescil alan ilk Türk peyniri, 2023) — kanca: "Biri Avrupa'dan tescil alan ilk Türk peyniri"
+- [x] NY_SQ_09_KANYON · Bilgi şıklı soru "Bu kanyon hangi ilde?": Köprülü (Antalya), Valla (Kastamonu), Ulubey (Uşak, cam teras 2015) — kanca: "Birinin tepesinde cam teras"
+- [x] NY_BL_09_ILK · Türkiye'nin 3 ilki: Tünel 1875 (İstanbul, Londra'dan sonra en eski yeraltı hattı), Tarsus HES 1902 (Mersin), Yozgat Çamlığı 1958 (ilk milli park) — kanca: "İlk milli park hangi ilde?"
+- Not: Kars gravyeri fotoğrafında ambalajda "Kars" yazdığı için (cevabı veriyor) Van otlu peyniriyle değiştirildi. Ezine olgunlaşma süresi (1 yıl / en az 8 ay), Ulubey cam teras yüksekliği (131/150 m), Valla derinliği ve Tünel uzunluğu (573/554,8 m) çelişkili, kullanılmadı.
+- Not: Motora `bilgi` → `"yil": 1` eklendi (yıl 1.875 yerine 1875). BL_09 ilk okumada Gemini kapanışı atladı (sınır 5), kapanış metni değiştirilip yeniden okutuldu. YM_09 ilk sürüm 76 sn çıktı; metin kısaltılıp yeniden okutuldu → 59 sn (havuzdaki sürüm değiştirildi).
+- Not: Süreler 59/59/53 sn; havuza teslim, plan 07-09.01 13:00 (onay bekliyor).

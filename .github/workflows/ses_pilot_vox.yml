@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       proje: { description: "video/<proje>", required: true, default: "toprak-pilot" }
+      klasor: { description: "iş klasörü (video/<proje>/<klasor>)", required: false, default: "ses_isleri" }
 permissions:
   contents: read
 jobs:
@@ -13,9 +14,9 @@ jobs:
     outputs: { isler: "${{ steps.l.outputs.isler }}" }
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: "video/${{ inputs.proje }}/ses_isleri" }
+        with: { sparse-checkout: "video/${{ inputs.proje }}/${{ inputs.klasor }}" }
       - id: l
-        run: echo "isler=$(ls video/${{ inputs.proje }}/ses_isleri/*.json | xargs -n1 basename | python3 -c 'import sys,json;print(json.dumps([l.strip() for l in sys.stdin]))')" >> $GITHUB_OUTPUT
+        run: echo "isler=$(ls video/${{ inputs.proje }}/${{ inputs.klasor }}/*.json | xargs -n1 basename | python3 -c 'import sys,json;print(json.dumps([l.strip() for l in sys.stdin]))')" >> $GITHUB_OUTPUT
   uret:
     needs: liste
     runs-on: ubuntu-24.04
@@ -27,7 +28,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
-            video/${{ inputs.proje }}/ses_isleri
+            video/${{ inputs.proje }}/${{ inputs.klasor }}
             sunucu/ses_atolyesi
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
@@ -44,7 +45,7 @@ jobs:
           export OMP_NUM_THREADS=$(nproc)
           G=/tmp/gir; mkdir -p $G/kuyruk $G/referans /tmp/tek
           cp sunucu/ses_atolyesi/tohum/kutuphane.json $G/; cp sunucu/ses_atolyesi/tohum/*.mp3 sunucu/ses_atolyesi/tohum/*.wav $G/referans/ 2>/dev/null || true
-          cp "video/${{ inputs.proje }}/ses_isleri/${{ matrix.is }}" /tmp/tek/
+          cp "video/${{ inputs.proje }}/${{ inputs.klasor }}/${{ matrix.is }}" /tmp/tek/
           python3 sunucu/ses_atolyesi/depo_isi.py /tmp/tek $G/kuyruk
           python sunucu/ses_atolyesi/isci.py $G /tmp/cik 2>&1 | grep -E '^NOT:|Error|error' | grep -v -i warning
           ls -la /tmp/cik/cikti

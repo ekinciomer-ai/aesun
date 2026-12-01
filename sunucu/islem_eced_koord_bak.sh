@@ -2,7 +2,7 @@
 # EÇED PTD koordinat çıkarıcı (yalnız okur): Drive'daki PTD PDF'lerini sırayla indirir, proje alanı
 # köşe koordinatlarını çıkarır, PDF'i hemen siler. Sonuç /opt/aesun/eced/koord.json; günlüğe sıkıştırılmış verilir.
 set -u
-D=/opt/aesun/eced; C=/opt/aesun/drive/rclone.conf
+D=/opt/aesun/eced; C=/opt/aesun/drive/rclone_oku.conf
 mkdir -p $D/tmp
 [ -f $C ] || { echo "NOT: HATA rclone ayarı yok"; exit 1; }
 command -v pdftotext >/dev/null || { DEBIAN_FRONTEND=noninteractive apt-get install -y -qq poppler-utils >/dev/null 2>&1; }

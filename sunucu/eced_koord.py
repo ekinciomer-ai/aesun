@@ -4,7 +4,7 @@ Durum: <D>/koord.json (işlenen dosya adı -> sonuç). Yalnız yeni dosyaları i
 import json, os, subprocess, sys, time, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from eced_koord_cikar import isle
-D = sys.argv[1]; C = '/opt/aesun/drive/rclone.conf'; KL = 'gdrive:'; KOK = '1KTwZCXwoPmq_4TYjcJwYdZiQf2iFAzKk'
+D = sys.argv[1]; C = '/opt/aesun/drive/rclone_oku.conf'; KL = 'gdrive:'; KOK = '1KTwZCXwoPmq_4TYjcJwYdZiQf2iFAzKk'
 SURE = int(os.environ.get('SURE', '2400')); bas = time.time()
 kp = os.path.join(D, 'koord.json')
 koord = json.load(open(kp)) if os.path.exists(kp) else {}

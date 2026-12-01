@@ -76,6 +76,38 @@ tr.acilmis .ok{display:inline-block;transform:rotate(90deg)}
 tr.acik table.tb{font-size:13px}
 table.tb thead th[aria-sort=ascending]::after{content:" ▲";font-size:10px}
 table.tb thead th[aria-sort=descending]::after{content:" ▼";font-size:10px}
+.abm{display:flex;flex-direction:column;gap:14px}
+.abm .ust{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.abm select{font:inherit;padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff}
+.abm .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.abm .kk{border-radius:10px;padding:12px 14px;border:1px solid}.abm .kk .e{font-size:13px;margin-bottom:4px}.abm .kk .v{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}.abm .kk .a{font-size:11px;color:#5E6369;margin-top:2px}
+.abm .ku{background:#eff6ff;border-color:#bfdbfe;color:#185fa5}.abm .kt{background:#fef2f2;border-color:#fecaca;color:#dc2626}.abm .km{background:#faf5ff;border-color:#e9d5ff;color:#7c3aed}.abm .ks{background:#fff7ed;border-color:#fed7aa;color:#ea580c}.abm .kb{background:#f0fdf4;border-color:#bbf7d0;color:#16a34a}
+.abm .lim{background:#fff;border:1px solid #DDE1E6;border-radius:12px;padding:16px 20px}
+.abm .bar{height:14px;background:#fef3c7;border-radius:7px;overflow:hidden}.abm .bar i{display:block;height:100%;background:linear-gradient(90deg,#16a34a,#22c55e);border-radius:7px}
+.abm .tk{background:#fff;border:1px solid #DDE1E6;border-radius:12px;overflow:hidden}
+.abm .tbas{padding:12px 18px;border-bottom:1px solid #DDE1E6;background:#f8fafc;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.abm .kutu{overflow:auto;max-height:75vh}
+.abm table{border-collapse:collapse;width:100%;font-size:12px;font-variant-numeric:tabular-nums}
+.abm th{position:sticky;top:0;z-index:3;background:#f8fafc;font-weight:600;padding:9px 10px;text-align:right;white-space:nowrap}
+.abm tr.ik th{top:36px}.abm th.ort{text-align:center}
+.abm td{padding:7px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid #f1f5f9}
+.abm td.ad,.abm th.ad{text-align:left;position:sticky;left:0;z-index:2;background:inherit;min-width:160px}.abm th.ad{z-index:4;background:#f8fafc}
+.abm .cu{color:#185fa5}.abm .ct{color:#dc2626}.abm .cm{color:#7c3aed}.abm .cs{color:#ea580c}.abm .cb{color:#16a34a}.abm .cy{color:#64748b}
+.abm .gu{background:#eff6ff}.abm .gt{background:#fef2f2}.abm .gm{background:#faf5ff}.abm .gs{background:#fff7ed}
+.abm .K{font-weight:700}.abm .gu.K{background:#dbeafe}.abm .gt.K{background:#fee2e2}.abm .gm.K{background:#ede9fe}.abm .gs.K{background:#fed7aa}
+.abm .sl{border-left:2px solid #cbd5e1}.abm .yl{border-left:2px dashed #94a3b8}
+.abm tr.ay{background:#f8fafc;font-size:13px;font-weight:600;cursor:pointer}.abm tr.ay td.ad{background:#f8fafc}
+.abm tr.ay.acik td{background:#475569!important;color:#fff!important}
+.abm tr.gun{background:#fff;cursor:pointer}.abm tr.gun td.ad{background:#fff}
+.abm tr.gun.acik td{background:#64748b!important;color:#fff!important;font-weight:600}
+.abm tr.saat,.abm tr.saat td.ad{background:#f0f9ff;color:#475569}
+.abm tr.ay:not(.acik):hover td,.abm tr.gun:not(.acik):hover td{background:#e2e8f0}
+.abm tr.topl td{background:#1E2125!important;color:#fff!important;font-weight:700}
+.abm .ok{display:inline-block;width:16px;color:#94a3b8}.abm .bos{opacity:.35}.abm .sol2{opacity:.6;font-weight:400}
+.abm .eks{display:inline-block;margin-left:6px;padding:0 6px;border-radius:9px;background:#fffbeb;color:#b45309;border:1px solid #fcd34d;font-size:10px;font-weight:600}
+.abm .eks.bugun{background:#e0f2fe;color:#0369a1;border-color:#bae6fd}
+.abm .not{background:#eff6ff;border-left:3px solid #185fa5;border-radius:6px;padding:10px 14px;font-size:13px;color:#1e40af}
+.abm .not.sari{background:#fffbeb;border-color:#f59e0b;color:#92400e}
 </style>
 </head>
 <body>
@@ -411,6 +443,105 @@ function aySonuc(osos, ay) {
   }
   t.sebeke = t.tuketim - t.mahsup;
   return t;
+}
+// ===== Sayaçlar ve mahsup › Abone mahsuplaşma: eski ofis panelindeki "2026 Mahsuplaşma Tablosu" (Ay → Gün → Saat)
+// Dizi düzeni: 0 uT1 1 uT2 2 tT1 3 tT2 4 tA3 5 mT1 6 mT2 7 mA3 8 sT1 9 sT2 10 sA3 11 bedelli 12 YD üretim 13 YD tüketim 14 n (gün: eksiksiz saat)
+const ABM = { detay: false, ay: null, gun: null, donem: 'hepsi' };
+function abmVeri(osos) {
+  const yil = bugunTR().slice(0, 4), ydK = OZK('YD');
+  const gunSet = new Set();
+  for (const k of ['tekyildiz_1', 'tekyildiz_2', 'aksaray_3']) for (const g of Object.keys((osos[k] || {}).veri || {})) if (g.startsWith(yil)) gunSet.add(g);
+  const V = {};
+  for (const g of [...gunSet].sort()) {
+    const ay = g.slice(0, 7), saatlik = ay >= '2026-05';
+    const A = V[ay] || (V[ay] = { d: new Array(14).fill(0), g: {}, mod: saatlik ? 'saatlik' : 'aylik' });
+    const gd = new Array(15).fill(0), h = {};
+    const yd = ((osos[ydK] || {}).veri || {})[g] || {};
+    for (let i = 0; i < 24; i++) {
+      const s = String(i).padStart(2, '0'), v = saatVeri(osos, g, s);
+      const y = yd[s] || {}, ydU = Math.max(0, +y.veris || 0), ydT = Math.max(0, +y.cekis || 0);
+      if (!v.var && !yd[s]) continue;
+      const x = [v.u.T1, v.u.T2, v.t.T1, v.t.T2, v.t.A3, 0, 0, 0, 0, 0, 0, 0, ydU, ydT];
+      if (saatlik) { const hv = havuz(v.u, v.t); x[5] = hv.mahsup.T1; x[6] = hv.mahsup.T2; x[7] = hv.mahsup.A3; x[8] = hv.sonra.T1; x[9] = hv.sonra.T2; x[10] = hv.sonra.A3; x[11] = hv.bedelli; }
+      h[s] = x; x.forEach((z, j) => { gd[j] += z; });
+    }
+    gd[14] = Math.min(...['tekyildiz_1', 'tekyildiz_2', 'aksaray_3'].map(k => Object.keys((((osos[k] || {}).veri || {})[g]) || {}).length));
+    A.g[g] = { d: gd, h };
+    for (let j = 0; j < 14; j++) A.d[j] += gd[j];
+  }
+  // Ocak–Nisan: aylık mahsup (A3 elle girilen değer önce, sonra T2, T1; yoksa büyük tüketiciden başlayarak)
+  for (const [ay, A] of Object.entries(V)) {
+    if (A.mod !== 'aylik') continue;
+    const d = A.d, t = { T1: d[2], T2: d[3], A3: d[4] }, ab = { T1: 0, T2: 0, A3: 0 };
+    let kal = d[0] + d[1];
+    if (MAN_A3[ay] !== undefined) {
+      ab.A3 = Math.min(MAN_A3[ay], t.A3); kal -= ab.A3;
+      for (const k of ['T2', 'T1']) if (kal > 0 && t[k] > 0) { ab[k] = Math.min(kal, t[k]); kal -= ab[k]; }
+    } else for (const k of ['T1', 'T2', 'A3'].sort((a, b) => t[b] - t[a])) { const m = Math.min(Math.max(kal, 0), t[k]); ab[k] = m; kal -= m; }
+    d[5] = ab.T1; d[6] = ab.T2; d[7] = ab.A3; d[8] = t.T1 - ab.T1; d[9] = t.T2 - ab.T2; d[10] = t.A3 - ab.A3; d[11] = Math.max(0, kal);
+  }
+  return V;
+}
+function abmEksik(V, ay, bugun) {
+  const L = [];
+  for (const [g, x] of Object.entries(V[ay].g)) if (x.d[14] < 24 && g < bugun) L.push(g);
+  const [y, m] = ay.split('-').map(Number), gs = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  for (let i = 1; i <= gs; i++) { const g = ay + '-' + String(i).padStart(2, '0'); if (g >= bugun) break; if (!V[ay].g[g]) L.push(g); }
+  return L.sort();
+}
+function abmHtml(osos) {
+  const V = abmVeri(osos), bugun = bugunTR(), det = ABM.detay;
+  const f = v => Math.round(v).toLocaleString('tr-TR');
+  const c = (v, cls, b) => '<td class="' + cls + (b ? ' ' + b : '') + '">' + (Math.round(v) ? f(v) : '<span class="bos">—</span>') + '</td>';
+  const T = d => ({ u: d[0] + d[1], t: d[2] + d[3] + d[4], m: d[5] + d[6] + d[7], s: d[8] + d[9] + d[10] });
+  const hc = d => {
+    const t = T(d); let s = '';
+    if (det) s += c(d[0], 'cu gu', 'sl') + c(d[1], 'cu gu') + c(t.u, 'cu gu K') + c(d[2], 'ct gt', 'sl') + c(d[3], 'ct gt') + c(d[4], 'ct gt') + c(t.t, 'ct gt K')
+      + c(d[5], 'cm gm', 'sl') + c(d[6], 'cm gm') + c(d[7], 'cm gm') + c(t.m, 'cm gm K') + c(d[8], 'cs gs', 'sl') + c(d[9], 'cs gs') + c(d[10], 'cs gs') + c(t.s, 'cs gs K');
+    else s += c(t.u, 'cu', 'sl') + c(t.t, 'ct', 'sl') + c(t.m, 'cm', 'sl') + c(t.s, 'cs', 'sl');
+    return s + c(d[11], 'cb', 'sl') + c(d[12], 'cy', 'yl') + c(d[13], 'cy');
+  };
+  const a = (x, cls, b) => '<th class="' + cls + (b ? ' ' + b : '') + '">' + x + '</th>';
+  const th = det
+    ? '<tr><th class="ad" rowspan="2">Ay / Tarih / Saat</th><th colspan="3" class="sl cu ort gu K">ÜRETİM (kWh)</th><th colspan="4" class="sl ct ort gt K">TÜKETİM (kWh)</th><th colspan="4" class="sl cm ort gm K">MAHSUP (kWh)</th><th colspan="4" class="sl cs ort gs K">MAHSUP SONRASI (kWh)</th><th rowspan="2" class="sl cb">Bedelli<br><small>(kWh)</small></th><th colspan="2" class="yl cy ort">YD (izleme)</th></tr><tr class="ik">'
+      + a('T1', 'cu', 'sl') + a('T2', 'cu') + a('TPL', 'cu') + a('T1', 'ct', 'sl') + a('T2', 'ct') + a('A3 · Cömertler', 'ct') + a('TPL', 'ct') + a('T1', 'cm', 'sl') + a('T2', 'cm') + a('A3 · Cömertler', 'cm') + a('TPL', 'cm') + a('T1', 'cs', 'sl') + a('T2', 'cs') + a('A3 · Cömertler', 'cs') + a('TPL', 'cs') + a('Üretim', 'cy', 'yl') + a('Tüketim', 'cy') + '</tr>'
+    : '<tr><th class="ad">Ay / Tarih / Saat</th><th class="sl cu">Üretim <small>(kWh)</small></th><th class="sl ct">Tüketim <small>(kWh)</small></th><th class="sl cm">Mahsup <small>(kWh)</small></th><th class="sl cs">Mahsup sonrası <small>(kWh)</small></th><th class="sl cb">Bedelli <small>(kWh)</small></th><th class="yl cy">YD üretim <small>(izleme)</small></th><th class="cy">YD tüketim <small>(izleme)</small></th></tr>';
+  const tumAy = Object.keys(V).sort().reverse();
+  const aylar = tumAy.filter(x => ABM.donem === 'hepsi' || x === ABM.donem);
+  const top = new Array(14).fill(0); let tb = '', eksL = [];
+  for (const ay of aylar) {
+    const A = V[ay], acik = ABM.ay === ay, ek = abmEksik(V, ay, bugun);
+    A.d.forEach((v, i) => { top[i] += v; });
+    if (ek.length) eksL.push(AYLAR[+ay.slice(5) - 1] + ': ' + ek.map(g => +g.slice(8)).join(', '));
+    tb += '<tr class="ay' + (acik ? ' acik' : '') + '" onclick="ABM.ay=ABM.ay===\'' + ay + '\'?null:\'' + ay + '\';ABM.gun=null;cizSayac()"><td class="ad"><span class="ok">' + (acik ? '▼' : '▶') + '</span>' + AYLAR[+ay.slice(5) - 1] + ' ' + ay.slice(0, 4)
+      + (A.mod === 'aylik' ? ' <small class="sol2">aylık</small>' : '') + (ek.length ? ' <span class="eks" title="Eksik günler: ' + ek.map(g => +g.slice(8)).join(', ') + '">⚠ ' + ek.length + ' gün eksik</span>' : '') + '</td>' + hc(A.d) + '</tr>';
+    if (!acik) continue;
+    for (const g of Object.keys(A.g).sort().reverse()) {
+      const G = A.g[g], ga = ABM.gun === g, dt = new Date(g + 'T12:00:00Z');
+      const roz = g === bugun ? '<span class="eks bugun">bugün · sürüyor</span>' : (G.d[14] < 24 ? '<span class="eks" title="T1/T2/A3 sayaçlarından en az birinde eksik saat">⚠ ' + G.d[14] + '/24</span>' : '');
+      tb += '<tr class="gun' + (ga ? ' acik' : '') + '" onclick="ABM.gun=ABM.gun===\'' + g + '\'?null:\'' + g + '\';cizSayac()"><td class="ad" style="padding-left:30px"><span class="ok">' + (ga ? '▼' : '▶') + '</span>' + g.slice(8) + ' ' + AYK[+g.slice(5, 7) - 1] + ' ' + ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'][dt.getUTCDay()] + ' ' + roz + '</td>' + hc(G.d) + '</tr>';
+      if (ga) for (const h of Object.keys(G.h).sort()) tb += '<tr class="saat"><td class="ad" style="padding-left:58px">' + h + ':00</td>' + hc(G.h[h]) + '</tr>';
+    }
+  }
+  if (aylar.length > 1) tb += '<tr class="topl"><td class="ad">Toplam</td>' + hc(top) + '</tr>';
+  let yb = 0; for (const x in V) yb += V[x].d[11];
+  const p = Math.min(100, yb / LIMIT_2026 * 100), t = T(top);
+  const kart = (ad, v, alt, cls) => '<div class="kk ' + cls + '"><div class="e">' + ad + '</div><div class="v">' + f(v) + '</div><div class="a">' + alt + '</div></div>';
+  const yilAd = (tumAy[0] || bugun).slice(0, 4);
+  return '<div class="abm">'
+    + '<div class="ust"><div><h2 style="margin:0">' + yilAd + ' mahsuplaşma tablosu</h2><div class="k">EPDK 14531 · Ocak–Nisan aylık, Mayıs\'tan itibaren saatlik mahsuplaşma · eski ofis panelinin düzeni</div></div>'
+    + '<label class="k" style="display:flex;align-items:center;gap:8px">Dönem <select onchange="ABM.donem=this.value;ABM.ay=this.value===\'hepsi\'?null:this.value;ABM.gun=null;cizSayac()"><option value="hepsi">' + yilAd + ' tümü</option>'
+    + tumAy.map(x => '<option value="' + x + '"' + (ABM.donem === x ? ' selected' : '') + '>' + AYLAR[+x.slice(5) - 1] + ' ' + x.slice(0, 4) + '</option>').join('') + '</select></label></div>'
+    + '<div class="kpi">' + kart('Toplam üretim', t.u, 'kWh · T1 + T2 veriş', 'ku') + kart('Toplam tüketim', t.t, 'kWh · T1 + T2 + A3 (Cömertler) çekiş', 'kt') + kart('Toplam mahsuplaşma', t.m, 'kWh', 'km')
+    + kart('Mahsup sonrası tüketim', t.s, 'kWh · faturalanacak', 'ks') + kart('Toplam bedelli satış', top[11], 'kWh', 'kb') + '</div>'
+    + '<div class="lim"><div class="ust" style="margin:0 0 10px"><div><div style="font-size:13px;color:#5E6369">' + yilAd + ' bedelli satış limiti</div><div class="k">2025 dahil toplam tüketim × 2 = ' + f(LIMIT_2026) + ' kWh</div></div>'
+    + '<div style="text-align:right"><div style="font-size:16px;font-weight:600"><span class="cb">' + f(yb) + '</span> <span style="color:#94a3b8">/</span> ' + f(LIMIT_2026) + '</div><div class="k">kWh · %' + p.toLocaleString('tr-TR', { maximumFractionDigits: 1 }) + '</div></div></div>'
+    + '<div class="bar"><i style="width:' + p.toFixed(2) + '%"></i></div></div>'
+    + (eksL.length ? '<div class="not sari"><b>⚠ Sayaç verisi eksik günler</b> · ' + eksL.join(' · ') + '. Bu günlerin mahsubu eksik veriyle hesaplandı; OSOS toplayıcısı eksikleri her gün ve her ay başında otomatik yeniden çekiyor.</div>' : '')
+    + '<div class="tk"><div class="tbas"><span><b>Aylık → günlük → saatlik mahsuplaşma</b> <span class="k">T1 Tekyıldız 1 · T2 Tekyıldız 2 · A3 Cömertler</span></span><button class="btn" type="button" onclick="ABM.detay=!ABM.detay;cizSayac()">' + (det ? 'Abone detayını gizle' : 'Abone detayı (T1/T2/A3 Cömertler) göster') + '</button></div>'
+    + '<div class="kutu"><table><thead>' + th + '</thead><tbody>' + tb + '</tbody></table></div></div>'
+    + '<div class="not"><b>Mahsuplaşma kuralı:</b> Üretim &gt; tüketim → mahsup = tüketim, bedelli = üretim − tüketim. Üretim ≤ tüketim → mahsup = üretim, bedelli = 0. Saatlik dönemde (Mayıs+) her saat ayrı hesaplanır: üretimi büyük olan santralden başlanır, her üreticiden sırayla T2 → A3 (Cömertler) → T1 tüketimi karşılanır, artan bedelli satılır. Ocak–Nisan aylık hesaptır (A3 Cömertler için elle girilen değerler); bu aylarda gün ve saat satırlarında mahsup gösterilmez. YD yalnız izlenir, mahsuplaşmaya dahil değildir.</div>'
+    + '</div>';
 }
 function sonOsosSaati(osos) {
   let enSon = null;
@@ -877,7 +1008,7 @@ function cizSayac() {
     + '<label class="k" style="display:flex;align-items:center;gap:8px">Gün <input type="date" value="' + secGun + '" min="' + tumGunler[0] + '" max="' + sonG + '" onchange="if(this.value){secGun=this.value;cizSayac()}"></label>'
     + '<button class="btn" type="button"' + (ix >= tumGunler.length - 1 ? ' disabled' : '') + ' onclick="secGun=\'' + (tumGunler[ix + 1] || '') + '\';cizSayac()">Sonraki gün</button>'
     + '<button class="btn koyu" type="button" onclick="MF.yuklendi=false;yukle(true)">Yenile</button>';
-  const sekmeHtml = '<div class="sekmeler" role="tablist">' + [['sayac', 'Sayaçlar'], ['mahsup', 'Mahsup']].concat(PARA ? [['fatura', 'Fatura']] : []).map(([k, ad]) => '<button role="tab" type="button" aria-selected="' + (sekme === k) + '" onclick="sekme=\'' + k + '\';cizSayac()">' + ad + '</button>').join('') + '</div>';
+  const sekmeHtml = '<div class="sekmeler" role="tablist">' + [['sayac', 'Sayaçlar'], ['mahsup', 'Mahsup'], ['abone', 'Abone mahsuplaşma']].concat(PARA ? [['fatura', 'Fatura']] : []).map(([k, ad]) => '<button role="tab" type="button" aria-selected="' + (sekme === k) + '" onclick="sekme=\'' + k + '\';cizSayac()">' + ad + '</button>').join('') + '</div>';
   let govde = '';
   if (sekme === 'sayac') {
     const veri = sc => ((osos[sc.key] || {}).veri || {})[secGun] || {};
@@ -932,6 +1063,8 @@ function cizSayac() {
         + '<td class="ayr">' + (r.ig == null ? '—' : say(r.ig)) + '</td><td>' + (r.gv ? say(r.gv.veris) : '—') + '</td><td>' + (r.ig != null && r.gv ? say(r.ig - r.gv.veris) : '—') + '</td><td>' + (r.ig != null && r.gv ? pc(r.ig, r.gv.veris) : '—') + '</td>'
         + '<td class="ayr">' + (r.n ? say(r.yI) : '—') + '</td><td>' + (r.n ? say(r.yV) : '—') + '</td><td><b>' + (r.n ? say(r.yI - r.yV) : '—') + '</b></td><td>' + r.n + '</td></tr>').join('')
       + '</tbody></table></div><div class="k">İç tüketim = inverter üretimi − sayaç verişi; üretim saatlerinde sayaç arkasında tüketilen enerji ile trafo/kablo kayıplarını içerir. Oran, inverterin sayaçtan ne kadar fazla gösterdiğidir. Bugün için yalnız iki tarafın da verisi tamamlanmış saatler karşılaştırılır. T1/T2 FusionSolar (Sera-1/Sera-2), YD ve Anka Sungrow, AE Inavitas Aksaray_GES verisidir; YD, Anka ve AE\'nin bugünkü saatlik verisi Pi\'nin canlı toplayıcısından (Sungrow/Inavitas, 10 dk), geçmiş günler günlük arşivden gelir. ' + (INV_CACHE[yilS] ? '' : 'İnverter verisi yükleniyor…') + '</div>';
+  } else if (sekme === 'abone') {
+    govde = abmHtml(osos);
   } else if (sekme === 'fatura' && PARA) {
     govde = '<div id="mfBolum"><div class="k">Faturalar yükleniyor…</div></div>';
   } else {

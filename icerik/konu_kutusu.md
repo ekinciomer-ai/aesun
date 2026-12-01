@@ -14,3 +14,7 @@ Yazım: `- [tarih verildi] konu · (varsa not)`
 - [30.11.2026] Halkalı–Kapıkule hızlı tren ↔ Sirkeci Garı ve Doğu Ekspresi · AS_GT_SIRKECI · önerilen 01.12 13:00 (gündem, otomatik)
 - [30.11.2026] Beşiktaş–Galatasaray derbisi ↔ ilk derbi 22.08.1924 · AS_SP_DERBI1924 · önerilen 01.12 16:30 (gündem, otomatik)
 - [30.11.2026] Emekli zammı ↔ Osmanlı tekaüt sandıkları · AS_GT_TEKAUT · önerilen 01.12 19:30 (gündem, otomatik)
+- [01.12.2026] TÜİK büyüme verisi ↔ ilk nüfus sayımı 28.10.1927 · AS_GT_SAYIM1927 · önerilen 02.12 10:00 (gündem, otomatik, eskiz)
+- [01.12.2026] Gram altın 6 bin TL ↔ 1844 mecidiye / Osmanlı altın lirası · AS_GT_MECIDIYE · önerilen 02.12 13:00 (gündem, otomatik, 2D)
+- [01.12.2026] Ziraat Türkiye Kupası 4. tur ↔ ilk Türkiye Kupası 1962-63 · AS_SP_KUPA1963 · önerilen 02.12 16:30 (gündem, otomatik, eskiz)
+- [01.12.2026] Kadın Milli Takımı–Kamerun ↔ kadın futbolu 1954'ten bugüne · AS_SP_KADINFUTBOL · önerilen 02.12 19:30 (gündem, otomatik, 2D)

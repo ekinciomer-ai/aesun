@@ -16,7 +16,7 @@ for f in sorted(os.listdir(src)):
     clamp = lambda v, a, b, d: max(a, min(b, float(g.get(v, d))))
     json.dump({"kod": kod, "ad": g.get("ad") or ad, "ses": g.get("ses") or "", "kanal": str(g.get("kanal") or "")[:20], "metin": str(g["metin"])[:8000],
                "hiz": clamp("hiz", 0.6, 1.6, 1.0), "cfg": clamp("cfg", 1.0, 3.5, 2.0), "adim": int(clamp("adim", 4, 30, 10)),
-               "stil": str(g.get("stil") or "")[:200], "oto_ton": bool(g.get("oto_ton", True)), "ara": clamp("ara", 0, 1.5, 0.25),
+               "stil": str(g.get("stil") or "")[:200], "tarif": str(g.get("tarif") or "")[:300], "oto_ton": bool(g.get("oto_ton", True)), "ara": clamp("ara", 0, 1.5, 0.25),
                "zaman": int(time.time()), "kaynak": "depo"},
               open(os.path.join(dst, kod + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"NOT: depo işi alındı: {kod}")

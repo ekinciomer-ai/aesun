@@ -122,7 +122,7 @@ def main():
             wav = model.generate(text=f"({s['tarif']}){ORNEK_METIN}", cfg_value=2.0, inference_timesteps=10)
             p = os.path.join(CIK, "referans", s["id"] + ".wav")
             sf.write(p, wav, SR)
-            s["ref"] = s["id"] + ".wav"; s["ref_metin"] = ORNEK_METIN; guncel = True
+            s["ref"] = s["id"] + ".wav"; s["ref_metin"] = ORNEK_METIN; guncel = guncel or not s["id"].startswith("oz_")
             gunluk(f"tasarım sesi örneği üretildi: {s['id']}")
             return wav_yap(p, os.path.join(CIK, "_ref_" + s["id"] + ".wav"))
         return None
@@ -135,6 +135,12 @@ def main():
         bas = time.time()
         try:
             s = sesler.get(js["ses"])
+            if js.get("tarif"):  # işe özel tasarım sesi: aynı tarif = aynı sabit referans (tohum 1234), kütüphaneye yazılmaz
+                import hashlib
+                sid = "oz_" + hashlib.md5(js["tarif"].encode()).hexdigest()[:10]
+                s = {"id": sid, "tur": "tasarim", "tarif": js["tarif"]}
+                if os.path.isfile(os.path.join(CIK, "referans", sid + ".wav")):
+                    s["ref"], s["ref_metin"] = sid + ".wav", ORNEK_METIN
             if not s:
                 raise ValueError("ses kütüphanede yok")
             ref = referans(s)

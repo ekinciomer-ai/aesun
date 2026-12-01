@@ -5,7 +5,7 @@ set -u
 G=$(/opt/aesun/kasa_coz.sh gemini_api_anahtar 2>/dev/null) || G=""
 [ -n "$G" ] || { echo "NOT: gemini anahtarı yok"; exit 0; }
 O=/opt/tampon/fasulye_ww1; mkdir -p $O
-python3 - "$G" "$O" video/fasulye_ww1/metin_tr.json <<'PY'
+python3 - "$G" "$O" sunucu/fasulye_ww1_metin.json <<'PY'
 import json, sys, base64, wave, time, hashlib, os, urllib.request, urllib.error
 G, O, IST = sys.argv[1:4]; U = "https://generativelanguage.googleapis.com/v1beta"
 d = json.load(open(IST, encoding="utf-8")); M = d["model"]

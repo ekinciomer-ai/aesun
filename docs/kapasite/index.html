@@ -3593,7 +3593,7 @@
       HAT_RENDERER = ANA_CANVAS;
       OVA_RENDERER = ANA_CANVAS;
       KORUMA_RENDERER = ANA_CANVAS;
-      MAP=L.map("harita",{scrollWheelZoom:false, preferCanvas:true, renderer:ANA_CANVAS}).setView([39.0,35.2],6);
+      MAP=L.map("harita",{scrollWheelZoom:false, preferCanvas:true, renderer:ANA_CANVAS}).setView([39.0,35.2],6); window.AE_KAPASITE_MAP=MAP;
       // İl/EDAŞ sınırları, İl MWe rozetleri ve TM kapasite noktaları için ayrı Z-Index katman panelleri oluştur
       // Böylece İl sınırı ve EDAŞ sınırı / etiketi açıkken Trafo Merkezi seçimi asla engellenmez
       var sPane = MAP.createPane("sinirPane");
@@ -7117,5 +7117,6 @@
     });
 })();
 </script>
+<script src="eced_katman.js?v=1" defer></script>
 </body>
 </html>

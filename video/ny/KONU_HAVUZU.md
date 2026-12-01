@@ -110,7 +110,9 @@ Her parti: 3 konu kartı + 3 TTS metni + 3 önizleme isteği tek commit. Ömer �
 - Not: Süreler 59/59/53 sn; havuza teslim, plan 07-09.01 13:00 (onay bekliyor).
 
 ## Parti 18 — Karışık formatlar (2026-12-01)
-- [~] NY_EN_10_ILCE · En kalabalık 5 ilçe (TÜİK ADNKS 2025): Şehitkamil 905.880, Keçiören 931.722, Çankaya 952.198, Şahinbey 957.792, Esenyurt 1.003.905 — kanca: "5 ilçeden sadece biri İstanbul'da"
-- [~] NY_HF_10_PLAKA · Görsel hafıza "Rengi hatırla, plakayı öğren": Kırklareli, Manisa, Trabzon (+Ağrı, Hakkari) — mavi/turuncu/sarı soruldu; bilgiler plaka kodları (39/45/61)
-- [~] NY_YM_10_ET · Bu et yemeği hangi ilin: Tantuni (Mersin), Cağ kebabı (Erzurum, Oltu), Testi kebabı (Nevşehir; tuzak Yozgat) — kanca: "Birinin kabı masada kırılıyor"
+- [x] NY_EN_10_ILCE · En kalabalık 5 ilçe (TÜİK ADNKS 2025): Şehitkamil 905.880, Keçiören 931.722, Çankaya 952.198, Şahinbey 957.792, Esenyurt 1.003.905 — kanca: "5 ilçeden sadece biri İstanbul'da"
+- [x] NY_HF_10_PLAKA · Görsel hafıza "Rengi hatırla, plakayı öğren": Kırklareli, Manisa, Trabzon (+Ağrı, Hakkari) — mavi/turuncu/sarı soruldu; bilgiler plaka kodları (39/45/61)
+- [x] NY_YM_10_ET · Bu et yemeği hangi ilin: Tantuni (Mersin), Cağ kebabı (Erzurum, Oltu), Testi kebabı (Nevşehir; tuzak Yozgat) — kanca: "Birinin kabı masada kırılıyor"
 - Not: Baraj yükseklikleri (Yusufeli 250/275, Deriner 249/250, Ermenek 210/218) kaynaklarda çelişkili olduğu için sıralama konusu ilçe nüfusuna çevrildi. Cağ kebabı tescil tarihi (2009/2010) çelişkili, kullanılmadı. Testi kebabı fotoğrafı Hatay usulü yerine Göreme fotoğrafıyla değiştirildi.
+- Not: EN_10 ilk okumada Gemini s02–s06'yı atladı (29 sn), ikinci denemede yalnız 7 sn döndü; kanca metni sadeleştirilip (iki nokta/ünlem kaldırıldı) üçüncü denemede tam okundu. Sıralama metinlerinde tekrar eden kalıplardan kaçın.
+- Not: Süreler 63/58/55 sn; havuza teslim, plan 10-12.01 13:00 (onay bekliyor).

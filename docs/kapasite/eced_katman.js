@@ -3,9 +3,9 @@
  * Veri: eced_projeler.json (konum = ilçe merkezi, yaklaşık). Hata olursa sessizce devre dışı kalır. */
 (function () {
   'use strict';
-  var RENK = { GES: '#FACC15', RES: '#38BDF8', HES: '#3B82F6', Termik: '#6B7280', 'Biyokütle': '#84CC16', JES: '#F97316', Kojenerasyon: '#A855F7' };
+  var RENK = { GES: '#FACC15', RES: '#38BDF8', HES: '#3B82F6', Termik: '#6B7280', 'Biyokütle': '#84CC16', JES: '#F97316', Kojenerasyon: '#A855F7', 'Nükleer': '#DC2626' };
   var VERI = null, KAT = null, ACIK = { eced: false, epdk: false }, yukleniyor = false;
-  var FILTRE = { tur: '', min: 0, durum: 'hepsi' };
+  var FILTRE = { tur: '', min: 0, durum: 'hepsi', karar: '', yil: '', tam: false };
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function mw(v) { return v == null ? '—' : (Math.round(v * 100) / 100).toLocaleString('tr-TR') + ' MWe'; }
@@ -17,7 +17,7 @@
     if (VERI) return cb();
     if (yukleniyor) return;
     yukleniyor = true; durumYaz('Yükleniyor…');
-    fetch('eced_projeler.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
+    fetch('eced_projeler.json?v=2').then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) { yukleniyor = false; if (!j) { durumYaz('Veri alınamadı'); return; } VERI = j; turDoldur(); cb(); })
       .catch(function () { yukleniyor = false; durumYaz('Veri alınamadı'); });
   }
@@ -29,15 +29,21 @@
     if (!VERI || (!ACIK.eced && !ACIK.epdk)) { durumYaz(''); return; }
     var n = 0, top = 0;
     if (ACIK.eced) VERI.eced.forEach(function (r) {
-      // tur,mwe,mwh,il,ilce,proje,sahip,tarih,ced,lat,lon
+      // tur,mwe,mwh,il,ilce,proje,sahip,ilk,son,durum,ek,lat,lon,tam,poli
       if (FILTRE.tur && r[0] !== FILTRE.tur) return;
       if (FILTRE.min && !(r[1] >= FILTRE.min)) return;
+      if (FILTRE.karar && r[9] !== FILTRE.karar) return;
+      if (FILTRE.yil && String(r[7]).slice(0, 4) < FILTRE.yil) return;
+      if (FILTRE.tam && !r[13]) return;
       var c = RENK[r[0]] || '#94A3B8';
-      L.circleMarker([r[9], r[10]], { radius: yaricap(r[1]), color: '#111827', weight: 1, fillColor: c, fillOpacity: 0.85 })
-        .bindTooltip(esc(r[0]) + ' · ' + mw(r[1]) + ' · ' + esc(r[3]) + '/' + esc(r[4]))
-        .bindPopup('<b>' + esc(r[5]) + '</b><br>' + esc(r[0]) + ' · <b>' + mw(r[1]) + '</b>' + (r[2] ? ' · Depolama ' + esc(r[2]) + ' MWh' : '') +
-          '<br>📍 ' + esc(r[3]) + ' / ' + esc(r[4]) + ' <small>(ilçe merkezi, yaklaşık)</small><br>Sahip: ' + esc(r[6]) +
-          '<br>ÇED: ' + esc(r[7]) + ' · ' + esc(r[8]) + '<br><small>Kaynak: EÇED</small>', { maxWidth: 340 })
+      var popup = '<b>' + esc(r[5]) + '</b><br>' + esc(r[0]) + ' · <b>' + mw(r[1]) + '</b>' + (r[2] ? ' · Depolama ' + esc(r[2]) + ' MWh' : '') +
+          '<br>📍 ' + esc(r[3]) + ' / ' + esc(r[4]) + (r[13] ? ' · <b style="color:#16A34A">tam konum (PTD köşe koordinatları)</b>' : ' <small>(ilçe merkezi, yaklaşık)</small>') +
+          '<br>Sahip: ' + esc(r[6]) + '<br>Son durum: <b>' + esc(r[9]) + '</b> (' + esc(r[8]) + ')<br>İlk duyuru: ' + esc(r[7]) + ' · ' + esc(r[10]) +
+          (r[13] ? '<br>Merkez: ' + r[11].toFixed(5) + ', ' + r[12].toFixed(5) : '') + '<br><small>Kaynak: EÇED</small>';
+      if (r[13] && r[14] && r[14].length > 2) L.polygon(r[14], { color: c, weight: 2, fillOpacity: 0.25 }).bindPopup(popup, { maxWidth: 360 }).addTo(KAT);
+      L.circleMarker([r[11], r[12]], { radius: yaricap(r[1]), color: r[13] ? '#16A34A' : '#111827', weight: r[13] ? 2.5 : 1, fillColor: c, fillOpacity: 0.85 })
+        .bindTooltip(esc(r[0]) + ' · ' + mw(r[1]) + ' · ' + esc(r[3]) + '/' + esc(r[4]) + (r[13] ? ' · tam konum' : ''))
+        .bindPopup(popup, { maxWidth: 360 })
         .addTo(KAT);
       n++; top += r[1] || 0;
     });
@@ -69,6 +75,14 @@
     s.innerHTML = '<option value="">Tüm türler</option>' + Object.keys(say).sort().map(function (k) {
       return '<option value="' + esc(k) + '">' + esc(k) + ' (' + say[k] + ')</option>';
     }).join('');
+    var kr = {}, yl = {};
+    VERI.eced.forEach(function (r) { kr[r[9]] = (kr[r[9]] || 0) + 1; yl[String(r[7]).slice(0, 4)] = 1; });
+    var ks = document.getElementById('ecedKatKarar');
+    if (ks) ks.innerHTML = '<option value="">EÇED: tüm son kararlar</option>' + Object.keys(kr).sort(function (a, b) { return kr[b] - kr[a]; }).map(function (k) {
+      return '<option value="' + esc(k) + '">' + esc(k) + ' (' + kr[k] + ')</option>'; }).join('');
+    var ys = document.getElementById('ecedKatYil');
+    if (ys) ys.innerHTML = '<option value="">EÇED: tüm yıllar</option>' + Object.keys(yl).sort().reverse().map(function (y) {
+      return '<option value="' + y + '">' + y + ' ve sonrası</option>'; }).join('');
   }
   function dugme(id, metin, pill) {
     var b = document.createElement('button');
@@ -87,12 +101,15 @@
     var ref = document.querySelector('button[data-kat="osmSantral"]');
     var liste = ref ? ref.parentNode : null;
     if (!liste) return false;
-    var b1 = dugme('btnEcedKat', '📋 EÇED Enerji Projeleri', 'ÇED'), b2 = dugme('btnEpdkKat', '🏛️ EPDK Ön Lisanslar', 'EPDK');
+    var b1 = dugme('btnEcedKat', '📋 EÇED Enerji Projeleri', '6.927'), b2 = dugme('btnEpdkKat', '🏛️ EPDK Ön Lisanslar', 'EPDK');
     liste.appendChild(b1); liste.appendChild(b2);
     KUTU = document.createElement('div'); KUTU.hidden = true;
     KUTU.style.cssText = 'display:flex;flex-direction:column;gap:6px;padding:6px 2px;font-size:11.5px';
     KUTU.innerHTML = '<select id="ecedKatTur" style="padding:4px;border-radius:6px"><option value="">Tüm türler</option></select>' +
       '<label>En az <input id="ecedKatMin" type="number" min="0" step="1" value="0" style="width:70px;padding:3px;border-radius:6px"> MWe</label>' +
+      '<select id="ecedKatKarar" style="padding:4px;border-radius:6px"><option value="">EÇED: tüm son kararlar</option></select>' +
+      '<select id="ecedKatYil" style="padding:4px;border-radius:6px"><option value="">EÇED: tüm yıllar</option></select>' +
+      '<label><input id="ecedKatTam" type="checkbox"> Yalnız tam konumlu (PTD koordinatlı)</label>' +
       '<select id="ecedKatDurumSec" style="padding:4px;border-radius:6px"><option value="hepsi">EPDK: tüm kayıtlar</option><option value="yururlukte">EPDK: yalnız yürürlükte</option></select>' +
       '<span id="ecedKatDurum" style="opacity:.8"></span>' +
       '<span style="opacity:.7">Dolu daire: EÇED / yürürlükte · Kesikli: sona ermiş ön lisans · Boyut: güç</span>';
@@ -101,6 +118,9 @@
     b1.addEventListener('click', tik('eced')); b2.addEventListener('click', tik('epdk'));
     document.getElementById('ecedKatTur').addEventListener('change', function (e) { FILTRE.tur = e.target.value; ciz(); });
     document.getElementById('ecedKatMin').addEventListener('input', function (e) { FILTRE.min = parseFloat(e.target.value) || 0; ciz(); });
+    document.getElementById('ecedKatKarar').addEventListener('change', function (e) { FILTRE.karar = e.target.value; ciz(); });
+    document.getElementById('ecedKatYil').addEventListener('change', function (e) { FILTRE.yil = e.target.value; ciz(); });
+    document.getElementById('ecedKatTam').addEventListener('change', function (e) { FILTRE.tam = e.target.checked; ciz(); });
     document.getElementById('ecedKatDurumSec').addEventListener('change', function (e) { FILTRE.durum = e.target.value; ciz(); });
     return true;
   }

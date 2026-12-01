@@ -29,8 +29,9 @@ KANALLAR = {
     "UCsV0ubiBEy8dxigNk8I_LqA": "Black Box Files Mayday",
     "UCM6LhKp6tDx4ddZ65oZUCvQ": "Caja Negra",
 }
-# Bu kanallarda YALNIZ yorum işleri yapılır (bekletilen yorum okuma + onaylı yanıt gönderme);
-# video listesi, analitik, gizleme/erteleme/saat kaydırma YOK, analitik.json "kanallar"a girmez.
+# Bu kanallarda yorum işleri + YALNIZ OKUMA yapılır: video listesi ve Analytics (izlenme süresi, tutma, abone) okunur,
+# analitik.json'da ayrı "salt_kanallar" anahtarına yazılır (yalnız Yayın Takibi tablosu kullanır).
+# Gizleme / erteleme / saat kaydırma YOK; "kanallar"a girmez, analiz.py ve kanca.py bu kanalları görmez. (Ömer kararı 1 Ara 2026)
 SALT_YORUM = {"UCYtvxRIP1eF3-f0TAqh2PvA", "UCsV0ubiBEy8dxigNk8I_LqA", "UCM6LhKp6tDx4ddZ65oZUCvQ"}
 MAKS_GIZLE = 3
 MAKS_SAAT = 15
@@ -61,7 +62,7 @@ try:
 except Exception:
     yorum_kuyrugu = []
 
-out = {"zaman": simdi.isoformat(timespec="minutes"), "kanallar": {}, "islemler": [], "hatalar": [], "bekleyen_yorumlar": []}
+out = {"zaman": simdi.isoformat(timespec="minutes"), "kanallar": {}, "salt_kanallar": {}, "islemler": [], "hatalar": [], "bekleyen_yorumlar": []}
 def bekletilen_yorumlar(cid, ad, tok):
     # ONAYA BEKLETİLEN YORUMLAR (salt okunur)
     try:
@@ -108,11 +109,7 @@ for cid, ad in KANALLAR.items():
         continue
     try:
         tok = token(cid)
-        if cid in SALT_YORUM:
-            bekletilen_yorumlar(cid, ad, tok)
-            yanitlari_gonder(ad, tok)
-            print(f"NOT: {ad}: yalnız yorumlar işlendi")
-            continue
+        salt = cid in SALT_YORUM
         ch_items = api(f"https://www.googleapis.com/youtube/v3/channels?part=contentDetails,statistics&id={cid}", tok).get("items", [])
         if not ch_items:
             continue
@@ -166,6 +163,12 @@ for cid, ad in KANALLAR.items():
         except urllib.error.HTTPError as e:
             out["hatalar"].append(f"{ad} analitik: HTTP {e.code}")
         bekletilen_yorumlar(cid, ad, tok)
+        if salt:   # yalnız okuma: kanalda hiçbir değişiklik yapılmaz (yalnız onaylı yorum yanıtları gider)
+            yanitlari_gonder(ad, tok)
+            out["salt_kanallar"][ad] = {"abone": int(ch["statistics"].get("subscriberCount", 0) or 0),
+                                        "toplam_izlenme": int(ch["statistics"].get("viewCount", 0) or 0), "videolar": videolar}
+            print(f"NOT: {ad}: {len(videolar)} video okundu (yalnız okuma)")
+            continue
         # GİZLE: yalnız bu kanalın videosu, şu an public/planlı ise, en fazla MAKS_GIZLE
         for e in [e for e in gizle if e["vid"] in videolar][:MAKS_GIZLE]:
             v = videolar[e["vid"]]

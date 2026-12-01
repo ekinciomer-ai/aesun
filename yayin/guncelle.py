@@ -379,7 +379,8 @@ def main():
     except Exception:
         an, taze = {}, False
     if taze:
-        for kanal, kd in an.get("kanallar", {}).items():
+        # "salt_kanallar": yalnız okunan Kara Kutu kanalları (yeni_kayit bunları salt_tablo ile işaretler, analize girmez)
+        for kanal, kd in list(an.get("kanallar", {}).items()) + list(an.get("salt_kanallar", {}).items()):
             kanal = KANAL_NORMAL.get(kanal, kanal)
             dil = KANAL_DIL.get(kanal, "EN")
             for vid, v in kd.get("videolar", {}).items():

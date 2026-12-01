@@ -278,14 +278,15 @@ mark{background:#FDE68A;color:#000}
   // Brifing: "## " bölümlerini sekmelere ayırır (Özet + her dava + Kararlar)
   var BRISEK={};
   function briBol(t,sk){
-    var p=t.split(/^(?=## )/m),giris=p.shift(),ozet=[giris],dava=[],karar='';
+    var p=t.split(/^(?=## )/m),giris=p.shift(),ozet=[giris],dava=[],kun=[],karar='';
     p.forEach(function(b){
       var bas=b.split('\n')[0].slice(3).trim(),m=bas.match(/\d{4}\/\d+/);
+      if(/künyesi/i.test(bas)){kun.push({e:bas.replace(/\s*künyesi/i,'')+' künyesi',t:'# '+bas+'\n'+b.split('\n').slice(1).join('\n').replace(/^### /gm,'## ').replace(/^#### /gm,'### ')});return;}
       if(m&&!/Genel|Ortak/.test(bas)){var e=(/İcra/.test(bas)?'İcra':bas.split(' ')[0])+' '+m[0],ic=b.split('\n').slice(1).join('\n').replace(/^### /gm,'## ').replace(/^#### /gm,'### '),v=dava.find(function(d){return d.e===e;});if(v)v.t+='\n\n'+ic;else dava.push({e:e,t:'# '+bas+'\n'+ic});return;}
       var sat=b.split('\n'),i=sk!=='b'?-1:sat.findIndex(function(x){return /^### .*Dayanak kararlar/.test(x);});
       if(i>=0){var j=i+1;while(j<sat.length&&!/^### /.test(sat[j]))j++;karar+=sat.slice(i+1,j).join('\n')+'\n';sat.splice(i,j-i);b=sat.join('\n');}
       ozet.push(b);});
-    var r=[{e:'Özet',t:ozet.join('\n')}].concat(dava);
+    var r=[{e:'Özet',t:ozet.join('\n')}].concat(kun,dava);
     if(karar.trim())r.push({e:'Kararlar',t:'# Dayanak kararlar (Lexara)\n\n'+karar});
     return r;}
   function briCiz(el,t,anah,s){

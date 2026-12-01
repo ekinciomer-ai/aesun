@@ -105,6 +105,7 @@ table.tb thead th[aria-sort=descending]::after{content:" ▼";font-size:10px}
 .abm tr.topl td{background:#1E2125!important;color:#fff!important;font-weight:700}
 .abm .ok{display:inline-block;width:16px;color:#94a3b8}.abm .bos{opacity:.35}.abm .sol2{opacity:.6;font-weight:400}
 .abm .eks{display:inline-block;margin-left:6px;padding:0 6px;border-radius:9px;background:#fffbeb;color:#b45309;border:1px solid #fcd34d;font-size:10px;font-weight:600}
+.abm .eks.kes{background:#f1f5f9;color:#475569;border-color:#cbd5e1}
 .abm .eks.bugun{background:#e0f2fe;color:#0369a1;border-color:#bae6fd}
 .abm .not{background:#eff6ff;border-left:3px solid #185fa5;border-radius:6px;padding:10px 14px;font-size:13px;color:#1e40af}
 .abm .not.sari{background:#fffbeb;border-color:#f59e0b;color:#92400e}
@@ -466,7 +467,9 @@ function abmVeri(osos) {
       h[s] = x; x.forEach((z, j) => { gd[j] += z; });
     }
     gd[14] = Math.min(...['tekyildiz_1', 'tekyildiz_2', 'aksaray_3'].map(k => Object.keys((((osos[k] || {}).veri || {})[g]) || {}).length));
-    A.g[g] = { d: gd, h };
+    const kes = new Set();   // MEDAŞ yük profilinde kayıt olmayan, endeksten yazılmış kesinti saatleri ('kesinti': true)
+    for (const k of ['tekyildiz_1', 'tekyildiz_2', 'aksaray_3']) for (const [s, x] of Object.entries((((osos[k] || {}).veri || {})[g]) || {})) if (x && x.kesinti) kes.add(s);
+    A.g[g] = { d: gd, h, k: [...kes].sort() };
     for (let j = 0; j < 14; j++) A.d[j] += gd[j];
   }
   // Ocak–Nisan: aylık mahsup (A3 elle girilen değer önce, sonra T2, T1; yoksa büyük tüketiciden başlayarak)
@@ -514,13 +517,14 @@ function abmHtml(osos) {
     A.d.forEach((v, i) => { top[i] += v; });
     if (ek.length) eksL.push(AYLAR[+ay.slice(5) - 1] + ': ' + ek.map(g => +g.slice(8)).join(', '));
     tb += '<tr class="ay' + (acik ? ' acik' : '') + '" onclick="ABM.ay=ABM.ay===\'' + ay + '\'?null:\'' + ay + '\';ABM.gun=null;cizSayac()"><td class="ad"><span class="ok">' + (acik ? '▼' : '▶') + '</span>' + AYLAR[+ay.slice(5) - 1] + ' ' + ay.slice(0, 4)
-      + (A.mod === 'aylik' ? ' <small class="sol2">aylık</small>' : '') + (ek.length ? ' <span class="eks" title="Eksik günler: ' + ek.map(g => +g.slice(8)).join(', ') + '">⚠ ' + ek.length + ' gün eksik</span>' : '') + '</td>' + hc(A.d) + '</tr>';
+      + (A.mod === 'aylik' ? ' <small class="sol2">aylık</small>' : '') + (Object.values(A.g).some(x => x.k.length) ? ' <span class="eks kes" title="Kesinti günleri: ' + Object.keys(A.g).filter(x => A.g[x].k.length).map(x => +x.slice(8)).join(', ') + '">⚡ ' + Object.values(A.g).filter(x => x.k.length).length + ' gün kesinti</span>' : '') + (ek.length ? ' <span class="eks" title="Eksik günler: ' + ek.map(g => +g.slice(8)).join(', ') + '">⚠ ' + ek.length + ' gün eksik</span>' : '') + '</td>' + hc(A.d) + '</tr>';
     if (!acik) continue;
     for (const g of Object.keys(A.g).sort().reverse()) {
       const G = A.g[g], ga = ABM.gun === g, dt = new Date(g + 'T12:00:00Z');
-      const roz = g === bugun ? '<span class="eks bugun">bugün · sürüyor</span>' : (G.d[14] < 24 ? '<span class="eks" title="T1/T2/A3 sayaçlarından en az birinde eksik saat">⚠ ' + G.d[14] + '/24</span>' : '');
+      const kesR = G.k.length ? '<span class="eks kes" title="Bu saatlerde sayaç kayıt tutmadı, endeks neredeyse sabit: elektrik kesintisi. Değerler MEDAŞ 15 dk endeksinden.">⚡ kesinti ' + G.k.reduce((L, h) => { const n = +h, son = L[L.length - 1]; if (son && son[1] === n) son[1] = n + 1; else L.push([n, n + 1]); return L; }, []).map(([x, y]) => String(x).padStart(2, '0') + ':00–' + String(y).padStart(2, '0') + ':00').join(', ') + '</span>' : '';
+      const roz = kesR + (g === bugun ? '<span class="eks bugun">bugün · sürüyor</span>' : (G.d[14] < 24 ? '<span class="eks" title="T1/T2/A3 sayaçlarından en az birinde eksik saat">⚠ ' + G.d[14] + '/24</span>' : ''));
       tb += '<tr class="gun' + (ga ? ' acik' : '') + '" onclick="ABM.gun=ABM.gun===\'' + g + '\'?null:\'' + g + '\';cizSayac()"><td class="ad" style="padding-left:30px"><span class="ok">' + (ga ? '▼' : '▶') + '</span>' + g.slice(8) + ' ' + AYK[+g.slice(5, 7) - 1] + ' ' + ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'][dt.getUTCDay()] + ' ' + roz + '</td>' + hc(G.d) + '</tr>';
-      if (ga) for (const h of Object.keys(G.h).sort()) tb += '<tr class="saat"><td class="ad" style="padding-left:58px">' + h + ':00</td>' + hc(G.h[h]) + '</tr>';
+      if (ga) for (const h of Object.keys(G.h).sort()) tb += '<tr class="saat"><td class="ad" style="padding-left:58px">' + h + ':00' + (G.k.includes(h) ? ' <span class="eks kes">kesinti</span>' : '') + '</td>' + hc(G.h[h]) + '</tr>';
     }
   }
   if (aylar.length > 1) tb += '<tr class="topl"><td class="ad">Toplam</td>' + hc(top) + '</tr>';
@@ -540,7 +544,7 @@ function abmHtml(osos) {
     + (eksL.length ? '<div class="not sari"><b>⚠ Sayaç verisi eksik günler</b> · ' + eksL.join(' · ') + '. Bu günlerin mahsubu eksik veriyle hesaplandı; OSOS toplayıcısı eksikleri her gün ve her ay başında otomatik yeniden çekiyor.</div>' : '')
     + '<div class="tk"><div class="tbas"><span><b>Aylık → günlük → saatlik mahsuplaşma</b> <span class="k">T1 Tekyıldız 1 · T2 Tekyıldız 2 · A3 Cömertler</span></span><button class="btn" type="button" onclick="ABM.detay=!ABM.detay;cizSayac()">' + (det ? 'Abone detayını gizle' : 'Abone detayı (T1/T2/A3 Cömertler) göster') + '</button></div>'
     + '<div class="kutu"><table><thead>' + th + '</thead><tbody>' + tb + '</tbody></table></div></div>'
-    + '<div class="not"><b>Mahsuplaşma kuralı:</b> Üretim &gt; tüketim → mahsup = tüketim, bedelli = üretim − tüketim. Üretim ≤ tüketim → mahsup = üretim, bedelli = 0. Saatlik dönemde (Mayıs+) her saat ayrı hesaplanır: üretimi büyük olan santralden başlanır, her üreticiden sırayla T2 → A3 (Cömertler) → T1 tüketimi karşılanır, artan bedelli satılır. Ocak–Nisan aylık hesaptır (A3 Cömertler için elle girilen değerler); bu aylarda gün ve saat satırlarında mahsup gösterilmez. YD yalnız izlenir, mahsuplaşmaya dahil değildir.</div>'
+    + '<div class="not"><b>Mahsuplaşma kuralı:</b> Üretim &gt; tüketim → mahsup = tüketim, bedelli = üretim − tüketim. Üretim ≤ tüketim → mahsup = üretim, bedelli = 0. Saatlik dönemde (Mayıs+) her saat ayrı hesaplanır: üretimi büyük olan santralden başlanır, her üreticiden sırayla T2 → A3 (Cömertler) → T1 tüketimi karşılanır, artan bedelli satılır. Ocak–Nisan aylık hesaptır (A3 Cömertler için elle girilen değerler); bu aylarda gün ve saat satırlarında mahsup gösterilmez. YD yalnız izlenir, mahsuplaşmaya dahil değildir. ⚡ kesinti: sayacın kayıt tutmadığı saatler (endeks neredeyse sabit); değerleri MEDAŞ 15 dakikalık endeksinden yazıldı.</div>'
     + '</div>';
 }
 function sonOsosSaati(osos) {

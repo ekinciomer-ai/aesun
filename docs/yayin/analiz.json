@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-01T05:52+03:00",
+ "olusturma": "2026-12-01T06:02+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -886,12 +886,12 @@
    "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 1,
    "erken": 1,
-   "medyan_48sa": 697,
+   "medyan_48sa": 699,
    "tutma_orani": 100,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "Fırat 2.800 km ama Türkiye'nin en uzun nehri değil! Neden?",
-    "i48": 697
+    "i48": 699
    }
   },
   {
@@ -1018,15 +1018,15 @@
   }
  ],
  "esikler": {
+  "Kozmos Lab": 95,
+  "Yolu Seç !": 262,
+  "Ömür Dediğin": 50,
+  "Antik Stüdyo": 637,
+  "Nasıl Yapıldı": 210,
+  "Kozmos Lab TR": 216,
   "Ancient Studio": 219,
   "Estudio Antiguo": 136,
-  "Ömür Dediğin": 50,
-  "LVL MAX": 3315,
-  "Kozmos Lab TR": 216,
-  "Nasıl Yapıldı": 210,
-  "Kozmos Lab": 95,
-  "Antik Stüdyo": 637,
-  "Yolu Seç !": 262
+  "LVL MAX": 3315
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1052,7 +1052,7 @@
    },
    "13:00": {
     "n": 9,
-    "medyan": 848
+    "medyan": 845
    },
    "14:00": {
     "n": 9,
@@ -1226,7 +1226,7 @@
   "Nasıl Yapıldı": {
    "13:00": {
     "n": 5,
-    "medyan": 697
+    "medyan": 699
    },
    "19:00": {
     "n": 2,
@@ -1742,7 +1742,7 @@
   "Kozmos Lab: en iyi yayın saati şimdilik 02:00 (medyan 34 izlenme, 10 video).",
   "Ömür Dediğin: en iyi yayın saati şimdilik 10:00 (medyan 167 izlenme, 3 video).",
   "Yolu Seç !: en iyi yayın saati şimdilik 21:00 (medyan 401 izlenme, 2 video).",
-  "Nasıl Yapıldı: en iyi yayın saati şimdilik 13:00 (medyan 697 izlenme, 5 video).",
+  "Nasıl Yapıldı: en iyi yayın saati şimdilik 13:00 (medyan 699 izlenme, 5 video).",
   "LVL MAX: en iyi yayın saati şimdilik 18:00 (medyan 13 izlenme, 4 video).",
   "Ancient Studio: tutan Short'lar ortalama %64 izleniyor, tutmayanlar %53 → sorun ilk saniyelerde (kanca/kapak); izleyici videoyu bırakıyor.",
   "Ancient Studio: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %44 (hedef ≥%70).",

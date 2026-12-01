@@ -1,0 +1,32 @@
+{
+ "satirlar": [
+  {"metin": "1915. Mart. Gece.", "gorsel": ["01"]},
+  {"metin": "Sen, Nusret adında küçücük bir mayın gemisinin tayfasısın.", "gorsel": ["02"]},
+  {"metin": "Karşında dünyanın en güçlü donanması var. Onlarca zırhlı. Dev toplar.", "gorsel": ["03"]},
+  {"metin": "Peki senin elinde ne var? 26 mayın. Ve bir fikir.", "gorsel": ["04"]},
+  {"metin": "Düşman gemileri her saldırıdan sonra aynı koyda dönüyor. Erenköy koyunda. Orayı güvenli sanıyorlar.", "gorsel": ["05"]},
+  {"metin": "Işıklar sönük. Motor yavaş. Kimse görmüyor.", "gorsel": ["06"]},
+  {"metin": "Mayınları kıyıya paralel, tek sıra halinde, sessizce suya bırakıyorsun.", "gorsel": ["07", "08"]},
+  {"metin": "On gün sonra, 18 Mart. Filo Boğaz'a giriyor. Ve o koyda dönüyor...", "gorsel": ["09"]},
+  {"metin": "Bouvet batıyor. Irresistible batıyor. Ocean batıyor.", "gorsel": ["10", "11"]},
+  {"metin": "Tek bir gecenin işi, savaşın yönünü değiştirdi.", "gorsel": ["12"]},
+  {"metin": "Ama asıl hikâye şimdi başlıyor. İkinci bölümde, karada.", "gorsel": ["13"]}
+ ],
+ "hareket": {
+  "01": {"z": [1.18, 1.0], "p": [0, 0, 0, 0]},
+  "02": {"z": [1.0, 1.14], "p": [0, 0.02, 0, -0.03]},
+  "03": {"z": [1.05, 1.15], "p": [-0.06, 0, 0.06, 0]},
+  "04": {"z": [1.0, 1.12], "p": [0.05, 0, -0.03, 0]},
+  "05": {"z": [1.12, 1.02], "p": [0, 0, 0, 0]},
+  "06": {"z": [1.04, 1.1], "p": [0.07, 0, -0.07, 0]},
+  "07": {"z": [1.0, 1.15], "p": [0, 0, 0, 0.03]},
+  "08": {"z": [1.16, 1.0], "p": [0, -0.04, 0, 0.02]},
+  "09": {"z": [1.06, 1.16], "p": [-0.05, 0, 0.04, 0], "sars": 0.6},
+  "10": {"z": [1.2, 1.05], "p": [0, 0, 0, 0], "sars": 1.0, "flas": true},
+  "11": {"z": [1.0, 1.1], "p": [0.04, 0, -0.04, 0], "sars": 0.35},
+  "12": {"z": [1.12, 1.0], "p": [0, 0.03, 0, 0]},
+  "13": {"z": [1.0, 1.16], "p": [0, 0.04, 0, -0.02]}
+ },
+ "patlama": {"09": 0.35, "10": 0.7, "11": 0.45},
+ "su": ["07"]
+}

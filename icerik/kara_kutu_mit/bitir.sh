@@ -27,7 +27,9 @@ fc=f"[0:a]loudnorm=I=-16:TP=-1.5:LRA=11,apad=whole_dur={E},atrim=0:{E},asplit=2[
 subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f'vm{n}/voice.wav','-i',f'sfx_mit{n}.wav','-filter_complex',fc,'-map','[out]','-ar','44100',f'vm{n}/mix.wav'],check=True)
 PY
 H=$(python3 -c "print(round($END/2,1))"); mkdir -p fm$N
-RF=renderMit$N node render.mjs 540 960 24 0 $H fm$N > lr${N}_a.txt 2>&1 & RF=renderMit$N node render.mjs 540 960 24 $H $(python3 -c "print($END+0.05)") fm$N > lr${N}_b.txt 2>&1 & wait
+rr(){ for k in 1 2 3 4 5 6; do RF=renderMit$N node render.mjs 540 960 24 $1 $2 fm$N > lr${N}_$3.txt 2>&1 && grep -q "^done" lr${N}_$3.txt && return 0; echo "yeniden dene $3 ($k)"; sleep 3; done; return 1; }
+rr 0 $H a; rr $H $(python3 -c "print($END+0.05)") b
+NF=$(ls fm$N | wc -l); EXP=$(python3 -c "print(round(($END+0.05)*24))"); echo "kare $NF / ~$EXP"
 ffmpeg -y -loglevel error -framerate 24 -i fm$N/f_%05d.jpg -i vm$N/mix.wav -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p -c:a aac -b:a 160k -shortest -movflags +faststart onizleme_$HK.mp4
 ffmpeg -y -loglevel error -ss 0.35 -i onizleme_$HK.mp4 -vf "scale=1080:1920:flags=lanczos,eq=saturation=1.3:contrast=1.04,unsharp=5:5:0.6" -c:v libx264 -preset slow -crf 24 -maxrate 6M -bufsize 12M -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart $AESUN/sunucu/havuz/gelen/$HK.mp4
 ls -la $AESUN/sunucu/havuz/gelen/$HK.mp4; echo BITTI $HK

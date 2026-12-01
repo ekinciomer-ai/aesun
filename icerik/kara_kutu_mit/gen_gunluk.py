@@ -3,7 +3,7 @@
 import json,sys,os,re,subprocess
 import mk_tl,mk_ep
 AESUN=os.environ.get('AESUN','/home/claude/aesun')
-mk_tl.DISP.update({'sekiz bin dokuz yüz elli beş lirayı':'8.955 lirayı','yüzde yüz':'%100','on metre':'10 metre','on ay':'10 ay','üç ay':'3 ay','iki bin beş yüz lira':'2.500 lira','iki virgül altmış dört promil':'2,64 promil','bir yıl bir ay on gün':'1 yıl 1 ay 10 gün','altmış dokuz bin altı yüz on yedi lira':'69.617 lira','yedi bin beş yüz lira':'7.500 lira','on altı bin liralık':'16.000 liralık','yüzde yirmi beş':'%25','on iki bin lira':'12.000 lira','dört bin lira':'4.000 lira','Üç kişi':'3 kişi'})
+mk_tl.DISP.update({'sekiz bin dokuz yüz elli beş lirayı':'8.955 lirayı','yüzde yüz':'%100','on metre':'10 metre','on ay':'10 ay','üç ay':'3 ay','iki bin beş yüz lira':'2.500 lira','iki virgül altmış dört promil':'2,64 promil','bir yıl bir ay on gün':'1 yıl 1 ay 10 gün','altmış dokuz bin altı yüz on yedi lira':'69.617 lira','yedi bin beş yüz lira':'7.500 lira','on altı bin liralık':'16.000 liralık','yüzde yirmi beş':'%25','on iki bin lira':'12.000 lira','dört bin lira':'4.000 lira','Üç kişi':'3 kişi','on sekiz bin iki yüz lira':'18.200 lira','iki yıl altı ay':'2 yıl 6 ay','İki yıl altı ay':'2 yıl 6 ay','yüzde beş':'%5','yüzde yirmi':'%20','doksan sekiz bin seksen dokuz lira':'98.089 lira','sekiz yaşındaki':'8 yaşındaki','yüzde seksen':'%80','elli beş bin altı yüz kırk altı lira':'55.646 lira','elli bin lira':'50.000 lira'})
 def disp(x):
   for a,b in mk_tl.DISP.items(): x=x.replace(a,b)
   return x

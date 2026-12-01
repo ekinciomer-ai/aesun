@@ -47,17 +47,21 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 34. Park halindeki aracın kapısını açarken çarpılırsa kapıyı açan sorumlu olmaz — KK_MIT_29 · teslim 30.11 (Yargıtay 17. HD E.2013/8895 K.2014/8331, onama: 69.617 TL maddi + 7.500 TL manevi) https://lexara.com.tr/karar/4447891
 35. Rögar kapağı yüzünden hasarı idare tamamen öder — KK_MIT_30 · teslim 30.11 (Danıştay 15. D E.2013/13602 K.2016/2582, onama: idare %25 kusurlu, 4.000 TL) https://lexara.com.tr/karar/18746989
 
+36. Arkadan gelen aracın farı gözünü aldıysa kusur sende olmaz — KK_MIT_31 · teslim 01.12 (Yargıtay 12. CD E.2019/13491 K.2021/7513, düzelterek onama: minibüs sürücüsü asli kusurlu, 2 yıl 6 ay → 18.200 TL adli para cezası) https://lexara.com.tr/karar/1451841
+37. Çocuk kucakta önde güvendedir — KK_MIT_32 · teslim 01.12 (Yargıtay 4. HD E.2024/1212 K.2024/2394, onama: %20 müterafik kusur, 98.089 TL) https://lexara.com.tr/karar/280832
+38. Kum yığını yüzünden kaza: suç tamamen idarenin — KK_MIT_33 · teslim 01.12 (Danıştay 15. D E.2016/3111 K.2017/2687, onama: sürücü %80, idare %20; 55.646 TL maddi + 50.000 TL manevi) https://lexara.com.tr/karar/18748877
+
 ## Bekleyen (öncelik sırası)
 6. Park halindeki araca çarpıp gitmek önemsizdir — park halindeki araca çarpıp kaçma, tazminat/ceza
 7. Ambulansa yol verirken kırmızıda geçen cezalandırılır — geçiş üstünlüğü olan araç, kusur
 8. Kış lastiği yoksa sadece para cezası yersin — yazlık lastikle karlı yolda kaza, kusur
-12. Çocuk kucakta önde güvendedir — çocuk yolcu, müterafik kusur, tazminat indirimi
 13. Kazayı polis tutmadıysa sigorta ödemez — anlaşmalı tutanak, sigorta ödemesi
 14. Aracı kazadan sonra kenara çekersen haksız duruma düşersin — maddi hasarlı kaza, aracı kaldırma yükümlülüğü
 15. Sollama yaparken hız sınırını aşmak serbesttir — sollama, hız, kusur
-16. Karşıdan gelen far yaktı, kör oldum: kusur bende değil — gece uzun far, kamaşma, kusur
 21. Emniyet şeridine park etmek, çarpanı tek suçlu yapar — emniyet şeridinde park, tali kusur
 23. Geri manevra yaparken çarpan her zaman tam kusurludur — geri manevra, kusur paylaşımı (28.11 eklendi)
 27. Işıksız kavşakta sağdan gelen her zaman haklıdır — kontrolsüz kavşak, sağdan gelene yol verme, kusur (29.11 eklendi)
 28. Yayaya yol vermek için duran araca arkadan çarpan tek suçludur — yaya geçidinde duran araç, zincirleme, kusur (30.11 eklendi)
 29. Okul servisinde kemer takılmazsa sorumluluk yalnız veliye aittir — servis aracı, çocuk yolcu, tazminat (30.11 eklendi)
+30. Aracını çekici çekerken hasar gördüyse kimse ödemez — çekici, yükleme, hasar, tazminat (01.12 eklendi)
+31. Yolda çalışan işçiye çarpan sürücü tek başına kusurludur — yol çalışması, işaretleme, kusur paylaşımı (01.12 eklendi)

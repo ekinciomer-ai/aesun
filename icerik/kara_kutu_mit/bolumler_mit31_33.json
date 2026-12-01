@@ -1,0 +1,188 @@
+[
+ {
+  "N": 32,
+  "kod": "KK_MIT_31",
+  "havuz": "KK_MIT_31_FAR",
+  "hookNo": "MİT #31",
+  "src": "Yargıtay",
+  "sahne": "S[13].upd (01.12 yeni S14: gece aydınlatmasız 2+2 bölünmüş yol; minibüs sola kayar, uzun farlı motosiklet sol arkasına çarpar)",
+  "pollQ": "MİNİBÜS SÜRÜCÜSÜNE NE OLDU?",
+  "opts": [
+   [
+    "A",
+    "Beraat etti, kusur farda"
+   ],
+   [
+    "B",
+    "Asli kusurlu, cezalandırıldı"
+   ],
+   [
+    "C",
+    "Kusur yarı yarıya bölündü"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: ASLİ KUSURLU, MAHKÛM",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Minibüs sağ şeritteydi"
+   ],
+   [
+    "İkinci ipucu",
+    "Minibüs sol şeride yöneldi"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Far: sürücünün kendi savunması"
+   ]
+  ],
+  "reasons": [
+   [
+    "Mahkeme",
+    "Yolu kapatan minibüs sürücüsü asli kusurlu"
+   ],
+   [
+    "hapis cezası",
+    "2 yıl 6 ay hapis → adli para cezası"
+   ]
+  ],
+  "hukumKey": "on sekiz bin iki yüz lira",
+  "ders1": "Far gözünü alsa bile <b style=\"color:#ffb15c\">şeridini korumak senin görevin.</b>",
+  "ders2": "⚠️ Gözün kamaşırsa<br><b style=\"color:#34c759\">yavaşla, aynana bak.</b>",
+  "black": "MOTOSİKLET SÜRÜCÜSÜ<br><span style=\"color:#ff453a\">HAYATINI KAYBETTİ</span>",
+  "sc": 13,
+  "upd": "upd",
+  "tiL": 5.2,
+  "impKey": "sol arkasına çarpıyor",
+  "hookMain": "“FAR GÖZÜNÜ<br>ALDIYSA<br><span style=\"color:#ffb15c;font-size:1.25em\">KUSUR</span><br>SENDE DEĞİL”",
+  "camKaza": "const mz=Math.min((st.mb.position.z+st.moto.position.z)/2,sc.M32.zI);P=new THREE.Vector3(3.5,12,mz-17);L=new THREE.Vector3(-2.6,0,mz+4);f=50;",
+  "camRest": "const mz=Math.min((st.mb.position.z+st.moto.position.z)/2,sc.M32.zI);P=new THREE.Vector3(3.5,12,mz-17);L=new THREE.Vector3(-2.6,0,mz+4);f=50;",
+  "camKarar": "P=new THREE.Vector3(4,10,sc.M32.zI-15);L=new THREE.Vector3(-3.5,0,sc.M32.zI+2);f=50;",
+  "tagsK": "tg+=tag3(st.mb,3.0,'MİNİBÜS','#ffd60a','#111');tg+=tag3(st.moto,1.7,'MOTOSİKLET · UZUN FAR','#ff453a')",
+  "tagsS": "tg+=tag3(st.mb,3.0,'ŞERİDİNİ KORUDU MU?','#ffd60a','#111')"
+ },
+ {
+  "N": 33,
+  "kod": "KK_MIT_32",
+  "havuz": "KK_MIT_32_KUCAKTA_COCUK",
+  "hookNo": "MİT #32",
+  "src": "Yargıtay",
+  "sahne": "S[13].upd2 (01.12 yeni S14 gündüz: soldaki araç sağa kayıp aile otomobilinin sol önüne çarpar)",
+  "pollQ": "ÇOCUK TAZMİNATI TAM ALDI MI?",
+  "opts": [
+   [
+    "A",
+    "Tamamını aldı"
+   ],
+   [
+    "B",
+    "Hiç alamadı"
+   ],
+   [
+    "C",
+    "Aldı ama %20 kesildi"
+   ]
+  ],
+  "dogru": "Doğru şık: C",
+  "sonuc": "SONUÇ: TAZMİNAT %20 AZALDI",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Çocuk ön koltuktaydı"
+   ],
+   [
+    "İkinci ipucu",
+    "Büyükannesinin kucağındaydı"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Zarar: %5 maluliyet"
+   ]
+  ],
+  "reasons": [
+   [
+    "zarara katkı",
+    "Önde ve kucakta yolculuk = zarara katkı"
+   ],
+   [
+    "yüzde yirmi indirim",
+    "Tazminattan %20 indirim"
+   ]
+  ],
+  "hukumKey": "doksan sekiz bin seksen dokuz lira",
+  "ders1": "Kucak, kemer değildir: <b style=\"color:#ffb15c\">tazminattan da keser.</b>",
+  "ders2": "⚠️ Çocuğu kucakta taşıma,<br><b style=\"color:#34c759\">uygun çocuk koltuğu + kemer.</b>",
+  "black": "ÇOCUK<br><span style=\"color:#ff453a\">YARALANDI</span>",
+  "sc": 13,
+  "upd": "upd2",
+  "tiL": 5.2,
+  "impKey": "başka bir araçla çarpışıyor",
+  "hookMain": "“ÇOCUK<br>KUCAKTA<br><span style=\"color:#ffb15c;font-size:1.25em\">ÖNDE</span><br>GÜVENDEDİR”",
+  "camKaza": "const fz=Math.min(st.F.position.z,sc.M33.zI+3);P=new THREE.Vector3(5,10,fz-14);L=new THREE.Vector3(-5,0,fz+4);f=50;",
+  "camRest": "const fz=Math.min(st.F.position.z,sc.M33.zI+3);P=new THREE.Vector3(5,10,fz-14);L=new THREE.Vector3(-5,0,fz+4);f=50;",
+  "camKarar": "P=new THREE.Vector3(5,11,sc.M33.zI-12);L=new THREE.Vector3(-5,0,sc.M33.zI+4);f=50;",
+  "tagsK": "tg+=tag3(st.F,1.9,'ÖNDE: BÜYÜKANNE + ÇOCUK','#ffd60a','#111');tg+=tag3(st.O,1.9,'DİĞER ARAÇ','#ff453a')",
+  "tagsS": "tg+=tag3(st.F,1.9,'ÇOCUK NEREDE?','#ffd60a','#111')"
+ },
+ {
+  "N": 34,
+  "kod": "KK_MIT_33",
+  "havuz": "KK_MIT_33_KUM_YIGINI",
+  "hookNo": "MİT #33",
+  "src": "Danıştay",
+  "stamp": "'DANIŞTAY<br>ONADI'",
+  "sahne": "S[13].upd3 (01.12 yeni S14 gece: sağ şeritte uyarısız kum yığını, otomobil çarpıp refüje savrulur)",
+  "pollQ": "İDARE NE KADAR SORUMLU?",
+  "opts": [
+   [
+    "A",
+    "%20 kusurlu, kısmen öder"
+   ],
+   [
+    "B",
+    "%100 kusurlu, tamamını öder"
+   ],
+   [
+    "C",
+    "Hiç sorumlu değil"
+   ]
+  ],
+  "dogru": "Doğru şık: A",
+  "sonuc": "SONUÇ: İDARE %20 ORANINDA ÖDER",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Kum yığını yola bırakılmıştı"
+   ],
+   [
+    "İkinci ipucu",
+    "Uyarı levhası yoktu"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Sürücü hızını farına göre ayarlamadı"
+   ]
+  ],
+  "reasons": [
+   [
+    "Bilirkişiye göre",
+    "Sürücü %80, idare %20 kusurlu"
+   ]
+  ],
+  "hukumKey": "elli beş bin altı yüz kırk altı lira",
+  "ders1": "İdarenin kusuru <b style=\"color:#ffb15c\">sürücünün kusurunu silmez.</b>",
+  "ders2": "⚠️ Gece hızını<br><b style=\"color:#34c759\">farının menziline göre ayarla.</b>",
+  "black": "BİR YOLCU<br><span style=\"color:#ff453a\">AĞIR YARALANDI</span>",
+  "sc": 13,
+  "upd": "upd3",
+  "tiL": 5.2,
+  "impKey": "kum yığınına çarpıp",
+  "hookMain": "“KUM YIĞINI<br>YÜZÜNDEN KAZA:<br><span style=\"color:#ffb15c;font-size:1.25em\">SUÇ TAMAMEN</span><br>İDARENİN”",
+  "camKaza": "const cz=Math.min(st.car.position.z,sc.M34.zS-1);P=new THREE.Vector3(2.5,9,cz-14);L=new THREE.Vector3(-4.5,0,cz+7);f=50;",
+  "camRest": "const cz=Math.min(st.car.position.z,sc.M34.zS-1);P=new THREE.Vector3(2.5,9,cz-14);L=new THREE.Vector3(-4.5,0,cz+7);f=50;",
+  "camKarar": "P=new THREE.Vector3(3,10,sc.M34.zS-15);L=new THREE.Vector3(-3.5,0,sc.M34.zS+2);f=50;",
+  "tagsK": "tg+=tag3(st.car,1.9,'OTOMOBİL','#ffd60a','#111');if(st.dt>-2.5)tg+=tag3(st.SP,1.7,'KUM YIĞINI · LEVHA YOK','#ff453a')",
+  "tagsS": "if(st.dt>-2.5)tg+=tag3(st.SP,1.7,'UYARI LEVHASI?','#ffd60a','#111')"
+ }
+]

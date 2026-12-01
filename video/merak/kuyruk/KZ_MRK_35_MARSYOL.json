@@ -1,0 +1,226 @@
+{
+ "kod": "KZ_MRK_35_MARSYOL",
+ "no": "MERAK #35",
+ "tema": "acik",
+ "ses": "charon",
+ "ses_modu": "uzay",
+ "soru": {
+  "ust": "MERAK LAB",
+  "t": "MARS'A NEDEN<br><i>7 AYDA GİDİLİR?</i>"
+ },
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "marsyol",
+   "p": {
+    "mod": "soru"
+   },
+   "metin": "Mars'a gitmek neden yedi ay sürüyor? Üstelik roket her gün kalkamıyor. Tahminini aklında tut.",
+   "ekran": []
+  },
+  {
+   "id": "s02",
+   "sahne": "marsyol",
+   "p": {
+    "mod": "yolculuk",
+    "kart": 54
+   },
+   "metin": "Perseverance gezgini iki bin yirmi Temmuz'unda kalktı, Şubat'ta Mars'a indi: tam iki yüz üç gün.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "YOLCULUK",
+     "say": 203,
+     "dec": 0,
+     "ek": " gün",
+     "k": "iki"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ 7 ay 🚀",
+     "k": "tam"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "sahne": "marsyol",
+   "p": {
+    "mod": "mesafe",
+    "kart": 54
+   },
+   "metin": "Bu sürede dört yüz yetmiş iki milyon kilometre yol yaptı. Dünya ile Güneş arasının üç katı.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "GİDİLEN YOL",
+     "say": 472,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": " milyon km",
+     "k": "dört"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ 3 × Dünya–Güneş (150 milyon km)",
+     "k": "Dünya"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "sahne": "marsyol",
+   "p": {
+    "mod": "duz",
+    "kart": 54
+   },
+   "metin": "Neden düz gitmiyor? Çünkü Mars yerinde durmaz, saniyede yirmi dört kilometre koşar. Vardığında hedef çoktan gitmiş olur.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "MARS'IN HIZI",
+     "say": 24,
+     "dec": 0,
+     "ek": " km/sn",
+     "k": "yirmi"
+    },
+    {
+     "tip": "etiket",
+     "y": "İstanbul–Ankara'yı ≈ 19 saniyede geçer",
+     "k": "Vardığında"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "sahne": "marsyol",
+   "p": {
+    "mod": "yay",
+    "kart": 54
+   },
+   "metin": "Bu yüzden sonda, Güneş'in çevresinde yarım tur atan bir yay çizer. Dünya'nın yörüngesinden çıkar, Mars'ın yörüngesine varır.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "½ <em>×</em> tur",
+     "k": "yarım"
+    },
+    {
+     "tip": "etiket",
+     "y": "en az yakıtla gidilen yol ⛽",
+     "k": "Dünya'nın"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "sahne": "marsyol",
+   "p": {
+    "mod": "aci",
+    "kart": 54
+   },
+   "metin": "Ama kalkış anında Mars bizden kırk dört derece önde olmalı. Yoksa randevuya geç kalırsın.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "MARS ÖNDE",
+     "say": 44,
+     "dec": 0,
+     "ek": "°",
+     "k": "kırk"
+    },
+    {
+     "tip": "etiket",
+     "y": "saatte yelkovanın ≈ 7 dakikası 🕐",
+     "k": "randevuya"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "sahne": "marsyol",
+   "p": {
+    "mod": "pencere",
+    "kart": 54
+   },
+   "metin": "Bu dizilim ancak yirmi altı ayda bir gelir. Kaçırırsan iki yıldan fazla beklersin.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "FIRLATMA PENCERESİ",
+     "say": 26,
+     "dec": 0,
+     "on": "her ≈ ",
+     "ek": " ay",
+     "k": "yirmi"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ 2 yıl 2 ay 📅",
+     "k": "iki"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "sahne": "marsyol",
+   "p": {
+    "mod": "yakit",
+    "kart": 58
+   },
+   "metin": "Daha kısa yol var mı? Var, ama çok daha fazla yakıt ister. Yarım tur, en az yakıtla gidilen yoldur.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "kısa yol = çok yakıt 🔥",
+     "k": "çok"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "sahne": "marsyol",
+   "p": {
+    "mod": "son",
+    "kart": 54
+   },
+   "metin": "Cevap: Mars kaçan bir hedef, biz onun varacağı yere nişan alırız. Senin tahminin neydi? Yorumlara yaz.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "203 gün · 472 milyon km ✅",
+     "k": "Mars"
+    },
+    {
+     "tip": "etiket",
+     "y": "Yorumlara yaz 👇",
+     "k": "Yorumlara"
+    }
+   ]
+  }
+ ],
+ "yayin": {
+  "baslik": "Mars'a gitmek neden 7 ay sürüyor? 🚀 #shorts",
+  "aciklama": "NASA'nın Perseverance gezgini 30 Temmuz 2020'de fırlatıldı, 18 Şubat 2021'de Mars'a indi: 203 günde yaklaşık 472 milyon km (293 milyon mil) yol yaptı; bu, Dünya–Güneş uzaklığının (≈ 149,6 milyon km) yaklaşık 3 katı. Neden düz gitmiyor? Mars Güneş çevresinde ortalama 24,08 km/sn hızla döner; sonda Mars'ın şimdiki yerine değil, varacağı yere nişan alır. En az yakıt isteyen yol (Hohmann aktarma yörüngesi), Güneş çevresinde yarım tur atan bir elipstir: Güneş'e en yakın noktası Dünya'nın yörüngesinde, en uzak noktası Mars'ın yörüngesindedir. JPL'nin hesabında bu yolculuk için kalkış anında Mars'ın Dünya'dan 44° önde olması gerekir. Dünya Mars'ı yaklaşık 26 ayda bir (sinodik dönem 779,94 gün) geçtiği için fırlatma fırsatları da bu sıklıkla gelir. Not: ideal Hohmann yolu ≈ 259 gün sürer; Perseverance biraz daha hızlı bir yol kullandı (203 gün). Saat kıyası: yelkovan dakikada 6° döner, 44° ≈ 7,3 dakika.\n\nSenin tahminin neydi? Yorumlara yaz 👇\n\nAnimasyon şematiktir, ölçekli değildir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: NASA, 'Touchdown! NASA's Mars Perseverance Rover Safely Lands on Red Planet' (18.02.2021); NASA JPL, Mars 2020 Landing Press Kit – Mission Overview; NASA JPL Education, 'Let's Go to Mars! Calculating Launch Windows'; NASA Science, Basics of Space Flight, Bölüm 4 (Trajectories); NASA NSSDC, Mars Fact Sheet.\n\n#kozmoslab #mars #uzay #nasa #perseverance #astronomi #merak #shorts",
+  "etiketler": [
+   "mars",
+   "mars yolculuğu",
+   "perseverance",
+   "nasa",
+   "uzay",
+   "astronomi",
+   "hohmann",
+   "merak lab",
+   "kozmos lab",
+   "shorts"
+  ]
+ },
+ "kaynaklar": [
+  "NASA RELEASE 21-018 (18.02.2021) 'Touchdown! NASA's Mars Perseverance Rover Safely Lands on Red Planet': 'launched July 30, 2020'; 'after a 203-day journey traversing 293 million miles (472 million kilometers)'",
+  "NASA JPL Mars 2020 Landing Press Kit – Mission Overview: 'Perseverance requires 203 days to travel about 293 million miles (471 million kilometers)'; 'Earth laps Mars about once every 26 months. Launch opportunities to Mars occur at the same frequency.'",
+  "NASA JPL Education, 'Let's Go to Mars! Calculating Launch Windows': 'the spacecraft will travel half of one orbit about the sun'; 'a launch opportunity occurs when Mars is 44 degrees ahead of Earth in its orbit'; Hohmann yolu ≈ 259 gün; Dünya 1 AU, Mars 1,52 AU",
+  "NASA Science, Basics of Space Flight Bölüm 4: Mars'a 'using the least propellant possible'; günberi Dünya yörüngesinde, günöte Mars yörüngesinde; 'arrive at the Martian orbit when Mars will be there'; fırsat ≈ 25 ayda bir",
+  "NASA NSSDC Mars Fact Sheet: ortalama yörünge hızı 24,08 km/s; sinodik dönem 779,94 gün (≈ 25,6 ay)",
+  "Hesap: 472 / 149,6 = 3,16 (≈ 3 kat); İstanbul–Ankara ≈ 450 km karayolu → 450 / 24 ≈ 18,8 sn; 26 ay = 2 yıl 2 ay; yelkovan dakikada 6° → 44° / 6 ≈ 7,3 dk"
+ ]
+}

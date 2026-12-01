@@ -1,0 +1,207 @@
+{
+ "kod": "KZ_MRK_36_KUS",
+ "no": "MERAK #36",
+ "tema": "acik",
+ "ses": "charon",
+ "ses_modu": "enerji",
+ "soru": {
+  "ust": "MERAK LAB",
+  "t": "KUŞLAR TELDE<br><i>NEDEN ÇARPILMAZ?</i>"
+ },
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kus",
+   "p": {
+    "mod": "soru"
+   },
+   "metin": "Bu tellerde yüz binlerce volt var. Peki üstüne konan kuş neden çarpılmıyor? Tahminini aklında tut.",
+   "ekran": []
+  },
+  {
+   "id": "s02",
+   "sahne": "kus",
+   "p": {
+    "mod": "gerilim",
+    "kart": 54
+   },
+   "metin": "İletim hattında gerilim üç yüz seksen bin volt. Evdeki prizin bin altı yüz katından fazla.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "HATTIN GERİLİMİ",
+     "say": 380000,
+     "dec": 0,
+     "ek": " V",
+     "k": "üç"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ 1.650 × priz (230 V) 🔌",
+     "k": "prizin"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "sahne": "kus",
+   "p": {
+    "mod": "akim",
+    "kart": 58
+   },
+   "metin": "Ama çarpılmak için gerilim değil, iki nokta arasındaki fark gerekir. Akım ancak bir uçtan girip öbür uçtan çıkabilirse akar.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "çarpan şey: FARK ⚡",
+     "k": "fark"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "sahne": "kus",
+   "p": {
+    "mod": "direnc",
+    "kart": 58
+   },
+   "metin": "Kalın alüminyum telin bir kilometresinin direnci yalnızca sıfır virgül sıfır yedi ohm.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "1 KM TELİN DİRENCİ",
+     "say": 0.07,
+     "dec": 2,
+     "on": "≈ ",
+     "ek": " Ω",
+     "k": "sıfır"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "sahne": "kus",
+   "p": {
+    "mod": "ayak",
+    "kart": 58
+   },
+   "metin": "Kuşun iki ayağı arasında ise sadece beş santim tel var.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "AYAK ARASI",
+     "say": 5,
+     "dec": 0,
+     "ek": " cm",
+     "k": "beş"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ yan yana 2 tane 1 TL 🪙",
+     "k": "tel"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "sahne": "kus",
+   "p": {
+    "mod": "hesap",
+    "kart": 58
+   },
+   "metin": "Telden bin amper aksa bile, bu beş santimdeki fark üç buçuk milivolt çıkar.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "1.000 A <em>×</em> 0,0000035 Ω",
+     "k": "bin"
+    },
+    {
+     "tip": "sayi",
+     "ust": "İKİ AYAK ARASI FARK",
+     "say": 3.5,
+     "dec": 1,
+     "on": "≈ ",
+     "ek": " mV",
+     "k": "üç"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "sahne": "kus",
+   "p": {
+    "mod": "kiyas",
+    "kart": 58
+   },
+   "metin": "Bu, tek bir kalem pilin dört yüz otuzda biri. Akım kuşa girmez, telde yoluna devam eder.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "1,5 V <em>÷</em> 0,0035 V ≈ 430",
+     "k": "kalem"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "sahne": "kus",
+   "p": {
+    "mod": "tehlike",
+    "kart": 58
+   },
+   "metin": "Ama kanadı aynı anda direğe ya da ikinci tele değerse devre tamamlanır ve çarpılır. Bu yüzden tellerden her zaman uzak dur.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "tel + direk = tehlike ⚠️",
+     "k": "direğe"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "sahne": "kus",
+   "p": {
+    "mod": "son",
+    "kart": 54
+   },
+   "metin": "Cevap: kuş tek telde, iki ayağı arasında neredeyse hiç fark yok. Senin tahminin neydi? Yorumlara yaz.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "tek tel = fark yok ✅",
+     "k": "kuş"
+    },
+    {
+     "tip": "etiket",
+     "y": "Yorumlara yaz 👇",
+     "k": "Yorumlara"
+    }
+   ]
+  }
+ ],
+ "yayin": {
+  "baslik": "Kuşlar elektrik telinde neden çarpılmaz? ⚡ #shorts",
+  "aciklama": "Çarpılmak için vücudun iki noktası arasında gerilim farkı olmalı ki akım bir yerden girip başka yerden çıksın. Tek tele konan kuşun iki ayağı aynı tel üzerindedir. Örnek: 400 mm² kesitli (795 kcmil) alüminyum iletken; alüminyum iletkenliği %61,2 IACS → özdirenç ≈ 2,82 × 10⁻⁸ Ω·m → direnç ≈ 0,07 Ω/km. Ayaklar arası 5 cm'de direnç ≈ 0,0000035 Ω; telden 1.000 A aksa bile iki ayak arasındaki fark ≈ 3,5 mV, yani 1,5 V'luk bir kalem pilin yaklaşık 430'da biri. Akım, direnci çok daha küçük olan telde kalır. Türkiye'de ana iletim gerilimi 380 kV, ev prizi 230 V (≈ 1.650 kat). Ama kuş aynı anda iki tele ya da bir tel ile topraklı direğe dokunursa devre tamamlanır ve çarpılır; bu, özellikle büyük kanatlı kuşlar için bilinen bir tehlikedir. İnsanlar için kural aynı: hatlara asla yaklaşmayın. 1.000 A ve 5 cm örnek değerlerdir.\n\nSenin tahminin neydi? Yorumlara yaz 👇\n\nAnimasyon şematiktir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: İTÜ Prof. Dr. Özcan Kalenderli, ELK101 'Yüksek Gerilim Nedir?' (Türkiye gerilim kademeleri, 380 kV); IEC 60038 (230 V); Southwire, 795 kcmil 26/7 ACSR 'Drake' ürün sayfası (1350-H19 alüminyum, %61,2 iletkenlik); IACS bakır özdirenci 1,7241 × 10⁻⁸ Ω·m; Energizer E91 AA ürün veri sayfası (1,5 V); APLIC 2006, Suggested Practices for Avian Protection on Power Lines; ABD Balık ve Yaban Hayatı Servisi (FWS), kuşların elektrik hatlarında çarpılması.\n\n#kozmoslab #elektrik #enerji #fizik #kuş #mühendislik #merak #shorts",
+  "etiketler": [
+   "elektrik",
+   "kuşlar neden çarpılmaz",
+   "yüksek gerilim",
+   "fizik",
+   "enerji",
+   "mühendislik",
+   "merak lab",
+   "kozmos lab",
+   "shorts"
+  ]
+ },
+ "kaynaklar": [
+  "İTÜ, Prof. Dr. Özcan Kalenderli – ELK101 'Yüksek Gerilim Nedir? Neden Gereklidir?': Türkiye'de yüksek gerilim kademeleri 30 (34,5), 66, 154, 380 kV (#28 ile aynı); IEC 60038: 230 V",
+  "Southwire, 795-26/7 ACSR/GA2 'DRAKE' ürün sayfası: 'Hard-drawn aluminum (1350-H19) ... with 61.2% conductivity'; 795 kcmil = 795.000 × 5,067 × 10⁻⁴ mm² = 402,8 mm²",
+  "IACS (Uluslararası Tavlanmış Bakır Standardı): %100 = 1,7241 × 10⁻⁸ Ω·m → %61,2 için ρ = 2,817 × 10⁻⁸ Ω·m; R = ρ / A = 2,817e-8 / 402,8e-6 = 6,99 × 10⁻⁵ Ω/m ≈ 0,07 Ω/km (20 °C, DC; Southwire ACSS/TW Drake satırı 0,1095 Ω/mil = 0,068 Ω/km ile uyumlu)",
+  "Energizer E91 ürün veri sayfası (Form E91NA0323): 'Nominal Voltage: 1.5 volts'",
+  "APLIC (2006) Suggested Practices for Avian Protection on Power Lines ve ABD FWS 'Electrocutions': kuş aynı anda iki iletkene ya da iletken ile topraklı parçaya dokunduğunda çarpılır",
+  "Hesap: 5 cm direnç = 6,99e-5 × 0,05 = 3,5 × 10⁻⁶ Ω; 1.000 A × 3,5e-6 Ω = 0,0035 V = 3,5 mV (örnek akım); 1,5 / 0,0035 = 429 ≈ 430; 380.000 / 230 = 1.652; TCMB: 1 TL madeni para çapı 26,15 mm → 2 × 26,15 = 52,3 mm ≈ 5 cm"
+ ]
+}

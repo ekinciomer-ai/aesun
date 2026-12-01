@@ -661,6 +661,16 @@
             <button type="button" class="k-btn shb-katman-btn" data-kat="sahibinden" aria-pressed="false"><span class="k-dot"></span><span class="k-etiket-metin">🟡 Sahibinden GES Arazi Radarı</span><span class="k-kaynak-pill">Parsel</span></button>
           </div>
         </div>
+
+        <!-- Grup 5: Tüm Türkiye Açık Kaynak Enerji & Kapasite Karşılaştırma (OSM/ODbL) -->
+        <div class="cbs-kat-kategori">
+          <div class="kat-baslik"><span>🌐 5. Açık Enerji &amp; Karşılaştırma</span><small>OSM / ODbL</small></div>
+          <div class="cbs-kat-liste">
+            <button type="button" class="k-btn sebeke-katman-btn" data-kat="osmTmFark" aria-pressed="false"><span class="k-dot"></span><span class="k-etiket-metin">🔍 Çakışmayan OSM TM &amp; Sapma</span><span class="k-kaynak-pill" id="pillOsmTm">Ayıkla</span></button>
+            <button type="button" class="k-btn sebeke-katman-btn" data-kat="osmHatFark" aria-pressed="false"><span class="k-dot"></span><span class="k-etiket-metin">⚡ Çakışmayan OSM Hatlar</span><span class="k-kaynak-pill" id="pillOsmHat">380/154</span></button>
+            <button type="button" class="k-btn shb-katman-btn" data-kat="osmSantral" aria-pressed="false"><span class="k-dot"></span><span class="k-etiket-metin">☀️ TR Açık Enerji Santralleri</span><span class="k-kaynak-pill" id="pillOsmSantral">GES/RES</span></button>
+          </div>
+        </div>
       </aside>
 
       <!-- SAĞ: HARİTA TUVALİ & GEZGİN ÇUBUKLARI -->
@@ -745,6 +755,52 @@
         </div>
 
         <div id="harita"></div>
+
+        <!-- 🔍 OSM Açık Kaynak vs Yetkili Kapasite Karşılaştırma & Ayıklama Paneli -->
+        <div id="osmKarsilastirmaBar" hidden style="background:#0F172A;color:#F8FAFC;border:1.5px solid #38BDF8;border-radius:12px;padding:12px 14px;margin-top:4px">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <span style="background:#0284C7;color:#fff;font-weight:800;font-size:11px;padding:3px 9px;border-radius:6px">🔍 KAPASİTE vs OSM KARŞILAŞTIRMA &amp; AYIKLAMA</span>
+              <span id="osmKarsOzetMetin" style="font-size:11.5px;color:#CBD5E1">Veri yükleniyor…</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+              <select id="osmDurumFiltre" style="background:#1E293B;color:#F8FAFC;border:1px solid #334155;border-radius:6px;padding:4px 8px;font-size:11.5px;font-weight:600">
+                <option value="HEPSI_TM">Tüm Çakışmayan OSM TM'ler</option>
+                <option value="konumsuz_oneri">🎯 Konumsuz Kapasite TM Önerileri</option>
+                <option value="konum_sapma">⚠️ Konum Sapmaları (&gt;2 km — Kapasite Öncelikli)</option>
+                <option value="yeni_yg_tm">🆕 Kapasite'de Yok (154 / 380 kV Aday TM)</option>
+                <option value="yeni_og_tm">🔵 OSM OG / Dağıtım İstasyonları</option>
+                <option value="HAT_FARK">⚡ Çakışmayan OSM Hatları (380 / 154 / OG)</option>
+              </select>
+              <select id="osmIlFiltre" style="background:#1E293B;color:#F8FAFC;border:1px solid #334155;border-radius:6px;padding:4px 8px;font-size:11.5px;font-weight:600">
+                <option value="">Tüm İller (81 İl)</option>
+              </select>
+              <input type="text" id="osmAraInput" placeholder="TM veya hat ara…" style="background:#1E293B;color:#F8FAFC;border:1px solid #334155;border-radius:6px;padding:4px 8px;font-size:11.5px;width:130px">
+              <label style="font-size:11px;color:#94A3B8;display:inline-flex;align-items:center;gap:4px;cursor:pointer">
+                <input type="checkbox" id="osmGizliGosterCb"> Ayıklananları Göster
+              </label>
+              <button type="button" id="btnOsmIndir" style="background:#059669;color:#fff;border:none;border-radius:6px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer">📥 Ayıklanmış JSON</button>
+              <button type="button" id="btnOsmSifirla" style="background:#334155;color:#E2E8F0;border:none;border-radius:6px;padding:5px 9px;font-size:11px;font-weight:700;cursor:pointer">↺ Sıfırla</button>
+            </div>
+          </div>
+          <div style="font-size:11px;color:#94A3B8;margin-bottom:6px">
+            <b>Kural:</b> Kapasite tablosundaki TM konumları ve <code>teias_hat.json</code> hatları yetkili referanstır. Çakışan kayıtlar otomatik elenmiştir; aşağıda yalnızca <b>çakışmayan veya konumu sapan</b> OSM kayıtları listelenir. Haritada inceleyip <b>✅ Koru</b> veya <b>🗑️ Ayıkla</b> diyebilirsiniz.
+          </div>
+          <div style="max-height:230px;overflow-y:auto;border:1px solid #1E293B;border-radius:8px;background:#020617">
+            <table style="width:100%;border-collapse:collapse;font-size:11.5px">
+              <thead>
+                <tr style="background:#1E293B;color:#94A3B8;text-align:left;position:sticky;top:0">
+                  <th style="padding:6px 8px">Durum</th>
+                  <th style="padding:6px 8px">İl</th>
+                  <th style="padding:6px 8px">OSM Adı / Gerilim</th>
+                  <th style="padding:6px 8px">Kapasite Karşılaştırması</th>
+                  <th style="padding:6px 8px;text-align:right">İşlem / Ayıklama</th>
+                </tr>
+              </thead>
+              <tbody id="osmKarsTbody"></tbody>
+            </table>
+          </div>
+        </div>
 
         <div class="lej">
           <div class="lej-sol" id="haritaLejant">
@@ -986,13 +1042,16 @@
     fayWms: false,      // ⚠️ MTA Diri Fay Hatları WMS (tucbs:diri_fay)
     taskinWms: false,   // 🌊 SYGM Taşkın Risk Haritası Q100 WMS (tucbs:taskin_risk_haritasi_q100)
     sahibinden: false,  // 🟡 Sahibinden Uygun Arazi İlan Katmanı
+    osmTmFark: false,   // 🔍 Çakışmayan OSM TM & Konum Sapması Karşılaştırma Katmanı
+    osmHatFark: false,  // ⚡ TEİAŞ KMZ ile Çakışmayan OSM 380/154/OG Hatlar
+    osmSantral: false,  // ☀️ Tüm Türkiye Açık Kaynak Enerji Santralleri (GES/RES/HES)
     isi: false,         // 🔥 İl Kapasite Isı Dolgusu
     ilEtiket: true,     // 🏷️ İl MWe Rozetleri
     sinirlar: true      // 🗺️ İl & EDAŞ Sınır Çizgileri
   };
-  var MAP=null, KAT=null, SECILI_TM_KAT=null, TOPO_KAT=null, OVA_KAT=null, KORUMA_KAT=null, ARAZI_KAT=null, ETIKET_KAT=null, ALTLIKLAR={}, WMS_KATMANLAR={};
-  var OVA_GEO=null, TUCBS_KORUMA_GEO=null, TEIAS_HAT_VERI=null, ANA_CANVAS=null, SINIR_CANVAS=null, TM_CANVAS=null, HAT_RENDERER=null, OVA_RENDERER=null, KORUMA_RENDERER=null;
-  var SON_CIZIM_ANAHTAR={ topo:"", ova:"", koruma:"", tm:"" };
+  var MAP=null, KAT=null, SECILI_TM_KAT=null, TOPO_KAT=null, OVA_KAT=null, KORUMA_KAT=null, ARAZI_KAT=null, ETIKET_KAT=null, OSM_TM_KAT=null, OSM_HAT_KAT=null, OSM_SANTRAL_KAT=null, OSM_SAPMA_KAT=null, ALTLIKLAR={}, WMS_KATMANLAR={};
+  var OVA_GEO=null, TUCBS_KORUMA_GEO=null, TEIAS_HAT_VERI=null, OSM_KARS_VERI=null, OSM_HAT_VERI=null, ANA_CANVAS=null, SINIR_CANVAS=null, TM_CANVAS=null, HAT_RENDERER=null, OVA_RENDERER=null, KORUMA_RENDERER=null;
+  var SON_CIZIM_ANAHTAR={ topo:"", ova:"", koruma:"", tm:"", osmTm:"", osmHat:"", osmSan:"" };
   var seciliOvaSno=null, seciliKorumaId=null, korumaGezginZorla=false, cbsOpaklikOran=0.78, geoYok=false, tmTekHatMod="bara";
   var ILL=null, BOLGE=null, EDAS_RENK={}, IL_GEO=null, BOLGE_GEO=null;
   var PAL=['#D32027','#2F6DB5','#1E9E5A','#F08A24','#8E44AD','#1A97B5','#C0392B','#27AE60','#2980B9','#E67E22','#16A085','#9B59B6','#E74C3C','#3498DB','#C99A00','#11999E','#34495E','#B5651D','#6C7A89','#2C3E50'];
@@ -2939,6 +2998,9 @@
     if(el("korumaGezginBar")){
       el("korumaGezginBar").hidden = !(korumaGezginZorla || KATMAN_ACIK.sit || KATMAN_ACIK.cevreKoruma || KATMAN_ACIK.orman);
     }
+    if(el("osmKarsilastirmaBar")){
+      el("osmKarsilastirmaBar").hidden = !(KATMAN_ACIK.osmTmFark || KATMAN_ACIK.osmHatFark);
+    }
     if(MAP && ILL && BOLGE){
       if(KATMAN_ACIK.sinirlar || KATMAN_ACIK.isi){
         if(!MAP.hasLayer(ILL)) ILL.addTo(MAP);
@@ -2964,6 +3026,9 @@
     if(KATMAN_ACIK.fayWms) adlar.push("MTA Diri Fay");
     if(KATMAN_ACIK.taskinWms) adlar.push("Taşkın Q100");
     if(KATMAN_ACIK.sahibinden) adlar.push("Sahibinden Arazi");
+    if(KATMAN_ACIK.osmTmFark) adlar.push("OSM Çakışmayan TM");
+    if(KATMAN_ACIK.osmHatFark) adlar.push("OSM Çakışmayan Hat");
+    if(KATMAN_ACIK.osmSantral) adlar.push("TR Açık Santraller");
     if(KATMAN_ACIK.isi) adlar.push("İl Isı Dolgusu");
     if(KATMAN_ACIK.ilEtiket) adlar.push("İl Rozet");
     if(KATMAN_ACIK.sinirlar) adlar.push("İl/EDAŞ Sınır");
@@ -3075,6 +3140,21 @@
     }
     if(KATMAN_ACIK.sahibinden){
       parcalar.push('<span><i style="background:#FFE800;border:1px solid #182232"></i>🟡 Sahibinden GES Arazi İlanı (≤5–10 km)</span>');
+    }
+    if(KATMAN_ACIK.osmTmFark){
+      parcalar.push('<span><i style="background:#10B981;border:1.5px solid #FEF08A"></i>🎯 Konumsuz Kapasite TM Önerisi</span>');
+      parcalar.push('<span><i style="background:#F97316;border:1.5px solid #7C2D12"></i>⚠️ OSM Konum Sapması (&gt;2 km)</span>');
+      parcalar.push('<span><i style="background:#38BDF8;border:1.5px solid #0C4A6E"></i>🆕 Kapasite\'de Yok (154/380 kV OSM)</span>');
+    }
+    if(KATMAN_ACIK.osmHatFark){
+      parcalar.push('<span><i style="background:#F43F5E;border-radius:2px;height:4px;vertical-align:middle"></i>⚡ Çakışmayan 380 kV (OSM)</span>');
+      parcalar.push('<span><i style="background:#D946EF;border-radius:2px;height:3px;vertical-align:middle"></i>⚡ Çakışmayan 154 kV (OSM)</span>');
+      parcalar.push('<span><i style="background:#06B6D4;border-radius:2px;height:3px;vertical-align:middle"></i>⚡ Çakışmayan OG Hat (OSM)</span>');
+    }
+    if(KATMAN_ACIK.osmSantral){
+      parcalar.push('<span><i style="background:#FACC15;border:1px solid #854D0E"></i>☀️ GES</span>');
+      parcalar.push('<span><i style="background:#38BDF8;border:1px solid #0369A1"></i>🌬️ RES</span>');
+      parcalar.push('<span><i style="background:#3B82F6;border:1px solid #1E3A8A"></i>💧 HES</span>');
     }
     if(KATMAN_ACIK.isi){
       parcalar.push('<span><i style="background:#059669"></i>İl Isı ≥ 80 MWe</span>');
@@ -3328,6 +3408,9 @@
     // 1. GERÇEK 154 / 380 kV TEİAŞ ŞEBEKE AĞI KATMANI (Önbellekli)
     teiasHatCiz();
 
+    // 1b. AÇIK KAYNAK (OSM) ÇAKIŞMAYAN TM, HAT VE SANTRAL KATMANLARI
+    if(typeof osmAcikKatmanlariCiz === "function") osmAcikKatmanlariCiz();
+
     // 2. SAHİBİNDEN SATILIK UYGUN ARAZİ KATMANI
     sahibindenCiz();
 
@@ -3570,6 +3653,10 @@
       OVA_KAT=L.layerGroup().addTo(MAP);
       KORUMA_KAT=L.layerGroup().addTo(MAP);
       TOPO_KAT=L.layerGroup().addTo(MAP);
+      OSM_HAT_KAT=L.layerGroup().addTo(MAP);
+      OSM_SANTRAL_KAT=L.layerGroup().addTo(MAP);
+      OSM_TM_KAT=L.layerGroup().addTo(MAP);
+      OSM_SAPMA_KAT=L.layerGroup().addTo(MAP);
       ARAZI_KAT=L.layerGroup().addTo(MAP);
       KAT=L.layerGroup().addTo(MAP);
       SECILI_TM_KAT=L.layerGroup().addTo(MAP);
@@ -6642,6 +6729,360 @@
   window.tmPopupKonumSil = function(il, tm){
     tmKonumKaliciSil(il, tm);
   };
+
+  /* ==================== OSM AÇIK KAYNAK ENERJİ & KAPASİTE KARŞILAŞTIRMA / AYIKLAMA ==================== */
+  var OSM_AYIK_KEY = "ae_osm_ayiklama_v1";
+  var OSM_KARARLAR = (function(){
+    try { return JSON.parse(localStorage.getItem(OSM_AYIK_KEY) || "{}"); } catch(e){ return {}; }
+  })();
+  var OSM_YUKLENIYOR = { kars: false, hat: false };
+
+  function osmKararlariKaydet(){
+    try { localStorage.setItem(OSM_AYIK_KEY, JSON.stringify(OSM_KARARLAR)); } catch(e){}
+  }
+
+  function osmVeriYukle(hatGerek){
+    if(!OSM_KARS_VERI && !OSM_YUKLENIYOR.kars){
+      OSM_YUKLENIYOR.kars = true;
+      fetch("osm_karsilastirma.json", { cache: "no-store" })
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(d){
+          OSM_YUKLENIYOR.kars = false;
+          if(!d) return;
+          OSM_KARS_VERI = d;
+          var oz = d.ozet || {};
+          if(el("pillOsmTm")) el("pillOsmTm").textContent = ((oz.osm_tm_konumsuz_oneri||0) + (oz.osm_tm_konum_sapma||0) + (oz.osm_tm_yeni_yg||0)) + " Fark";
+          if(el("pillOsmSantral")) el("pillOsmSantral").textContent = (oz.osm_santral_toplam || 0);
+          osmIlFiltreDoldur();
+          SON_CIZIM_ANAHTAR.osmTm = "";
+          SON_CIZIM_ANAHTAR.osmSan = "";
+          osmAcikKatmanlariCiz();
+        }).catch(function(){ OSM_YUKLENIYOR.kars = false; });
+    }
+    if(hatGerek && !OSM_HAT_VERI && !OSM_YUKLENIYOR.hat){
+      OSM_YUKLENIYOR.hat = true;
+      fetch("osm_hatlar_fark.json", { cache: "no-store" })
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(d){
+          OSM_YUKLENIYOR.hat = false;
+          if(!d) return;
+          OSM_HAT_VERI = d;
+          if(el("pillOsmHat") && d.ozet) el("pillOsmHat").textContent = (d.ozet.yayinlanan || 0) + " Hat";
+          SON_CIZIM_ANAHTAR.osmHat = "";
+          osmAcikKatmanlariCiz();
+        }).catch(function(){ OSM_YUKLENIYOR.hat = false; });
+    }
+  }
+
+  function osmIlFiltreDoldur(){
+    var sel = el("osmIlFiltre");
+    if(!sel || !OSM_KARS_VERI) return;
+    var iller = {};
+    (OSM_KARS_VERI.tm_farklar || []).forEach(function(x){ if(x.il) iller[x.il] = 1; });
+    var sirali = Object.keys(iller).sort(function(a,b){ return a.localeCompare(b, "tr"); });
+    var mev = sel.value;
+    sel.innerHTML = '<option value="">Tüm İller (' + sirali.length + ' İl)</option>'
+      + sirali.map(function(i){ return '<option value="'+esc(i)+'">'+esc(i)+'</option>'; }).join("");
+    if(mev) sel.value = mev;
+  }
+
+  function osmDurumRozet(durum){
+    if(durum === "konumsuz_oneri") return '<span style="background:#065F46;color:#A7F3D0;padding:2px 6px;border-radius:4px;font-weight:700;font-size:10px">🎯 Konumsuz Öneri</span>';
+    if(durum === "konum_sapma") return '<span style="background:#9A3412;color:#FED7AA;padding:2px 6px;border-radius:4px;font-weight:700;font-size:10px">⚠️ Konum Sapması</span>';
+    if(durum === "yeni_yg_tm") return '<span style="background:#075985;color:#BAE6FD;padding:2px 6px;border-radius:4px;font-weight:700;font-size:10px">🆕 Yeni 154/380 kV</span>';
+    return '<span style="background:#1E293B;color:#94A3B8;padding:2px 6px;border-radius:4px;font-weight:700;font-size:10px">🔵 OSM OG/Dağıtım</span>';
+  }
+
+  function osmSapmaCizgiGoster(x){
+    if(!OSM_SAPMA_KAT || !MAP) return;
+    OSM_SAPMA_KAT.clearLayers();
+    if(x.kap_lat != null && x.kap_lon != null){
+      L.polyline([[x.lat, x.lon], [x.kap_lat, x.kap_lon]], {
+        color: "#F97316", weight: 2.5, dashArray: "6,5", opacity: 0.95
+      }).addTo(OSM_SAPMA_KAT);
+      L.circleMarker([x.kap_lat, x.kap_lon], {
+        radius: 9, color: "#22C55E", weight: 2.5, fillColor: "#16A34A", fillOpacity: 0.35
+      }).bindTooltip("✅ Yetkili Kapasite: " + x.kap_tm, { permanent: true, direction: "bottom" }).addTo(OSM_SAPMA_KAT);
+    }
+  }
+
+  window.osmKararVer = function(id, karar){
+    if(!karar) delete OSM_KARARLAR[id];
+    else OSM_KARARLAR[id] = karar;
+    osmKararlariKaydet();
+    SON_CIZIM_ANAHTAR.osmTm = "";
+    SON_CIZIM_ANAHTAR.osmHat = "";
+    if(MAP) try{ MAP.closePopup(); }catch(e){}
+    osmAcikKatmanlariCiz();
+  };
+
+  window.osmKonumOneriAktar = function(il, kapTm, lat, lon){
+    if(typeof tmKonumEkleModuAc === "function" && typeof tmHaritaTiklandi === "function"){
+      tmKonumEkleModuAc(il, kapTm);
+      setTimeout(function(){ tmHaritaTiklandi(lat, lon, null); }, 120);
+    }
+  };
+
+  window.osmKaydaOdaklan = function(id, tip){
+    if(!MAP) return;
+    if(tip === "hat" && OSM_HAT_VERI){
+      var h = (OSM_HAT_VERI.hatlar || []).find(function(x){ return x.id === id; });
+      if(h && h.p && h.p.length){
+        var mid = h.p[Math.floor(h.p.length / 2)];
+        MAP.setView(mid, 12, { animate: true });
+        L.popup().setLatLng(mid).setContent(
+          '<div style="min-width:220px"><b>⚡ ' + esc(h.ad) + '</b><br>'
+          + 'Gerilim: <b>' + esc(h.kv ? h.kv + ' kV' : h.kat) + '</b> · ' + esc(h.km) + ' km<br>'
+          + 'TEİAŞ Çakışma: <b>%' + esc(h.cakis_oran) + '</b> (Çakışmayan OSM Hattı)<br>'
+          + '<div style="margin-top:6px;display:flex;gap:5px">'
+          + '<button onclick="window.osmKararVer(\''+esc(h.id)+'\',\'onay\')" style="background:#16A34A;color:#fff;border:none;border-radius:4px;padding:3px 8px;cursor:pointer;font-weight:700">✅ Koru</button>'
+          + '<button onclick="window.osmKararVer(\''+esc(h.id)+'\',\'ayikla\')" style="background:#DC2626;color:#fff;border:none;border-radius:4px;padding:3px 8px;cursor:pointer;font-weight:700">🗑️ Ayıkla</button>'
+          + '</div></div>'
+        ).openOn(MAP);
+      }
+      return;
+    }
+    if(OSM_KARS_VERI){
+      var x = (OSM_KARS_VERI.tm_farklar || []).find(function(t){ return t.id === id; });
+      if(!x) return;
+      osmSapmaCizgiGoster(x);
+      MAP.setView([x.lat, x.lon], 13, { animate: true });
+      var oneriBtn = (x.durum === "konumsuz_oneri" && x.kap_tm)
+        ? '<button onclick="window.osmKonumOneriAktar(\''+esc(x.il)+'\',\''+esc(x.kap_tm)+'\','+x.lat+','+x.lon+')" style="background:#0284C7;color:#fff;border:none;border-radius:4px;padding:3px 8px;cursor:pointer;font-weight:700">📍 Kapasite\'ye Aktar</button>'
+        : '';
+      L.popup().setLatLng([x.lat, x.lon]).setContent(
+        '<div style="min-width:240px">' + osmDurumRozet(x.durum) + '<br>'
+        + '<b>' + esc(x.ad) + '</b> (' + esc(x.il) + ')<br>'
+        + 'Gerilim: <b>' + esc(x.kv ? x.kv + ' kV' : (x.v || 'Belirtilmemiş')) + '</b> · İşletmeci: ' + esc(x.op || '—') + '<br>'
+        + '<span style="font-size:11px;color:#334155">' + esc(x.not) + '</span><br>'
+        + '<div style="margin-top:6px;display:flex;gap:5px;flex-wrap:wrap">'
+        + oneriBtn
+        + '<button onclick="window.osmKararVer(\''+esc(x.id)+'\',\'onay\')" style="background:#16A34A;color:#fff;border:none;border-radius:4px;padding:3px 8px;cursor:pointer;font-weight:700">✅ Koru</button>'
+        + '<button onclick="window.osmKararVer(\''+esc(x.id)+'\',\'ayikla\')" style="background:#DC2626;color:#fff;border:none;border-radius:4px;padding:3px 8px;cursor:pointer;font-weight:700">🗑️ Ayıkla</button>'
+        + '</div></div>'
+      ).openOn(MAP);
+    }
+  };
+
+  function osmKarsilastirmaTabloCiz(){
+    var tbody = el("osmKarsTbody");
+    var ozEl = el("osmKarsOzetMetin");
+    if(!tbody || !OSM_KARS_VERI) return;
+    var oz = OSM_KARS_VERI.ozet || {};
+    var ayikSay = Object.keys(OSM_KARARLAR).filter(function(k){ return OSM_KARARLAR[k] === "ayikla"; }).length;
+    var onaySay = Object.keys(OSM_KARARLAR).filter(function(k){ return OSM_KARARLAR[k] === "onay"; }).length;
+
+    if(ozEl){
+      ozEl.innerHTML = '✅ Eşleşen (Kapasite Öncelikli): <b style="color:#4ADE80">' + (oz.osm_tm_eslesen||0) + ' TM</b>'
+        + ' · 🎯 Konumsuz Öneri: <b style="color:#34D399">' + (oz.osm_tm_konumsuz_oneri||0) + '</b>'
+        + ' · ⚠️ Sapma (&gt;2km): <b style="color:#FB923C">' + (oz.osm_tm_konum_sapma||0) + '</b>'
+        + ' · 🆕 Yeni 154/380kV: <b style="color:#38BDF8">' + (oz.osm_tm_yeni_yg||0) + '</b>'
+        + ' · ⚡ Çakışmayan Hat: <b style="color:#F472B6">' + (oz.osm_hat_yayinlanan||0) + '</b> (Çakışan ' + (oz.osm_hat_cakisan||0) + ' elendi)'
+        + ' · ✅ ' + onaySay + ' / 🗑️ ' + ayikSay;
+    }
+
+    var durumF = el("osmDurumFiltre") ? el("osmDurumFiltre").value : "HEPSI_TM";
+    var ilF = el("osmIlFiltre") ? el("osmIlFiltre").value : "";
+    var araF = el("osmAraInput") ? el("osmAraInput").value.trim().toLocaleLowerCase("tr") : "";
+    var gizliGoster = el("osmGizliGosterCb") ? el("osmGizliGosterCb").checked : false;
+
+    if(durumF === "HAT_FARK"){
+      if(!OSM_HAT_VERI){
+        osmVeriYukle(true);
+        tbody.innerHTML = '<tr><td colspan="5" style="padding:12px;text-align:center;color:#94A3B8">Çakışmayan OSM hatları yükleniyor…</td></tr>';
+        return;
+      }
+      var hList = (OSM_HAT_VERI.hatlar || []).filter(function(h){
+        var kr = OSM_KARARLAR[h.id];
+        if(!gizliGoster && kr === "ayikla") return false;
+        if(ilF && h.il !== ilF) return false;
+        if(araF && (h.ad + " " + h.il + " " + (h.op||"")).toLocaleLowerCase("tr").indexOf(araF) < 0) return false;
+        return true;
+      });
+      tbody.innerHTML = hList.slice(0, 150).map(function(h){
+        var kr = OSM_KARARLAR[h.id];
+        var st = kr === "ayikla" ? "opacity:0.45;text-decoration:line-through" : (kr === "onay" ? "background:rgba(22,163,74,0.12)" : "");
+        return '<tr style="border-bottom:1px solid #1E293B;'+st+'">'
+          + '<td style="padding:5px 8px"><span style="background:'+(h.kat==="380"?"#9F1239":(h.kat==="154"?"#86198F":"#155E75"))+';color:#fff;padding:2px 6px;border-radius:4px;font-weight:700;font-size:10px">⚡ '+esc(h.kat)+' kV</span></td>'
+          + '<td style="padding:5px 8px;color:#E2E8F0">'+esc(h.il)+'</td>'
+          + '<td style="padding:5px 8px"><b>'+esc(h.ad)+'</b> <small style="color:#94A3B8">('+esc(h.km)+' km)</small></td>'
+          + '<td style="padding:5px 8px;color:#94A3B8">TEİAŞ Çakışma: %'+esc(h.cakis_oran)+' · '+esc(h.op||'OSM')+'</td>'
+          + '<td style="padding:5px 8px;text-align:right;white-space:nowrap">'
+            + '<button onclick="window.osmKaydaOdaklan(\''+esc(h.id)+'\',\'hat\')" style="background:#1E293B;color:#38BDF8;border:1px solid #334155;border-radius:4px;padding:2px 7px;cursor:pointer;font-size:10.5px;margin-right:3px">🎯 Göster</button>'
+            + '<button onclick="window.osmKararVer(\''+esc(h.id)+'\',\'onay\')" style="background:#065F46;color:#A7F3D0;border:none;border-radius:4px;padding:2px 6px;cursor:pointer;font-size:10.5px;margin-right:3px">✅</button>'
+            + '<button onclick="window.osmKararVer(\''+esc(h.id)+'\',\'ayikla\')" style="background:#7F1D1D;color:#FECACA;border:none;border-radius:4px;padding:2px 6px;cursor:pointer;font-size:10.5px">🗑️</button>'
+          + '</td></tr>';
+      }).join("") || '<tr><td colspan="5" style="padding:12px;text-align:center;color:#94A3B8">Filtreye uyan çakışmayan hat bulunamadı.</td></tr>';
+      return;
+    }
+
+    var tList = (OSM_KARS_VERI.tm_farklar || []).filter(function(x){
+      var kr = OSM_KARARLAR[x.id];
+      if(!gizliGoster && kr === "ayikla") return false;
+      if(durumF !== "HEPSI_TM" && x.durum !== durumF) return false;
+      if(ilF && x.il !== ilF) return false;
+      if(araF && (x.ad + " " + x.il + " " + (x.kap_tm||"") + " " + (x.op||"")).toLocaleLowerCase("tr").indexOf(araF) < 0) return false;
+      return true;
+    });
+
+    tbody.innerHTML = tList.slice(0, 180).map(function(x){
+      var kr = OSM_KARARLAR[x.id];
+      var st = kr === "ayikla" ? "opacity:0.45;text-decoration:line-through" : (kr === "onay" ? "background:rgba(22,163,74,0.12)" : "");
+      return '<tr style="border-bottom:1px solid #1E293B;'+st+'">'
+        + '<td style="padding:5px 8px;white-space:nowrap">' + osmDurumRozet(x.durum) + '</td>'
+        + '<td style="padding:5px 8px;color:#E2E8F0;white-space:nowrap">' + esc(x.il) + '</td>'
+        + '<td style="padding:5px 8px"><b>' + esc(x.ad) + '</b>' + (x.kv ? ' <span style="color:#38BDF8">(' + x.kv + ' kV)</span>' : '') + '</td>'
+        + '<td style="padding:5px 8px;color:#94A3B8">' + esc(x.not) + '</td>'
+        + '<td style="padding:5px 8px;text-align:right;white-space:nowrap">'
+          + '<button onclick="window.osmKaydaOdaklan(\''+esc(x.id)+'\',\'tm\')" style="background:#1E293B;color:#38BDF8;border:1px solid #334155;border-radius:4px;padding:2px 7px;cursor:pointer;font-size:10.5px;margin-right:3px">🎯 Göster</button>'
+          + '<button onclick="window.osmKararVer(\''+esc(x.id)+'\',\'onay\')" title="Onayla / Koru" style="background:#065F46;color:#A7F3D0;border:none;border-radius:4px;padding:2px 6px;cursor:pointer;font-size:10.5px;margin-right:3px">✅</button>'
+          + '<button onclick="window.osmKararVer(\''+esc(x.id)+'\',\'ayikla\')" title="Ayıkla / Gizle" style="background:#7F1D1D;color:#FECACA;border:none;border-radius:4px;padding:2px 6px;cursor:pointer;font-size:10.5px">🗑️</button>'
+        + '</td></tr>';
+    }).join("") || '<tr><td colspan="5" style="padding:12px;text-align:center;color:#94A3B8">Filtreye uyan kayıt bulunamadı.</td></tr>';
+  }
+
+  function osmAcikKatmanlariCiz(){
+    if(!MAP) return;
+    var herhangi = KATMAN_ACIK.osmTmFark || KATMAN_ACIK.osmHatFark || KATMAN_ACIK.osmSantral;
+    if(herhangi){
+      osmVeriYukle(KATMAN_ACIK.osmHatFark);
+    }
+    var ilF = (el("osmIlFiltre") && el("osmIlFiltre").value) || (el("fil") && el("fil").value) || "";
+    var durumF = el("osmDurumFiltre") ? el("osmDurumFiltre").value : "HEPSI_TM";
+    var gizliGoster = el("osmGizliGosterCb") ? el("osmGizliGosterCb").checked : false;
+    var cRenderer = ANA_CANVAS || undefined;
+
+    // 1. Çakışmayan OSM TM'ler
+    if(OSM_TM_KAT){
+      if(!KATMAN_ACIK.osmTmFark || !OSM_KARS_VERI){
+        if(SON_CIZIM_ANAHTAR.osmTm !== "kapali"){
+          OSM_TM_KAT.clearLayers();
+          if(OSM_SAPMA_KAT) OSM_SAPMA_KAT.clearLayers();
+          SON_CIZIM_ANAHTAR.osmTm = "kapali";
+        }
+      } else {
+        var tmKey = [ilF, durumF, gizliGoster?1:0, Object.keys(OSM_KARARLAR).length].join("|");
+        if(SON_CIZIM_ANAHTAR.osmTm !== tmKey){
+          SON_CIZIM_ANAHTAR.osmTm = tmKey;
+          OSM_TM_KAT.clearLayers();
+          (OSM_KARS_VERI.tm_farklar || []).forEach(function(x){
+            var kr = OSM_KARARLAR[x.id];
+            if(!gizliGoster && kr === "ayikla") return;
+            if(durumF !== "HEPSI_TM" && durumF !== "HAT_FARK" && x.durum !== durumF) return;
+            if(ilF && x.il !== ilF) return;
+            // OG istasyonları tüm Türkiye görünümünde kalabalık yapmasın; il seçiliyse veya özellikle OG seçildiyse çiz
+            if(x.durum === "yeni_og_tm" && !ilF && durumF !== "yeni_og_tm") return;
+            var col = x.durum === "konumsuz_oneri" ? "#10B981" : (x.durum === "konum_sapma" ? "#F97316" : (x.durum === "yeni_yg_tm" ? "#38BDF8" : "#94A3B8"));
+            var rad = x.durum === "yeni_og_tm" ? 4.2 : 6.5;
+            var mk = L.circleMarker([x.lat, x.lon], {
+              pane: "tmPane", renderer: TM_CANVAS || cRenderer,
+              radius: rad, color: kr === "onay" ? "#FEF08A" : "#0F172A", weight: kr === "onay" ? 2.2 : 1.4,
+              fillColor: col, fillOpacity: kr === "ayikla" ? 0.25 : 0.90
+            });
+            mk.on("click", function(){ window.osmKaydaOdaklan(x.id, "tm"); });
+            mk.addTo(OSM_TM_KAT);
+          });
+        }
+      }
+    }
+
+    // 2. Çakışmayan OSM Hatları (380/154/OG)
+    if(OSM_HAT_KAT){
+      if(!KATMAN_ACIK.osmHatFark || !OSM_HAT_VERI){
+        if(SON_CIZIM_ANAHTAR.osmHat !== "kapali"){
+          OSM_HAT_KAT.clearLayers();
+          SON_CIZIM_ANAHTAR.osmHat = "kapali";
+        }
+      } else {
+        var hKey = [ilF, gizliGoster?1:0, Object.keys(OSM_KARARLAR).length].join("|");
+        if(SON_CIZIM_ANAHTAR.osmHat !== hKey){
+          SON_CIZIM_ANAHTAR.osmHat = hKey;
+          OSM_HAT_KAT.clearLayers();
+          (OSM_HAT_VERI.hatlar || []).forEach(function(h){
+            var kr = OSM_KARARLAR[h.id];
+            if(!gizliGoster && kr === "ayikla") return;
+            if(ilF && h.il !== ilF) return;
+            var col = h.kat === "380" ? "#F43F5E" : (h.kat === "154" ? "#D946EF" : "#06B6D4");
+            var w = h.kat === "380" ? 2.8 : (h.kat === "154" ? 2.1 : 1.5);
+            var pl = L.polyline(h.p, {
+              renderer: cRenderer, color: col, weight: w,
+              opacity: kr === "ayikla" ? 0.2 : 0.85,
+              dashArray: h.kat === "OG" ? "5,4" : null, smoothFactor: 1.4
+            });
+            pl.on("click", function(){ window.osmKaydaOdaklan(h.id, "hat"); });
+            pl.addTo(OSM_HAT_KAT);
+          });
+        }
+      }
+    }
+
+    // 3. Türkiye Açık Enerji Santralleri (GES/RES/HES)
+    if(OSM_SANTRAL_KAT){
+      if(!KATMAN_ACIK.osmSantral || !OSM_KARS_VERI){
+        if(SON_CIZIM_ANAHTAR.osmSan !== "kapali"){
+          OSM_SANTRAL_KAT.clearLayers();
+          SON_CIZIM_ANAHTAR.osmSan = "kapali";
+        }
+      } else {
+        var sKey = ilF || "ALL";
+        if(SON_CIZIM_ANAHTAR.osmSan !== sKey){
+          SON_CIZIM_ANAHTAR.osmSan = sKey;
+          OSM_SANTRAL_KAT.clearLayers();
+          var srcRenk = { solar: "#FACC15", wind: "#38BDF8", hydro: "#3B82F6", geothermal: "#F97316", nuclear: "#A855F7", biomass: "#22C55E", biogas: "#22C55E" };
+          (OSM_KARS_VERI.santraller || []).forEach(function(p){
+            if(ilF && p.il !== ilF) return;
+            var col = srcRenk[p.src] || "#94A3B8";
+            var mk = L.circleMarker([p.lat, p.lon], {
+              renderer: cRenderer, radius: (p.mw && p.mw >= 50) ? 5.8 : 3.8,
+              color: "#0F172A", weight: 1, fillColor: col, fillOpacity: 0.90
+            });
+            mk.on("click", function(){
+              L.popup().setLatLng([p.lat, p.lon]).setContent(
+                '<div style="min-width:200px"><b>☀️ ' + esc(p.ad) + '</b><br>'
+                + 'Kaynak: <b>' + esc(p.tip) + '</b>' + (p.mw ? ' · <b style="color:#16A34A">' + p.mw + ' MW</b>' : '') + '<br>'
+                + 'İl: ' + esc(p.il) + ' · İşletmeci: ' + esc(p.op || '—') + '<br>'
+                + '<small style="color:#64748B">OpenStreetMap (ODbL) · ' + esc(p.id) + '</small></div>'
+              ).openOn(MAP);
+            });
+            mk.addTo(OSM_SANTRAL_KAT);
+          });
+        }
+      }
+    }
+
+    if(KATMAN_ACIK.osmTmFark || KATMAN_ACIK.osmHatFark){
+      osmKarsilastirmaTabloCiz();
+    }
+  }
+
+  ["osmDurumFiltre", "osmIlFiltre", "osmGizliGosterCb"].forEach(function(id){
+    if(el(id)) el(id).addEventListener("change", function(){
+      SON_CIZIM_ANAHTAR.osmTm = "";
+      SON_CIZIM_ANAHTAR.osmHat = "";
+      osmAcikKatmanlariCiz();
+    });
+  });
+  if(el("osmAraInput")) el("osmAraInput").addEventListener("input", osmKarsilastirmaTabloCiz);
+  if(el("btnOsmSifirla")) el("btnOsmSifirla").addEventListener("click", function(){
+    if(!confirm("Tüm OSM onay / ayıklama seçimleri sıfırlansın mı?")) return;
+    OSM_KARARLAR = {};
+    osmKararlariKaydet();
+    SON_CIZIM_ANAHTAR.osmTm = "";
+    SON_CIZIM_ANAHTAR.osmHat = "";
+    osmAcikKatmanlariCiz();
+  });
+  if(el("btnOsmIndir")) el("btnOsmIndir").addEventListener("click", function(){
+    var blob = new Blob([JSON.stringify({
+      tarih: new Date().toISOString(),
+      kararlar: OSM_KARARLAR,
+      onaylananlar: Object.keys(OSM_KARARLAR).filter(function(k){ return OSM_KARARLAR[k] === "onay"; }),
+      ayiklananlar: Object.keys(OSM_KARARLAR).filter(function(k){ return OSM_KARARLAR[k] === "ayikla"; })
+    }, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "kapasite_osm_ayiklama.json";
+    a.click();
+  });
 
   pgesInit();
 

@@ -529,7 +529,7 @@
   <div class="sema-panel">
     <div class="sema-ust">
       <h2>1. TEİAŞ Trafo Merkezi → 34,5 kV OG Dağıtım &amp; OSB Kapasite Akış ve Erime Şeması</h2>
-      <span class="kay">Veri: TEİAŞ 02.03 / 16.07 / 01.10.2026 · derleme <a href="https://kaangokay.com/wp-content/uploads/ges/Lisanssiz_Analiz_Platformu_2026.html#s-kapasite" target="_blank" rel="noopener">kaangokay.com</a></span>
+      <span class="kay">Veri: TEİAŞ 02.03 / 16.07 / 01.10 / 02.11.2026 · derleme <a href="https://kaangokay.com/wp-content/uploads/ges/Lisanssiz_Analiz_Platformu_2026.html#s-kapasite" target="_blank" rel="noopener">kaangokay.com</a></span>
     </div>
     <div class="svg-wrap" id="ulusalSema"></div>
   </div>
@@ -973,6 +973,7 @@
           <th data-k="m0203" class="num">02.03.2026 <span class="ok">↕</span></th>
           <th data-k="m1607" class="num">16.07.2026 <span class="ok">↕</span></th>
           <th data-k="m0110" class="num">01.10.2026 <span class="ok">↕</span></th>
+          <th data-k="m0211" class="num">02.11.2026 <span class="ok">↕</span></th>
           <th data-k="delta" class="num">Δ Değişim <span class="ok">↕</span></th>
           <th>Başvuru Durumu</th>
         </tr></thead>
@@ -1021,9 +1022,9 @@
     ["GDZ EDAŞ",         "ADM EDAŞ",         "Akdeniz EDAŞ",     "Toroslar EDAŞ",  "AKEDAŞ",          "Dicle EDAŞ",      "Vangölü EDAŞ"]
   ];
   var IL2EDAS={}; (function(){ for(var e in EDAS_IL){ EDAS_IL[e].forEach(function(il){ (IL2EDAS[il]=IL2EDAS[il]||[]).push(e); }); } })();
-  var A=["il","tm","bara","edas","m0203","m1607","m0110","lat","lon"];
-  var PKEY=["m0203","m1607","m0110"];
-  var tumu=[], donemler=[], aktif=2;
+  var A=["il","tm","bara","edas","m0203","m1607","m0110","m0211","lat","lon"];
+  var PKEY=["m0203","m1607","m0110","m0211"]; var SON=PKEY.length-1;
+  var tumu=[], donemler=[], aktif=3;
   var gorunen=[], siraK="akt", siraYon=-1, seciliRow=null;
   var semaMod="kartogram"; // kartogram | agac
   var aktifAltlik="osm";
@@ -1124,7 +1125,7 @@
   function ulusalSemaCiz(rows){
     var m0 = rows.reduce(function(s,r){return s+pv(r,0);},0);
     var m1 = rows.reduce(function(s,r){return s+pv(r,1);},0);
-    var m2 = rows.reduce(function(s,r){return s+pv(r,2);},0);
+    var m2 = rows.reduce(function(s,r){return s+pv(r,SON);},0);
     var kul = Math.max(0, m0 - m2);
     var oran = m0 > 0 ? Math.min(100, Math.max(0, (m0 - m2)/m0*100)) : 0;
     var pozSay = rows.filter(function(r){return av(r)>0;}).length;
@@ -1160,9 +1161,9 @@
       +'<line x1="442" y1="70" x2="488" y2="70" stroke="#D32027" stroke-width="3" marker-end="url(#okK)"/>'
       +'<text x="465" y="58" text-anchor="middle" font-family="Archivo,sans-serif" font-size="10" font-weight="700" fill="#D32027">'+fmt(m2-m1)+'</text>'
 
-      +'<rect x="492" y="18" width="200" height="105" rx="12" fill="#FFF8F8" stroke="'+(aktif===2?'#D32027':'#CFD5DE')+'" stroke-width="'+(aktif===2?3:1.8)+'"/>'
+      +'<rect x="492" y="18" width="200" height="105" rx="12" fill="#FFF8F8" stroke="'+(aktif===SON?'#D32027':'#CFD5DE')+'" stroke-width="'+(aktif===SON?3:1.8)+'"/>'
       +'<rect x="492" y="18" width="200" height="26" rx="12" fill="#D32027"/>'
-      +'<text x="592" y="35" text-anchor="middle" font-family="Archivo,sans-serif" font-size="11" font-weight="800" fill="#FFF">3. DÖNEM · 01.10.2026 (GÜNCEL)</text>'
+      +'<text x="592" y="35" text-anchor="middle" font-family="Archivo,sans-serif" font-size="11" font-weight="800" fill="#FFF">SON DÖNEM · 02.11.2026 (GÜNCEL)</text>'
       +'<text x="592" y="72" text-anchor="middle" font-family="Archivo,sans-serif" font-size="23" font-weight="800" fill="#D32027">'+fmt(m2)+' MWe</text>'
       +'<text x="592" y="92" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#181B20">Kalan Tahsis Edilebilir Güç</text>'
       +'<text x="592" y="110" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="10.5" font-weight="700" fill="#1E9E5A">'+fmt0(pozSay)+' Aktif Kapasiteli Bara</text>'
@@ -1528,7 +1529,7 @@
     var baralar = tumu.filter(function(x){ return x.il===r.il && x.tm===r.tm; });
     var top0 = baralar.reduce(function(s,x){return s+pv(x,0);},0);
     var top1 = baralar.reduce(function(s,x){return s+pv(x,1);},0);
-    var top2 = baralar.reduce(function(s,x){return s+pv(x,2);},0);
+    var top2 = baralar.reduce(function(s,x){return s+pv(x,SON);},0);
     var topAkt = baralar.reduce(function(s,x){return s+av(x);},0);
     var maxD = Math.max(1, top0, top1, top2);
 
@@ -1661,7 +1662,7 @@
         +'<text x="464" y="136" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="9.5" fill="#5A6270">16.07</text>'
         +'<rect x="492" y="'+(122-b2)+'" width="24" height="'+Math.max(3,b2)+'" rx="3" fill="'+(top2>0?'#1E9E5A':'#D32027')+'"/>'
         +'<text x="504" y="'+(118-b2)+'" text-anchor="middle" font-family="Archivo,sans-serif" font-size="9.5" font-weight="800" fill="'+(top2>0?'#1E9E5A':'#D32027')+'">'+fmt(top2)+'</text>'
-        +'<text x="504" y="136" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="9.5" font-weight="700" fill="#181B20">01.10</text>'
+        +'<text x="504" y="136" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="9.5" font-weight="700" fill="#181B20">02.11</text>'
 
         // Alt Mühendislik Özeti Bandı
         +'<rect x="10" y="154" width="520" height="28" rx="7" fill="#182232"/>'
@@ -2949,13 +2950,13 @@
     rows=rows.slice().sort(function(a,b){
       var x,y;
       if(key==="akt"){x=av(a);y=av(b);return (x-y)*siraYon;}
-      if(key==="delta"){x=pv(a,2)-pv(a,0);y=pv(b,2)-pv(b,0);return (x-y)*siraYon;}
-      if(key==="m0203"||key==="m1607"||key==="m0110"){x=+a[key]||0;y=+b[key]||0;return (x-y)*siraYon;}
+      if(key==="delta"){x=pv(a,SON)-pv(a,0);y=pv(b,SON)-pv(b,0);return (x-y)*siraYon;}
+      if(PKEY.indexOf(key)>=0){x=+a[key]||0;y=+b[key]||0;return (x-y)*siraYon;}
       return String(a[key]||"").localeCompare(String(b[key]||""),"tr")*siraYon;
     });
     var MAXN=1200, tb=el("tbody");
     tb.innerHTML=rows.slice(0,MAXN).map(function(r){
-      var d=pv(r,2)-pv(r,0);
+      var d=pv(r,SON)-pv(r,0);
       var vAkt=av(r);
       function c(p){var v=pv(r,p);return '<td class="num'+(v>0?"":" z")+(p===aktif?" act":"")+'">'+fmt(v)+'</td>';}
       var ds=d<0?'<td class="num" style="color:var(--red-d)">'+fmt(d)+'</td>':(d>0?'<td class="num" style="color:#1E9E5A">+'+fmt(d)+'</td>':'<td class="num z">0,00</td>');
@@ -2967,7 +2968,7 @@
         +'<td><b>'+esc(r.il)+'</b></td>'
         +'<td class="tm"><a href="#" class="tmlink" data-tm="'+esc(r.tm)+'" data-bara="'+esc(r.bara||"")+'">'+esc(r.tm)+'</a>'+(r.lat==null?'<span class="tm-konumsuz-pill" data-ekle-il="'+esc(r.il)+'" data-ekle-tm="'+esc(r.tm)+'" title="Bu TM&#39;nin harita konumu yok — haritadan konum belirlemek için tıklayın">📍 Konum Ekle</span>':'')+'</td>'
         +'<td><span class="bara-pill">'+esc(r.bara||"Tek")+'</span></td>'
-        +'<td>'+esc(r.edas||"")+'</td>'+c(0)+c(1)+c(2)+ds
+        +'<td>'+esc(r.edas||"")+'</td>'+c(0)+c(1)+c(2)+c(3)+ds
         +'<td>'+drm+'</td></tr>';
     }).join("");
     el("durum").hidden=rows.length>0;
@@ -3214,12 +3215,12 @@
     var rShbUrl = shbUrlUret(r.il, rIlce, "tarla", "price_asc", "");
     var ayniTmBaralar = tumu.filter(function(x){ return x.tm === r.tm && x.il === r.il; });
     if(!ayniTmBaralar.length) ayniTmBaralar = [r];
-    var sonToplam = ayniTmBaralar.reduce(function(s, x){ return s + pv(x, 2); }, 0);
-    var aktifBaraSon = pv(r, 2);
-    var d = pv(r, 2) - pv(r, 0);
+    var sonToplam = ayniTmBaralar.reduce(function(s, x){ return s + pv(x,SON); }, 0);
+    var aktifBaraSon = pv(r,SON);
+    var d = pv(r,SON) - pv(r, 0);
 
     var baraSatirlari = ayniTmBaralar.map(function(b){
-      var bSon = pv(b, 2);
+      var bSon = pv(b,SON);
       var secB = (b.bara === r.bara);
       return '<div style="display:flex;justify-content:space-between;align-items:center;padding:3px 6px;border-radius:4px;background:'+(secB?'#EFF6FF':'#F8FAFC')+';border:1px solid '+(secB?'#93C5FD':'#E2E8F0')+';font-size:11px;margin-top:3px">'
         +'<span><b>'+esc(b.bara || "Tek Bara")+'</b>'+(secB?' <small style="color:#1D4ED8">(Seçili)</small>':'')+'</span>'
@@ -3230,18 +3231,18 @@
     return '<div style="min-width:255px">'
       +'<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px">'
         +'<span style="background:#0F172A;color:#38BDF8;font-weight:800;font-size:10px;padding:2px 7px;border-radius:4px">⚡ TRAFO MERKEZİ SON KAPASİTE</span>'
-        +'<span style="font-size:10.5px;color:#64748B;font-weight:700">01.10.2026</span>'
+        +'<span style="font-size:10.5px;color:#64748B;font-weight:700">02.11.2026</span>'
       +'</div>'
       +'<div style="font-size:13.5px;font-weight:800;color:#0F172A">'+esc(r.tm)+' <span style="color:#475569;font-weight:700">('+esc(r.bara||"Tek")+')</span></div>'
       +'<div style="font-size:11px;color:#475569;margin-bottom:6px">'+esc(r.il)+' / '+esc(rIlce)+' · '+esc(r.edas||"—")+'</div>'
       +'<div style="padding:7px 9px;border-radius:7px;background:'+(aktifBaraSon>0?'#DCFCE7':'#FEE2E2')+';border:1.5px solid '+(aktifBaraSon>0?'#22C55E':'#EF4444')+';margin-bottom:6px">'
-        +'<div style="font-size:10px;font-weight:800;text-transform:uppercase;color:'+(aktifBaraSon>0?'#166534':'#991B1B')+'">SEÇİLİ BARA SON KAPASİTE (01.10.2026)</div>'
+        +'<div style="font-size:10px;font-weight:800;text-transform:uppercase;color:'+(aktifBaraSon>0?'#166534':'#991B1B')+'">SEÇİLİ BARA SON KAPASİTE (02.11.2026)</div>'
         +'<div style="font-size:18px;font-weight:900;color:'+(aktifBaraSon>0?'#15803D':'#DC2626')+';line-height:1.2">'+fmt(aktifBaraSon)+' MWe <span style="font-size:11px;font-weight:700;color:#475569">(~'+fmt(aktifBaraSon*1.25)+' MWp DC)</span></div>'
         +(ayniTmBaralar.length > 1 ? '<div style="font-size:11px;font-weight:800;color:#0F172A;margin-top:3px">TM Toplam ('+ayniTmBaralar.length+' Bara): '+fmt(sonToplam)+' MWe</div>' : '')
       +'</div>'
       +(ayniTmBaralar.length > 1 ? '<div style="margin-bottom:6px"><div style="font-size:10px;font-weight:800;color:#475569;text-transform:uppercase">Bara Bazlı Son Kapasiteler</div>'+baraSatirlari+'</div>' : '')
       +'<div style="font-size:11px;color:#334155;background:#F8FAFC;padding:5px 7px;border-radius:5px;border:1px solid #E2E8F0">'
-        +'02.03: <b>'+fmt(pv(r,0))+'</b> → 16.07: <b>'+fmt(pv(r,1))+'</b> → 01.10: <b>'+fmt(pv(r,2))+' MWe</b>'
+        +'02.03: <b>'+fmt(pv(r,0))+'</b> → 16.07: <b>'+fmt(pv(r,1))+'</b> → 01.10: <b>'+fmt(pv(r,2))+'</b> → 02.11: <b>'+fmt(pv(r,SON))+' MWe</b>'
         +'<br><small style="color:#64748B">6 Aylık Δ Değişim: '+fmt(d)+' MWe</small>'
       +'</div>'
       +(tmKonumSoruGerekliMi(r)
@@ -3265,9 +3266,9 @@
     SECILI_TM_KAT.clearLayers();
     if(!r || r.lat == null || r.lon == null) return;
 
-    var sonMwe = pv(r, 2);
+    var sonMwe = pv(r,SON);
     var ayniTm = tumu.filter(function(x){ return x.tm === r.tm && x.il === r.il; });
-    var topSonMwe = ayniTm.reduce(function(s, x){ return s + pv(x, 2); }, 0);
+    var topSonMwe = ayniTm.reduce(function(s, x){ return s + pv(x,SON); }, 0);
 
     // Seçili TM vurgu halkası (TM_CANVAS / tmPane üzerinde, sınır poligonlarının üstünde)
     L.circleMarker([r.lat, r.lon], {
@@ -3433,7 +3434,7 @@
       if(KATMAN_ACIK.kapasite){
         rows.forEach(function(r){
           var v = av(r);
-          var d = pv(r,2) - pv(r,0);
+          var d = pv(r,SON) - pv(r,0);
           var fRenk, sRenk, rad;
 
           if(KATMAN_ACIK.erime){
@@ -6326,6 +6327,7 @@
           m0203: isFinite(Number(ek.m0203)) ? Number(ek.m0203) : mwe,
           m1607: isFinite(Number(ek.m1607)) ? Number(ek.m1607) : mwe,
           m0110: mwe,
+          m0211: mwe,
           lat: ek.lat != null ? Number(ek.lat) : null,
           lon: ek.lon != null ? Number(ek.lon) : null,
           ozelKonum: true,
@@ -6337,6 +6339,7 @@
           mevcutRow.m0203 = isFinite(Number(ek.m0203)) ? Number(ek.m0203) : mwe;
           mevcutRow.m1607 = isFinite(Number(ek.m1607)) ? Number(ek.m1607) : mwe;
           mevcutRow.m0110 = mwe;
+          mevcutRow.m0211 = mwe;
           if(ek.edas) mevcutRow.edas = ek.edas;
           if(ek.lat != null) mevcutRow.lat = Number(ek.lat);
           if(ek.lon != null) mevcutRow.lon = Number(ek.lon);
@@ -7107,7 +7110,7 @@
         el("bolgeKutuSec").value = "Meram EDAŞ";
       }
       var konumlu=tumu.filter(function(r){return r.lat!=null;}).length;
-      el("meta2").textContent=d.tm_sayi+" trafo merkezi barası · 3 dönem (02.03 → 16.07 → 01.10.2026) · "+konumlu+" coğrafi konumlu · 5 Harita Altlığı + 16 Bağımsız CBS Katmanı (Sit, Çevre Koruma, OGM Orman, 286 Ova, TEİAŞ Şebeke, TUCBS 375 Katman)";
+      el("meta2").textContent=d.tm_sayi+" trafo merkezi barası · 4 dönem (02.03 → 16.07 → 01.10 → 02.11.2026) · "+konumlu+" coğrafi konumlu · 5 Harita Altlığı + 16 Bağımsız CBS Katmanı (Sit, Çevre Koruma, OGM Orman, 286 Ova, TEİAŞ Şebeke, TUCBS 375 Katman)";
       el("not").innerHTML="<b>Mühendislik &amp; CBS Notu:</b> “Kalan kapasite”, ilgili TEİAŞ yayınında o trafo merkezi barasında dağıtım seviyesinden (34,5 kV) tahsis edilebilecek güncel MWe gücüdür; 0,00 MWe olan baralar yeni lisanssız çağrı mektubu başvurusuna kapalıdır. Sol <b>CBS Katman Matrisi</b> üzerinden <b>154/380 kV TEİAŞ Şebeke Ağı (KMZ)</b>, <b>Doğal Sit Alanları (TVKGM)</b>, <b>ÖÇKB / Milli Park / Tabiat Parkları (DKMP)</b>, <b>OGM Orman Alanları &amp; 10m Orman Örtüsü</b>, <b>286 Büyük Ova Koruma Alanı</b>, <b>CORINE Arazi Örtüsü</b>, <b>MTA Diri Fay &amp; SYGM Taşkın Risk (Q100)</b> ve <b>Sahibinden Uygun Arazi İlanları</b> katmanlarını bağımsız olarak <b>Aktif / Pasif</b> edebilir; <b>TUCBS Katalog (375 Katman)</b> çekmecesinden tüm ulusal CBS katmanlarını inceleyebilirsiniz.";
       haritaKur(); segCiz(); ciz(); pgesInit();
     })

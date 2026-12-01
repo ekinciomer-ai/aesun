@@ -15,6 +15,7 @@ Ayar dosyası: ~/.aesun/osos.env  (chmod 600)
 
 Zamanlayıcı: pi/aesun-osos.timer (her saat xx:10)
 Elle:  python3 osos_toplayici.py --gun 3     (son 3 günü yeniden gönderir)
+Otomatik tamamlama: ayın ilk çalışmasında önceki ay + bu ay, her gün 04:00 sonrası son 10 gün yeniden çekilir.
 """
 import argparse
 import base64
@@ -535,6 +536,78 @@ def reaktif_gecmis(s, env, gun=120, pencere=18):
     reaktif_yaz(env, toplam)
 
 
+# ---------------------------------------------------------------- otomatik tamamlama (1 Ara 2026, Ömer'in isteği)
+# Saatlik çalışmaya ek olarak geçmiş yeniden çekilir; eksik saatler dolar, sayaçta sonradan düzelen değerler güncellenir.
+#   aylık : ayın ilk çalışmasında önceki ayın 1'inden düne kadar (işaret ~/.aesun/osos_aylik_YYYY-MM)
+#   günlük: her gün 04:00'ten sonraki ilk çalışmada son TAMAMLAMA_GUN gün (işaret ~/.aesun/osos_gunluk)
+# Yalnız 4 aralığı (15 dk × 4) tam saatler yazılır; eksik gelen saat var olan doğru veriyi asla ezmez.
+TAMAMLAMA_GUN = 10
+PENCERE_GUN = 10          # bir istekte ≤ 2000 kayıt: 10 gün × 96 = 960
+TAMAMLAMA_SURE_SN = 1200  # sef_pi 2400 sn'de keser; aşılırsa işaret konmaz, sonraki saat yeniden dener
+GUNLUK_ISARET = KLASOR / "osos_gunluk"
+
+
+def tamamlama_plani(bugun):
+    """(ad, başlangıç, bitiş, işaretler) ya da None."""
+    ay_isaret = KLASOR / f"osos_aylik_{bugun:%Y-%m}"
+    dun = (bugun - timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
+    if not ay_isaret.exists():
+        onceki_ay_basi = (bugun.replace(day=1) - timedelta(days=1)).replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+        return "aylık", onceki_ay_basi, dun, [ay_isaret, GUNLUK_ISARET]
+    son = GUNLUK_ISARET.read_text().strip() if GUNLUK_ISARET.exists() else ""
+    if son != f"{bugun:%Y-%m-%d}" and bugun.hour >= 4:
+        return "günlük", dun - timedelta(days=TAMAMLAMA_GUN - 1), dun, [GUNLUK_ISARET]
+    return None
+
+
+def gecmis_cek(s, env, wid_coz, bas, son, simdi):
+    """bas..son günlerini 1 gün örtüşen pencerelerle çeker → (satirlar, reaktif, hatalar, tamam_mi)."""
+    t0 = time.time()
+    satirlar, reaktif, hatalar = [], {}, []
+    for tesisat, kod, _, carpan, key in ABONE:
+        wid = wid_coz.get(tesisat)
+        if not wid:
+            hatalar.append(f"{kod}: wiringId yok")
+            continue
+        p = bas
+        while p <= son:
+            if time.time() - t0 > TAMAMLAMA_SURE_SN:
+                hatalar.append("süre sınırı")
+                return satirlar, reaktif, hatalar, False
+            q = min(son, p + timedelta(days=PENCERE_GUN - 1))
+            aralik = (p - timedelta(days=1)).strftime("%d.%m.%Y") + " - " + q.strftime("%d.%m.%Y")
+            for deneme in range(2):
+                try:
+                    veri = yuk_profili(s, wid, aralik)
+                    satirlar += topla(tesisat, kod, carpan, veri, simdi, wid)
+                    for k, v in reaktif_topla(kod, carpan, veri).items():
+                        if v.get("n", 0) >= reaktif.setdefault(key, {}).get(k, {}).get("n", 0):
+                            reaktif[key][k] = v
+                    break
+                except OturumHatasi as e:
+                    if deneme:
+                        hatalar.append(f"GIRIS: {kod} {aralik}: {e}")
+                        return satirlar, reaktif, hatalar, False
+                    giris(s, env)
+                except Exception as e:
+                    hatalar.append(f"{kod} {aralik}: {e}")
+                    break
+            p = q + timedelta(days=1)
+            time.sleep(1)
+    return satirlar, reaktif, hatalar, not hatalar
+
+
+def satir_birlestir(*listeler):
+    """Aynı (tesisat, gün, saat) için en çok aralığı olanı tutar; eşitse sonraki listedeki (en yeni) kalır."""
+    d = {}
+    for L in listeler:
+        for x in L:
+            k = (x["tesisat"], x["tarih"], x["saat"])
+            if k not in d or x["aralik"] >= d[k]["aralik"]:
+                d[k] = x
+    return [d[k] for k in sorted(d)]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--gun", type=int, default=1, help="kaç gün geriye (varsayılan 1 = dün+bugün)")
@@ -556,13 +629,14 @@ def main():
                 return
             gonder(env, {"kaynak": "osos", "cihaz": platform.node(), "ts": simdi, "durum": "hata", "hata_mesaji": f"GIRIS: {e}"[:300], "satirlar": []})
             return
-    REAKTIF = {}
+    REAKTIF, wid_coz = {}, {}
     for tesisat, kod, wid, carpan, _key in ABONE:
         for deneme in range(2):
             try:
                 if not wid:
                     wid = env.get("WID_" + tesisat) or os.environ.get("WID_" + tesisat) or wiring_bul(s, tesisat)
                     log(f"{kod} wiringId: {wid}")
+                wid_coz[tesisat] = wid
                 veri = yuk_profili(s, wid, aralik)
                 if not veri and not girildi and not deneme:
                     raise OturumHatasi("boş yanıt (oturum süresi dolmuş olabilir)")
@@ -605,10 +679,35 @@ def main():
             gerilim_yaz(env)
         except Exception as e:
             log("gerilim yazılamadı:", e)
+    plan, isaretler = None, []
+    if not hatalar and not args.tani:
+        plan = tamamlama_plani(bugun)
+    if plan:
+        ad, t_bas, t_son, isaretler = plan
+        log(f"tamamlama ({ad}): {t_bas:%d.%m.%Y} – {t_son:%d.%m.%Y} yeniden çekiliyor")
+        try:
+            g_sat, g_rk, g_hata, tamam = gecmis_cek(s, env, wid_coz, t_bas, t_son, simdi)
+        except Exception as e:
+            g_sat, g_rk, g_hata, tamam = [], {}, [str(e)], False
+        satirlar = satir_birlestir(g_sat, satirlar)
+        for key, saatler in g_rk.items():
+            for k, v in saatler.items():
+                if v.get("n", 0) >= REAKTIF.setdefault(key, {}).get(k, {}).get("n", 0):
+                    REAKTIF[key][k] = v
+        log(f"tamamlama ({ad}): {len(g_sat)} saat okundu, {'tamam' if tamam else 'yarım: ' + '; '.join(g_hata)[:300]}")
+        if not tamam:
+            isaretler = []
+        try:
+            reaktif_yaz(env, REAKTIF)
+        except Exception as e:
+            log("reaktif yazılamadı:", e)
     cerez_kaydet(s)
     log(f"{len(satirlar)} saatlik satır, {len(hatalar)} hata", "; ".join(hatalar))
     try:
         github_yaz(env, satirlar)
+        KLASOR.mkdir(parents=True, exist_ok=True)
+        for f in isaretler:   # yalnız yazım başarılıysa: başarısızsa sonraki saat yeniden dener
+            f.write_text(f"{bugun:%Y-%m-%d}")
     except Exception as e:
         log("GitHub'a yazılamadı:", e)
         hatalar.append(f"GITHUB: {e}")

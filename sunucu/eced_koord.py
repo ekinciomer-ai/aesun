@@ -4,7 +4,7 @@ Durum: <D>/koord.json (işlenen dosya adı -> sonuç). Yalnız yeni dosyaları i
 import json, os, subprocess, sys, time, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from eced_koord_cikar import isle
-D = sys.argv[1]; C = '/opt/aesun/drive/rclone.conf'; KL = 'gdrive:EÇED PTD Dosyaları'
+D = sys.argv[1]; C = '/opt/aesun/drive/rclone.conf'; KL = 'gdrive:'; KOK = '1KTwZCXwoPmq_4TYjcJwYdZiQf2iFAzKk'
 SURE = int(os.environ.get('SURE', '2400')); bas = time.time()
 kp = os.path.join(D, 'koord.json')
 koord = json.load(open(kp)) if os.path.exists(kp) else {}
@@ -16,7 +16,7 @@ for f in yeni:
     if time.time() - bas > SURE: break
     ad = f['Name']; tmp = os.path.join(D, 'tmp', 'a.pdf'); txt = tmp + '.txt'
     try:
-        subprocess.run(['rclone', '--config', C, 'copyto', KL + '/' + ad, tmp], check=True, timeout=1800, capture_output=True)
+        subprocess.run(['rclone', '--config', C, '--drive-root-folder-id', KOK, 'copyto', KL + ad, tmp], check=True, timeout=1800, capture_output=True)
         subprocess.run(['pdftotext', '-layout', tmp, txt], timeout=600, capture_output=True)
         t = open(txt, encoding='utf-8', errors='ignore').read() if os.path.exists(txt) else ''
         r = isle(t) if t.strip() else {'yontem': None, 'not': 'metin_yok'}

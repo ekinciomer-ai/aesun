@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-01T10:12+03:00",
+ "olusturma": "2026-12-01T10:22+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -867,7 +867,7 @@
    "kanal": "Nasıl Yapıldı",
    "seri": "Sistem Nasıl Çalışır?",
    "karar": "ARTIR",
-   "neden": "videoların %83'i tuttu (eşik 211 izlenme / 48 sa)",
+   "neden": "videoların %83'i tuttu (eşik 212 izlenme / 48 sa)",
    "olculen": 6,
    "erken": 0,
    "medyan_48sa": 506,
@@ -886,12 +886,12 @@
    "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 1,
    "erken": 1,
-   "medyan_48sa": 709,
+   "medyan_48sa": 727,
    "tutma_orani": 100,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "Fırat 2.800 km ama Türkiye'nin en uzun nehri değil! Neden?",
-    "i48": 709
+    "i48": 727
    }
   },
   {
@@ -1021,14 +1021,14 @@
   }
  ],
  "esikler": {
-  "Kozmos Lab TR": 216,
-  "Antik Stüdyo": 637,
-  "LVL MAX": 3315,
   "Estudio Antiguo": 136,
   "Ancient Studio": 219,
-  "Nasıl Yapıldı": 211,
-  "Ömür Dediğin": 50,
+  "Kozmos Lab TR": 216,
+  "Nasıl Yapıldı": 212,
   "Yolu Seç !": 262,
+  "LVL MAX": 3315,
+  "Ömür Dediğin": 50,
+  "Antik Stüdyo": 637,
   "Kozmos Lab": 95
  },
  "saatler": {
@@ -1055,7 +1055,7 @@
    },
    "13:00": {
     "n": 9,
-    "medyan": 896
+    "medyan": 908
    },
    "14:00": {
     "n": 9,
@@ -1717,7 +1717,7 @@
   "Kozmos Lab: son 6 Short'tan 0 tanesi tuttu (eşik 95 izlenme / 48 sa).",
   "Kozmos Lab TR: son 6 Short'tan 5 tanesi tuttu (eşik 216 izlenme / 48 sa).",
   "LVL MAX: son 6 Short'tan 0 tanesi tuttu (eşik 3315 izlenme / 48 sa).",
-  "Nasıl Yapıldı: son 6 Short'tan 6 tanesi tuttu (eşik 211 izlenme / 48 sa).",
+  "Nasıl Yapıldı: son 6 Short'tan 6 tanesi tuttu (eşik 212 izlenme / 48 sa).",
   "Yolu Seç !: son 6 Short'tan 4 tanesi tuttu (eşik 262 izlenme / 48 sa).",
   "Ömür Dediğin: son 3 Short'tan 2 tanesi tuttu (eşik 50 izlenme / 48 sa).",
   "Ancient Studio · Tarihi Magazin: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
@@ -1736,7 +1736,7 @@
   "Kozmos Lab TR · Merak Lab: ARTIR — videoların %60'i tuttu (eşik 216 izlenme / 48 sa).",
   "Kozmos Lab TR · Uzay Akışı: ARTIR — videoların %100'i tuttu (eşik 216 izlenme / 48 sa).",
   "LVL MAX · Gündem + Tarih: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %12.",
-  "Nasıl Yapıldı · Sistem Nasıl Çalışır?: ARTIR — videoların %83'i tuttu (eşik 211 izlenme / 48 sa).",
+  "Nasıl Yapıldı · Sistem Nasıl Çalışır?: ARTIR — videoların %83'i tuttu (eşik 212 izlenme / 48 sa).",
   "Yolu Seç ! · Kara Kutu · Hukuk Dosyaları: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %17.",
   "Yolu Seç ! · Mühürlü Dosya #01 · Bölüm 2 Destek: ARTIR — videoların %100'i tuttu (eşik 262 izlenme / 48 sa).",
   "Yolu Seç ! · Yolu Seç · Hayatta Kalma İkilemi: ARTIR — videoların %67'i tuttu (eşik 262 izlenme / 48 sa).",

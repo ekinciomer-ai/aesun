@@ -1,0 +1,117 @@
+{
+ "kanal": "NY",
+ "seri": "İllere Göre Yemekler",
+ "dil": "tr",
+ "kod": "NY_YM_10_ET",
+ "baslik_bant": "BU ET YEMEĞİ HANGİ İLİN?",
+ "tip": "quiz",
+ "abartma": 11,
+ "tema": "illustre",
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "3 LEZZET",
+   "ust": "BİRİNİN KABI MASADA KIRILIYOR",
+   "alt": "HANGİ İLİN? CEVAP SONDA",
+   "alt_kelime": "kırılıyor"
+  },
+  {
+   "id": "s02",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU YEMEK HANGİ İLİN?",
+   "siklar": [
+    "Adana",
+    "Mersin",
+    "Hatay",
+    "Osmaniye"
+   ],
+   "dogru": 1,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/tantuni.jpg"
+  },
+  {
+   "id": "s03",
+   "sahne": "q_cevap",
+   "il": "Mersin"
+  },
+  {
+   "id": "s04",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU KEBAP HANGİ İLİN?",
+   "siklar": [
+    "Artvin",
+    "Kars",
+    "Erzurum",
+    "Bayburt"
+   ],
+   "dogru": 2,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/cag_kebabi.jpg"
+  },
+  {
+   "id": "s05",
+   "sahne": "q_cevap",
+   "il": "Erzurum"
+  },
+  {
+   "id": "s06",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU KEBAP HANGİ İLİN?",
+   "siklar": [
+    "Yozgat",
+    "Kayseri",
+    "Niğde",
+    "Nevşehir"
+   ],
+   "dogru": 3,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/testi_kebabi.jpg"
+  },
+  {
+   "id": "s07",
+   "sahne": "q_cevap",
+   "il": "Nevşehir"
+  },
+  {
+   "id": "s08",
+   "sahne": "kapanis",
+   "cta": "KAÇ DOĞRU YAPTIN?",
+   "cta_alt": "PUANINI YORUMA YAZ ↓"
+  }
+ ],
+ "kaynaklar": [
+  "Küre Ansiklopedi – Mersin Tantunisi: dana eti, sacda kavrulur; TÜRKPATENT coğrafi işaret tescilli https://kureansiklopedi.com/tr/detay/mersin-tantunisi-073d5",
+  "TÜRKPATENT Coğrafi İşaret Portalı – Mersin Tantunisi tescil belgesi https://ci.turkpatent.gov.tr/Files/GeographicalSigns/211.pdf",
+  "NTV – Oltu cağ kebabı, Erzurum adına 22 Şubat 2010'da coğrafi işaret; yatay şişte odun ateşinde https://www.ntv.com.tr/yasam/galeri-kipcaklardan-bugune-bin-yillik-gastronomik-miras-1695468",
+  "Küre Ansiklopedi – Oltu Cağ Kebabı (tescil no 127), yatay şişte pişirilir https://kureansiklopedi.com/tr/detay/oltu-cag-kebabi-a3b4d",
+  "Wikipedia – Cağ kebabı: Erzurum kökenli, yatay döner şiş; 2010 coğrafi işaret https://en.wikipedia.org/wiki/Ca%C4%9F_kebab%C4%B1",
+  "Küre Ansiklopedi – Nevşehir Testi Kebabı: Nevşehir TSO adına mahreç işareti tescilli (no 836); sunumda testinin ağzı kırılır https://kureansiklopedi.com/tr/detay/nevsehir-testi-kebabi-091a9",
+  "Gazete Vatan – Nevşehir'in testi kebabı coğrafi işaret tescili https://www.gazetevatan.com/galeri/nevsehirin-essiz-lezzeti-cografi-isaret-tescili-aldiktan-sonra-uretim-alanini-katladi-2434286",
+  "Not: Cağ kebabı tescil tarihi (03.07.2009 / 22.02.2010) ve tantuni tescil yılı kaynaklarda net değil, kullanılmadı. Yozgat'ın testi kebabı iddiası var; tescil Nevşehir adına (Cumhuriyet https://www.cumhuriyet.com.tr/yasam/nevsehir-ile-yozgatin-testi-kebabi-rekabeti-yarisma-yapilsin-1988564)",
+  "Fotoğraflar: Wikimedia Commons serbest lisanslı (lisans/yazar açıklamaya otomatik eklenir)",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Bu kebabın kabı masada kırılıyor! Hangi ilin biliyor musun?",
+  "aciklama": "3 fotoğraf, 3 soru: Bu et yemekleri hangi ilin? Biri sacda, biri yatay şişte, biri toprak testide pişiyor ve testi masada kırılıyor. Üçü de coğrafi işaretli. Cevaplar videoda.\n\n💬 Kaç doğru yaptın? Puanını yorumlara yaz.",
+  "etiketler": [
+   "bu yemek hangi ilin",
+   "tantuni",
+   "cağ kebabı",
+   "testi kebabı",
+   "coğrafi işaret",
+   "yöresel yemekler",
+   "quiz",
+   "shorts"
+  ],
+  "tiktok_metin": "Bu kebabın kabı masada kırılıyor! 🍲 Hangi ilin? #yemek #türkiye #quiz",
+  "amac": "İllere göre yemekler serisi; fotoğraflı tahmin + yorum etkileşimi",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

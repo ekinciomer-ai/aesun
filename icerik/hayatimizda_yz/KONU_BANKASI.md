@@ -32,10 +32,10 @@ Durum: [ ] sırada · [x] KOD teslim · [-] atlandı (neden)
 - [-] 25 · Arabada · Babasının arabasına ucuz arıza okuyucu → canlı panel (A) · ATLANDI 30.11: bulunan yazı (dev.to, OBD2 + MCP) şirket kurucusunun blogu, canlı panel yok, veriler sahte (mock) modda
 - [-] 26 · Masamızda · Kendi masaüstü yapay zekâ asistanını kuran genç (C: tiktok.com/@corecortex_uk/video/7711723950279019798) · ATLANDI 30.11: C kaynağı TikTok okunamıyor
 - [x] KZ_HAYAT_12_MULTIMEDYA · Arabada · Ucuz yan sanayi multimedya ekranı Claude Code'a inceletildi: boşta ~⅓ işlemci kullanan sesli asistan, konum servisi, arama kaydedici, silineni geri yükleyen betik; kaldırıldı (A: reddit.com/r/ClaudeCode/comments/1xf2lur + The Drive 28.10.2026; marka gösterilmedi; Motor16'nın ek iddiaları kullanılmadı)
-- [ ] 28 · Çocuğumuzla · 9 yaşındaki çocuk konuşarak en sevdiği kitapların sitesini yaptı (A)
-- [ ] 29 · Atölyede · Satın almak yerine kendi yaptığı dijital multimetre (C: tiktok.com/@corecortex_uk/video/7711313787260849430)
-- [ ] 30 · Atölyede · LEGO robotu: 1113 gerçek parça, 3204 bağlantı kontrolü, 141 sayfalık yapım kitapçığı, parça siparişi (A) — marka adı/logo gösterilmez, "yapı parçası"
-- [ ] 31 · Atölyede · Yapay zekâ 3D parça tasarladı, 3D yazıcıda bastı, robot kolla tablayı boşalttı (A)
+- [-] 28 · Çocuğumuzla · 9 yaşındaki çocuk konuşarak en sevdiği kitapların sitesini yaptı (A) · ATLANDI 01.12: orijinal bireysel paylaşım bulunamadı (bulunanlar yetişkinlerin projesi)
+- [-] 29 · Atölyede · Satın almak yerine kendi yaptığı dijital multimetre (C: tiktok.com/@corecortex_uk/video/7711313787260849430) · ATLANDI 01.12: C kaynağı TikTok okunamıyor
+- [x] KZ_HAYAT_13_PARCA · Oyun masamızda · Yapı parçası ördek robot: 1113 gerçek parça, 3204 bağlantı kontrolü, 0 çakışma, 141 sayfa/237 adım kitapçık, sipariş listesi hazırlandı (fiziksel kurulum doğrulanmadı, 'tasarladı' denildi) (A: x.com/victormustar/status/2103110908444631120 + digg.com/ai/wzqmd8wn; marka adı/logo yok)
+- [x] KZ_HAYAT_14_ROBOTKOL · Atölyede · Mühendis olmayan tasarımcı robot kolu yapay zekâya tasarlattı: tek parça çizmedi, ilk tabla 22 saat, 15 günde 6 basılı parça + 5 motor, her eklem dönüyor, ~50 sorun kaydı (B: designforam.com/p/claudebot-an-ai-agent-designed-optimised 18.11.2026 + cdfam.com/case-studies/claudebot; özgün 'robot kolla tabla boşaltma' örneği bulunamadı, bu bireysel örnek kullanıldı)
 - [ ] 32 · Evde · Kapıdan geçeni lazerle algılayan ev alarmı (C: tiktok.com/@corecortex_uk/video/7650953896449379606)
 - [ ] 33 · Sporda · Telefonla çekilen maçtan tenis koçu: her vuruş 30+ ölçüm, kendi teşhisinin yanlış olduğu çıktı (A)
 - [ ] 34 · Taşınırken · Mevcut evin videosu + ilan linki → yeni evde kendi eşyalarıyla 3D tur (A)

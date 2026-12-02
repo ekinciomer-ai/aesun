@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-02T14:09+03:00",
+ "olusturma": "2026-12-02T14:20+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -412,12 +412,12 @@
    "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 1,
    "erken": 0,
-   "medyan_48sa": 1401,
+   "medyan_48sa": 1429,
    "tutma_orani": 100,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "Salı'nın anlamı \"üç\"! Peki neden haftanın 2. günü? 📅",
-    "i48": 1401
+    "i48": 1429
    }
   },
   {
@@ -882,7 +882,7 @@
    "kanal": "Nasıl Yapıldı",
    "seri": "Sistem Nasıl Çalışır?",
    "karar": "ARTIR",
-   "neden": "videoların %83'i tuttu (eşik 229 izlenme / 48 sa)",
+   "neden": "videoların %83'i tuttu (eşik 230 izlenme / 48 sa)",
    "olculen": 6,
    "erken": 0,
    "medyan_48sa": 506,
@@ -901,12 +901,12 @@
    "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 2,
    "erken": 1,
-   "medyan_48sa": 878,
+   "medyan_48sa": 884,
    "tutma_orani": 100,
    "izlenme_yuzde": 73,
    "en_iyi": {
     "baslik": "Türkiye'nin en yüksek 5 dağından 3'ü aslında yanardağ!",
-    "i48": 975
+    "i48": 987
    },
    "kaydirmadan_izleme_yuzde": 39
   },
@@ -933,7 +933,7 @@
    "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 2,
    "erken": 1,
-   "medyan_48sa": 64,
+   "medyan_48sa": 65,
    "tutma_orani": 0,
    "izlenme_yuzde": 219,
    "en_iyi": {
@@ -1040,15 +1040,15 @@
   }
  ],
  "esikler": {
-  "Kozmos Lab": 95,
-  "LVL MAX": 3315,
-  "Yolu Seç !": 262,
-  "Antik Stüdyo": 637,
+  "Ancient Studio": 219,
   "Ömür Dediğin": 50,
-  "Nasıl Yapıldı": 229,
   "Kozmos Lab TR": 216,
   "Estudio Antiguo": 136,
-  "Ancient Studio": 219
+  "Kozmos Lab": 95,
+  "Antik Stüdyo": 637,
+  "LVL MAX": 3315,
+  "Nasıl Yapıldı": 230,
+  "Yolu Seç !": 262
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1086,7 +1086,7 @@
    },
    "16:00": {
     "n": 1,
-    "medyan": 1401
+    "medyan": 1429
    },
    "17:00": {
     "n": 2,
@@ -1736,7 +1736,7 @@
   "Kozmos Lab: son 6 Short'tan 0 tanesi tuttu (eşik 95 izlenme / 48 sa).",
   "Kozmos Lab TR: son 6 Short'tan 3 tanesi tuttu (eşik 216 izlenme / 48 sa).",
   "LVL MAX: son 6 Short'tan 0 tanesi tuttu (eşik 3315 izlenme / 48 sa).",
-  "Nasıl Yapıldı: son 6 Short'tan 6 tanesi tuttu (eşik 229 izlenme / 48 sa).",
+  "Nasıl Yapıldı: son 6 Short'tan 6 tanesi tuttu (eşik 230 izlenme / 48 sa).",
   "Yolu Seç !: son 6 Short'tan 3 tanesi tuttu (eşik 262 izlenme / 48 sa).",
   "Ömür Dediğin: son 3 Short'tan 2 tanesi tuttu (eşik 50 izlenme / 48 sa).",
   "Ancient Studio · Tarihi Magazin: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
@@ -1755,7 +1755,7 @@
   "Kozmos Lab TR · Merak Lab: ARTIR — videoların %54'i tuttu (eşik 216 izlenme / 48 sa).",
   "Kozmos Lab TR · Uzay Akışı: ARTIR — videoların %100'i tuttu (eşik 216 izlenme / 48 sa).",
   "LVL MAX · Gündem + Tarih: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %12.",
-  "Nasıl Yapıldı · Sistem Nasıl Çalışır?: ARTIR — videoların %83'i tuttu (eşik 229 izlenme / 48 sa).",
+  "Nasıl Yapıldı · Sistem Nasıl Çalışır?: ARTIR — videoların %83'i tuttu (eşik 230 izlenme / 48 sa).",
   "Yolu Seç ! · Kara Kutu · Hukuk Dosyaları: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %17.",
   "Yolu Seç ! · Mühürlü Dosya #01 · Bölüm 2 Destek: ARTIR — videoların %100'i tuttu (eşik 262 izlenme / 48 sa).",
   "Yolu Seç ! · Mühürlü Dosya #01 · Bölüm 3 Destek: ARTIR — videoların %67'i tuttu (eşik 262 izlenme / 48 sa).",

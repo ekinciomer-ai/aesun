@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-02T22:20+03:00",
+ "olusturma": "2026-12-02T22:30+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -412,12 +412,12 @@
    "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 1,
    "erken": 0,
-   "medyan_48sa": 1658,
+   "medyan_48sa": 1662,
    "tutma_orani": 100,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "Salı'nın anlamı \"üç\"! Peki neden haftanın 2. günü? 📅",
-    "i48": 1658
+    "i48": 1662
    }
   },
   {
@@ -906,7 +906,7 @@
    "izlenme_yuzde": 73,
    "en_iyi": {
     "baslik": "Türkiye'nin en yüksek 5 dağından 3'ü aslında yanardağ!",
-    "i48": 1011
+    "i48": 1012
    },
    "kaydirmadan_izleme_yuzde": 39
   },
@@ -997,7 +997,7 @@
    "neden": "videoların %75'i tuttu (eşik 262 izlenme / 48 sa)",
    "olculen": 4,
    "erken": 0,
-   "medyan_48sa": 607,
+   "medyan_48sa": 612,
    "tutma_orani": 75,
    "izlenme_yuzde": 52,
    "en_iyi": {
@@ -1040,13 +1040,13 @@
   }
  ],
  "esikler": {
-  "Yolu Seç !": 262,
+  "LVL MAX": 3315,
+  "Estudio Antiguo": 136,
   "Kozmos Lab": 95,
   "Kozmos Lab TR": 216,
-  "Estudio Antiguo": 136,
-  "Nasıl Yapıldı": 231,
-  "LVL MAX": 3315,
+  "Yolu Seç !": 262,
   "Antik Stüdyo": 637,
+  "Nasıl Yapıldı": 231,
   "Ömür Dediğin": 50,
   "Ancient Studio": 219
  },
@@ -1086,7 +1086,7 @@
    },
    "16:00": {
     "n": 1,
-    "medyan": 1658
+    "medyan": 1662
    },
    "17:00": {
     "n": 2,
@@ -1246,7 +1246,7 @@
    },
    "18:00": {
     "n": 1,
-    "medyan": 945
+    "medyan": 955
    },
    "20:00": {
     "n": 7,

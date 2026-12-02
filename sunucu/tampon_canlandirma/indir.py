@@ -50,3 +50,7 @@ for yol in ist.get("muzik_indir", []):
     try: v = _al("https://freepd.com/" + yol); open(os.path.join(SOUT, "fpd_" + re.sub(r"[^A-Za-z0-9_\.]", "_", yol[6:])), "wb").write(v); print("NOT: muzik indi", yol, len(v))
     except Exception as e: print("hata muzik", yol, e)
 if kat: json.dump(kat, open(os.path.join(SOUT, "katalog.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+for yol in ist.get("incompetech", []):  # Kevin MacLeod (CC BY 4.0, açıklamada atıf)
+    if not re.fullmatch(r"[A-Za-z0-9%\-]+\.mp3", yol): continue
+    try: v = _al("https://incompetech.com/music/royalty-free/mp3-royaltyfree/" + yol); open(os.path.join(SOUT, "km_" + yol.replace("%20", "_")), "wb").write(v); print("NOT: km", yol, len(v))
+    except Exception as e: print("hata km", yol, e)

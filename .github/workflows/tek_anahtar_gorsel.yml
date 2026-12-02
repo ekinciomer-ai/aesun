@@ -1,0 +1,35 @@
+name: Tek Anahtar görsellerini indir (Topview)
+# icerik/tek_anahtar/gorsel_istek.txt (satır: ad kısa_kod) değişince görselleri indirir,
+# 1600 px JPEG yapıp ayrı "icerik-ham" dalına (tek_anahtar/) koyar. Ana dal şişmez; diğer işlerden bağımsız.
+on:
+  push:
+    branches: [main]
+    paths: ['icerik/tek_anahtar/gorsel_istek.txt', '.github/workflows/tek_anahtar_gorsel.yml']
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: tek-anahtar-gorsel}
+jobs:
+  indir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: İndir ve küçült
+        run: |
+          mkdir -p /tmp/ta
+          while read -r ad kod; do
+            [ -z "$ad" ] && continue
+            case "$ad$kod" in *[!A-Za-z0-9_]*) echo "geçersiz satır: $ad"; continue;; esac
+            curl -sfL --max-time 120 -o /tmp/ta/$ad.png "https://api.topview.ai/s/$kod" || { echo "::warning::$ad indirilemedi"; continue; }
+            convert /tmp/ta/$ad.png -resize 1600x -quality 82 /tmp/ta/$ad.jpg && rm /tmp/ta/$ad.png
+          done < icerik/tek_anahtar/gorsel_istek.txt
+          ls -la /tmp/ta
+      - name: icerik-ham dalına koy
+        run: |
+          cd /tmp && rm -rf o && mkdir o && cd o && git init -q
+          git config user.name "icerik-bot"; git config user.email "icerik-bot@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          if git fetch -q --depth 1 origin icerik-ham; then git checkout -q -b icerik-ham FETCH_HEAD; else git checkout -q --orphan icerik-ham; fi
+          mkdir -p tek_anahtar && cp /tmp/ta/*.jpg tek_anahtar/
+          git add -A && git commit -qm "Tek Anahtar görselleri" || exit 0
+          for i in 1 2 3; do git push -q origin HEAD:icerik-ham && break; sleep 5; git fetch -q --depth 1 origin icerik-ham && git rebase -q FETCH_HEAD; done

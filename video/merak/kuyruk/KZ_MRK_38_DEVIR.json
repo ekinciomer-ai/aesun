@@ -1,0 +1,218 @@
+{
+ "kod": "KZ_MRK_38_DEVIR",
+ "no": "MERAK #38",
+ "tema": "acik",
+ "ses": "charon",
+ "ses_modu": "enerji",
+ "soru": {
+  "ust": "MERAK LAB",
+  "t": "JENERATÖR DAKİKADA<br><i>KAÇ TUR DÖNER?</i>"
+ },
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "devir",
+   "p": {
+    "mod": "soru"
+   },
+   "metin": "Prizdeki elektrik saniyede elli kez ileri geri salınır. Bunun için santraldeki jeneratör dakikada kaç tur döner? Tahminini aklında tut.",
+   "ekran": []
+  },
+  {
+   "id": "s02",
+   "sahne": "devir",
+   "p": {
+    "mod": "frekans",
+    "kart": 59
+   },
+   "metin": "Türkiye'de şebekenin frekansı elli hertz. Yani akım her saniye elli tam dalga çizer.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "ŞEBEKE FREKANSI",
+     "say": 50,
+     "dec": 0,
+     "on": "",
+     "ek": " Hz",
+     "k": "elli"
+    },
+    {
+     "tip": "etiket",
+     "y": "1 sn = 50 dalga 〰️",
+     "k": "dalga"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "sahne": "devir",
+   "p": {
+    "mod": "miknatis",
+    "kart": 59
+   },
+   "metin": "Jeneratörün içinde dev bir mıknatıs döner. İki kutuplu mıknatıs, bir tam turda bir dalga üretir.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "2 kutup: 1 tur = 1 dalga 🧲",
+     "k": "tam"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "sahne": "devir",
+   "p": {
+    "mod": "saniye",
+    "kart": 59
+   },
+   "metin": "O hâlde bu mıknatıs saniyede tam elli tur atmalı.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "MIKNATISIN HIZI",
+     "say": 50,
+     "dec": 0,
+     "on": "",
+     "ek": " tur / sn",
+     "k": "elli"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "sahne": "devir",
+   "p": {
+    "mod": "dakika",
+    "kart": 59
+   },
+   "metin": "Bir dakikada altmış saniye var. Elli çarpı altmış: dakikada üç bin tur.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "50 <em>×</em> 60",
+     "k": "Elli"
+    },
+    {
+     "tip": "sayi",
+     "ust": "DAKİKADA",
+     "say": 3000,
+     "dec": 0,
+     "on": "",
+     "ek": " tur",
+     "k": "üç"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "sahne": "devir",
+   "p": {
+    "mod": "camasir",
+    "kart": 57
+   },
+   "metin": "Bu, bir çamaşır makinesinin en hızlı sıkmasının bile iki katından fazla.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "çamaşır makinesi: 1.400 tur/dk 🧺",
+     "k": "çamaşır"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "sahne": "devir",
+   "p": {
+    "mod": "sabit",
+    "kart": 61
+   },
+   "metin": "Üstelik bu hız hep sabit kalmalı. Frekans kırk dokuz hertze düşerse şebeke, bazı bölgeleri kendiliğinden karartır.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "ALT SINIR",
+     "say": 49,
+     "dec": 0,
+     "on": "",
+     "ek": " Hz",
+     "k": "kırk"
+    },
+    {
+     "tip": "etiket",
+     "y": "otomatik yük atma ⚠️",
+     "k": "karartır"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "sahne": "devir",
+   "p": {
+    "mod": "baraj",
+    "kart": 57
+   },
+   "metin": "Baraj türbinleri ise yavaş döner, bu yüzden çok kutuplu jeneratör kullanılır. Kırk kutuplu bir jeneratör dakikada yüz elli tur atar.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "120 <em>×</em> 50 <em>÷</em> 40",
+     "k": "Kırk"
+    },
+    {
+     "tip": "sayi",
+     "ust": "40 KUTUPLU",
+     "say": 150,
+     "dec": 0,
+     "on": "",
+     "ek": " tur / dk",
+     "k": "yüz"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "sahne": "devir",
+   "p": {
+    "mod": "son",
+    "kart": 59
+   },
+   "metin": "Cevap: termik santraldeki iki kutuplu jeneratörde dakikada üç bin tur. Senin tahminin neydi? Yorumlara yaz.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "2 kutup → 3.000 tur/dk ✅",
+     "k": "Cevap:"
+    },
+    {
+     "tip": "etiket",
+     "y": "Yorumlara yaz 👇",
+     "k": "Yorumlara"
+    }
+   ]
+  }
+ ],
+ "yayin": {
+  "baslik": "Santraldeki jeneratör dakikada kaç tur döner? ⚡ #shorts",
+  "aciklama": "Türkiye'de şebeke frekansı 50 Hz: prizdeki alternatif akım saniyede 50 tam dalga yapar. Senkron jeneratörde hız ile frekans arasındaki bağ n = 120 × f ÷ p (n: dakikadaki tur, f: frekans, p: kutup sayısı). İki kutuplu bir jeneratörde mıknatısın bir turu bir dalga üretir; 50 Hz için saniyede 50, dakikada 3.000 tur gerekir. Termik santrallerdeki buhar türbinli büyük jeneratörler bu yüzden 2 kutuplu ve 3.000 dev/dk'dır. Karşılaştırma: 1.400 dev/dk sıkma hızlı bir ev tipi çamaşır makinesi. Hız sabit tutulmalı: Kıta Avrupası şebekesinde (Türkiye 2015'ten beri bu şebekeyle senkron) frekans 49,0 Hz'e düşerse otomatik yük atmanın ilk kademesi devreye girer, yani bazı bölgelerin elektriği kendiliğinden kesilir. Yavaş dönen baraj türbinlerinde çok kutuplu jeneratörler kullanılır (dakikada yaklaşık 80–200 tur); örnek: 40 kutup → 120 × 50 ÷ 40 = 150 dev/dk.\n\nSenin tahminin neydi? Yorumlara yaz 👇\n\nAnimasyon şematiktir; mıknatısın dönüşü yavaşlatılarak gösterilmiştir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: TU Darmstadt, 'Large Generators and High Power Drives' ders notları, Bölüm 5 (2 kutuplu buhar türbini jeneratörü 3.000/dk, 50 Hz; hidroelektrik: düşük hız 80–200/dk, çok kutuplu); n = 120f/p bağıntısı (Tutorialspoint, Speed–Frequency Relationship of Alternator: 50 Hz alternatör en çok 3.000 dev/dk); ENTSO-E, Technical background for Low Frequency Demand Disconnection (2014): ilk yük atma kademesi 49,0 Hz; BSH ürün bilgi sayfası CMU14P90TR (1.400 dev/dk); IEC 60038 (50 Hz).\n\n#kozmoslab #elektrik #enerji #jeneratör #mühendislik #fizik #merak #shorts",
+  "etiketler": [
+   "jeneratör",
+   "50 hertz",
+   "elektrik",
+   "santral",
+   "şebeke frekansı",
+   "mühendislik",
+   "enerji",
+   "merak lab",
+   "kozmos lab",
+   "shorts"
+  ]
+ },
+ "kaynaklar": [
+  "TU Darmstadt, Large Generators and High Power Drives, Folie GGHL 5: 'Big 2-pole turbine generator for thermal power plant, driven by steam turbine ... 3000/min, 50 Hz'; 'low pole count, high speed: cylindrical rotor machine, e.g. thermal power plant'; 'high pole count, low speed: salient pole machine, e.g. hydro power plant'; 'Low head, high flow rate: low speed 80 ... 200 /min'",
+  "Tutorialspoint, Speed Frequency Relationship of Alternator: f = PN/120, Ns = 120f/P; örnek: 50 Hz alternatörün en yüksek hızı 120 × 50 / 2 = 3000 RPM",
+  "ENTSO-E (2014), Technical background for Low Frequency Demand Disconnection: 'The first step of load shedding is fixed at 49.0 Hz'; Türkiye elektrik sistemi 2015'ten beri Kıta Avrupası (ENTSO-E) ile senkron; IEC 60038: 230 V / 50 Hz",
+  "BSH ürün sayfası CMU14P90TR: 'Çamaşır Makinesi, 9 kg, 1400 dev./dak.' (sıkma hızı 400–1400 rpm)",
+  "Hesap: 50 tur/sn × 60 = 3.000 tur/dk; 3.000 / 1.400 = 2,14 (iki katından fazla); 120 × 50 / 40 = 150 tur/dk"
+ ]
+}

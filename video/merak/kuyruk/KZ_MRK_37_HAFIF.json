@@ -1,0 +1,235 @@
+{
+ "kod": "KZ_MRK_37_HAFIF",
+ "no": "MERAK #37",
+ "tema": "acik",
+ "ses": "charon",
+ "ses_modu": "uzay",
+ "soru": {
+  "ust": "MERAK LAB",
+  "t": "GÜNEŞ SANİYEDE<br><i>KAÇ TON HAFİFLER?</i>"
+ },
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "hafif",
+   "p": {
+    "mod": "soru"
+   },
+   "metin": "Güneş her saniye ışık saçarken biraz hafifliyor. Sence saniyede kaç ton kaybediyor? Tahminini aklında tut.",
+   "ekran": []
+  },
+  {
+   "id": "s02",
+   "sahne": "hafif",
+   "p": {
+    "mod": "guc",
+    "kart": 55
+   },
+   "metin": "Güneş her saniye üç virgül sekiz çarpı on üzeri yirmi altı joule enerji saçar. Bu, Türkiye'nin yaklaşık iki yüz doksan milyon yıllık elektriği.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "3,8 × 10<sup>26</sup> J / sn",
+     "k": "üç"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ Türkiye'nin 290 milyon yıllık elektriği ⚡",
+     "k": "Türkiye'nin"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "sahne": "hafif",
+   "p": {
+    "mod": "formul",
+    "kart": 55
+   },
+   "metin": "Peki bu enerji nereden geliyor? Boşluktan gelmez. Einstein'ın formülüne göre enerji, kütlenin ışık hızının karesiyle çarpımıdır.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "E <em>=</em> m <em>×</em> c²",
+     "k": "Einstein'ın"
+    },
+    {
+     "tip": "etiket",
+     "y": "enerji ⇐ kütle",
+     "k": "kütlenin"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "sahne": "hafif",
+   "p": {
+    "mod": "hesap",
+    "kart": 55
+   },
+   "metin": "Enerjiyi ışık hızının karesine bölelim: saniyede dört milyon iki yüz altmış bin ton.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "m <em>=</em> E <em>÷</em> c²",
+     "k": "bölelim"
+    },
+    {
+     "tip": "sayi",
+     "ust": "HER SANİYE KAYBEDİLEN",
+     "say": 4260000,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": " ton",
+     "k": "dört"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "sahne": "hafif",
+   "p": {
+    "mod": "havuz",
+    "kart": 57
+   },
+   "metin": "Bu, her saniye bin yedi yüz olimpik havuzu dolduran suyun ağırlığı kadar.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "≈ 1.700 olimpik havuz / sn 🏊",
+     "k": "bin"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "sahne": "hafif",
+   "p": {
+    "mod": "yas",
+    "kart": 57
+   },
+   "metin": "Güneş yaklaşık dört virgül altı milyar yıldır parlıyor.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "GÜNEŞ'İN YAŞI",
+     "say": 4.6,
+     "dec": 1,
+     "on": "≈ ",
+     "ek": " milyar yıl",
+     "k": "dört"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "sahne": "hafif",
+   "p": {
+    "mod": "dunya",
+    "kart": 57
+   },
+   "metin": "Hep bugünkü hızla parlasaydı, toplam kaybı yaklaşık yüz Dünya kütlesi ederdi.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "TOPLAM KAYIP",
+     "say": 100,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": " Dünya",
+     "k": "yüz"
+    },
+    {
+     "tip": "etiket",
+     "y": "(bugünkü hızla hesap)",
+     "k": "Dünya"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "sahne": "hafif",
+   "p": {
+    "mod": "kutle",
+    "kart": 57
+   },
+   "metin": "Ama Güneş'in kütlesi tam üç yüz otuz üç bin Dünya eder.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "GÜNEŞ'İN KÜTLESİ",
+     "say": 332900,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": " Dünya",
+     "k": "üç"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "sahne": "hafif",
+   "p": {
+    "mod": "oran",
+    "kart": 57
+   },
+   "metin": "Yani kaybettiği, kütlesinin yalnızca on binde üçü. On bin liradan üç lira gibi.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "100 <em>÷</em> 332.900 ≈ ‱3",
+     "k": "on"
+    },
+    {
+     "tip": "etiket",
+     "y": "10.000 ₺ → 3 ₺ 💸",
+     "k": "liradan"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "sahne": "hafif",
+   "p": {
+    "mod": "son",
+    "kart": 54
+   },
+   "metin": "Cevap: saniyede yaklaşık dört milyon ton. Senin tahminin neydi? Yorumlara yaz.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "≈ 4,26 milyon ton / sn ☀️",
+     "k": "saniyede"
+    },
+    {
+     "tip": "etiket",
+     "y": "Yorumlara yaz 👇",
+     "k": "Yorumlara"
+    }
+   ]
+  }
+ ],
+ "yayin": {
+  "baslik": "Güneş her saniye kaç ton hafifler? ☀️ #shorts",
+  "aciklama": "Güneş'in ışıması (parlaklığı) saniyede 3,828 × 10²⁶ joule. Einstein'ın E = m·c² bağıntısına göre bu enerji kütleden gelir: m = E ÷ c² = 3,828 × 10²⁶ ÷ (2,998 × 10⁸)² ≈ 4,26 × 10⁹ kg, yani saniyede yaklaşık 4,26 milyon ton. NASA'nın Güneş veri sayfası da 'kütle dönüşüm hızı' olarak 4.260 × 10⁶ kg/s verir. Bu, her saniye yaklaşık 1.700 olimpik havuzu (50 × 25 × 2 m = 2.500 m³) dolduran suyun kütlesi kadar. Güneş yaklaşık 4,6 milyar yaşında; hep bugünkü hızla parlasaydı toplam kayıp ≈ 6,2 × 10²⁶ kg ≈ 100 Dünya kütlesi olurdu (gerçekte Güneş gençken biraz daha sönüktü, bu yüzden bu bir üst tahmindir). Güneş'in kütlesi ≈ 332.900 Dünya; kayıp bunun ≈ on binde üçü (%0,03). Güneş rüzgârıyla kaybedilen kütle bu hesaba dahil değildir. Türkiye karşılaştırması: 2025 brüt elektrik tüketimi 364,8 milyar kWh ≈ 1,31 × 10¹⁸ J; Güneş'in bir saniyelik enerjisi bunun ≈ 290 milyon katı.\n\nSenin tahminin neydi? Yorumlara yaz 👇\n\nAnimasyon şematiktir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: NASA NSSDC Sun Fact Sheet (ışıma 382,8 × 10²⁴ J/s, kütle 1.988.400 × 10²⁴ kg, Güneş/Dünya kütle oranı 332.900, kütle dönüşüm hızı 4.260 × 10⁶ kg/s); NASA Science 'Sun: Facts' (yaklaşık 4,6 milyar yıl önce oluştu); T.C. Enerji ve Tabii Kaynaklar Bakanlığı, Elektrik (2025 brüt tüketim 364,8 TWh); World Aquatics olimpik havuz ölçüleri (50 × 25 m, 2 m).\n\n#kozmoslab #güneş #uzay #fizik #einstein #astronomi #merak #shorts",
+  "etiketler": [
+   "güneş",
+   "güneş kütle kaybı",
+   "E=mc2",
+   "einstein",
+   "uzay",
+   "astronomi",
+   "fizik",
+   "merak lab",
+   "kozmos lab",
+   "shorts"
+  ]
+ },
+ "kaynaklar": [
+  "NASA NSSDC, Sun Fact Sheet (nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html): 'Luminosity (10^24 J/s) 382.8'; 'Mass (10^24 kg) 1,988,400 / Earth 5.9722 / Ratio 332,900'; 'Mass conversion rate (10^6 kg/s) 4260'",
+  "NASA Science, Sun: Facts (science.nasa.gov/sun/facts): 'formed about 4.6 billion years ago'; 'more than 330,000 Earths to match the mass of the Sun'",
+  "T.C. Enerji ve Tabii Kaynaklar Bakanlığı – Electricity (enerji.gov.tr/infobank-energy-electricity): 2025 brüt elektrik tüketimi 364,8 TWh (#22 ile aynı kaynak)",
+  "Olimpik havuz (World Aquatics; #14 ile aynı): 50 m × 25 m, nominal 2 m derinlik → 2.500 m³ ≈ 2.500 ton su",
+  "Hesap: c = 299.792.458 m/s, c² = 8,988 × 10¹⁶; 3,828e26 / 8,988e16 = 4,259e9 kg/s ≈ 4,26 milyon ton/s (NSSDC 4.260 × 10⁶ kg/s ile aynı); 4,26e6 t / 2.500 t = 1.704 havuz; 364,8e9 kWh × 3,6e6 J = 1,313e18 J → 3,828e26 / 1,313e18 = 2,92e8 ≈ 290 milyon yıl; 4,26e9 kg/s × 3,156e7 s/yıl × 4,6e9 yıl = 6,18e26 kg ÷ 5,9722e24 = 103,5 ≈ 100 Dünya; 103,5 / 332.900 = 3,1 × 10⁻⁴ ≈ on binde üç (%0,03)"
+ ]
+}

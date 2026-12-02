@@ -25,9 +25,11 @@ for s in ist.get("ses_ara", []):  # BigSoundBank arama -> katalog (indirme yok)
     for sayfa in (1, 2):
         try: t = _al("https://bigsoundbank.com/search?q=" + q.replace(" ", "+") + ("&page=%d" % sayfa if sayfa > 1 else "")).decode("utf-8", "ignore")
         except Exception as e: print("hata ara", q, e); break
-        for m in re.finditer(r'href="(?:https://bigsoundbank\.com)?/?([a-z0-9\-]+-s(\d{4})\.html)"[^>]*>(.*?)</a>', t, re.S):
-            ad = _h.unescape(re.sub(r"<[^>]+>", " ", m.group(3))).strip()
-            if ad and not any(x["id"] == m.group(2) for x in sonuc): sonuc.append({"id": m.group(2), "ad": " ".join(ad.split())[:80]})
+        if q == "rain" and sayfa == 1: open(os.path.join(SOUT, "ham_bsb.html"), "w").write(t)
+        adlar = {}
+        for m in re.finditer(r'([a-z0-9\-]+)-s(\d{4})\.html', t): adlar.setdefault(m.group(2), m.group(1).replace("-", " "))
+        for sid in re.findall(r'UPLOAD/mp3/(\d{4})\.mp3', t) + list(adlar):
+            if not any(x["id"] == sid for x in sonuc): sonuc.append({"id": sid, "ad": adlar.get(sid, "")[:80]})
         time.sleep(1)
     kat[q] = sonuc; print("NOT: ara", q, len(sonuc))
 for sid in ist.get("ses_indir", []):  # BigSoundBank mp3 (CC0)
@@ -38,8 +40,9 @@ for sid in ist.get("ses_indir", []):  # BigSoundBank mp3 (CC0)
 for kat_ad in ist.get("muzik_ara", []):  # FreePD kategori sayfası -> mp3 listesi
     k = re.sub(r"[^a-z]", "", kat_ad.lower())
     try:
-        t = _al("https://freepd.com/%s.php" % k).decode("utf-8", "ignore")
-        kat["muzik_" + k] = sorted(set(re.findall(r'(?:https://freepd\.com)?/?(music/[A-Za-z0-9%_\-\.]+\.mp3)', t)))
+        t = _al("https://freepd.com/" if k == "ana" else "https://freepd.com/%s.php" % k).decode("utf-8", "ignore")
+        if k == "ana": open(os.path.join(SOUT, "ham_fpd.html"), "w").write(t)
+        kat["muzik_" + k] = sorted(set(re.findall(r'(music/[A-Za-z0-9%_\-\.]+\.mp3)', t))) + sorted(set(re.findall(r'href="([a-z]+\.php)"', t)))
         print("NOT: muzik", k, len(kat["muzik_" + k]))
     except Exception as e: print("hata muzik", k, e)
 for yol in ist.get("muzik_indir", []):

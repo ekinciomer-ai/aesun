@@ -118,7 +118,8 @@ Her parti: 3 konu kartı + 3 TTS metni + 3 önizleme isteği tek commit. Ömer �
 - Not: Süreler 63/58/55 sn; havuza teslim, plan 10-12.01 13:00 (onay bekliyor).
 
 ## Parti 19 — Karışık formatlar (2026-12-02)
-- [~] NY_SQ_10_KOPRU · Bilgi şıklı soru "Bu köprü hangi ilde?": Çobandede (Erzurum), Uzunköprü (Edirne), On Gözlü/Dicle (Diyarbakır, 1065) — kanca: "Biri 960 yılı aşkın süredir ayakta"
-- [~] NY_BL_10_BASKENT · Ankara'dan önceki başkentler: Ankara 1923, İstanbul 1453, Bursa 1326 → Edirne (arada) — kanca: "Üçüncüsünü çoğu kişi unutur"
-- [~] NY_HF_11_RENK · Görsel hafıza "5 saniyelik renk testi": Amasya, Antalya, Elazığ (+Isparta, Bitlis) — mavi/turuncu/sarı soruldu
+- [x] NY_SQ_10_KOPRU · Bilgi şıklı soru "Bu köprü hangi ilde?": Çobandede (Erzurum), Uzunköprü (Edirne), On Gözlü/Dicle (Diyarbakır, 1065) — kanca: "Biri 960 yılı aşkın süredir ayakta"
+- [x] NY_BL_10_BASKENT · Ankara'dan önceki başkentler: Ankara 1923, İstanbul 1453, Bursa 1326 → Edirne (arada) — kanca: "Üçüncüsünü çoğu kişi unutur"
+- [x] NY_HF_11_RENK · Görsel hafıza "5 saniyelik renk testi": Amasya, Antalya, Elazığ (+Isparta, Bitlis) — mavi/turuncu/sarı soruldu
 - Not: Çobandede yapım yılı (1289 / 1297-98) ve uzunluğu (130 / 220 m), Uzunköprü kemer sayısı (164/168/174), Edirne'nin başkent oluş yılı (1361–1369) ve il yüzölçümleri (Konya 38.260 / 40.813 / 40.838 km²; Yalova 798 / 850 km²) kaynaklarda çelişkili, kullanılmadı. HF'de Mersin sayaç dairesinin altında kaldığı için Antalya'yla değiştirildi.
+- Not: Süreler 70/46/60 sn (Gemini Puck/Charon/Puck); havuza teslim, plan 13-15.01 13:00 (onay bekliyor). SQ_10 hedefin üstünde (Puck yavaş, 112 kelime); şıklı soruda ~95 kelime hedefle.

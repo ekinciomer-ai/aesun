@@ -1,0 +1,46 @@
+{
+ "kod": "KZ_MRK_38_DEVIR",
+ "kanal": "KZ_TR",
+ "platformlar": [
+  "youtube"
+ ],
+ "format": "Short",
+ "seri": "Merak Lab",
+ "dil": "tr",
+ "kategori": "27",
+ "sentetik": true,
+ "ekran_yazisi": "tasarim",
+ "ureten": "Claude",
+ "hedef_kitle": "Türkiye, 16-45, bilim/teknoloji/enerji meraklıları",
+ "konu": "Santraldeki jeneratör dakikada kaç tur döner? ⚡ #shorts",
+ "grup": "KZ_MRK",
+ "amac": "Merak Lab serisi: soru kancası + 3D mekanizma + adım adım hesap + net cevap (chionglab formatının Kozmos Lab uyarlaması). Ölçüt: izlemeyi seçme ≥%55, ortalama izleme ≥%70, yorum sayısı.",
+ "baslik": "Santraldeki jeneratör dakikada kaç tur döner? ⚡ #shorts",
+ "aciklama": "Türkiye'de şebeke frekansı 50 Hz: prizdeki alternatif akım saniyede 50 tam dalga yapar. Senkron jeneratörde hız ile frekans arasındaki bağ n = 120 × f ÷ p (n: dakikadaki tur, f: frekans, p: kutup sayısı). İki kutuplu bir jeneratörde mıknatısın bir turu bir dalga üretir; 50 Hz için saniyede 50, dakikada 3.000 tur gerekir. Termik santrallerdeki buhar türbinli büyük jeneratörler bu yüzden 2 kutuplu ve 3.000 dev/dk'dır. Karşılaştırma: 1.400 dev/dk sıkma hızlı bir ev tipi çamaşır makinesi. Hız sabit tutulmalı: Kıta Avrupası şebekesinde (Türkiye 2015'ten beri bu şebekeyle senkron) frekans 49,0 Hz'e düşerse otomatik yük atmanın ilk kademesi devreye girer, yani bazı bölgelerin elektriği kendiliğinden kesilir. Yavaş dönen baraj türbinlerinde çok kutuplu jeneratörler kullanılır (dakikada yaklaşık 80–200 tur); örnek: 40 kutup → 120 × 50 ÷ 40 = 150 dev/dk.\n\nSenin tahminin neydi? Yorumlara yaz 👇\n\nAnimasyon şematiktir; mıknatısın dönüşü yavaşlatılarak gösterilmiştir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: TU Darmstadt, 'Large Generators and High Power Drives' ders notları, Bölüm 5 (2 kutuplu buhar türbini jeneratörü 3.000/dk, 50 Hz; hidroelektrik: düşük hız 80–200/dk, çok kutuplu); n = 120f/p bağıntısı (Tutorialspoint, Speed–Frequency Relationship of Alternator: 50 Hz alternatör en çok 3.000 dev/dk); ENTSO-E, Technical background for Low Frequency Demand Disconnection (2014): ilk yük atma kademesi 49,0 Hz; BSH ürün bilgi sayfası CMU14P90TR (1.400 dev/dk); IEC 60038 (50 Hz).\n\n#kozmoslab #elektrik #enerji #jeneratör #mühendislik #fizik #merak #shorts",
+ "etiketler": [
+  "jeneratör",
+  "50 hertz",
+  "elektrik",
+  "santral",
+  "şebeke frekansı",
+  "mühendislik",
+  "enerji",
+  "merak lab",
+  "kozmos lab",
+  "shorts"
+ ],
+ "kaynaklar": [
+  "TU Darmstadt, Large Generators and High Power Drives, Folie GGHL 5: 'Big 2-pole turbine generator for thermal power plant, driven by steam turbine ... 3000/min, 50 Hz'; 'low pole count, high speed: cylindrical rotor machine, e.g. thermal power plant'; 'high pole count, low speed: salient pole machine, e.g. hydro power plant'; 'Low head, high flow rate: low speed 80 ... 200 /min'",
+  "Tutorialspoint, Speed Frequency Relationship of Alternator: f = PN/120, Ns = 120f/P; örnek: 50 Hz alternatörün en yüksek hızı 120 × 50 / 2 = 3000 RPM",
+  "ENTSO-E (2014), Technical background for Low Frequency Demand Disconnection: 'The first step of load shedding is fixed at 49.0 Hz'; Türkiye elektrik sistemi 2015'ten beri Kıta Avrupası (ENTSO-E) ile senkron; IEC 60038: 230 V / 50 Hz",
+  "BSH ürün sayfası CMU14P90TR: 'Çamaşır Makinesi, 9 kg, 1400 dev./dak.' (sıkma hızı 400–1400 rpm)",
+  "Hesap: 50 tur/sn × 60 = 3.000 tur/dk; 3.000 / 1.400 = 2,14 (iki katından fazla); 120 × 50 / 40 = 150 tur/dk"
+ ],
+ "lisans": {
+  "muzik": "özgün, kodla sentez (numpy) atmosfer + efektler, telif yok",
+  "gorsel": "kodla üretilmiş özgün 3D animasyon (three.js); gezegen dokuları kodla üretildi (kara maskesi: global-land-mask/GLOBE, kamu malı veri)",
+  "ses": "Google Gemini TTS (onaylı ses kütüphanesi), yapay zekâ sesi"
+ },
+ "kaynak_dosya": "/opt/aesun/video_bekleyen/KZ_MRK_38_DEVIR.mp4",
+ "kaynak_url": "https://raw.githubusercontent.com/ekinciomer-ai/aesun/video-onizleme/KZ_MRK_38_DEVIR.mp4"
+}

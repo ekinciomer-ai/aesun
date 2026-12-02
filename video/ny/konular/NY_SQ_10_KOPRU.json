@@ -1,0 +1,115 @@
+{
+ "kanal": "NY",
+ "seri": "Bilgi Şıklı Soru",
+ "dil": "tr",
+ "kod": "NY_SQ_10_KOPRU",
+ "baslik_bant": "BU KÖPRÜ HANGİ İLDE?",
+ "tip": "quiz",
+ "abartma": 11,
+ "tema": "illustre",
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "960+ YIL",
+   "ust": "BİRİ HÂLÂ AYAKTA",
+   "alt": "HANGİ İLDE? CEVAP SONDA",
+   "alt_kelime": "960"
+  },
+  {
+   "id": "s02",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "ÇOBANDEDE KÖPRÜSÜ HANGİ İLDE?",
+   "siklar": [
+    "Kars",
+    "Erzurum",
+    "Ardahan",
+    "Ağrı"
+   ],
+   "dogru": 1,
+   "bekle": 3,
+   "il": "Erzurum"
+  },
+  {
+   "id": "s03",
+   "sahne": "q_cevap",
+   "il": "Erzurum"
+  },
+  {
+   "id": "s04",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "UZUNKÖPRÜ HANGİ İLDE?",
+   "siklar": [
+    "Kırklareli",
+    "Tekirdağ",
+    "Edirne",
+    "Çanakkale"
+   ],
+   "dogru": 2,
+   "bekle": 3,
+   "il": "Edirne"
+  },
+  {
+   "id": "s05",
+   "sahne": "q_cevap",
+   "il": "Edirne"
+  },
+  {
+   "id": "s06",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "ON GÖZLÜ KÖPRÜ HANGİ İLDE?",
+   "siklar": [
+    "Batman",
+    "Mardin",
+    "Siirt",
+    "Diyarbakır"
+   ],
+   "dogru": 3,
+   "bekle": 3,
+   "il": "Diyarbakır"
+  },
+  {
+   "id": "s07",
+   "sahne": "q_cevap",
+   "il": "Diyarbakır"
+  },
+  {
+   "id": "s08",
+   "sahne": "kapanis",
+   "cta": "KAÇ DOĞRU YAPTIN?",
+   "cta_alt": "PUANINI YORUMA YAZ ↓"
+  }
+ ],
+ "kaynaklar": [
+  "Wikipedia – Çobandede Bridge: Erzurum, Köprüköy ilçesinin doğusu, Aras Nehri, 13. yüzyılın sonu https://en.wikipedia.org/wiki/%C3%87obandede_Bridge",
+  "Habertürk (AA, 17.05.2019) – Çobandede Köprüsü, Köprüköy/Erzurum, Aras üzerinde; restorasyon sonrası sadece yayalara açık https://www.haberturk.com/721-yillik-kopru-sadece-yayalara-hizmet-veriyor-2466799",
+  "Wikipedia – Uzunköprü Bridge: Edirne, Ergene Nehri; Sultan II. Murad'ın emriyle; dünyanın en uzun taş köprüsü olarak anılır https://en.wikipedia.org/wiki/Uzunk%C3%B6pr%C3%BC_Bridge",
+  "Kültür Envanteri – Uzun Köprü (Ergene Köprüsü, II. Murad Köprüsü), Edirne, 15. yüzyıl https://kulturenvanteri.com/en/yer/uzun-kopru-edirne/",
+  "Wikipedia – Dicle Bridge (On Gözlü Köprü): Diyarbakır, Dicle Nehri, 1065'te tamamlandı, on kemer https://en.wikipedia.org/wiki/Dicle_Bridge",
+  "Kültür Envanteri – On Gözlü Köprü, Diyarbakır, 11. yüzyıl, Mervani https://kulturenvanteri.com/en/yer/on-gozlu-kopru-diyarbakir/",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Bu köprü 960 yıldır ayakta! Hangi ilde olduğunu biliyor musun?",
+  "aciklama": "Biri Aras Nehri üzerinde 13. yüzyıldan kalma, biri dünyanın en uzun taş köprüsü olarak biliniyor, biri ise 1065'ten beri ayakta. Bu üç tarihi köprü hangi illerde? Cevaplar videoda.\n\n💬 Kaç doğru yaptın? Puanını yorumlara yaz.",
+  "etiketler": [
+   "tarihi köprü",
+   "çobandede köprüsü",
+   "uzunköprü",
+   "on gözlü köprü",
+   "dicle köprüsü",
+   "türkiye",
+   "hangi ilde",
+   "quiz",
+   "shorts"
+  ],
+  "tiktok_metin": "Bu köprü 960 yıldır ayakta 😱 Hangi ilde? Cevap sonda! #tarih #türkiye #quiz",
+  "amac": "Bilgi şıklı soru serisi; Türkiye'nin tarihi köprüleri, sona saklanan cevap ve yorum etkileşimi",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

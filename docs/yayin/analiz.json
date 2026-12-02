@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-02T11:26+03:00",
+ "olusturma": "2026-12-02T11:37+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -313,11 +313,11 @@
    "kanal": "Antik Stüdyo",
    "seri": "Gündem + Tarih",
    "karar": "SÜRDÜR",
-   "neden": "tutma oranı %43",
-   "olculen": 30,
-   "erken": 2,
-   "medyan_48sa": 454,
-   "tutma_orani": 43,
+   "neden": "tutma oranı %45",
+   "olculen": 31,
+   "erken": 1,
+   "medyan_48sa": 467,
+   "tutma_orani": 45,
    "izlenme_yuzde": 55,
    "en_iyi": {
     "baslik": "Mimar Sinan Süleymaniye inşaatını neden 1 yıl durdurdu? 🕌 | Cevahir Minaresi #shorts",
@@ -776,11 +776,11 @@
    "kanal": "Kozmos Lab TR",
    "seri": "Merak Lab",
    "karar": "ARTIR",
-   "neden": "videoların %58'i tuttu (eşik 216 izlenme / 48 sa)",
-   "olculen": 12,
-   "erken": 2,
-   "medyan_48sa": 249,
-   "tutma_orani": 58,
+   "neden": "videoların %54'i tuttu (eşik 216 izlenme / 48 sa)",
+   "olculen": 13,
+   "erken": 1,
+   "medyan_48sa": 235,
+   "tutma_orani": 54,
    "izlenme_yuzde": 64,
    "en_iyi": {
     "baslik": "Güneş'e uçakla gitsek kaç yıl sürer? ✈️☀️ #shorts",
@@ -889,12 +889,12 @@
    "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 2,
    "erken": 1,
-   "medyan_48sa": 878,
+   "medyan_48sa": 877,
    "tutma_orani": 100,
    "izlenme_yuzde": 73,
    "en_iyi": {
     "baslik": "Türkiye'nin en yüksek 5 dağından 3'ü aslında yanardağ!",
-    "i48": 975
+    "i48": 974
    },
    "kaydirmadan_izleme_yuzde": 39
   },
@@ -1028,15 +1028,15 @@
   }
  ],
  "esikler": {
-  "Nasıl Yapıldı": 229,
-  "LVL MAX": 3315,
+  "Ömür Dediğin": 50,
+  "Ancient Studio": 219,
   "Estudio Antiguo": 136,
   "Kozmos Lab": 95,
-  "Ancient Studio": 219,
   "Kozmos Lab TR": 216,
+  "Yolu Seç !": 262,
+  "Nasıl Yapıldı": 229,
   "Antik Stüdyo": 637,
-  "Ömür Dediğin": 50,
-  "Yolu Seç !": 262
+  "LVL MAX": 3315
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1085,8 +1085,8 @@
     "medyan": 506
    },
    "19:00": {
-    "n": 18,
-    "medyan": 438
+    "n": 19,
+    "medyan": 440
    },
    "20:00": {
     "n": 10,
@@ -1175,8 +1175,8 @@
     "medyan": 509
    },
    "19:00": {
-    "n": 22,
-    "medyan": 440
+    "n": 23,
+    "medyan": 432
    },
    "21:00": {
     "n": 14,
@@ -1719,10 +1719,10 @@
  "bulgular": [
   "Dün (2026-12-01) 44973 izlenme geldi; bir önceki gün 87713.",
   "Ancient Studio: son 6 Short'tan 2 tanesi tuttu (eşik 219 izlenme / 48 sa).",
-  "Antik Stüdyo: son 6 Short'tan 3 tanesi tuttu (eşik 637 izlenme / 48 sa).",
+  "Antik Stüdyo: son 6 Short'tan 4 tanesi tuttu (eşik 637 izlenme / 48 sa).",
   "Estudio Antiguo: son 6 Short'tan 1 tanesi tuttu (eşik 136 izlenme / 48 sa).",
   "Kozmos Lab: son 6 Short'tan 0 tanesi tuttu (eşik 95 izlenme / 48 sa).",
-  "Kozmos Lab TR: son 6 Short'tan 4 tanesi tuttu (eşik 216 izlenme / 48 sa).",
+  "Kozmos Lab TR: son 6 Short'tan 3 tanesi tuttu (eşik 216 izlenme / 48 sa).",
   "LVL MAX: son 6 Short'tan 0 tanesi tuttu (eşik 3315 izlenme / 48 sa).",
   "Nasıl Yapıldı: son 6 Short'tan 6 tanesi tuttu (eşik 229 izlenme / 48 sa).",
   "Yolu Seç !: son 6 Short'tan 3 tanesi tuttu (eşik 262 izlenme / 48 sa).",
@@ -1740,7 +1740,7 @@
   "Kozmos Lab TR · Bu Matematik Hayatında Nerede?: ARTIR — videoların %73'i tuttu (eşik 216 izlenme / 48 sa).",
   "Kozmos Lab TR · Drone Nerede Çalışır?: ARTIR — videoların %67'i tuttu (eşik 216 izlenme / 48 sa).",
   "Kozmos Lab TR · Gezegen Kartları: ARTIR — videoların %80'i tuttu (eşik 216 izlenme / 48 sa).",
-  "Kozmos Lab TR · Merak Lab: ARTIR — videoların %58'i tuttu (eşik 216 izlenme / 48 sa).",
+  "Kozmos Lab TR · Merak Lab: ARTIR — videoların %54'i tuttu (eşik 216 izlenme / 48 sa).",
   "Kozmos Lab TR · Uzay Akışı: ARTIR — videoların %100'i tuttu (eşik 216 izlenme / 48 sa).",
   "LVL MAX · Gündem + Tarih: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %12.",
   "Nasıl Yapıldı · Sistem Nasıl Çalışır?: ARTIR — videoların %83'i tuttu (eşik 229 izlenme / 48 sa).",

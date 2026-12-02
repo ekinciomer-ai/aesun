@@ -18,3 +18,7 @@ Yazım: `- [tarih verildi] konu · (varsa not)`
 - [01.12.2026] Gram altın 6 bin TL ↔ 1844 mecidiye / Osmanlı altın lirası · AS_GT_MECIDIYE · önerilen 02.12 13:00 (gündem, otomatik, 2D)
 - [01.12.2026] Ziraat Türkiye Kupası 4. tur ↔ ilk Türkiye Kupası 1962-63 · AS_SP_KUPA1963 · önerilen 02.12 16:30 (gündem, otomatik, eskiz)
 - [01.12.2026] Kadın Milli Takımı–Kamerun ↔ kadın futbolu 1954'ten bugüne · AS_SP_KADINFUTBOL · önerilen 02.12 19:30 (gündem, otomatik, 2D)
+- [02.12.2026] Özbekistan'ın Ş, Ç, Ö, Ğ'ye geçmesi ↔ 1928 Harf Devrimi · AS_GT_HARF1928 · önerilen 03.12 10:00 (gündem, otomatik, eskiz)
+- [02.12.2026] 3 Aralık Dünya Engelliler Günü ↔ Osmanlı sarayında dilsizler ve işaret dili · AS_GT_DILSIZ · önerilen 03.12 13:00 (gündem, otomatik, 2D)
+- [02.12.2026] Trabzonspor–Çorum FK (6 Aralık) ↔ 1976 ilk İstanbul dışı şampiyonluk · AS_SP_TRABZON1976 · önerilen 03.12 16:30 (gündem, otomatik, eskiz)
+- [02.12.2026] Ankara'da kar / kar tatili ↔ Bruegel, Karda Avcılar (1565) · AS_TB_KARDAAVCILAR · önerilen 03.12 19:30 (gündem, otomatik, 2D)

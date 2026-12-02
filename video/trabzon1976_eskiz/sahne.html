@@ -141,7 +141,7 @@ const S={
   o+=`<text x="370" y="1385" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="46" fill="${BOR}">Trabzonspor</text><text x="710" y="1385" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="46" fill="${INK}">Fenerbahçe</text>`;
   if(ts>0.8)o+=`<g opacity="${cl((ts-0.8)/0.4)}"><text x="370" y="860" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="80" fill="${INK}">43</text><text x="710" y="890" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="80" fill="${INK}">40</text></g>`;return o+damga(540,700,'+3',(ts-1.4)/0.4,-6)},
  ilk(ts){let o=g(540,1050,1.05,turkiye());o+=`<circle cx="200" cy="960" r="14" fill="${INK}"/><text x="200" y="930" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="40">İstanbul</text><circle cx="830" cy="940" r="14" fill="${BOR}"/><text x="830" y="910" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="40" fill="${BOR}">Trabzon</text>`;
-  const k=ease((ts-0.3)/1.4);return o+ok(220,950,810,935,(ts-0.3)/1.4,-160)+kupaE(200+k*630,940-Math.sin(k*Math.PI)*150,0.45)},
+  const k=ease((ts-0.3)/1.4);return o+ok(220,950,810,935,(ts-0.3)/1.4,-160)+kupaE(200+k*630,870-Math.sin(k*Math.PI)*150,0.45)},
  alti(ts){let o='';for(let i=0;i<6;i++){const k=(ts-0.2-i*0.3);if(k>0)o+=kupaE(190+(i%3)*350,1050+Math.floor(i/3)*330,0.75*back(k/0.35),1081+i*5)}return o},
  final(ts){return formali(330,1340,1.2,{kol:-40,ag:true})+topE(470,1320,1.1,ts*90)+kupaE(820,1320,0.9)+konusma(560,760,160,70,'?',1091,-1)+dalga(1440,ts)}
 };

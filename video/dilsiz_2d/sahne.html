@@ -163,7 +163,7 @@ const DLS={robe:'#3f6b4a',robe2:'#34593e',head:'turban',mouth:'smile'};
 const SAHNE={
  soru(ts,u,t){let o=kadife()+person(330,1330,0.85,Object.assign({},DLS,{a1:-60+Math.sin(t*6)*20,a2:60}))+person(760,1330,0.85,{robe:'#2f5f86',robe2:'#264f70',head:'turban',beard:'#5a3a22',a1:-30,a2:70+Math.sin(t*6+1)*20});
   o+=el(400,960,1.1,t,0)+el(690,980,1.1,t,2);if(ts>0.6)o+=g(540,760,pop((ts-0.6)/0.5),`<text text-anchor="middle" font-family="Baloo" font-weight="800" font-size="120" fill="${INK}" stroke="${PAPER}" stroke-width="8" paint-order="stroke">Şşşt!</text>`);return o},
- gun(ts,u,t){return room('#efe3c4')+calendar(540,980,1.7*pop(ts/0.5),'3 ARA')+`<text x="540" y="1300" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="58" fill="${INK}">Dünya Engelliler Günü</text>`},
+ gun(ts,u,t){return room('#efe3c4')+calendar(540,960,1.7*pop(ts/0.5),'3')+`<text x="540" y="1200" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="70" fill="${RED}" stroke="${PAPER}" stroke-width="8" paint-order="stroke">ARALIK</text>`+el(250,1150,1,t,0)+el(830,1150,1,t,2)},
  topkapi(ts,u,t){return sky()+sun(880,560,46,t)+cloud(220,600,0.9)+waves(1160,t)+topkapi(540,1140,1.25*pop(ts/0.6))+cypress(130,1150,0.8)+cypress(950,1150,0.8)+bird(300,700,t)+bird(380,660,t+1)},
  enderun(ts,u,t){let o=kadife();for(let i=0;i<4;i++){const k=cl((ts-0.1-i*0.2)/0.4);if(k>0)o+=person(180+i*240,1330,0.62*pop(k),Object.assign({},DLS,{a1:20,a2:-20,blink:Math.sin(t*3+i)>0.95}))}
   if(ts>1.2)o+=kulakX(540,730,1.2*pop((ts-1.2)/0.5));return o},

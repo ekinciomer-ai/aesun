@@ -21,15 +21,18 @@ jobs:
             [ -z "$ad" ] && continue
             case "$ad$kod" in *[!A-Za-z0-9_]*) echo "geçersiz satır: $ad"; continue;; esac
             curl -sfL --max-time 120 -o /tmp/ta/$ad.png "https://api.topview.ai/s/$kod" || { echo "::warning::$ad indirilemedi"; continue; }
-            convert /tmp/ta/$ad.png -resize 1600x -quality 82 /tmp/ta/$ad.jpg && rm /tmp/ta/$ad.png
           done < icerik/tek_anahtar/gorsel_istek.txt
-          ls -la /tmp/ta
+          python3 -m pip install -q --break-system-packages pillow || python3 -m pip install -q pillow || true
+          python3 -c "import glob,os;from PIL import Image
+          for f in glob.glob('/tmp/ta/*.png'):
+              im=Image.open(f).convert('RGB'); w,h=im.size; im=im.resize((1600,round(h*1600/w)),Image.LANCZOS); im.save(f[:-4]+'.jpg',quality=82); os.remove(f)" || echo "::warning::küçültme yapılamadı, png bırakıldı"
+          n=$(ls /tmp/ta | wc -l); echo "::notice::indirilen $n dosya: $(ls /tmp/ta | head -3 | tr '\n' ' ')"
       - name: icerik-ham dalına koy
         run: |
           cd /tmp && rm -rf o && mkdir o && cd o && git init -q
           git config user.name "icerik-bot"; git config user.email "icerik-bot@users.noreply.github.com"
           git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
           if git fetch -q --depth 1 origin icerik-ham; then git checkout -q -b icerik-ham FETCH_HEAD; else git checkout -q --orphan icerik-ham; fi
-          mkdir -p tek_anahtar && cp /tmp/ta/*.jpg tek_anahtar/
+          mkdir -p tek_anahtar && cp /tmp/ta/* tek_anahtar/
           git add -A && git commit -qm "Tek Anahtar görselleri" || exit 0
           for i in 1 2 3; do git push -q origin HEAD:icerik-ham && break; sleep 5; git fetch -q --depth 1 origin icerik-ham && git rebase -q FETCH_HEAD; done

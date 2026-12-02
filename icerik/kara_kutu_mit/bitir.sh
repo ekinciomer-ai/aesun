@@ -13,7 +13,7 @@ python3 - $N $END <<'PY'
 import re,sys
 n,dur=sys.argv[1],float(sys.argv[2]);s=open('audio_sablon.py').read()
 s=s.replace("mit10_tl.json",f"tl/mit{n}_tl.json").replace("sfx_mit10.wav",f"sfx_mit{n}.wav")
-s=re.sub(r"DUR=[0-9.]+",f"DUR={dur}",s);s=re.sub(r"fade\[int\([0-9.]+\*SR\):\]=np.linspace\(1,0,N-int\([0-9.]+\*SR\)\)",f"fade[int({dur-1.2}*SR):]=np.linspace(1,0,N-int({dur-1.2}*SR))",s)
+s=re.sub(r'replace\("DUR=[0-9.]+","DUR=[0-9.]+"\)',f'replace("DUR=85.0","DUR={dur}")',s);s=re.sub(r"fade\[int\([0-9.]+\*SR\):\]=np.linspace\(1,0,N-int\([0-9.]+\*SR\)\)",f"fade[int({dur-1.2}*SR):]=np.linspace(1,0,N-int({dur-1.2}*SR))",s)
 open(f'audio_mit{n}.py','w').write(s)
 PY
 python3 audio_mit$N.py >/dev/null

@@ -1,0 +1,196 @@
+[
+ {
+  "N": 35,
+  "kod": "KK_MIT_34",
+  "havuz": "KK_MIT_34_DURAN_ARAC",
+  "hookNo": "MİT #34",
+  "src": "Yargıtay",
+  "sahne": "S[8].upd2 (02.12 yeni: köy/yerleşim yolu, sağ şeritte yaya + büyükbaşlar, duran otomobile 22,5 m fren izli minibüs arkadan çarpar; yayaya temas siyah ekran)",
+  "pollQ": "DURAN SÜRÜCÜYE NE OLDU?",
+  "opts": [
+   [
+    "A",
+    "O da kusurlu bulundu"
+   ],
+   [
+    "B",
+    "Kusursuz, kusur minibüste"
+   ],
+   [
+    "C",
+    "Kusur yayayla paylaşıldı"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: DURAN SÜRÜCÜ KUSURSUZ",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Otomobil yaya için durmuştu"
+   ],
+   [
+    "İkinci ipucu",
+    "Minibüs hız sınırının üzerindeydi"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Duran aracı geç fark etti"
+   ]
+  ],
+  "reasons": [
+   [
+    "İlk bilirkişi",
+    "İlk rapor: duran sürücü kusursuz"
+   ],
+   [
+    "Adli Tıp",
+    "Adli Tıp: kusurun tamamı minibüste"
+   ],
+   [
+    "hapis verildi",
+    "1 yıl 10 ay 15 gün → adli para cezası"
+   ]
+  ],
+  "hukumKey": "on üç bin altı yüz lira",
+  "ders1": "Yayaya yol vermek için durmak <b style=\"color:#ffb15c\">seni suçlu yapmaz.</b>",
+  "ders2": "⚠️ Arkadan gelen<br><b style=\"color:#34c759\">hızını ve mesafesini korur.</b>",
+  "black": "YAYA<br><span style=\"color:#ff453a\">HAYATINI KAYBETTİ</span>",
+  "sc": 8,
+  "upd": "upd2",
+  "tiL": 6.0,
+  "impKey": "yayaya çarpıyor",
+  "hookMain": "“ARKADAN İTİLİP<br>YAYAYA ÇARPTIYSAN<br><span style=\"color:#ffb15c;font-size:1.25em\">SEN DE</span><br>SUÇLUSUN”",
+  "camKaza": "const cz=Math.min(st.car.position.z,sc.M35.zP-5);P=new THREE.Vector3(9,11,cz-17);L=new THREE.Vector3(-1.5,0,cz+2);f=50;",
+  "camRest": "const cz=Math.min(st.car.position.z,sc.M35.zP-5);P=new THREE.Vector3(9,11,cz-17);L=new THREE.Vector3(-1.5,0,cz+2);f=50;",
+  "camKarar": "P=new THREE.Vector3(9,12,sc.M35.zP-23);L=new THREE.Vector3(-1.5,0,sc.M35.zP-4);f=50;",
+  "tagsK": "tg+=tag3(st.car,1.9,'YAYAYA YOL VERDİ','#ffd60a','#111');tg+=tag3(st.mb,3.0,'MİNİBÜS','#ff453a');tg+=tag3(st.ped,2.1,'YAYA','#ffffff','#111')",
+  "tagsS": "tg+=tag3(st.car,1.9,'KUSUR KİMDE?','#ffd60a','#111')"
+ },
+ {
+  "N": 36,
+  "kod": "KK_MIT_35",
+  "havuz": "KK_MIT_35_EMNIYET_SERIDI",
+  "hookNo": "MİT #35",
+  "src": "Yargıtay",
+  "sahne": "S[3].upd5 (02.12 yeni: gündüz çevre yolu; emniyet şeridinde arızalı tır, dörtlüler + 100 m geride reflektör; otomobil sağa kayıp tırın sol arkasına çarpar)",
+  "pollQ": "TIRIN SAHİBİ ÖDEDİ Mİ?",
+  "opts": [
+   [
+    "A",
+    "Hayır, kusur çarpanda"
+   ],
+   [
+    "B",
+    "Evet, 10.848 TL ödedi"
+   ],
+   [
+    "C",
+    "110.000 TL'nin tamamını"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: 10.848 TL ÖDER",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Tır emniyet şeridinde park halindeydi"
+   ],
+   [
+    "İkinci ipucu",
+    "Savunma: reflektör kondu, kusur yok"
+   ],
+   [
+    "Üçüncü ipucu",
+    "İstenen: 11.696 TL"
+   ]
+  ],
+  "reasons": [
+   [
+    "kısmen kabul",
+    "Dava kısmen kabul edildi"
+   ],
+   [
+    "Kusursuz olduğu",
+    "Kusursuzluk savunması kabul görmedi"
+   ]
+  ],
+  "hukumKey": "on bin sekiz yüz kırk sekiz lira",
+  "ders1": "Emniyet şeridinde durmak <b style=\"color:#ffb15c\">seni otomatik olarak haklı çıkarmaz.</b>",
+  "ders2": "⚠️ Dörtlüleri yak, reflektörü uzağa koy,<br><b style=\"color:#34c759\">aracı mümkünse yoldan çıkar.</b>",
+  "black": "ARAÇ<br><span style=\"color:#ff453a\">HASAR GÖRDÜ</span>",
+  "sc": 3,
+  "upd": "upd5",
+  "tiL": 6.0,
+  "impKey": "park halindeki tıra çarpıyor",
+  "hookMain": "“EMNİYET ŞERİDİNDE<br>DURANA<br><span style=\"color:#ffb15c;font-size:1.25em\">ÇARPAN</span><br>TEK SUÇLUDUR”",
+  "camKaza": "const cz=Math.min(st.car.position.z,sc.M36.zT-11);P=new THREE.Vector3(1,14,cz-13);L=new THREE.Vector3(-5,0,cz+7);f=55;",
+  "camRest": "const cz=Math.min(st.car.position.z,sc.M36.zT-11);P=new THREE.Vector3(1,14,cz-13);L=new THREE.Vector3(-5,0,cz+7);f=55;",
+  "camKarar": "P=new THREE.Vector3(1,14,sc.M36.zT-24);L=new THREE.Vector3(-5,0,sc.M36.zT-4);f=55;",
+  "tagsK": "tg+=tag3(st.car,1.9,'OTOMOBİL','#ffd60a','#111');tg+=tag3(st.T,4.0,'ARIZALI TIR · DÖRTLÜLER','#ff453a');tg+=tag3(st.TRI,1.5,'REFLEKTÖR','#ffffff','#111')",
+  "tagsS": "tg+=tag3(st.T,4.0,'EMNİYET ŞERİDİ','#ffd60a','#111')"
+ },
+ {
+  "N": 37,
+  "kod": "KK_MIT_36",
+  "havuz": "KK_MIT_36_BETON_BLOK",
+  "hookNo": "MİT #36",
+  "src": "Danıştay",
+  "stamp": "'DANIŞTAY<br>ONADI'",
+  "sahne": "S[13].upd4 (02.12 yeni: gece bölünmüş yol çalışması; yolu daraltan beton bloklar, ışıklı ikaz yok, küçük yön levhaları; otomobil sağ şeritte bloklara çarpar)",
+  "pollQ": "İDARE NE ÖDEDİ?",
+  "opts": [
+   [
+    "A",
+    "Hiçbir şey, suç sürücüde"
+   ],
+   [
+    "B",
+    "17.000 TL'nin tamamını"
+   ],
+   [
+    "C",
+    "9.100 TL, kalanı reddedildi"
+   ]
+  ],
+  "dogru": "Doğru şık: C",
+  "sonuc": "SONUÇ: İDARE 9.100 TL ÖDER",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Bloklar yol çalışması için konmuştu"
+   ],
+   [
+    "İkinci ipucu",
+    "Sürücüye göre ışıklı ikaz yoktu"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Küçük levhalar gece seçilmiyordu"
+   ]
+  ],
+  "reasons": [
+   [
+    "kısmen kabul",
+    "Dava kısmen kabul edildi"
+   ],
+   [
+    "reddedildi",
+    "7.900 TL'lik kısım reddedildi"
+   ]
+  ],
+  "hukumKey": "dokuz bin yüz lira",
+  "ders1": "Yol çalışmasında güvenlik önlemi <b style=\"color:#ffb15c\">idarenin görevi.</b>",
+  "ders2": "⚠️ Çalışma alanında<br><b style=\"color:#34c759\">yavaşla, işaretlere dikkat et.</b>",
+  "black": "ARAÇ<br><span style=\"color:#ff453a\">HASAR GÖRDÜ</span>",
+  "sc": 13,
+  "upd": "upd4",
+  "tiL": 5.2,
+  "impKey": "beton bloklara çarpıyor",
+  "hookMain": "“GECE BETON BLOĞA<br>ÇARPTIYSAN<br><span style=\"color:#ffb15c;font-size:1.25em\">SUÇ TAMAMEN</span><br>SENDE”",
+  "camKaza": "const cz=Math.min(st.car.position.z,sc.M37.zI-2.5);P=new THREE.Vector3(-1,11,cz-13);L=new THREE.Vector3(-5,0,cz+10);f=50;",
+  "camRest": "const cz=Math.min(st.car.position.z,sc.M37.zI-2.5);P=new THREE.Vector3(-1,11,cz-13);L=new THREE.Vector3(-5,0,cz+10);f=50;",
+  "camKarar": "P=new THREE.Vector3(-1,11,sc.M37.zI-15);L=new THREE.Vector3(-5,0,sc.M37.zI+8);f=50;",
+  "tagsK": "tg+=tag3(st.car,1.9,'OTOMOBİL','#ffd60a','#111');if(st.dt>-2.5)tg+=tag3(st.blk,1.5,'BETON BLOKLAR','#ff453a')",
+  "tagsS": "if(st.dt>-2.5)tg+=tag3(st.blk,1.5,'UYARI YETERLİ MİYDİ?','#ffd60a','#111')"
+ }
+]

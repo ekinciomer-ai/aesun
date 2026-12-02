@@ -277,11 +277,41 @@
    "ses": "KK_MIT_33__V1..V7 (gemini-3.1-flash-tts-preview/charon; 3 anahtar, aynı model/ses)",
    "sahne": "S[13].upd3 (01.12 yeni buildS14 gece: sağ şeritte uyarısız kum yığını, otomobil çarpıp refüje savrulur)",
    "teslim": "2026-12-01 (islem_havuz_kk_gunluk_20261201)"
+  },
+  {
+   "kod": "KK_MIT_34_DURAN_ARAC",
+   "mit": "Yayaya yol vermek için durdun, arkadan çarpılıp yayaya itildin; sen de suçlusun",
+   "mit_no": 34,
+   "render_no": 35,
+   "kaynak": "Yargıtay 12. CD E.2021/931 K.2024/8077 (düzelterek onama; ATK: minibüs sürücüsü tamamen kusurlu, duran sürücü kusursuz; TCK 85/1: 1 yıl 10 ay 15 gün → 13.600 TL adli para cezası) https://lexara.com.tr/karar/1185186",
+   "ses": "KK_MIT_34__V1..V7 (gemini-3.1-flash-tts-preview/charon; 3 anahtar, aynı model/ses)",
+   "sahne": "S[8].upd2 (02.12 yeni: sağ şeritte yaya + büyükbaşlar, duran otomobile 22,5 m fren izli minibüs arkadan çarpar; yayaya temas siyah ekran)",
+   "teslim": "2026-12-02 (islem_havuz_kk_gunluk_20261202)"
+  },
+  {
+   "kod": "KK_MIT_35_EMNIYET_SERIDI",
+   "mit": "Emniyet şeridinde durana çarpan tek suçludur",
+   "mit_no": 35,
+   "render_no": 36,
+   "kaynak": "Yargıtay 17. HD E.2018/992 K.2018/10480 (düzelterek onama; emniyet şeridinde arızalı tır, reflektör savunması; 11.696,50 TL rücu talebinden 10.848,25 TL kabul) https://lexara.com.tr/karar/2825445",
+   "ses": "KK_MIT_35__V1..V7 (gemini-3.1-flash-tts-preview/charon; 3 anahtar, aynı model/ses)",
+   "sahne": "S[3].upd5 (02.12 yeni: gündüz çevre yolu, emniyet şeridinde dörtlüleri yanan tır + 100 m geride reflektör; otomobil sağa kayıp tırın sol arkasına çarpar)",
+   "teslim": "2026-12-02 (islem_havuz_kk_gunluk_20261202)"
+  },
+  {
+   "kod": "KK_MIT_36_BETON_BLOK",
+   "mit": "Gece yol çalışmasındaki beton bloklara çarptıysan suç tamamen sendedir",
+   "mit_no": 36,
+   "render_no": 37,
+   "kaynak": "Danıştay 15. D E.2014/517 K.2017/266 (onama; yol daraltan beton bloklar, eksik işaretleme iddiası; 17.000 TL talepten 9.100 TL kabul, 7.900 TL ret) https://lexara.com.tr/karar/18747937",
+   "ses": "KK_MIT_36__V1..V7 (gemini-3.1-flash-tts-preview/charon; 3 anahtar, aynı model/ses)",
+   "sahne": "S[13].upd4 (02.12 yeni: gece bölünmüş yol çalışması, yolu daraltan beton bloklar, küçük yön levhaları; otomobil sağ şeritte bloklara çarpar)",
+   "teslim": "2026-12-02 (islem_havuz_kk_gunluk_20261202)"
   }
  ],
  "ertelenen": [],
- "ertelenen_not": "01.12.2026: ertelenen yok.",
- "son_gun": "2026-12-01: #31, #32, #33 teslim (tek oturum; 21 parçanın hepsi gemini-3.1-flash-tts-preview/charon). Yeni sahne buildS14 (S[13], gece/gündüz modlu bölünmüş yol). bitir.sh: render çökerse kaldığı kareden yeniden dener. Üretim: gen_gunluk.py + bolumler_mit31_33.json.",
+ "ertelenen_not": "02.12.2026: ertelenen yok.",
+ "son_gun": "2026-12-02: #34, #35, #36 teslim (tek oturum; 21 parçanın hepsi gemini-3.1-flash-tts-preview/charon). Yeni sahneler: S[8].upd2, S[3].upd5, S[13].upd4. bitir.sh: 85 sn'den uzun bölümlerde efekt sesi süresi düzeltildi (DUR regex). Üretim: gen_gunluk.py + bolumler_mit34_36.json.",
  "iptal": [
   {
    "kod": "KK_MIT_15_KACMAK",

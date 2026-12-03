@@ -1,0 +1,74 @@
+name: LVL MAX Günlük 3D Sheet Bounce Üretici (Bulut — Bilgisayar Gerekmez)
+# Her gün 10:30 (TR / 07:30 UTC) bu bilgisayar kapalıyken bile GitHub Actions bulutunda çalışır:
+# 1) @lvlmaxtv YouTube Shorts izlenme sayılarını canlı takip eder (sunucu/sheet_bounce/LVL_MAX_IZLENME_RAPORU.md).
+# 2) 10 özgün, göz yormayan 3D dünyadan (Parçalı Bulutlu Gökyüzü, 3D GPS Şehir, Asma Köprü, Parşömen, Buzul vb.)
+#    ve telifsiz piyano eserlerinden her gün farklı bir 1080x1920 Short videosu üretir.
+# 3) sunucu/yt_kuyruk/LM_SB_* altına ekler; yt_kuyruk.yml (11:17 TR) otomatik YouTube LVL MAX 17:00 yayınına yükler.
+on:
+  schedule:
+    - cron: '30 7 * * *'   # Her gün 10:30 Europe/Istanbul (07:30 UTC)
+  workflow_dispatch:
+    inputs:
+      theme:
+        description: 'İsteğe bağlı 3D dünya (boş = otomatik sıradaki)'
+        required: false
+        default: ''
+      song:
+        description: 'İsteğe bağlı parça slug (boş = otomatik sıradaki)'
+        required: false
+        default: ''
+      track_only:
+        description: 'Sadece izlenme raporunu güncelle (video üretme)'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lvl-sheet-bounce-cloud
+  cancel-in-progress: false
+
+jobs:
+  uret_ve_takip_et:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Depoyu indir (hızlı sığ checkout)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Python & Sistem Araçlarını Kur (FFmpeg + Playwright Chromium)
+        run: |
+          python3 -m pip install --upgrade pip -q
+          pip install -q numpy playwright yt-dlp
+          playwright install chromium
+          playwright install-deps chromium
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+
+      - name: İzlenme Takibi + Günlük 3D Video Üretimi (4 Çekirdek Paralel)
+        env:
+          IN_THEME: ${{ inputs.theme }}
+          IN_SONG: ${{ inputs.song }}
+          IN_TRACK_ONLY: ${{ inputs.track_only }}
+        run: |
+          ARGS="--fps 30 --workers 4 --publish-hour 17"
+          if [ -n "$IN_THEME" ]; then ARGS="$ARGS --theme $IN_THEME"; fi
+          if [ -n "$IN_SONG" ]; then ARGS="$ARGS --song $IN_SONG"; fi
+          if [ "$IN_TRACK_ONLY" = "true" ]; then ARGS="$ARGS --track-only"; fi
+          python3 sunucu/sheet_bounce/scripts/cloud_daily.py $ARGS
+
+      - name: Kuyruğa ve İzlenme Raporuna Kaydet (main)
+        run: |
+          git config user.name "aesun-yayin"
+          git config user.email "yayin@aksarayenerji.net"
+          git add sunucu/sheet_bounce/daily_history.json sunucu/sheet_bounce/lvl_analytics.json sunucu/sheet_bounce/LVL_MAX_IZLENME_RAPORU.md
+          git add sunucu/yt_kuyruk/LM_SB_* 2>/dev/null || true
+          git diff --cached --quiet && { echo "Değişiklik yok."; exit 0; }
+          git commit -qm "LVL MAX bulut üretim & izlenme takibi ($(TZ=Europe/Istanbul date +'%d.%m %H:%M'))"
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && break
+            sleep 5
+          done

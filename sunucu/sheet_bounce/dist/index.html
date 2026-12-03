@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sheet Bounce 3D Studio</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='11' cy='16' r='8' fill='%2300c8ff'/><circle cx='21' cy='16' r='8' fill='%23ff14dc'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,700&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="/assets/index-0bl0-AUh.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DB8BS-Il.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Left / Center 9:16 Stage -->
+    <main id="stage-wrap">
+      <div id="viewport-shell">
+        <canvas id="webgl-canvas"></canvas>
+        <div id="loading-overlay" class="visible">
+          <div class="spinner"></div>
+          <div id="loading-text">3D Sahne ve Konser Piyanosu hazırlanıyor...</div>
+        </div>
+        <div id="rec-badge" class="hidden">
+          <span class="rec-dot"></span>
+          <span id="rec-text">KAYIT 00:00</span>
+        </div>
+      </div>
+
+      <!-- Bottom Playback Transport -->
+      <div id="transport-bar">
+        <button id="btn-play" class="icon-btn primary" title="Oynat / Duraklat">
+          <svg id="icon-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="icon-pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="display:none"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+        <button id="btn-restart" class="icon-btn" title="Başa Sar">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+        </button>
+        <span id="time-cur" class="timecode">00:00</span>
+        <input id="seek-slider" type="range" min="0" max="100" step="0.01" value="0" />
+        <span id="time-tot" class="timecode">01:10</span>
+      </div>
+    </main>
+
+    <!-- Right Studio Controls Sidebar -->
+    <aside id="studio-panel">
+      <header class="panel-header">
+        <div class="brand-row">
+          <span class="brand-orb cyan"></span>
+          <span class="brand-orb magenta"></span>
+          <h1>Sheet Bounce <span class="badge">3D STUDIO</span></h1>
+        </div>
+        <p class="subtitle">9:16 TikTok / Reels / Shorts Piyano Görselleştirici</p>
+      </header>
+
+      <div class="panel-scroll">
+        <!-- Song Selection & MIDI Upload -->
+        <section class="control-group">
+          <label class="group-title">Parça / MIDI Dosyası</label>
+          <select id="song-select" class="input-select">
+            <option value="/midi/midnight-avenue-ballad.mid" selected>Midnight Avenue — Emotional Ballad (62 sn)</option>
+            <option value="/midi/skyline-drift-piano.mid">Skyline Drift — Urban Piano Groove (60 sn)</option>
+            <option value="/midi/mozart-turkish-march.mid">Mozart — Turkish March (Türk Marşı)</option>
+            <option value="/midi/vivaldi-winter-storm.mid">Vivaldi — Winter Storm (Kış Fırtınası)</option>
+            <option value="/midi/bach-toccata-dm.mid">Bach — Toccata in D Minor</option>
+            <option value="/midi/chopin-nocturne-op9.mid">Chopin — Nocturne Op. 9 No. 2</option>
+            <option value="/midi/turbo-rush-etude.mid">Turbo Rush Etude (Hızlanan Virtüöz)</option>
+            <option value="/midi/moonlight-presto.mid">Beethoven — Moonlight 3. Bölüm (Presto)</option>
+            <option value="/midi/fur-elise-virtuoso.mid">Beethoven — Für Elise (Virtüöz)</option>
+            <option value="/midi/paganini-caprice-24.mid">Paganini — Caprice No. 24</option>
+            <option value="/midi/pirates-hes-a-pirate.mid">Pirates — He's a Pirate</option>
+            <option value="/midi/interstellar-cornfield-chase.mid">Interstellar — Cornfield Chase</option>
+            <option value="/midi/lux-aeterna.mid">Lux Aeterna — Requiem for a Dream</option>
+            <option value="/midi/moonlight-sonata.mid">Beethoven — Moonlight 1. Bölüm</option>
+          </select>
+
+          <div id="dropzone" class="dropzone">
+            <input id="midi-file-input" type="file" accept=".mid,.midi" hidden />
+            <div class="dropzone-icon">🎹</div>
+            <div class="dropzone-text"><strong>Kendi MIDI dosyanı</strong> sürükle bırak veya tıkla</div>
+            <div id="midi-meta" class="dropzone-meta">Interstellar — 516 nota yüklü</div>
+          </div>
+        </section>
+
+        <!-- 3D Ground Logo -->
+        <section class="control-group">
+          <label class="group-title">Zemin 3D Neon Logo</label>
+          <input id="logo-text" type="text" class="input-text" placeholder="Logosuz (isteğe bağlı kanal adı yaz)" value="" maxlength="26" />
+          <div class="row-2">
+            <div class="color-field">
+              <span>Logo Rengi</span>
+              <input id="logo-color" type="color" value="#38ffd4" />
+            </div>
+            <div class="color-field">
+              <span>Kamera</span>
+              <select id="camera-mode" class="input-select compact">
+                <option value="cinematic" selected>Sinematik Oto</option>
+                <option value="corridor">Koridor (Dikey)</option>
+                <option value="diagonal">Çapraz Açı</option>
+                <option value="side">Yan Profil</option>
+                <option value="orbit">Serbest Fare</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3D World / Environment Biome -->
+        <section class="control-group">
+          <label class="group-title">3D Ortam / Zemin Teması</label>
+          <select id="theme-select" class="input-select">
+            <option value="sky_clouds">☁️ Parçalı Bulutlu Gökyüzü (Dokununca Kaybolan)</option>
+            <option value="gps_city" selected>🗺️ 3D GPS Navigasyon Şehir Sokakları</option>
+            <option value="neon_highway">🌉 Gece Asma Köprü Otoyolu</option>
+            <option value="parchment_ink">📜 Antik Parşömen & Altın Mürekkep</option>
+            <option value="volcanic">🌋 Lav & Obsidyen Yerkabuğu</option>
+            <option value="glacier">🧊 Kırılan Buzul & Kuzey Işıkları</option>
+            <option value="marble">✨ Altın Damarlı Kintsugi Mermer</option>
+            <option value="cyber">🌃 Yağmurlu Gece Asfaltı</option>
+            <option value="forest">🌿 Antik Yosunlu Tapınak Taşı</option>
+            <option value="cosmos">🌌 Derin Uzay Asteroidi & Nebula</option>
+          </select>
+        </section>
+
+        <!-- Neon Colors & Glow -->
+        <section class="control-group">
+          <label class="group-title">Renkler & Yumuşak Parlama</label>
+          <div class="row-2">
+            <div class="color-field">
+              <span>Sağ El (Tiz)</span>
+              <input id="rh-color" type="color" value="#ff6a00" />
+            </div>
+            <div class="color-field">
+              <span>Sol El (Bas)</span>
+              <input id="lh-color" type="color" value="#00b4d8" />
+            </div>
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-head"><span>Bloom Parlama</span><span id="val-bloom">0.35</span></div>
+            <input id="bloom-strength" type="range" min="0.1" max="0.9" step="0.02" value="0.35" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-head"><span>Zıplama Yüksekliği</span><span id="val-bounce">1.00×</span></div>
+            <input id="bounce-scale" type="range" min="0.5" max="1.6" step="0.05" value="1.0" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-head"><span>Hız / Tempo</span><span id="val-speed">1.00×</span></div>
+            <input id="playback-speed" type="range" min="0.6" max="1.4" step="0.05" value="1.0" />
+          </div>
+        </section>
+
+        <!-- Tectonic Earth Crust Fracture Controls -->
+        <section class="control-group">
+          <label class="group-title">Tektonik Yerkabuğu Efekti</label>
+          <select id="crust-mode" class="input-select">
+            <option value="tectonic" selected>🌋 Kırılan Neon Yerkabuğu (Aktif)</option>
+            <option value="solid">🪨 Klasik Sabit Taş Zemin</option>
+          </select>
+          <div class="slider-row">
+            <div class="slider-head"><span>Çökme Gecikmesi</span><span id="val-delay">1.15 sn</span></div>
+            <input id="collapse-delay" type="range" min="0.5" max="3.5" step="0.05" value="1.15" />
+          </div>
+        </section>
+
+        <!-- Export Video -->
+        <section class="control-group export-group">
+          <label class="group-title">9:16 Video Dışa Aktar</label>
+          <button id="btn-export-webm" class="btn-export">
+            <span class="btn-export-title">🎬 Tarayıcıdan Kaydet (9:16 + Piyano Sesi)</span>
+            <span class="btn-export-sub">Baştan sona gerçek zamanlı WebM video indirir</span>
+          </button>
+          <p class="cli-hint">
+            Kayıpsız <strong>1080×1920 60fps MP4</strong> için proje klasöründe:<br/>
+            <code>python scripts/render_video.py --midi &lt;dosya.mid&gt;</code>
+          </p>
+        </section>
+      </div>
+    </aside>
+  </div>
+
+</body>
+</html>

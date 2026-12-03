@@ -1,0 +1,214 @@
+{
+ "kod": "KZ_MRK_40_ELEKTRON",
+ "no": "MERAK #40",
+ "tema": "acik",
+ "ses": "charon",
+ "ses_modu": "enerji",
+ "soru": {
+  "ust": "MERAK LAB",
+  "t": "KABLODAKİ ELEKTRON<br><i>NE KADAR HIZLI?</i>"
+ },
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "elektron",
+   "p": {
+    "mod": "soru"
+   },
+   "metin": "Düğmeye basınca lamba anında yanar. Peki kablodaki elektron saniyede kaç milimetre ilerler? Tahminini aklında tut.",
+   "ekran": []
+  },
+  {
+   "id": "s02",
+   "sahne": "elektron",
+   "p": {
+    "mod": "deniz",
+    "kart": 57
+   },
+   "metin": "Bakırın her atomu akıma bir serbest elektron verir. Telin içi adeta bir elektron denizi gibidir.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "1 atom = 1 serbest elektron ⚛️",
+     "k": "bir"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "sahne": "elektron",
+   "p": {
+    "mod": "akim",
+    "kart": 59
+   },
+   "metin": "Örnek: iki milimetre kalınlığında bir bakır tel, yirmi amper akım taşısın.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "AKIM",
+     "say": 20,
+     "dec": 0,
+     "on": "",
+     "ek": "A",
+     "k": "yirmi"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ iki su ısıtıcısı birden ⚡",
+     "k": "yirmi"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "sahne": "elektron",
+   "p": {
+    "mod": "hesap",
+    "kart": 59
+   },
+   "metin": "Ders kitabındaki hesap şöyle: akım bölü elektron sayısı, kesit ve yük. Sonuç: saniyede sıfır virgül kırk beş milimetre.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "v = I <em>÷</em> (n · A · e)",
+     "k": "akım"
+    },
+    {
+     "tip": "sayi",
+     "ust": "ELEKTRONUN HIZI",
+     "say": 0.45,
+     "dec": 2,
+     "on": "",
+     "ek": "mm/sn",
+     "k": "sıfır"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "sahne": "elektron",
+   "p": {
+    "mod": "metre",
+    "kart": 57
+   },
+   "metin": "Yani tek bir elektron, bir metrelik kabloyu yaklaşık otuz yedi dakikada geçer.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "1 METRE",
+     "say": 37,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": "dakika",
+     "k": "otuz"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "sahne": "elektron",
+   "p": {
+    "mod": "ev",
+    "kart": 57
+   },
+   "metin": "Direkten evine otuz metre kablo varsa, bu yolculuk on sekiz saatten uzun sürer.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "30 <em>×</em> 37 dk",
+     "k": "otuz"
+    },
+    {
+     "tip": "sayi",
+     "ust": "30 METRE",
+     "say": 18,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": "saat",
+     "k": "on"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "sahne": "elektron",
+   "p": {
+    "mod": "neden",
+    "kart": 61
+   },
+   "metin": "Peki lamba neden anında yanıyor? Tel baştan sona elektronla dolu. Su dolu bir hortum gibi: itme, elektrondan yaklaşık bir trilyon kat hızlı yayılır.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "su dolu hortum 💧",
+     "k": "hortum"
+    },
+    {
+     "tip": "etiket",
+     "y": "itme ≈ 1 trilyon kat hızlı",
+     "k": "trilyon"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "sahne": "elektron",
+   "p": {
+    "mod": "titre",
+    "kart": 57
+   },
+   "metin": "Evdeki alternatif akımda ise elektron neredeyse hiç yol almaz; yerinde saniyede elli kez ileri geri titrer.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "50 Hz: ileri ↔ geri",
+     "k": "elli"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "sahne": "elektron",
+   "p": {
+    "mod": "son",
+    "kart": 57
+   },
+   "metin": "Cevap: saniyede yarım milimetreden az. Senin tahminin neydi? Yorumlara yaz.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "≈ 0,45 mm/sn 🐢 ✅",
+     "k": "Cevap:"
+    },
+    {
+     "tip": "etiket",
+     "y": "Yorumlara yaz 👇",
+     "k": "Yorumlara"
+    }
+   ]
+  }
+ ],
+ "yayin": {
+  "baslik": "Kablodaki elektron saniyede kaç mm gider? ⚡ #shorts",
+  "aciklama": "Düğmeye basınca lamba anında yanar, ama elektronların kendisi çok yavaştır. OpenStax University Physics (Örnek 9.3): 2,053 mm çaplı (12 AWG) bakır tel, 20 A akım, atom başına bir serbest elektron (n = 8,34 × 10²⁸ /m³) → sürüklenme hızı v = I ÷ (n·A·e) ≈ 4,54 × 10⁻⁴ m/s ≈ 0,45 mm/sn. Bu hızla 1 metre ≈ 2.200 sn ≈ 37 dakika; 30 metre ≈ 18 saat. 20 A, 230 V'ta ≈ 4.600 W, yani yaklaşık iki su ısıtıcısı. Lamba anında yanar çünkü tel zaten elektronla doludur; itme (elektrik sinyali) ışık hızına yakın, elektronun kendisinden yaklaşık 10¹² kat hızlı yayılır. Evdeki 50 Hz alternatif akımda elektronlar net yol almaz, yerlerinde ileri geri salınır.\n\nSenin tahminin neydi? Yorumlara yaz 👇\n\nAnimasyon şematiktir; atom ve elektronlar ölçekli değildir, hızlar gösterim için ayarlanmıştır. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: OpenStax, University Physics Volume 2, 9.2 Model of Conduction in Metals (Örnek 9.3 'Calculating Drift Velocity in a Common Wire'); HyperPhysics (Georgia State University), Microscopic Electric Current; IEC 60038 (230 V, 50 Hz).\n\n#kozmoslab #elektrik #elektron #fizik #enerji #bilim #merak #shorts",
+  "etiketler": [
+   "elektron",
+   "elektrik",
+   "sürüklenme hızı",
+   "bakır kablo",
+   "fizik",
+   "akım",
+   "enerji",
+   "merak lab",
+   "kozmos lab",
+   "shorts"
+  ]
+ },
+ "kaynaklar": [
+  "OpenStax, University Physics Volume 2, 9.2 Model of Conduction in Metals, Example 9.3: 'copper wire with a diameter of 2.053 mm (12-gauge) carrying a 20.0-A current, given that there is one free electron per copper atom'; 'n = 8.34×10^28 e−/m3'; 'vd = −4.54×10−4 m/s'; sinyal 'on the order of 10^8 m/s', 'about 10^12 times faster than the charges that carry it'; 'electrical shock wave moving through the system at nearly the speed of light'",
+  "HyperPhysics (Georgia State Univ.), Microscopic Electric Current: 'copper provides about one free electron per atom'; 'the actual drift velocity of electrons through copper wires is very slow'; 'It is the change or \"signal\" which propagates along wires at essentially the speed of light'",
+  "Hesap: 1 ÷ 4,54e-4 = 2.203 sn ≈ 36,7 dk ≈ 37 dk; 30 × 2.203 = 66.090 sn ≈ 18,4 saat",
+  "Karşılaştırma: 20 A × 230 V = 4.600 W; ev tipi su ısıtıcısı ≈ 2.000–2.200 W (#24, #28 ile aynı karşılaştırma) → ≈ 2 su ısıtıcısı",
+  "Türkiye şebekesi 230 V, 50 Hz (IEC 60038; #38 ile aynı)"
+ ]
+}

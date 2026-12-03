@@ -22,3 +22,7 @@ Yazım: `- [tarih verildi] konu · (varsa not)`
 - [02.12.2026] 3 Aralık Dünya Engelliler Günü ↔ Osmanlı sarayında dilsizler ve işaret dili · AS_GT_DILSIZ · önerilen 03.12 13:00 (gündem, otomatik, 2D)
 - [02.12.2026] Trabzonspor–Çorum FK (6 Aralık) ↔ 1976 ilk İstanbul dışı şampiyonluk · AS_SP_TRABZON1976 · önerilen 03.12 16:30 (gündem, otomatik, eskiz)
 - [02.12.2026] Ankara'da kar / kar tatili ↔ Bruegel, Karda Avcılar (1565) · AS_TB_KARDAAVCILAR · önerilen 03.12 19:30 (gündem, otomatik, 2D)
+- [03.12.2026] Gaia DR4 2,8 milyar yıldız ↔ Takiyüddin'in İstanbul Rasathanesi 1577–1580 · AS_GT_RASATHANE · önerilen 04.12 10:00 (gündem, otomatik, eskiz)
+- [03.12.2026] Michelin Rehberi Türkiye 2027 ↔ Melceü't-Tabbâhîn 1844 · AS_GT_MELCEU · önerilen 04.12 13:00 (gündem, otomatik, 2D)
+- [03.12.2026] Susuz Yaz dizisi ↔ 1964 Berlin Altın Ayı · AS_GT_SUSUZYAZ · önerilen 04.12 16:30 (gündem, otomatik, eskiz)
+- [03.12.2026] Kadın seçme-seçilme hakkı 92. yıl ↔ 5 Aralık 1934 · AS_GT_SECIM1934 · önerilen 04.12 19:30 (gündem, otomatik, 2D)

@@ -55,6 +55,10 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 40. Emniyet şeridinde durana çarpan tek suçludur — KK_MIT_35 · teslim 02.12 (Yargıtay 17. HD E.2018/992 K.2018/10480, düzelterek onama: reflektör savunmasına rağmen tır sahibi 10.848 TL rücu ödedi) https://lexara.com.tr/karar/2825445
 41. Gece yol çalışmasındaki beton bloğa çarptıysan suç tamamen sende — KK_MIT_36 · teslim 02.12 (Danıştay 15. D E.2014/517 K.2017/266, onama: 17.000 TL talepten 9.100 TL kabul) https://lexara.com.tr/karar/18747937
 
+42. Işıksız kavşakta sağdan gelen her zaman haklıdır — KK_MIT_37 · teslim 03.12 (Yargıtay 12. CD E.2020/10920 K.2024/3597, onama: sağdan kontrolsüz giren sürücü asli, hızını azaltmayan tali kusurlu; 18.200 TL adli para cezası, ehliyet 6 ay) https://lexara.com.tr/karar/1370645
+43. Otoparkta aracına zarar gelirse otopark sorumlu değildir — KK_MIT_38 · teslim 03.12 (Yargıtay 17. HD E.2017/3230 K.2019/10813, onama: görevli izinsiz kullandı, 10.652 TL birlikte) https://lexara.com.tr/karar/2742281
+44. Çukurdan kaçarken kaza yaptıysan suç tamamen sende — KK_MIT_39 · teslim 03.12 (Danıştay 15. D E.2014/658 K.2017/1123, onama: idare %20, 5.516 TL) https://lexara.com.tr/karar/18748322
+
 ## Bekleyen (öncelik sırası)
 6. Park halindeki araca çarpıp gitmek önemsizdir — park halindeki araca çarpıp kaçma, tazminat/ceza
 7. Ambulansa yol verirken kırmızıda geçen cezalandırılır — geçiş üstünlüğü olan araç, kusur
@@ -63,9 +67,9 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 14. Aracı kazadan sonra kenara çekersen haksız duruma düşersin — maddi hasarlı kaza, aracı kaldırma yükümlülüğü
 15. Sollama yaparken hız sınırını aşmak serbesttir — sollama, hız, kusur
 23. Geri manevra yaparken çarpan her zaman tam kusurludur — geri manevra, kusur paylaşımı (28.11 eklendi)
-27. Işıksız kavşakta sağdan gelen her zaman haklıdır — kontrolsüz kavşak, sağdan gelene yol verme, kusur (29.11 eklendi)
 29. Okul servisinde kemer takılmazsa sorumluluk yalnız veliye aittir — servis aracı, çocuk yolcu, tazminat (30.11 eklendi)
 30. Aracını çekici çekerken hasar gördüyse kimse ödemez — çekici, yükleme, hasar, tazminat (01.12 eklendi)
 31. Yolda çalışan işçiye çarpan sürücü tek başına kusurludur — yol çalışması, işaretleme, kusur paylaşımı (01.12 eklendi)
 32. Bisikletli aniden yola çıktıysa sürücü hiç kusurlu olmaz — bisiklet, kusur paylaşımı, ceza (02.12 eklendi)
-33. Otoparkta aracına zarar gelirse otopark sorumlu değildir — otopark işleteni, hasar, tazminat (02.12 eklendi)
+34. Kazadan sonra ikame araç (kiralık araç) parası istenemez — ikame araç bedeli, tazminat (03.12 eklendi)
+35. Kasko ödediyse karşı taraftan başka hiçbir şey istenemez — kasko rücu, değer kaybı, tazminat (03.12 eklendi)

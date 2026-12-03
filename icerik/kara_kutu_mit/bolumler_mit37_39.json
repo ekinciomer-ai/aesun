@@ -1,0 +1,196 @@
+[
+ {
+  "N": 38,
+  "kod": "KK_MIT_37",
+  "havuz": "KK_MIT_37_SAGDAN_GELEN",
+  "hookNo": "MİT #37",
+  "src": "Yargıtay",
+  "sahne": "S[4].upd8 (03.12 yeni: akşam gün ışığı; refüjle bölünmüş tek yönlü yol, ışıksız ve levhasız üç yönlü kavşak; sağdaki yoldan kontrolsüz giren otomobil, yavaşlamayan otomobil yan tarafına çarpar; çarpma siyah ekran)",
+  "pollQ": "ASLİ KUSUR KİMDE?",
+  "opts": [
+   [
+    "A",
+    "Yoldaki sürücüde"
+   ],
+   [
+    "B",
+    "Sağdan gelen sürücüde"
+   ],
+   [
+    "C",
+    "Kimsede, kaçınılmazdı"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: SAĞDAN GELEN ASLİ KUSURLU",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Kavşak ışıksızdı"
+   ],
+   [
+    "İkinci ipucu",
+    "Sağdaki sürücü kontrolsüz girdi"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Yoldaki sürücü yavaşlamadı"
+   ]
+  ],
+  "reasons": [
+   [
+    "Adli Tıp",
+    "Adli Tıp: sağdan gelen asli kusurlu"
+   ],
+   [
+    "Diğer sürücü",
+    "Hızını azaltmayan: tali kusurlu"
+   ],
+   [
+    "ehliyeti",
+    "Ehliyet 6 ay geri alındı"
+   ]
+  ],
+  "hukumKey": "on sekiz bin iki yüz lira",
+  "ders1": "Sağdan gelmek <b style=\"color:#ffb15c\">kavşağa kontrolsüz girme hakkı vermez.</b>",
+  "ders2": "⚠️ Işıksız kavşakta<br><b style=\"color:#34c759\">herkes yavaşlar.</b>",
+  "black": "SAĞDAN GELEN SÜRÜCÜ<br><span style=\"color:#ff453a\">HAYATINI KAYBETTİ</span>",
+  "sc": 4,
+  "upd": "upd8",
+  "tiL": 5.4,
+  "impKey": "araç çarpışıyor",
+  "hookMain": "“IŞIKSIZ KAVŞAKTA<br><span style=\"color:#ffb15c;font-size:1.25em\">SAĞDAN GELEN</span><br>HEP HAKLIDIR”",
+  "camKaza": "const cz=Math.min(st.car.position.z,sc.M38.zC-5);P=new THREE.Vector3(4,11,cz-16);L=new THREE.Vector3(-4,0,cz+11);f=50;",
+  "camRest": "const cz=Math.min(st.car.position.z,sc.M38.zC-5);P=new THREE.Vector3(4,11,cz-16);L=new THREE.Vector3(-4,0,cz+11);f=50;",
+  "camKarar": "P=new THREE.Vector3(4,13,sc.M38.zC-15);L=new THREE.Vector3(-4,0,sc.M38.zC+2);f=50;",
+  "tagsK": "tg+=tag3(st.car,1.9,'YOLDAKİ SÜRÜCÜ','#ffd60a','#111');if(st.c2.position.x>-13)tg+=tag3(st.c2,1.9,'SAĞDAN GELEN','#ff453a')",
+  "tagsS": "tg+=tag3(st.c2,1.9,'KUSUR KİMDE?','#ffd60a','#111')"
+ },
+ {
+  "N": 39,
+  "kod": "KK_MIT_38",
+  "havuz": "KK_MIT_38_OTOPARK",
+  "hookNo": "MİT #38",
+  "src": "Yargıtay",
+  "sahne": "S[14].upd (03.12 yeni sahne buildS15: gündüz açık otopark, kulübe + bariyer; sahibi aracı bırakıp gider, görevli aracı alıp çıkar; kaza yeri/şekli dosyada yok → siyah ekran)",
+  "pollQ": "BU PARAYI KİM ÖDEDİ?",
+  "opts": [
+   [
+    "A",
+    "Kimse, otopark sorumlu değil"
+   ],
+   [
+    "B",
+    "Yalnız görevli"
+   ],
+   [
+    "C",
+    "Otopark tarafı + görevli"
+   ]
+  ],
+  "dogru": "Doğru şık: C",
+  "sonuc": "SONUÇ: 10.652 TL BİRLİKTE ÖDENECEK",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Araç otoparka bırakılmıştı"
+   ],
+   [
+    "İkinci ipucu",
+    "Görevli aracı izinsiz kullandı"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Savunma: otoparkla ilgimiz yok"
+   ]
+  ],
+  "reasons": [
+   [
+    "kısmen kabul",
+    "Dava kısmen kabul edildi"
+   ],
+   [
+    "ilgimiz yok",
+    "İlgimiz yok itirazı sonuç vermedi"
+   ]
+  ],
+  "hukumKey": "on bin altı yüz elli iki lira",
+  "ders1": "Otopark, emanet aldığı araçtan <b style=\"color:#ffb15c\">kolayca sıyrılamaz.</b>",
+  "ders2": "⚠️ Fişini sakla,<br><b style=\"color:#34c759\">hasarı hemen tutanağa geçir.</b>",
+  "black": "ARAÇ<br><span style=\"color:#ff453a\">KAZAYA KARIŞTI</span>",
+  "sc": 14,
+  "upd": "upd",
+  "tiL": 6.0,
+  "impKey": "kazaya karışıyor",
+  "hookMain": "“OTOPARKTAKİ<br>ARACINA ZARAR<br>GELİRSE<br><span style=\"color:#ffb15c;font-size:1.25em\">OTOPARK</span><br>SORUMLU DEĞİL”",
+  "camKaza": "P=new THREE.Vector3(-9,15,-5.5);L=new THREE.Vector3(8,0,-3.2);f=55;",
+  "camRest": "P=new THREE.Vector3(-9,15,-5.5);L=new THREE.Vector3(8,0,-3.2);f=55;",
+  "camKarar": "P=new THREE.Vector3(-9,15,-5.5);L=new THREE.Vector3(8,0,-3.2);f=55;",
+  "tagsK": "tg+=tag3(st.car,1.9,'EMANET ARAÇ','#ffd60a','#111');if(st.gv.visible)tg+=tag3(st.gv,2.2,'OTOPARK GÖREVLİSİ','#ff453a');if(st.own.visible)tg+=tag3(st.own,2.2,'ARAÇ SAHİBİ','#ffffff','#111')",
+  "tagsS": "tg+=tag3(st.car,1.9,'KİM ÖDER?','#ffd60a','#111')"
+ },
+ {
+  "N": 40,
+  "kod": "KK_MIT_39",
+  "havuz": "KK_MIT_39_CUKURDAN_KACIS",
+  "hookNo": "MİT #39",
+  "src": "Danıştay",
+  "stamp": "'DANIŞTAY<br>ONADI'",
+  "sahne": "S[6].upd6 (03.12 yeni: gündüz iki şeritli karayolu, sağ şeritte asfalt çukurları, levha yok; otomobil çukurlardan kaçmak için sola kırar; kaza şekli dosyada yok → siyah ekran)",
+  "pollQ": "İDARE NE ÖDEDİ?",
+  "opts": [
+   [
+    "A",
+    "Hiçbir şey, suç sürücüde"
+   ],
+   [
+    "B",
+    "5.516 TL, kusuru kadar"
+   ],
+   [
+    "C",
+    "27.582 TL'nin tamamını"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: İDARE 5.516 TL ÖDER",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Çukurlar yolun üzerindeydi"
+   ],
+   [
+    "İkinci ipucu",
+    "Sürücü çukurlardan kaçıyordu"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Adli Tıp kusur raporu verdi"
+   ]
+  ],
+  "reasons": [
+   [
+    "Adli Tıp",
+    "Adli Tıp: idare %20 kusurlu"
+   ],
+   [
+    "kısmen kabul",
+    "Dava kısmen kabul edildi"
+   ]
+  ],
+  "hukumKey": "beş bin beş yüz on altı lira",
+  "ders1": "Çukurdan kaçarken kaza: <b style=\"color:#ffb15c\">idare de payını öder.</b>",
+  "ders2": "⚠️ Çukurlu yolda<br><b style=\"color:#34c759\">yavaşlamak senin görevin.</b>",
+  "black": "ARAÇ<br><span style=\"color:#ff453a\">HASAR GÖRDÜ</span>",
+  "sc": 6,
+  "upd": "upd6",
+  "tiL": 6.0,
+  "impKey": "kaza oluyor",
+  "hookMain": "“ÇUKURDAN<br>KAÇARKEN<br>KAZA YAPTIYSAN<br><span style=\"color:#ffb15c;font-size:1.25em\">SUÇ</span><br>TAMAMEN SENDE”",
+  "camKaza": "const cz=Math.min(st.car.position.z,sc.M40.zH-6);P=new THREE.Vector3(-5,10,cz-13);L=new THREE.Vector3(0,0,cz+9);f=50;",
+  "camRest": "const cz=Math.min(st.car.position.z,sc.M40.zH-6);P=new THREE.Vector3(-5,10,cz-13);L=new THREE.Vector3(0,0,cz+9);f=50;",
+  "camKarar": "P=new THREE.Vector3(-7,13,sc.M40.zH-24);L=new THREE.Vector3(1.5,0,sc.M40.zH-1);f=55;",
+  "tagsK": "tg+=tag3(st.car,1.9,'OTOMOBİL','#ffd60a','#111');tg+=tag3(st.P.children[0],.7,'ÇUKURLAR','#ff453a')",
+  "tagsS": "tg+=tag3(st.car,1.9,'KUSUR KİMDE?','#ffd60a','#111')"
+ }
+]

@@ -1,6 +1,6 @@
 {
- "son_mit_no": 33,
- "son_render_no": 34,
+ "son_mit_no": 39,
+ "son_render_no": 40,
  "not": "Yeni bölüm: mit_no=son_mit_no+1 (ekrandaki MİT #), render_no=son_render_no+1 (renderMit<N>, tl/mit<N>_tl.json), TTS kodu KK_MIT_<mit_no 2 hane> | 24.11.2026: MİT #15-17 için render_no 16-18 kullanıldı (iptal edilen eski #15/#16'nın render 16/17 numaraları sahnede hiç kullanılmamıştı); TTS kodları KK_MIT_15/16/17 (tamam/ içindeki eski KK_MIT_15.json üzerine yazıldı).",
  "bolumler": [
   {
@@ -307,11 +307,41 @@
    "ses": "KK_MIT_36__V1..V7 (gemini-3.1-flash-tts-preview/charon; 3 anahtar, aynı model/ses)",
    "sahne": "S[13].upd4 (02.12 yeni: gece bölünmüş yol çalışması, yolu daraltan beton bloklar, küçük yön levhaları; otomobil sağ şeritte bloklara çarpar)",
    "teslim": "2026-12-02 (islem_havuz_kk_gunluk_20261202)"
+  },
+  {
+   "kaynak": "Yargıtay 12. CD E.2020/10920 K.2024/3597 (onama; ATK: sağdan kontrolsüz giren ölen sürücü asli, hızını azaltmayan sanık tali kusurlu; TCK 85/2: 18.200 TL adli para cezası, ehliyet 6 ay) https://lexara.com.tr/karar/1370645",
+   "kod": "KK_MIT_37_SAGDAN_GELEN",
+   "mit": "Işıksız kavşakta sağdan gelen her zaman haklıdır",
+   "mit_no": 37,
+   "render_no": 38,
+   "sahne": "S[4].upd8 (03.12 yeni: akşam gün ışığı; refüjle bölünmüş tek yönlü yol, ışıksız ve levhasız üç yönlü kavşak; sağdaki yoldan kontrolsüz giren otomobil, yavaşlamayan otomobil yan tarafına çarpar; çarpma siyah ekran)",
+   "ses": "KK_MIT_37__V1..V7 (gemini-3.1-flash-tts-preview/charon; 3 anahtar, aynı model/ses)",
+   "teslim": "2026-12-03 (islem_havuz_kk_gunluk_20261203)"
+  },
+  {
+   "kaynak": "Yargıtay 17. HD E.2017/3230 K.2019/10813 (onama; görevli aracı izinsiz kullandı, kaza; 13.712 TL talepten 10.652 TL davalılardan müştereken ve müteselsilen) https://lexara.com.tr/karar/2742281",
+   "kod": "KK_MIT_38_OTOPARK",
+   "mit": "Otoparkta aracına zarar gelirse otopark sorumlu değildir",
+   "mit_no": 38,
+   "render_no": 39,
+   "sahne": "S[14].upd (03.12 yeni sahne buildS15: gündüz açık otopark, kulübe + bariyer; sahibi aracı bırakıp gider, görevli aracı alıp çıkar; kaza yeri/şekli dosyada yok → siyah ekran)",
+   "ses": "KK_MIT_38__V1..V7 (gemini-3.1-flash-tts-preview/charon; 3 anahtar, aynı model/ses)",
+   "teslim": "2026-12-03 (islem_havuz_kk_gunluk_20261203)"
+  },
+  {
+   "kaynak": "Danıştay 15. D E.2014/658 K.2017/1123 (onama; çukurlardan kaçarken kaza, ATK idare %20; 27.582,37 TL talepten 5.516,50 TL kabul) https://lexara.com.tr/karar/18748322",
+   "kod": "KK_MIT_39_CUKURDAN_KACIS",
+   "mit": "Yoldaki çukurdan kaçarken kaza yaptıysan suç tamamen sendedir",
+   "mit_no": 39,
+   "render_no": 40,
+   "sahne": "S[6].upd6 (03.12 yeni: gündüz iki şeritli karayolu, sağ şeritte asfalt çukurları, levha yok; otomobil çukurlardan kaçmak için sola kırar; kaza şekli dosyada yok → siyah ekran)",
+   "ses": "KK_MIT_39__V1..V7 (gemini-3.1-flash-tts-preview/charon; 3 anahtar, aynı model/ses)",
+   "teslim": "2026-12-03 (islem_havuz_kk_gunluk_20261203)"
   }
  ],
  "ertelenen": [],
- "ertelenen_not": "02.12.2026: ertelenen yok.",
- "son_gun": "2026-12-02: #34, #35, #36 teslim (tek oturum; 21 parçanın hepsi gemini-3.1-flash-tts-preview/charon). Yeni sahneler: S[8].upd2, S[3].upd5, S[13].upd4. bitir.sh: 85 sn'den uzun bölümlerde efekt sesi süresi düzeltildi (DUR regex). Üretim: gen_gunluk.py + bolumler_mit34_36.json.",
+ "ertelenen_not": "03.12.2026: ertelenen yok.",
+ "son_gun": "2026-12-03: #37, #38, #39 teslim (tek oturum; 21 parçanın hepsi gemini-3.1-flash-tts-preview/charon). Yeni sahneler: S[4].upd8, S[14] (buildS15 otopark), S[6].upd6. Üretim: gen_gunluk.py + bolumler_mit37_39.json.",
  "iptal": [
   {
    "kod": "KK_MIT_15_KACMAK",

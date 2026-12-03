@@ -1,8 +1,8 @@
 # LVL MAX (`@lvlmaxtv`) Günlük İzlenme Takip Raporu
-- **Güncelleme:** `2026-12-03T02:48:16+03:00`
+- **Güncelleme:** `2026-12-03T03:27:22+03:00`
 - **Kontrol Edilen Son Shorts:** `10` | **Toplam İzlenme:** `52,135`
 - **Yayındaki Sheet Bounce 3D Shorts:** `0` | **Sheet Bounce Toplam İzlenme:** `0`
-- **Kuyruktaki / Üretilen Sheet Bounce Videoları:** `3`
+- **Kuyruktaki / Üretilen Sheet Bounce Videoları:** `4`
 
 ## 1. Sheet Bounce 3D Performansı
 _Henüz yayına açılmış Sheet Bounce 3D Shorts yok (ilk videolar 17:00 / 19:00 planlı yayınında açılacak)._
@@ -13,6 +13,7 @@ _Henüz yayına açılmış Sheet Bounce 3D Shorts yok (ilk videolar 17:00 / 19:
 | `LM_SB_20261203_01_MOZART_TURKISH` | `volcanic` | `mozart_turkish_march` | `2026-12-03T17:00:00+03:00` |
 | `LM_SB_20261203_02_GPS_MIDNIGHT` | `gps_city` | `midnight_avenue_ballad` | `2026-12-03T19:00:00+03:00` |
 | `LM_SB_20261204_03_SKY_CHOPIN` | `sky_clouds` | `chopin_nocturne_op9` | `2026-12-04T17:00:00+03:00` |
+| `LM_SB_20261205_04_SKYLINE_DRIF` | `glacier` | `skyline_drift_piano` | `2026-12-05T17:00:00+03:00` |
 
 ## 3. Kanaldaki Son En Çok İzlenen Shorts (Referans)
 | Video | İzlenme | Değişim | Link |

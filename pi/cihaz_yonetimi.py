@@ -869,8 +869,22 @@ def calistir():
             if saat_ond >= bat_b - 0.75 or saat_ond < dog_b + 1.0:
                 gt_kw, gt_ts = 0.0, damga_5dk
             elif dog_b + 1.25 <= saat_ond <= bat_b - 1.25 and (fs_ts is None or (simdi - fs_ts) > timedelta(minutes=40)):
-                tahmin_kw = (plan[0].get("gunes_kw") if plan else None) or (a["cihaz_sayisi"] * kw_c)
-                gt_kw, gt_ts = round(float(tahmin_kw) * 0.75, 1), damga_5dk
+                # Tahmin yalnız bugünün ölçülmüş üretimine dayanıyorsa kullanılır. Ölçülmemiş açık gök eğrisi (varsayılan
+                # tepe 640 kW) ya da planda güneş tahmini yoksa tam filo varsayımı bulutlu günde filoyu şebekeden çalıştırır
+                # (3 Ara 10:15–10:30: Pi yeniden başladı, FusionSolar 93 dk eski → 502×0,75 = 376 kW kabul edildi,
+                # 23 cihaz uyandırıldı; gerçek üretim 5 kW). Güvenli yön: tahmin yoksa değişiklik yapılmaz.
+                p0 = plan[0] if plan else {}
+                kay_s = (((fs or {}).get("saatlik_bugun") or {}).get(a.get("gunes_kaynak")) or {})
+                olculen_tepe = False
+                for s_, kk in kay_s.items():
+                    try:
+                        if 10 <= int(str(s_)[:2]) <= 14 and int(str(s_)[:2]) < simdi.hour and float(kk or 0) > 0:
+                            olculen_tepe = True
+                    except Exception:
+                        pass
+                tahmin_kw = p0.get("gunes_kw")
+                if tahmin_kw and (p0.get("gunes_kaynak") != "açık gök tahmini" or olculen_tepe):
+                    gt_kw, gt_ts = round(float(tahmin_kw) * 0.75, 1), damga_5dk
         gt = gunes_takip(cihazlar, gt_kw, gt_ts, kw_c, a, simdi, yerel, detay)
         if gt and gt.get("eylem") == "sleep" and not (uretim_kw or 0) >= 1:
             # Üretim yokken uyutmanın asıl nedeni ekonomik karardır; kayıtta "güneş takibi" diye görünmesin

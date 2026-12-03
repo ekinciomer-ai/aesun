@@ -123,3 +123,10 @@ Her parti: 3 konu kartı + 3 TTS metni + 3 önizleme isteği tek commit. Ömer �
 - [x] NY_HF_11_RENK · Görsel hafıza "5 saniyelik renk testi": Amasya, Antalya, Elazığ (+Isparta, Bitlis) — mavi/turuncu/sarı soruldu
 - Not: Çobandede yapım yılı (1289 / 1297-98) ve uzunluğu (130 / 220 m), Uzunköprü kemer sayısı (164/168/174), Edirne'nin başkent oluş yılı (1361–1369) ve il yüzölçümleri (Konya 38.260 / 40.813 / 40.838 km²; Yalova 798 / 850 km²) kaynaklarda çelişkili, kullanılmadı. HF'de Mersin sayaç dairesinin altında kaldığı için Antalya'yla değiştirildi.
 - Not: Süreler 70/46/60 sn (Gemini Puck/Charon/Puck); havuza teslim, plan 13-15.01 13:00 (onay bekliyor). SQ_10 hedefin üstünde (Puck yavaş, 112 kelime); şıklı soruda ~95 kelime hedefle.
+
+## Parti 20 — Karışık formatlar (2026-12-03)
+- [x] NY_EN_11_TURIST · En çok yabancı ziyaretçinin giriş yaptığı 5 il (KTB 2025, geçici): İzmir 1.628.089, Muğla 3.492.746, Edirne 4.513.763, Antalya 16.007.580, İstanbul 18.972.699 — kanca: "3. sıradaki il çoğu kişiyi şaşırtıyor" (İstanbul+Antalya %66)
+- [x] NY_YM_11_YORE · Bu yöresel tatlı hangi ilin: Kadayıf dolması (Erzurum), Hamsiköy sütlacı (Trabzon), Antep baklavası (Gaziantep, AB 2013) — kanca: "Biri AB'den tescil aldı"
+- [x] NY_SQ_11_CAMI · Bilgi şıklı soru "Bu cami hangi ilde?": Selimiye (Edirne), 20 kubbeli Ulu Cami (Bursa), Eşrefoğlu (Konya, 42 ahşap direk, UNESCO 2023) — kanca: "42 direk"
+- Not: Höşmerim (Balıkesir ve Konya ayrı tescilli) çelişkili olduğu için çıkarıldı; Bafra pidesi ve Safranbolu lokumu için uygun serbest fotoğraf yok. Kadayıf dolması tescil yılı (2011/2012), Selimiye yapım yılları ve Bursa Ulu Cami yapım yılları çelişkili, kullanılmadı. Turizm il tablosu tek kaynaktan (KTB verisi, Alo Maliye aktarımı) — oranlar sayılarla tutarlı.
+- Not: Süreler 65/68/67 sn (Gemini Charon/Puck/Puck) — hedefin üstünde; EN'de ~110, SQ/YM'de ~85 kelime hedefle. Havuza teslim, plan 16-18.01 13:00 (onay bekliyor).

@@ -12,11 +12,19 @@ for ad, q in Q.items():
     u = "https://freesound.org/search/?q=" + urllib.parse.quote(q) + "&f=license:%22Creative+Commons+0%22&s=Rating+highest+first"
     try:
         h = urllib.request.urlopen(urllib.request.Request(u, headers=H), timeout=60).read().decode("utf-8", "replace")
-        mp3 = re.findall(r'https://cdn\.freesound\.org/previews/[0-9]+/([0-9]+)_[0-9]+-hq\.mp3', h)
-        url = re.findall(r'https://cdn\.freesound\.org/previews/[0-9]+/[0-9]+_[0-9]+-hq\.mp3', h)
-        if not url: print(f"NOT: {ad} bulunamadı"); continue
-        b = urllib.request.urlopen(urllib.request.Request(url[0], headers=H), timeout=60).read()
-        open(ad + ".mp3", "wb").write(b); print(f"NOT: {ad} OK id={mp3[0]} {url[0]}")
+        url = re.findall(r'https://cdn\.freesound\.org/previews/[0-9]+/([0-9]+)_[0-9]+-lq\.(?:mp3|ogg)', h)
+        tam = re.findall(r'https://cdn\.freesound\.org/previews/[0-9]+/[0-9]+_[0-9]+-lq\.(?:mp3|ogg)', h)
+        if not tam: print(f"NOT: {ad} bulunamadı"); continue
+        sec = None
+        for t, i in zip(tam, url):
+            hq = re.sub(r'-lq\.(mp3|ogg)$', '-hq.mp3', t)
+            try:
+                b = urllib.request.urlopen(urllib.request.Request(hq, headers=H), timeout=60).read()
+                if len(b) > 150000: sec = (hq, i, b); break
+            except Exception: pass
+        if not sec: print(f"NOT: {ad} uygun uzunlukta yok"); continue
+        yazar = re.findall(r'/people/([^/"]+)/sounds/' + sec[1] + '/', h)
+        open(ad + ".mp3", "wb").write(sec[2]); print(f"NOT: {ad} OK id={sec[1]} yazar={yazar[0] if yazar else '?'} lisans=CC0")
     except Exception as e: print(f"NOT: {ad} hata {str(e)[:80]}")
     time.sleep(2)
 PY

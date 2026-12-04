@@ -1,6 +1,6 @@
 {
- "son_mit_no": 39,
- "son_render_no": 40,
+ "son_mit_no": 42,
+ "son_render_no": 43,
  "not": "Yeni bölüm: mit_no=son_mit_no+1 (ekrandaki MİT #), render_no=son_render_no+1 (renderMit<N>, tl/mit<N>_tl.json), TTS kodu KK_MIT_<mit_no 2 hane> | 24.11.2026: MİT #15-17 için render_no 16-18 kullanıldı (iptal edilen eski #15/#16'nın render 16/17 numaraları sahnede hiç kullanılmamıştı); TTS kodları KK_MIT_15/16/17 (tamam/ içindeki eski KK_MIT_15.json üzerine yazıldı).",
  "bolumler": [
   {
@@ -337,11 +337,41 @@
    "sahne": "S[6].upd6 (03.12 yeni: gündüz iki şeritli karayolu, sağ şeritte asfalt çukurları, levha yok; otomobil çukurlardan kaçmak için sola kırar; kaza şekli dosyada yok → siyah ekran)",
    "ses": "KK_MIT_39__V1..V7 (gemini-3.1-flash-tts-preview/charon; 3 anahtar, aynı model/ses)",
    "teslim": "2026-12-03 (islem_havuz_kk_gunluk_20261203)"
+  },
+  {
+   "kaynak": "Yargıtay 12. CD E.2022/568 K.2025/8487 (beraat yönünden onama; ambulans şoförünün 4 yıl 5 ay 10 gün hapsi istinafta kesinleşti, temyiz reddi; planlı nakilde kırmızı ışık ihlali, asli kusur) https://lexara.com.tr/karar/801335",
+   "kod": "KK_MIT_40_AMBULANS",
+   "mit": "Ambulans her zaman haklıdır",
+   "mit_no": 40,
+   "render_no": 41,
+   "sahne": "S[0].upd6 (04.12 yeni: gündüz ışıklı kavşak; tepe lambası açık ambulans kırmızıda durmadan girer, yeşilde sola dönen otomobil ambulansın sol arka yanına çarpar; yaya kaldırımda; çarpma siyah ekran) + makeAmb",
+   "ses": "KK_MIT_40__V1..V7 (gemini-3.1-flash-tts-preview/charon; 2 anahtar, aynı model/ses)",
+   "teslim": "2026-12-04 (islem_havuz_kk_gunluk_20261204)"
+  },
+  {
+   "kaynak": "Yargıtay 17. HD E.2016/1883 K.2016/5963 (onama; 35 gün / 4.500 TL ikame araç talebinden makul 5 gün için 650 TL) https://lexara.com.tr/karar/3263334",
+   "kod": "KK_MIT_41_IKAME_ARAC",
+   "mit": "Kazadan sonra kiraladığın aracın parası istenemez",
+   "mit_no": 41,
+   "render_no": 42,
+   "sahne": "S[0].upd7 (04.12 yeni: gündüz ışıklı kavşak; otomobil kırmızıda durma çizgisinde bekler, arkadan gelen geç frenleyip çarpar; X yönünde yeşilde geçen trafik; çarpma siyah ekran)",
+   "ses": "KK_MIT_41__V1..V7 (gemini-3.1-flash-tts-preview/charon; 2 anahtar, aynı model/ses)",
+   "teslim": "2026-12-04 (islem_havuz_kk_gunluk_20261204)"
+  },
+  {
+   "kaynak": "Danıştay 15. D E.2014/530 K.2017/927 (onama; dağdan kopan kaya, idare %100 kusurlu, sürücü kusursuz; toplam 77.722,07 TL) https://lexara.com.tr/karar/18748138",
+   "kod": "KK_MIT_42_KAYA",
+   "mit": "Dağdan düşen kaya aracına çarptıysa kaderdir, kimse ödemez",
+   "mit_no": 42,
+   "render_no": 43,
+   "sahne": "S[15].upd (04.12 yeni sahne buildS16: gündüz dağ yamacı karayolu, sağda dik kayalık yamaç; kopan kaya kendi şeridinde giden otomobile çarpar; çarpma siyah ekran)",
+   "ses": "KK_MIT_42__V1..V7 (gemini-3.1-flash-tts-preview/charon; 2 anahtar, aynı model/ses)",
+   "teslim": "2026-12-04 (islem_havuz_kk_gunluk_20261204)"
   }
  ],
  "ertelenen": [],
- "ertelenen_not": "03.12.2026: ertelenen yok.",
- "son_gun": "2026-12-03: #37, #38, #39 teslim (tek oturum; 21 parçanın hepsi gemini-3.1-flash-tts-preview/charon). Yeni sahneler: S[4].upd8, S[14] (buildS15 otopark), S[6].upd6. Üretim: gen_gunluk.py + bolumler_mit37_39.json.",
+ "ertelenen_not": "04.12.2026: ertelenen yok.",
+ "son_gun": "2026-12-04: #40, #41, #42 teslim (tek oturum; 21 parçanın hepsi gemini-3.1-flash-tts-preview/charon). Yeni: makeAmb (ambulans modeli), S[0].upd6/upd7, S[15] (buildS16 dağ yamacı yolu). Üretim: gen_gunluk.py + bolumler_mit40_42.json.",
  "iptal": [
   {
    "kod": "KK_MIT_15_KACMAK",

@@ -59,6 +59,10 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 43. Otoparkta aracına zarar gelirse otopark sorumlu değildir — KK_MIT_38 · teslim 03.12 (Yargıtay 17. HD E.2017/3230 K.2019/10813, onama: görevli izinsiz kullandı, 10.652 TL birlikte) https://lexara.com.tr/karar/2742281
 44. Çukurdan kaçarken kaza yaptıysan suç tamamen sende — KK_MIT_39 · teslim 03.12 (Danıştay 15. D E.2014/658 K.2017/1123, onama: idare %20, 5.516 TL) https://lexara.com.tr/karar/18748322
 
+45. Ambulans her zaman haklıdır — KK_MIT_40 · teslim 04.12 (Yargıtay 12. CD E.2022/568 K.2025/8487: planlı nakilde kırmızıda geçen ambulans şoförü asli kusurlu, 4 yıl 5 ay 10 gün hapis kesinleşti; yeşilde dönen sürücünün beraati onandı) https://lexara.com.tr/karar/801335
+46. Kazadan sonra ikame araç (kiralık araç) parası istenemez — KK_MIT_41 · teslim 04.12 (Yargıtay 17. HD E.2016/1883 K.2016/5963, onama: 35 gün/4.500 TL talepten makul 5 gün için 650 TL) https://lexara.com.tr/karar/3263334
+47. Dağdan düşen kaya aracına çarptıysa kaderdir, kimse ödemez — KK_MIT_42 · teslim 04.12 (Danıştay 15. D E.2014/530 K.2017/927, onama: idare %100, 77.722 TL) https://lexara.com.tr/karar/18748138
+
 ## Bekleyen (öncelik sırası)
 6. Park halindeki araca çarpıp gitmek önemsizdir — park halindeki araca çarpıp kaçma, tazminat/ceza
 7. Ambulansa yol verirken kırmızıda geçen cezalandırılır — geçiş üstünlüğü olan araç, kusur
@@ -71,5 +75,6 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 30. Aracını çekici çekerken hasar gördüyse kimse ödemez — çekici, yükleme, hasar, tazminat (01.12 eklendi)
 31. Yolda çalışan işçiye çarpan sürücü tek başına kusurludur — yol çalışması, işaretleme, kusur paylaşımı (01.12 eklendi)
 32. Bisikletli aniden yola çıktıysa sürücü hiç kusurlu olmaz — bisiklet, kusur paylaşımı, ceza (02.12 eklendi)
-34. Kazadan sonra ikame araç (kiralık araç) parası istenemez — ikame araç bedeli, tazminat (03.12 eklendi)
 35. Kasko ödediyse karşı taraftan başka hiçbir şey istenemez — kasko rücu, değer kaybı, tazminat (03.12 eklendi)
+36. Yeşil ışıkta ambulansa yol vermek zorunda değilsin — geçiş üstünlüğü, sirenli ambulans, kavşak, kusur (04.12 eklendi)
+37. Yol kenarındaki ağacın dalı aracına düşerse kimse ödemez — yol ağacı, budama, idarenin hizmet kusuru (04.12 eklendi)

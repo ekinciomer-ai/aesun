@@ -1,4 +1,4 @@
 #!/bin/bash
 # salt okunur: Murat denemesi kayıtları
-for f in /opt/tampon/insan/kur36.log /opt/tampon/insan/murat.log; do echo "NOT: === $(basename $f)"; grep -v '^$' $f | tail -14 | cut -c1-230 | sed 's/^/NOT: /'; done
-ls /root/.config/blender/3.6/scripts/addons 2>/dev/null | head | sed 's/^/NOT: addon /'
+grep '^NOT:' /opt/tampon/insan/murat.log | tr -d "'" | cut -c1-260 | head -40
+grep -iE 'error|exception' /opt/tampon/insan/murat.log | grep -v '^NOT' | tr -d "'" | head -8 | cut -c1-200 | sed 's/^/NOT: log /'

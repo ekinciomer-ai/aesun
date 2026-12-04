@@ -1,0 +1,116 @@
+{
+ "kanal": "NY",
+ "seri": "İllere Göre Yemekler",
+ "dil": "tr",
+ "kod": "NY_YM_12_MESHUR",
+ "baslik_bant": "BU MEŞHUR LEZZET HANGİ İLİN?",
+ "tip": "quiz",
+ "abartma": 11,
+ "tema": "illustre",
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "3 LEZZET",
+   "ust": "SONUNCUSU ÇOĞU KİŞİYİ YANILTIYOR",
+   "alt": "HANGİ İLİN? CEVAP SONDA",
+   "alt_kelime": "yanıltıyor"
+  },
+  {
+   "id": "s02",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU HAMBURGER HANGİ İLİN?",
+   "siklar": [
+    "Ankara",
+    "İzmir",
+    "İstanbul",
+    "Bursa"
+   ],
+   "dogru": 2,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/islak_hamburger.jpg"
+  },
+  {
+   "id": "s03",
+   "sahne": "q_cevap",
+   "il": "İstanbul"
+  },
+  {
+   "id": "s04",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU ÇORBA HANGİ İLİN?",
+   "siklar": [
+    "Şanlıurfa",
+    "Gaziantep",
+    "Adana",
+    "Kilis"
+   ],
+   "dogru": 1,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/beyran.jpg"
+  },
+  {
+   "id": "s05",
+   "sahne": "q_cevap",
+   "il": "Gaziantep"
+  },
+  {
+   "id": "s06",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "AYVALIK TOSTU HANGİ İLİN?",
+   "siklar": [
+    "İzmir",
+    "Balıkesir",
+    "Çanakkale",
+    "Manisa"
+   ],
+   "dogru": 1,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/ayvalik_tostu.jpg"
+  },
+  {
+   "id": "s07",
+   "sahne": "q_cevap",
+   "il": "Balıkesir"
+  },
+  {
+   "id": "s08",
+   "sahne": "kapanis",
+   "cta": "KAÇ DOĞRU YAPTIN?",
+   "cta_alt": "PUANINI YORUMA YAZ ↓"
+  }
+ ],
+ "kaynaklar": [
+  "Wikipedia – Wet hamburger (ıslak hamburger): \"particularly popular around the area of Taksim Square in Istanbul\" https://en.wikipedia.org/wiki/Wet_hamburger",
+  "Yemek.com – İstanbul'da en iyi ıslak hamburger nerede yenir https://yemek.com/istanbulda-en-iyi-islak-hamburger-nerede-yenir/",
+  "Küre Ansiklopedi – Antep Beyranı: mahreç işareti, tescil no 207 (13.01.2017); koyun eti, pirinç, sarımsak; genellikle kahvaltıda https://kureansiklopedi.com/tr/detay/antep-beyrani-b2959",
+  "NTV (20.02.2021) – Gaziantep'in coğrafi işaret tescil belgesi alan yöresel lezzetleri (Gaziantep Beyranı) https://www.ntv.com.tr/yasam/galeri-gaziantepin-cografi-isaret-tescil-belgesi-alan-yoresel-lezzetleri,GZpvcmEzHUCQ7ZeI8qzb4w",
+  "Wikipedia – Districts of Turkey: Ayvalık, Balıkesir ilinin ilçesi https://wikiwand.com/en/articles/Districts_of_Turkey",
+  "Politikam (03.06.2025) – Ayvalık mutfağı tescille güçleniyor (Ayvalık tostu) https://www.politikam.com/papalinaya-tescil-cikmazi-cografi-isaret-vermiyorlar",
+  "Not: Ayvalık tostunun tescil yılı ve türü (2022/2023; coğrafi işaret / geleneksel ürün adı) net olmadığı için kullanılmadı. Kumru (İzmir) ve Bursa kestane şekeri için uygun serbest lisanslı fotoğraf yok; çiğ köfte kökeni (Şanlıurfa/Adıyaman) çelişkili olduğu için kullanılmadı.",
+  "Fotoğraflar: Wikimedia Commons serbest lisanslı (lisans/yazar açıklamaya otomatik eklenir)",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Ayvalık tostu hangi ilin? Çoğu kişi yanlış biliyor!",
+  "aciklama": "3 fotoğraf, 3 soru: Bu meşhur lezzetler hangi ilin? Biri sosa bulanmış bir hamburger, biri kahvaltıda içilen bir çorba, sonuncusu da herkesin bildiği ama ilini çoğu kişinin karıştırdığı bir tost. Cevaplar videoda.\n\n💬 Kaç doğru yaptın? Puanını yorumlara yaz.",
+  "etiketler": [
+   "bu yemek hangi ilin",
+   "ayvalık tostu",
+   "ıslak hamburger",
+   "beyran",
+   "sokak lezzetleri",
+   "yöresel yemekler",
+   "quiz",
+   "shorts"
+  ],
+  "tiktok_metin": "Ayvalık tostu hangi ilin? 🥪 Çoğu kişi yanlış biliyor! #yemek #türkiye #quiz",
+  "amac": "İllere göre yemekler serisi; fotoğraflı tahmin + yorum etkileşimi",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

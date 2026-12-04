@@ -130,3 +130,9 @@ Her parti: 3 konu kartı + 3 TTS metni + 3 önizleme isteği tek commit. Ömer �
 - [x] NY_SQ_11_CAMI · Bilgi şıklı soru "Bu cami hangi ilde?": Selimiye (Edirne), 20 kubbeli Ulu Cami (Bursa), Eşrefoğlu (Konya, 42 ahşap direk, UNESCO 2023) — kanca: "42 direk"
 - Not: Höşmerim (Balıkesir ve Konya ayrı tescilli) çelişkili olduğu için çıkarıldı; Bafra pidesi ve Safranbolu lokumu için uygun serbest fotoğraf yok. Kadayıf dolması tescil yılı (2011/2012), Selimiye yapım yılları ve Bursa Ulu Cami yapım yılları çelişkili, kullanılmadı. Turizm il tablosu tek kaynaktan (KTB verisi, Alo Maliye aktarımı) — oranlar sayılarla tutarlı.
 - Not: Süreler 65/68/67 sn (Gemini Charon/Puck/Puck) — hedefin üstünde; EN'de ~110, SQ/YM'de ~85 kelime hedefle. Havuza teslim, plan 16-18.01 13:00 (onay bekliyor).
+
+## Parti 21 — Karışık formatlar (2026-12-04)
+- [~] NY_BL_11_MERKEZ · Merkezi kendi adını taşımayan 3 il: Kocaeli (İzmit, ad Akça Koca'dan), Sakarya (Adapazarı, 1954), Hatay (Antakya, 1939) — kanca: "81 ilden sadece 3'ü"
+- [~] NY_HF_12_GOZ · Görsel hafıza "Hafızana güveniyor musun?": Kütahya, Çorum, Batman (+Erzincan, Düzce) — mavi/turuncu/yeşil soruldu; bilgiler Kütahya çinisi (mahreç 2005), Hattuşa, Hasankeyf
+- [~] NY_YM_12_MESHUR · Bu meşhur lezzet hangi ilin: Islak hamburger (İstanbul), Beyran (Gaziantep, mahreç 2017), Ayvalık tostu (Balıkesir; tuzak İzmir) — kanca: "Sonuncusu çoğu kişiyi yanıltıyor"
+- Not: Sakarya'nın ayrılış günü (17/22 Haziran 1954) ve Hatay'ın katılış günü (29 Haziran / 7 / 23 Temmuz 1939) çelişkili, yalnız yıl kullanıldı. Kumru (İzmir) ve Diyarbakır ciğeri için serbest lisanslı yemek fotoğrafı yok; Bursa kestane şekeri yalnız Fransız marron glacé fotoğrafı (kullanılmadı); çiğ köfte kökeni çelişkili. Ayvalık tostu tescil yılı/türü net değil, kullanılmadı.

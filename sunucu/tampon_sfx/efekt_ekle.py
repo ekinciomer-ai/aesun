@@ -14,14 +14,24 @@ def run(*a, **k): return subprocess.run(list(a), capture_output=True, text=True,
 def sure(p): return float(run("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p).stdout.strip() or 0)
 
 D = sure(VID)
-# 1) sahne geçişleri
-r = run("ffmpeg", "-hide_banner", "-i", VID, "-vf", "select='gt(scene,0.32)',showinfo", "-an", "-f", "null", "-")
-kesmeler = [float(x) for x in re.findall(r"pts_time:([\d.]+)", r.stderr)]
-secilen, son = [], -9.0
-for t in kesmeler:
-    if t - son >= 1.2 and 0.6 < t < D - 0.4:
-        secilen.append(round(t, 3)); son = t
-print(f"NOT: video {D:.1f} sn · {len(kesmeler)} sahne geçişi bulundu · {len(secilen)} tanesine efekt")
+# 1) sahne geçişleri: her karenin değişim puanı alınır, en belirgin anlar seçilir (yumuşak geçişlerde de çalışır)
+r = run("ffmpeg", "-hide_banner", "-i", VID, "-vf", "scale=180:-2,select='gte(scene,0)',metadata=print:file=-", "-an", "-f", "null", "-")
+zaman, puanlar = None, []
+for satir in r.stdout.splitlines():
+    m = re.search(r"pts_time:([\d.]+)", satir)
+    if m: zaman = float(m.group(1)); continue
+    m = re.search(r"lavfi\.scene_score=([\d.]+)", satir)
+    if m and zaman is not None: puanlar.append((zaman, float(m.group(1))))
+# yerel tepe: ±0.5 sn içinde en yüksek olanlar
+tepe = [(t, p) for t, p in puanlar if p >= 0.03 and p == max(q for u, q in puanlar if abs(u - t) <= 0.5)]
+sinir = max(3, int(D / 4))
+secilen = []
+for t, p in sorted(tepe, key=lambda x: -x[1]):
+    if 0.8 < t < D - 0.5 and all(abs(t - u) >= 2.2 for u in secilen):
+        secilen.append(round(t, 3))
+    if len(secilen) >= sinir: break
+secilen.sort()
+print(f"NOT: video {D:.1f} sn · {len(tepe)} değişim anı · {len(secilen)} tanesine efekt (sınır {sinir})")
 
 # 2) Earshot efektleri (geçiş başına sırayla farklı whoosh; zirve kesme anında)
 WHOOSH = ["whoosh_fast/crisp", "whoosh_big/thump_airy", "whoosh_fast/crisp", "whoosh_big/cape"]

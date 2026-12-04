@@ -132,7 +132,8 @@ Her parti: 3 konu kartı + 3 TTS metni + 3 önizleme isteği tek commit. Ömer �
 - Not: Süreler 65/68/67 sn (Gemini Charon/Puck/Puck) — hedefin üstünde; EN'de ~110, SQ/YM'de ~85 kelime hedefle. Havuza teslim, plan 16-18.01 13:00 (onay bekliyor).
 
 ## Parti 21 — Karışık formatlar (2026-12-04)
-- [~] NY_BL_11_MERKEZ · Merkezi kendi adını taşımayan 3 il: Kocaeli (İzmit, ad Akça Koca'dan), Sakarya (Adapazarı, 1954), Hatay (Antakya, 1939) — kanca: "81 ilden sadece 3'ü"
-- [~] NY_HF_12_GOZ · Görsel hafıza "Hafızana güveniyor musun?": Kütahya, Çorum, Batman (+Erzincan, Düzce) — mavi/turuncu/yeşil soruldu; bilgiler Kütahya çinisi (mahreç 2005), Hattuşa, Hasankeyf
-- [~] NY_YM_12_MESHUR · Bu meşhur lezzet hangi ilin: Islak hamburger (İstanbul), Beyran (Gaziantep, mahreç 2017), Ayvalık tostu (Balıkesir; tuzak İzmir) — kanca: "Sonuncusu çoğu kişiyi yanıltıyor"
+- [x] NY_BL_11_MERKEZ · Merkezi kendi adını taşımayan 3 il: Kocaeli (İzmit, ad Akça Koca'dan), Sakarya (Adapazarı, 1954), Hatay (Antakya, 1939) — kanca: "81 ilden sadece 3'ü"
+- [x] NY_HF_12_GOZ · Görsel hafıza "Hafızana güveniyor musun?": Kütahya, Çorum, Batman (+Erzincan, Düzce) — mavi/turuncu/yeşil soruldu; bilgiler Kütahya çinisi (mahreç 2005), Hattuşa, Hasankeyf
+- [x] NY_YM_12_MESHUR · Bu meşhur lezzet hangi ilin: Islak hamburger (İstanbul), Beyran (Gaziantep, mahreç 2017), Ayvalık tostu (Balıkesir; tuzak İzmir) — kanca: "Sonuncusu çoğu kişiyi yanıltıyor"
 - Not: Sakarya'nın ayrılış günü (17/22 Haziran 1954) ve Hatay'ın katılış günü (29 Haziran / 7 / 23 Temmuz 1939) çelişkili, yalnız yıl kullanıldı. Kumru (İzmir) ve Diyarbakır ciğeri için serbest lisanslı yemek fotoğrafı yok; Bursa kestane şekeri yalnız Fransız marron glacé fotoğrafı (kullanılmadı); çiğ köfte kökeni çelişkili. Ayvalık tostu tescil yılı/türü net değil, kullanılmadı.
+- Not: Süreler 46/58/63 sn (Gemini Charon/Puck/Puck); havuza teslim, plan 19-21.01 13:00 (onay bekliyor). BL_11 hedefin biraz altında (101 kelime ≈ 46 sn); bilgi videolarında ~115 kelime hedefle.

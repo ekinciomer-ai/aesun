@@ -1,0 +1,210 @@
+{
+ "kod": "KZ_MRK_42_POMPA",
+ "no": "MERAK #42",
+ "tema": "acik",
+ "ses": "charon",
+ "ses_modu": "enerji",
+ "soru": {
+  "ust": "MERAK LAB",
+  "t": "1 kWh ELEKTRİKLE<br><i>KAÇ kWh ISI?</i>"
+ },
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "isipompa",
+   "p": {
+    "mod": "soru"
+   },
+   "metin": "Bir kilovatsaat elektrikle evine kaç kilovatsaat ısı verebilirsin? Bir diyorsan, acele etme. Tahminini aklında tut.",
+   "ekran": []
+  },
+  {
+   "id": "s02",
+   "sahne": "isipompa",
+   "p": {
+    "mod": "isitici",
+    "kart": 57
+   },
+   "metin": "Elektrikli ısıtıcı basittir: içindeki tel kızarır; bir kilovatsaat elektrik, bir kilovatsaat ısı olur.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "1 kWh ⚡ <em>→</em> 1 kWh 🔥",
+     "k": "bir"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ 2 kW ısıtıcıda yarım saat",
+     "k": "olur"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "sahne": "isipompa",
+   "p": {
+    "mod": "buzdolabi",
+    "kart": 57
+   },
+   "metin": "Isı pompası ise ısı üretmez, taşır. Tıpkı buzdolabı gibi: o da içerideki ısıyı alıp dışarı atar.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "buzdolabı gibi 🧊",
+     "k": "buzdolabı"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "sahne": "isipompa",
+   "p": {
+    "mod": "tasir",
+    "kart": 57
+   },
+   "metin": "Isı pompası bunu evin tersine yapar: soğuk dış havadan ısı toplar ve içeri taşır. Kışın bile dış havada toplanacak ısı vardır.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "dış hava → ev 🏠",
+     "k": "toplar"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "sahne": "isipompa",
+   "p": {
+    "mod": "elektrik",
+    "kart": 57
+   },
+   "metin": "Elektrik ısıya dönüşmek için değil, bu taşıma işi için harcanır: kompresör ve fan.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "⚡ = kompresör + fan",
+     "k": "kompresör"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "sahne": "isipompa",
+   "p": {
+    "mod": "kat",
+    "kart": 57
+   },
+   "metin": "ABD Enerji Bakanlığı'na göre iyi kurulmuş bir ısı pompası, harcadığı elektriğin üç katına kadar ısı verir.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "1 kWh ⚡ <em>+</em> 2 kWh dış hava",
+     "k": "harcadığı"
+    },
+    {
+     "tip": "sayi",
+     "ust": "EVE GELEN ISI",
+     "say": 3,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": "kWh",
+     "k": "üç"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "sahne": "isipompa",
+   "p": {
+    "mod": "tasarruf",
+    "kart": 57
+   },
+   "metin": "Bakanlık, ısınma elektriğinde yüzde yetmiş beşe kadar tasarruf diyor. Yani dört birim yerine bir birim.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "TASARRUF",
+     "say": 75,
+     "dec": 0,
+     "on": "%",
+     "ek": "",
+     "k": "yüzde"
+    },
+    {
+     "tip": "etiket",
+     "y": "4 kWh yerine 1 kWh ⚡",
+     "k": "dört"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "sahne": "isipompa",
+   "p": {
+    "mod": "soguk",
+    "kart": 57
+   },
+   "metin": "Hava çok soğuyunca verim düşer. Ama soğuk iklim modelleri eksi on beş derecede bile çalışır.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "DIŞ HAVA",
+     "say": -15,
+     "dec": 0,
+     "on": "",
+     "ek": "°C",
+     "k": "eksi",
+     "soguk": true,
+     "den": 10
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ derin dondurucu kadar soğuk ❄️",
+     "k": "çalışır"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "sahne": "isipompa",
+   "p": {
+    "mod": "son",
+    "kart": 57
+   },
+   "metin": "Cevap: bir kilovatsaat elektrikle üç kilovatsaate kadar ısı. Senin tahminin neydi? Yorumlara yaz.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "1 ⚡ → 3 🔥 ✅",
+     "k": "Cevap:"
+    },
+    {
+     "tip": "etiket",
+     "y": "Yorumlara yaz 👇",
+     "k": "Yorumlara"
+    }
+   ]
+  }
+ ],
+ "yayin": {
+  "baslik": "1 kWh elektrikle 3 kWh ısı nasıl olur? 🔥 #shorts",
+  "aciklama": "Elektrikli ısıtıcı 1 kWh elektriği 1 kWh ısıya çevirir. Isı pompası ise ısıyı üretmez, taşır: buzdolabı gibi ısıyı soğuk taraftan sıcak tarafa aktarır; kışın dış havadaki ısıyı toplayıp eve taşır. ABD Enerji Bakanlığı (DOE): iyi kurulmuş hava kaynaklı ısı pompası harcadığı elektriğin 3 katına kadar ısı verir; elektrikli dirençli ısıtmaya göre ısınma elektriğini %75'e kadar azaltabilir. Soğuk iklim ısı pompaları −15 °C (5 °F) gibi düşük sıcaklıklarda çalışacak şekilde tasarlanır; hava soğudukça verim düşer.\n\nSenin tahminin neydi? Yorumlara yaz 👇\n\nAnimasyon şematiktir; değerler cihaza, kuruluma ve havaya göre değişir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: U.S. Department of Energy, Energy Saver – Heat Pump Systems; U.S. Department of Energy, Energy Saver – Air-Source Heat Pumps.\n\n#kozmoslab #ısıpompası #enerji #ısınma #verimlilik #mühendislik #bilim #merak #shorts",
+  "etiketler": [
+   "ısı pompası",
+   "ısınma",
+   "enerji verimliliği",
+   "elektrik",
+   "buzdolabı",
+   "mühendislik",
+   "enerji",
+   "merak lab",
+   "kozmos lab",
+   "shorts"
+  ]
+ },
+ "kaynaklar": [
+  "U.S. DOE Energy Saver, Air-Source Heat Pumps: 'When properly installed, an air-source heat pump can deliver up to three times more heat energy to a home than the electrical energy it consumes'; 'a heat pump transfers heat rather than converting it from a fuel'; 'In heating mode, liquid refrigerant in the outside coil removes heat from the air and evaporates into a gas'",
+  "U.S. DOE Energy Saver, Heat Pump Systems: 'Like your refrigerator, heat pumps use electricity to transfer heat from a cool space to a warm space'; 'during the heating season, they move heat from the cool outdoors into your warm house'; 'Today's heat pump can reduce your electricity use for heating by up to 75% compared to electric resistance heating such as furnaces and baseboard heaters'; 'Cold climate heat pumps are designed to perform in temperatures as low as 5°F'",
+  "Hesap: 5 °F = (5 − 32) × 5/9 = −15 °C; %75 tasarruf → aynı ısı için 1/4 elektrik (4 kWh yerine 1 kWh); 1 kWh ÷ 2 kW = 0,5 saat (ev tipi ısıtıcı ≈ 2 kW, #24/#28 ile aynı karşılaştırma); derin dondurucu −18 °C (#01 ile aynı)"
+ ]
+}

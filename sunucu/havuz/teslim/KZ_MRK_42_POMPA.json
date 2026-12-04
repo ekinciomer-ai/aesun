@@ -1,0 +1,44 @@
+{
+ "kod": "KZ_MRK_42_POMPA",
+ "kanal": "KZ_TR",
+ "platformlar": [
+  "youtube"
+ ],
+ "format": "Short",
+ "seri": "Merak Lab",
+ "dil": "tr",
+ "kategori": "27",
+ "sentetik": true,
+ "ekran_yazisi": "tasarim",
+ "ureten": "Claude",
+ "hedef_kitle": "Türkiye, 16-45, bilim/teknoloji/enerji meraklıları",
+ "konu": "1 kWh elektrikle 3 kWh ısı nasıl olur? 🔥 #shorts",
+ "grup": "KZ_MRK",
+ "amac": "Merak Lab serisi: soru kancası + 3D mekanizma + adım adım hesap + net cevap (chionglab formatının Kozmos Lab uyarlaması). Ölçüt: izlemeyi seçme ≥%55, ortalama izleme ≥%70, yorum sayısı.",
+ "baslik": "1 kWh elektrikle 3 kWh ısı nasıl olur? 🔥 #shorts",
+ "aciklama": "Elektrikli ısıtıcı 1 kWh elektriği 1 kWh ısıya çevirir. Isı pompası ise ısıyı üretmez, taşır: buzdolabı gibi ısıyı soğuk taraftan sıcak tarafa aktarır; kışın dış havadaki ısıyı toplayıp eve taşır. ABD Enerji Bakanlığı (DOE): iyi kurulmuş hava kaynaklı ısı pompası harcadığı elektriğin 3 katına kadar ısı verir; elektrikli dirençli ısıtmaya göre ısınma elektriğini %75'e kadar azaltabilir. Soğuk iklim ısı pompaları −15 °C (5 °F) gibi düşük sıcaklıklarda çalışacak şekilde tasarlanır; hava soğudukça verim düşer.\n\nSenin tahminin neydi? Yorumlara yaz 👇\n\nAnimasyon şematiktir; değerler cihaza, kuruluma ve havaya göre değişir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: U.S. Department of Energy, Energy Saver – Heat Pump Systems; U.S. Department of Energy, Energy Saver – Air-Source Heat Pumps.\n\n#kozmoslab #ısıpompası #enerji #ısınma #verimlilik #mühendislik #bilim #merak #shorts",
+ "etiketler": [
+  "ısı pompası",
+  "ısınma",
+  "enerji verimliliği",
+  "elektrik",
+  "buzdolabı",
+  "mühendislik",
+  "enerji",
+  "merak lab",
+  "kozmos lab",
+  "shorts"
+ ],
+ "kaynaklar": [
+  "U.S. DOE Energy Saver, Air-Source Heat Pumps: 'When properly installed, an air-source heat pump can deliver up to three times more heat energy to a home than the electrical energy it consumes'; 'a heat pump transfers heat rather than converting it from a fuel'; 'In heating mode, liquid refrigerant in the outside coil removes heat from the air and evaporates into a gas'",
+  "U.S. DOE Energy Saver, Heat Pump Systems: 'Like your refrigerator, heat pumps use electricity to transfer heat from a cool space to a warm space'; 'during the heating season, they move heat from the cool outdoors into your warm house'; 'Today's heat pump can reduce your electricity use for heating by up to 75% compared to electric resistance heating such as furnaces and baseboard heaters'; 'Cold climate heat pumps are designed to perform in temperatures as low as 5°F'",
+  "Hesap: 5 °F = (5 − 32) × 5/9 = −15 °C; %75 tasarruf → aynı ısı için 1/4 elektrik (4 kWh yerine 1 kWh); 1 kWh ÷ 2 kW = 0,5 saat (ev tipi ısıtıcı ≈ 2 kW, #24/#28 ile aynı karşılaştırma); derin dondurucu −18 °C (#01 ile aynı)"
+ ],
+ "lisans": {
+  "muzik": "özgün, kodla sentez (numpy) atmosfer + efektler, telif yok",
+  "gorsel": "kodla üretilmiş özgün 3D animasyon (three.js); gezegen dokuları kodla üretildi (kara maskesi: global-land-mask/GLOBE, kamu malı veri)",
+  "ses": "Google Gemini TTS (onaylı ses kütüphanesi), yapay zekâ sesi"
+ },
+ "kaynak_dosya": "/opt/aesun/video_bekleyen/KZ_MRK_42_POMPA.mp4",
+ "kaynak_url": "https://raw.githubusercontent.com/ekinciomer-ai/aesun/video-onizleme/KZ_MRK_42_POMPA.mp4"
+}

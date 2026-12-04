@@ -23,14 +23,16 @@ def bird(t0):
     s=np.zeros(n); i0=int(t0*SR); m=int(.12*SR)
     if i0+m<n: tt=np.arange(m)/SR; s[i0:i0+m]=np.sin(2*np.pi*(2600+1800*tt/.12)*tt)*np.hanning(m)*.12
     return s
-birds=sum(bird(x) for x in [1.3,1.45,4.2,7.6,7.72,9.9])
+birds=sum(bird(x) for x in [1.3,1.45,4.2,7.6,7.72,9.9]+[b for b in [35.2,35.35,40.1,48.3,48.45,50.6] if b<dur-.5])
 def whoosh(t0,l=.6):
     s=np.zeros(n); i0=int(max(0,t0-l/2)*SR); m=int(l*SR)
     if i0+m<n: x=rng.standard_normal(m); x=np.convolve(x,np.ones(30)/30,'same'); s[i0:i0+m]=x*np.hanning(m)*1.2
     return s
 p1=P['P01']; p2=P['P02']; cut1=p1[0]+(p1[1]-p1[0])*.62; cut2=p2[0]
-sfx=whoosh(cut1)+whoosh(cut2+.15)
-shim=np.zeros(n); a=p2[0]+(p2[1]-p2[0])*.55
+cuts=[cut1]+[P[f'P{k:02d}'][0]+.12 for k in range(2,11) if f'P{k:02d}' in P]
+if 'P05' in P: cuts.append(P['P05'][0]+(P['P05'][1]-P['P05'][0])*.62+.1)
+sfx=sum(whoosh(c) for c in cuts)
+shim=np.zeros(n); a=P['P10'][0]+(P['P10'][1]-P['P10'][0])*.3 if 'P10' in P else p2[0]+(p2[1]-p2[0])*.55
 for k2,f in enumerate([587.3,880,1174.7]): shim+=np.sin(2*np.pi*f*t)*np.exp(-np.clip(t-a-k2*.12,0,None)*1.2)*(t>a+k2*.12)*.08
 music=pad*.55+drone+shim; amb=wind*.08+birds+sfx*.35
 vv=np.zeros(n); vv[:len(v)]=v[:n]

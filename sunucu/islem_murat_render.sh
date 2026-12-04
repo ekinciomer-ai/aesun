@@ -3,9 +3,15 @@
 set -u
 P=$(pwd)
 T=/opt/tampon/insan; B=/opt/tampon/blender36; O=/opt/tampon/disari/hayatta_kalma; mkdir -p $O; cd $T
-[ -f mpfb-2.0.8.zip ] || curl -sL -m 600 -o mpfb-2.0.8.zip https://github.com/makehumancommunity/mpfb2/releases/download/v2.0.8/mpfb-2.0.8.zip
-echo "NOT: mpfb zip $(du -h mpfb-2.0.8.zip | cut -f1)"
-timeout 300 $B/blender -b --python-expr "import bpy,addon_utils;bpy.ops.preferences.addon_install(filepath='$T/mpfb-2.0.8.zip',overwrite=True);addon_utils.enable('mpfb',default_set=True);bpy.ops.wm.save_userpref();from mpfb.services.locationservice import LocationService as L;print('NOT: USER',L.get_user_data())" > kur36.log 2>&1
+A=/root/.config/blender/3.6/scripts/addons
+# 2.0.8 yanlış (düz) açılmıştı: yalnız o zip'in koyduğu dosyaları temizle
+if [ -f mpfb-2.0.8.zip ] && [ -f $A/blender_manifest.toml ]; then unzip -Z1 mpfb-2.0.8.zip | awk -F/ '{print $1}' | sort -u | while read -r x; do [ -n "$x" ] && rm -rf "$A/$x"; done; echo "NOT: hatalı kurulum temizlendi"; fi
+[ -f mpfb-2.0-b1.zip ] || curl -sL -m 600 -o mpfb-2.0-b1.zip https://github.com/makehumancommunity/mpfb2/releases/download/v2.0-b1/mpfb-2.0-b1.zip
+echo "NOT: zip kökü $(unzip -Z1 mpfb-2.0-b1.zip | awk -F/ '{print $1}' | sort -u | head -3 | tr '\n' ' ')"
+mkdir -p $A; rm -rf $A/mpfb
+if unzip -Z1 mpfb-2.0-b1.zip | grep -q '^mpfb/'; then unzip -qo mpfb-2.0-b1.zip -d $A; else mkdir -p $A/mpfb && unzip -qo mpfb-2.0-b1.zip -d $A/mpfb; fi
+grep -q bl_info $A/mpfb/__init__.py && echo "NOT: mpfb eklentisi yerinde (bl_info var)"
+timeout 300 $B/blender -b --python-expr "import addon_utils;addon_utils.enable('mpfb',default_set=True);import bpy;bpy.ops.wm.save_userpref();from mpfb.services.locationservice import LocationService as L;print('NOT: USER',L.get_user_data())" > kur36.log 2>&1
 grep '^NOT:' kur36.log; grep -iE 'error|traceback' kur36.log | head -4 | sed 's/^/NOT: kur /'
 U=$(grep -oP '^NOT: USER \K.*' kur36.log | head -1)
 if [ -n "$U" ] && [ ! -d "$U/skins" ]; then mkdir -p "$U" && unzip -qo makehuman_system_assets_cc0.zip -d "$U" && echo "NOT: varlıklar açıldı: $(ls "$U" | tr '\n' ' ')"; fi

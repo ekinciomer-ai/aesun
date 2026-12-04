@@ -324,7 +324,7 @@ export function frame(t, ctx) {
   if (here === 'A' && t < PS(7) - .5) {
     // ---- P01–P02 alay
     const zc = zP(t), step = t * 2.6;
-    const walk = (n, x, z, ph, p = {}) => put(n, x, z, { bob: -Math.abs(Math.sin(step + ph)) * 7, lean: Math.sin(step + ph) * .8, lookY: -.1, ...p });
+    const walk = (n, x, z, ph, p = {}) => put(n, x, z, { walk: step + ph, walkDir: 0, bob: -Math.abs(Math.cos(step + ph)) * 8, lean: Math.sin(step + ph) * 1.2, lookY: -.1, ...p });
     walk('imam', 0, zc + 2.6, 0, { expr: t >= PS(2) ? 'focused' : 'neutral', lookY: t >= P(2, .5) ? -.6 : -.1, gazeY: t >= P(2, .5) ? -1 : 0, armL: [18, 30], armR: [18, 30] });
     const up = [165, 10], dn = [14, 8];
     walk('ogul', -.56, zc + .62, .4, { armR: up, armL: dn, expr: 'worried' });
@@ -357,7 +357,7 @@ export function frame(t, ctx) {
       // ---- P09: komşu kapıda, tencere; anne karşılar
       const arrive = ramp(t, PS(9) - .2, PS(9) + .6), give = ramp(t, P(9, .55), P(9, .8));
       const kx = 202.7 - arrive * .55 - give * .25;
-      const k = put('komsu', kx, -.45, { expr: 'smile', look: -.7, armL: [55 - give * 10, 50], armR: [55 - give * 10, 50], bob: arrive < 1 ? -Math.abs(Math.sin(t * 8)) * 6 : 0 });
+      const k = put('komsu', kx, -.45, { expr: 'smile', look: -.7, armL: [55 - give * 10, 50], armR: [55 - give * 10, 50], walk: arrive < 1 ? t * 7 : null, walkDir: -1, bob: arrive < 1 ? -Math.abs(Math.cos(t * 7)) * 7 : 0 });
       put('anne', 201.25, -.35, { expr: give > .5 ? 'smile' : 'neutral', look: .7, armL: [60 + give * 30, 30], armR: [60 + give * 30, 30] });
       put('torun', 200.7, .05, { expr: 'smile', look: .6 });
       const hl = k.hand(-1), hr = k.hand(1);

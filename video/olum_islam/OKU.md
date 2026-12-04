@@ -7,7 +7,7 @@ Seri: Antik Stüdyo inanç-tarih, 12 bölüm (1–7 tek inanç, 8–12 karşıla
 | `story.js` | 1. bölüm tam sürüm, yumurta kafa AÇIK TEMA (5 set: kabristan, ev, yıkama, musalla, menü taşları), P01–P10 |
 | `story_deneme_gunbatimi.js` | İlk deneme (gün batımı, P01–P02) |
 | `metin_tr.json` | Tam bölüm parça listesi ve sessizlikler |
-| `motor/toon_basortu.patch` | Motora başörtüsü (`hat:'basortu'`, `hatColor`, `hatTrim`) |
+| `motor/toon_basortu_yuruyus.patch` | Motora başörtüsü (`hat:'basortu'`) ve yürüme döngüsü (`walk` faz, `walkDir` 0 önden / ±1 yandan, `stride`) |
 | `kagit/ortak.js`, `kagit/karakterler.html` | Kâğıt kukla kütüphanesi ve karakter sayfası (eklemde pirinç çivi) |
 | `kagit/sahne.html`, `kagit/kaydet.py` | Kâğıt animasyon sahnesi (Canvas 2D, `__setTime`) ve kayıt (`python3 kaydet.py words.json --video çıkış.mp4`) |
 | `mix.py` | Kodla müzik: Re minör pad, drone, rüzgâr, kuş, whoosh; -14 LUFS |

@@ -1,6 +1,6 @@
 # Hayatta Kalma · Murat (ref2): MPFB 2.0.8 + MakeHuman CC0 varlıkları, Blender 4.5 Cycles.
 # Elektriksiz kış gecesi, varil ateşinin başında. Çıktı: PNG (+ GLB).
-import bpy, os, sys, glob, math, importlib, traceback
+import bpy, os, sys, glob, math, importlib, traceback, random
 OUT = sys.argv[sys.argv.index('--') + 1]
 def N(*a): print("NOT:", *a, flush=True)
 import addon_utils
@@ -30,12 +30,12 @@ bm = HS.create_human(mask_helpers=True, detailed_helpers=False, extra_vertex_gro
 N("insan", bm.name)
 sk = asset('skins', 'middleage_caucasian_male.mhmat')
 if sk: tryit('ten', lambda: HS.set_character_skin(sk, bm, skin_type="ENHANCED_SSS"))
-for sub, name, typ in [('eyes','high-poly.mhclo','Eyes'), ('eyebrows','eyebrow004.mhclo','Eyebrows'), ('eyelashes','eyelashes02.mhclo','Eyelashes'),
-                       ('hair','short02.mhclo','Hair'), ('clothes','male_worksuit01.mhclo','Clothes'), ('clothes','shoes02.mhclo','Clothes')]:
-    p = asset(sub, name)
-    if p: tryit(typ + ' ' + name, lambda p=p, typ=typ: HS.add_mhclo_asset(p, bm, asset_type=typ, subdiv_levels=0, material_type="MAKESKIN"))
 rig = tryit('iskelet', lambda: HS.add_builtin_rig(bm, "default"))
 rig = rig if hasattr(rig, 'pose') else next((o for o in bpy.data.objects if o.type == 'ARMATURE'), None)
+for sub, name, typ in [('eyes','high-poly.mhclo','Eyes'), ('eyebrows','eyebrow004.mhclo','Eyebrows'), ('eyelashes','eyelashes02.mhclo','Eyelashes'),
+                       ('hair','short02.mhclo','Hair'), ('clothes',os.environ.get('KIYAFET','male_worksuit01.mhclo'),'Clothes'), ('clothes','shoes02.mhclo','Clothes')]:
+    p = asset(sub, name)
+    if p: tryit(typ + ' ' + name, lambda p=p, typ=typ: HS.add_mhclo_asset(p, bm, asset_type=typ, subdiv_levels=0, material_type="MAKESKIN"))
 FX, FY = -1.05, -0.35   # varil: Murat'ın sağ önünde (kameradan solda)
 if rig:
     from mathutils import Vector, Matrix
@@ -55,14 +55,27 @@ if rig:
     aim('upperarm01.R', (-0.25, -0.55, -0.80)); aim('upperarm02.R', (-0.25, -0.55, -0.80))
     aim('lowerarm01.L', (-0.55, -0.80, 0.15)); aim('lowerarm02.L', (-0.55, -0.80, 0.15))
     aim('lowerarm01.R', (-0.70, -0.70, 0.12)); aim('lowerarm02.R', (-0.70, -0.70, 0.12))
+    for h in ('hand.L','hand.R','wrist.L','wrist.R'):
+        pb = rig.pose.bones.get(h)
+        if pb: N("el", h, tuple(round(v,2) for v in (rig.matrix_world @ pb.head)))
+    N("insan yönü", tuple(round(v,2) for v in bm.matrix_world.to_euler()), "iskelet", tuple(round(v,2) for v in rig.matrix_world.to_euler()))
     N("duruş tamam")
 
 # hafif yıpranmışlık: kıyafet malzemelerini koyulaştır, pürüzlendir
-for m in bpy.data.materials:
-    if not m.use_nodes or 'worksuit' not in m.name.lower(): continue
-    for n in m.node_tree.nodes:
-        if n.type == 'BSDF_PRINCIPLED':
-            n.inputs['Roughness'].default_value = 0.92
+SKIP = ('skin', 'eye', 'brow', 'lash', 'hair', 'teeth', 'tongue', 'human')
+for m in list(bpy.data.materials):
+    if not m.use_nodes or any(k in m.name.lower() for k in SKIP): continue
+    nt = m.node_tree
+    for n in list(nt.nodes):
+        if n.type != 'BSDF_PRINCIPLED': continue
+        n.inputs['Roughness'].default_value = 0.93
+        inp = n.inputs['Base Color']; mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'
+        mx.inputs['Factor'].default_value = 1.0; mx.inputs[7].default_value = (0.52, 0.47, 0.42, 1)
+        if inp.is_linked:
+            src = inp.links[0].from_socket; nt.links.new(src, mx.inputs[6])
+        else:
+            mx.inputs[6].default_value = inp.default_value
+        nt.links.new(mx.outputs[2], inp)
 
 sc = bpy.context.scene
 def mat(name, col, rough=0.9, metal=0.0):
@@ -77,10 +90,19 @@ g.data.materials.append(mat('kar', (0.78, 0.8, 0.85), 0.85))
 # pas tutmuş varil ve ateş (kameraya göre sol önde, yüzü aydınlatsın)
 bpy.ops.mesh.primitive_cylinder_add(radius=0.29, depth=0.85, location=(FX, FY, 0.43)); bar = bpy.context.object
 bar.data.materials.append(mat('pas', (0.16, 0.07, 0.035), 0.75, 0.55))
-bpy.ops.mesh.primitive_uv_sphere_add(radius=0.13, location=(FX, FY, 0.95)); fl = bpy.context.object; fl.scale = (1, 1, 1.9)
-em = bpy.data.materials.new('alev'); em.use_nodes = True; nt = em.node_tree; nt.nodes.clear()
-e = nt.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value = (1.0, 0.42, 0.1, 1); e.inputs[1].default_value = 9
-o = nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(e.outputs[0], o.inputs[0]); fl.data.materials.append(em)
+def emis(nm, col, st):
+    m = bpy.data.materials.new(nm); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
+    e = nt.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value = (*col, 1); e.inputs[1].default_value = st
+    o = nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(e.outputs[0], o.inputs[0]); return m
+bpy.ops.mesh.primitive_circle_add(radius=0.27, fill_type='NGON', location=(FX, FY, 0.8)); kor = bpy.context.object
+kor.data.materials.append(emis('kor', (1.0, 0.25, 0.04), 3.5))
+import random; random.seed(7)
+for i in range(9):
+    ang = random.uniform(0, 6.28); rr = random.uniform(0, 0.17); hgt = random.uniform(0.18, 0.42)
+    bpy.ops.mesh.primitive_cone_add(radius1=random.uniform(0.04, 0.08), radius2=0.0, depth=hgt,
+        location=(FX + math.cos(ang) * rr, FY + math.sin(ang) * rr, 0.8 + hgt / 2))
+    fc = bpy.context.object; fc.rotation_euler = (random.uniform(-0.3, 0.3), random.uniform(-0.3, 0.3), 0)
+    fc.data.materials.append(emis('alev%d' % i, (1.0, random.uniform(0.35, 0.6), 0.08), random.uniform(5, 9)))
 bpy.ops.object.light_add(type='POINT', location=(FX, FY, 1.15)); f = bpy.context.object
 f.data.energy = 650; f.data.color = (1.0, 0.48, 0.18); f.data.shadow_soft_size = 0.3
 # soğuk ay ışığı arkadan (kenar ışığı)
@@ -94,8 +116,11 @@ w = bpy.data.worlds.new('gece'); sc.world = w; w.use_nodes = True
 bg = w.node_tree.nodes['Background']; bg.inputs[0].default_value = (0.02, 0.03, 0.055, 1); bg.inputs[1].default_value = 1
 # uzakta karanlık apartman blokları
 for i, (x, h) in enumerate([(-9, 14), (-3, 18), (4, 12), (10, 20)]):
-    bpy.ops.mesh.primitive_cube_add(size=1, location=(x, 14, h / 2)); b = bpy.context.object; b.scale = (5, 5, h)
-    b.data.materials.append(mat('blok%d' % i, (0.03, 0.035, 0.045), 1))
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(x * 1.4, 22, h / 2)); b = bpy.context.object; b.scale = (6, 6, h)
+    b.data.materials.append(mat('blok%d' % i, (0.012, 0.014, 0.018), 1))
+    for k in range(2):
+        bpy.ops.mesh.primitive_plane_add(size=0.7, location=(x * 1.4 + random.uniform(-2, 2), 18.9, random.uniform(2, h - 2)), rotation=(math.radians(90), 0, 0))
+        bpy.context.object.data.materials.append(emis('mum%d%d' % (i, k), (1.0, 0.55, 0.2), 2.5))
 # hafif sis
 v = bpy.data.materials.new('sis'); v.use_nodes = True; vn = v.node_tree; vn.nodes.clear()
 pv = vn.nodes.new('ShaderNodeVolumePrincipled'); pv.inputs['Density'].default_value = 0.012

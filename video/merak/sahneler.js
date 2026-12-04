@@ -2595,4 +2595,66 @@ S.isipompa=()=>{const sc=new THREE.Scene();const c=cam(46);studyo(sc);isik(sc,"#
     const on=o.pi>0?(o.pp[o.pi-1].mod||"soru"):mod;const A=poz(on,0),B=poz(mod,u);const k=A.p.distanceTo(B.p)>12?1:eio(sm(0,.35,u));
     c.position.lerpVectors(A.p,B.p,k);c.quaternion.slerpQuaternions(A.q,B.q,k)}}};
 
+
+/* ================= İÇERİK: günde 200 milyar Shorts izlenmesi · kişi başı ≈ 24 · 50 milyon üretici · %4 profesyonel · WEF 170/92 milyon ================= */
+function shortsTex(){const c=document.createElement("canvas");c.width=256;c.height=512;const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;
+  t.ciz=(ust,alt,k)=>{const x=c.getContext("2d");const g=x.createLinearGradient(0,0,0,512);g.addColorStop(0,"#2b3956");g.addColorStop(1,"#0d1322");x.fillStyle=g;x.fillRect(0,0,256,512);
+    x.fillStyle="#de8400";x.beginPath();x.arc(128,200,56,0,7);x.fill();x.fillStyle="#ffffff";x.beginPath();x.moveTo(110,170);x.lineTo(110,230);x.lineTo(162,200);x.closePath();x.fill();
+    x.fillStyle="rgba(255,255,255,.5)";x.fillRect(18,430,150,12);x.fillRect(18,452,100,10);
+    x.fillStyle="rgba(255,255,255,.25)";x.fillRect(16,484,224,6);x.fillStyle="#de8400";x.fillRect(16,484,224*cl(k||0),6);
+    x.fillStyle="#ffffff";x.textAlign="center";x.font='700 33px "Space Mono"';x.fillText(ust||"",128,318);x.font='700 24px "Space Mono"';x.fillText(alt||"",128,356);t.needsUpdate=true};
+  t.ciz("","",0);return t}
+S.icerik=()=>{const sc=new THREE.Scene();const c=cam(46);studyo(sc);isik(sc,"#ffffff",2.3,"#6FE3FF",1.4);const BX=7.5,KX=17,YX=-16,DX=-7;
+  // ana telefon
+  const st=shortsTex();const tf=telefon({tex:st});tf.scale.setScalar(2);tf.position.set(0,3.7,0);sc.add(tf);let stK="";
+  const iz=[];for(let i=0;i<46;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.07,10,8),bas(i%3?"#de8400":"#e0452a"));s.userData.kabuk=1;s.userData.a=rnd()*2*PI;s.userData.f=rnd();sc.add(s);iz.push(s)}
+  // Dünya
+  const e=dunya(1.4);e.position.set(DX,3.4,0);sc.add(e);const eY=dyazi({boy:.42,renk:"#1580bd",gen:16});eY.position.set(DX,5.15,0);
+  const nk=[];for(let i=0;i<30;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.05,8,6),bas("#de8400"));s.userData.kabuk=1;s.userData.a=rnd()*2*PI;s.userData.b=(rnd()-.5)*2.4;sc.add(s);nk.push(s)}
+  // 24 saatlik kadran + 24 telefon
+  const kd=kadranM("#de8400");kd.scale.setScalar(.72);kd.position.set(BX,3.1,0);sc.add(kd);
+  const mt=[];for(let i=0;i<24;i++){const x=shortsTex();x.ciz("","",1);const p=telefon({tex:x});p.scale.setScalar(.3);const a=PI/2-i/24*2*PI;p.position.set(BX+Math.cos(a)*1.45,3.1+Math.sin(a)*1.45,0);sc.add(p);mt.push(p)}
+  const bY=dyazi({boy:.36,renk:"#1580bd",gen:14});bY.position.set(BX,4.85,0);
+  // 50 üretici (1 figür = 1 milyon)
+  const kis=[];for(let i=0;i<50;i++){const k=kisiM({giy:"#1580bd"});const cI=i%10,r=Math.floor(i/10);k.position.set(KX+(cI-4.5)*.44,0,-r*.5);k.scale.setScalar(.5);k.rotation.y=(rnd()-.5)*.3;sc.add(k);kis.push(k)}
+  const kY=dyazi({boy:.34,renk:"#1580bd",gen:18});kY.position.set(KX,3.05,-1);
+  const ks=new THREE.Mesh(new THREE.SphereGeometry(.05,8,6),bas("#de8400"));const ak=[];for(let i=0;i<60;i++){const s=ks.clone();s.material=bas("#de8400");s.userData.kabuk=1;s.userData.j=i%50;s.userData.f=rnd();sc.add(s);ak.push(s)}
+  const kt=telefon({tex:(()=>{const x=shortsTex();x.ciz("","",1);return x})()});kt.scale.setScalar(.6);kt.position.set(KX,1.75,-1);sc.add(kt);
+  const pY=dyazi({boy:.3,renk:"#13a35a",gen:8});sc.add(pY);
+  // WEF sütunları
+  const tb=new THREE.Mesh(new THREE.BoxGeometry(3.4,.18,1),std("#c9ced8",0,.7));tb.position.set(YX,1.3,0);sc.add(tb);
+  const cA=new THREE.Mesh(new THREE.BoxGeometry(.95,1,.6),std("#19c46c",0,.5)),cB=new THREE.Mesh(new THREE.BoxGeometry(.95,1,.6),std("#9aa3b5",0,.6));sc.add(cA,cB);
+  const aY=dyazi({boy:.36,renk:"#13a35a",gen:8}),bY2=dyazi({boy:.36,renk:"#5d6679",gen:8});sc.add(aY,bY2);
+  const aE=yazi("YENİ",{boy:.26,renk:"#13a35a"}),bE=yazi("KAYBOLAN",{boy:.26,renk:"#5d6679"});aE.position.set(YX-.85,1.0,.4);bE.position.set(YX+.85,1.0,.4);sc.add(aE,bE);
+  const nY=dyazi({boy:.4,renk:"#1580bd",gen:16});nY.position.set(YX,5.3,0);
+  const P={ana:{t:V3(0,2.17,0),d:13.5,w:PI/2,p:.04},dun:{t:V3(DX,1.81,0),d:14,w:PI/2,p:.04},bol:{t:V3(BX,1.35,0),d:15.5,w:PI/2,p:.04},kal:{t:V3(KX,-.9,-1),d:12.5,w:PI/2,p:.3},yen:{t:V3(YX,1.06,0),d:14,w:PI/2,p:.04}};
+  const MP={soru:"ana",izlenme:"ana",nufus:"dun",bol:"bol",uretici:"kal",dagit:"kal",yuzde:"kal",yeni:"yen",son:"ana"};
+  const tq=cam(46);const poz=m=>{const A=P[MP[m]||"ana"];orb(tq,A.t,A.d,A.w,A.p);return{p:tq.position.clone(),q:tq.quaternion.clone()}};
+  return{sc,c,bl:[.8,.5,.78],kur(o){const t=o.t,mod=o.p.mod||"soru",u=o.pu;
+    // telefon ekranı
+    let su="?",sa="İZLENME / GÜN",sk=(t*.22)%1;
+    if(mod==="izlenme"){const k=eo(sm(.15,.75,u));su=Math.round(200*k)+" MİLYAR";sa="İZLENME / GÜN"}else if(mod!=="soru"){su="200 MİLYAR";sa="İZLENME / GÜN"}
+    st.ciz(su,sa,sk);tf.rotation.y=Math.sin(t*.5)*.08;
+    const iv=mod==="izlenme"||mod==="son";iz.forEach(s=>{s.visible=iv;const q=(t*.35+s.userData.f)%1;const a=s.userData.a;const r=1.9+q*1.5;s.position.set(Math.cos(a)*r,3.7+Math.sin(a)*r*.9,-.2);s.scale.setScalar(1.2*(1-q)+.2)});
+    // Dünya
+    e.ayar(t);const nv=mod==="nufus";eY.set(nv?(Math.min(8.2,8.2*eo(sm(.1,.7,u)))).toLocaleString("tr-TR",{minimumFractionDigits:1,maximumFractionDigits:1})+" MİLYAR İNSAN":"8,2 MİLYAR İNSAN");
+    nk.forEach(s=>{const a=s.userData.a+t*.25;s.position.set(DX+Math.cos(a)*1.9,3.4+s.userData.b*.8,Math.sin(a)*1.9);s.visible=nv&&u>.3});
+    // kadran
+    const bk=mod==="bol"?eio(sm(.08,.85,u))*24:24;kd.ibre(bk/24*2*PI);mt.forEach((p,i)=>{const on=bk>i+.02;p.ekranMesh.material.color=L(on?"#ffffff":"#3a4152");p.scale.setScalar(.3*(on?1+.25*Math.max(0,1-(bk-i)*1.5):.85))});
+    bY.set(Math.min(24,Math.floor(bk+.02))+" SAAT · "+Math.min(24,Math.floor(bk+.02))+" SHORTS");
+    // üreticiler
+    const kv=MP[mod]==="kal";const pk=mod==="uretici"?eo(sm(.1,.85,u))*50:50;const yz=mod==="yuzde"?sm(.15,.4,u):(mod==="son"?1:0);
+    kis.forEach((k,i)=>{const s=cl(pk-i);k.scale.setScalar(.5*eob(s)+.0001);const pro=i===24||i===37;const gov=k.children[0].material;
+      gov.color=L(yz>.5?(pro?"#de8400":"#9aa3b5"):"#1580bd");k.scale.multiplyScalar(pro&&yz>.5?1.25:1);k.poz(0,pro&&yz>.5?eob(sm(.4,.6,u))*.9:0);k.position.y=pro&&yz>.5?Math.abs(Math.sin(t*4))*.12:0});
+    kY.set(mod==="uretici"?Math.round(pk)+" MİLYON ÜRETİCİ":(mod==="yuzde"?"%4 · YILDA 100.000 $ +":"1 FİGÜR = 1 MİLYON"));
+    kt.visible=mod==="dagit";ak.forEach(s=>{const dv=mod==="dagit";s.visible=dv;if(!dv)return;const q=(t*.6+s.userData.f)%1;const hk=kis[s.userData.j].position;s.position.set(lerp(KX,hk.x,q),lerp(1.75,.6,q)+Math.sin(q*PI)*.5,lerp(-1,hk.z,q))});
+    pY.visible=false;pY.set("4.000 / GÜN");pY.position.set(kis[44].position.x,1.1,kis[44].position.z);
+    // WEF
+    const yv=mod==="yeni";const ka=yv?eio(sm(.1,.6,u)):1,kb2=yv?eio(sm(.3,.75,u)):1;const hA=2.6*ka+.001,hB=1.41*kb2+.001;
+    cA.scale.y=hA;cA.position.set(YX-.85,1.39+hA/2,0);cB.scale.y=hB;cB.position.set(YX+.85,1.39+hB/2,0);
+    aY.set("+"+Math.round(170*ka)+" M");aY.position.set(YX-.85,1.39+hA+.32,0);bY2.set("−"+Math.round(92*kb2)+" M");bY2.position.set(YX+.85,1.39+hB+.32,0);
+    nY.set(yv&&u<.7?"2025 → 2030":"NET +78 MİLYON İŞ");
+    const on=o.pi>0?(o.pp[o.pi-1].mod||"soru"):mod;const A=poz(on),B=poz(mod);const k=A.p.distanceTo(B.p)>10?1:eio(sm(0,.35,u));
+    c.position.lerpVectors(A.p,B.p,k);c.quaternion.slerpQuaternions(A.q,B.q,k)}}};
+
 })();

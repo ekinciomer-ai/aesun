@@ -1,6 +1,6 @@
 name: Video kaydı (paralel, ücretsiz)
 # video/<proje>/ altındaki 3D sahne sayfasını kare kare kaydeder; işi parçalara bölüp paralel makinelerde çalıştırır,
-# sonra birleştirip anlatım + müzikle karıştırır. Sonuç: "video-<ad>" adlı artifact (7 gün).
+# sonra birleştirip anlatım + müzikle karıştırır, geçişlere otomatik ses efekti ekler (kurguda "sfx": false ile kapanır). Sonuç: "video-<ad>" adlı artifact (7 gün).
 on:
   workflow_dispatch:
     inputs:
@@ -68,8 +68,21 @@ jobs:
           export CRF=$(python3 -c "import json;print(16 if json.load(open('$D/${{ inputs.kurgu }}')).get('olcek') else 20)")
           bash $GITHUB_WORKSPACE/video/arac/karistir.sh /tmp/sessiz.mp4 "$D/${{ inputs.anlatim }}" "$D/${{ inputs.muzik }}" $T /tmp/${{ inputs.ad }}.mp4
           ls -la /tmp/${{ inputs.ad }}.mp4
+      - name: Ses efekti (Earshot MIT + Openverse yalnız Freesound CC0; hata olursa efektsiz devam)
+        continue-on-error: true
+        run: |
+          D="$GITHUB_WORKSPACE/${{ inputs.dizin }}"
+          python3 -c "import json,sys;sys.exit(0 if json.load(open('$D/${{ inputs.kurgu }}')).get('sfx', True) else 1)" || { echo "::notice::efekt kapalı (kurgu: sfx=false)"; exit 0; }
+          python3 -m venv /tmp/sfxenv && /tmp/sfxenv/bin/pip install -q "earshot @ git+https://github.com/Leonxlnx/earshot@7a7f7c5c70d4a763a1eca4b3666af7c77e313f97"
+          mkdir -p /tmp/sfx && PATH=/tmp/sfxenv/bin:$PATH timeout 600 /tmp/sfxenv/bin/python $GITHUB_WORKSPACE/video/arac/efekt_ekle.py /tmp/${{ inputs.ad }}.mp4 /tmp/sfx 2>&1 | grep '^NOT:' | sed 's/^NOT: *//' | while IFS= read -r l; do echo "::notice::$l"; done
+          E=/tmp/sfx/${{ inputs.ad }}_efektli.mp4
+          if [ -s "$E" ] && ffprobe -v error -show_entries format=duration -of csv=p=0 "$E" >/dev/null; then mv "$E" /tmp/${{ inputs.ad }}.mp4 && echo "::notice::efektli sürüm kullanılıyor"; else echo "::warning::efekt eklenemedi, efektsiz sürüm kullanılıyor"; fi
       - uses: actions/upload-artifact@v4
         with: {name: "video-${{ inputs.ad }}", path: "/tmp/${{ inputs.ad }}.mp4", retention-days: 7}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        continue-on-error: true
+        with: {name: "sfx-${{ inputs.ad }}", path: "/tmp/sfx/*_efekt_listesi.json", retention-days: 90, if-no-files-found: ignore}
   aktar:
     needs: birlestir
     uses: ./.github/workflows/video_aktar.yml

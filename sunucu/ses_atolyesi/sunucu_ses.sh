@@ -6,7 +6,7 @@
 #   teslim <kod>  : stdin'deki tar'dan cikti/<kod>.mp3 + durum/<kod>.json'u yerleştirir
 #   kutuphane     : işçinin ürettiği tasarım sesi örneklerini kütüphaneye işler (yalnız ref alanı; diğer değişiklikleri ezmez)
 #   bitir <run>   : yarıda kalan işleri "hata" yapar, çalışıyor işaretini kaldırır
-#   say           : kuyruktaki Vox iş sayısı · diger_isle: Gemini/ElevenLabs işlerini sunucuda üretir · varsayilan_ver: içerik sesi
+#   say           : kuyruktaki Vox + Chatterbox iş sayısı · diger_isle: Gemini/ElevenLabs işlerini sunucuda üretir · varsayilan_ver: içerik sesi
 #   analiz_ver    : sıradaki video analiz isteklerini verir (alındı yapar) · analiz_bitti <kod>
 #   depo_al       : stdin'deki tar'daki işleri (sohbetten gelen) kuyruğa ekler
 set -uo pipefail
@@ -58,7 +58,7 @@ for f in os.listdir(os.path.join(V, "kuyruk")):
     if not f.endswith(".json"): continue
     try: j = json.load(open(os.path.join(V, "kuyruk", f), encoding="utf-8"))
     except Exception: continue
-    if (k.get(j.get("ses")) or {}).get("motor", "vox") == "vox":   # Gemini/ElevenLabs işleri kuyrukta kalır (diger_isle)
+    if (k.get(j.get("ses")) or {}).get("motor", "vox") in ("vox", "chatterbox"):   # GitHub makinesinde üretilir; Gemini/ElevenLabs işleri kuyrukta kalır (diger_isle)
         os.replace(os.path.join(V, "kuyruk", f), os.path.join(V, "isleniyor", f))
 PY
   py "$V" <<'PY'
@@ -157,7 +157,7 @@ for f in os.listdir(os.path.join(V, "kuyruk")):
     if f.endswith(".json"):
         try: j = json.load(open(os.path.join(V, "kuyruk", f), encoding="utf-8"))
         except Exception: continue
-        if (k.get(j.get("ses")) or {}).get("motor", "vox") == "vox": n += 1
+        if (k.get(j.get("ses")) or {}).get("motor", "vox") in ("vox", "chatterbox"): n += 1
 print(n)
 PY
   ;;

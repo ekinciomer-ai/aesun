@@ -25,7 +25,7 @@ textarea{min-height:170px;resize:vertical;line-height:1.5}
 .ses{border:1.5px solid var(--c);border-radius:12px;padding:9px 10px;cursor:pointer;position:relative;min-width:0}
 .ses.sec{border-color:var(--m);background:#F7EFF9}.ses b{display:block;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ses small{color:var(--i);font-size:11.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mt{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:10px;margin-top:4px}.mt.vox{background:#E3F4EA;color:#1F8A4C}.mt.gemini{background:#EEF2FA;color:#2463B5}.mt.elevenlabs{background:#FFF4E0;color:#B26A00}
+.mt{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:10px;margin-top:4px}.mt.vox{background:#E3F4EA;color:#1F8A4C}.mt.gemini{background:#EEF2FA;color:#2463B5}.mt.elevenlabs{background:#FFF4E0;color:#B26A00}.mt.chatterbox{background:#F3EAFB;color:#7A3DB0}
 .yildiz{position:absolute;left:6px;top:4px;font-size:13px}
 .ses .oy{position:absolute;right:6px;top:6px;border:0;background:#fff;border-radius:50%;width:26px;height:26px;cursor:pointer;box-shadow:0 0 0 1px var(--c)}
 .satir{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.satir>*{flex:1;min-width:120px}
@@ -194,7 +194,7 @@ function sesSec(id) {
   if (s && s.hiz) { $('hiz').value = s.hiz; $('hiz').oninput(); }
   sesCiz();
 }
-const MOTOR_AD = { vox: 'Vox · ücretsiz', gemini: 'Gemini · ücretsiz kota', elevenlabs: 'ElevenLabs · ücretli' };
+const MOTOR_AD = { vox: 'Vox · ücretsiz', gemini: 'Gemini · ücretsiz kota', elevenlabs: 'ElevenLabs · ücretli', chatterbox: 'Chatterbox · ücretsiz' };
 function sesCiz() {
   if (!KUT.length) { $('sesler').innerHTML = '<span class="ince">Kütüphane boş.</span>'; return; }
   if (!SECILI || !KUT.find(x => x.id === SECILI)) SECILI = (KUT.find(x => x.id === VARS.genel) || KUT[0]).id;

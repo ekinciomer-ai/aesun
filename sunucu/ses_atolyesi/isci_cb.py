@@ -57,7 +57,7 @@ def main():
                 _, ton, cumle = p[:3]
                 v, c = TON_AYAR.get(ton, (v0, c0))
                 with torch.inference_mode():
-                    wav = model.generate(cumle, language_id="tr", audio_prompt_path=ref, exaggeration=v, cfg_weight=c)
+                    wav = model.generate(cumle, language_id=(js.get("dil") or "tr"), audio_prompt_path=ref, exaggeration=v, cfg_weight=c)
                 ses_parca += [wav.squeeze(0).cpu().numpy().astype(np.float32), ara]
                 i += 1
                 gunluk(f"{kod}: {i}/{n} cümle")

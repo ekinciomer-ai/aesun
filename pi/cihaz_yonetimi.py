@@ -469,6 +469,24 @@ def gunes_takip(cihazlar, uretim_kw, fs_ts, kw_c, a, simdi, yerel, detay=None):
     son2 = [x[1] for x in ok[-2:]]
     # TH sıralaması için cihaz başı en yüksek gözlenen hash (çalışırken)
     thm = yerel.setdefault("cihaz_th", {})
+    # IP–MAC eşlemesi: modem/DHCP cihazlara topluca yeni IP verince toplayıcının ilk taramaları cihazları "SLEEP"/model "?"
+    # gösterir (4 Ara 13:08 elektrik kesintisi: Pi + modem yeniden başladı) ve suffix anahtarlı komut/TH kayıtları başka cihaza düşer → çalışan sayısı yanlış okunur (4 Ara 13:10: 17 cihaz
+    # çalışırken 1 okundu, 10+5 cihaz uyandırıldı, 13:20'de 23 × 6,3 = 146 kW / üretim 121 kW; 10:05'te de aynı kayma).
+    # Toplu değişimde kayıtlar MAC'e göre taşınır ve 10 dk uyandırma yapılmaz (uyutma serbest: düşük okunan sayı fazla uyutmaz).
+    try:
+        ip_mac = yerel.setdefault("ip_mac", {})
+        yeni_mac = {str(d.get("suffix")): str(d.get("mac")).upper() for d in cihazlar
+                    if d.get("suffix") is not None and d.get("mac") and (d.get("online") or d.get("sleeping"))}
+        degisen = [s for s, m in yeni_mac.items() if ip_mac.get(s) and ip_mac[s] != m]
+        if len(degisen) >= 3:
+            for kay in (kom, thm, yerel.setdefault("cihaz_w", {}), yerel.setdefault("cihaz_model", {})):
+                m2v = {ip_mac[s]: v for s, v in kay.items() if ip_mac.get(s)}
+                kay.clear()
+                kay.update({s: m2v[m] for s, m in yeni_mac.items() if m in m2v})
+            yerel["ip_mac_degisim"] = {"t": t, "adet": len(degisen)}
+        ip_mac.update(yeni_mac)
+    except Exception:
+        pass
     for d in cihazlar:
         h = d.get("hashrate_TH") or 0
         if d.get("online") and not d.get("sleeping") and h > 0:
@@ -553,6 +571,10 @@ def gunes_takip(cihazlar, uretim_kw, fs_ts, kw_c, a, simdi, yerel, detay=None):
                                     + f", {C} cihaz × {kw_c:.2f} kW = {C * kw_c:.0f} kW → {len(sec)} cihaz uyut"})
         else:
             sonuc["neden"] = "fazla cihazlar en az çalışma süresini doldurmadı, bekleniyor"
+        return sonuc
+    imd = yerel.get("ip_mac_degisim") or {}
+    if C < ha and uyuyan and t - (imd.get("t") or 0) < 600:
+        sonuc["neden"] = f"toplayıcıda IP–MAC eşlemesi değişti ({imd.get('adet')} cihaz): sayım oturana dek 10 dk uyandırma yapılmaz"
         return sonuc
     if C < ha and uyuyan:
         n = min(ha - C, a["acma_adim"] if ha - C < 10 else 2 * a["acma_adim"])   # büyük açıkta (≥10 cihaz) iki kat hızlı aç

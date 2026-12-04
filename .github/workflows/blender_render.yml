@@ -1,0 +1,49 @@
+name: Blender render (Hayatta Kalma)
+# Sunucunun işlemcisi Blender 4.x'i çalıştıramadığı için render GitHub'ın ücretsiz bulut makinesinde yapılır.
+# Çıktı sunucuya (tampon) kopyalanır, sunucu Drive'a koyar. Varlıklar CC0 (MakeHuman), eklenti MPFB (GPL).
+on:
+  workflow_dispatch:
+    inputs:
+      betik: {description: "sunucu/hayatta_kalma altındaki .py", required: true, default: "murat.py"}
+      cikti: {description: "çıktı adı (uzantısız)", required: true, default: "murat_deneme2"}
+      ornek: {description: "örnek sayısı", required: false, default: "256"}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "sunucu/hayatta_kalma"}
+      - uses: actions/cache@v4
+        with: {path: ~/arac, key: blender45-mpfb208-mhassets-v1}
+      - name: Araçlar
+        run: |
+          set -e; mkdir -p ~/arac; cd ~/arac
+          [ -x blender/blender ] || { curl -sL -o bl.tar.xz https://download.blender.org/release/Blender4.5/blender-4.5.0-linux-x64.tar.xz && mkdir blender && tar xJf bl.tar.xz -C blender --strip-components=1 && rm bl.tar.xz; }
+          [ -f mpfb.zip ] || curl -sL -o mpfb.zip https://github.com/makehumancommunity/mpfb2/releases/download/v2.0.8/mpfb-2.0.8.zip
+          if [ ! -f varlik.zip ]; then
+            curl -sL https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html -o s.html
+            Z=$(grep -oiE 'href="[^"]+cc0[^"]*\.zip"' s.html | head -1 | sed 's/href="//;s/"$//'); case "$Z" in http*) U="$Z";; /*) U="https://static.makehumancommunity.org$Z";; *) U="https://static.makehumancommunity.org/assets/assetpacks/$Z";; esac
+            echo "varlık: $U"; curl -sL -o varlik.zip "$U"
+          fi
+          ls -la; sudo apt-get install -y -qq libxi6 libxkbcommon0 libsm6 libgl1 >/dev/null 2>&1 || true
+      - name: Kurulum
+        run: |
+          B=~/arac/blender/blender
+          $B -b --command extension install-file -r user_default -e ~/arac/mpfb.zip
+          U=$($B -b --python-expr "import addon_utils,importlib;m=[x.__name__ for x in addon_utils.modules() if x.__name__.endswith('mpfb')][0];addon_utils.enable(m,default_set=True);L=importlib.import_module(m+'.services.locationservice').LocationService;print('USERDATA='+L.get_user_data())" 2>/dev/null | grep -oP 'USERDATA=\K.*')
+          echo "veri: $U"; mkdir -p "$U"; unzip -qo ~/arac/varlik.zip -d "$U"; ls "$U"
+      - name: Render
+        env: {ORNEK: "${{ inputs.ornek }}"}
+        run: |
+          mkdir -p ~/cikti
+          ~/arac/blender/blender -b --python-exit-code 1 -P "sunucu/hayatta_kalma/${{ inputs.betik }}" -- ~/cikti/${{ inputs.cikti }}.png 2>&1 | grep -E '^NOT:|Error|Traceback' | head -60
+          ls -la ~/cikti
+      - name: Sunucuya ve Drive'a
+        env: {ANAHTAR: "${{ secrets.SUNUCU_SSH }}", ADRES: "${{ secrets.SUNUCU_ADRES }}"}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s' "$ANAHTAR" | python3 -c "import sys,re; t=sys.stdin.read().replace(chr(13),''); m=re.search(r'-----BEGIN ([A-Z ]+)-----(.*?)-----END \\1-----', t, re.S); g=re.sub(r'\\s+','',m.group(2)); print('-----BEGIN '+m.group(1)+'-----'); [print(g[i:i+70]) for i in range(0,len(g),70)]; print('-----END '+m.group(1)+'-----')" > ~/.ssh/k; chmod 600 ~/.ssh/k
+          O="-i $HOME/.ssh/k -o StrictHostKeyChecking=accept-new -o BatchMode=yes"
+          scp $O ~/cikti/* root@$ADRES:/opt/tampon/disari/hayatta_kalma/
+          ssh $O root@$ADRES "for f in ${{ inputs.cikti }}.png ${{ inputs.cikti }}.glb; do [ -f /opt/tampon/disari/hayatta_kalma/\$f ] && rclone --config /opt/aesun/drive/rclone.conf copyto /opt/tampon/disari/hayatta_kalma/\$f 'gdrive:Hayatta Kalma 3D/'\$f && echo Drive tamam \$f; done"

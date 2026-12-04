@@ -26,3 +26,7 @@ Yazım: `- [tarih verildi] konu · (varsa not)`
 - [03.12.2026] Michelin Rehberi Türkiye 2027 ↔ Melceü't-Tabbâhîn 1844 · AS_GT_MELCEU · önerilen 04.12 13:00 (gündem, otomatik, 2D)
 - [03.12.2026] Susuz Yaz dizisi ↔ 1964 Berlin Altın Ayı · AS_GT_SUSUZYAZ · önerilen 04.12 16:30 (gündem, otomatik, eskiz)
 - [03.12.2026] Kadın seçme-seçilme hakkı 92. yıl ↔ 5 Aralık 1934 · AS_GT_SECIM1934 · önerilen 04.12 19:30 (gündem, otomatik, 2D)
+- [04.12.2026] 24. Ankara Kitap Fuarı ↔ Müteferrika, Vankulu Lügati 1729 · AS_GT_MUTEFERRIKA · önerilen 05.12 10:00 (gündem, otomatik, eskiz)
+- [04.12.2026] Togg'da TVF en büyük ortak ↔ Devrim otomobili 1961 · AS_GT_DEVRIM1961 · önerilen 05.12 13:00 (gündem, otomatik, 2D)
+- [04.12.2026] Maydanoza karışan baldıran otu ↔ Sokrates MÖ 399 · AS_GT_SOKRATES · önerilen 05.12 16:30 (gündem, otomatik, eskiz)
+- [04.12.2026] TOKİ kiralık sosyal konut yönetmeliği ↔ 4626 sayılı kanun, Saraçoğlu Mahallesi 1944–45 · AS_GT_SARACOGLU · önerilen 05.12 19:30 (gündem, otomatik, 2D)

@@ -48,14 +48,16 @@ if KURGU:
 print(f"NOT: video {D:.1f} sn · {len(secilen)} geçişe efekt · {len(ortam_olay)} konuya uygun ortam/vurgu sesi")
 
 # 2) Earshot efektleri (geçiş başına sırayla farklı whoosh; zirve kesme anında)
-WHOOSH = ["whoosh_fast/crisp", "whoosh_big/thump_airy", "whoosh_fast/crisp", "whoosh_big/cape"]
+# telefon hoparlöründe duyulsun diye parlak (1.5 kHz üstü güçlü) geçiş sesleri; kalın whoosh_* telefonda kayboluyordu
+WHOOSH = ["swish/bright", "swish/flick"]
+KAZANC = {"swish/bright": 1.0, "swish/flick": 1.7}
 olaylar = []
 for i, t in enumerate(secilen):
     sid = WHOOSH[i % len(WHOOSH)]; apex = 0.28
     f = os.path.join(TMP, f"w{i}.wav")
     rr = run("earshot", "sfx", "render", sid, "-o", f, "--dur", "0.7", "--apex", str(apex), "--seed", str(1000 + i))
     if rr.returncode == 0 and os.path.isfile(f):
-        olaylar.append({"t": round(max(0, t - apex), 3), "dosya": f, "seviye": 1.0, "ses": sid, "kaynak": "earshot (kodla üretildi, MIT)", "lisans": "kendi üretimimiz"})
+        olaylar.append({"t": round(max(0, t - apex), 3), "dosya": f, "seviye": KAZANC.get(sid, 1.0), "ses": sid, "kaynak": "earshot (kodla üretildi, MIT)", "lisans": "kendi üretimimiz"})
 
 olaylar += ortam_olay
 

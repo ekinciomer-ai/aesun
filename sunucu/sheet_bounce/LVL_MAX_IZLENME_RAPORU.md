@@ -1,8 +1,8 @@
 # LVL MAX (`@lvlmaxtv`) Günlük İzlenme Takip Raporu
-- **Güncelleme:** `2026-12-04T19:29:27+03:00`
-- **Kontrol Edilen Son Shorts:** `10` | **Toplam İzlenme:** `52,142`
+- **Güncelleme:** `2026-12-05T19:47:21+03:00`
+- **Kontrol Edilen Son Shorts:** `14` | **Toplam İzlenme:** `52,157`
 - **Yayındaki Sheet Bounce 3D Shorts:** `0` | **Sheet Bounce Toplam İzlenme:** `0`
-- **Kuyruktaki / Üretilen Sheet Bounce Videoları:** `6`
+- **Kuyruktaki / Üretilen Sheet Bounce Videoları:** `7`
 
 ## 1. Sheet Bounce 3D Performansı
 _Henüz yayına açılmış Sheet Bounce 3D Shorts yok (ilk videolar 17:00 / 19:00 planlı yayınında açılacak)._
@@ -16,6 +16,7 @@ _Henüz yayına açılmış Sheet Bounce 3D Shorts yok (ilk videolar 17:00 / 19:
 | `LM_SB_20261205_04_SKYLINE_DRIF` | `glacier` | `skyline_drift_piano` | `2026-12-05T17:00:00+03:00` |
 | `LM_SB_20261206_05_VIVALDI_WINT` | `neon_highway` | `vivaldi_winter_storm` | `2026-12-06T17:00:00+03:00` |
 | `LM_SB_20261207_06_BACH_TOCCATA` | `marble` | `bach_toccata_dm` | `2026-12-07T17:00:00+03:00` |
+| `LM_SB_20261208_07_TURBO_RUSH_E` | `parchment_ink` | `turbo_rush_etude` | `2026-12-08T17:00:00+03:00` |
 
 ## 3. Kanaldaki Son En Çok İzlenen Shorts (Referans)
 | Video | İzlenme | Değişim | Link |
@@ -23,8 +24,8 @@ _Henüz yayına açılmış Sheet Bounce 3D Shorts yok (ilk videolar 17:00 / 19:
 | Polise Çalım Atıp BMX Bisikletini Geri Aldı ve Kaçtı! #sho | 44,000 | 0 | [Shorts](https://www.youtube.com/shorts/lkak4EDvgQE) |
 | Asfalttan Çıkıp Tarlaya ve Ormana Daldı! Polis Motorundan  | 6,800 | 0 | [Shorts](https://www.youtube.com/shorts/sN1Pqhx2wH0) |
 | Dev TIR'la Polisten Kaçtı, Ters Şeride Girdi ve Araçları B | 1,200 | 0 | [Shorts](https://www.youtube.com/shorts/duZ91NlJp_Q) |
-| Polis Kovalamacasında Hareket Halindeki SUV'nin Tavanında  | 42 | 0 | [Shorts](https://www.youtube.com/shorts/p1W3JDA6kz4) |
-| Japonya'da Sakurajima Yanardağı Patladı! Kül Bulutu 1000 M | 40 | 0 | [Shorts](https://www.youtube.com/shorts/OqZD4HbeDu0) |
+| Polis Kovalamacasında Hareket Halindeki SUV'nin Tavanında  | 51 | 0 | [Shorts](https://www.youtube.com/shorts/p1W3JDA6kz4) |
+| Japonya'da Sakurajima Yanardağı Patladı! Kül Bulutu 1000 M | 46 | 0 | [Shorts](https://www.youtube.com/shorts/OqZD4HbeDu0) |
 | İki Polisin Elinden Ceketini Bırakıp Kaçtı! Kelepçeler Yer | 26 | 0 | [Shorts](https://www.youtube.com/shorts/8lpdrOzkP1w) |
-| Dev Dalga Kurtarma Anında Tekneyi 360 Derece Takla Attırdı | 17 | 0 | [Shorts](https://www.youtube.com/shorts/jOVlnPp2Koc) |
-| Daracık Kanyonda Mahsur Kalan Yaralı Helikopterle Böyle Ku | 10 | 0 | [Shorts](https://www.youtube.com/shorts/_pWhfvt52bM) |
+| Dev Dalga Kurtarma Anında Tekneyi 360 Derece Takla Attırdı | 19 | 0 | [Shorts](https://www.youtube.com/shorts/jOVlnPp2Koc) |
+| Daracık Kanyonda Mahsur Kalan Yaralı Helikopterle Böyle Ku | 8 | 0 | [Shorts](https://www.youtube.com/shorts/_pWhfvt52bM) |

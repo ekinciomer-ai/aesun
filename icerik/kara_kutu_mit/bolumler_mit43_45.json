@@ -1,0 +1,200 @@
+[
+ {
+  "N": 44,
+  "kod": "KK_MIT_43",
+  "havuz": "KK_MIT_43_BISIKLET",
+  "hookNo": "MİT #43",
+  "src": "Yargıtay",
+  "sahne": "S[16].upd (05.12 yeni sahne buildS17: gece şehir içi iki yönlü cadde, sokak lambaları; otomobil önündeki aracı sollar, sağda 4 bisikletli; öndeki bisikletli aniden sola çapraz girer; çarpma siyah ekran) + makeBike",
+  "pollQ": "SÜRÜCÜYE NE OLDU?",
+  "opts": [
+   [
+    "A",
+    "Beraat etti, bisikletli aniden çıktı"
+   ],
+   [
+    "B",
+    "Tali kusurlu, hapis cezası aldı"
+   ],
+   [
+    "C",
+    "Tam kusurlu sayıldı"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: 1 YIL 8 AY HAPİS, ERTELENDİ",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Bisikletli arkasını kontrol etmedi"
+   ],
+   [
+    "İkinci ipucu",
+    "Sürücü sollarken önünü kontrol etmedi"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Bisikletlileri yeterince uyarmadı"
+   ]
+  ],
+  "reasons": [
+   [
+    "Adli Tıp",
+    "Adli Tıp: bisikletli asli kusurlu"
+   ],
+   [
+    "tali kusurluydu",
+    "Sürücü de tali kusurlu"
+   ],
+   [
+    "kontrollü",
+    "Sollama kontrollü yapılmalıydı"
+   ]
+  ],
+  "hukumKey": "bir yıl sekiz ay",
+  "ders1": "Karşındaki asli kusurlu olsa bile <b style=\"color:#ffb15c\">tali kusurun da ceza getirir.</b>",
+  "ders2": "⚠️ Bisikletliyi geçerken<br><b style=\"color:#34c759\">yavaşla, arayı aç, uyar.</b>",
+  "black": "BİR BİSİKLETLİ<br><span style=\"color:#ff453a\">HAYATINI KAYBETTİ</span>",
+  "sc": 16,
+  "upd": "upd",
+  "tiL": 6.6,
+  "impKey": "çarpmayı önleyemiyor",
+  "hookMain": "“BİSİKLETLİ<br>ANİDEN ÇIKTIYSA<br>SÜRÜCÜ<br><span style=\"color:#ffb15c;font-size:1.25em\">HİÇ</span><br>KUSURLU OLMAZ”",
+  "camKaza": "{const cz=Math.min(st.car.position.z,sc.M.zCi);P=new THREE.Vector3(-6.5,9.5,cz-15);L=new THREE.Vector3(.8,0,cz+9);f=50;}",
+  "camRest": "{const cz=Math.min(st.car.position.z,sc.M.zCi);P=new THREE.Vector3(-6.5,9.5,cz-15);L=new THREE.Vector3(.8,0,cz+9);f=50;}",
+  "camKarar": "P=new THREE.Vector3(-7,11.5,sc.M.zB-19);L=new THREE.Vector3(.5,0,sc.M.zB+1);f=50;",
+  "tagsK": "tg+=tag3(st.car,1.9,'SOLLAYAN OTOMOBİL','#ffd60a','#111');tg+=tag3(st.lead,2.3,'BİSİKLETLİ','#ff453a')",
+  "tagsS": "tg+=tag3(st.lead,2.3,'ANİDEN SOLA?','#ffd60a','#111')"
+ },
+ {
+  "N": 45,
+  "kod": "KK_MIT_44",
+  "havuz": "KK_MIT_44_TUTANAK",
+  "hookNo": "MİT #44",
+  "src": "Yargıtay",
+  "sahne": "S[0].upd7 (TEMSİLİ: gündüz ışıklı kavşak, kırmızıda bekleyen otomobile arkadan çarpma; kararda kazanın yeri/biçimi yok, iki araçlı maddi hasarlı kaza temsili; çarpma siyah ekran)",
+  "pollQ": "SİGORTA ÖDEDİ Mİ?",
+  "opts": [
+   [
+    "A",
+    "Hayır, polis tutanağı yoktu"
+   ],
+   [
+    "B",
+    "Evet, hasarın tamamını"
+   ],
+   [
+    "C",
+    "Sadece yarısını"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: SİGORTA 320.629 TL ÖDEYECEK",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Tutanağı taraflar kendileri tuttu"
+   ],
+   [
+    "İkinci ipucu",
+    "Sigorta somut delil sunmadı"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Bilirkişi hasarı hesapladı"
+   ]
+  ],
+  "reasons": [
+   [
+    "geçerli saydı",
+    "Anlaşmalı tutanak geçerli"
+   ],
+   [
+    "kolluk tutanağı",
+    "Kolluk tutanağı gerekmiyordu"
+   ],
+   [
+    "delille",
+    "Şüphe delille kanıtlanmadı"
+   ]
+  ],
+  "hukumKey": "üç yüz yirmi bin altı yüz yirmi dokuz lira",
+  "ders1": "Polis gelmedi diye <b style=\"color:#ffb15c\">sigorta hakkın yanmaz.</b>",
+  "ders2": "⚠️ Anlaşmalı tutanağı<br><b style=\"color:#34c759\">eksiksiz doldur, iki taraf imzalasın.</b>",
+  "black": "İKİ ARAÇ<br><span style=\"color:#ff453a\">HASAR GÖRDÜ</span>",
+  "sc": 0,
+  "upd": "upd7",
+  "tiL": 6.4,
+  "impKey": "Araç sahibi kasko",
+  "hookMain": "“POLİS<br>TUTMADIYSA<br>SİGORTA<br><span style=\"color:#ffb15c;font-size:1.25em\">ÖDEMEZ</span>”",
+  "camKaza": "P=new THREE.Vector3(2.5,11,sc.M42.zV-19);L=new THREE.Vector3(-1.5,0,sc.M42.zV+1.5);f=50;",
+  "camRest": "P=new THREE.Vector3(2.5,11,sc.M42.zV-19);L=new THREE.Vector3(-1.5,0,sc.M42.zV+1.5);f=50;",
+  "camKarar": "P=new THREE.Vector3(2.5,13,sc.M42.zV-17);L=new THREE.Vector3(-1.5,0,sc.M42.zV+1);f=50;",
+  "tagsK": "tg+=tag3(st.V,1.9,'KASKOLU ARAÇ','#ffd60a','#111');tg+=tag3(st.car,1.9,'KARŞI ARAÇ','#ff453a')",
+  "tagsS": "tg+=tag3(st.V,1.9,'POLİS TUTANAĞI YOK','#ffd60a','#111')"
+ },
+ {
+  "N": 46,
+  "kod": "KK_MIT_45",
+  "havuz": "KK_MIT_45_AGAC_DALI",
+  "hookNo": "MİT #45",
+  "src": "Danıştay",
+  "stamp": "'DANIŞTAY<br>ONADI'",
+  "sahne": "S[4].upd9 (05.12 yeni: gündüz şehir caddesi, otobüs durağı önünde okaliptüs; budanmış dal kırılıp durakta bekleyen yayanın üzerine düşer; düşme anı siyah ekran)",
+  "pollQ": "ZARARI KİM ÖDEDİ?",
+  "opts": [
+   [
+    "A",
+    "Kimse, doğa olayı"
+   ],
+   [
+    "B",
+    "Belediye tazminat ödedi"
+   ],
+   [
+    "C",
+    "Yaya, altında durmamalıydı"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: 371.494 TL + 30.000 TL MANEVİ",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Ağaç türü cadde için uygun değildi"
+   ],
+   [
+    "İkinci ipucu",
+    "Dalları gevrek, sık kırılıyordu"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Kırılmadan önce budanmıştı"
+   ]
+  ],
+  "reasons": [
+   [
+    "özensiz",
+    "Asıl neden: özensiz budama"
+   ],
+   [
+    "hizmet kusuru",
+    "Belediyenin hizmet kusuru var"
+   ]
+  ],
+  "hukumKey": "üç yüz yetmiş bir bin dört yüz doksan dört lira",
+  "ders1": "Yol ağacının bakımı <b style=\"color:#ffb15c\">idarenin sorumluluğunda.</b>",
+  "ders2": "⚠️ Tehlikeli dal görürsen<br><b style=\"color:#34c759\">belediyeye bildir.</b>",
+  "black": "BİR YAYA<br><span style=\"color:#ff453a\">AĞIR YARALANDI</span>",
+  "sc": 4,
+  "upd": "upd9",
+  "tiL": 6.6,
+  "impKey": "yayanın üzerine düşüyor",
+  "hookMain": "“AĞAÇ DALI<br>DÜŞTÜYSE<br><span style=\"color:#ffb15c;font-size:1.25em\">KADERDİR</span><br>KİMSE ÖDEMEZ”",
+  "camKaza": "P=new THREE.Vector3(2.8,6.2,sc.M46.tz-13);L=new THREE.Vector3(-7,2.6,sc.M46.tz+1.5);f=46;",
+  "camRest": "P=new THREE.Vector3(2.8,6.2,sc.M46.tz-13);L=new THREE.Vector3(-7,2.6,sc.M46.tz+1.5);f=46;",
+  "camKarar": "P=new THREE.Vector3(3.2,7.5,sc.M46.tz-14);L=new THREE.Vector3(-7,2.4,sc.M46.tz+1.5);f=46;",
+  "tagsK": "tg+=tag3(st.ped,2.2,'DURAKTA BEKLEYEN YAYA','#ffd60a','#111');tg+=tag3(st.tree,1.2,'YOL AĞACI','#ff453a')",
+  "tagsS": "tg+=tag3(st.tree,1.2,'BUDAMA?','#ffd60a','#111')"
+ }
+]

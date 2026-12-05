@@ -1,0 +1,81 @@
+diff --git a/engine/src/toon.js b/engine/src/toon.js
+index 219cf36..63a3860 100644
+--- a/engine/src/toon.js
++++ b/engine/src/toon.js
+@@ -103,6 +103,13 @@ const PROPS = {
+     g.beginPath(); g.roundRect(-14, -60, 28, 120, 12); g.fill(); g.stroke(); g.fillStyle = '#b8323a'; g.fillRect(-14, -4, 28, 9); g.restore(); },
+   pen(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(-.7 * s); g.strokeStyle = PLUM; g.lineWidth = 5; g.fillStyle = '#c99a5a';
+     g.beginPath(); g.moveTo(-5, -60); g.lineTo(5, -60); g.lineTo(3, 24); g.lineTo(0, 34); g.lineTo(-3, 24); g.closePath(); g.fill(); g.stroke(); g.restore(); },
++  torch(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(-.25 * s); g.fillStyle = '#8a5a32'; g.strokeStyle = PLUM; g.lineWidth = 6;
++    g.beginPath(); g.roundRect(-7, -70, 14, 110, 5); g.fill(); g.stroke();
++    const gr = g.createRadialGradient(0, -100, 4, 0, -96, 40); gr.addColorStop(0, '#fff2a8'); gr.addColorStop(.55, '#f7a234'); gr.addColorStop(1, '#e2582a');
++    g.fillStyle = gr; g.beginPath(); g.moveTo(0, -150); g.bezierCurveTo(30, -112, 28, -80, 0, -68); g.bezierCurveTo(-28, -80, -26, -110, -8, -124); g.bezierCurveTo(-4, -110, 2, -116, 0, -150); g.closePath(); g.fill(); g.stroke(); g.restore(); },
++  plate(g, x, y) { g.save(); g.translate(x, y); g.strokeStyle = PLUM; g.lineWidth = 6; g.fillStyle = '#d8b04a';
++    g.beginPath(); g.ellipse(0, -6, 54, 14, 0, 0, 6.29); g.fill(); g.stroke();
++    for (let k = 0; k < 5; k++) { g.fillStyle = k % 2 ? '#f39a1e' : '#f6c23a'; g.beginPath(); g.arc(-32 + k * 16, -18, 11, 0, 6.29); g.fill(); g.stroke(); } g.restore(); },
+   spoon(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(.2 * s); g.strokeStyle = PLUM; g.lineWidth = 6; g.fillStyle = '#a8763e';
+     g.beginPath(); g.roundRect(-5, -10, 10, 80, 5); g.fill(); g.stroke(); g.beginPath(); g.ellipse(0, 84, 16, 22, 0, 0, 6.29); g.fill(); g.stroke(); g.restore(); },
+ };
+@@ -125,6 +132,23 @@ function hat(g, kind, w, h, look, lit) {
+     }
+     g.restore();
+     g.strokeStyle = PLUM; g.lineWidth = OUT - 1; wrap(); g.stroke();
++  } else if (kind === 'basortu') {                    // a headscarf: covers hair and neck, opens around the face, falls onto the shoulders
++    const col = look.hatColor || '#6a5a8a';
++    const outer = () => { g.beginPath();
++      g.moveTo(0, -h * .62);
++      g.bezierCurveTo(w * .42, -h * .62, w * .6, -h * .3, w * .56, h * .12);
++      g.bezierCurveTo(w * .56, h * .36, w * .5, h * .5, w * .46, h * .62);
++      g.quadraticCurveTo(0, h * .72, -w * .46, h * .62);
++      g.bezierCurveTo(-w * .5, h * .5, -w * .56, h * .36, -w * .56, h * .12);
++      g.bezierCurveTo(-w * .6, -h * .3, -w * .42, -h * .62, 0, -h * .62); g.closePath(); };
++    const hole = () => g.ellipse(0, h * .1, w * .37, h * .38, 0, 0, 6.29);
++    g.save(); outer(); g.moveTo(w * .37, h * .1); hole(); g.clip('evenodd');
++    shaded(g, outer, { cx: 0, cy: 0, w: w * 1.12, h: h * 1.3 }, shade(col, 1.12), shade(col, .68), { lit, blur: 16, push: .12, lift: .1 });
++    g.strokeStyle = shade(col, .6); g.lineWidth = 4;
++    for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * w * .3, -h * .5); g.quadraticCurveTo(s * w * .52, -h * .1, s * w * .44, h * .52); g.stroke(); }
++    if (look.hatTrim) { g.strokeStyle = look.hatTrim; g.lineWidth = 9; g.beginPath(); g.ellipse(0, h * .1, w * .385, h * .395, 0, 0, 6.29); g.stroke(); }
++    g.restore();
++    g.strokeStyle = PLUM; g.lineWidth = OUT - 1; outer(); g.stroke(); g.beginPath(); hole(); g.stroke();
+   } else if (kind === 'kulah') {                       // short felt cap of a builder
+     const col = look.hatColor || '#8a5a3a';
+     const cap = () => { g.beginPath(); g.moveTo(-w * .44, -h * .4); g.quadraticCurveTo(-w * .4, -h * .92, 0, -h * .94); g.quadraticCurveTo(w * .4, -h * .92, w * .44, -h * .4); g.closePath(); };
+@@ -326,11 +350,34 @@ export class Toon {
+     const bodyTop = 306 + bob, bodyBot = sit ? 820 : robe ? 965 : 648 + bob * .5;
+     const bw = L.bodyW || 184;
+     // legs
++    // yürüme döngüsü (p.walk = faz, radyan; p.walkDir: 0 = kameraya doğru/önden, ±1 = yana): iki bacak sırayla,
++    // salınan ayak kalkar ve diz bükülür, basan ayak yerde kalır. p.walk yoksa bacaklar düz durur (eski davranış).
++    const wk = p.walk, wd = p.walkDir || 0, st = p.stride ?? 1;
++    const legPh = s => wk == null ? null : wk + (s < 0 ? Math.PI : 0);
+     if (!robe) for (const s of [-1, 1]) {
+-      g.strokeStyle = PLUM; g.lineWidth = LIMB; g.lineCap = 'round';
+-      const fx = cx + s * 40; g.beginPath(); g.moveTo(cx + s * 36, bodyBot - 20); g.lineTo(fx, SOLE - 14); g.stroke();
+-      g.fillStyle = PLUM; g.beginPath(); g.ellipse(fx + s * 13, SOLE - 12, 27, 13, 0, 0, 6.29); g.fill();
+-    } else if (!sit) for (const s of [-1, 1]) { g.fillStyle = PLUM; g.beginPath(); g.ellipse(cx + s * 50, SOLE - 12, 30, 14, 0, 0, 6.29); g.fill(); }
++      g.strokeStyle = PLUM; g.lineWidth = LIMB; g.lineCap = 'round'; g.lineJoin = 'round';
++      const hx = cx + s * 36, hy = bodyBot - 20, ph = legPh(s);
++      if (ph == null) {
++        const fx = cx + s * 40; g.beginPath(); g.moveTo(hx, hy); g.lineTo(fx, SOLE - 14); g.stroke();
++        g.fillStyle = PLUM; g.beginPath(); g.ellipse(fx + s * 13, SOLE - 12, 27, 13, 0, 0, 6.29); g.fill(); continue;
++      }
++      const swing = Math.sin(ph), lift = Math.max(0, Math.cos(ph)) * st;        // cos > 0: salınım evresi (ayak havada)
++      let fx, fy, kx, ky;
++      if (wd) {                                                                   // yandan: bacak öne/arkaya salınır
++        fx = hx + wd * swing * 58 * st; fy = SOLE - 14 - lift * 34;
++        kx = (hx + fx) / 2 + wd * (12 + lift * 26); ky = (hy + fy) / 2 - lift * 6;
++      } else {                                                                    // önden: ayak kalkar, diz dışa bükülür
++        fx = cx + s * (40 + lift * 6); fy = SOLE - 14 - lift * 46;
++        kx = (hx + fx) / 2 + s * lift * 26; ky = (hy + fy) / 2 - lift * 10;
++      }
++      g.beginPath(); g.moveTo(hx, hy); g.quadraticCurveTo(kx, ky, fx, fy); g.stroke();
++      const fr = wd ? wd : s, tilt = wd ? -wd * lift * .35 : 0;
++      g.fillStyle = PLUM; g.beginPath(); g.ellipse(fx + fr * 13, fy + 2, 27, 13 - lift * 2, tilt, 0, 6.29); g.fill();
++    } else if (!sit) for (const s of [-1, 1]) {                                   // cübbe/etek: yalnız ayak ucu görünür, sırayla öne çıkıp kalkar
++      const ph = legPh(s), lift = ph == null ? 0 : Math.max(0, Math.cos(ph)) * st, sw = ph == null ? 0 : Math.sin(ph) * st;
++      const fx = cx + s * 50 + (wd ? wd * sw * 34 : 0), fy = SOLE - 12 - lift * 22;
++      g.fillStyle = PLUM; g.beginPath(); g.ellipse(fx, fy, 30, 14 - lift * 3, wd ? -wd * lift * .3 : 0, 0, 6.29); g.fill();
++    }
+     // body: a pill (coat) or a bell (robe)
+     const tw = bw * (robe ? .8 : .86), bwid = sit ? bw * 1.85 : robe ? bw * 1.3 : bw;
+     const bodyPath = () => {

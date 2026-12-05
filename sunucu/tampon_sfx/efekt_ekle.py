@@ -1,13 +1,16 @@
 """Tampon bölge: videoya otomatik ses efekti (SFX) ekleme denemesi.
 - Earshot (Leonxlnx/earshot, MIT): efektler kodla üretilir, kayıt yok → telif riski yok.
 - Openverse API (anahtarsız): yalnız source=freesound + license=cc0 (kaynak göstermeden serbest kullanım); lisans kaydı tutulur.
-Kullanım: python efekt_ekle.py <video.mp4> <cikis_klasoru>
+Kullanım: python efekt_ekle.py <video.mp4> <cikis_klasoru> [kurgu.json]
+Kurgu verilirse: geçişler gerçek sahne sınırlarından alınır + ortam_sesi.py ile konuya uygun CC0 ortam/vurgu sesi eklenir.
 Sahne geçişleri ffmpeg ile bulunur; her geçişe whoosh (zirvesi tam kesme anında), açılışa CC0 vuruş eklenir.
 Ses seviyeleri anlatımın altında kalır (efekt ~-12 dB, sonda limiter). Görüntüye dokunulmaz (kopyalanır).
 """
 import json, os, re, subprocess, sys, urllib.request, urllib.parse
 
 VID, OUT = sys.argv[1], sys.argv[2]
+KURGU = sys.argv[3] if len(sys.argv) > 3 and os.path.isfile(sys.argv[3]) else None
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 os.makedirs(OUT, exist_ok=True); TMP = os.path.join(OUT, "_sfx"); os.makedirs(TMP, exist_ok=True)
 ad = os.path.splitext(os.path.basename(VID))[0]
 def run(*a, **k): return subprocess.run(list(a), capture_output=True, text=True, **k)
@@ -31,7 +34,18 @@ for t, p in sorted(tepe, key=lambda x: -x[1]):
         secilen.append(round(t, 3))
     if len(secilen) >= sinir: break
 secilen.sort()
-print(f"NOT: video {D:.1f} sn · {len(tepe)} değişim anı · {len(secilen)} tanesine efekt (sınır {sinir})")
+ortam_olay = []
+if KURGU:
+    try:
+        import ortam_sesi
+        ortam_olay, sahne_bas = ortam_sesi.olaylar(KURGU, TMP)
+        gercek = []
+        for t in sahne_bas:
+            if 0.8 < t < D - 0.5 and all(abs(t - u) >= 2.2 for u in gercek): gercek.append(t)
+        if len(gercek) >= 2: secilen = gercek[:sinir]   # kurgudaki gerçek sahne sınırları
+    except Exception as e:
+        print(f"NOT: ortam sesi atlandı ({type(e).__name__}: {str(e)[:80]})")
+print(f"NOT: video {D:.1f} sn · {len(secilen)} geçişe efekt · {len(ortam_olay)} konuya uygun ortam/vurgu sesi")
 
 # 2) Earshot efektleri (geçiş başına sırayla farklı whoosh; zirve kesme anında)
 WHOOSH = ["whoosh_fast/crisp", "whoosh_big/thump_airy", "whoosh_fast/crisp", "whoosh_big/cape"]
@@ -42,6 +56,8 @@ for i, t in enumerate(secilen):
     rr = run("earshot", "sfx", "render", sid, "-o", f, "--dur", "0.7", "--apex", str(apex), "--seed", str(1000 + i))
     if rr.returncode == 0 and os.path.isfile(f):
         olaylar.append({"t": round(max(0, t - apex), 3), "dosya": f, "seviye": 0.22, "ses": sid, "kaynak": "earshot (kodla üretildi, MIT)", "lisans": "kendi üretimimiz"})
+
+olaylar += ortam_olay
 
 # 3) Openverse: açılış vuruşu — yalnız Freesound + CC0
 lisans_kaydi = None
@@ -81,9 +97,9 @@ filtre.append(f"[0:a]aresample=48000,aformat=channel_layouts=stereo[a0]")
 filtre.append("[a0]" + "".join(etiket) + f"amix=inputs={len(etiket)+1}:normalize=0:duration=first,alimiter=limit=0.95[aout]")
 cikis = os.path.join(OUT, f"{ad}_efektli.mp4")
 rr = run("ffmpeg", "-y", "-loglevel", "error", *girdi, "-filter_complex", ";".join(filtre), "-map", "0:v", "-map", "[aout]",
-         "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", cikis)
+         "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-metadata", "comment=aesun-sfx", "-movflags", "+faststart", cikis)
 if rr.returncode != 0:
     print("NOT: HATA karıştırma: " + rr.stderr[-300:]); sys.exit(1)
-json.dump({"video": ad, "sure": D, "efektler": [{k: v for k, v in o.items() if k != "dosya"} for o in olaylar],
+json.dump({"video": ad, "sure": D, "kurgu": KURGU, "efektler": [{k: v for k, v in o.items() if k != "dosya"} for o in olaylar],
            "openverse_lisans": lisans_kaydi}, open(os.path.join(OUT, f"{ad}_efekt_listesi.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(f"NOT: hazır: {os.path.basename(cikis)} · {len(olaylar)} efekt")

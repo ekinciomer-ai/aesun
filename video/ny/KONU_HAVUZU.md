@@ -137,3 +137,9 @@ Her parti: 3 konu kartı + 3 TTS metni + 3 önizleme isteği tek commit. Ömer �
 - [x] NY_YM_12_MESHUR · Bu meşhur lezzet hangi ilin: Islak hamburger (İstanbul), Beyran (Gaziantep, mahreç 2017), Ayvalık tostu (Balıkesir; tuzak İzmir) — kanca: "Sonuncusu çoğu kişiyi yanıltıyor"
 - Not: Sakarya'nın ayrılış günü (17/22 Haziran 1954) ve Hatay'ın katılış günü (29 Haziran / 7 / 23 Temmuz 1939) çelişkili, yalnız yıl kullanıldı. Kumru (İzmir) ve Diyarbakır ciğeri için serbest lisanslı yemek fotoğrafı yok; Bursa kestane şekeri yalnız Fransız marron glacé fotoğrafı (kullanılmadı); çiğ köfte kökeni çelişkili. Ayvalık tostu tescil yılı/türü net değil, kullanılmadı.
 - Not: Süreler 46/58/63 sn (Gemini Charon/Puck/Puck); havuza teslim, plan 19-21.01 13:00 (onay bekliyor). BL_11 hedefin biraz altında (101 kelime ≈ 46 sn); bilgi videolarında ~115 kelime hedefle.
+
+## Parti 22 — Karışık formatlar (2026-12-05)
+- [~] NY_EN_12_SAYI · En çok ilçesi olan 4 il: Ankara 25, İzmir 30, Konya 31, İstanbul 39 (Türkiye 973 ilçe) — kanca: "Başkentin 25 ilçesi var ama ilk 3'e giremiyor"
+- [~] NY_SQ_12_PARK · Bilgi şıklı soru "Bu milli park hangi ilde?": Yedigöller (Bolu), Spil Dağı (Manisa), Kuşcenneti (Balıkesir; Avrupa Diploması 1976, 2031'e uzatıldı) — kanca: "Avrupa'dan diploma"
+- [~] NY_HF_13_TEST · Görsel hafıza "5 saniyelik hafıza testi": Samsun, Burdur, Bartın (+Van, Adıyaman) — yeşil/mor/sarı soruldu; bilgiler 19 Mayıs 1919, Sagalassos, Amasra
+- Not: Bayburt ilçe sayısı (2/3) ve Türkiye toplamı (922/973) kaynaklarda farklı; Bayburt kullanılmadı, 5. sıra eşit (Balıkesir/Erzurum 20) olduğu için liste 4'le sınırlandı. Spil Dağı ilan yılı doğrulanamadı.

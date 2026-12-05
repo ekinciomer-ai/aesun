@@ -1,0 +1,115 @@
+{
+ "kanal": "NY",
+ "seri": "Bilgi Şıklı Soru",
+ "dil": "tr",
+ "kod": "NY_SQ_12_PARK",
+ "baslik_bant": "BU MİLLİ PARK HANGİ İLDE?",
+ "tip": "quiz",
+ "abartma": 11,
+ "tema": "illustre",
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "DİPLOMA",
+   "ust": "AVRUPA'DAN · 1976",
+   "alt": "HANGİ İLDE? CEVAP SONDA",
+   "alt_kelime": "diploma"
+  },
+  {
+   "id": "s02",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "YEDİGÖLLER MİLLİ PARKI HANGİ İLDE?",
+   "siklar": [
+    "Düzce",
+    "Bolu",
+    "Zonguldak",
+    "Sakarya"
+   ],
+   "dogru": 1,
+   "bekle": 3,
+   "il": "Bolu"
+  },
+  {
+   "id": "s03",
+   "sahne": "q_cevap",
+   "il": "Bolu"
+  },
+  {
+   "id": "s04",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "SPİL DAĞI MİLLİ PARKI HANGİ İLDE?",
+   "siklar": [
+    "İzmir",
+    "Uşak",
+    "Manisa",
+    "Aydın"
+   ],
+   "dogru": 2,
+   "bekle": 3,
+   "il": "Manisa"
+  },
+  {
+   "id": "s05",
+   "sahne": "q_cevap",
+   "il": "Manisa"
+  },
+  {
+   "id": "s06",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "KUŞCENNETİ MİLLİ PARKI HANGİ İLDE?",
+   "siklar": [
+    "Bursa",
+    "Çanakkale",
+    "Sakarya",
+    "Balıkesir"
+   ],
+   "dogru": 3,
+   "bekle": 3,
+   "il": "Balıkesir"
+  },
+  {
+   "id": "s07",
+   "sahne": "q_cevap",
+   "il": "Balıkesir"
+  },
+  {
+   "id": "s08",
+   "sahne": "kapanis",
+   "cta": "KAÇ DOĞRU YAPTIN?",
+   "cta_alt": "PUANINI YORUMA YAZ ↓"
+  }
+ ],
+ "kaynaklar": [
+  "Wikipedia – Yedigöller National Park: Bolu ili (Mengen), 1965'te milli park; yedi göl (Büyükgöl, Deringöl, Seringöl, Nazlıgöl, Sazlıgöl, İncegöl, Küçükgöl) https://en.wikipedia.org/wiki/Yedig%C3%B6ller_National_Park",
+  "T.C. Kültür ve Turizm Bakanlığı – Manisa, Spil Mountain National Park: Manisa'ya 24 km; Manisa lalesi, Ağlayan Kaya (Niobe) https://www.ktb.gov.tr/EN-99798/manisa---spil-mountain-national-park.html",
+  "T.C. Tarım ve Orman Bakanlığı DKMP – Kuşcenneti Milli Parkı Avrupa Diploması 2031 yılına kadar uzatıldı: Bandırma-Manyas-Gönen arası (Balıkesir), 1959 milli park, ilk A sınıfı Avrupa Diploması 1976, 14 Mart 2031'e kadar uzatıldı https://www.tarimorman.gov.tr/DKMP/Haber/352/%E2%80%8Bkuscenneti-Milli-Parki-Avrupa-Diplomasi-2031-Yilina-Kadar-Uzatildi",
+  "Wikipedia – Kuşcenneti National Park: Bandırma, Balıkesir; 1959; Avrupa diploması 1976 https://en.wikipedia.org/wiki/Ku%C5%9Fcenneti_National_Park",
+  "Not: Spil Dağı milli park ilan yılı doğrulanamadı, kullanılmadı.",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Bu milli parka Avrupa'dan diploma verildi! Hangi ilde biliyor musun?",
+  "aciklama": "Birinde yedi göl var, birinde Ağlayan Kaya, birine de Avrupa Konseyi 1976'da diploma verdi. Bu üç milli park hangi illerde? Cevaplar videoda.\n\n💬 Kaç doğru yaptın? Puanını yorumlara yaz.",
+  "etiketler": [
+   "milli park",
+   "yedigöller",
+   "spil dağı",
+   "kuşcenneti",
+   "manyas",
+   "doğa",
+   "türkiye",
+   "hangi ilde",
+   "quiz",
+   "shorts"
+  ],
+  "tiktok_metin": "Bu milli parka Avrupa'dan diploma verildi 🏞️ Hangi ilde? #doğa #türkiye #quiz",
+  "amac": "Bilgi şıklı soru serisi; Türkiye'nin milli parkları, sona saklanan cevap ve yorum etkileşimi",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

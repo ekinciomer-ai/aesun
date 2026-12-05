@@ -2,7 +2,7 @@
 Kanal: Kozmos Lab TR (@kozmoslabtr) · Yetenek: hayatimizda-yz-video · Hedef: günde 2 bölüm
 Kaynak A: Burak Çatak videosu (youtube.com/watch?v=jmkoxrTbw80) içindeki örnekler · Kaynak B: ek sosyal medya/blog araştırması
 Kural: Her örneğin ORİJİNAL paylaşımı (X, Reddit, blog, GitHub, haber) bulunmadan bölüm yapılmaz. Bulunamazsa [-] işaretle, sıradakine geç.
-Durum: [ ] sırada · [x] KOD teslim · [-] atlandı (neden)
+Durum: [ ] sırada · [~] sahne hazır, ses/teslim bekliyor · [x] KOD teslim · [-] atlandı (neden)
 
 ## Sıra (öncelik: herkesin hayatına dokunan, görsel olarak güçlü)
 - [x] KZ_HAYAT_01 · Arabada · 32 yıllık Jeep emisyon testini 3 dolarlık kartla geçti (A)
@@ -45,11 +45,11 @@ Durum: [ ] sırada · [x] KOD teslim · [-] atlandı (neden)
 - [-] 38 · Çocuğumuzla · Yerdeki çizgiyi takip eden robot araba (C: tiktok.com/@corecortex_uk/video/7648720772235660566) · ATLANDI 04.12: C kaynağı TikTok bu ortamda okunamıyor
 - [x] KZ_HAYAT_19_BUTCE · Bütçede · Hollandalı girişimci ücretli hizmet aboneliklerini (resim küçültme, harita, site izleme, ekran görüntüsü…) yapay zekâyla yazdığı açık kaynak araçlarla değiştirdi; kendi tahmini ~25 bin $/ay, temel giderler sürdü (A: x.com/levelsio/status/2097692685775565031 + aiidelist.com özeti 09.2026; X bu ortamda okunamadı, kalemler özetten; ad yazılmadı, '25 bin' kendi tahmini dendi)
 - [x] KZ_HAYAT_20_CUCE · Gökyüzünde · 3 yazılımcı yeni gözlemevinin açık ilk verisinde soluk nokta; ~50 milyar yörünge, yapay zekâ koddaki hatayı yakaladı, 2013–2019 arası 13 eski fotoğrafta aynı cisim; ~590 km cüce gezegen ADAYI, MPC'ye bildirildi, bir gökbilimci kontrol etti (A: joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate + Scientific American 29.11.2026; blog bu ortamda doğrudan okunamadı, techbytes/cellcog/clickpetroleoegas ile çapraz doğrulandı)
-- [ ] 41 · Masamızda · Abone sayısını canlı gösteren masa ekranı (C: tiktok.com/@corecortex_uk/video/7710928354496711959)
-- [ ] 42 · Öğrenirken · Kalemtıraş nasıl sivri uç çıkarıyor: tek fotoğraftan çalışan 3D model, 12 turda 22° uç (A)
-- [ ] 43 · Öğrenirken · Dron düşürmeden öğrenmek: 13 gerçek modelin parça parça kurulduğu uçuş simülatörü sitesi (A)
-- [ ] 44 · Seyahatte · Misafir gelmeden 5 dk önce tek cümle: 2,2 milyon patikadan yürüyüş rota motoru (A, Türk kullanıcı)
-- [ ] 45 · Evde · Klimanın uygulaması kötüydü: 2 saatte bilgisayarda çalışan kendi kumandası (A)
+- [-] 41 · Masamızda · Abone sayısını canlı gösteren masa ekranı (C: tiktok.com/@corecortex_uk/video/7710928354496711959) · ATLANDI 05.12: C kaynağı TikTok bu ortamda okunamıyor
+- [-] 42 · Öğrenirken · Kalemtıraş nasıl sivri uç çıkarıyor: tek fotoğraftan çalışan 3D model, 12 turda 22° uç (A) · ATLANDI 05.12: orijinal paylaşım bulunamadı (bulunan GitHub kalemtıraş oyunu YZ ve rakam belirtmiyor)
+- [~] KZ_HAYAT_21_DRON · Öğrenirken · Dron düşürmeden öğrenmek: 13 gerçek dron tipi gövde/motor/kablo parça parça kuruluyor, alıştırma alanlarında FPV uçuş (A: x.com/0xMovez/status/2113292903741116893, 22.10.2026, charliebarmore.com özeti; X bu ortamda okunamadı, yalnız '13 gerçek dron' rakamı kullanıldı, süre/maliyet iddiası yok) · SAHNE HAZIR, SES BEKLİYOR 05.12: ns1 diski %100 dolu, TTS çıktısız
+- [-] 44 · Seyahatte · Misafir gelmeden 5 dk önce tek cümle: 2,2 milyon patikadan yürüyüş rota motoru (A, Türk kullanıcı) · ATLANDI 05.12: orijinal bireysel paylaşım bulunamadı (çıkanlar şirket entegrasyonu)
+- [~] KZ_HAYAT_22_KLIMA · Evde · Klimanın kılavuzu yetersizdi: kılavuz PDF'i + etiket fotoğrafı → ~10 dk'da aile için 12 sayfalık resimli rehber, kumanda/panel fotoğrafıyla düğmeler tuttu (B: pcworld.com/article/3158258, yazarın kendi deneyimi, 09.06.2026; özgün 'kendi kumandası 2 saatte' örneği bulunamadı, bu bireysel örnek kullanıldı; marka gösterilmedi) · SAHNE HAZIR, SES BEKLİYOR 05.12: ns1 diski %100 dolu
 - [ ] 46 · Sağlıkta · Diş hekiminin 800 kesitlik 3D röntgenini açan görüntüleyici (A) — "teşhisi doktor koyar" mesajı zorunlu
 - [ ] 47 · Evde · Modem incelerken internet sağlayıcısının girdiği siteleri görebildiği fark edildi → açık kaynak ağ bekçisi (A)
 - [ ] 48 · Masamızda · Konuşarak yazıya döken kendi dikte cihazı (A)

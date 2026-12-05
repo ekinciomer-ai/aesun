@@ -369,8 +369,30 @@
    "teslim": "2026-12-04 (islem_havuz_kk_gunluk_20261204)"
   }
  ],
- "ertelenen": [],
- "ertelenen_not": "04.12.2026: ertelenen yok.",
+ "ertelenen": [
+  {
+   "mit_no": 43,
+   "render_no": 44,
+   "kod": "KK_MIT_43_BISIKLET",
+   "mit": "Bisikletli aniden yola çıktıysa sürücü hiç kusurlu olmaz",
+   "kaynak": "Yargıtay 12. CD E.2020/8663 K.2023/1801 (düzelterek onama; bisikletli asli, sürücü tali; 1 yıl 8 ay hapis ertelendi) https://lexara.com.tr/karar/1801697"
+  },
+  {
+   "mit_no": 44,
+   "render_no": 45,
+   "kod": "KK_MIT_44_TUTANAK",
+   "mit": "Kazayı polis tutmadıysa sigorta ödemez",
+   "kaynak": "Yargıtay 4. HD E.2024/6058 K.2024/8349 (düzelterek onama; anlaşmalı tutanak geçerli, kasko 320.629,14 TL) https://lexara.com.tr/karar/130244"
+  },
+  {
+   "mit_no": 45,
+   "render_no": 46,
+   "kod": "KK_MIT_45_AGAC_DALI",
+   "mit": "Yoldaki ağacın dalı üstüne düştüyse kaderdir, kimse ödemez",
+   "kaynak": "Danıştay 8. D E.2018/3569 K.2021/5267 (onama; özensiz budama, belediye hizmet kusuru; 371.494,82 TL maddi + 30.000 TL manevi) https://lexara.com.tr/karar/18829824"
+  }
+ ],
+ "ertelenen_not": "05.12.2026: #43-#45 karar, senaryo, sahne (S[16].upd, S[0].upd7, S[4].upd9), bolumler_mit43_45.json ve kartlar (bekleyen_kart/) hazır; ns1 diski %100 dolu olduğu için tts_kuyruk iki kez çıktısız döndü (KK_MIT_43..45 ve KK_MIT_43_B..45_B tamam/'a taşındı, mp3 yok). Sıradaki oturum: disk boşaldıysa aynı metinlerle KK_MIT_43_C..45_C gönder; gen_gunluk.py'de e['kod'] yerine _C kodunu kullan (cikti ve tamam adları); sonra bitir.sh 44/45/46 ve teslim. Bu üç bölüm o günün 3 bölümüne sayılmaz.",
  "son_gun": "2026-12-04: #40, #41, #42 teslim (tek oturum; 21 parçanın hepsi gemini-3.1-flash-tts-preview/charon). Yeni: makeAmb (ambulans modeli), S[0].upd6/upd7, S[15] (buildS16 dağ yamacı yolu). Üretim: gen_gunluk.py + bolumler_mit40_42.json.",
  "iptal": [
   {

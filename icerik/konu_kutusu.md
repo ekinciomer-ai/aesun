@@ -30,3 +30,7 @@ Yazım: `- [tarih verildi] konu · (varsa not)`
 - [04.12.2026] Togg'da TVF en büyük ortak ↔ Devrim otomobili 1961 · AS_GT_DEVRIM1961 · önerilen 05.12 13:00 (gündem, otomatik, 2D)
 - [04.12.2026] Maydanoza karışan baldıran otu ↔ Sokrates MÖ 399 · AS_GT_SOKRATES · önerilen 05.12 16:30 (gündem, otomatik, eskiz)
 - [04.12.2026] TOKİ kiralık sosyal konut yönetmeliği ↔ 4626 sayılı kanun, Saraçoğlu Mahallesi 1944–45 · AS_GT_SARACOGLU · önerilen 05.12 19:30 (gündem, otomatik, 2D)
+- [05.12.2026] Emniyet kıyafet yönetmeliği (sakal-bıyık) ↔ Petro'nun sakal vergisi 1698 · AS_GT_SAKAL1698 · önerilen 06.12 10:00 (gündem, otomatik, eskiz)
+- [05.12.2026] Dünya Türk Kahvesi Günü ↔ ilk kahvehane Tahtakale 1554 · AS_GT_KAHVE1554 · önerilen 06.12 13:00 (gündem, otomatik, 2D)
+- [05.12.2026] F1 sezon finali / Türkiye GP 2027 dönüşü ↔ İstanbul Park ilk yarış 21.08.2005 · AS_SP_ISTPARK2005 · önerilen 06.12 16:30 (gündem, otomatik, eskiz)
+- [05.12.2026] Çiftçiye 781 milyon TL destek ↔ Mithat Paşa Memleket Sandığı 1863 → Ziraat Bankası 1888 · AS_GT_SANDIK1863 · önerilen 06.12 19:30 (gündem, otomatik, 2D)

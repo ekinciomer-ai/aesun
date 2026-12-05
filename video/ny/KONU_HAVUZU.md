@@ -139,7 +139,8 @@ Her parti: 3 konu kartı + 3 TTS metni + 3 önizleme isteği tek commit. Ömer �
 - Not: Süreler 46/58/63 sn (Gemini Charon/Puck/Puck); havuza teslim, plan 19-21.01 13:00 (onay bekliyor). BL_11 hedefin biraz altında (101 kelime ≈ 46 sn); bilgi videolarında ~115 kelime hedefle.
 
 ## Parti 22 — Karışık formatlar (2026-12-05)
-- [~] NY_EN_12_SAYI · En çok ilçesi olan 4 il: Ankara 25, İzmir 30, Konya 31, İstanbul 39 (Türkiye 973 ilçe) — kanca: "Başkentin 25 ilçesi var ama ilk 3'e giremiyor"
-- [~] NY_SQ_12_PARK · Bilgi şıklı soru "Bu milli park hangi ilde?": Yedigöller (Bolu), Spil Dağı (Manisa), Kuşcenneti (Balıkesir; Avrupa Diploması 1976, 2031'e uzatıldı) — kanca: "Avrupa'dan diploma"
-- [~] NY_HF_13_TEST · Görsel hafıza "5 saniyelik hafıza testi": Samsun, Burdur, Bartın (+Van, Adıyaman) — yeşil/mor/sarı soruldu; bilgiler 19 Mayıs 1919, Sagalassos, Amasra
+- [x] NY_EN_12_SAYI · En çok ilçesi olan 4 il: Ankara 25, İzmir 30, Konya 31, İstanbul 39 (Türkiye 973 ilçe) — kanca: "Başkentin 25 ilçesi var ama ilk 3'e giremiyor"
+- [x] NY_SQ_12_PARK · Bilgi şıklı soru "Bu milli park hangi ilde?": Yedigöller (Bolu), Spil Dağı (Manisa), Kuşcenneti (Balıkesir; Avrupa Diploması 1976, 2031'e uzatıldı) — kanca: "Avrupa'dan diploma"
+- [x] NY_HF_13_TEST · Görsel hafıza "5 saniyelik hafıza testi": Samsun, Burdur, Bartın (+Van, Adıyaman) — yeşil/mor/sarı soruldu; bilgiler 19 Mayıs 1919, Sagalassos, Amasra
 - Not: Bayburt ilçe sayısı (2/3) ve Türkiye toplamı (922/973) kaynaklarda farklı; Bayburt kullanılmadı, 5. sıra eşit (Balıkesir/Erzurum 20) olduğu için liste 4'le sınırlandı. Spil Dağı ilan yılı doğrulanamadı.
+- Not: Süreler 49/56/66 sn (Gemini Charon/Puck/Puck); havuza teslim, plan 22-24.01 13:00 (onay bekliyor). HF_13 hedefin üstünde (92 kelime, Puck yavaş); hafıza videolarında ~80 kelime hedefle.

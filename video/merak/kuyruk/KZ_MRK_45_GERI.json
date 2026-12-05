@@ -1,0 +1,207 @@
+{
+ "kod": "KZ_MRK_45_GERI",
+ "no": "MERAK #45",
+ "tema": "acik",
+ "ses": "charon",
+ "ses_modu": "enerji",
+ "soru": {
+  "ust": "MERAK LAB",
+  "t": "GÜNEŞ PANELİ<br><i>KENDİNİ KAÇ YILDA ÖDER?</i>"
+ },
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "geri",
+   "p": {
+    "mod": "soru"
+   },
+   "metin": "Bir güneş paneli, üretilirken harcanan enerjiyi kaç yılda geri öder? On yıl mı, beş mi? Tahminini aklında tut.",
+   "ekran": []
+  },
+  {
+   "id": "s02",
+   "sahne": "geri",
+   "p": {
+    "mod": "uretim",
+    "kart": 57
+   },
+   "metin": "Panel yapılırken enerji harcanır: silisyum arıtılır, hücreler, cam ve alüminyum çerçeve üretilir.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "🏭 üretim enerjisi",
+     "k": "enerji"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "sahne": "geri",
+   "p": {
+    "mod": "borc",
+    "kart": 57
+   },
+   "metin": "Bu enerjiyi bir borç gibi düşün. Panel güneşe kurulduğu gün borcunu ödemeye başlar; her güneşli gün borç biraz azalır.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "enerji borcu 🔴",
+     "k": "borç"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "sahne": "geri",
+   "p": {
+    "mod": "kuzey",
+    "kart": 57
+   },
+   "metin": "Fraunhofer Enstitüsü'nün raporuna göre, Avrupa'da üretilip Kuzey Avrupa'ya kurulan sistemde bu borç yaklaşık bir virgül bir yılda kapanır.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "KUZEY AVRUPA",
+     "say": 1.1,
+     "dec": 1,
+     "on": "≈ ",
+     "ek": "yıl",
+     "k": "bir"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "sahne": "geri",
+   "p": {
+    "mod": "guney",
+    "kart": 57
+   },
+   "metin": "Güneşi bol güneyde daha da hızlı: sıfır virgül dokuz yıl, yani yaklaşık on bir ay.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "GÜNEY",
+     "say": 0.9,
+     "dec": 1,
+     "on": "≈ ",
+     "ek": "yıl",
+     "k": "sıfır"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ 11 ay",
+     "k": "on"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "sahne": "geri",
+   "p": {
+    "mod": "kiyas",
+    "kart": 57
+   },
+   "metin": "Kabaca şöyle düşün: bu yaz kurulan panel, seneye yaz gelmeden borcunu bitirir.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "bu yaz kur → seneye yaz borç biter ☀️",
+     "k": "seneye"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "sahne": "geri",
+   "p": {
+    "mod": "omur",
+    "kart": 57
+   },
+   "metin": "Rapor yirmi yıllık ömür varsayıyor. İlk yıl borç, kalan on dokuz yıl net kazanç.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "ÖMÜR",
+     "say": 20,
+     "dec": 0,
+     "on": "",
+     "ek": "yıl",
+     "k": "yirmi"
+    },
+    {
+     "tip": "etiket",
+     "y": "1 yıl borç · 19 yıl kâr",
+     "k": "İlk"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "sahne": "geri",
+   "p": {
+    "mod": "kat",
+    "kart": 57
+   },
+   "metin": "Sonuç: panel ömrü boyunca, harcanan enerjinin yaklaşık yirmi katını üretir. Bir verip yirmi almak gibi.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "1 <em>→</em> 20",
+     "k": "harcanan"
+    },
+    {
+     "tip": "sayi",
+     "ust": "GERİ DÖNÜŞ",
+     "say": 20,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": "kat",
+     "k": "yirmi"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "sahne": "geri",
+   "p": {
+    "mod": "son",
+    "kart": 57
+   },
+   "metin": "Cevap: yaklaşık bir yıl. Gerisi kazanç. Senin tahminin neydi? Yorumlara yaz.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "≈ 1 yıl ✅",
+     "k": "Cevap:"
+    },
+    {
+     "tip": "etiket",
+     "y": "Yorumlara yaz 👇",
+     "k": "Yorumlara"
+    }
+   ]
+  }
+ ],
+ "yayin": {
+  "baslik": "Güneş paneli kendi enerjisini kaç yılda geri öder? ☀️ #shorts",
+  "aciklama": "Bir güneş paneli üretilirken enerji harcanır (silisyum, hücre, cam, alüminyum çerçeve). Panelin bu enerjiyi elektrik üreterek geri ödeme süresine 'enerji geri ödeme süresi' denir. Fraunhofer ISE Photovoltaics Report (1 Aralık 2026): Avrupa'da üretilip Kuzey Avrupa'da kurulan FV sistemler üretim enerjisini yaklaşık 1,1 yılda, güneyde kurulanlar 0,9 yılda geri öder (teknolojiye ve şebeke verimine göre değişir). 20 yıllık ömür varsayımıyla bu tür bir sistem, kendisi için harcanan enerjinin yirmi katını üretebilir.\n\nSenin tahminin neydi? Yorumlara yaz 👇\n\nAnimasyon şematiktir; süre konum, teknoloji ve kuruluma göre değişir. Bu bir yatırım tavsiyesi değildir; konu enerji, para değil. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynak: Fraunhofer ISE, Photovoltaics Report (güncelleme 1 Aralık 2026), Executive Summary – Energy Payback Time.\n\n#kozmoslab #güneşenerjisi #güneşpaneli #enerji #yenilenebilirenerji #mühendislik #bilim #merak #shorts",
+  "etiketler": [
+   "güneş paneli",
+   "güneş enerjisi",
+   "enerji geri ödeme süresi",
+   "fotovoltaik",
+   "yenilenebilir enerji",
+   "enerji",
+   "mühendislik",
+   "merak lab",
+   "kozmos lab",
+   "shorts"
+  ]
+ },
+ "kaynaklar": [
+  "Fraunhofer ISE, Photovoltaics Report (updated 1 December 2026), Executive Summary: 'PV systems manufactured in Europe and installed in Northern Europe require approximately 1.1 years to pay back the energy input, while PV systems installed in the South require 0.9 years to pay back the energy input, depending on the technology installed and the grid efficiency'; 'Assuming a 20-year lifetime, this type of system can produce twenty times the energy invested in it'; 'A PV system located in Sicily using wafer-based silicon modules has an Energy Payback Time of about one year'",
+  "Fraunhofer ISE basın bülteni 27.07.2021: EPBT 'the period required by the PV system to produce the same amount of electricity' (üretim için harcanan enerji kadar elektrik üretme süresi)",
+  "Hesap: 0,9 yıl × 12 = 10,8 ≈ 11 ay; 1,1 yıl × 12 ≈ 13 ay; 20 yıl − 1 yıl ≈ 19 yıl net"
+ ]
+}

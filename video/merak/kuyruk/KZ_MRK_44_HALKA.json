@@ -1,0 +1,213 @@
+{
+ "kod": "KZ_MRK_44_HALKA",
+ "no": "MERAK #44",
+ "tema": "acik",
+ "ses": "charon",
+ "ses_modu": "uzay",
+ "soru": {
+  "ust": "MERAK LAB",
+  "t": "SATÜRN'ÜN HALKASI<br><i>KAÇ METRE KALIN?</i>"
+ },
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "halkalar",
+   "p": {
+    "mod": "soru"
+   },
+   "metin": "Satürn'ün dev halkaları kaç metre kalınlığında? Kilometrelerce mi? Tahminini aklında tut, cevap seni şaşırtacak.",
+   "ekran": []
+  },
+  {
+   "id": "s02",
+   "sahne": "halkalar",
+   "p": {
+    "mod": "cap",
+    "kart": 57
+   },
+   "metin": "Önce gezegenin kendisi: Satürn'ün çapı yüz yirmi bin beş yüz kilometre. Yani yan yana dizilmiş dokuz Dünya kadar.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "SATÜRN'ÜN ÇAPI",
+     "say": 120500,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": "km",
+     "k": "yüz"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ 9 Dünya yan yana 🌍",
+     "k": "dokuz"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "sahne": "halkalar",
+   "p": {
+    "mod": "uzan",
+    "kart": 57
+   },
+   "metin": "Halka sistemi ise çok daha geniş: gezegenden iki yüz seksen iki bin kilometreye kadar uzanır.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "HALKALARIN UZANIMI",
+     "say": 282000,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": "km",
+     "k": "iki"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "sahne": "halkalar",
+   "p": {
+    "mod": "ay",
+    "kart": 57
+   },
+   "metin": "Bu, Dünya ile Ay arasındaki yolun neredeyse dörtte üçü demek. Gerçekten devasa.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "≈ Dünya–Ay yolunun ¾'ü 🌙",
+     "k": "dörtte"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "sahne": "halkalar",
+   "p": {
+    "mod": "parca",
+    "kart": 57
+   },
+   "metin": "Halkalar katı bir disk değil: milyarlarca buz ve kaya parçası. Çoğu toz tanesinden ev büyüklüğüne kadar, hepsi Satürn'ün çevresinde döner.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "toz tanesi → ev boyu 🏠",
+     "k": "toz"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "sahne": "halkalar",
+   "p": {
+    "mod": "kalin",
+    "kart": 57
+   },
+   "metin": "Peki kalınlıkları? Ana halkalarda genellikle yalnızca on metre kadar. Üç katlı bir bina boyu.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "KALINLIK",
+     "say": 10,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": "m",
+     "k": "on"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ 3 katlı bina 🏢",
+     "k": "Üç"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "sahne": "halkalar",
+   "p": {
+    "mod": "oran",
+    "kart": 57
+   },
+   "metin": "Uzanımı kalınlığına bölelim: iki yüz seksen iki bin kilometre bölü on metre, yaklaşık yirmi sekiz milyon.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "282.000 km <em>÷</em> 10 m",
+     "k": "iki"
+    },
+    {
+     "tip": "sayi",
+     "ust": "ORAN",
+     "say": 28,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": "milyon kat",
+     "k": "yirmi"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "sahne": "halkalar",
+   "p": {
+    "mod": "kagit",
+    "kart": 57
+   },
+   "metin": "Bir yazıcı kâğıdı bu oranda olsaydı, yaklaşık üç kilometre genişliğinde olurdu.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "0,1 mm <em>×</em> 28 milyon",
+     "k": "yazıcı"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ 3 km genişlik 📄",
+     "k": "üç"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "sahne": "halkalar",
+   "p": {
+    "mod": "son",
+    "kart": 57
+   },
+   "metin": "Cevap: yaklaşık on metre. Oranına göre kâğıttan bile ince. Senin tahminin neydi? Yorumlara yaz.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "≈ 10 m · kâğıttan ince ✅",
+     "k": "Cevap:"
+    },
+    {
+     "tip": "etiket",
+     "y": "Yorumlara yaz 👇",
+     "k": "Yorumlara"
+    }
+   ]
+  }
+ ],
+ "yayin": {
+  "baslik": "Satürn'ün halkaları kaç metre kalın? 🪐 #shorts",
+  "aciklama": "Satürn'ün çapı yaklaşık 120.500 km, Dünya'nın 9 katı. Halka sistemi gezegenden 282.000 km'ye kadar uzanır; bu, Dünya–Ay mesafesinin (384.400 km) yaklaşık dörtte üçü. Halkalar milyarlarca buz ve kaya parçasından oluşur; parçaların çoğu toz tanesinden ev büyüklüğüne kadardır. Ana halkaların dikey kalınlığı ise genellikle yalnızca yaklaşık 10 metredir. 282.000 km ÷ 10 m ≈ 28 milyon: aynı orandaki bir yazıcı kâğıdı (≈ 0,1 mm) yaklaşık 3 km genişliğinde olurdu.\n\nSenin tahminin neydi? Yorumlara yaz 👇\n\nAnimasyon şematiktir; ölçekler anlatım içindir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: NASA Science – Saturn: Facts; NASA Science – Moon: Facts (Dünya–Ay ortalama uzaklığı); 80 g/m² fotokopi kâğıdı üretici veri sayfası (kalınlık 108 µm).\n\n#kozmoslab #satürn #uzay #gezegen #astronomi #nasa #bilim #merak #shorts",
+  "etiketler": [
+   "satürn",
+   "satürn halkaları",
+   "uzay",
+   "gezegen",
+   "astronomi",
+   "nasa",
+   "bilim",
+   "merak lab",
+   "kozmos lab",
+   "shorts"
+  ]
+ },
+ "kaynaklar": [
+  "NASA Science, Saturn: Facts (science.nasa.gov/saturn/facts, güncelleme 15.10.2026): 'Saturn's ring system extends up to 175,000 miles (282,000 kilometers) from the planet, yet the vertical height is typically about 30 feet (10 meters) in the main rings'; 'They are made of billions of small chunks of ice and rock'; 'The ring particles mostly range from tiny, dust-sized icy grains to chunks as big as a house'; 'With an equatorial diameter of about 74,897 miles (120,500 kilometers), Saturn is 9 times wider than Earth'",
+  "NASA Science, Moon facts: Dünya–Ay ortalama uzaklığı 384.400 km (#03/#31 ile aynı); 282.000 ÷ 384.400 ≈ 0,73 ≈ dörtte üç",
+  "Antalis/Paper.co.uk, Explorer 80 g/m² iPerformance veri sayfası: kalınlık 108 µm (≈ 0,1 mm)",
+  "Hesap: 282.000 km ÷ 10 m = 282.000.000 m ÷ 10 m = 28,2 milyon; 0,108 mm × 28,2 milyon ≈ 3.046 m ≈ 3 km; 10 m ≈ 3 katlı bina (kat ≈ 3 m, #32 ile aynı)"
+ ]
+}

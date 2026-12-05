@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-05T18:43+03:00",
+ "olusturma": "2026-12-05T19:03+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -952,12 +952,12 @@
    "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 1,
    "erken": 2,
-   "medyan_48sa": 7,
+   "medyan_48sa": 8,
    "tutma_orani": 0,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "Gece yarısı son dolmuş… Haydar'ı kim öldürdü? #shorts",
-    "i48": 7
+    "i48": 8
    }
   },
   {
@@ -1094,7 +1094,7 @@
    "karar": "DENE",
    "neden": "0 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 0,
-   "erken": 1,
+   "erken": 2,
    "medyan_48sa": null,
    "tutma_orani": null,
    "izlenme_yuzde": null,
@@ -1102,15 +1102,15 @@
   }
  ],
  "esikler": {
-  "Nasıl Yapıldı": 247,
   "Kozmos Lab": 95,
-  "Kozmos Lab TR": 216,
-  "Estudio Antiguo": 136,
   "LVL MAX": 3315,
-  "Yolu Seç !": 262,
+  "Ömür Dediğin": 50,
   "Antik Stüdyo": 637,
-  "Ancient Studio": 219,
-  "Ömür Dediğin": 50
+  "Yolu Seç !": 262,
+  "Nasıl Yapıldı": 247,
+  "Estudio Antiguo": 136,
+  "Kozmos Lab TR": 216,
+  "Ancient Studio": 219
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1388,7 +1388,7 @@
    "uzun_vid": "sMHq7klzw2Q",
    "uzun_baslik": "7 famous paintings and the details almost everyone misses",
    "uzun_durum": "Yayında",
-   "uzun_izlenme": 9,
+   "uzun_izlenme": 10,
    "baglanacak_shortlar": [
     {
      "vid": "Lcvm_LATwkc",
@@ -1649,7 +1649,7 @@
     {
      "vid": "bsK8ALbOA8g",
      "baslik": "Mona Lisa'nın kaşları neden yok? 🖼️ #shorts",
-     "izlenme": 2826,
+     "izlenme": 2830,
      "durum": "Yayında"
     },
     {
@@ -1759,7 +1759,7 @@
     {
      "vid": "j2lpy8oWgVw",
      "baslik": "Güneş panelinde bozuk hücreyi drone nasıl bulur? 🔥 #shorts",
-     "izlenme": 190,
+     "izlenme": 193,
      "durum": "Yayında"
     },
     {
@@ -1796,28 +1796,6 @@
    "vid": "",
    "baslik": "Yüzlerine GLADYATÖR TERİ süren zengin kadınlar?! ⚔️🏺 (Antik Roma Kremi)",
    "neden": "2026-11-05 20:00 planlıydı, hâlâ yayında görünmüyor"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "LVL MAX",
-   "vid": "N-3PmjStB3A",
-   "baslik": "Siyah Hellcat Los Angeles Trafiğinde Ters Şeride Dalıp Kaza Yaptı! #shorts",
-   "neden": "'Gündem + Tarih' serisi durduruldu; bu slotu Tablo Serisi kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "LVL MAX",
-   "vid": "EDOw_wAmWqA",
-   "baslik": "175 km/s Hızla Polisten Kaçan Motosikletli Canlı Yayında Kaza Yaptı! #shorts",
-   "neden": "'Gündem + Tarih' serisi durduruldu; bu slotu Tablo Serisi kullanır"
-  },
-  {
-   "tur": "HAFTALIK_KOTA",
-   "kanal": "Ömür Dediğin",
-   "vid": "Jvl-GfKetmY",
-   "baslik": "Annesi o altınları neden gizlice verdi? 🥺",
-   "tarih": "2026-12-05",
-   "neden": "odak dönemi: Ömür Dediğin haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
   },
   {
    "tur": "HAFTALIK_KOTA",

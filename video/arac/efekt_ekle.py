@@ -55,7 +55,7 @@ for i, t in enumerate(secilen):
     f = os.path.join(TMP, f"w{i}.wav")
     rr = run("earshot", "sfx", "render", sid, "-o", f, "--dur", "0.7", "--apex", str(apex), "--seed", str(1000 + i))
     if rr.returncode == 0 and os.path.isfile(f):
-        olaylar.append({"t": round(max(0, t - apex), 3), "dosya": f, "seviye": 0.6, "ses": sid, "kaynak": "earshot (kodla üretildi, MIT)", "lisans": "kendi üretimimiz"})
+        olaylar.append({"t": round(max(0, t - apex), 3), "dosya": f, "seviye": 1.0, "ses": sid, "kaynak": "earshot (kodla üretildi, MIT)", "lisans": "kendi üretimimiz"})
 
 olaylar += ortam_olay
 
@@ -76,7 +76,7 @@ try:
             urllib.request.urlretrieve(x["url"], ham)
             f = os.path.join(TMP, "ov.wav")
             if run("ffmpeg", "-y", "-loglevel", "error", "-i", ham, "-t", "1.6", "-af", "afade=t=out:st=1.2:d=0.4", "-ar", "48000", "-ac", "2", f).returncode == 0:
-                olaylar.append({"t": 0.0, "dosya": f, "seviye": 0.6, "ses": x.get("title"), "kaynak": x.get("foreign_landing_url"),
+                olaylar.append({"t": 0.0, "dosya": f, "seviye": 1.0, "ses": x.get("title"), "kaynak": x.get("foreign_landing_url"),
                                 "lisans": "CC0 1.0 (Freesound, kaynak göstermek gerekmez)"})
                 lisans_kaydi = {"baslik": x.get("title"), "yapan": x.get("creator"), "lisans": x.get("license"),
                                 "lisans_url": x.get("license_url"), "sayfa": x.get("foreign_landing_url"), "openverse_id": x.get("id")}
@@ -90,7 +90,7 @@ except Exception as e:
 if not lisans_kaydi:   # yedek: earshot vuruşu
     f = os.path.join(TMP, "hit.wav")
     if run("earshot", "sfx", "render", "cut_hit/air", "-o", f).returncode == 0:
-        olaylar.append({"t": 0.0, "dosya": f, "seviye": 0.6, "ses": "cut_hit/air", "kaynak": "earshot", "lisans": "kendi üretimimiz"})
+        olaylar.append({"t": 0.0, "dosya": f, "seviye": 1.0, "ses": "cut_hit/air", "kaynak": "earshot", "lisans": "kendi üretimimiz"})
 
 # 4) karıştır: anlatım 1.0, efektler altında; sonunda limiter
 girdi, filtre, etiket = ["-i", VID], [], []

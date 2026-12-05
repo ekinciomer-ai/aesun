@@ -1,7 +1,7 @@
 """Konuya uygun ortam sesi (Openverse · yalnız Freesound + CC0) — efekt_ekle.py tarafından çağrılır.
 Kurgu dosyasındaki sahnelerin metni (ad, b1, b2, etiket, o aralıktaki kelimeler/altyazı) okunur; sözlükteki ilk eşleşen
 anahtar kelimeye göre ya sahne boyunca hafif bir ORTAM sesi (yağmur, kalabalık…) ya da sahne başında tek bir VURGU sesi
-(uçak geçişi, kasa…) seçilir. Ses düzeyleri anlatımın çok altındadır (ortam -25 LUFS, vurgu -19 LUFS; anlatım ~-14).
+(uçak geçişi, kasa…) seçilir. Ses düzeyleri anlatımın çok altındadır (ortam -22 LUFS, vurgu -16 LUFS; anlatım ~-14).
 Din/ibadet sesleri ve şiddet içeren sesler (silah vb.) bilerek sözlükte yok.
 """
 import json, os, re, subprocess, urllib.parse, urllib.request
@@ -48,7 +48,7 @@ SOZLUK = [
     (["kamera", "fotoğraf", "çekim"], "camera shutter", "vurgu"),
     (["zil", "teneffüs"], "bell ring", "vurgu"),
 ]
-DUZEY = {"ortam": -25, "vurgu": -19}
+DUZEY = {"ortam": -22, "vurgu": -16}
 
 
 def kucuk(s):

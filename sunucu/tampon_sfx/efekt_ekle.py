@@ -61,7 +61,9 @@ olaylar += ortam_olay
 
 # 3) Openverse: açılış vuruşu — yalnız Freesound + CC0
 lisans_kaydi = None
+acilis_dolu = any(o['t'] < 1.0 for o in ortam_olay)   # açılışta konuya uygun ses varsa genel vuruş yok
 try:
+    if acilis_dolu: raise StopIteration
     q = urllib.parse.urlencode({"q": "cinematic impact hit", "source": "freesound", "license": "cc0", "page_size": 20})
     req = urllib.request.Request("https://api.openverse.org/v1/audio/?" + q, headers={"User-Agent": "aesun-tampon/1.0"})
     js = json.load(urllib.request.urlopen(req, timeout=30))
@@ -81,6 +83,8 @@ try:
                 print(f"NOT: açılış sesi: {x.get('title')} (CC0, Freesound)"); break
         except Exception as e:
             print(f"NOT: Openverse indirme atlandı: {type(e).__name__}")
+except StopIteration:
+    lisans_kaydi = 'konu sesi'
 except Exception as e:
     print(f"NOT: Openverse erişilemedi: {type(e).__name__}")
 if not lisans_kaydi:   # yedek: earshot vuruşu

@@ -87,8 +87,8 @@ def openverse(sorgu, tur, tmp, onbellek):
     sonuc = None
     try:
         js = json.load(urllib.request.urlopen(req, timeout=30))
-        ust = 60000 if tur == "ortam" else 8000
-        alt = 4000 if tur == "ortam" else 300
+        ust = 600000 if tur == "ortam" else 60000   # ms; uzun kayıt kırpılır
+        alt = 4000 if tur == "ortam" else 500
         aday = [x for x in js.get("results", []) if x.get("license") == "cc0" and x.get("provider") == "freesound" and x.get("url")
                 and alt <= (x.get("duration") or 0) <= ust and (x.get("category") or "") != "music"]
         for x in aday[:4]:
@@ -100,6 +100,7 @@ def openverse(sorgu, tur, tmp, onbellek):
                 break
             except Exception:
                 continue
+        if not sonuc: print(f"NOT: Openverse '{sorgu}': uygun CC0 ses yok ({len(js.get('results', []))} sonuç)")
     except Exception as e:
         print(f"NOT: Openverse '{sorgu}' alınamadı ({type(e).__name__})")
     onbellek[sorgu] = sonuc
@@ -131,7 +132,8 @@ def olaylar(kurgu_yolu, tmp):
         uz = (e - b) if tur == "ortam" else min(2.5, e - b)
         f = os.path.join(tmp, f"ortam_{i}.wav")
         fade = min(0.8, uz / 4)
-        filtre = (f"loudnorm=I={DUZEY[tur]}:TP=-8:LRA=11,"
+        bas_sessiz = "silenceremove=start_periods=1:start_threshold=-40dB," if tur == "vurgu" else ""
+        filtre = (f"{bas_sessiz}loudnorm=I={DUZEY[tur]}:TP=-8:LRA=11,"
                   f"afade=t=in:d={fade:.2f},afade=t=out:st={max(0, uz - fade):.2f}:d={fade:.2f}")
         ok = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1" if tur == "ortam" else "0", "-i", ham,
                              "-t", f"{uz:.2f}", "-af", filtre, "-ar", "48000", "-ac", "2", f], capture_output=True).returncode == 0

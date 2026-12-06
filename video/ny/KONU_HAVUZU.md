@@ -144,3 +144,10 @@ Her parti: 3 konu kartı + 3 TTS metni + 3 önizleme isteği tek commit. Ömer �
 - [x] NY_HF_13_TEST · Görsel hafıza "5 saniyelik hafıza testi": Samsun, Burdur, Bartın (+Van, Adıyaman) — yeşil/mor/sarı soruldu; bilgiler 19 Mayıs 1919, Sagalassos, Amasra
 - Not: Bayburt ilçe sayısı (2/3) ve Türkiye toplamı (922/973) kaynaklarda farklı; Bayburt kullanılmadı, 5. sıra eşit (Balıkesir/Erzurum 20) olduğu için liste 4'le sınırlandı. Spil Dağı ilan yılı doğrulanamadı.
 - Not: Süreler 49/56/66 sn (Gemini Charon/Puck/Puck); havuza teslim, plan 22-24.01 13:00 (onay bekliyor). HF_13 hedefin üstünde (92 kelime, Puck yavaş); hafıza videolarında ~80 kelime hedefle.
+
+## Parti 23 — Karışık formatlar (2026-12-06)
+- [x] NY_BL_12_KITA · İki kıtada toprağı olan iller: Trakya'da tamamen Avrupa'da 3 il (Edirne, Kırklareli, Tekirdağ) → İstanbul → Çanakkale (Gelibolu, Eceabat, Gökçeada Avrupa'da) — kanca: "81 ilden sadece 2'si"
+- [x] NY_SQ_13_HAN · Bilgi şıklı soru "Bu han hangi ilde?": Sultanhanı (Aksaray, 1229), Koza Han (Bursa, ipek kozası), Rüstem Paşa Kervansarayı (Edirne, Mimar Sinan 1561, bugün otel) — kanca: "Tarihi bir han bugün otel". Kayseri'deki Sultan Han karışmasın diye Kayseri şıklara konmadı.
+- [x] NY_YM_13_BAHARAT · Hangi ilin lezzeti: İzmir köfte (İzmir), Mesir macunu (Manisa, 41 baharat, UNESCO 2012), Sinop mantısı (Sinop; tuzak Kayseri) — kanca: "41 baharat"
+- Not: Sinop mantısı tescil yılı (2020 / 2022 haberi) net değil, kullanılmadı. Mesir macununda ilk Commons araması alakasız fotoğraf getirdi ("Mesir" = Mısır); anahtar "macun" + "sec": 2 ile düzeltildi. Yeni hazır fotoğraflar: kayseri_yaglama, pideli_kofte (kullanılmadı).
+- Not: Süreler 52/61/61 sn (Gemini Charon/Puck/Puck); havuza teslim, plan 25-27.01 13:00 (onay bekliyor).

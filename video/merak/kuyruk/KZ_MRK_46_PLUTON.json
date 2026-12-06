@@ -1,0 +1,223 @@
+{
+ "kod": "KZ_MRK_46_PLUTON",
+ "no": "MERAK #46",
+ "tema": "acik",
+ "ses": "charon",
+ "ses_modu": "uzay",
+ "soru": {
+  "ust": "MERAK LAB",
+  "t": "PLÜTON KEŞFİNDEN BERİ<br><i>KAÇ TUR ATTI?</i>"
+ },
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "pluton",
+   "p": {
+    "mod": "soru"
+   },
+   "metin": "Plüton keşfedildiğinden beri Güneş'in çevresinde kaç tur attı? On mu, yüz mü? Tahminini aklında tut.",
+   "ekran": []
+  },
+  {
+   "id": "s02",
+   "sahne": "pluton",
+   "p": {
+    "mod": "kesif",
+    "kart": 57
+   },
+   "metin": "Plüton bin dokuz yüz otuzda keşfedildi. O gün yörüngesinde tam bu noktadaydı.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "KEŞİF YILI",
+     "on": "",
+     "ek": "",
+     "k": "bin",
+     "y": "1930"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "sahne": "pluton",
+   "p": {
+    "mod": "mesafe",
+    "kart": 57
+   },
+   "metin": "Güneş'ten ortalama beş virgül dokuz milyar kilometre uzakta. Dünya'dan otuz dokuz kat daha uzak.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "GÜNEŞ'TEN UZAKLIK",
+     "say": 5.9,
+     "dec": 1,
+     "on": "≈ ",
+     "ek": "milyar km",
+     "k": "beş"
+    },
+    {
+     "tip": "etiket",
+     "y": "Dünya'dan 39 kat uzak 🔭",
+     "k": "otuz"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "sahne": "pluton",
+   "p": {
+    "mod": "isik",
+    "kart": 57
+   },
+   "metin": "Bize sekiz dakikada gelen güneş ışığı, oraya ancak beş buçuk saatte varır.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "Dünya'ya ≈ 8 dk ☕",
+     "k": "sekiz"
+    },
+    {
+     "tip": "sayi",
+     "ust": "PLÜTON'A",
+     "say": 5.5,
+     "dec": 1,
+     "on": "≈ ",
+     "ek": "saat",
+     "k": "beş"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "sahne": "pluton",
+   "p": {
+    "mod": "yil",
+    "kart": 57
+   },
+   "metin": "Yol o kadar uzun ki, bir Plüton yılı tam iki yüz kırk sekiz Dünya yılı sürer.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "1 PLÜTON YILI",
+     "say": 248,
+     "dec": 0,
+     "on": "",
+     "ek": "yıl",
+     "k": "iki"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "sahne": "pluton",
+   "p": {
+    "mod": "hesap",
+    "kart": 57
+   },
+   "metin": "Keşiften bugüne doksan altı yıl geçti. Doksan altı bölü iki yüz kırk sekiz: yüzde otuz dokuz.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "2026 <em>−</em> 1930 = 96 yıl",
+     "k": "doksan"
+    },
+    {
+     "tip": "formul",
+     "y": "96 <em>÷</em> 248",
+     "k": "bölü"
+    },
+    {
+     "tip": "sayi",
+     "ust": "TURUN",
+     "say": 39,
+     "dec": 0,
+     "on": "% ",
+     "ek": "",
+     "k": "yüzde"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "sahne": "pluton",
+   "p": {
+    "mod": "pizza",
+    "kart": 57
+   },
+   "metin": "Yani on dilimlik bir pizzada, daha dört dilim bile yenmemiş gibi.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "🍕 10 dilimden ≈ 4",
+     "k": "dört"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "sahne": "pluton",
+   "p": {
+    "mod": "bitis",
+    "kart": 57
+   },
+   "metin": "İlk tam turunu yaklaşık iki bin yüz yetmiş sekizde bitirecek. Bugün doğan bir bebek o gün yüz elli iki yaşında olur.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "İLK TAM TUR",
+     "on": "≈ ",
+     "ek": "",
+     "k": "iki",
+     "y": "2178"
+    },
+    {
+     "tip": "etiket",
+     "y": "bugün doğan bebek → 152 yaşında 👶",
+     "k": "bebek"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "sahne": "pluton",
+   "p": {
+    "mod": "son",
+    "kart": 57
+   },
+   "metin": "Cevap: tek tur bile değil, sadece yüzde otuz dokuz. Senin tahminin neydi? Yorumlara yaz.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "0 tur · %39 ✅",
+     "k": "Cevap:"
+    },
+    {
+     "tip": "etiket",
+     "y": "Yorumlara yaz 👇",
+     "k": "Yorumlara"
+    }
+   ]
+  }
+ ],
+ "yayin": {
+  "baslik": "Plüton keşfedildiğinden beri Güneş'in çevresinde kaç tur attı? 🪐 #shorts",
+  "aciklama": "Plüton 1930'da keşfedildi. NASA'ya göre Güneş'ten ortalama 5,9 milyar km (39 AU) uzakta; güneş ışığı oraya 5,5 saatte ulaşır (Dünya'ya ≈ 8 dakika). Yörüngesi 248 yıl sürer. 1930'dan 2026'ya 96 yıl geçti: 96 ÷ 248 ≈ %39. Yani Plüton keşfinden beri bir turu bile tamamlamadı; ilk tam turunu yaklaşık 2178'de bitirecek (1930 + 248).\n\nSenin tahminin neydi? Yorumlara yaz 👇\n\nAnimasyon şematiktir; boyutlar ve uzaklıklar ölçekli değildir, yörünge eliptiktir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynak: NASA Science, Pluto Facts (science.nasa.gov/dwarf-planets/pluto/facts).\n\n#kozmoslab #plüton #uzay #güneşsistemi #astronomi #bilim #merak #shorts",
+  "etiketler": [
+   "plüton",
+   "pluto",
+   "güneş sistemi",
+   "cüce gezegen",
+   "uzay",
+   "astronomi",
+   "bilim",
+   "merak lab",
+   "kozmos lab",
+   "shorts"
+  ]
+ },
+ "kaynaklar": [
+  "NASA Science, Pluto Facts (science.nasa.gov/dwarf-planets/pluto/facts): 'Discovered in 1930'; 'on average, Pluto is 3.7 billion miles (5.9 billion kilometers) away from the Sun, or 39 AU'; 'it takes sunlight 5.5 hours to travel from the Sun to Pluto'; 'Pluto's 248-year-long, oval-shaped orbit'; Pluto 'about 39 times farther away than the Earth is from the Sun'",
+  "NASA: güneş ışığı Dünya'ya ≈ 8 dakikada ulaşır (1 AU ≈ 499 sn; #01 bölümünde kullanıldı)",
+  "Hesap: 2026 − 1930 = 96 yıl; 96 ÷ 248 = 0,387 ≈ %39 (yörünge süresinin oranı); 1930 + 248 = 2178 (yaklaşık); 2178 − 2026 = 152 yıl"
+ ]
+}

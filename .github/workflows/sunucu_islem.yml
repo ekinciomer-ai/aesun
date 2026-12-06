@@ -31,6 +31,7 @@ jobs:
           tar --exclude='sunucu/yt_kuyruk/*.mp4' --exclude='sunucu/tts_kuyruk/cikti/*.mp3' --exclude='sunucu/ses_kuyruk/cikti/*.mp3' -czf /tmp/paket.tgz sunucu izleme
           # değişiklik yapan her işlemden önce anlık yedek (salt okunur işlemler hariç); yedek alınamazsa işlem durur
           case "$ISLEM" in *_bak|*bak|durum*|envanter|*tani*|kapasite*|*_tur|veri_tani|yedek_kur|yedek_*) ON="";;
+            disk_temizle) ON="";;  # yalnız yeniden üretilebilen önbellek/imaj/günlük siler; disk doluyken ön yedek alınamaz
             yt_kur) ON="mkdir -p /opt/aesun/youtube/yedek && cp -a /opt/aesun/youtube/kanallar /opt/aesun/youtube/yedek/kanallar_$(date +%Y%m%d_%H%M%S) 2>/dev/null || true; echo 'NOT: youtube hizli yedek alindi';";;
             *) ON="if [ -x /opt/aesun/yedek/yedekle.sh ]; then timeout 900 /opt/aesun/yedek/yedekle.sh on_degisiklik && echo 'NOT: ön yedek alındı' || { echo 'NOT: HATA ön yedek alınamadı, işlem durduruldu'; exit 1; }; fi;";; esac
           echo "NOT: sırada bekleniyor (sunucu kilidi)"

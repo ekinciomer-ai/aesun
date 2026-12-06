@@ -1,0 +1,115 @@
+{
+ "kanal": "NY",
+ "seri": "Bilgi Şıklı Soru",
+ "dil": "tr",
+ "kod": "NY_SQ_13_HAN",
+ "baslik_bant": "BU HAN HANGİ İLDE?",
+ "tip": "quiz",
+ "abartma": 11,
+ "tema": "illustre",
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "OTEL",
+   "ust": "TARİHİ BİR HAN BUGÜN",
+   "alt": "HANGİ İLDE? CEVAP SONDA",
+   "alt_kelime": "otel"
+  },
+  {
+   "id": "s02",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "SULTANHANI HANGİ İLDE?",
+   "siklar": [
+    "Konya",
+    "Niğde",
+    "Aksaray",
+    "Nevşehir"
+   ],
+   "dogru": 2,
+   "bekle": 3,
+   "il": "Aksaray"
+  },
+  {
+   "id": "s03",
+   "sahne": "q_cevap",
+   "il": "Aksaray"
+  },
+  {
+   "id": "s04",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "KOZA HAN HANGİ İLDE?",
+   "siklar": [
+    "İstanbul",
+    "Bursa",
+    "Bilecik",
+    "Kütahya"
+   ],
+   "dogru": 1,
+   "bekle": 3,
+   "il": "Bursa"
+  },
+  {
+   "id": "s05",
+   "sahne": "q_cevap",
+   "il": "Bursa"
+  },
+  {
+   "id": "s06",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU KERVANSARAY HANGİ İLDE?",
+   "siklar": [
+    "Tekirdağ",
+    "Kırklareli",
+    "Edirne",
+    "Çanakkale"
+   ],
+   "dogru": 2,
+   "bekle": 3,
+   "il": "Edirne"
+  },
+  {
+   "id": "s07",
+   "sahne": "q_cevap",
+   "il": "Edirne"
+  },
+  {
+   "id": "s08",
+   "sahne": "kapanis",
+   "cta": "KAÇ DOĞRU YAPTIN?",
+   "cta_alt": "PUANINI YORUMA YAZ ↓"
+  }
+ ],
+ "kaynaklar": [
+  "T.C. Kültür ve Turizm Bakanlığı – Sultan Inn (Alaeddin Inn): \"Situated at 40 km to Aksaray, this inn the largest and most beautiful of the Selçuk inns. It was built in 1229 by Alaeddin Keykubat I\" https://www.ktb.gov.tr/EN-113799/sultan-inn-alaeddin-inn.html",
+  "Kültür Envanteri – Sultanhanı Kervansarayı (Aksaray): 1229, Anadolu Selçuklu döneminin en büyük kervansarayı https://kulturenvanteri.com/en/yer/sultanhani-kervansarayi/",
+  "TDV İslâm Ansiklopedisi – Koza Hanı: Bursa Çarşısı, II. Bayezid, 1490-1491; XIX. yüzyıla kadar İpek Hanı da denildi https://islamansiklopedisi.org.tr/koza-hani",
+  "Hürriyet Daily News (2012) – Koza Han 1491; \"In past years, silkworm cocoons were sold at the han\" https://www.hurriyetdailynews.com/bursas-ottoman-era-koza-han-maintaining-500-year-old-draw-17291",
+  "Wikipedia (Wikiwand) – Rüstem Pasha Caravanserai (Edirne): \"built by court architect Mimar Sinan in 1561\"; \"used today as a hotel\" https://www.wikiwand.com/en/R%C3%BCstem_Pasha_Caravanserai_(Edirne)",
+  "Not: Koza Han mimarının adı kaynaklarda farklı yazıldığı ve Sultanhanı ölçüleri tek kaynakta geçtiği için kullanılmadı. Kayseri'deki Sultan Han karışmasın diye Kayseri şıklara konmadı.",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Bu tarihi han bugün otel olarak kullanılıyor! Hangi ilde?",
+  "aciklama": "3 tarihi han, 3 soru: Selçukluların en büyük kervansarayı, bir zamanlar ipek kozası satılan bir han ve Mimar Sinan'ın yaptığı, bugün otel olan bir kervansaray. Hangileri hangi ilde? Cevaplar videoda.\n\n💬 Kaç doğru yaptın? Puanını yorumlara yaz.",
+  "etiketler": [
+   "bu han hangi ilde",
+   "sultanhanı",
+   "koza han",
+   "rüstem paşa kervansarayı",
+   "kervansaray",
+   "mimar sinan",
+   "tarih",
+   "quiz",
+   "shorts"
+  ],
+  "tiktok_metin": "Bu tarihi han bugün otel! 🏨 Hangi ilde biliyor musun? #tarih #türkiye #quiz",
+  "amac": "Bilgi şıklı soru serisi; tahmin + yorum etkileşimi",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

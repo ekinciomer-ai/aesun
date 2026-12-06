@@ -1,0 +1,116 @@
+{
+ "kanal": "NY",
+ "seri": "İllere Göre Yemekler",
+ "dil": "tr",
+ "kod": "NY_YM_13_BAHARAT",
+ "baslik_bant": "HANGİ İLİN LEZZETİ?",
+ "tip": "quiz",
+ "abartma": 11,
+ "tema": "illustre",
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "41 BAHARAT",
+   "ust": "3 LEZZETTEN BİRİNDE",
+   "alt": "HANGİ İLİN? CEVAP SONDA",
+   "alt_kelime": "baharat"
+  },
+  {
+   "id": "s02",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU KÖFTE HANGİ İLİN?",
+   "siklar": [
+    "Muğla",
+    "İzmir",
+    "Aydın",
+    "Denizli"
+   ],
+   "dogru": 1,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/izmir_kofte.jpg"
+  },
+  {
+   "id": "s03",
+   "sahne": "q_cevap",
+   "il": "İzmir"
+  },
+  {
+   "id": "s04",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU MACUN HANGİ İLİN?",
+   "siklar": [
+    "Manisa",
+    "Konya",
+    "Bursa",
+    "Kütahya"
+   ],
+   "dogru": 0,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/mesir_macunu.jpg"
+  },
+  {
+   "id": "s05",
+   "sahne": "q_cevap",
+   "il": "Manisa"
+  },
+  {
+   "id": "s06",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU MANTI HANGİ İLİN?",
+   "siklar": [
+    "Kayseri",
+    "Sinop",
+    "Kastamonu",
+    "Samsun"
+   ],
+   "dogru": 1,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/sinop_mantisi.jpg"
+  },
+  {
+   "id": "s07",
+   "sahne": "q_cevap",
+   "il": "Sinop"
+  },
+  {
+   "id": "s08",
+   "sahne": "kapanis",
+   "cta": "KAÇ DOĞRU YAPTIN?",
+   "cta_alt": "PUANINI YORUMA YAZ ↓"
+  }
+ ],
+ "kaynaklar": [
+  "Yemek.com – Lokanta usulü İzmir köfte (patates, biber, domates soslu fırın köftesi) https://yemek.com/tarif/izmir-kofte/",
+  "Yeni Asır (15.03.2026) – İzmir köfte tarifi https://www.yeniasir.com.tr/yasam/2026/03/15/izmir-kofte-tarifi-izmir-kofte-nasil-yapilir-izmir-kofte-malzemeleri-tarifi",
+  "UNESCO – Mesir Macunu festival (Manisa), Temsili Liste 2012 (7.COM 11.32): \"prepared ... from 41 fresh spices and herbs\" https://ich.unesco.org/en/RL/mesir-macunu-festival-00642",
+  "T.C. Kültür ve Turizm Bakanlığı YAKEGM – Mesir Macunu Festivali: \"a mixture of 41 different herbs and spices\"; 2012'de UNESCO listesine kaydedildi https://yakegm.ktb.gov.tr/TR-345118/mesir-macunu-festival.html",
+  "TRT Haber (05.01.2022) – Sinop'un mantısı coğrafi işaretle tescillendi: \"yarısı cevizli, diğer yarısı sarımsaklı yoğurtla aynı tabakta servis edilen\" https://www.trthaber.com/haber/guncel/sinopun-mantisi-cografi-isaretle-tescillendi-641932.html",
+  "Küre Ansiklopedi – Sinop mantısı (yarısına sarımsaklı yoğurt, yarısına dövülmüş ceviz) https://kureansiklopedi.com/detay/sinop-mantisi-0ef15",
+  "Not: Sinop mantısı tescil yılı (2020 / 2022 haberi) kaynaklarda net olmadığı için kullanılmadı. İzmir köftesinin tescil durumu doğrulanamadığı için tescil bilgisi verilmedi. Mesir macununa dair sağlık iddiaları kullanılmadı.",
+  "Fotoğraflar: Wikimedia Commons serbest lisanslı (lisans/yazar açıklamaya otomatik eklenir)",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Bu mantı Kayseri'nin değil! Hangi ilin biliyor musun?",
+  "aciklama": "3 fotoğraf, 3 soru: Bu lezzetler hangi ilin? Biri patatesli bir fırın köftesi, biri 41 baharatla yapılan bir macun, sonuncusu da yarısı cevizli yarısı yoğurtlu bir mantı. Cevaplar videoda.\n\n💬 Kaç doğru yaptın? Puanını yorumlara yaz.",
+  "etiketler": [
+   "bu yemek hangi ilin",
+   "sinop mantısı",
+   "mesir macunu",
+   "izmir köfte",
+   "yöresel yemekler",
+   "coğrafi işaret",
+   "quiz",
+   "shorts"
+  ],
+  "tiktok_metin": "Bu mantı Kayseri'nin değil! 🥟 Hangi ilin biliyor musun? #yemek #türkiye #quiz",
+  "amac": "İllere göre yemekler serisi; fotoğraflı tahmin + yorum etkileşimi",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-06T09:14+03:00",
+ "olusturma": "2026-12-06T09:25+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -968,12 +968,12 @@
    "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 2,
    "erken": 1,
-   "medyan_48sa": 32,
+   "medyan_48sa": 33,
    "tutma_orani": 0,
    "izlenme_yuzde": 9,
    "en_iyi": {
     "baslik": "Rafta unutulan telefonda 20 yıllık bir sır vardı #shorts",
-    "i48": 56
+    "i48": 57
    },
    "kaydirmadan_izleme_yuzde": 50
   },
@@ -1120,14 +1120,14 @@
  ],
  "esikler": {
   "Kozmos Lab TR": 216,
-  "Antik Stüdyo": 637,
-  "Ancient Studio": 219,
   "Estudio Antiguo": 136,
-  "Ömür Dediğin": 50,
-  "LVL MAX": 3315,
+  "Antik Stüdyo": 637,
   "Kozmos Lab": 95,
+  "Ömür Dediğin": 50,
+  "Ancient Studio": 219,
   "Yolu Seç !": 262,
-  "Nasıl Yapıldı": 247
+  "Nasıl Yapıldı": 247,
+  "LVL MAX": 3315
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1309,7 +1309,7 @@
    },
    "12:00": {
     "n": 1,
-    "medyan": 56
+    "medyan": 57
    },
    "13:00": {
     "n": 15,

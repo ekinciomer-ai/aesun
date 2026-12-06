@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-06T18:41+03:00",
+ "olusturma": "2026-12-06T19:01+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -871,10 +871,10 @@
    "kanal": "LVL MAX",
    "seri": "Tablo Serisi",
    "karar": "DENE",
-   "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
-   "olculen": 1,
-   "erken": 2,
-   "medyan_48sa": 12,
+   "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
+   "olculen": 2,
+   "erken": 1,
+   "medyan_48sa": 6,
    "tutma_orani": 0,
    "izlenme_yuzde": 90,
    "en_iyi": {
@@ -1124,26 +1124,26 @@
    "karar": "DENE",
    "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 1,
-   "erken": 1,
-   "medyan_48sa": 566,
+   "erken": 2,
+   "medyan_48sa": 565,
    "tutma_orani": 100,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "Bayram sabahı kime ateş etti? 😱",
-    "i48": 566
+    "i48": 565
    }
   }
  ],
  "esikler": {
   "Estudio Antiguo": 136,
-  "Ancient Studio": 219,
-  "Yolu Seç !": 262,
   "Ömür Dediğin": 66,
-  "Kozmos Lab": 95,
-  "LVL MAX": 3315,
+  "Kozmos Lab TR": 216,
   "Nasıl Yapıldı": 247,
+  "LVL MAX": 3315,
+  "Yolu Seç !": 262,
+  "Ancient Studio": 219,
   "Antik Stüdyo": 637,
-  "Kozmos Lab TR": 216
+  "Kozmos Lab": 95
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1319,7 +1319,7 @@
    },
    "22:00": {
     "n": 1,
-    "medyan": 566
+    "medyan": 565
    }
   },
   "Yolu Seç !": {
@@ -1375,6 +1375,10 @@
     "n": 3,
     "medyan": 3
    },
+   "02:00": {
+    "n": 1,
+    "medyan": 0
+   },
    "06:00": {
     "n": 4,
     "medyan": 8
@@ -1429,7 +1433,7 @@
    "uzun_vid": "sMHq7klzw2Q",
    "uzun_baslik": "7 famous paintings and the details almost everyone misses",
    "uzun_durum": "Yayında",
-   "uzun_izlenme": 10,
+   "uzun_izlenme": 11,
    "baglanacak_shortlar": [
     {
      "vid": "Lcvm_LATwkc",
@@ -1502,7 +1506,7 @@
     {
      "vid": "LYZZ8R-Qo8A",
      "baslik": "How Did Mehmed II Lock the Bosphorus in Just 139 Days? 🏰 (1452) #shorts",
-     "izlenme": 252,
+     "izlenme": 254,
      "durum": "Yayında"
     },
     {
@@ -1678,7 +1682,7 @@
     {
      "vid": "wjPmU9N2eAQ",
      "baslik": "Çığlık'taki adam aslında çığlık atmıyor 😱 #shorts",
-     "izlenme": 3024,
+     "izlenme": 3025,
      "durum": "Yayında"
     },
     {
@@ -1823,7 +1827,7 @@
      "vid": "IKx9CImq_nw",
      "baslik": "Ceviz sandıktaki 2. satırda ne vardı? 😨",
      "izlenme": 0,
-     "durum": "Planlı"
+     "durum": "Yayında"
     }
    ],
    "etki": "YouTube Studio → Shorts → 'İlgili Video (Related Video)' alanından bu uzun videoya bağlayın"
@@ -1837,14 +1841,6 @@
    "vid": "",
    "baslik": "Yüzlerine GLADYATÖR TERİ süren zengin kadınlar?! ⚔️🏺 (Antik Roma Kremi)",
    "neden": "2026-11-05 20:00 planlıydı, hâlâ yayında görünmüyor"
-  },
-  {
-   "tur": "HAFTALIK_KOTA",
-   "kanal": "Ömür Dediğin",
-   "vid": "IKx9CImq_nw",
-   "baslik": "Ceviz sandıktaki 2. satırda ne vardı? 😨",
-   "tarih": "2026-12-06",
-   "neden": "odak dönemi: Ömür Dediğin haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
   }
  ],
  "bulgular": [
@@ -1911,7 +1907,7 @@
   "Yolu Seç !: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %37 (hedef ≥%70).",
   "Ömür Dediğin: tutan Short'lar ortalama %44 izleniyor, tutmayanlar %46 → izleyen bitiriyor; sorun dağıtımda (konu/başlık ilgisi), kanca değil.",
   "Ömür Dediğin: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %35 (hedef ≥%70).",
-  "Uzun videolar (16 yayında): medyan 11 izlenme → özel kapak (telefon doğrulaması) ve Shorts 'İlgili Video' köprüsü (14 eşleşme hazır) kritik.",
+  "Uzun videolar (15 yayında): medyan 12 izlenme → özel kapak (telefon doğrulaması) ve Shorts 'İlgili Video' köprüsü (14 eşleşme hazır) kritik.",
   "TAKViM UYARISI · Antik Stüdyo 19:00 Gündem+Tarih slotu şu günlerde boş: 2026-12-06, 2026-12-07, 2026-12-08."
  ],
  "en_iyi": [
@@ -1943,11 +1939,6 @@
  ],
  "en_zayif": [
   {
-   "kanal": "Estudio Antiguo",
-   "baslik": "¿Qué hace un líder turco en el Paseo de la Reforma? 🇲🇽 #shorts",
-   "i48": 0
-  },
-  {
    "kanal": "Kozmos Lab",
    "baslik": "What is a supermoon? 🌕 #shorts",
    "i48": 0
@@ -1965,6 +1956,11 @@
   {
    "kanal": "LVL MAX",
    "baslik": "112 km/s Hızla Araca Çarpan Motosikletli Böyle Yakalandı! | SkyFox",
+   "i48": 0
+  },
+  {
+   "kanal": "LVL MAX",
+   "baslik": "Dev Sel ve Çamur Dalgası Sınır Kapısını Saniyeler İçinde Yuttu! (Açı 1) #shorts",
    "i48": 0
   }
  ]

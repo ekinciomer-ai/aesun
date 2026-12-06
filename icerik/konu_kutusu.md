@@ -34,3 +34,7 @@ Yazım: `- [tarih verildi] konu · (varsa not)`
 - [05.12.2026] Dünya Türk Kahvesi Günü ↔ ilk kahvehane Tahtakale 1554 · AS_GT_KAHVE1554 · önerilen 06.12 13:00 (gündem, otomatik, 2D)
 - [05.12.2026] F1 sezon finali / Türkiye GP 2027 dönüşü ↔ İstanbul Park ilk yarış 21.08.2005 · AS_SP_ISTPARK2005 · önerilen 06.12 16:30 (gündem, otomatik, eskiz)
 - [05.12.2026] Çiftçiye 781 milyon TL destek ↔ Mithat Paşa Memleket Sandığı 1863 → Ziraat Bankası 1888 · AS_GT_SANDIK1863 · önerilen 06.12 19:30 (gündem, otomatik, 2D)
+- [06.12.2026] Bitcoin 50 bin doların altında ↔ Hollanda Lale Çılgınlığı 1637 · AS_GT_LALE1637 · önerilen 07.12 10:00 (gündem, otomatik, eskiz)
+- [06.12.2026] 2027 asgari ücret toplantısı (9 Aralık) ↔ ilk asgari ücret 1951, tek ücret 1974 · AS_GT_ASGARI1951 · önerilen 07.12 13:00 (gündem, otomatik, 2D)
+- [06.12.2026] EURO 2028 eleme kurası (Belfast) ↔ ilk EURO 1996 · AS_SP_EURO1996 · önerilen 07.12 16:30 (gündem, otomatik, eskiz)
+- [06.12.2026] Avrupa'nın en yoğun 10 havalimanından 3'ü Türkiye'de ↔ Yeşilköy Tayyare Mektebi 1912 · AS_GT_YESILKOY1912 · önerilen 07.12 19:30 (gündem, otomatik, 2D)

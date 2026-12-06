@@ -1,6 +1,6 @@
 {
- "son_mit_no": 42,
- "son_render_no": 43,
+ "son_mit_no": 45,
+ "son_render_no": 46,
  "not": "Yeni bölüm: mit_no=son_mit_no+1 (ekrandaki MİT #), render_no=son_render_no+1 (renderMit<N>, tl/mit<N>_tl.json), TTS kodu KK_MIT_<mit_no 2 hane> | 24.11.2026: MİT #15-17 için render_no 16-18 kullanıldı (iptal edilen eski #15/#16'nın render 16/17 numaraları sahnede hiç kullanılmamıştı); TTS kodları KK_MIT_15/16/17 (tamam/ içindeki eski KK_MIT_15.json üzerine yazıldı).",
  "bolumler": [
   {
@@ -367,6 +367,36 @@
    "sahne": "S[15].upd (04.12 yeni sahne buildS16: gündüz dağ yamacı karayolu, sağda dik kayalık yamaç; kopan kaya kendi şeridinde giden otomobile çarpar; çarpma siyah ekran)",
    "ses": "KK_MIT_42__V1..V7 (gemini-3.1-flash-tts-preview/charon; 2 anahtar, aynı model/ses)",
    "teslim": "2026-12-04 (islem_havuz_kk_gunluk_20261204)"
+  },
+  {
+   "kaynak": "Yargıtay 12. Ceza Dairesi, E. 2020/8663, K. 2023/1801 (T. 23.05.2023) — düzelterek onama (sollama sırasında aniden sola geçen bisikletli asli, sürücü tali kusurlu; taksirle öldürme, 1 yıl 8 ay hapis, ertelendi) — https://lexara.com.tr/karar/1801697",
+   "kod": "KK_MIT_43_BISIKLET",
+   "mit": "Bisikletli aniden yola çıktıysa sürücü hiç kusurlu olmaz",
+   "mit_no": 43,
+   "render_no": 44,
+   "sahne": "S[16].upd (05.12 yeni sahne buildS17: gece şehir içi iki yönlü cadde, sokak lambaları; otomobil önündeki aracı sollar, sağda 4 bisikletli; öndeki bisikletli aniden sola çapraz girer; çarpma siyah ekran) + makeBike",
+   "ses": "KK_MIT_43__V1..V7 (gemini-3.1-flash-tts-preview/charon; 05.12 _ve _B kota nedeniyle çıktısız, 06.12 _C işiyle okundu; 2 anahtar, aynı model/ses)",
+   "teslim": "2026-12-06 (islem_havuz_kk_gunluk_20261206)"
+  },
+  {
+   "kaynak": "Yargıtay 4. Hukuk Dairesi, E. 2024/6058, K. 2024/8349 (T. 30.09.2024) — düzelterek onama (taraflarca tutulan kaza tespit tutanağı geçerli, kolluk tutanağı gerekmiyordu; kasko şirketi 320.629,14 TL hasar bedelinden sorumlu; düzeltme yalnız ekspertiz ücretinin yargılama gideri sayılması) — https://lexara.com.tr/karar/130244",
+   "kod": "KK_MIT_44_TUTANAK",
+   "mit": "Kazayı polis tutmadıysa sigorta ödemez",
+   "mit_no": 44,
+   "render_no": 45,
+   "sahne": "S[0].upd7 (TEMSİLİ: gündüz ışıklı kavşak, kırmızıda bekleyen otomobile arkadan çarpma; kararda kazanın yeri/biçimi yok, iki araçlı maddi hasarlı kaza temsili; çarpma siyah ekran)",
+   "ses": "KK_MIT_44__V1..V7 (gemini-3.1-flash-tts-preview/charon; 05.12 _ve _B kota nedeniyle çıktısız, 06.12 _C işiyle okundu; 2 anahtar, aynı model/ses)",
+   "teslim": "2026-12-06 (islem_havuz_kk_gunluk_20261206)"
+  },
+  {
+   "kaynak": "Danıştay 8. Daire, E. 2018/3569, K. 2021/5267 (T. 11.11.2021) — onama (otobüs durağı önündeki okaliptüs dalı özensiz budama nedeniyle kırılıp yayanın üzerine düştü; büyükşehir belediyesinin hizmet kusuru; 371.494,82 TL maddi + 30.000 TL manevi tazminat) — https://lexara.com.tr/karar/18829824",
+   "kod": "KK_MIT_45_AGAC_DALI",
+   "mit": "Yoldaki ağacın dalı üstüne düştüyse kaderdir, kimse ödemez",
+   "mit_no": 45,
+   "render_no": 46,
+   "sahne": "S[4].upd9 (05.12 yeni: gündüz şehir caddesi, otobüs durağı önünde okaliptüs; budanmış dal kırılıp durakta bekleyen yayanın üzerine düşer; düşme anı siyah ekran)",
+   "ses": "KK_MIT_45__V1..V7 (gemini-3.1-flash-tts-preview/charon; 05.12 _ve _B kota nedeniyle çıktısız, 06.12 _C işiyle okundu; 2 anahtar, aynı model/ses)",
+   "teslim": "2026-12-06 (islem_havuz_kk_gunluk_20261206)"
   }
  ],
  "ertelenen": [
@@ -412,6 +442,26 @@
    "tts": "KK_MIT_16 (V1-V7, bekleyen_tts/)",
    "kaynak": "Danıştay 15. D E.2014/435 K.2017/70 (onama) https://lexara.com.tr/karar/18747925",
    "neden": "24.11.2026: Konu başka oturumda yeni formatla üretildi (KK3_KACMAK / KK3_BUZ, KONU_HAVUZU 'Yapıldı' 16-17); '1 konu = 1 video' kuralı gereği bu bölüm yapılmayacak."
+  }
+ ],
+ "bekleyen": [
+  {
+   "mit_no": 46,
+   "render_no": 47,
+   "kod": "KK_MIT_46_U_DONUSU",
+   "durum": "ses bekliyor (06.12 Gemini günlük kota doldu); sahne S[17] buildS18, bolumler_mit46_48.json, kart bekleyen_kart/"
+  },
+  {
+   "mit_no": 47,
+   "render_no": 48,
+   "kod": "KK_MIT_47_CEKICI",
+   "durum": "ses bekliyor; sahne S[18] buildS19, bolumler_mit46_48.json, kart bekleyen_kart/"
+  },
+  {
+   "mit_no": 48,
+   "render_no": 49,
+   "kod": "KK_MIT_48_KORKULUK",
+   "durum": "ses bekliyor; sahne S[19] buildS20, bolumler_mit46_48.json, kart bekleyen_kart/"
   }
  ]
 }

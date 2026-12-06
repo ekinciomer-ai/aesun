@@ -1,0 +1,200 @@
+[
+ {
+  "N": 47,
+  "kod": "KK_MIT_46",
+  "havuz": "KK_MIT_46_U_DONUSU",
+  "hookNo": "MİT #46",
+  "src": "Yargıtay",
+  "sahne": "S[17].upd (06.12 yeni sahne buildS18: şafak, sisli 3+3 otoyol, orta refüj boşluğu + U dönüşü yasak levhası; tır orta şeritten boşluğa döner, sol şeritteki otomobil tırın sol arka yanına çarpar; çarpma siyah ekran)",
+  "pollQ": "TIR ŞOFÖRÜNE NE OLDU?",
+  "opts": [
+   [
+    "A",
+    "Sadece trafik cezası yedi"
+   ],
+   [
+    "B",
+    "Para cezasıyla kurtuldu"
+   ],
+   [
+    "C",
+    "Hapis cezası, ertelenmedi"
+   ]
+  ],
+  "dogru": "Doğru şık: C",
+  "sonuc": "SONUÇ: 1 YIL 4 AY HAPİS, ERTELENMEDİ",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Dönüş levhayla yasaktı"
+   ],
+   [
+    "İkinci ipucu",
+    "Arkadan gelen trafiğe bakmadı"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Otomobil sürücüsü kusursuz"
+   ]
+  ],
+  "reasons": [
+   [
+    "tam kusurlu",
+    "Tır şoförü tam kusurlu"
+   ],
+   [
+    "bilinçli taksir",
+    "Bile bile yasak: bilinçli taksir"
+   ],
+   [
+    "üst mahkeme",
+    "Para cezası hapse çevrildi"
+   ]
+  ],
+  "hukumKey": "bir yıl dört ay",
+  "ders1": "Yasak dönüşte kaza olursa <b style=\"color:#ffb15c\">bilinçli taksir: ceza ağırlaşır.</b>",
+  "ders2": "⚠️ Çıkışı kaçırdıysan<br><b style=\"color:#34c759\">bir sonrakini bekle.</b>",
+  "black": "ÜÇ KİŞİ<br><span style=\"color:#ff453a\">YARALANDI</span>",
+  "sc": 17,
+  "upd": "upd",
+  "tiL": 6.4,
+  "impKey": "sol arka yanına",
+  "hookMain": "“YASAK YERDEN<br>U DÖNÜŞÜ<br><span style=\"color:#ffb15c;font-size:1.25em\">SADECE</span><br>TRAFİK CEZASIDIR”",
+  "camKaza": "{P=new THREE.Vector3(-8,15,sc.M.G-34);L=new THREE.Vector3(6,0,sc.M.G+2);f=50;}",
+  "camRest": "{P=new THREE.Vector3(-8,15,sc.M.G-34);L=new THREE.Vector3(6,0,sc.M.G+2);f=50;}",
+  "camKarar": "P=new THREE.Vector3(-4,14,sc.M.G-22);L=new THREE.Vector3(6,0,sc.M.G+3);f=55;",
+  "tagsK": "tg+=tag3(st.T,4.4,'U DÖNÜŞÜ YAPAN TIR','#ff453a');tg+=tag3(st.car,1.9,'OTOMOBİL','#ffd60a','#111')",
+  "tagsS": "tg+=tag3(st.sign,4.8,'U DÖNÜŞÜ YASAK','#ffd60a','#111')"
+ },
+ {
+  "N": 48,
+  "kod": "KK_MIT_47",
+  "havuz": "KK_MIT_47_CEKICI",
+  "hookNo": "MİT #47",
+  "src": "Yargıtay",
+  "sahne": "S[18].upd (06.12 yeni sahne buildS19: gündüz karayolu, kurtarıcı (makeFlatbed) kazalı kaskolu otomobili kasasında taşır, OTO SERVİS avlusuna girer; hasar anı dosyada yok → siyah ekran)",
+  "pollQ": "ŞANZIMANI KİM ÖDEDİ?",
+  "opts": [
+   [
+    "A",
+    "Kimse, hasar kazadandı"
+   ],
+   [
+    "B",
+    "Araç sahibi kendisi"
+   ],
+   [
+    "C",
+    "Kurtarıcı firması"
+   ]
+  ],
+  "dogru": "Doğru şık: C",
+  "sonuc": "SONUÇ: FİRMA 10.681 TL ÖDEYECEK",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Kasko parasını geri istedi"
+   ],
+   [
+    "İkinci ipucu",
+    "Firma: kazada bozulmuş olabilir"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Firma: önlem aldık"
+   ]
+  ],
+  "reasons": [
+   [
+    "sorumlu tuttu",
+    "Kurtarıcı firması sorumlu"
+   ],
+   [
+    "faiziyle",
+    "Kaskoya faiziyle ödenecek"
+   ],
+   [
+    "kötü niyet",
+    "Firmanın talebi reddedildi"
+   ]
+  ],
+  "hukumKey": "on bin altı yüz seksen bir lirayı",
+  "ders1": "Aracı taşıyan firma <b style=\"color:#ffb15c\">taşıdığı araçtan sorumludur.</b>",
+  "ders2": "⚠️ Teslim etmeden önce<br><b style=\"color:#34c759\">fotoğraf çek, tutanağa yazdır.</b>",
+  "black": "ŞANZIMAN DA<br><span style=\"color:#ff453a\">HASARLI ÇIKTI</span>",
+  "sc": 18,
+  "upd": "upd",
+  "tiL": 6.4,
+  "impKey": "kötü bir sürpriz",
+  "hookMain": "“ÇEKİCİDE<br>HASAR GÖRDÜYSE<br><span style=\"color:#ffb15c;font-size:1.25em\">KİMSE</span><br>ÖDEMEZ”",
+  "camKaza": "{const fz=Math.min(st.F.position.z,sc.M.zS+2),fx=st.F.position.x;P=new THREE.Vector3(fx+9,9,fz-15);L=new THREE.Vector3(fx-2,0,fz+10);f=50;}",
+  "camRest": "{const fz=Math.min(st.F.position.z,sc.M.zS+2),fx=st.F.position.x;P=new THREE.Vector3(fx+9,9,fz-15);L=new THREE.Vector3(fx-2,0,fz+10);f=50;}",
+  "camKarar": "P=new THREE.Vector3(6,10,sc.M.zS-12);L=new THREE.Vector3(-9,0,sc.M.zS+6);f=50;",
+  "tagsK": "tg+=tag3(st.F,3.7,'KURTARICI','#ffd60a','#111');tg+=tag3(st.car,1.9,'KASKOLU ARAÇ','#ff453a')",
+  "tagsS": "tg+=tag3(st.car,1.9,'ŞANZIMAN?','#ffd60a','#111')"
+ },
+ {
+  "N": 49,
+  "kod": "KK_MIT_48",
+  "havuz": "KK_MIT_48_KORKULUK",
+  "hookNo": "MİT #48",
+  "src": "Danıştay",
+  "stamp": "'DANIŞTAY<br>ONADI'",
+  "sahne": "S[19].upd (06.12 yeni sahne buildS20: şehir içi virajlı iniş, düz kısımda korkuluk var, virajda yok; dış kenarda beton istinat duvarı ve 15-20 m aşağıda inşaat alanı, tek viraj levhası; otomobil virajda yoldan çıkar; düşme siyah ekran, sonrası çukurda ters dönmüş araç)",
+  "pollQ": "MAHKEME NE DEDİ?",
+  "opts": [
+   [
+    "A",
+    "Suç tamamen sürücüde"
+   ],
+   [
+    "B",
+    "Belediye de kusurlu, ödedi"
+   ],
+   [
+    "C",
+    "Belediye tamamen kusurlu"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: %25 KUSUR · 216.858 TL + 75.000 TL",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Tek bir viraj levhası vardı"
+   ],
+   [
+    "İkinci ipucu",
+    "Aynı yerde çok kaza olmuştu"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Korkuluk yoktu"
+   ]
+  ],
+  "reasons": [
+   [
+    "tali kusurluydu",
+    "Belediye %25 tali kusurlu"
+   ],
+   [
+    "maddi",
+    "Maddi tazminat"
+   ]
+  ],
+  "hukumKey": "iki yüz on altı bin sekiz yüz elli sekiz lira",
+  "ders1": "Sürücü kusurlu olsa bile <b style=\"color:#ffb15c\">eksik levha ve korkuluk idareyi de sorumlu yapar.</b>",
+  "ders2": "⚠️ Tehlikeli virajı<br><b style=\"color:#34c759\">belediyeye bildir.</b>",
+  "black": "SÜRÜCÜ<br><span style=\"color:#ff453a\">AĞIR YARALANDI</span>",
+  "sc": 19,
+  "upd": "upd",
+  "tiL": 6.6,
+  "impKey": "yoldan çıkıyor",
+  "hookMain": "“YOLDAN<br>ÇIKTIYSAN<br>SUÇ<br><span style=\"color:#ffb15c;font-size:1.25em\">TAMAMEN</span><br>SENDE”",
+  "camKaza": "{const c=st.car.position;const cz=Math.min(c.z,1.2),cy=Math.max(c.y,-5.7);P=new THREE.Vector3(-9,cy+10,cz-24);L=new THREE.Vector3(1,cy-5,cz+12);f=50;}",
+  "camRest": "if(st.dt>.3){P=new THREE.Vector3(-5,-4,-13);L=new THREE.Vector3(-19,-17,6);f=55;}else{const c=st.car.position;const cz=Math.min(c.z,1.2),cy=Math.max(c.y,-5.7);P=new THREE.Vector3(-9,cy+10,cz-24);L=new THREE.Vector3(1,cy-5,cz+12);f=50;}",
+  "camKarar": "P=new THREE.Vector3(-5,-4,-13);L=new THREE.Vector3(-19,-17,6);f=55;",
+  "tagsK": "tg+=tag3(st.car,1.9,'OTOMOBİL','#ffd60a','#111');tg+=tag3(st.edge,1.4,'KORKULUK YOK','#ff453a')",
+  "tagsS": "tg+=tag3(st.sign,3.3,'TEK UYARI LEVHASI','#ffd60a','#111')"
+ }
+]

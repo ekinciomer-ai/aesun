@@ -22,6 +22,11 @@ export AESUN=<aesun klasörü>
 ```
 Playwright `/opt/npm-tools`, Chrome `/usr/bin/google-chrome` ortamda hazırdır.
 
+## Önce bekleyenler (06.12 eklendi)
+- `bekleyen_kart/` içinde kartı olan ama `sunucu/havuz/teslim/`'de olmayan bölüm varsa önce onu bitir: sahnesi ve `bolumler_*.json` hazırdır, eksik olan genelde sestir. Sesi yeni iş koduyla (`KK_MIT_NN_B`, `_C`…; aynı Gemini/Charon, model kilitli) gönder, çıktıları `KK_MIT_NN__V*.mp3` adına kopyala, sonra `gen_gunluk.py` → test kareleri → `bitir.sh`.
+- Aynı anda iki seslendirme push'u yapma: ikinci iş kuyruktaki ilk işi de yeniden okur, kotayı boşa harcar. Bir iş bitince (commit gelince) diğerini gönder.
+- Render'lar bu ortamda tek tek daha güvenli (aynı anda iki Chrome "Target crashed" verebiliyor; `bitir.sh` kaldığı kareden devam eder).
+
 ## Bir bölümün adımları
 1. **Konu:** `KONU_HAVUZU.md`'den yapılmamış, en ilgi çekici miti seç (aynı gün 3 farklı tür: ceza / tazminat / idare karışık olsun).
 2. **Karar:** Lexara `ictihat_ara` (`hukum: onama`) → `karar_oku` ile tam metni oku. Sonuç net değilse sıradaki adaya geç.

@@ -63,18 +63,28 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 46. Kazadan sonra ikame araç (kiralık araç) parası istenemez — KK_MIT_41 · teslim 04.12 (Yargıtay 17. HD E.2016/1883 K.2016/5963, onama: 35 gün/4.500 TL talepten makul 5 gün için 650 TL) https://lexara.com.tr/karar/3263334
 47. Dağdan düşen kaya aracına çarptıysa kaderdir, kimse ödemez — KK_MIT_42 · teslim 04.12 (Danıştay 15. D E.2014/530 K.2017/927, onama: idare %100, 77.722 TL) https://lexara.com.tr/karar/18748138
 
+48. Bisikletli aniden yola çıktıysa sürücü hiç kusurlu olmaz — KK_MIT_43 · teslim 06.12 (Yargıtay 12. CD E.2020/8663 K.2023/1801, düzelterek onama: bisikletli asli, sollayan sürücü tali kusurlu, 1 yıl 8 ay hapis ertelendi) https://lexara.com.tr/karar/1801697
+49. Kazayı polis tutmadıysa sigorta ödemez — KK_MIT_44 · teslim 06.12 (Yargıtay 4. HD E.2024/6058 K.2024/8349, düzelterek onama: anlaşmalı tutanak geçerli, kasko 320.629 TL) https://lexara.com.tr/karar/130244
+50. Yol ağacının dalı düşerse kimse ödemez — KK_MIT_45 · teslim 06.12 (Danıştay 8. D E.2018/3569 K.2021/5267, onama: özensiz budama, belediye 371.494 TL maddi + 30.000 TL manevi) https://lexara.com.tr/karar/18829824
+
+## Hazır, ses bekliyor (06.12 Gemini günlük kotası doldu; sahne + bolumler_mit46_48.json + bekleyen_kart hazır)
+- MİT #46 Yasak yerden U dönüşü sadece trafik cezasıdır — KK_MIT_46 (Yargıtay 12. CD E.2022/8686 K.2023/2162, düzelterek onama: bilinçli taksir, 1 yıl 4 ay hapis ertelenmedi) https://lexara.com.tr/karar/790395
+- MİT #47 Aracın çekicide hasar gördüyse kimse ödemez — KK_MIT_47 (Yargıtay 17. HD E.2011/9897 K.2012/3816, onama: kurtarıcı firması 10.681 TL) https://lexara.com.tr/karar/19962039
+- MİT #48 Yoldan çıktıysan suç tamamen sendedir — KK_MIT_48 (Danıştay 8. D E.2019/8888 K.2021/3929: idare %25, 216.858 TL + 75.000 TL manevi; bakıcı gideri kısmı bozuldu) https://lexara.com.tr/karar/18817043
+
 ## Bekleyen (öncelik sırası)
 6. Park halindeki araca çarpıp gitmek önemsizdir — park halindeki araca çarpıp kaçma, tazminat/ceza
 7. Ambulansa yol verirken kırmızıda geçen cezalandırılır — geçiş üstünlüğü olan araç, kusur
 8. Kış lastiği yoksa sadece para cezası yersin — yazlık lastikle karlı yolda kaza, kusur
-13. Kazayı polis tutmadıysa sigorta ödemez — anlaşmalı tutanak, sigorta ödemesi
 14. Aracı kazadan sonra kenara çekersen haksız duruma düşersin — maddi hasarlı kaza, aracı kaldırma yükümlülüğü
 15. Sollama yaparken hız sınırını aşmak serbesttir — sollama, hız, kusur
 23. Geri manevra yaparken çarpan her zaman tam kusurludur — geri manevra, kusur paylaşımı (28.11 eklendi)
 29. Okul servisinde kemer takılmazsa sorumluluk yalnız veliye aittir — servis aracı, çocuk yolcu, tazminat (30.11 eklendi)
-30. Aracını çekici çekerken hasar gördüyse kimse ödemez — çekici, yükleme, hasar, tazminat (01.12 eklendi)
 31. Yolda çalışan işçiye çarpan sürücü tek başına kusurludur — yol çalışması, işaretleme, kusur paylaşımı (01.12 eklendi)
-32. Bisikletli aniden yola çıktıysa sürücü hiç kusurlu olmaz — bisiklet, kusur paylaşımı, ceza (02.12 eklendi)
 35. Kasko ödediyse karşı taraftan başka hiçbir şey istenemez — kasko rücu, değer kaybı, tazminat (03.12 eklendi)
 36. Yeşil ışıkta ambulansa yol vermek zorunda değilsin — geçiş üstünlüğü, sirenli ambulans, kavşak, kusur (04.12 eklendi)
-37. Yol kenarındaki ağacın dalı aracına düşerse kimse ödemez — yol ağacı, budama, idarenin hizmet kusuru (04.12 eklendi)
+38. Kırmızı ışıkta sağa dönmek serbesttir — kırmızıda sağa dönüş, kavşak, kusur (06.12 eklendi)
+39. Kazada hava yastığı açılmadıysa üretici sorumlu olmaz — hava yastığı, ayıplı mal, tazminat (06.12 eklendi)
+40. Kaldırıma park eden araç kazada kusurlu sayılmaz — kaldırım işgali, yaya, kusur (06.12 eklendi)
+41. Trafik ışıkları sararken hızlanmak suç değildir — sarı ışık, kavşak, kusur, ceza (06.12 eklendi)
+42. Yağmurda kayan sürücü kusurlu sayılmaz — ıslak zemin, hız, kusur (06.12 eklendi)

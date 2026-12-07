@@ -1,0 +1,51 @@
+{
+ "kod": "KZ_MRK_48_GOKTASI",
+ "no": "MERAK #48",
+ "tema": "acik",
+ "ses": "charon",
+ "ses_modu": "uzay",
+ "soru": {"ust": "MERAK LAB", "t": "GÖKTEN HER GÜN<br><i>KAÇ TON TAŞ DÜŞÜYOR?</i>"},
+ "parcalar": [
+  {"id": "s01", "sahne": "goktasi", "p": {"mod": "soru"},
+   "metin": "Uzaydan Dünya'ya her gün ne kadar taş ve toz düşüyor? Bir avuç mu, bir kamyon dolusu mu? Tahminini aklında tut.",
+   "ekran": []},
+  {"id": "s02", "sahne": "goktasi", "p": {"mod": "ne", "kart": 57},
+   "metin": "Bunlar göktaşı: toz tanesinden küçük asteroitlere kadar uzay kayaları. Çoğu atmosferde yanar, biz onlara kayan yıldız deriz.",
+   "ekran": [{"tip": "etiket", "y": "kayan yıldız 🌠", "k": "kayan"}]},
+  {"id": "s03", "sahne": "goktasi", "p": {"mod": "gun", "kart": 57},
+   "metin": "NASA'ya göre Dünya'ya her gün yaklaşık kırk dört ton göktaşı malzemesi düşüyor. Bu, kırk dört bin tane bir litrelik su şişesi kadar.",
+   "ekran": [{"tip": "sayi", "ust": "HER GÜN", "say": 44, "dec": 0, "on": "≈ ", "ek": "ton", "k": "kırk"},
+             {"tip": "etiket", "y": "≈ 44.000 şişe 1 L su 💧", "k": "şişesi"}]},
+  {"id": "s04", "sahne": "goktasi", "p": {"mod": "saniye", "kart": 57},
+   "metin": "Bir günde seksen altı bin dört yüz saniye var. Yani her saniye yaklaşık yarım kilo; yarım litrelik bir su şişesi kadar.",
+   "ekran": [{"tip": "formul", "y": "44.000 kg <em>÷</em> 86.400 sn", "k": "seksen"},
+             {"tip": "sayi", "ust": "HER SANİYE", "say": 0.5, "dec": 1, "on": "≈ ", "ek": "kg", "k": "yarım"},
+             {"tip": "etiket", "y": "≈ 0,5 L su şişesi 🧴", "k": "şişesi"}]},
+  {"id": "s05", "sahne": "goktasi", "p": {"mod": "yil", "kart": 57},
+   "metin": "Bir yılda bu, kırk dört çarpı üç yüz altmış beş, yaklaşık on altı bin ton eder.",
+   "ekran": [{"tip": "formul", "y": "44 <em>×</em> 365", "k": "kırk"},
+             {"tip": "sayi", "ust": "HER YIL", "say": 16060, "dec": 0, "on": "≈ ", "ek": "ton", "k": "on"}]},
+  {"id": "s06", "sahne": "goktasi", "p": {"mod": "eyfel", "kart": 57},
+   "metin": "Eyfel Kulesi'nin demir iskeleti yedi bin üç yüz ton. Yani her yıl iki Eyfel Kulesi'nden fazlası gökten yağıyor.",
+   "ekran": [{"tip": "sayi", "ust": "EYFEL KULESİ İSKELETİ", "say": 7300, "dec": 0, "on": "", "ek": "ton", "k": "yedi"},
+             {"tip": "formul", "y": "16.060 <em>÷</em> 7.300 ≈ 2,2", "k": "iki"},
+             {"tip": "etiket", "y": "her yıl > 2 Eyfel Kulesi 🗼", "k": "gökten"}]},
+  {"id": "s07", "sahne": "goktasi", "p": {"mod": "neden", "kart": 57},
+   "metin": "Peki neden fark etmiyoruz? Çünkü çoğu kum tanesinden bile küçük ve bütün gezegene dağılıyor.",
+   "ekran": [{"tip": "etiket", "y": "çoğu kum tanesinden küçük 🔬", "k": "kum"}]},
+  {"id": "s08", "sahne": "goktasi", "p": {"mod": "son", "kart": 57},
+   "metin": "Cevap: her gün yaklaşık kırk dört ton, yılda iki Eyfel Kulesi'nden fazla. Senin tahminin neydi? Yorumlara yaz.",
+   "ekran": [{"tip": "etiket", "y": "≈ 44 ton / gün · ≈ 16.000 ton / yıl ✅", "k": "Cevap:"},
+             {"tip": "etiket", "y": "Yorumlara yaz 👇", "k": "Yorumlara"}]}
+ ],
+ "yayin": {
+  "baslik": "Gökten her gün kaç ton göktaşı düşüyor? ☄️ #shorts",
+  "aciklama": "NASA'ya göre Dünya'ya her gün yaklaşık 48,5 kısa ton, yani 44.000 kg (≈ 44 ton) göktaşı malzemesi düşüyor. 1 litre su ≈ 1 kg olduğundan bu, 44.000 tane 1 litrelik su şişesi ağırlığı. Bir günde 86.400 saniye var: 44.000 ÷ 86.400 ≈ 0,5 kg/sn. Bir yılda 44 × 365 ≈ 16.060 ton. Eyfel Kulesi'nin metal iskeleti 7.300 ton (toureiffel.paris) → yılda ≈ 2,2 Eyfel Kulesi. Göktaşları toz tanesinden küçük asteroitlere kadar uzanır; çoğu atmosferde yanar ve kayan yıldız olarak görünür.\n\nSenin tahminin neydi? Yorumlara yaz 👇\n\nAnimasyon şematiktir; günlük miktar bir tahmindir ve kaynaklara göre değişebilir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: NASA Science — Meteors & Meteorites: Facts (science.nasa.gov); Société d'Exploitation de la Tour Eiffel — Key figures (toureiffel.paris).\n\n#kozmoslab #göktaşı #meteor #kayanyıldız #uzay #astronomi #bilim #merak #shorts",
+  "etiketler": ["göktaşı", "meteor", "kayan yıldız", "uzay", "astronomi", "nasa", "eyfel kulesi", "merak lab", "kozmos lab", "shorts"]
+ },
+ "kaynaklar": [
+  "NASA Science, Meteors & Meteorites: Facts (science.nasa.gov/solar-system/meteors-meteorites/facts): 'Scientists estimate that about 48.5 tons (44,000 kilograms) of meteoritic material falls on Earth each day.'; 'Meteoroids are space rocks that range in size from dust grains to small asteroids.'; meteor yağmuru enkazının çoğu 'between the size of a grain of sand and a pea and burns up in the atmosphere'",
+  "La Tour Eiffel, Key figures (toureiffel.paris/en/the-monument/key-figures): 'Weight of the metal frame: 7,300 tons'; 'Total weight: 10,100 tons'",
+  "Hesap: 44.000 kg ÷ 86.400 sn ≈ 0,51 kg/sn (1 L su ≈ 1 kg → yarım litrelik şişe); 44 × 365 = 16.060 ton; 16.060 ÷ 7.300 ≈ 2,2"
+ ]
+}

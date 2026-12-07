@@ -38,3 +38,7 @@ Yazım: `- [tarih verildi] konu · (varsa not)`
 - [06.12.2026] 2027 asgari ücret toplantısı (9 Aralık) ↔ ilk asgari ücret 1951, tek ücret 1974 · AS_GT_ASGARI1951 · önerilen 07.12 13:00 (gündem, otomatik, 2D)
 - [06.12.2026] EURO 2028 eleme kurası (Belfast) ↔ ilk EURO 1996 · AS_SP_EURO1996 · önerilen 07.12 16:30 (gündem, otomatik, eskiz)
 - [06.12.2026] Avrupa'nın en yoğun 10 havalimanından 3'ü Türkiye'de ↔ Yeşilköy Tayyare Mektebi 1912 · AS_GT_YESILKOY1912 · önerilen 07.12 19:30 (gündem, otomatik, 2D)
+- [07.12.2026] Doğal gazda kış kademe limitleri ↔ Dolmabahçe Gazhanesi 1853, ilk havagazı · AS_GT_GAZHANE1853 · önerilen 08.12 10:00 (gündem, otomatik, eskiz)
+- [07.12.2026] Mevlana Haftası (7–17 Aralık) ↔ "Gel, ne olursan ol" dörtlüğü kimin? · AS_GT_YINEGEL · önerilen 08.12 13:00 (gündem, otomatik, 2D)
+- [07.12.2026] AEK–Galatasaray (8 Aralık, Şampiyonlar Ligi) ↔ AEK 1924, Konstantinopolis Atletik Birliği · AS_SP_AEK1924 · önerilen 08.12 16:30 (gündem, otomatik, eskiz)
+- [07.12.2026] Türkiye turizmde dünya 4.'sü, 62 milyon ziyaretçi ↔ Evliya Çelebi 1611, Seyahatname · AS_GT_EVLIYA1611 · önerilen 08.12 19:30 (gündem, otomatik, 2D)

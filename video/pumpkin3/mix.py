@@ -76,6 +76,12 @@ for f in ('D4', 'F#4', 'A4', 'D5'): put(music, DUR - 1.8, bell(NOTE[f], 1.8), .1
 sfx = np.zeros(N)
 def chirp(f0, f1, d):
     t = T(d); ph = 2 * np.pi * np.cumsum(np.linspace(f0, f1, len(t))) / SR; return np.sin(ph) * np.sin(np.pi * t / d) ** 2
+# kar sessizliği: kar başlayınca müzik incelir (yalnız ses ve rüzgâr kalır), sonra geri gelir
+for c in cues['cues']:
+    if c['type'] == 'hush':
+        a, b = int(c['t'] * SR), int((c['t'] + c['dur']) * SR); r = int(.8 * SR)
+        hz = np.ones(N); hz[a:b] = .45; hz[max(0, a - r):a] = np.linspace(1, .45, a - max(0, a - r)); hz[b:min(N, b + r)] = np.linspace(.45, 1, min(N, b + r) - b)
+        music *= hz
 for c in cues['cues']:
     t0, ty, d = c['t'], c['type'], c.get('dur', 1.0); n = int(d * SR)
     if ty == 'whoosh':
@@ -114,6 +120,10 @@ for c in cues['cues']:
     elif ty == 'burner':                                   # brülör: alçak gürleyen alev
         x = band(noise(d), 60, 700); tt = np.arange(len(x)) / SR
         put(sfx, t0, x * (1 + .3 * np.sin(2 * np.pi * 9 * tt)) * np.minimum(1, np.minimum(tt / .06, (d - tt) / .25)), .5)
+    elif ty == 'creak':                                    # hasır sepet ve ip gıcırtısı: kısa, perdesi kayan sürtünme
+        dd = .35; tt = np.arange(int(dd * SR)) / SR; f = 420 + 160 * np.sin(2 * np.pi * 2.2 * tt)
+        x = np.sin(2 * np.pi * np.cumsum(f) / SR) * (np.random.default_rng(int(t0 * 100)).random(len(tt)) > .55) * np.sin(np.pi * tt / dd) ** 2
+        put(sfx, t0, band(x, 250, 2500), .07)
     elif ty == 'wind':                                     # yüksekte hafif rüzgâr
         x = band(noise(d), 150, 1100); tt = np.arange(len(x)) / SR
         put(sfx, t0, x * (.7 + .3 * np.sin(2 * np.pi * .23 * tt)) * np.minimum(1, np.minimum(tt / 1.0, (d - tt) / 1.0)), .05)

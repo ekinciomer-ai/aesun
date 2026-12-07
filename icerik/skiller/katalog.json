@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-11-29 19:40",
+ "guncelleme": "2026-12-07 17:27",
  "kayitlar": [
   {
    "id": "ai-kisa-video-fikir-kutusu",
@@ -428,6 +428,17 @@
    "arac": "`sunucu/ges_film` + `islem_ges_film` (sunucu, Docker, CPU). Taslakta ara kare tahmini kullanılmaz (dalgalanma yapar).",
    "tur": "video",
    "maliyet": "Ücretsiz (müzik CC BY + Polyfork CC BY: açıklamaya kaynak sa",
+   "yol": "icerik/VIDEO_FORMATLARI.md"
+  },
+  {
+   "id": "format_14",
+   "tip": "format",
+   "ad": "Format 14 · Oyma Ahşap Masal (Forevergreen tekniği, rehber: `icerik/rehber/OYMA_AHSAP_FORM",
+   "aciklama": "Her şey oyma tahta: bıçak izli karakterler katı parçalarla oynar, doku ve siluet kare kare kaynar, değişken kare hızı (ikiler/birler/üçler) ile stop-motion hissi; gökyüzü boyalı kalaslar, milli park afişi renkleri. Çatışma nesnesi parlak plastik (kaynamaz). Diyalogsuz, marimba müzikli masal, sonda tek cümle ders. Dikey ~30 sn.",
+   "ornek": "Bölüm 1 \"Tahta Vadi\" (Çıta + Dede Baykuş + plastik balon), 33 sn",
+   "arac": "`video/oyma_ahsap/render.py` + `ses.py` (kod yolu); beğenilirse Higgsfield SOUL 2.0 + Seedance 2.5 (AI yolu)",
+   "tur": "video",
+   "maliyet": "Ücretsiz (kod) / kredili (AI)",
    "yol": "icerik/VIDEO_FORMATLARI.md"
   }
  ],

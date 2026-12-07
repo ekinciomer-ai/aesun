@@ -18,12 +18,16 @@ if ! docker image inspect $IMAJ >/dev/null 2>&1 || [ "$(cat $D/surum 2>/dev/null
   fi
 fi
 umask 077
+find $D/sonuc -name '*.sifreli' -mtime +7 -delete 2>/dev/null   # şifreli sonuçlar 7 gün tutulur
 for S in sunucu/foto_kuyruk/*.sifreli; do
   [ -f "$S" ] || { echo "NOT: kuyruk boş"; break; }
   KOD=$(basename "$S" .sifreli); A="sunucu/foto_kuyruk/$KOD.alici.pem"
   case "$KOD" in *[!a-z0-9_-]*) echo "NOT: geçersiz kod atlandı"; continue;; esac
   [ -f "$A" ] || { echo "NOT: $KOD için alıcı anahtarı yok, atlandı"; continue; }
-  [ -f "$D/bitti/$KOD" ] && { echo "NOT: $KOD daha önce işlendi, atlandı"; continue; }
+  if [ -s "$D/sonuc/foto_$KOD.sifreli" ]; then
+    echo "NOT: $KOD daha önce işlendi, şifreli sonuç günlüğe yeniden yazılıyor"
+    echo "FS_BASLA $KOD"; fold -w 2000 "$D/sonuc/foto_$KOD.sifreli" | sed 's/^/FS:/'; echo "FS_BITTI $KOD"; continue
+  fi
   T=$(mktemp -d /root/foto.XXXXXX)
   python3 - "$S" "$T" <<'PY'
 import base64, json, sys
@@ -47,7 +51,9 @@ PY
   openssl pkeyutl -encrypt -pubin -inkey "$A" -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -pkeyopt rsa_mgf1_md:sha256 -in $T/k2 -out $T/k2.ak
   python3 -c "import base64,json,sys;print(json.dumps({'ak':base64.b64encode(open(sys.argv[1],'rb').read()).decode(),'ct':base64.b64encode(open(sys.argv[2],'rb').read()).decode(),'iv':sys.argv[3]}))" $T/k2.ak $T/c.ct $IV > $T/foto_$KOD.sifreli
   tar czf /opt/tampon/disari/foto_$KOD.tgz -C $T foto_$KOD.sifreli
-  mkdir -p $D/bitti; date -Is > $D/bitti/$KOD
+  mkdir -p $D/bitti $D/sonuc; date -Is > $D/bitti/$KOD; cp $T/foto_$KOD.sifreli $D/sonuc/
   rm -rf $T
   echo "NOT: $KOD: $N dosya hazır (şifreli)"
+  # şifreli sonuç iş günlüğüne de yazılır (yalnız alıcının anahtarıyla açılır)
+  echo "FS_BASLA $KOD"; fold -w 2000 "$D/sonuc/foto_$KOD.sifreli" | sed 's/^/FS:/'; echo "FS_BITTI $KOD"
 done

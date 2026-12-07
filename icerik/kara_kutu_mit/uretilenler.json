@@ -1,6 +1,6 @@
 {
- "son_mit_no": 45,
- "son_render_no": 46,
+ "son_mit_no": 51,
+ "son_render_no": 52,
  "not": "Yeni bölüm: mit_no=son_mit_no+1 (ekrandaki MİT #), render_no=son_render_no+1 (renderMit<N>, tl/mit<N>_tl.json), TTS kodu KK_MIT_<mit_no 2 hane> | 24.11.2026: MİT #15-17 için render_no 16-18 kullanıldı (iptal edilen eski #15/#16'nın render 16/17 numaraları sahnede hiç kullanılmamıştı); TTS kodları KK_MIT_15/16/17 (tamam/ içindeki eski KK_MIT_15.json üzerine yazıldı).",
  "bolumler": [
   {
@@ -397,6 +397,66 @@
    "sahne": "S[4].upd9 (05.12 yeni: gündüz şehir caddesi, otobüs durağı önünde okaliptüs; budanmış dal kırılıp durakta bekleyen yayanın üzerine düşer; düşme anı siyah ekran)",
    "ses": "KK_MIT_45__V1..V7 (gemini-3.1-flash-tts-preview/charon; 05.12 _ve _B kota nedeniyle çıktısız, 06.12 _C işiyle okundu; 2 anahtar, aynı model/ses)",
    "teslim": "2026-12-06 (islem_havuz_kk_gunluk_20261206)"
+  },
+  {
+   "kaynak": "Yargıtay 12. Ceza Dairesi, E. 2022/8686, K. 2023/2162 — düzelterek onama (yasak yerden U dönüşü yapan tır şoförü tam kusurlu, bilinçli taksir; 1 yıl 4 ay hapis, ertelenmedi) — https://lexara.com.tr/karar/790395",
+   "kod": "KK_MIT_46_U_DONUSU",
+   "mit": "Yasak yerden U dönüşü sadece trafik cezasıdır",
+   "mit_no": 46,
+   "render_no": 47,
+   "sahne": "S[17].upd (06.12 yeni sahne buildS18: şafak, sisli 3+3 otoyol, orta refüj boşluğu + U dönüşü yasak levhası; tır orta şeritten boşluğa döner, sol şeritteki otomobil tırın sol arka yanına çarpar; çarpma siyah ekran)",
+   "ses": "KK_MIT_46_C__V1..V7 (gemini-3.1-flash-tts-preview/charon; 06.12 ilk iş ve _B kota nedeniyle çıktısız, 07.12 _C işiyle okundu)",
+   "teslim": "2026-12-07 (islem_havuz_kk_gunluk_20261207)"
+  },
+  {
+   "kaynak": "Yargıtay 17. Hukuk Dairesi, E. 2011/9897, K. 2012/3816 — onama (kurtarıcı firması taşıdığı araçtaki hasardan sorumlu; 10.681 TL) — https://lexara.com.tr/karar/19962039",
+   "kod": "KK_MIT_47_CEKICI",
+   "mit": "Aracın çekicide hasar gördüyse kimse ödemez",
+   "mit_no": 47,
+   "render_no": 48,
+   "sahne": "S[18].upd (06.12 yeni sahne buildS19: gündüz karayolu, kurtarıcı (makeFlatbed) kazalı kaskolu otomobili kasasında taşır, OTO SERVİS avlusuna girer; hasar anı dosyada yok → siyah ekran)",
+   "ses": "KK_MIT_47_C__V1..V7 (gemini-3.1-flash-tts-preview/charon; 06.12 ilk iş ve _B kota nedeniyle çıktısız, 07.12 _C işiyle okundu)",
+   "teslim": "2026-12-07 (islem_havuz_kk_gunluk_20261207)"
+  },
+  {
+   "kaynak": "Danıştay 8. Daire, E. 2019/8888, K. 2021/3929 — idare %25 kusur, 216.858 TL + 75.000 TL manevi yönünden onama — https://lexara.com.tr/karar/18817043",
+   "kod": "KK_MIT_48_KORKULUK",
+   "mit": "Yoldan çıktıysan suç tamamen sendedir",
+   "mit_no": 48,
+   "render_no": 49,
+   "sahne": "S[19].upd (06.12 yeni sahne buildS20: şehir içi virajlı iniş, düz kısımda korkuluk var, virajda yok; dış kenarda beton istinat duvarı ve 15-20 m aşağıda inşaat alanı, tek viraj levhası; otomobil virajda yoldan çıkar; düşme siyah ekran, sonrası çukurda ters dönmüş araç)",
+   "ses": "KK_MIT_48_C__V1..V7 (gemini-3.1-flash-tts-preview/charon; 06.12 ilk iş ve _B kota nedeniyle çıktısız, 07.12 _C işiyle okundu)",
+   "teslim": "2026-12-07 (islem_havuz_kk_gunluk_20261207)"
+  },
+  {
+   "kaynak": "Yargıtay 12. Ceza Dairesi, E. 2021/658, K. 2024/7774 (T. 18.12.2024) — düzelterek onama (yağmurlu havada ıslak virajda hakimiyetini kaybeden sürücü asli kusurlu; taksirle öldürme, hapis 24.300 TL adli para cezasına çevrildi, sürücü belgesi 3 yıl geri alındı; düzeltme yalnız TCK 50/3 yerine 50/4) — https://lexara.com.tr/karar/1213067",
+   "kod": "KK_MIT_49_YAGMUR",
+   "mit": "Yağmurda aracın kaydıysa kusur senin değildir",
+   "mit_no": 49,
+   "render_no": 50,
+   "sahne": "S[11].upd3 (07.12 yeni: yağmurlu gündüz, ıslak asfalt, virajlı iki yönlü yol; virajda hakimiyetini kaybeden otomobil karşı şeride geçip kendi şeridindeki araçla çarpışır; upd2 hareketi + yağmur; çarpma siyah ekran)",
+   "ses": "KK_MIT_49__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli)",
+   "teslim": "2026-12-07 (islem_havuz_kk_gunluk_20261207)"
+  },
+  {
+   "kaynak": "Yargıtay 4. Hukuk Dairesi, E. 2023/6404, K. 2023/10450 (T. 09.10.2023) — düzelterek onama, oy çokluğu (Sigorta Tahkim: yaya yoluna park eden dava dışı sürücü %50, yaya %35, sigortalı araç sürücüsü %15; 49.057,61 TL sürekli iş göremezlik tazminatı; düzeltme yalnız vekalet ücreti) — https://lexara.com.tr/karar/252073",
+   "kod": "KK_MIT_50_KALDIRIM",
+   "mit": "Kaldırıma park eden araç kazada kusurlu sayılmaz",
+   "mit_no": 50,
+   "render_no": 51,
+   "sahne": "S[4].upd10 (07.12 yeni: gündüz şehir caddesi; kaldırıma dik park etmiş 3 otomobil kaldırımı kapatır, yaya yola iner, arkadan gelen otomobil yayaya çarpar; çarpma siyah ekran; kazanın biçimi kararda ayrıntılı değil, TEMSİLİ)",
+   "ses": "KK_MIT_50__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli)",
+   "teslim": "2026-12-07 (islem_havuz_kk_gunluk_20261207)"
+  },
+  {
+   "kaynak": "Danıştay 15. Daire, E. 2014/398, K. 2017/519 (T. 26.01.2017) — onama (otoyoldaki çelik tellerin açıklıklarını onarmayan idarenin hizmet kusuru; 4 davacıya 1.500'er TL, toplam 6.000 TL manevi tazminat) — https://lexara.com.tr/karar/18747914",
+   "kod": "KK_MIT_51_KOPEK",
+   "mit": "Otoyola köpek girdiyse kaza kaderdir, kimse ödemez",
+   "mit_no": 51,
+   "render_no": 52,
+   "sahne": "S[20].upd (07.12 yeni sahne buildS21: gündüz otoyol 3+3, sağda çelik tel çit ve onarılmamış açıklık; açıklıktan giren köpek sağ şeride koşar, otomobil kaçarken orta bariyere çarpar; kazanın biçimi kararda yok, TEMSİLİ; çarpma siyah ekran) + makeDog",
+   "ses": "KK_MIT_51__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli) ; V4-V7 kota nedeniyle KK_MIT_51_B işiyle aynı model/seste okundu, KK_MIT_51__V4..7 adına kopyalandı",
+   "teslim": "2026-12-07 (islem_havuz_kk_gunluk_20261207)"
   }
  ],
  "ertelenen": [
@@ -423,7 +483,7 @@
   }
  ],
  "ertelenen_not": "05.12.2026: #43-#45 karar, senaryo, sahne (S[16].upd, S[0].upd7, S[4].upd9), bolumler_mit43_45.json ve kartlar (bekleyen_kart/) hazır; ns1 diski %100 dolu olduğu için tts_kuyruk iki kez çıktısız döndü (KK_MIT_43..45 ve KK_MIT_43_B..45_B tamam/'a taşındı, mp3 yok). Sıradaki oturum: disk boşaldıysa aynı metinlerle KK_MIT_43_C..45_C gönder; gen_gunluk.py'de e['kod'] yerine _C kodunu kullan (cikti ve tamam adları); sonra bitir.sh 44/45/46 ve teslim. Bu üç bölüm o günün 3 bölümüne sayılmaz.",
- "son_gun": "2026-12-04: #40, #41, #42 teslim (tek oturum; 21 parçanın hepsi gemini-3.1-flash-tts-preview/charon). Yeni: makeAmb (ambulans modeli), S[0].upd6/upd7, S[15] (buildS16 dağ yamacı yolu). Üretim: gen_gunluk.py + bolumler_mit40_42.json.",
+ "son_gun": "2026-12-07: #46, #47, #48 (06.12'den kalan, _C sesle) + #49, #50, #51 yeni teslim. Yeni: S[11].upd3 (yağmurlu viraj), S[4].upd10 (kaldırıma park + yaya), S[20] buildS21 (otoyol + tel çit) + makeDog. Ses: 6 iş tek push; #51 V4-V7 kota nedeniyle KK_MIT_51_B. Render: bu ortamda TEK Chrome güvenli (2 eşzamanlı render 'Target crashed' verdi).",
  "iptal": [
   {
    "kod": "KK_MIT_15_KACMAK",
@@ -444,24 +504,5 @@
    "neden": "24.11.2026: Konu başka oturumda yeni formatla üretildi (KK3_KACMAK / KK3_BUZ, KONU_HAVUZU 'Yapıldı' 16-17); '1 konu = 1 video' kuralı gereği bu bölüm yapılmayacak."
   }
  ],
- "bekleyen": [
-  {
-   "mit_no": 46,
-   "render_no": 47,
-   "kod": "KK_MIT_46_U_DONUSU",
-   "durum": "ses bekliyor (06.12 Gemini günlük kota doldu); sahne S[17] buildS18, bolumler_mit46_48.json, kart bekleyen_kart/ · 06.12 ilk iş ve _B işi kotaya takıldı (çıktısız); sonraki deneme _C ile, tek push"
-  },
-  {
-   "mit_no": 47,
-   "render_no": 48,
-   "kod": "KK_MIT_47_CEKICI",
-   "durum": "ses bekliyor; sahne S[18] buildS19, bolumler_mit46_48.json, kart bekleyen_kart/ · 06.12 ilk iş ve _B işi kotaya takıldı (çıktısız); sonraki deneme _C ile, tek push"
-  },
-  {
-   "mit_no": 48,
-   "render_no": 49,
-   "kod": "KK_MIT_48_KORKULUK",
-   "durum": "ses bekliyor; sahne S[19] buildS20, bolumler_mit46_48.json, kart bekleyen_kart/ · 06.12 ilk iş ve _B işi kotaya takıldı (çıktısız); sonraki deneme _C ile, tek push"
-  }
- ]
+ "bekleyen": []
 }

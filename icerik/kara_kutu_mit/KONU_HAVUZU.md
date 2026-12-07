@@ -67,15 +67,18 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 49. Kazayı polis tutmadıysa sigorta ödemez — KK_MIT_44 · teslim 06.12 (Yargıtay 4. HD E.2024/6058 K.2024/8349, düzelterek onama: anlaşmalı tutanak geçerli, kasko 320.629 TL) https://lexara.com.tr/karar/130244
 50. Yol ağacının dalı düşerse kimse ödemez — KK_MIT_45 · teslim 06.12 (Danıştay 8. D E.2018/3569 K.2021/5267, onama: özensiz budama, belediye 371.494 TL maddi + 30.000 TL manevi) https://lexara.com.tr/karar/18829824
 
-## Hazır, ses bekliyor (06.12 Gemini günlük kotası doldu; sahne + bolumler_mit46_48.json + bekleyen_kart hazır)
-- MİT #46 Yasak yerden U dönüşü sadece trafik cezasıdır — KK_MIT_46 (Yargıtay 12. CD E.2022/8686 K.2023/2162, düzelterek onama: bilinçli taksir, 1 yıl 4 ay hapis ertelenmedi) https://lexara.com.tr/karar/790395
-- MİT #47 Aracın çekicide hasar gördüyse kimse ödemez — KK_MIT_47 (Yargıtay 17. HD E.2011/9897 K.2012/3816, onama: kurtarıcı firması 10.681 TL) https://lexara.com.tr/karar/19962039
-- MİT #48 Yoldan çıktıysan suç tamamen sendedir — KK_MIT_48 (Danıştay 8. D E.2019/8888 K.2021/3929: idare %25, 216.858 TL + 75.000 TL manevi; bakıcı gideri kısmı bozuldu) https://lexara.com.tr/karar/18817043
+51. Yasak yerden U dönüşü sadece trafik cezasıdır — KK_MIT_46 · teslim 07.12 (Yargıtay 12. CD E.2022/8686 K.2023/2162, düzelterek onama: bilinçli taksir, 1 yıl 4 ay hapis ertelenmedi) https://lexara.com.tr/karar/790395
+52. Aracın çekicide hasar gördüyse kimse ödemez — KK_MIT_47 · teslim 07.12 (Yargıtay 17. HD E.2011/9897 K.2012/3816, onama: kurtarıcı firması 10.681 TL) https://lexara.com.tr/karar/19962039
+53. Yoldan çıktıysan suç tamamen sendedir — KK_MIT_48 · teslim 07.12 (Danıştay 8. D E.2019/8888 K.2021/3929: idare %25, 216.858 TL + 75.000 TL manevi) https://lexara.com.tr/karar/18817043
+
+54. Yağmurda kayan sürücü kusurlu sayılmaz — KK_MIT_49 · teslim 07.12 (Yargıtay 12. CD E.2021/658 K.2024/7774, düzelterek onama: asli kusur, taksirle öldürme, 24.300 TL adli para cezası + ehliyet 3 yıl) https://lexara.com.tr/karar/1213067
+55. Kaldırıma park eden araç kazada kusurlu sayılmaz — KK_MIT_50 · teslim 07.12 (Yargıtay 4. HD E.2023/6404 K.2023/10450, düzelterek onama: park eden %50, yaya %35, çarpan %15; 49.057 TL) https://lexara.com.tr/karar/252073
+56. Otoyola köpek girdiyse kimse ödemez — KK_MIT_51 · teslim 07.12 (Danıştay 15. D E.2014/398 K.2017/519, onama: tel çit açıklığı onarılmadı, 4 × 1.500 = 6.000 TL manevi) https://lexara.com.tr/karar/18747914
 
 ## Bekleyen (öncelik sırası)
 6. Park halindeki araca çarpıp gitmek önemsizdir — park halindeki araca çarpıp kaçma, tazminat/ceza
 7. Ambulansa yol verirken kırmızıda geçen cezalandırılır — geçiş üstünlüğü olan araç, kusur
-8. Kış lastiği yoksa sadece para cezası yersin — yazlık lastikle karlı yolda kaza, kusur
+8. Kış lastiği yoksa sadece para cezası yersin — yazlık lastikle karlı yolda kaza, kusur (not 07.12: Yargıtay 12. CD E.2015/152 K.2015/5275 bilinçli taksir onaması uygun ama ceza miktarı metinde yok; miktarı net başka dava ara)
 14. Aracı kazadan sonra kenara çekersen haksız duruma düşersin — maddi hasarlı kaza, aracı kaldırma yükümlülüğü
 15. Sollama yaparken hız sınırını aşmak serbesttir — sollama, hız, kusur
 23. Geri manevra yaparken çarpan her zaman tam kusurludur — geri manevra, kusur paylaşımı (28.11 eklendi)
@@ -85,6 +88,6 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 36. Yeşil ışıkta ambulansa yol vermek zorunda değilsin — geçiş üstünlüğü, sirenli ambulans, kavşak, kusur (04.12 eklendi)
 38. Kırmızı ışıkta sağa dönmek serbesttir — kırmızıda sağa dönüş, kavşak, kusur (06.12 eklendi)
 39. Kazada hava yastığı açılmadıysa üretici sorumlu olmaz — hava yastığı, ayıplı mal, tazminat (06.12 eklendi)
-40. Kaldırıma park eden araç kazada kusurlu sayılmaz — kaldırım işgali, yaya, kusur (06.12 eklendi)
 41. Trafik ışıkları sararken hızlanmak suç değildir — sarı ışık, kavşak, kusur, ceza (06.12 eklendi)
-42. Yağmurda kayan sürücü kusurlu sayılmaz — ıslak zemin, hız, kusur (06.12 eklendi)
+43. İşaretsiz hız kesiciye (kasis) hızlı giren tek suçludur — kasis, işaretleme, idare kusuru (07.12 eklendi)
+44. Gece ışıksız park etmiş kamyona çarpan tek suçludur — park lambası, reflektör, kusur paylaşımı (07.12 eklendi)

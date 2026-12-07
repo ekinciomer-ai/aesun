@@ -1,0 +1,204 @@
+[
+ {
+  "N": 50,
+  "kod": "KK_MIT_49",
+  "havuz": "KK_MIT_49_YAGMUR",
+  "hookNo": "MİT #49",
+  "src": "Yargıtay",
+  "sahne": "S[11].upd3 (07.12 yeni: yağmurlu gündüz, ıslak asfalt, virajlı iki yönlü yol; virajda hakimiyetini kaybeden otomobil karşı şeride geçip kendi şeridindeki araçla çarpışır; upd2 hareketi + yağmur; çarpma siyah ekran)",
+  "pollQ": "SÜRÜCÜYE NE OLDU?",
+  "opts": [
+   [
+    "A",
+    "Kaza kader, beraat etti"
+   ],
+   [
+    "B",
+    "Para cezası + ehliyet 3 yıl"
+   ],
+   [
+    "C",
+    "Sadece trafik cezası"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: 24.300 TL ADLİ PARA CEZASI + EHLİYET 3 YIL",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Hız ıslak zemine uygun değildi"
+   ],
+   [
+    "İkinci ipucu",
+    "Viraja girerken yavaşlamadı"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Karşıdaki araç kendi şeridindeydi"
+   ]
+  ],
+  "reasons": [
+   [
+    "asli kusurlu",
+    "Sürücü asli kusurlu"
+   ],
+   [
+    "ayarlamamıştı",
+    "Hız yağmura göre ayarlanmadı"
+   ],
+   [
+    "mahkûmiyet",
+    "Taksirle öldürmeden mahkûmiyet"
+   ]
+  ],
+  "hukumKey": "yirmi dört bin üç yüz lira",
+  "ders1": "Yağmur bahane değil: <b style=\"color:#ffb15c\">hızı yola göre ayarlamak sürücünün işi.</b>",
+  "ders2": "⚠️ Islak zeminde<br><b style=\"color:#34c759\">yavaşla, mesafeni artır.</b>",
+  "black": "1 KİŞİ ÖLDÜ<br><span style=\"color:#ff453a\">3 KİŞİ YARALANDI</span>",
+  "sc": 11,
+  "upd": "upd3",
+  "tiL": 7.0,
+  "impKey": "çarpışıyor",
+  "hookMain": "“YAĞMURDA<br>KAYDIYSAN<br><span style=\"color:#ffb15c;font-size:1.25em\">KUSUR</span><br>SENİN DEĞİLDİR”",
+  "camKaza": "{const c=st.car.position,h=st.hd;P=new THREE.Vector3(c.x-Math.sin(h)*16-Math.cos(h)*4,15,c.z-Math.cos(h)*16+Math.sin(h)*4);L=new THREE.Vector3(c.x+Math.sin(h)*12+Math.cos(h)*4,0,c.z+Math.cos(h)*12-Math.sin(h)*4);f=60;}",
+  "camRest": "{const c=st.car.position,h=st.hd;P=new THREE.Vector3(c.x-Math.sin(h)*16-Math.cos(h)*4,15,c.z-Math.cos(h)*16+Math.sin(h)*4);L=new THREE.Vector3(c.x+Math.sin(h)*12+Math.cos(h)*4,0,c.z+Math.cos(h)*12-Math.sin(h)*4);f=60;}",
+  "camKarar": "const c=st.car.position,h=st.hd;P=new THREE.Vector3(c.x-Math.sin(h)*13-Math.cos(h)*7,12,c.z-Math.cos(h)*13+Math.sin(h)*7);L=new THREE.Vector3(c.x+Math.sin(h)*6,0,c.z+Math.cos(h)*6);f=52;",
+  "tagsK": "tg+=tag3(st.O,1.9,'YAĞMURDA KAYAN ARAÇ','#ff453a');tg+=tag3(st.car,1.9,'KENDİ ŞERİDİNDE','#ffd60a','#111')",
+  "tagsS": "tg+=tag3(st.O,1.9,'HIZ FAZLA','#ff453a')"
+ },
+ {
+  "N": 51,
+  "kod": "KK_MIT_50",
+  "havuz": "KK_MIT_50_KALDIRIM",
+  "hookNo": "MİT #50",
+  "src": "Yargıtay",
+  "sahne": "S[4].upd10 (07.12 yeni: gündüz şehir caddesi; kaldırıma dik park etmiş 3 otomobil kaldırımı kapatır, yaya yola iner, arkadan gelen otomobil yayaya çarpar; çarpma siyah ekran; kazanın biçimi kararda ayrıntılı değil, TEMSİLİ)",
+  "pollQ": "EN ÇOK KUSUR KİMDE?",
+  "opts": [
+   [
+    "A",
+    "Çarpan sürücüde"
+   ],
+   [
+    "B",
+    "Kaldırıma park edende"
+   ],
+   [
+    "C",
+    "Yayada"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: PARK EDEN %50 KUSURLU · YAYAYA 49.057 TL",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Kaldırım park yeri değil"
+   ],
+   [
+    "İkinci ipucu",
+    "Yaya yola mecburen indi"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Yaya da dikkatli olmalıydı"
+   ]
+  ],
+  "reasons": [
+   [
+    "yüzde elliyle",
+    "Kaldırıma park eden: %50"
+   ],
+   [
+    "yüzde otuz beş",
+    "Yaya %35 · çarpan %15"
+   ],
+   [
+    "sigortasından",
+    "Çarpanın sigortası ödedi"
+   ]
+  ],
+  "hukumKey": "kırk dokuz bin elli yedi lira",
+  "ders1": "Kaldırıma park etmek <b style=\"color:#ffb15c\">kazada en büyük kusur olabilir.</b>",
+  "ders2": "⚠️ Aracını<br><b style=\"color:#34c759\">kaldırıma bırakma.</b>",
+  "black": "YAYA<br><span style=\"color:#ff453a\">YARALANDI</span>",
+  "sc": 4,
+  "upd": "upd10",
+  "tiL": 6.4,
+  "impKey": "çarpıyor",
+  "hookMain": "“KALDIRIMA<br>PARK EDEN<br><span style=\"color:#ffb15c;font-size:1.25em\">KUSURLU</span><br>SAYILMAZ”",
+  "camKaza": "{P=new THREE.Vector3(2.5,10.5,19);L=new THREE.Vector3(-6,0,36);f=48;}",
+  "camRest": "{P=new THREE.Vector3(2.5,10.5,19);L=new THREE.Vector3(-6,0,36);f=48;}",
+  "camKarar": "P=new THREE.Vector3(2.5,10.5,21);L=new THREE.Vector3(-6,0,38);f=48;",
+  "tagsK": "tg+=tag3(st.ped,2.2,'YAYA','#ffd60a','#111');tg+=tag3(st.pk,1.9,'KALDIRIMA PARK','#ff453a');tg+=tag3(st.car,1.9,'ARKADAN GELEN','#ffffff','#111')",
+  "tagsS": "tg+=tag3(st.pk,1.9,'KALDIRIM KAPALI','#ff453a')"
+ },
+ {
+  "N": 52,
+  "kod": "KK_MIT_51",
+  "havuz": "KK_MIT_51_KOPEK",
+  "hookNo": "MİT #51",
+  "src": "Danıştay",
+  "stamp": "'DANIŞTAY<br>ONADI'",
+  "sahne": "S[20].upd (07.12 yeni sahne buildS21: gündüz otoyol 3+3, sağda çelik tel çit ve onarılmamış açıklık; açıklıktan giren köpek sağ şeride koşar, otomobil kaçarken orta bariyere çarpar; kazanın biçimi kararda yok, TEMSİLİ; çarpma siyah ekran) + makeDog",
+  "pollQ": "MAHKEME NE DEDİ?",
+  "opts": [
+   [
+    "A",
+    "Kader, kimse ödemedi"
+   ],
+   [
+    "B",
+    "İdare tazminat ödedi"
+   ],
+   [
+    "C",
+    "Köpeğin sahibi ödedi"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: İDARE 6.000 TL MANEVİ TAZMİNAT",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Kenarlarda tel çit vardı"
+   ],
+   [
+    "İkinci ipucu",
+    "Tellerde açıklıklar vardı"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Açıklıklar onarılmamıştı"
+   ]
+  ],
+  "reasons": [
+   [
+    "onarmayan",
+    "Tel çitteki açıklık onarılmadı"
+   ],
+   [
+    "güvenli tutmadığına",
+    "İdarenin hizmet kusuru"
+   ],
+   [
+    "her birine",
+    "Her yaralıya 1.500 TL"
+   ]
+  ],
+  "hukumKey": "altı bin lira",
+  "ders1": "Otoyolun güvenliği <b style=\"color:#ffb15c\">idarenin sorumluluğunda.</b>",
+  "ders2": "⚠️ Çitte açıklık, yolda hayvan:<br><b style=\"color:#34c759\">hemen bildir.</b>",
+  "black": "4 KİŞİ<br><span style=\"color:#ff453a\">YARALANDI</span>",
+  "sc": 20,
+  "upd": "upd",
+  "tiL": 6.4,
+  "impKey": "kaza oluyor",
+  "hookMain": "“OTOYOLA<br>KÖPEK GİRDİYSE<br><span style=\"color:#ffb15c;font-size:1.25em\">KİMSE</span><br>ÖDEMEZ”",
+  "camKaza": "{P=new THREE.Vector3(-18,14,0);L=new THREE.Vector3(-2.5,0,42);f=50;}",
+  "camRest": "{P=new THREE.Vector3(-18,14,0);L=new THREE.Vector3(-2.5,0,42);f=50;}",
+  "camKarar": "P=new THREE.Vector3(-10,11,22);L=new THREE.Vector3(2,0,48);f=50;",
+  "tagsK": "tg+=tag3(st.dog,1.4,'BAŞIBOŞ KÖPEK','#ff453a');tg+=tag3(st.car,1.9,'OTOMOBİL','#ffd60a','#111')",
+  "tagsS": "tg+=tag3(st.gap,2.4,'TELDE AÇIKLIK','#ff453a')"
+ }
+]

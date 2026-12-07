@@ -9,6 +9,9 @@ RUN pip install -q "numpy<2" opencv-python-headless==4.10.0.84 && \
 # basicsr eski torchvision yolunu arıyor; yeni yola çevir
 RUN f=$(python -c "import site;print(site.getsitepackages()[0])")/basicsr/data/degradations.py && \
     sed -i 's/torchvision.transforms.functional_tensor/torchvision.transforms.functional/' "$f"
+# sunucu işlemcisi x86-64-v2 desteklemiyor: NumPy 2 çalışmaz, 1.26'ya sabitle ve kurulumda dene
+RUN pip install -q --force-reinstall --no-deps "numpy==1.26.4" && \
+    python -c "import numpy, cv2, torch, gfpgan, realesrgan; print('kutuphaneler tamam', numpy.__version__, torch.__version__)"
 WORKDIR /app
 RUN mkdir -p gfpgan/weights agirlik && \
     curl -sfL -o agirlik/GFPGANv1.4.pth https://github.com/TencentARC/GFPGAN/releases/download/v1.3.0/GFPGANv1.4.pth && \

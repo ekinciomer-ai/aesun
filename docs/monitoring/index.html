@@ -1118,6 +1118,7 @@ function cizSayac() {
 // ===== Mahsup › Fatura: A3 (Aksaray 3) tedarikçi faturası + saatlik mahsup → mahsuplu fatura (KDV dahil)
 // Kaynaklar: 1) elle / PDF'ten eklenen kayıt (epias-ptf n8n/fatura/mahsup_A3.json, öncelikli) 2) fatura sistemi (gesfin) faturası.
 // Hesap: Net enerji = aktif enerji − mahsup kWh × 2,909687; BTV %1 net enerjiden; KDV %20. Gecikme bedeli iki taraftan da çıkarılır.
+const MF_AYLIK_BAS = '2026-11';   // bu aydan itibaren mahsup kWh faturadaki gibi aylık; öncesi saatlik havuz
 const MF_B = 2.909687, MF_TES = (OZ.tesisat || {}).A3 || '', MF_YOL = 'n8n/fatura/mahsup_A3.json';
 const MF = { kayit: null, gesfin: null, yuklendi: false, ay: null, form: null, durum: '' };
 const mfSayi = s => { if (s == null) return null; const t = String(s).trim().replace(/\s/g, ''); if (!t) return null; const n = Number(/,/.test(t) ? t.replace(/\./g, '').replace(',', '.') : t); return isFinite(n) ? n : null; };
@@ -1145,11 +1146,14 @@ async function mfYukle(taze) {
 // Öncelik fatura sistemi (gesfin); orada olmayan ay için elle / PDF kaydı
 function mfAylar() { return Object.assign({}, MF.kayit || {}, MF.gesfin || {}); }
 function mfHesap(ay, f) {
-  const r = aySonuc(D.osos, ay), M = r.ab.A3 || 0, H = +f.ham_kwh, akt = +f.aktif_tl, dag = +f.dagitim_tl;
+  const r = aySonuc(D.osos, ay), Ms = r.ab.A3 || 0, H = +f.ham_kwh, akt = +f.aktif_tl, dag = +f.dagitim_tl;
+  // Faturadaki gibi AYLIK mahsup: ay üretimi (T1+T2 veriş) − T1 ve T2'nin kendi tüketimi, A3 tüketimiyle sınırlı.
+  // (Saatlik havuz değeri Ms yalnız bilgi notunda gösterilir.) Mayıs 2026 öncesi elle girilen A3 değeri (r.ab.A3) kalır.
+  const M = (r.aylik || ay < MF_AYLIK_BAS) ? Ms : Math.min(r.tAb.A3, Math.max(0, r.uAb.T1 + r.uAb.T2 - r.tAb.T1 - r.tAb.T2));
   const gec = +f.gecikme_tl || 0, mb = M * MF_B, net = akt - mb, btv = net * 0.01, od = (net + dag + btv + gec) * 1.2;
   // Tedarikçinin kestiği fatura: faturadaki ödenecek tutar (girildiyse) — yoksa kalemlerden hesap
   const hesapBrut = (akt + dag + akt * 0.01 + gec) * 1.2, brut = +f.fatura_tl > 0 ? +f.fatura_tl : hesapBrut;
-  return { ay, f, M, H, akt, dag, mb, net, btv, od, brut, hesapBrut, fayda: brut - od, sonra: H - M, gun: r.gunler.length, osA3: r.tAb.A3, gec };
+  return { ay, f, M, Ms, H, akt, dag, mb, net, btv, od, brut, hesapBrut, fayda: brut - od, sonra: H - M, gun: r.gunler.length, osA3: r.tAb.A3, gec };
 }
 function mfTablo(h) {
   const tl = v => say(v * 1.2, 2) + ' ₺', b = (v, n) => say(v, n);
@@ -1177,6 +1181,7 @@ function mfTablo(h) {
   if (+h.f.fatura_tl > 0 && Math.abs(h.hesapBrut - h.brut) > 5) not.push('Faturadaki tutar (' + say(h.brut, 2) + ' ₺) kalemlerden hesaplanandan (' + say(h.hesapBrut, 2) + ' ₺) ' + say(h.brut - h.hesapBrut, 2) + ' ₺ farklı; faturada başka kalem olabilir.');
   if (h.gun < +new Date(Date.UTC(+h.ay.slice(0, 4), +h.ay.slice(5), 0)).getUTCDate()) not.push('Bu ayın sayaç verisi eksik (' + h.gun + ' gün); mahsup kWh tamamlanınca değişir.');
   if (h.osA3 && Math.abs(h.osA3 - h.H) > Math.max(50, h.H * 0.005)) not.push('Faturadaki tüketim (' + say(h.H) + ' kWh) sayaçtan (' + say(h.osA3) + ' kWh) farklı.');
+  if (h.ay >= MF_AYLIK_BAS && Math.abs(h.Ms - h.M) > 1) not.push('Mahsup kWh faturadaki gibi aylık hesaplandı (ay üretimi − T1/T2 tüketimi). Saatlik havuz hesabı ' + say(h.Ms, 0) + ' kWh verirdi.');
   if (h.ay < '2026-05') not.push('Mayıs 2026 öncesi mahsup aylık hesapla (elle girilen A3 değeri).');
   return '<section class="panel mf-tam" id="mfAy" style="gap:12px"><div class="bas"><h2>' + ayAd + ' · Aksaray 3 (' + MF_TES + ')</h2><span class="k">' + esc(h.f.kaynak || '') + '</span>' + mfGoruntuBtn('mfAy', 'A3_mahsup_' + h.ay) + '</div>'
     + '<div class="iki" style="align-items:start">' + t1 + t2 + '</div>'
@@ -1283,7 +1288,7 @@ function mfCiz() {
   el.innerHTML = '<div style="display:flex;flex-direction:column;gap:20px">'
     + (aylar.length ? sec + mfTablo(h) + mfKarsilastir(L) : '<div class="panel"><div class="k">Henüz A3 faturası yok. Aşağıdan PDF ile ekleyin.</div></div>')
     + mfFormHtml()
-    + '<div class="k">Mahsup kWh bu sayfadaki saatlik havuz hesabından (Aksaray 3 payı) gelir. Mahsup birim fiyatı ' + say(MF_B, 6) + ' ₺/kWh (KDV hariç). Fatura sistemindeki (gesfin) fatura önceliklidir; elle / PDF kaydı yalnız orada olmayan ay için kullanılır.</div></div>';
+    + '<div class="k">Mahsup kWh Kasım 2026\'dan itibaren faturadaki gibi aylık hesaplanır: ay üretimi (T1 + T2) − T1 ve T2\'nin kendi tüketimi, Aksaray 3 tüketimiyle sınırlı; öncesi saatlik havuz hesabıdır. Mahsup birim fiyatı ' + say(MF_B, 6) + ' ₺/kWh (KDV hariç). Fatura sistemindeki (gesfin) fatura önceliklidir; elle / PDF kaydı yalnız orada olmayan ay için kullanılır.</div></div>';
 }
 // Seçili ayın günlük mahsup dökümü: yığılmış çubuk (üretim = mahsup + bedelli, tüketim = mahsup + şebeke) ve tablo
 // İlk sayaç verisinden bugüne aylık mahsup özeti (yıl ara toplamları + genel toplam)

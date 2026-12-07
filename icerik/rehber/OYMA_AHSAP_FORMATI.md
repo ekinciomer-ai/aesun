@@ -35,5 +35,12 @@ Esin: Oscar adayı kısa film *Forevergreen* (Nathan Engelhardt & Jeremy Spears,
 ## Bölüm 1 (deneme): "Tahta Vadi"
 Karakterler: **Çıta** (oyma çam kuşu, küçük, meraklı) · **Dede Baykuş** (oyma ceviz, sakin, koruyucu). Nesne: kırmızı plastik balon. Çıta balona kapılır, yükselir, balon çamın iğnesinde patlar, düşer; Dede Baykuş havada yakalar. Son: Çıta plastik parçayı bırakır, baykuşa sokulur. Yazı: "Her parlayan senin değildir."
 
+## Netlik kuralı (karlı TV görüntüsü olmasın — 7 Ara 2026 düzeltmesi)
+- Kaynama YALNIZ karakterlerde; dekor (gök, dağ, ağaç, dal) sabit kalır.
+- Kaynama yavaş: her 2 tutulan karede bir (≈6/sn), siluet titremesi ≤0,7 px.
+- Bıçak izi hücreleri büyük (karakter 40 px, gök 60 px), kontrast düşük (±%5), hafif yumuşatılmış.
+- Doku karaktere yapışık: karakter hareket edince doku üstünden kaymaz.
+- Işık titremesi ±%0,5. Doğal 1080x1920 çiz (720'den büyütme bulanık yapar).
+
 ## Kare kare denetim
 Ayaklar dala basıyor mu · taşınan kuş baykuşun başında duruyor mu · plastik kaynamıyor mu · yazı Türkçe karakter (ğ, ş, İ) doğru mu (Alfa Slab'da yok → Bitter kullan) · ışık yönü sabit mi.

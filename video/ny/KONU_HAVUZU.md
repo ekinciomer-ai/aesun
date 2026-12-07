@@ -151,3 +151,10 @@ Her parti: 3 konu kartı + 3 TTS metni + 3 önizleme isteği tek commit. Ömer �
 - [x] NY_YM_13_BAHARAT · Hangi ilin lezzeti: İzmir köfte (İzmir), Mesir macunu (Manisa, 41 baharat, UNESCO 2012), Sinop mantısı (Sinop; tuzak Kayseri) — kanca: "41 baharat"
 - Not: Sinop mantısı tescil yılı (2020 / 2022 haberi) net değil, kullanılmadı. Mesir macununda ilk Commons araması alakasız fotoğraf getirdi ("Mesir" = Mısır); anahtar "macun" + "sec": 2 ile düzeltildi. Yeni hazır fotoğraflar: kayseri_yaglama, pideli_kofte (kullanılmadı).
 - Not: Süreler 52/61/61 sn (Gemini Charon/Puck/Puck); havuza teslim, plan 25-27.01 13:00 (onay bekliyor).
+
+## Parti 24 — Karışık formatlar (2026-12-07)
+- [x] NY_EN_13_YOGUN · Nüfus yoğunluğu en yüksek 3 il (TÜİK ADNKS 2025): Yalova 395, Kocaeli 633, İstanbul 2.943 kişi/km² — kanca: "Tunceli'de km²'ye 11 kişi, birincide 267 kat fazla" (Türkiye 112)
+- [x] NY_HF_14_SANIYE · Görsel hafıza "5 saniyede 5 il": Uşak, Karabük, Iğdır (+Kocaeli, Siirt) — turuncu/yeşil/mor soruldu; bilgiler Karun Hazinesi, Safranbolu, 3 ülkeye komşu Iğdır
+- [x] NY_BL_13_YENI · UNESCO'ya son 5 yılda giren 3 antik yer: Arslantepe (Malatya, 2021), Gordion (Ankara, 2023), Sardes ve Bin Tepe (Manisa, 2025) — kanca: "En yenisi hangi ilde?" (BL_04'ün devamı)
+- Not: Yoğunlukta haberler yalnız ilk 3 ili sayıyla veriyor, liste 3'le sınırlandı. Türkiye'nin toplam UNESCO miras sayısı (haberlerde 22, UNESCO listesi kopyasında 20) farklı göründüğü için kullanılmadı. "En genç iller" konusu (Bartın 1991 … Düzce 1999) Ardahan/Iğdır/Yalova/Kilis/Osmaniye yıllarında kaynaklar çeliştiği için ertelendi.
+- Not: Süreler 63/57/51 sn (Gemini Charon/Puck/Charon), sesler ilk denemede tam; havuza teslim, plan 28-30.01 13:00 (onay bekliyor).

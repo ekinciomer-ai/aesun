@@ -1118,7 +1118,7 @@ function cizSayac() {
 // ===== Mahsup › Fatura: A3 (Aksaray 3) tedarikçi faturası + saatlik mahsup → mahsuplu fatura (KDV dahil)
 // Kaynaklar: 1) elle / PDF'ten eklenen kayıt (epias-ptf n8n/fatura/mahsup_A3.json, öncelikli) 2) fatura sistemi (gesfin) faturası.
 // Hesap: Net enerji = aktif enerji − mahsup kWh × 2,909687; BTV %1 net enerjiden; KDV %20. Gecikme bedeli iki taraftan da çıkarılır.
-const MF_AYLIK_BAS = '2026-05';   // kullanıcı kararı (7 Ara): mahsup kWh HER ZAMAN faturadaki gibi aylık; saatlik havuz yalnız bilgi
+const MF_AYLIK_BAS = '2026-11';   // Kasım 2026'dan itibaren aylık hesap; Eylül/Ekim saatlik havuzda kaldı (kullanıcı, 7 Ara — Eylül aylıkta hatalı)
 const MF_B = 2.909687, MF_TES = (OZ.tesisat || {}).A3 || '', MF_YOL = 'n8n/fatura/mahsup_A3.json';
 const MF = { kayit: null, gesfin: null, yuklendi: false, ay: null, form: null, durum: '' };
 const mfSayi = s => { if (s == null) return null; const t = String(s).trim().replace(/\s/g, ''); if (!t) return null; const n = Number(/,/.test(t) ? t.replace(/\./g, '').replace(',', '.') : t); return isFinite(n) ? n : null; };
@@ -1288,7 +1288,7 @@ function mfCiz() {
   el.innerHTML = '<div style="display:flex;flex-direction:column;gap:20px">'
     + (aylar.length ? sec + mfTablo(h) + mfKarsilastir(L) : '<div class="panel"><div class="k">Henüz A3 faturası yok. Aşağıdan PDF ile ekleyin.</div></div>')
     + mfFormHtml()
-    + '<div class="k">Mahsup kWh faturadaki gibi aylık hesaplanır: ay üretimi (T1 + T2) − T1 ve T2\'nin kendi tüketimi, Aksaray 3 tüketimiyle sınırlı (Mayıs 2026 öncesi elle girilen değer). Saatlik havuz değeri yalnız bilgi notudur. Mahsup birim fiyatı ' + say(MF_B, 6) + ' ₺/kWh (KDV hariç). Fatura sistemindeki (gesfin) fatura önceliklidir; elle / PDF kaydı yalnız orada olmayan ay için kullanılır.</div></div>';
+    + '<div class="k">Mahsup kWh Kasım 2026\'dan itibaren aylık hesaplanır (ay üretimi T1 + T2 − T1 ve T2\'nin kendi tüketimi, Aksaray 3 tüketimiyle sınırlı); Mayıs–Ekim 2026 saatlik havuz, Mayıs öncesi elle girilen değer. Mahsup birim fiyatı ' + say(MF_B, 6) + ' ₺/kWh (KDV hariç). Fatura sistemindeki (gesfin) fatura önceliklidir; elle / PDF kaydı yalnız orada olmayan ay için kullanılır.</div></div>';
 }
 // Seçili ayın günlük mahsup dökümü: yığılmış çubuk (üretim = mahsup + bedelli, tüketim = mahsup + şebeke) ve tablo
 // İlk sayaç verisinden bugüne aylık mahsup özeti (yıl ara toplamları + genel toplam)

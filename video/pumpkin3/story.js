@@ -331,7 +331,7 @@ export async function setup(ctx) {
   cue(PS(2) - .05, 'whoosh'); cue(PS(4) - .05, 'whoosh'); cue(PS(11) - .2, 'whoosh');
   cue(P(1, .3) - .15, 'rise', { dur: .3 }); cue(P(1, .82) - .15, 'rise', { dur: .3 }); cue(PS(7) - .2, 'rise', { dur: .3 }); cue(P(8, .3) - .15, 'rise', { dur: .3 }); cue(PS(9) - .2, 'rise', { dur: .3 });
   cue(PS(2), 'birds', { dur: PE(2) - PS(2) + .4 });
-  cue(PS(3) + .05, 'boom'); cue(PS(3) + .05, 'burner', { dur: 1.3 }); cue(PS(5) - .2, 'burner', { dur: .8 });
+  cue(.3, 'burner', { dur: 1.3 }); cue(PS(3) + .05, 'boom'); cue(PS(3) + .05, 'burner', { dur: 1.3 }); cue(PS(5) - .2, 'burner', { dur: .8 });
   cue(PS(4), 'tremble', { dur: PE(4) - PS(4) });
   cue(0, 'wind', { dur: PS(2) }); cue(PS(4), 'wind', { dur: DUR - PS(4) });
   cue(PS(6), 'shimmer'); cue(P(7, .6), 'snap'); cue(P(8, .3), 'shimmer');
@@ -363,8 +363,8 @@ export function frame(t, ctx) {
   const sn = snowy(t), pk = cast.pumpkin, ln = cast.limon;
   for (const f of dyn.flakes) f.visible = false;
   // brülör: P3'te uzun ateş, P5 başında kısa
-  const burn = (t >= PS(3) && t < PS(3) + 1.3) || (t >= PS(5) - .2 && t < PS(5) + .6) ? .75 + .25 * Math.sin(t * 47) : 0;
-  for (const b of [dyn.b0, dyn.b1]) { b.userData.flame.visible = burn > 0; b.userData.flame.scale.set(1, .7 + burn * .6, 1); b.userData.fl.intensity = burn * 9; }
+  const burn = (t >= .3 && t < 1.6) || (t >= PS(3) && t < PS(3) + 1.3) || (t >= PS(5) - .2 && t < PS(5) + .6) ? .75 + .25 * Math.sin(t * 47) : 0;
+  for (const b of [dyn.b0, dyn.b1]) { b.userData.flame.visible = burn > 0; const big = t < 1.6 ? 1.7 : 1; b.userData.flame.scale.set(big, (.7 + burn * .6) * big * 1.2, big); b.userData.fl.intensity = burn * 9; }
 
   const innerOn = burn * 6;
   for (const b of [dyn.b0, dyn.b1]) { b.userData.inner.intensity = innerOn; for (const r of b.userData.snowRim) r.visible = sn > .45; b.userData.cap.visible = sn > .35; b.userData.cap.scale.set(1, .5 * Math.min(1, sn), 1); }
@@ -402,7 +402,7 @@ export function frame(t, ctx) {
     const away = t >= PS(11) ? ramp(t, PS(11), DUR + 2) : 0;
     dyn.b1.position.set(-away * 3.5, away * 3, -away * 9);
     const bx = 200 - away * 3.5, by = away * 3, bz = -away * 9;
-    fx.burnGlow.position.set(bx, 3.0 + by, bz); fx.burnGlow.material.opacity = burn * .9;
+    fx.burnGlow.position.set(bx, 3.0 + by, bz); fx.burnGlow.material.opacity = Math.min(1, burn * (t < 1.6 ? 1.3 : .9)); fx.burnGlow.scale.setScalar(t < 1.6 ? 2.2 : 1);
     // gök ve ışık: şafak → beyaz
     dyn.skyDawn.visible = sn < .5; dyn.skyWhite.visible = sn >= .5;
     dyn.sun1.intensity = 3.4 * (1 - sn * .65); dyn.hemi1.intensity = 2.0 + sn * .9;

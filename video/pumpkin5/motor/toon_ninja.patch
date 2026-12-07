@@ -1,0 +1,28 @@
+--- /tmp/toon_once2.js	2026-12-07 21:56:46.794379321 +0300
++++ toon.js	2026-12-07 21:56:46.806812262 +0300
+@@ -141,6 +141,12 @@
+     g.strokeStyle = PLUM; cap(); g.stroke();
+     g.fillStyle = shade(col, .62); g.beginPath(); g.roundRect(-w * .48, -h * .47, w * .96, h * .11, 12); g.fill(); g.stroke();
+     g.strokeStyle = shade(col, 1.35); g.lineWidth = 3; g.setLineDash([9, 9]); g.beginPath(); g.moveTo(-w * .42, -h * .415); g.lineTo(w * .42, -h * .415); g.stroke(); g.setLineDash([]);
++  } else if (kind === 'ninja') {                       // ninja başlığı: başın üstünü saran bez, alında bağ, yanda uçuşan iki uç
++    const col = look.hatColor || '#c8323a', y0 = -h * .2;
++    const hood = () => { g.beginPath(); g.moveTo(-w * .53, y0 + h * .04); g.bezierCurveTo(-w * .6, -h * .75, w * .6, -h * .75, w * .53, y0 + h * .04); g.quadraticCurveTo(0, y0 - h * .06, -w * .53, y0 + h * .04); g.closePath(); };
++    shaded(g, hood, { cx: 0, cy: -h * .4, w: w * 1.1, h: h * .6 }, col, shade(col, .6), { lit, blur: 12, push: .12 }); g.strokeStyle = PLUM; hood(); g.stroke();
++    g.fillStyle = look.bandColor || shade(col, .55); g.beginPath(); g.moveTo(-w * .54, y0 - h * .02); g.quadraticCurveTo(0, y0 - h * .12, w * .54, y0 - h * .02); g.lineTo(w * .53, y0 + h * .05); g.quadraticCurveTo(0, y0 - h * .05, -w * .53, y0 + h * .05); g.closePath(); g.fill(); g.stroke();
++    for (const k of [0, 1]) { g.fillStyle = look.bandColor || shade(col, .55); g.beginPath(); g.moveTo(w * .5, y0); g.quadraticCurveTo(w * (.68 + k * .1), y0 + h * (.02 + k * .1), w * (.8 + k * .08), y0 + h * (.16 + k * .16)); g.lineTo(w * (.72 + k * .08), y0 + h * (.2 + k * .14)); g.quadraticCurveTo(w * .62, y0 + h * .08, w * .48, y0 + h * .05); g.closePath(); g.fill(); g.stroke(); }
+   } else if (kind === 'kasket' || kind === 'kep') {     // kasket: düz yassı şapka ve kısa siper; kep: lacivert üniforma kepi, beyaz bant
+     const col = look.hatColor || (kind === 'kep' ? '#24305a' : '#6a5a48'), y0 = -h * .36;
+     const top = () => { g.beginPath(); g.moveTo(-w * .5, y0); g.bezierCurveTo(-w * .52, y0 - h * .34, w * .5, y0 - h * .4, w * .54, y0 - h * .02); g.closePath(); };
+@@ -503,6 +509,12 @@
+       for (const dx of [-.12, 0, .12]) { g.beginPath(); g.moveTo(dx * hw, -hh * .5); g.lineTo(dx * hw * .8, -hh * .3); g.stroke(); }
+       for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * hw * .5, -hh * .02); g.lineTo(s * hw * .36, hh * .02); g.stroke(); } g.restore(); }
+     face(g, hw, hh, p, L);                                                     // after the hat: raised brows stay visible on its edge
++    if (L.mask) {                                                          // ninja maskesi: burundan aşağısını örter (ağız görünmez; duygu gözle)
++      const mk = () => { g.beginPath(); g.moveTo(-hw * .5, hh * .02); g.quadraticCurveTo(0, -hh * .04, hw * .5, hh * .02); g.bezierCurveTo(hw * .46, hh * .4, hw * .2, hh * .52, 0, hh * .52); g.bezierCurveTo(-hw * .2, hh * .52, -hw * .46, hh * .4, -hw * .5, hh * .02); g.closePath(); };
++      g.save(); hp(); g.clip(); shaded(g, mk, { cx: 0, cy: hh * .27, w: hw, h: hh * .5 }, L.mask, shade(L.mask, .62), { lit, blur: 10, push: .1 }); g.restore();
++      g.strokeStyle = PLUM; g.lineWidth = 7; g.beginPath(); g.moveTo(-hw * .5, hh * .02); g.quadraticCurveTo(0, -hh * .04, hw * .5, hh * .02); g.stroke();
++      g.strokeStyle = shade(L.mask, .55); g.lineWidth = 4; g.beginPath(); g.moveTo(-hw * .2, hh * .22); g.quadraticCurveTo(0, hh * .26, hw * .2, hh * .22); g.stroke();
++    }
+     if (L.whiskers) { g.strokeStyle = PLUM; g.lineWidth = 3.5; g.lineCap = 'round';                  // bıyıklar
+       for (const s of [-1, 1]) for (const k of [-1, 0, 1]) { g.beginPath(); g.moveTo(s * hw * .14, hh * .16 + k * 8); g.quadraticCurveTo(s * hw * .34, hh * .12 + k * 14, s * hw * .52, hh * .1 + k * 22); g.stroke(); } }
+     if (p.sweat) { g.globalAlpha = Math.min(1, p.sweat); g.fillStyle = '#9fd4ff'; g.strokeStyle = PLUM; g.lineWidth = 5; g.beginPath(); g.moveTo(hw * .44, -hh * .3); g.quadraticCurveTo(hw * .58, -hh * .08, hw * .47, -hh * .04); g.quadraticCurveTo(hw * .35, -hh * .08, hw * .44, -hh * .3); g.fill(); g.stroke(); g.globalAlpha = 1; }

@@ -174,7 +174,7 @@ function buildCity(scene) {
   dyn.cars = []; const carCols = ['#e8e8ec', '#3a3a44', '#c8323a', '#3a6ac8', '#8a8a90', '#4a8a4a', '#d8a03a', '#f2c42a'];
   for (const lane of [-3.4, 0, 3.4]) for (let z = -90; z < 90; z += 5.4 + R() * 1.5) {
     if (lane === 0 && z > -5 && z < 11) continue;
-    if (lane === 3.4 && z > -18 && z < 2) continue;                       // bizim taksinin yeri
+    if (lane === 3.4 && z > -18 && z < 7) continue;                       // bizim taksinin yeri
     const isBus = R() < .07, c = isBus ? null : car(carCols[Math.floor(R() * carCols.length)], { taxi: R() < .15 });
     if (isBus) { const b = new THREE.Group(); box(b, 2.4, 2.8, 10, flat('#e8a03a'), 0, 1.7, 0); box(b, 2.42, .6, 9.6, flat('#4a6a8a'), 0, 2.3, 0); b.position.set(300 + lane, 0, z + 2); scene.add(b); dyn.cars.push(b); z += 6; continue; }
     c.position.set(300 + lane, 0, z); c.rotation.y = (R() - .5) * .06; scene.add(c); dyn.cars.push(c);
@@ -274,7 +274,7 @@ function cameraPath() {
     { t: PS(2) + .05, dur: .3, move: 'whip', pos: [302.6, 1.2, 1.6], look: [300.6, .9, -.5], fov: 48, creep: .25 },
     { t: P(2, .62), dur: .45, pos: [302.9, .7, -.9], look: [301.2, .4, -.4], fov: 46, creep: .3 },
     // kovalamaca: arabaların arasından, alçak takip
-    { t: PS(3) - .05, dur: .3, move: 'whip', pos: [302.6, .9, -2.5], look: [303.6, .5, -9], fov: 56, creep: .2, drift: .2 },
+    { t: PS(3) - .05, dur: .3, move: 'whip', pos: [302.6, 1.3, 1.6], look: [301.7, .45, -6], fov: 60, creep: .2, drift: .2 },
     // rögar: yukarıdan aralık kapak, sonra kanalda iniş
     { t: PS(4) + .05, dur: .3, move: 'whip', pos: [306.2, 2.6, -11.2], look: [304.3, .3, -14], fov: 52, creep: .25 },
     { t: P(4, .62), dur: .3, move: 'whip', pos: [499.2, 1.9, 6.5], look: [501.4, 1.8, 10], fov: 56, creep: .2 },
@@ -283,7 +283,7 @@ function cameraPath() {
     { t: P(5, .62), dur: P(5, .62) - PS(5) - .6, pos: [500.1, 1.7, -18], look: [500, 2.0, -26], fov: 50, creep: .3 },
     { t: P(5, .8), dur: .32, move: 'whip', pos: [700, 2.6, 11], look: [700, 1.4, 0], fov: 58, creep: .25, drift: .1 },
     // fare minderde: alçak, yakın
-    { t: PS(6) - .05, dur: .3, move: 'whip', pos: [701.2, .25, 1.8], look: [700, .1, 0], fov: 44, creep: .3 },
+    { t: PS(6) - .05, dur: .3, move: 'whip', pos: [700.4, .3, 2.1], look: [699.9, .12, .9], fov: 46, creep: .3 },
     // kaos: geniş ve yüksek, sonra dövüşçülerin arasından
     { t: PS(7) + .05, dur: .3, move: 'whip', pos: [704.5, 4.2, 6.5], look: [700, .6, -.5], fov: 56, creep: .2 },
     { t: P(7, .55), dur: .4, pos: [701.6, 1.3, 2.6], look: [699.8, 1, -1.5], fov: 50, creep: .3 },
@@ -318,7 +318,7 @@ export async function setup(ctx) {
   // çember: iç halka ayakta (r 5,6), dış halka basamakta (r 8,4); 12 temel × 4 kopya
   dyn.ring = []; for (let i = 0; i < 48; i++) { const outer = i % 2, a = i / 48 * Math.PI * 2 + outer * .07, r = outer ? 8.4 : 5.6; if (Math.abs(Math.sin(a)) < .18 && Math.cos(a) > 0 && false) continue; if (Math.sin(a) < -.75 && !outer) continue; if (Math.sin(a) * r < -5 && Math.abs(Math.cos(a) * r) < 3.8) continue; dyn.ring.push({ a, r, y: outer ? .5 : 0, base: i % 12 }); }
   clones = dyn.ring.map(p => cloneOf(ninjas[p.base], scene));
-  dyn.carrier = carrier(); scene.add(dyn.carrier); dyn.mouse = mouse(); scene.add(dyn.mouse);
+  dyn.carrier = carrier(); scene.add(dyn.carrier); dyn.mouse = mouse(); dyn.mouse.scale.setScalar(1.7); scene.add(dyn.mouse);
   dyn.cam = cameraPath();
   const cue = (t, type, extra = {}) => CUES.push({ t: +t.toFixed(3), type, ...extra });
   cue(PS(2) - .05, 'whoosh'); cue(PS(5) - .05, 'whoosh'); cue(PS(7) - .05, 'whoosh');

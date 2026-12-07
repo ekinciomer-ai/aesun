@@ -271,13 +271,17 @@ def github_yaz(env, satirlar):
             data = json.loads(base64.b64decode(icerik).decode("utf-8"))
         degisen = 0
         for x in satirlar:
-            if x["aralik"] < 4:  # saat tamamlanmadı
+            if x["aralik"] < 4 and not x.get("kesinti"):  # saat tamamlanmadı
                 continue
             tes, kod, _, carpan, key = anahtar[x["tesisat"]]
             ab = data.setdefault(key, {"tesisat_no": tes, "carpan": float(carpan), "veri": {}})
             gun = ab.setdefault("veri", {}).setdefault(x["tarih"], {})
             yeni = {"cekis": x["cekis_kwh"], "veris": x["veris_kwh"]}
             s_ = f'{x["saat"]:02d}'
+            if x.get("kesinti"):
+                if gun.get(s_) and not gun[s_].get("kesinti"):
+                    continue   # kesinti tahmini gerçek (tam) saati asla ezmez
+                yeni["kesinti"] = True
             if gun.get(s_) != yeni:
                 gun[s_] = yeni
                 degisen += 1
@@ -304,13 +308,17 @@ def _birlestir(data, satirlar):
     anahtar = {a[0]: a for a in ABONE}
     degisen = 0
     for x in satirlar:
-        if x["aralik"] < 4:
+        if x["aralik"] < 4 and not x.get("kesinti"):
             continue
         tes, kod, _, carpan, key = anahtar[x["tesisat"]]
         ab = data.setdefault(key, {"tesisat_no": tes, "carpan": float(carpan), "veri": {}})
         gun = ab.setdefault("veri", {}).setdefault(x["tarih"], {})
         yeni = {"cekis": x["cekis_kwh"], "veris": x["veris_kwh"]}
         s_ = f'{x["saat"]:02d}'
+        if x.get("kesinti"):
+            if gun.get(s_) and not gun[s_].get("kesinti"):
+                continue
+            yeni["kesinti"] = True
         if gun.get(s_) != yeni:
             gun[s_] = yeni
             degisen += 1
@@ -544,7 +552,7 @@ def reaktif_gecmis(s, env, gun=120, pencere=18):
 TAMAMLAMA_GUN = 10
 PENCERE_GUN = 10          # bir istekte ≤ 2000 kayıt: 10 gün × 96 = 960
 TAMAMLAMA_SURE_SN = 1200  # sef_pi 2400 sn'de keser; aşılırsa işaret konmaz, sonraki saat yeniden dener
-GUNLUK_ISARET = KLASOR / "osos_gunluk"
+GUNLUK_ISARET = KLASOR / "osos_gunluk2"   # 7 Ara: kesinti doldurma eklendi, bugün bir kez daha çalışsın
 
 
 def tamamlama_plani(bugun):
@@ -595,6 +603,34 @@ def gecmis_cek(s, env, wid_coz, bas, son, simdi):
             p = q + timedelta(days=1)
             time.sleep(1)
     return satirlar, reaktif, hatalar, not hatalar
+
+
+def kesinti_doldur(satirlar, bas, son):
+    """Kapanmış günlerde (bas..son) sayacın 4 kaydını tutmadığı saatler: sayaç enerjisiz / kayıt yok = elektrik kesintisi.
+    Gelen kısmi kayıtların toplamı (hiç kayıt yoksa 0) 'kesinti' işaretiyle yazılır; endeks farkı sonraki kayıtta
+    olduğundan ay toplamı korunur. Yalnız o gün o abonenin MEDAŞ'tan verisi geldiyse (çekim hatası sıfır yazdırmaz).
+    Sonradan tam (4 kayıt) gelen saat kesinti tahmininin yerine geçer."""
+    var = {(x["tesisat"], x["tarih"], x["saat"]): x for x in satirlar}
+    gunler = {(x["tesisat"], x["tarih"]) for x in satirlar if x["aralik"] > 0}
+    ornek = {x["tesisat"]: x for x in satirlar}
+    eklenen = 0
+    for tes, tarih in sorted(gunler):
+        if not (f"{bas:%Y-%m-%d}" <= tarih <= f"{son:%Y-%m-%d}"):
+            continue
+        for h in range(24):
+            x = var.get((tes, tarih, h))
+            if x and x["aralik"] >= 4:
+                continue
+            if x:
+                x["kesinti"] = True
+            else:
+                o = ornek[tes]
+                var[(tes, tarih, h)] = {"tesisat": tes, "kod": o["kod"], "tarih": tarih, "saat": h, "veris_kwh": 0.0,
+                                        "cekis_kwh": 0.0, "aralik": 0, "guncellendi": o["guncellendi"], "kesinti": True}
+            eklenen += 1
+    if eklenen:
+        log(f"kesinti: {eklenen} saat sayaç kaydı eksik → kesinti olarak yazılacak")
+    return [var[k] for k in sorted(var)]
 
 
 def satir_birlestir(*listeler):
@@ -690,6 +726,8 @@ def main():
         except Exception as e:
             g_sat, g_rk, g_hata, tamam = [], {}, [str(e)], False
         satirlar = satir_birlestir(g_sat, satirlar)
+        if g_sat:   # dünü kapanmamış saydırma: yalnız dünden önceki günler
+            satirlar = kesinti_doldur(satirlar, t_bas, t_son - timedelta(days=1))
         for key, saatler in g_rk.items():
             for k, v in saatler.items():
                 if v.get("n", 0) >= REAKTIF.setdefault(key, {}).get(k, {}).get("n", 0):

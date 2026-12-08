@@ -2907,7 +2907,7 @@ async function cizAnaliz() {
 }
 // ===== Fatura analizi: fatura.aksarayenerji.net (gesfin) faturaları ↔ sayaç (OSOS) ↔ inverter =====
 const FAT_TES = Object.fromEntries(Object.entries(OZ.tesisat || {}).map(([k, v]) => [v, k]));
-const fatSec = { ab: 'hepsi', yil: null, ay: null, sekme: 'genel', rAy: null };
+const fatSec = { ab: 'hepsi', yil: null, ay: null, sekme: 'genel', rAy: null, rGun: null };
 let FATG = null;
 async function fatYukle() {
   if (FATG && Date.now() - FATG._t < 10 * 60e3) return FATG;
@@ -2973,7 +2973,7 @@ async function fatReaktif(FT, osos, abler) {
     if (!gun) return null;
     const prof = saat.map(x => x.n ? x.q / x.n : 0);
     const gece = [0, 1, 2, 3, 4, 21, 22, 23].map(i => prof[i]), geceQ = gece.reduce((a, b) => a + b, 0) / gece.length;
-    return { ...S, c, v, gun, ind: c ? S.ri / c * 100 : null, kap: c ? S.rc / c * 100 : null, vKap: v ? S.rco / v * 100 : null, vInd: v ? S.rio / v * 100 : null, gs, prof, geceQ, veriYok: S.ri + S.rc + S.rio + S.rco === 0 };
+    return { ...S, c, v, gun, ind: c ? S.ri / c * 100 : null, kap: c ? S.rc / c * 100 : null, vKap: v ? S.rco / v * 100 : null, vInd: v ? S.rio / v * 100 : null, gs, rv: r.veri || {}, ev: e, prof, geceQ, veriYok: S.ri + S.rc + S.rio + S.rco === 0 };
   };
   // faturalardaki reaktif cezaları (seçili yıl, fatura ayına göre)
   const ceza = {}; for (const f of FT) { if (!f.tarih.startsWith(yil) || !f.turTL.reaktif) continue; const a = +f.tarih.slice(5, 7); ((ceza[f.kod] = ceza[f.kod] || {})[a] = (ceza[f.kod][a] || 0) + Math.abs(f.turTL.reaktif)); }
@@ -2983,7 +2983,19 @@ async function fatReaktif(FT, osos, abler) {
   const kodlar = fatSec.ab !== 'hepsi' && RK_OS[fatSec.ab] ? [fatSec.ab] : Object.keys(RK_OS);
   const O = Object.fromEntries(kodlar.map(k => [k, ozet(k, m)]));
   // ---- üst özet: ay seçimi + abone durum şeridi + cezalar
-  let h = '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><span class="k">Dönem</span><span class="tursec">' + ayl.map(a => '<button type="button" aria-pressed="' + (a === m) + '" onclick="fatSec.rAy=\'' + a + '\';cizFatura()">' + AYK[+a.slice(5) - 1] + (a === buAy ? ' (süren)' : '') + '</button>').join('') + '</span></div>';
+  const gunSay = new Date(+m.slice(0, 4), +m.slice(5, 7), 0).getDate();
+  if (fatSec.rGun && (+fatSec.rGun < 1 || +fatSec.rGun > gunSay)) fatSec.rGun = null;
+  const rG = fatSec.rGun;
+  const ayKay = d => { const x = ayl.indexOf(m) + d; return x >= 0 && x < ayl.length ? 'fatSec.rAy=\'' + ayl[x] + '\';fatSec.rGun=null;cizFatura()' : ''; };
+  const gunKay = d => { const g = (rG ? +rG : (d > 0 ? 0 : gunSay + 1)) + d; return g >= 1 && g <= gunSay ? 'fatSec.rGun=\'' + String(g).padStart(2, '0') + '\';cizFatura()' : ''; };
+  const okB = (js, t, ad) => '<button type="button" aria-label="' + ad + '" ' + (js ? 'onclick="' + js + '"' : 'disabled') + ' style="border:1px solid #D0D5DD;background:#fff;border-radius:8px;padding:6px 10px;font-size:14px;cursor:' + (js ? 'pointer' : 'default') + ';opacity:' + (js ? 1 : .4) + '">' + t + '</button>';
+  const sec = 'border:1px solid #D0D5DD;border-radius:8px;padding:6px 10px;font-size:14px;font-weight:600;background:#fff';
+  let h = '<div class="panel" style="flex-direction:row;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 14px">'
+    + '<span style="font-weight:700">Dönem</span>'
+    + '<span style="display:inline-flex;gap:4px;align-items:center"><span class="k" style="font-size:12.5px">Ay</span>' + okB(ayKay(-1), '◀', 'önceki ay') + '<select aria-label="Ay" style="' + sec + '" onchange="fatSec.rAy=this.value;fatSec.rGun=null;cizFatura()">' + ayl.map(a => '<option value="' + a + '"' + (a === m ? ' selected' : '') + '>' + AYLAR[+a.slice(5) - 1] + ' ' + a.slice(0, 4) + (a === buAy ? ' (süren)' : '') + '</option>').join('') + '</select>' + okB(ayKay(1), '▶', 'sonraki ay') + '</span>'
+    + '<span style="display:inline-flex;gap:4px;align-items:center"><span class="k" style="font-size:12.5px">Gün</span>' + okB(gunKay(-1), '◀', 'önceki gün') + '<select aria-label="Gün" style="' + sec + '" onchange="fatSec.rGun=this.value||null;cizFatura()"><option value="">Tüm ay (günlük)</option>' + Array.from({ length: gunSay }, (_, i) => { const g = String(i + 1).padStart(2, '0'); return '<option value="' + g + '"' + (g === rG ? ' selected' : '') + '>' + (i + 1) + ' ' + AYLAR[+m.slice(5) - 1] + ' (saatlik)</option>'; }).join('') + '</select>' + okB(gunKay(1), '▶', 'sonraki gün') + '</span>'
+    + (rG ? '<button type="button" onclick="fatSec.rGun=null;cizFatura()" style="border:0;background:none;color:#175CD3;cursor:pointer;font-size:13px">× tüm aya dön</button>' : '<span class="k" style="font-size:12.5px">Grafikte bir güne tıklayınca o günün saatlik görünümü açılır.</span>')
+    + '</div>';
   h += '<div class="panel" style="gap:14px"><div class="bas"><h2>Reaktif durumu · ' + AYLAR[+m.slice(5) - 1] + ' ' + yil + '</h2><span class="k">Limit: endüktif ≤ %20, kapasitif ≤ %15 (şebekeden çekilen aktif enerjiye oranla)</span></div>'
     + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">'
     + kodlar.map(k => { const d = DUR[durumOf(O[k])]; return '<a href="#rk-' + k + '" style="text-decoration:none;color:inherit;border-radius:12px;padding:12px;background:' + d[1] + ';border:1px solid ' + d[0] + '44;display:flex;flex-direction:column;gap:4px"><span style="font-size:26px;line-height:1;color:' + d[0] + ';font-weight:800">' + d[2] + '</span><b style="font-size:14px">' + esc(fatAd(k)) + '</b><span style="font-size:12.5px;color:' + d[0] + ';font-weight:600">' + d[3] + '</span>' + (cezaTop(k) ? '<span style="font-size:12px;color:#6941C6;font-weight:700">● ' + say(cezaTop(k), 0) + ' ₺ ceza (' + yil + ')</span>' : '') + '</a>'; }).join('')
@@ -3012,9 +3024,12 @@ async function fatReaktif(FT, osos, abler) {
     return s + '</svg>';
   };
   // Günlük çubuklar (aktif kWh, endüktif ve kapasitif kVArh aynı ölçekte) + ay başından kümülatif oran çizgileri (sağ eksen %)
-  const yonGrafik = (o, yon, ay) => {
-    const ck = yon === 'cekis', A = ck ? 'c' : 'v', I = ck ? 'ri' : 'rio', K = ck ? 'rc' : 'rco';
-    const gs = o.gs, n = gs.length, W = 560, H = 210, L = 46, R = 44, T = 12, B = 24, cw = (W - L - R) / n;
+  const yonGrafik = (o, yon, ay, gun) => {
+    const ck = yon === 'cekis', A = ck ? 'c' : 'v', I = ck ? 'ri' : 'rio', K = ck ? 'rc' : 'rco', ayAd = AYLAR[+ay.slice(5) - 1] + ' ' + ay.slice(0, 4);
+    const SA = Array.from({ length: 24 }, (_, i) => String(i).padStart(2, '0'));
+    const gs = gun ? SA.map(hh => { const rr = (o.rv[ay + '-' + gun] || {})[hh], ee = (o.ev[ay + '-' + gun] || {})[hh] || {};
+        return { c: +ee.cekis || 0, v: +ee.veris || 0, ri: rr ? +rr.ri || 0 : 0, rc: rr ? +rr.rc || 0 : 0, rio: rr ? +rr.rio || 0 : 0, rco: rr ? +rr.rco || 0 : 0, var: !!rr }; }) : o.gs;
+    const donem = gun ? (+gun) + ' ' + ayAd + ' · saatlik' : ayAd + ' · günlük', n = gs.length, W = 560, H = 210, L = 46, R = 44, T = 12, B = 24, cw = (W - L - R) / n;
     const yuvarla = x => { const u = Math.pow(10, Math.floor(Math.log10(x))), r = x / u; return (r <= 1 ? 1 : r <= 2 ? 2 : r <= 4 ? 4 : r <= 8 ? 8 : 10) * u; };
     const mxE = yuvarla(Math.max(1, ...gs.map(g => Math.max(g[A], g[I], g[K]))));
     let tA = 0, tI = 0, tK = 0; const oI = [], oK = [];
@@ -3025,22 +3040,22 @@ async function fatReaktif(FT, osos, abler) {
     for (let i = 0; i <= 4; i++) { const y = T + (H - T - B) * i / 4; s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '" stroke="#EAECF0"/><text x="' + (L - 4) + '" y="' + (y + 4) + '" font-size="10" fill="#667085" text-anchor="end">' + say(mxE * (1 - i / 4), 0) + '</text><text x="' + (W - R + 4) + '" y="' + (y + 4) + '" font-size="10" fill="#667085">%' + say(mxO * (1 - i / 4), 0) + '</text>'; }
     if (ck) [[20, '#E8622A'], [15, '#2a78d6']].forEach(([l, r]) => { if (l <= mxO) s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yO(l) + '" y2="' + yO(l) + '" stroke="' + r + '" stroke-dasharray="5 4" opacity=".8"/>'; });
     const bw = Math.max(1, cw * 0.26);
-    gs.forEach((g, i) => { const x = L + i * cw, gun = String(i + 1).padStart(2, '0') + '.' + ay.slice(5, 7);
-      const tt = '<title>' + gun + ' · aktif ' + say(g[A], 0) + ' kWh · endüktif ' + say(g[I], 1) + ' kVArh · kapasitif ' + say(g[K], 1) + ' kVArh' + (oI[i] != null ? ' · ay başından oran end. %' + say(oI[i], 1) + ' / kap. %' + say(oK[i], 1) : '') + '</title>';
-      s += '<g>' + tt + '<rect x="' + x + '" y="' + T + '" width="' + cw + '" height="' + (H - T - B) + '" fill="transparent"/>';
+    gs.forEach((g, i) => { const x = L + i * cw, et = gun ? (+gun) + ' ' + AYLAR[+ay.slice(5) - 1] + ' ' + SA[i] + ':00' : (i + 1) + ' ' + AYLAR[+ay.slice(5) - 1];
+      const tt = '<title>' + et + ' · aktif ' + say(g[A], 0) + ' kWh · endüktif ' + say(g[I], 1) + ' kVArh · kapasitif ' + say(g[K], 1) + ' kVArh' + (oI[i] != null ? ' · ' + (gun ? 'gün' : 'ay') + ' başından oran end. %' + say(oI[i], 1) + ' / kap. %' + say(oK[i], 1) : '') + (gun ? '' : ' · tıkla: saatlik') + '</title>';
+      s += '<g' + (gun ? '' : ' style="cursor:pointer" onclick="fatSec.rGun=\'' + String(i + 1).padStart(2, '0') + '\';cizFatura()"') + '>' + tt + '<rect x="' + x + '" y="' + T + '" width="' + cw + '" height="' + (H - T - B) + '" fill="transparent"/>';
       [[g[A], '#C3C9D2', 0], [g[I], '#E8622A', 1], [g[K], '#2a78d6', 2]].forEach(([z, r, j]) => { if (z > 0) s += '<rect x="' + (x + cw * 0.11 + j * bw) + '" y="' + yE(z) + '" width="' + bw + '" height="' + Math.max(0.8, H - B - yE(z)) + '" fill="' + r + '"/>'; });
-      s += '</g>'; if ((i + 1) % 5 === 0 || i === 0) s += '<text x="' + (x + cw / 2) + '" y="' + (H - 8) + '" font-size="10" fill="#667085" text-anchor="middle">' + (i + 1) + '</text>'; });
+      s += '</g>'; if (gun ? i % 3 === 0 : ((i + 1) % 5 === 0 || i === 0)) s += '<text x="' + (x + cw / 2) + '" y="' + (H - 8) + '" font-size="10" fill="#667085" text-anchor="middle">' + (gun ? SA[i] : i + 1) + '</text>'; });
     const cizgi = (a, r) => { let p = '', d = false; a.forEach((z, i) => { if (z == null) { d = false; return; } p += (d ? 'L' : 'M') + (L + i * cw + cw / 2).toFixed(1) + ' ' + yO(z).toFixed(1); d = true; }); return p ? '<path d="' + p + '" fill="none" stroke="' + r + '" stroke-width="2.2"/>' : ''; };
-    s += cizgi(oI, '#B54708') + cizgi(oK, '#1849A9') + '<text x="' + (L - 4) + '" y="' + (H - 8) + '" font-size="10" fill="#667085" text-anchor="end">gün</text></svg>';
+    s += cizgi(oI, '#B54708') + cizgi(oK, '#1849A9') + '<text x="' + (L - 4) + '" y="' + (H - 8) + '" font-size="10" fill="#667085" text-anchor="end">' + (gun ? 'saat' : 'gün') + '</text></svg>';
     const oranI = tA ? tI / tA * 100 : null, oranK = tA ? tK / tA * 100 : null, asI = ck && oranI > 20, asK = ck && oranK > 15;
     const kut = (r, t) => '<span style="display:inline-flex;align-items:center;gap:4px"><span style="display:inline-block;width:10px;height:10px;background:' + r + ';border-radius:2px"></span>' + t + '</span>';
     return '<div style="border:1px solid #EAECF0;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px">'
-      + '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px"><b style="font-size:14px">' + (ck ? '⬇ Çekiş (şebekeden alınan) — cezaya esas' : '⬆ Veriş (şebekeye verilen) — cezaya girmez') + '</b></div>'
+      + '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px"><b style="font-size:14px">' + (ck ? '⬇ Çekiş (şebekeden alınan) — cezaya esas' : '⬆ Veriş (şebekeye verilen) — cezaya girmez') + '</b><span style="font-size:13px;font-weight:700;color:#1E2125;background:#F2F4F7;border-radius:6px;padding:2px 8px">' + donem + '</span></div>'
       + '<div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px"><span>Aktif <b>' + say(tA, 0) + ' kWh</b></span>'
       + '<span style="color:#B54708">Endüktif <b>' + say(tI, 0) + ' kVArh</b> · <b style="color:' + (asI ? '#B42318' : 'inherit') + '">%' + (oranI == null ? '—' : say(oranI, 1)) + (ck ? (asI ? ' ⚠ sınır %20' : ' ✓ sınır %20') : '') + '</b></span>'
       + '<span style="color:#1849A9">Kapasitif <b>' + say(tK, 0) + ' kVArh</b> · <b style="color:' + (asK ? '#B42318' : 'inherit') + '">%' + (oranK == null ? '—' : say(oranK, 1)) + (ck ? (asK ? ' ⚠ sınır %15' : ' ✓ sınır %15') : '') + '</b></span></div>'
       + s
-      + '<div class="k" style="display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px">' + kut('#C3C9D2', 'aktif kWh') + kut('#E8622A', 'endüktif kVArh') + kut('#2a78d6', 'kapasitif kVArh') + '<span style="color:#B54708">━ endüktif oran</span><span style="color:#1849A9">━ kapasitif oran</span>' + (ck ? '<span>┄ sınır: <span style="color:#E8622A">endüktif %20</span>, <span style="color:#2a78d6">kapasitif %15</span></span>' : '') + '<span>(oran: ay başından birikimli reaktif ÷ aktif, sağ eksen)</span></div></div>';
+      + '<div class="k" style="display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px">' + kut('#C3C9D2', 'aktif kWh') + kut('#E8622A', 'endüktif kVArh') + kut('#2a78d6', 'kapasitif kVArh') + '<span style="color:#B54708">━ endüktif oran</span><span style="color:#1849A9">━ kapasitif oran</span>' + (ck ? '<span>┄ sınır: <span style="color:#E8622A">endüktif %20</span>, <span style="color:#2a78d6">kapasitif %15</span></span>' : '') + '<span>(oran: ' + (gun ? 'gün' : 'ay') + ' başından birikimli reaktif ÷ aktif, sağ eksen)</span></div></div>';
   };
   const cezaSerit = k => '<div style="display:grid;grid-template-columns:repeat(12,1fr);gap:3px">' + AYK.map((a, i) => { const v = (ceza[k] || {})[i + 1]; return '<div title="' + AYLAR[i] + (v ? ': ' + say(v, 0) + ' ₺ reaktif cezası' : ': ceza yok') + '" style="display:flex;flex-direction:column;align-items:center;gap:2px"><span style="width:100%;height:12px;border-radius:3px;background:' + (v ? '#6941C6' : '#F2F4F7') + '"></span><span style="font-size:9.5px;color:#98A2B3">' + a[0] + '</span></div>'; }).join('') + '</div>';
   const teshis = (k, o) => {
@@ -3074,7 +3089,7 @@ async function fatReaktif(FT, osos, abler) {
     const { S, C } = teshis(k, o);
     h += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">' + olcer('Endüktif / çekiş', o.ind, 20, '#E8622A') + olcer('Kapasitif / çekiş', o.kap, 15, '#2a78d6') + '</div>'
       + '<div style="display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px" class="k"><span>Çekiş <b style="color:#1E2125">' + say(o.c, 0) + ' kWh</b></span><span>Endüktif <b style="color:#E8622A">' + say(o.ri, 0) + ' kVArh</b></span><span>Kapasitif <b style="color:#2a78d6">' + say(o.rc, 0) + ' kVArh</b></span><span>' + o.gun + ' gün</span></div>'
-      + yonGrafik(o, 'cekis', m) + yonGrafik(o, 'veris', m)
+      + yonGrafik(o, 'cekis', m, rG) + yonGrafik(o, 'veris', m, rG)
       + '<div><div style="font-size:13px;font-weight:600;margin-bottom:4px">' + yil + ' faturalarında reaktif cezası (fatura ayı)</div>' + cezaSerit(k) + '</div>'
       + '<div style="display:grid;gap:8px">' + (S.length ? '<div style="background:' + (durumOf(o) === 'asim' ? '#FDECEC' : '#FFF4E0') + ';border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.5"><b style="color:' + (durumOf(o) === 'asim' ? '#B42318' : '#B25E00') + '">⚠ Sorun</b>' + S.map(x => '<div>• ' + x + '</div>').join('') + '</div>' : '<div style="background:#E7F5EC;border-radius:10px;padding:10px 12px;font-size:13.5px"><b style="color:#1E7A3C">✓ Sorun yok</b> · oranlar limit içinde</div>')
       + '<div style="background:#E7F5EC;border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.5"><b style="color:#1E7A3C">🛠 Çözüm</b>' + C.map(x => '<div>• ' + x + '</div>').join('') + '</div></div></section>';

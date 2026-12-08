@@ -42,3 +42,7 @@ Yazım: `- [tarih verildi] konu · (varsa not)`
 - [07.12.2026] Mevlana Haftası (7–17 Aralık) ↔ "Gel, ne olursan ol" dörtlüğü kimin? · AS_GT_YINEGEL · önerilen 08.12 13:00 (gündem, otomatik, 2D)
 - [07.12.2026] AEK–Galatasaray (8 Aralık, Şampiyonlar Ligi) ↔ AEK 1924, Konstantinopolis Atletik Birliği · AS_SP_AEK1924 · önerilen 08.12 16:30 (gündem, otomatik, eskiz)
 - [07.12.2026] Türkiye turizmde dünya 4.'sü, 62 milyon ziyaretçi ↔ Evliya Çelebi 1611, Seyahatname · AS_GT_EVLIYA1611 · önerilen 08.12 19:30 (gündem, otomatik, 2D)
+- [08.12.2026] Bakanlığın 93 kayıtlık gıda hilesi listesi ↔ Kanunname-i İhtisab-ı Bursa 1502 · AS_GT_IHTISAB1502 · önerilen 09.12 10:00 (gündem, otomatik, eskiz)
+- [08.12.2026] FIVB Kadınlar Kulüpler Dünya Şampiyonası (VakıfBank, Eczacıbaşı) ↔ voleybolun İstanbul'a gelişi 1919 · AS_SP_VOLEYBOL1919 · önerilen 09.12 13:00 (gündem, otomatik, 2D)
+- [08.12.2026] LASK–Fenerbahçe (9 Aralık, Şampiyonlar Ligi) ↔ Fenerbahçe'nin ilk Avrupa maçı, Csepel 1959 · AS_SP_FENER1959 · önerilen 09.12 16:30 (gündem, otomatik, eskiz)
+- [08.12.2026] 10 Aralık Nobel ödül töreni ↔ Alfred Nobel'in vasiyeti 1895 · AS_GT_NOBEL1895 · önerilen 09.12 19:30 (gündem, otomatik, 2D)

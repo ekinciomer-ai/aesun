@@ -1,0 +1,1 @@
+geçici aktarım dalı, silinebilir

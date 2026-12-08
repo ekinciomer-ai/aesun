@@ -2967,7 +2967,7 @@ async function fatReaktif(FT, osos, abler) {
     if (!r) return null;
     const S = { ri: 0, rc: 0, rio: 0, rco: 0 }, saat = Array.from({ length: 24 }, () => ({ q: 0, n: 0 })); let c = 0, v = 0, gun = 0;
     for (const [g, s] of Object.entries(r.veri || {})) { if (!g.startsWith(ay)) continue; gun++;
-      for (const [h, x] of Object.entries(s)) { for (const k in S) S[k] += +x[k] || 0; const i = (+h + 23) % 24; saat[i].q += (+x.ri || 0) + (+x.rio || 0) - (+x.rc || 0) - (+x.rco || 0); saat[i].n++; } }
+      for (const [h, x] of Object.entries(s)) { for (const k in S) S[k] += +x[k] || 0; const i = (+h + 23) % 24; saat[i].q += (+x.ri || 0) - (+x.rc || 0); saat[i].n++; } }
     for (const [g, s] of Object.entries(e)) if (g.startsWith(ay)) for (const x of Object.values(s)) { c += +x.cekis || 0; v += +x.veris || 0; }
     if (!gun) return null;
     const prof = saat.map(x => x.n ? x.q / x.n : 0);
@@ -3041,13 +3041,13 @@ async function fatReaktif(FT, osos, abler) {
     if (!o) { h += '<p class="k">Bu dönem için reaktif kaydı yok.</p></section>'; continue; }
     const { S, C } = teshis(k, o);
     h += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">' + olcer('Endüktif / çekiş', o.ind, 20, '#E8622A') + olcer('Kapasitif / çekiş', o.kap, 15, '#2a78d6') + '</div>'
-      + '<div style="display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px" class="k"><span>Çekiş <b style="color:#1E2125">' + say(o.c, 0) + ' kWh</b></span><span>Endüktif <b style="color:#E8622A">' + say(o.ri, 0) + ' kVArh</b></span><span>Kapasitif <b style="color:#2a78d6">' + say(o.rc, 0) + ' kVArh</b></span><span>' + o.gun + ' gün</span></div>'
+      + '<div style="display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px" class="k"><span>Çekiş <b style="color:#1E2125">' + say(o.c, 0) + ' kWh</b></span><span>Endüktif <b style="color:#E8622A">' + say(o.ri, 0) + ' kVArh</b></span><span>Kapasitif <b style="color:#2a78d6">' + say(o.rc, 0) + ' kVArh</b></span>' + (o.rco ? '<span>Veriş yönü kapasitif ' + say(o.rco, 0) + ' kVArh (cezaya girmez)</span>' : '') + '<span>' + o.gun + ' gün</span></div>'
       + '<div><div style="font-size:13px;font-weight:600;margin-bottom:4px">Gün içi reaktif profili (saatlik ortalama, gece gölgeli)</div>' + profil(o) + '</div>'
       + '<div><div style="font-size:13px;font-weight:600;margin-bottom:4px">' + yil + ' faturalarında reaktif cezası (fatura ayı)</div>' + cezaSerit(k) + '</div>'
       + '<div style="display:grid;gap:8px">' + (S.length ? '<div style="background:' + (durumOf(o) === 'asim' ? '#FDECEC' : '#FFF4E0') + ';border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.5"><b style="color:' + (durumOf(o) === 'asim' ? '#B42318' : '#B25E00') + '">⚠ Sorun</b>' + S.map(x => '<div>• ' + x + '</div>').join('') + '</div>' : '<div style="background:#E7F5EC;border-radius:10px;padding:10px 12px;font-size:13.5px"><b style="color:#1E7A3C">✓ Sorun yok</b> · oranlar limit içinde</div>')
       + '<div style="background:#E7F5EC;border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.5"><b style="color:#1E7A3C">🛠 Çözüm</b>' + C.map(x => '<div>• ' + x + '</div>').join('') + '</div></div></section>';
   }
-  h += '</div><div class="k" style="font-size:12px">Oranlar OSOS sayacının saatlik reaktif endekslerinden (çarpan dahil) hesaplanır: endüktif = çekiş yönü Q1, kapasitif = çekiş yönü Q4, şebekeden çekilen aktif enerjiye bölünür. Profil grafiği çekiş + veriş yönündeki net reaktif gücü gösterir. Ceza şeridi faturalardaki reaktif kalemlerinden gelir; fatura genelde bir önceki ayın tüketimini kapsar.</div>';
+  h += '</div><div class="k" style="font-size:12px">Oranlar OSOS sayacının saatlik reaktif endekslerinden (çarpan dahil) hesaplanır: endüktif = çekiş yönü Q1, kapasitif = çekiş yönü Q4, şebekeden çekilen aktif enerjiye bölünür. Profil grafiği yalnız çekiş yönündeki (cezaya esas) net reaktif gücü gösterir; veriş yönündeki reaktif (üretim sırasında) cezaya girmez, kartta ayrıca yazılır. Ceza şeridi faturalardaki reaktif kalemlerinden gelir; fatura genelde bir önceki ayın tüketimini kapsar.</div>';
   return h;
 }
 async function cizFatura() {
@@ -3221,7 +3221,7 @@ async function cizFatura() {
   const rf = sec.filter(f => f.turTL.reaktif);
   if (rf.length) h += '<div class="panel" style="gap:10px"><div class="bas"><h2>Reaktif bedelleri (ceza)</h2><span class="k">' + rf.length + ' fatura · ' + tl(top('reaktif')) + '</span></div><div class="tablo-kutu"><table class="tb"><thead><tr><th class="sol">Fatura</th><th class="sol">Abone</th><th class="sol">Kalem</th><th>kVArh</th><th>Tutar</th></tr></thead><tbody>'
     + rf.flatMap(f => f.k.filter(x => x.tur === 'reaktif').map(x => '<tr><td class="sol">' + tarihK(f.tarih) + ' ' + f.tarih.slice(0, 4) + '</td><td class="sol"><b>' + esc(f.kod) + '</b></td><td class="sol">' + esc(x.ad || '') + '</td><td>' + say(x.kvar, 0) + '</td><td>' + say(x.tl, 0) + ' ₺</td></tr>')).join('')
-    + '</tbody></table></div><div class="k">Bu bedeller sayaç verisindeki reaktif oran aşımından doğar (Analiz: T1 kapasitif, T2 kapasitif). İnverterlerle gece reaktif kompanzasyonu kurulduğunda kaybolmalı.</div></div>';
+    + '</tbody></table></div><div class="k">Bu bedeller sayaç verisindeki reaktif oran aşımından doğar (kalem adı yönü gösterir: endüktif ya da kapasitif; Reaktif sekmesinde abone bazında sayaç oranları). İnverterlerle gece reaktif kompanzasyonu kurulduğunda kaybolmalı.</div></div>';
   // ---- tüm faturalar
   h += '<div class="panel" style="gap:10px"><div class="bas"><h2>Faturalar</h2><span class="k">' + sec.length + ' adet</span></div><div class="tablo-kutu" style="max-height:520px;overflow:auto"><table class="tb"><thead><tr><th class="sol">Tarih</th><th class="sol">Abone</th><th class="sol">Tür</th><th class="sol">Karşı taraf</th><th class="sol">Kalemler</th><th>Toplam</th><th class="sol">Durum</th></tr></thead><tbody>'
     + sec.slice().sort((a, b) => b.tarih.localeCompare(a.tarih)).map(f => '<tr><td class="sol">' + tarihK(f.tarih) + ' ' + f.tarih.slice(0, 4) + '</td><td class="sol"><b>' + esc(f.kod) + '</b></td><td class="sol"><span style="color:' + FAT_TUR[f.tur][1] + '">' + esc(FAT_TUR[f.tur][0]) + '</span></td><td class="sol">' + esc(String(f.ted).slice(0, 24)) + '</td><td class="sol k" style="font-size:12px">' + f.k.map(x => esc(String(x.ad || '').slice(0, 30)) + (x.kwh ? ' ' + say(x.kwh) + ' kWh' : x.kvar ? ' ' + say(x.kvar) + ' kVArh' : '') + ' · ' + say(x.tl, 0) + ' ₺').join('<br>') + '</td><td><b>' + say(f.toplam, 0) + ' ₺</b></td><td class="sol k">' + esc(f.durum || '') + (f.inceleme ? ' · inceleme' : '') + '</td></tr>').join('')

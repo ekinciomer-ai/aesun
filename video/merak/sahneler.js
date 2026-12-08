@@ -3022,4 +3022,127 @@ S.pelet=()=>{const sc=new THREE.Scene();const c=cam(46);studyo(sc);isik(sc,"#fff
     c.position.lerpVectors(A.p,B.p,k);c.quaternion.slerpQuaternions(A.q,B.q,k)}}};
 
 
+/* ---------- OLİMPOS: Mars'taki Olimpos Dağı kaç Everest? (NASA NSSDC: 25 km yüksek, ≈ 550 km geniş; JPL: yamaç 2°–5°; Everest 8.848,86 m; maraton 42,195 km; İstanbul–Ankara ≈ 450 km) ---------- */
+function volkanGeo(R,H){const ps=[];const cR=R*.1;ps.push(new THREE.Vector2(0.001,H*.9));ps.push(new THREE.Vector2(cR,H*.9));ps.push(new THREE.Vector2(cR*1.25,H));
+  for(let i=1;i<=16;i++){const f=i/16;const r=lerp(cR*1.25,R*.93,f);ps.push(new THREE.Vector2(r,H*(1-.85*Math.pow(f,1.15))))}ps.push(new THREE.Vector2(R,0));
+  return new THREE.LatheGeometry(ps,72)}
+function volkanY(R,H,r){const cR=R*.1;if(r<cR*1.25)return H*.9;if(r>R*.93)return lerp(H*.15,0,cl((r-R*.93)/(R*.07)));return H*(1-.85*Math.pow((r-cR*1.25)/(R*.93-cR*1.25),1.15))}
+function everestM(h){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.ConeGeometry(h*.55,h,5),std("#8d8f99",0,.85));b.position.y=h/2;g.add(b);
+  const k=new THREE.Mesh(new THREE.ConeGeometry(h*.55*.32,h*.32,5),std("#f7f8fa",0,.6));k.position.y=h-h*.16+.005;g.add(k);return g}
+S.olimpos=()=>{const sc=new THREE.Scene();const c=cam(46);uzay(sc);
+  sc.add(new THREE.AmbientLight(L("#6a7088"),.7));const dl=new THREE.DirectionalLight(L("#ffffff"),1.7);dl.position.set(-6,9,8);sc.add(dl);
+  const MR="#a8401c",ZM="#ead2bd";
+  // A: dağ
+  const R=6,H=2.2;const vk=new THREE.Mesh(volkanGeo(R,H),std(MR,0,.95,{side:THREE.DoubleSide}));vk.userData.kabuk=1;sc.add(vk);
+  [.25,.5,.75].forEach(f=>{const r=lerp(R*.125,R*.93,f);const ps=[];for(let i=0;i<=96;i++){const a=i/96*2*PI;ps.push(V3(Math.cos(a)*r,volkanY(R,H,r)+.03,Math.sin(a)*r))}const l=cizgi(ps,"#6b2410",.55);vk.add(l)});
+  {const ps=[];for(let i=0;i<=64;i++){const a=i/64*2*PI;ps.push(V3(Math.cos(a)*R*.1,H*.9+.02,Math.sin(a)*R*.1))}vk.add(cizgi(ps,"#3a1408",.9))}
+  const zA=new THREE.Mesh(new THREE.CircleGeometry(9,64),std(ZM,0,.95));zA.rotation.x=-PI/2;zA.position.y=-.01;sc.add(zA);
+  const mY=yazi("MARS",{boy:.5,renk:"#e0452a"});mY.position.set(-3.8,H+1.6,0);sc.add(mY);const oY=yazi("OLİMPOS DAĞI",{boy:.5,renk:"#16213a"});oY.position.set(0,H+1.1,0);sc.add(oY);
+  const oH=olcu(V3(R+.4,0,0),V3(R+.4,H,0),"≈ 25 KM","#de8400",{boy:.8,yer:V3(-.2,H*.5+.9,0),cent:.3});sc.add(oH);const kH=cizgi([V3(.8,H,0),V3(R+.4,H,0)],"#de8400",.8,.15);sc.add(kH);
+  const NL=260,lp=pts(NL,.32,false);sc.add(lp);const LP=lp.geometry.attributes.position.array,LC=lp.geometry.attributes.color.array;const LD=[];for(let i=0;i<NL;i++){LD.push([rnd()*2*PI,rnd()]);LC.set([.95,.38,.08],i*3)}
+  const sN=spr("#ff6a1a",3,0);sN.position.set(0,H*.9+.2,0);sc.add(sN);
+  const kY=yazi("KABUK SABİT",{boy:.42,renk:"#16213a"});kY.position.set(-3.6,.4,6.5);sc.add(kY);const sY=yazi("AYNI SICAK NOKTA",{boy:.42,renk:"#e0452a"});sY.position.set(2.6,H+.9,2.5);sc.add(sY);
+  const gOk=okM("#1580bd",.07);gOk.rotation.z=-PI/2;gOk.position.set(4.6,H+2.4,1.5);sc.add(gOk);const gY=yazi("ZAYIF ÇEKİM",{boy:.38,renk:"#1580bd"});gY.position.set(4.6,H+2.9,1.5);sc.add(gY);
+  // B: Everest kıyası (dağ yüksekliği 6 birim = 25 km)
+  const BX=40,BH=6,EH=BH*8.849/25;const vB=new THREE.Mesh(volkanGeo(4.2,BH),std(MR,0,.95,{side:THREE.DoubleSide}));vB.userData.kabuk=1;vB.position.set(BX+3,0,-1.5);sc.add(vB);
+  const zB=new THREE.Mesh(new THREE.BoxGeometry(18,.1,7),std("#c9ccd3",0,.8));zB.position.set(BX+1,-.05,0);sc.add(zB);
+  const ev=[0,1,2].map(i=>{const m=everestM(EH);m.position.set(BX-2.2,i*EH,0);sc.add(m);return m});
+  const eY=[0,1,2].map(i=>{const y=yazi("8.849 M",{boy:.5,renk:"#16213a"});y.position.set(BX-4.2,i*EH+EH*.5,.5);sc.add(y);return y});
+  const vY=yazi("25 KM",{boy:.5,renk:"#de8400"});vY.position.set(BX+3,BH+.7,-1.5);sc.add(vY);const hB=cizgi([V3(BX-3.6,BH,0),V3(BX+3,BH,-1.5)],"#de8400",.9,.2);sc.add(hB);
+  const evY=yazi("EVEREST",{boy:.4,renk:"#5d6679"});evY.position.set(BX-2.2,-.55,1);sc.add(evY);
+  // C: maraton (1 km = 0,16 birim)
+  const CX=80,KM=.16,ML=42.2*KM;const yol=new THREE.Mesh(new THREE.BoxGeometry(1,.06,.7),std("#5d6679",0,.8));sc.add(yol);
+  const zC=new THREE.Mesh(new THREE.BoxGeometry(10,.08,4),std("#e3e6ec",0,.8));zC.position.set(CX,-.05,0);sc.add(zC);
+  const ks=kisiM({giy:"#e0452a"});ks.scale.setScalar(.55);sc.add(ks);const mY2=yazi("MARATON 42,2 KM",{boy:.36,renk:"#16213a"});mY2.position.set(CX,-.55,1);sc.add(mY2);
+  const ks2=new THREE.Mesh(new THREE.BoxGeometry(.5,1,.5),std("#c8562a",0,.8));sc.add(ks2);const k2Y=yazi("25 KM",{boy:.4,renk:"#de8400"});sc.add(k2Y);
+  // D: genişlik (1 km = 0,01 birim), üstten
+  const DX=120;const vD=new THREE.Mesh(volkanGeo(2.75,.35),std(MR,0,.95,{side:THREE.DoubleSide}));vD.userData.kabuk=1;vD.position.set(DX,0,-1.2);sc.add(vD);
+  const zD=new THREE.Mesh(new THREE.BoxGeometry(9,.08,8),std(ZM,0,.95));zD.position.set(DX,-.05,0);sc.add(zD);
+  const oD=olcu(V3(DX-2.75,.45,-1.2),V3(DX+2.75,.45,-1.2),"≈ 550 KM","#de8400",{boy:.6,yer:V3(0,.55,-.6),n:V3(0,1,0),cent:.2});sc.add(oD);
+  const yD=new THREE.Mesh(new THREE.BoxGeometry(4.5,.05,.3),std("#5d6679",0,.8));yD.position.set(DX-.5,.03,2.4);sc.add(yD);const ar=araba();ar.scale.setScalar(.45);sc.add(ar);
+  const yDY=yazi("İSTANBUL–ANKARA ≈ 450 KM",{boy:.34,renk:"#16213a"});yDY.position.set(DX-.5,.1,3.3);sc.add(yDY);
+  // E: eğim 5°
+  const EX=160,EA=5*PI/180,EL=10;const ym=new THREE.Mesh(new THREE.BoxGeometry(EL,.3,3),std(MR,0,.95));ym.position.set(EX,EL/2*Math.sin(EA)-.15,0);ym.rotation.z=EA;sc.add(ym);
+  const zE=new THREE.Mesh(new THREE.BoxGeometry(14,.08,4),std(ZM,0,.95));zE.position.set(EX,-.36,0);sc.add(zE);
+  const yat=cizgi([V3(EX-EL/2,0,1.6),V3(EX+EL/2,0,1.6)],"#1580bd",.9,.2);sc.add(yat);const ay=yayOk(3.2,0,EA*1.0,"#de8400");ay.rotation.x=PI/2;ay.position.set(EX-EL/2,0,1.6);sc.add(ay);
+  const aY=yazi("≈ 5°",{boy:.55,renk:"#de8400"});aY.position.set(EX-EL/2+4.1,.45,1.6);sc.add(aY);const ke=kisiM({giy:"#1580bd"});ke.scale.setScalar(.7);sc.add(ke);
+  const P={dag:{t:V3(0,1.2,0),d:31,w:PI/2+.25,p:.3,ky:.105},olc:{t:V3(1.2,1.4,0),d:30,w:PI/2+.1,p:.2,ky:.105},yak:{t:V3(0,1.2,0),d:28,w:PI/2+.35,p:.5,ky:.105},
+    kiy:{t:V3(BX+.6,3.2,0),d:25,w:PI/2+.05,p:.08,ky:.105},mar:{t:V3(CX,1.4,0),d:17,w:PI/2+.08,p:.16,ky:.105},gen:{t:V3(DX,0,.6),d:21,w:PI/2,p:1.05,ky:.105},egim:{t:V3(EX,1,0),d:23,w:PI/2+.06,p:.12,ky:.105}};
+  const MP={soru:"dag",yukseklik:"olc",everest:"kiy",hesap:"kiy",maraton:"mar",genislik:"gen",egim:"egim",neden:"yak",son:"dag"};
+  const tq=cam(46);const poz=(m,u)=>{const A=P[MP[m]||"dag"];orb(tq,A.t,A.d,A.w+(u||0)*.06,A.p);kaydir(tq,A.d*A.ky);return{p:tq.position.clone(),q:tq.quaternion.clone()}};
+  return{sc,c,bl:[.8,.5,.78],kur(o){const t=o.t,mod=o.p.mod||"soru",u=o.pu;
+    const av=["soru","yukseklik","neden","son"].includes(mod);vk.visible=zA.visible=mY.visible=oY.visible=av;oY.material.opacity=mod==="soru"?sm(.3,.55,u):1;
+    oH.visible=kH.visible=mod==="yukseklik"||mod==="son";oH.ilerle(mod==="yukseklik"?sm(.2,.7,u):(mod==="son"?1:0));kH.material.opacity=sm(.1,.3,mod==="son"?1:u)*.8;
+    const nv=mod==="neden";lp.visible=sN.visible=kY.visible=sY.visible=gOk.visible=gY.visible=nv;oY.visible=av&&!nv;
+    if(nv){for(let i=0;i<NL;i++){const[a,ph]=LD[i];const f=(t*.12+ph)%1;const r=lerp(R*.13,R*.96,f);LP.set([Math.cos(a)*r,volkanY(R,H,r)+.08,Math.sin(a)*r],i*3);const k=1-f*.6;LC.set([.95*k,.38*k,.08],i*3)}lp.geometry.attributes.position.needsUpdate=lp.geometry.attributes.color.needsUpdate=true;
+      sN.material.opacity=.6+.3*Math.sin(t*4);sY.material.opacity=sm(.1,.3,u);kY.material.opacity=sm(.15,.35,u);gOk.boy(1.3*eio(sm(.6,.8,u)));gY.material.opacity=sm(.6,.8,u)}
+    const bv=mod==="everest"||mod==="hesap";vB.visible=zB.visible=vY.visible=hB.visible=evY.visible=bv;
+    ev.forEach((m,i)=>{let f=0;if(mod==="everest")f=i===0?eob(sm(.15,.45,u)):0;else if(mod==="hesap")f=i===0?1:eob(sm(.15+(i-1)*.25,.35+(i-1)*.25,u));m.visible=bv&&f>0;m.scale.set(1,Math.max(.01,f),1);eY[i].visible=m.visible;eY[i].material.opacity=sm(.6,1,f)});
+    hB.material.opacity=mod==="hesap"?.9*sm(.6,.8,u):0;
+    const cv=mod==="maraton";yol.visible=zC.visible=ks.visible=mY2.visible=ks2.visible=k2Y.visible=cv;const yl=ML*eio(sm(.05,.45,u))+.01;yol.scale.x=yl;yol.position.set(CX-ML/2+yl/2,.03,.9);
+    ks.position.set(CX-ML/2+yl,.06,.9);ks.rotation.y=PI/2;const kh=25*KM*eio(sm(.45,.8,u))+.01;ks2.scale.y=kh;ks2.position.set(CX-ML/2+.3,kh/2,-.6);k2Y.position.set(CX-ML/2+1.5,kh+.3,-.6);k2Y.material.opacity=sm(.7,.85,u);mY2.material.opacity=sm(.3,.45,u);
+    const dv=mod==="genislik";vD.visible=zD.visible=oD.visible=yD.visible=ar.visible=yDY.visible=dv;oD.ilerle(dv?sm(.1,.5,u):0);ar.position.set(DX-2.75+4.5*eio(sm(.5,.95,u)),.03,2.4);yDY.material.opacity=sm(.55,.7,u);
+    const ev2=mod==="egim";ym.visible=zE.visible=yat.visible=ay.visible=aY.visible=ke.visible=ev2;aY.material.opacity=sm(.25,.45,u);
+    const kx=lerp(-EL/2+1,EL/2-1.5,(t*.06)%1);ke.position.set(EX+kx*Math.cos(EA),(kx+EL/2)*Math.sin(EA),0);ke.rotation.set(0,PI/2,0);
+    const on=o.pi>0?(o.pp[o.pi-1].mod||"soru"):mod;const A=poz(on,1),B=poz(mod,u);const k=A.p.distanceTo(B.p)>12?1:eio(sm(0,.35,u));
+    c.position.lerpVectors(A.p,B.p,k);c.quaternion.slerpQuaternions(A.q,B.q,k)}}};
+
+/* ---------- MİKRO: mikrodalga fırınla ışık hızı (OpenLearn / Arizona OSC: 2.450 MHz, eriyen noktalar ≈ 6 cm = λ/2 → λ ≈ 12 cm → ≈ 294.000 km/sn; NIST c = 299.792.458 m/s; FDA: su molekülleri titrer) ---------- */
+function firinM(){const g=new THREE.Group();const gv=new THREE.Mesh(new THREE.BoxGeometry(3.2,1.9,2.2),std("#e9ecf0",.2,.45));gv.position.y=.95;g.add(gv);
+  const ic=new THREE.Mesh(new THREE.BoxGeometry(2.1,1.45,.02),new THREE.MeshBasicMaterial({color:L("#ffe7a0")}));ic.position.set(-.45,.95,1.1);ic.userData.kabuk=1;g.add(ic);
+  const cam1=new THREE.Mesh(new THREE.BoxGeometry(2.1,1.45,.04),new THREE.MeshStandardMaterial({color:L("#1b2233"),transparent:true,opacity:.35,roughness:.1}));cam1.position.set(-.45,.95,1.13);g.add(cam1);
+  const pn=new THREE.Mesh(new THREE.BoxGeometry(.7,1.7,.05),std("#c9ccd3",.3,.5));pn.position.set(1.2,.95,1.12);g.add(pn);
+  const ek=new THREE.Mesh(new THREE.BoxGeometry(.5,.22,.02),bas("#1b2233"));ek.position.set(1.2,1.55,1.15);g.add(ek);
+  for(let i=0;i<6;i++){const b=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.04,12),std("#5d6679",.2,.5));b.rotation.x=PI/2;b.position.set(1.08+(i%2)*.24,1.2-Math.floor(i/2)*.25,1.15);g.add(b)}
+  const tb=new THREE.Mesh(new THREE.CylinderGeometry(.75,.75,.05,40),new THREE.MeshStandardMaterial({color:L("#cfe3ef"),transparent:true,opacity:.8,roughness:.1}));tb.position.set(-.45,.3,.2);g.add(tb);
+  const ta=new THREE.Mesh(new THREE.BoxGeometry(.4,.25,.4),std("#de8400",0,.6));ta.position.set(-.45,.45,.2);g.add(ta);g.tabla=tb;g.yemek=ta;g.ic=ic;return g}
+function suM(){const g=new THREE.Group();const o=new THREE.Mesh(new THREE.SphereGeometry(.26,20,14),std("#e0452a",0,.5));g.add(o);
+  const a=104.5/2*PI/180;[-1,1].forEach(s=>{const h=new THREE.Mesh(new THREE.SphereGeometry(.16,16,12),std("#f7f8fa",0,.5));h.position.set(Math.sin(a)*s*.34,-Math.cos(a)*.34,0);g.add(h)});return g}
+S.mikro=()=>{const sc=new THREE.Scene();const c=cam(46);studyo(sc);isik(sc,"#ffffff",2.3,"#6FE3FF",1.4);
+  // A: fırın + dalga
+  const tz=new THREE.Mesh(new THREE.BoxGeometry(5,.2,3),std("#c9ccd3",0,.7));tz.position.set(0,.9,0);sc.add(tz);const tA=new THREE.Mesh(new THREE.BoxGeometry(4.6,.8,2.6),std("#e3e6ec",0,.7));tA.position.set(0,.4,0);sc.add(tA);
+  const fr=firinM();fr.position.set(0,1,0);sc.add(fr);const fY=yazi("2.450 MHz",{boy:.32,renk:"#de8400"});fY.position.set(1.5,3.25,1.2);sc.add(fY);
+  const NW=90,WB=[];for(let i=0;i<NW;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.055,8,6),bas("#1580bd"));m.userData.kabuk=1;sc.add(m);WB.push(m)}
+  // B: su molekülleri
+  const BX=40,mol=[];for(let i=0;i<12;i++){const m=suM();m.position.set(BX-2.2+(i%4)*1.45,.9+Math.floor(i/4)*1.15,(i%2)*.4);sc.add(m);mol.push([m,rnd()*6])}
+  const bY=yazi("SU MOLEKÜLLERİ",{boy:.4,renk:"#16213a"});bY.position.set(BX,-.55,1);sc.add(bY);const isY=yazi("ISI",{boy:.55,renk:"#e0452a"});isY.position.set(BX+3.4,3.3,0);sc.add(isY);
+  const ih=[0,1,2,3].map(i=>{const r=new THREE.Mesh(new THREE.TorusGeometry(.5,.04,6,40),bas("#e06a10",{transparent:true,opacity:0}));r.userData.kabuk=1;r.rotation.x=PI/2;sc.add(r);return r});
+  const fOk=okM("#1580bd",.06);fOk.position.set(BX,.0,1.4);sc.add(fOk);
+  // C: fırın içi (yakın), çikolata; 1 birim = 3 cm
+  const CX=80;const zm=new THREE.Mesh(new THREE.BoxGeometry(9,.1,4.4),std("#d9dde5",.1,.6));zm.position.set(CX,-.05,0);sc.add(zm);
+  const ar=new THREE.Mesh(new THREE.BoxGeometry(9,3.6,.1),std("#e9ecf0",.1,.6));ar.position.set(CX,1.75,-2.2);sc.add(ar);
+  const tC=new THREE.Mesh(new THREE.CylinderGeometry(1.9,1.9,.08,48),new THREE.MeshStandardMaterial({color:L("#cfe3ef"),transparent:true,opacity:.8,roughness:.1}));sc.add(tC);
+  const ck=new THREE.Group();const cg=new THREE.Mesh(new THREE.BoxGeometry(7.6,.22,2.2),std("#5a3520",0,.6));cg.position.y=.11;ck.add(cg);
+  for(let i=1;i<8;i++){const l=new THREE.Mesh(new THREE.BoxGeometry(.04,.03,2.2),bas("#3e2414"));l.position.set(-3.8+i*.95,.235,0);l.userData.kabuk=1;ck.add(l)}sc.add(ck);
+  const SX=[-3,-1,1,3];const sp=SX.map(x=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.04,28),bas("#e8b070"));m.userData.kabuk=1;m.position.set(CX+x,.25,0);sc.add(m);return m});
+  const o6=olcu(V3(CX-1,.3,1.5),V3(CX+1,.3,1.5),"≈ 6 CM","#de8400",{boy:.42,yer:V3(0,.45,0),n:V3(0,1,0),cent:.2});sc.add(o6);
+  const o12=olcu(V3(CX-3,2.6,0),V3(CX+1,2.6,0),"12 CM","#1580bd",{boy:.42,yer:V3(0,.45,0),cent:.2});sc.add(o12);
+  const NS=120,SB=[];for(let i=0;i<NS;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.05,8,6),bas("#1580bd"));m.userData.kabuk=1;sc.add(m);SB.push(m)}
+  const fC=yazi("c = λ × f",{boy:.5,renk:"#16213a"});fC.position.set(CX,-.6,2);sc.add(fC);
+  // D: hız sütunları (1 birim = 50.000 km/sn)
+  const DX=120;const sB=[[294000,"#de8400","MUTFAK"],[299792,"#1580bd","GERÇEK"]].map(([v,h,ad],i)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(1.2,1,1.2),std(h,0,.6));sc.add(m);const y=yazi(ad,{boy:.38,renk:"#16213a"});y.position.set(DX-1+i*2,-.45,.9);sc.add(y);
+    const d=dyazi({boy:.42,renk:h,gen:9});sc.add(d);return{m,y,d,v,x:DX-1+i*2}});
+  const zD=new THREE.Mesh(new THREE.BoxGeometry(6,.08,3),std("#c9ccd3",0,.8));zD.position.set(DX,-.04,0);sc.add(zD);const fD=yazi("FARK ≈ %2",{boy:.45,renk:"#e0452a"});fD.position.set(DX,4.4,0);sc.add(fD);
+  const P={firin:{t:V3(0,2,0),d:13,w:PI/2+.3,p:.18,ky:.105},dalga:{t:V3(0,2.5,0),d:15,w:PI/2+.12,p:.12,ky:.105},su:{t:V3(BX+.4,1.9,0),d:16,w:PI/2+.1,p:.12,ky:.105},
+    ic:{t:V3(CX,.4,0),d:19,w:PI/2,p:.6,ky:.105},ic2:{t:V3(CX,1.1,0),d:19,w:PI/2+.05,p:.3,ky:.105},hiz:{t:V3(DX,2.3,0),d:19,w:PI/2+.1,p:.12,ky:.105}};
+  const MP={soru:"firin",frekans:"dalga",su:"su",deney:"ic",nokta:"ic",dalga:"ic2",hesap:"ic2",gercek:"hiz",son:"firin"};
+  const tq=cam(46);const poz=(m,u)=>{const A=P[MP[m]||"firin"];orb(tq,A.t,A.d,A.w+(u||0)*.06,A.p);kaydir(tq,A.d*A.ky);return{p:tq.position.clone(),q:tq.quaternion.clone()}};
+  return{sc,c,bl:[.8,.5,.78],kur(o){const t=o.t,mod=o.p.mod||"soru",u=o.pu;
+    const av=mod==="soru"||mod==="frekans"||mod==="son";fr.visible=tz.visible=tA.visible=fY.visible=av;fr.tabla.rotation.y=t*.8;fr.yemek.rotation.y=t*.8;fY.material.opacity=mod==="frekans"?sm(.1,.3,u):(mod==="son"?1:0);
+    const wv=mod==="frekans";WB.forEach((m,i)=>{const x=-3+i/(NW-1)*6;m.visible=wv;m.position.set(x,3.9+.4*Math.sin(x*2.6-t*9),1.3);m.scale.setScalar(wv?sm(0,.2,u-i/NW*.2):1)});
+    const bv=mod==="su";bY.visible=isY.visible=fOk.visible=bv;mol.forEach(([m,ph],i)=>{m.visible=bv;const s=Math.sin(t*14+ph);m.rotation.set(.3,ph,s*.7);m.position.y=.9+Math.floor(i/4)*1.15+Math.sin(t*23+ph)*.04});
+    fOk.scale.x=Math.sin(t*14)>0?1:-1;fOk.boy(1.4);fOk.position.x=BX-.7*fOk.scale.x;isY.material.opacity=sm(.4,.6,u);
+    ih.forEach((r,i)=>{r.visible=bv;const f=(t*.5+i/4)%1;r.position.set(BX+3.4,1+f*2,0);r.scale.setScalar(.6+f);r.material.opacity=bv?(1-f)*.8*sm(.3,.5,u):0});
+    const cvv=["deney","nokta","dalga","hesap"].includes(mod);zm.visible=ar.visible=cvv;
+    const tbK=mod==="deney"?eio(sm(.05,.45,u)):1;tC.visible=cvv&&tbK<.99;tC.position.set(CX,.04+tbK*3,tbK*3);
+    const ckK=mod==="deney"?eio(sm(.5,.9,u)):1;ck.visible=cvv&&ckK>0;ck.position.set(CX,0,lerp(4,0,ckK));
+    sp.forEach((m,i)=>{const f=mod==="nokta"?eob(sm(.1+i*.08,.35+i*.08,u)):(mod==="dalga"||mod==="hesap"?1:0);m.visible=cvv&&f>0;m.scale.set(Math.max(.01,f),1,Math.max(.01,f)*.9)});
+    o6.visible=mod==="nokta";o6.ilerle(mod==="nokta"?sm(.3,.6,u):0);o12.visible=mod==="dalga";o12.ilerle(mod==="dalga"?sm(.3,.6,u):0);
+    const sv=mod==="dalga"||mod==="hesap";SB.forEach((m,i)=>{const x=-3.8+i/(NS-1)*7.6;m.visible=sv;const y=mod==="dalga"?Math.abs(Math.sin((x+3)*PI/2+PI/2))*Math.abs(Math.cos(t*5))*1.0*sm(.05,.3,u):.7*Math.sin((x+3)*PI/2-t*6)*sm(0,.2,u);
+      m.position.set(CX+x,1.3+(mod==="dalga"?Math.sin((x+3)*PI/2+PI/2)*Math.cos(t*5)*sm(.05,.3,u):y),0)});fC.visible=mod==="hesap";fC.material.opacity=sm(.2,.4,u);
+    const dv=mod==="gercek";zD.visible=fD.visible=dv;sB.forEach((b,i)=>{const f=dv?eio(sm(.05+i*.2,.45+i*.2,u)):0;const h=b.v/100000*f+.01;b.m.visible=b.y.visible=b.d.visible=dv;b.m.scale.y=h;b.m.position.set(b.x,h/2,0);b.d.position.set(b.x,h+.45,0);b.y.position.set(b.x,h+1.05,0);b.d.set(Math.round(b.v*f).toLocaleString("tr-TR"))});fD.material.opacity=sm(.75,.9,u);
+    const on=o.pi>0?(o.pp[o.pi-1].mod||"soru"):mod;const A=poz(on,1),B=poz(mod,u);const k=A.p.distanceTo(B.p)>12?1:eio(sm(0,.35,u));
+    c.position.lerpVectors(A.p,B.p,k);c.quaternion.slerpQuaternions(A.q,B.q,k)}}};
+
+
 })();

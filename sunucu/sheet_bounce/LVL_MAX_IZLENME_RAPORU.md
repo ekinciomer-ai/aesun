@@ -1,18 +1,19 @@
 # LVL MAX (`@lvlmaxtv`) Günlük İzlenme Takip Raporu
-- **Güncelleme:** `2026-12-08T00:23:16+03:00`
-- **Kontrol Edilen Son Shorts:** `20` | **Toplam İzlenme:** `52,194`
-- **Yayındaki Sheet Bounce 3D Shorts:** `6` | **Sheet Bounce Toplam İzlenme:** `20`
-- **Kuyruktaki / Üretilen Sheet Bounce Videoları:** `9`
+- **Güncelleme:** `2026-12-08T21:26:51+03:00`
+- **Kontrol Edilen Son Shorts:** `21` | **Toplam İzlenme:** `52,219`
+- **Yayındaki Sheet Bounce 3D Shorts:** `7` | **Sheet Bounce Toplam İzlenme:** `44`
+- **Kuyruktaki / Üretilen Sheet Bounce Videoları:** `10`
 
 ## 1. Sheet Bounce 3D Performansı
 | Video | 3D Dünya | İzlenme | Değişim | Link |
 |---|---|---:|---:|---|
-| Vivaldi's Winter Storm Shatters the Ice 🌉 | 3D Piano #shor | `neon_highway` | **6** | 0 | [Shorts](https://www.youtube.com/shorts/VgFGrmH5pE0) |
-| Bach Toccata in D Minor Tears Open the Crust ✨ | 3D Piano  | `marble` | **5** | 0 | [Shorts](https://www.youtube.com/shorts/qj8774ldzUc) |
-| Midnight Bridge Piano Groove That Builds Up 🧊 | 3D Piano # | `neon_highway` | **3** | 0 | [Shorts](https://www.youtube.com/shorts/xyDVeMUr9lI) |
-| Late Night 3D GPS Piano Ride Through the City 🗺️ | 3D Pian | `gps_city` | **3** | 0 | [Shorts](https://www.youtube.com/shorts/11r1zyeAZEw) |
-| Mozart's Turkish March on Breaking 3D Ground 🌋 | 3D Piano  | `volcanic` | **3** | 0 | [Shorts](https://www.youtube.com/shorts/bMm9LZYHYew) |
-| Chopin Nocturne Op. 9 No. 2 in Liquid Gold ☁️ | 3D Piano # | `sky_clouds` | **0** | 0 | [Shorts](https://www.youtube.com/shorts/R-UETGDIGWI) |
+| Bach Toccata in D Minor Tears Open the Crust ✨ | 3D Piano  | `marble` | **17** | 0 | [Shorts](https://www.youtube.com/shorts/qj8774ldzUc) |
+| Chopin Nocturne Op. 9 No. 2 in Liquid Gold ☁️ | 3D Piano # | `sky_clouds` | **8** | 0 | [Shorts](https://www.youtube.com/shorts/R-UETGDIGWI) |
+| Vivaldi's Winter Storm Shatters the Ice 🌉 | 3D Piano #shor | `neon_highway` | **8** | 0 | [Shorts](https://www.youtube.com/shorts/VgFGrmH5pE0) |
+| Midnight Bridge Piano Groove That Builds Up 🧊 | 3D Piano # | `neon_highway` | **5** | 0 | [Shorts](https://www.youtube.com/shorts/xyDVeMUr9lI) |
+| Mozart's Turkish March on Breaking 3D Ground 🌋 | 3D Piano  | `volcanic` | **4** | 0 | [Shorts](https://www.youtube.com/shorts/bMm9LZYHYew) |
+| Late Night 3D GPS Piano Ride Through the City 🗺️ | 3D Pian | `gps_city` | **2** | 0 | [Shorts](https://www.youtube.com/shorts/11r1zyeAZEw) |
+| Piano That Gets Faster Until the Floor Breaks 📜 | 3D Piano | `parchment_ink` | **0** | 0 | [Shorts](https://www.youtube.com/shorts/VPm_gZrUrrE) |
 
 ## 2. Kuyruktaki & Planlı Sheet Bounce Videoları
 | Kod | 3D Dünya | Parça | Planlı Yayın |
@@ -26,6 +27,7 @@
 | `LM_SB_20261208_07_TURBO_RUSH_E` | `parchment_ink` | `turbo_rush_etude` | `2026-12-08T17:00:00+03:00` |
 | `LM_SB_20261209_08_MOONLIGHT_PR` | `forest` | `moonlight_presto` | `2026-12-09T17:00:00+03:00` |
 | `LM_SB_20261210_09_FUR_ELISE_VI` | `cosmos` | `fur_elise_virtuoso` | `2026-12-10T17:00:00+03:00` |
+| `LM_SB_20261211_10_PAGANINI_CAP` | `cyber` | `paganini_caprice_24` | `2026-12-11T17:00:00+03:00` |
 
 ## 3. Kanaldaki Son En Çok İzlenen Shorts (Referans)
 | Video | İzlenme | Değişim | Link |
@@ -37,4 +39,4 @@
 | Japonya'da Sakurajima Yanardağı Patladı! Kül Bulutu 1000 M | 47 | 0 | [Shorts](https://www.youtube.com/shorts/OqZD4HbeDu0) |
 | İki Polisin Elinden Ceketini Bırakıp Kaçtı! Kelepçeler Yer | 26 | 0 | [Shorts](https://www.youtube.com/shorts/8lpdrOzkP1w) |
 | Dev Dalga Kurtarma Anında Tekneyi 360 Derece Takla Attırdı | 20 | 0 | [Shorts](https://www.youtube.com/shorts/jOVlnPp2Koc) |
-| Daracık Kanyonda Mahsur Kalan Yaralı Helikopterle Böyle Ku | 8 | 0 | [Shorts](https://www.youtube.com/shorts/_pWhfvt52bM) |
+| Bach Toccata in D Minor Tears Open the Crust ✨ | 3D Piano  | 17 | 0 | [Shorts](https://www.youtube.com/shorts/qj8774ldzUc) |

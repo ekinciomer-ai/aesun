@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-08T05:02+03:00",
+ "olusturma": "2026-12-08T09:07+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -135,12 +135,11 @@
   },
   "LVL MAX": {
    "gunluk_short_kotasi": 1,
-   "seri_dagilimi": {
-    "Sheet Bounce 3D": 1
-   },
+   "seri_dagilimi": {},
    "durdurulan": [
     "Tablo Serisi",
-    "Gündem + Tarih"
+    "Gündem + Tarih",
+    "Sheet Bounce 3D"
    ]
   },
   "Ömür Dediğin": {
@@ -859,16 +858,16 @@
   {
    "kanal": "LVL MAX",
    "seri": "Sheet Bounce 3D",
-   "karar": "DENE",
-   "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
-   "olculen": 2,
-   "erken": 4,
-   "medyan_48sa": 2,
+   "karar": "DURDUR",
+   "neden": "son 3 videonun hiçbiri tutmadı, tutma oranı %0",
+   "olculen": 3,
+   "erken": 3,
+   "medyan_48sa": 3,
    "tutma_orani": 0,
    "izlenme_yuzde": null,
    "en_iyi": {
-    "baslik": "Mozart's Turkish March on Breaking 3D Ground 🌋 | 3D Piano #shorts",
-    "i48": 3
+    "baslik": "Vivaldi's Winter Storm Shatters the Ice 🌉 | 3D Piano #shorts",
+    "i48": 8
    }
   },
   {
@@ -1156,15 +1155,15 @@
   }
  ],
  "esikler": {
-  "Nasıl Yapıldı": 254,
   "Antik Stüdyo": 637,
-  "Estudio Antiguo": 136,
-  "Ömür Dediğin": 66,
-  "LVL MAX": 3315,
-  "Kozmos Lab TR": 216,
-  "Ancient Studio": 219,
   "Yolu Seç !": 262,
-  "Kozmos Lab": 95
+  "Kozmos Lab TR": 216,
+  "LVL MAX": 3315,
+  "Nasıl Yapıldı": 254,
+  "Kozmos Lab": 95,
+  "Ancient Studio": 219,
+  "Estudio Antiguo": 136,
+  "Ömür Dediğin": 66
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1419,6 +1418,10 @@
    "12:00": {
     "n": 5,
     "medyan": 1
+   },
+   "17:00": {
+    "n": 1,
+    "medyan": 8
    },
    "18:00": {
     "n": 5,
@@ -1874,6 +1877,27 @@
    "vid": "",
    "baslik": "Yüzlerine GLADYATÖR TERİ süren zengin kadınlar?! ⚔️🏺 (Antik Roma Kremi)",
    "neden": "2026-11-05 20:00 planlıydı, hâlâ yayında görünmüyor"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "LVL MAX",
+   "vid": "VPm_gZrUrrE",
+   "baslik": "Piano That Gets Faster Until the Floor Breaks 📜 | 3D Piano #shorts",
+   "neden": "'Sheet Bounce 3D' serisi durduruldu; bu slotu en iyi seri kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "LVL MAX",
+   "vid": "gfloGfyZNtM",
+   "baslik": "Beethoven Moonlight Sonata 3rd Mvt at Full Speed 🌿 | 3D Piano #shorts",
+   "neden": "'Sheet Bounce 3D' serisi durduruldu; bu slotu en iyi seri kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "LVL MAX",
+   "vid": "dpjwkzYhGQs",
+   "baslik": "Fur Elise Starts Calm Then Breaks the Ground 🌌 | 3D Piano #shorts",
+   "neden": "'Sheet Bounce 3D' serisi durduruldu; bu slotu en iyi seri kullanır"
   }
  ],
  "bulgular": [
@@ -1903,6 +1927,7 @@
   "Kozmos Lab TR · Merak Lab: ARTIR — videoların %57'i tuttu (eşik 216 izlenme / 48 sa).",
   "Kozmos Lab TR · Uzay Akışı: ARTIR — videoların %100'i tuttu (eşik 216 izlenme / 48 sa).",
   "LVL MAX · Gündem + Tarih: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %11.",
+  "LVL MAX · Sheet Bounce 3D: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "LVL MAX · Tablo Serisi: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Nasıl Yapıldı · Sistem Nasıl Çalışır?: ARTIR — videoların %83'i tuttu (eşik 254 izlenme / 48 sa).",
   "Nasıl Yapıldı · Türkiye'nin En'leri: ARTIR — videoların %100'i tuttu (eşik 254 izlenme / 48 sa).",

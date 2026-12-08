@@ -1,0 +1,116 @@
+{
+ "kanal": "NY",
+ "seri": "İllere Göre Yemekler",
+ "dil": "tr",
+ "kod": "NY_YM_14_HAMUR",
+ "baslik_bant": "HANGİ İLİN YEMEĞİ?",
+ "tip": "quiz",
+ "abartma": 11,
+ "tema": "illustre",
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "ET SUYU",
+   "ust": "BU KÖFTENİN EKMEĞİ",
+   "alt": "HANGİ İLİN? CEVAP SONDA",
+   "alt_kelime": "ekmeği"
+  },
+  {
+   "id": "s02",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU PİDE HANGİ İLİN?",
+   "siklar": [
+    "Bilecik",
+    "Bursa",
+    "Balıkesir",
+    "Yalova"
+   ],
+   "dogru": 1,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/cantik.jpg"
+  },
+  {
+   "id": "s03",
+   "sahne": "q_cevap",
+   "il": "Bursa"
+  },
+  {
+   "id": "s04",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU LEZZET HANGİ İLİN?",
+   "siklar": [
+    "Sivas",
+    "Yozgat",
+    "Kayseri",
+    "Nevşehir"
+   ],
+   "dogru": 2,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/kayseri_yaglama.jpg"
+  },
+  {
+   "id": "s05",
+   "sahne": "q_cevap",
+   "il": "Kayseri"
+  },
+  {
+   "id": "s06",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU KÖFTE HANGİ İLİN?",
+   "siklar": [
+    "Kocaeli",
+    "Düzce",
+    "Bolu",
+    "Sakarya"
+   ],
+   "dogru": 3,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/islama_kofte.jpg"
+  },
+  {
+   "id": "s07",
+   "sahne": "q_cevap",
+   "il": "Sakarya"
+  },
+  {
+   "id": "s08",
+   "sahne": "kapanis",
+   "cta": "KAÇ DOĞRU YAPTIN?",
+   "cta_alt": "PUANINI YORUMA YAZ ↓"
+  }
+ ],
+ "kaynaklar": [
+  "Küre Ansiklopedi – Bursa Cantık: \"Bursa iline özgü, coğrafi işaretle tescillenmiş geleneksel bir pide çeşidi\"; kıymalı iç harç; mahreç işareti, tescil no 940 (01.11.2021) https://kureansiklopedi.com/tr/detay/bursa-cantik-f8646",
+  "BTSO – Coğrafi işaretler: \"Bursa Cantık\" TÜRKPATENT tarafından tescillendi https://www.btso.org.tr/en/bilgi-bankasi/bursa-ekonomisi/cografi-isaretler",
+  "Yemek.com – Kayseri yağlaması (şebit): \"Yağlama ve şebit adıyla da biliniyor\"; \"Özellikle yaygın olarak Kayseri'de yapılır\"; hamurların arasına kıymalı harç https://yemek.com/tarif/kayseri-yaglamasi/",
+  "Cumhuriyet (24.09.2026) – Kayseri yağlaması: kat kat şebit ekmekleri kıymalı sosla ıslatılarak üst üste dizilir https://www.cumhuriyet.com.tr/gurme/anadolu-sofralarinin-imzasi-kayseri-yaglamasi-2540529",
+  "Küre Ansiklopedi – Adapazarı Islama Köftesi: \"Sakarya iline özgü bir et yemeği\"; bayat ekmek kemik suyuyla ıslatılır; mahreç işareti, tescil no 167 https://kureansiklopedi.com/tr/detay/adapazari-islama-koftesi-5a848",
+  "Wikipedia – Islama köfte (Adapazarı, Sakarya; ekmek et suyuna batırılır) https://en.wikipedia.org/wiki/Islama_k%C3%B6fte",
+  "Not: Islama köftesi tescil yılı (2005 / 2013) kaynakta çelişkili, kullanılmadı. Kayseri yağlamasının tescil durumu doğrulanamadı, tescil bilgisi verilmedi. Tire köftesi (İzmir) için de uygun fotoğraf bulundu; İzmir bir önceki yemek videosunda cevap olduğu için kullanılmadı.",
+  "Fotoğraflar: Wikimedia Commons serbest lisanslı (lisans/yazar açıklamaya otomatik eklenir)",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Bu köftenin ekmeği et suyuna batırılıyor! Hangi ilin?",
+  "aciklama": "3 fotoğraf, 3 soru: Bu lezzetler hangi ilin? Biri kıymalı küçük bir pide, biri kat kat ekmekle yapılan bir yemek, sonuncusu da ekmeği et suyuna batırılan bir köfte. Cevaplar videoda.\n\n💬 Kaç doğru yaptın? Puanını yorumlara yaz.",
+  "etiketler": [
+   "bu yemek hangi ilin",
+   "ıslama köfte",
+   "cantık",
+   "kayseri yağlaması",
+   "yöresel yemekler",
+   "coğrafi işaret",
+   "quiz",
+   "shorts"
+  ],
+  "tiktok_metin": "Bu köftenin ekmeği et suyuna batırılıyor! 🍖 Hangi ilin biliyor musun? #yemek #türkiye #quiz",
+  "amac": "İllere göre yemekler serisi; fotoğraflı tahmin + yorum etkileşimi",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

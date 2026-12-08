@@ -158,3 +158,9 @@ Her parti: 3 konu kartı + 3 TTS metni + 3 önizleme isteği tek commit. Ömer �
 - [x] NY_BL_13_YENI · UNESCO'ya son 5 yılda giren 3 antik yer: Arslantepe (Malatya, 2021), Gordion (Ankara, 2023), Sardes ve Bin Tepe (Manisa, 2025) — kanca: "En yenisi hangi ilde?" (BL_04'ün devamı)
 - Not: Yoğunlukta haberler yalnız ilk 3 ili sayıyla veriyor, liste 3'le sınırlandı. Türkiye'nin toplam UNESCO miras sayısı (haberlerde 22, UNESCO listesi kopyasında 20) farklı göründüğü için kullanılmadı. "En genç iller" konusu (Bartın 1991 … Düzce 1999) Ardahan/Iğdır/Yalova/Kilis/Osmaniye yıllarında kaynaklar çeliştiği için ertelendi.
 - Not: Süreler 63/57/51 sn (Gemini Charon/Puck/Charon), sesler ilk denemede tam; havuza teslim, plan 28-30.01 13:00 (onay bekliyor).
+
+## Parti 25 — Karışık formatlar (2026-12-08)
+- [~] NY_SQ_14_DAG · Bilgi şıklı soru "Bu dağ hangi ilde?": Erciyes (Kayseri, yanardağ), Uludağ (Bursa, antik adı Olimpos), Nemrut Dağı (Adıyaman, UNESCO 1987; tuzak Bitlis/Malatya) — kanca: "Bir dağın zirvesinde dev taş başlar"
+- [~] NY_YM_14_HAMUR · Hangi ilin yemeği: Cantık (Bursa, mahreç 2021), Kayseri yağlaması/şebit (Kayseri), Islama köfte (Sakarya) — kanca: "Bu köftenin ekmeği et suyuna batırılıyor"
+- [~] NY_HF_15_SORU · Görsel hafıza "5 renk, 3 soru": Balıkesir, Ordu, Hakkari (+Sivas, Isparta) — mavi/yeşil/turuncu soruldu; bilgiler iki denize kıyı, fındık, Cilo vadi buzulu
+- Not: Dağ yükseklikleri (Erciyes 3.864/3.916/3.917 m), ıslama köfte tescil yılı (2005/2013) ve Ordu'nun fındık payı (%25–35) çelişkili, kullanılmadı. Yeni fotoğraflar: islama_kofte, cantik, tire_kofte (2. aday doğru; kullanılmadı), vakfikebir_ekmegi (kullanılmadı).

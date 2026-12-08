@@ -1,0 +1,116 @@
+{
+ "kanal": "NY",
+ "seri": "Bilgi Şıklı Soru",
+ "dil": "tr",
+ "kod": "NY_SQ_14_DAG",
+ "baslik_bant": "BU DAĞ HANGİ İLDE?",
+ "tip": "quiz",
+ "abartma": 11,
+ "tema": "illustre",
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "DEV BAŞLAR",
+   "ust": "BİR DAĞIN ZİRVESİNDE",
+   "alt": "HANGİ İLDE? CEVAP SONDA",
+   "alt_kelime": "zirvesinde"
+  },
+  {
+   "id": "s02",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "ERCİYES HANGİ İLDE?",
+   "siklar": [
+    "Nevşehir",
+    "Kayseri",
+    "Niğde",
+    "Sivas"
+   ],
+   "dogru": 1,
+   "bekle": 3,
+   "il": "Kayseri"
+  },
+  {
+   "id": "s03",
+   "sahne": "q_cevap",
+   "il": "Kayseri"
+  },
+  {
+   "id": "s04",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "ULUDAĞ HANGİ İLDE?",
+   "siklar": [
+    "Bilecik",
+    "Balıkesir",
+    "Bursa",
+    "Kütahya"
+   ],
+   "dogru": 2,
+   "bekle": 3,
+   "il": "Bursa"
+  },
+  {
+   "id": "s05",
+   "sahne": "q_cevap",
+   "il": "Bursa"
+  },
+  {
+   "id": "s06",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "NEMRUT DAĞI HANGİ İLDE?",
+   "siklar": [
+    "Bitlis",
+    "Malatya",
+    "Şanlıurfa",
+    "Adıyaman"
+   ],
+   "dogru": 3,
+   "bekle": 3,
+   "il": "Adıyaman"
+  },
+  {
+   "id": "s07",
+   "sahne": "q_cevap",
+   "il": "Adıyaman"
+  },
+  {
+   "id": "s08",
+   "sahne": "kapanis",
+   "cta": "KAÇ DOĞRU YAPTIN?",
+   "cta_alt": "PUANINI YORUMA YAZ ↓"
+  }
+ ],
+ "kaynaklar": [
+  "MTA TürkVolk – Erciyes Dağı: \"Volcano type: Stratovolcano\"; Kayseri şehri dağın yaklaşık 20 km kuzeyinde https://mta.gov.tr/turkvolc/en/erciyes",
+  "Wikipedia – Mount Erciyes: \"a large stratovolcano\" in Kayseri Province https://en.wikipedia.org/wiki/Mount_Erciyes",
+  "Wikipedia – Uludağ: \"a mountain in Bursa Province ... known historically as Mysian or Bithynian Olympus\" https://en.wikipedia.org/wiki/Uluda%C4%9F",
+  "Kültür Envanteri – Uludağ: \"Olimpos Dağı olarak da bilinir\", Bursa https://kulturenvanteri.com/en/yer/uludag/",
+  "Britannica – Nemrut Dağ: near Adıyaman; 1st-century-BCE mausoleum of Antiochus I of Commagene; \"inscribed as the Nemrut Dağ World Heritage site in 1987\" https://www.britannica.com/place/Nemrut-Dag",
+  "T.C. Kültür ve Turizm Bakanlığı – Nemrut: Kral I. Antiochos'un tümülüsü, UNESCO Dünya Kültür Mirası https://www.ktb.gov.tr/EN-99714/nemrut.html",
+  "Not: Erciyes ve Uludağ yükseklikleri (3.864/3.916/3.917 m; 2.543 m) ve Erciyes'in etkin/sönmüş sayılması kaynaklarda farklı olduğu için kullanılmadı. Nemrut Dağı il bilgisi: Adıyaman (Kâhta) – Malatya tarafından da çıkılabildiği için tuzak şık.",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Bu dağın zirvesinde dev taş başlar var! Hangi ilde?",
+  "aciklama": "3 dağ, 3 soru: Aslında dev bir yanardağ olan Erciyes, antik çağda adı Olimpos olan Uludağ ve zirvesinde dev taş heykeller bulunan Nemrut Dağı. Hangileri hangi ilde? Cevaplar videoda.\n\n💬 Kaç doğru yaptın? Puanını yorumlara yaz.",
+  "etiketler": [
+   "bu dağ hangi ilde",
+   "nemrut dağı",
+   "uludağ",
+   "erciyes",
+   "dağlar",
+   "unesco",
+   "coğrafya",
+   "quiz",
+   "shorts"
+  ],
+  "tiktok_metin": "Bu dağın zirvesinde dev taş başlar var! 🗿 Hangi ilde biliyor musun? #coğrafya #türkiye #quiz",
+  "amac": "Bilgi şıklı soru serisi; tahmin + yorum etkileşimi",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

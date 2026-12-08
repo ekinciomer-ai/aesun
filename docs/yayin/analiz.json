@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-08T22:02+03:00",
+ "olusturma": "2026-12-08T22:12+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -866,7 +866,7 @@
    "tutma_orani": 0,
    "izlenme_yuzde": null,
    "en_iyi": {
-    "baslik": "Vivaldi's Winter Storm Shatters the Ice 🌉 | 3D Piano #shorts",
+    "baslik": "Chopin Nocturne Op. 9 No. 2 in Liquid Gold ☁️ | 3D Piano #shorts",
     "i48": 9
    }
   },
@@ -1155,14 +1155,14 @@
   }
  ],
  "esikler": {
-  "Kozmos Lab": 95,
-  "Ömür Dediğin": 71,
-  "Ancient Studio": 219,
-  "LVL MAX": 3315,
-  "Nasıl Yapıldı": 255,
   "Yolu Seç !": 262,
+  "Nasıl Yapıldı": 255,
   "Kozmos Lab TR": 216,
   "Estudio Antiguo": 136,
+  "LVL MAX": 3315,
+  "Ancient Studio": 219,
+  "Ömür Dediğin": 71,
+  "Kozmos Lab": 95,
   "Antik Stüdyo": 637
  },
  "saatler": {
@@ -1409,7 +1409,7 @@
    },
    "05:00": {
     "n": 2,
-    "medyan": 5
+    "medyan": 6
    },
    "06:00": {
     "n": 5,
@@ -1542,7 +1542,7 @@
     {
      "vid": "LYZZ8R-Qo8A",
      "baslik": "How Did Mehmed II Lock the Bosphorus in Just 139 Days? 🏰 (1452) #shorts",
-     "izlenme": 256,
+     "izlenme": 258,
      "durum": "Yayında"
     },
     {
@@ -1656,13 +1656,53 @@
     {
      "vid": "oLDtCVjcee4",
      "baslik": "1621'de İstanbul Boğazı dondu, insanlar yürüyerek geçti ❄️",
-     "izlenme": 394,
+     "izlenme": 395,
      "durum": "Yayında"
     },
     {
      "vid": "ZMMptkEnGMs",
      "baslik": "İstanbul Boğazı 139 günde nasıl kilitlendi? 🏰 | Fatih ve Boğazkesen (1452) #shorts",
      "izlenme": 195,
+     "durum": "Yayında"
+    }
+   ],
+   "etki": "YouTube Studio → Shorts → 'İlgili Video (Related Video)' alanından bu uzun videoya bağlayın"
+  },
+  {
+   "kanal": "Antik Stüdyo",
+   "uzun_vid": "hDR8xjW4HAc",
+   "uzun_baslik": "7 ünlü tablonun kimsenin fark etmediği ayrıntısı",
+   "uzun_durum": "Yayında",
+   "uzun_izlenme": 12,
+   "baglanacak_shortlar": [
+    {
+     "vid": "wjPmU9N2eAQ",
+     "baslik": "Çığlık'taki adam aslında çığlık atmıyor 😱 #shorts",
+     "izlenme": 3041,
+     "durum": "Yayında"
+    },
+    {
+     "vid": "0Yhof30_bfg",
+     "baslik": "Son Akşam Yemeği neden yok oluyor? 🍞 #shorts",
+     "izlenme": 2910,
+     "durum": "Yayında"
+    },
+    {
+     "vid": "bsK8ALbOA8g",
+     "baslik": "Mona Lisa'nın kaşları neden yok? 🖼️ #shorts",
+     "izlenme": 2835,
+     "durum": "Yayında"
+    },
+    {
+     "vid": "_epFSy2zg20",
+     "baslik": "Venüs gerçekte ayakta duramazdı 🐚 #shorts",
+     "izlenme": 1529,
+     "durum": "Yayında"
+    },
+    {
+     "vid": "mBBJnS3kPsE",
+     "baslik": "Van Gogh bu tabloyu akıl hastanesinde yaptı 🌌 #shorts",
+     "izlenme": 1426,
      "durum": "Yayında"
     }
    ],
@@ -1696,53 +1736,13 @@
     {
      "vid": "oLDtCVjcee4",
      "baslik": "1621'de İstanbul Boğazı dondu, insanlar yürüyerek geçti ❄️",
-     "izlenme": 394,
+     "izlenme": 395,
      "durum": "Yayında"
     },
     {
      "vid": "ZMMptkEnGMs",
      "baslik": "İstanbul Boğazı 139 günde nasıl kilitlendi? 🏰 | Fatih ve Boğazkesen (1452) #shorts",
      "izlenme": 195,
-     "durum": "Yayında"
-    }
-   ],
-   "etki": "YouTube Studio → Shorts → 'İlgili Video (Related Video)' alanından bu uzun videoya bağlayın"
-  },
-  {
-   "kanal": "Antik Stüdyo",
-   "uzun_vid": "hDR8xjW4HAc",
-   "uzun_baslik": "7 ünlü tablonun kimsenin fark etmediği ayrıntısı",
-   "uzun_durum": "Yayında",
-   "uzun_izlenme": 11,
-   "baglanacak_shortlar": [
-    {
-     "vid": "wjPmU9N2eAQ",
-     "baslik": "Çığlık'taki adam aslında çığlık atmıyor 😱 #shorts",
-     "izlenme": 3040,
-     "durum": "Yayında"
-    },
-    {
-     "vid": "0Yhof30_bfg",
-     "baslik": "Son Akşam Yemeği neden yok oluyor? 🍞 #shorts",
-     "izlenme": 2910,
-     "durum": "Yayında"
-    },
-    {
-     "vid": "bsK8ALbOA8g",
-     "baslik": "Mona Lisa'nın kaşları neden yok? 🖼️ #shorts",
-     "izlenme": 2835,
-     "durum": "Yayında"
-    },
-    {
-     "vid": "_epFSy2zg20",
-     "baslik": "Venüs gerçekte ayakta duramazdı 🐚 #shorts",
-     "izlenme": 1529,
-     "durum": "Yayında"
-    },
-    {
-     "vid": "mBBJnS3kPsE",
-     "baslik": "Van Gogh bu tabloyu akıl hastanesinde yaptı 🌌 #shorts",
-     "izlenme": 1426,
      "durum": "Yayında"
     }
    ],
@@ -1881,16 +1881,44 @@
   {
    "tur": "ERTELE",
    "kanal": "LVL MAX",
-   "vid": "gfloGfyZNtM",
-   "baslik": "Beethoven Moonlight Sonata 3rd Mvt at Full Speed 🌿 | 3D Piano #shorts",
-   "neden": "'Sheet Bounce 3D' serisi durduruldu; bu slotu en iyi seri kullanır"
+   "vid": "fljgsIqYPFQ",
+   "baslik": "Sahipsiz Köpeklerin Çevrelediği Kadını Polis Aracı Sirenle Böyle Kurtardı! #shorts",
+   "neden": "'Gündem + Tarih' serisi durduruldu; bu slotu en iyi seri kullanır"
   },
   {
    "tur": "ERTELE",
    "kanal": "LVL MAX",
-   "vid": "dpjwkzYhGQs",
-   "baslik": "Fur Elise Starts Calm Then Breaks the Ground 🌌 | 3D Piano #shorts",
-   "neden": "'Sheet Bounce 3D' serisi durduruldu; bu slotu en iyi seri kullanır"
+   "vid": "6DLs1ZRXBJg",
+   "baslik": "Gerçek Hayatta GTA Anları! Los Santos'ta Sıradan Bir Gün #shorts",
+   "neden": "'Gündem + Tarih' serisi durduruldu; bu slotu en iyi seri kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "LVL MAX",
+   "vid": "oaGjHoOsXF4",
+   "baslik": "Tayland Polisinin Dar Sokaklarda Nefes Kesen Motosiklet Kovalamacası! (2x Hız) #shorts",
+   "neden": "'Gündem + Tarih' serisi durduruldu; bu slotu en iyi seri kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "LVL MAX",
+   "vid": "7WQ3rsSd0ag",
+   "baslik": "2025 NBA En İyi 10 Hareket! (Tekrarsız Hızlı Sıralama #10 → #1) #shorts",
+   "neden": "'Gündem + Tarih' serisi durduruldu; bu slotu en iyi seri kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "LVL MAX",
+   "vid": "M_-a9rfkpno",
+   "baslik": "Trambolinde Beklenmedik 16 Komik An! (Siyah Ekransız Hızlı Derleme) #shorts",
+   "neden": "'Gündem + Tarih' serisi durduruldu; bu slotu en iyi seri kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "LVL MAX",
+   "vid": "vkZi6QTO8FU",
+   "baslik": "Kazakistan'da Uçak Kazası Anbean Kayıtta! Dengeyi Kurup Tekrar Yükseldi Ama... #shorts",
+   "neden": "'Gündem + Tarih' serisi durduruldu; bu slotu en iyi seri kullanır"
   }
  ],
  "bulgular": [
@@ -1960,7 +1988,7 @@
   "Yolu Seç !: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %36 (hedef ≥%70).",
   "Ömür Dediğin: tutan Short'lar ortalama %43 izleniyor, tutmayanlar %26 → sorun ilk saniyelerde (kanca/kapak); izleyici videoyu bırakıyor.",
   "Ömür Dediğin: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %32 (hedef ≥%70).",
-  "Uzun videolar (17 yayında): medyan 11 izlenme → özel kapak (telefon doğrulaması) ve Shorts 'İlgili Video' köprüsü (14 eşleşme hazır) kritik.",
+  "Uzun videolar (17 yayında): medyan 12 izlenme → özel kapak (telefon doğrulaması) ve Shorts 'İlgili Video' köprüsü (14 eşleşme hazır) kritik.",
   "TAKViM UYARISI · Antik Stüdyo 19:00 Gündem+Tarih slotu şu günlerde boş: 2026-12-08, 2026-12-09, 2026-12-10."
  ],
  "en_iyi": [

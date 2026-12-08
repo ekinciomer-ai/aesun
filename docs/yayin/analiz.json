@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-09T00:26+03:00",
+ "olusturma": "2026-12-09T00:36+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -357,7 +357,7 @@
     "baslik": "Mesaja 5 saniye bakınca beyninde neden 'tortu' kalıyor? 📱⏳ | Senin Kararın #shorts",
     "i48": 31
    },
-   "kaydirmadan_izleme_yuzde": 25
+   "kaydirmadan_izleme_yuzde": 24
   },
   {
    "kanal": "Antik Stüdyo",
@@ -512,12 +512,12 @@
    "erken": 0,
    "medyan_48sa": 1,
    "tutma_orani": 0,
-   "izlenme_yuzde": 217,
+   "izlenme_yuzde": 178,
    "en_iyi": {
     "baslik": "Un viaje de mil millas comienza con un solo paso 🏔️ | Lao Tzu #shorts",
     "i48": 1
    },
-   "kaydirmadan_izleme_yuzde": 29
+   "kaydirmadan_izleme_yuzde": 33
   },
   {
    "kanal": "Estudio Antiguo",
@@ -784,7 +784,7 @@
    "erken": 0,
    "medyan_48sa": 250,
    "tutma_orani": 57,
-   "izlenme_yuzde": 64,
+   "izlenme_yuzde": 65,
    "en_iyi": {
     "baslik": "Güneş'e uçakla gitsek kaç yıl sürer? ✈️☀️ #shorts",
     "i48": 952
@@ -848,12 +848,12 @@
    "erken": 2,
    "medyan_48sa": 4,
    "tutma_orani": 11,
-   "izlenme_yuzde": 60,
+   "izlenme_yuzde": 54,
    "en_iyi": {
     "baslik": "Polise Çalım Atıp BMX Bisikletini Geri Aldı ve Kaçtı! #shorts",
     "i48": 41704
    },
-   "kaydirmadan_izleme_yuzde": 55
+   "kaydirmadan_izleme_yuzde": 51
   },
   {
    "kanal": "LVL MAX",
@@ -864,11 +864,12 @@
    "erken": 3,
    "medyan_48sa": 6,
    "tutma_orani": 0,
-   "izlenme_yuzde": null,
+   "izlenme_yuzde": 5,
    "en_iyi": {
     "baslik": "Chopin Nocturne Op. 9 No. 2 in Liquid Gold ☁️ | 3D Piano #shorts",
-    "i48": 10
-   }
+    "i48": 11
+   },
+   "kaydirmadan_izleme_yuzde": 50
   },
   {
    "kanal": "LVL MAX",
@@ -879,12 +880,12 @@
    "erken": 0,
    "medyan_48sa": 6,
    "tutma_orani": 0,
-   "izlenme_yuzde": 47,
+   "izlenme_yuzde": 46,
    "en_iyi": {
     "baslik": "Dev Dalga Kurtarma Anında Tekneyi 360 Derece Takla Attırdı! #shorts",
     "i48": 12
    },
-   "kaydirmadan_izleme_yuzde": 76
+   "kaydirmadan_izleme_yuzde": 44
   },
   {
    "kanal": "Nasıl Yapıldı",
@@ -911,11 +912,12 @@
    "erken": 0,
    "medyan_48sa": 1341,
    "tutma_orani": 100,
-   "izlenme_yuzde": null,
+   "izlenme_yuzde": 52,
    "en_iyi": {
     "baslik": "Türkiye'de iki ölçüm arasında 97 derece fark var!",
     "i48": 1341
-   }
+   },
+   "kaydirmadan_izleme_yuzde": 51
   },
   {
    "kanal": "Nasıl Yapıldı",
@@ -942,7 +944,7 @@
    "erken": 0,
    "medyan_48sa": 506,
    "tutma_orani": 83,
-   "izlenme_yuzde": 43,
+   "izlenme_yuzde": 44,
    "en_iyi": {
     "baslik": "Marshmallow Testi Bir Yalan mıydı? 🍬 İrade Efsanesinin Çöküşü #shorts",
     "i48": 1232
@@ -995,7 +997,19 @@
     "baslik": "Rafta unutulan telefonda 20 yıllık bir sır vardı #shorts",
     "i48": 55
    },
-   "kaydirmadan_izleme_yuzde": 35
+   "kaydirmadan_izleme_yuzde": 33
+  },
+  {
+   "kanal": "Yolu Seç !",
+   "seri": "Gündem + Tarih",
+   "karar": "DENE",
+   "neden": "0 ölçülmüş video var, karar için en az 3 gerekli",
+   "olculen": 0,
+   "erken": 1,
+   "medyan_48sa": null,
+   "tutma_orani": null,
+   "izlenme_yuzde": null,
+   "en_iyi": null
   },
   {
    "kanal": "Yolu Seç !",
@@ -1027,7 +1041,7 @@
     "baslik": "Kazayla Kedi Öldürdü, Firavun Bile Kurtaramadı! | KARA KUTU #7",
     "i48": 87
    },
-   "kaydirmadan_izleme_yuzde": 25
+   "kaydirmadan_izleme_yuzde": 23
   },
   {
    "kanal": "Yolu Seç !",
@@ -1146,24 +1160,24 @@
    "erken": 0,
    "medyan_48sa": 244,
    "tutma_orani": 67,
-   "izlenme_yuzde": 21,
+   "izlenme_yuzde": 42,
    "en_iyi": {
     "baslik": "Bayram sabahı kime ateş etti? 😱",
     "i48": 574
    },
-   "kaydirmadan_izleme_yuzde": 22
+   "kaydirmadan_izleme_yuzde": 40
   }
  ],
  "esikler": {
-  "Estudio Antiguo": 136,
-  "Ancient Studio": 219,
   "Antik Stüdyo": 637,
-  "Nasıl Yapıldı": 255,
-  "LVL MAX": 3315,
-  "Kozmos Lab": 95,
+  "Ancient Studio": 219,
+  "Kozmos Lab TR": 216,
+  "Estudio Antiguo": 136,
   "Yolu Seç !": 262,
   "Ömür Dediğin": 71,
-  "Kozmos Lab TR": 216
+  "Nasıl Yapıldı": 255,
+  "LVL MAX": 3315,
+  "Kozmos Lab": 95
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1678,7 +1692,7 @@
     {
      "vid": "wjPmU9N2eAQ",
      "baslik": "Çığlık'taki adam aslında çığlık atmıyor 😱 #shorts",
-     "izlenme": 3041,
+     "izlenme": 3043,
      "durum": "Yayında"
     },
     {
@@ -1694,15 +1708,15 @@
      "durum": "Yayında"
     },
     {
-     "vid": "_epFSy2zg20",
-     "baslik": "Venüs gerçekte ayakta duramazdı 🐚 #shorts",
-     "izlenme": 1529,
+     "vid": "TkHPfx33Jqg",
+     "baslik": "Mona Lisa'ya kaş çizdik 🖌️ #shorts",
+     "izlenme": 2622,
      "durum": "Yayında"
     },
     {
-     "vid": "mBBJnS3kPsE",
-     "baslik": "Van Gogh bu tabloyu akıl hastanesinde yaptı 🌌 #shorts",
-     "izlenme": 1426,
+     "vid": "FvZCiJBoMyg",
+     "baslik": "Bu Rembrandt 36 yıldır kayıp 🕵️ #shorts",
+     "izlenme": 2188,
      "durum": "Yayında"
     }
    ],
@@ -1760,6 +1774,12 @@
      "baslik": "¿Por qué hay una mujer sin cara en este cuadro del Prado? 🤔 #shorts",
      "izlenme": 13,
      "durum": "Yayında"
+    },
+    {
+     "vid": "VBtqroj1X5M",
+     "baslik": "El secreto desgarrador en El 3 de Mayo de 1808 de Goya en el Prado! 🎨🇪🇸 #shorts",
+     "izlenme": 0,
+     "durum": "Planlı"
     }
    ],
    "etki": "YouTube Studio → Shorts → 'İlgili Video (Related Video)' alanından bu uzun videoya bağlayın"
@@ -1864,6 +1884,12 @@
      "baslik": "Ceviz sandıktaki 2. satırda ne vardı? 😨",
      "izlenme": 244,
      "durum": "Yayında"
+    },
+    {
+     "vid": "0eKZHk3Sq40",
+     "baslik": "Okumadan attığı o tek imza iki kardeşi 40 yıl nasıl küstürdü? 📜😢",
+     "izlenme": 0,
+     "durum": "Planlı"
     }
    ],
    "etki": "YouTube Studio → Shorts → 'İlgili Video (Related Video)' alanından bu uzun videoya bağlayın"
@@ -1880,111 +1906,6 @@
   },
   {
    "tur": "ERTELE",
-   "kanal": "Antik Stüdyo",
-   "vid": "ifWk6dDAR-A",
-   "baslik": "Birûnî Bir Dağın Tepesinden Dünyanın Çevresini Nasıl Ölçtü? ⛰️🌍 | 1000 Yıllık Geometri Deneyi #shorts",
-   "neden": "'Tarihin Deneyleri' serisi durduruldu; bu slotu Gündem + Tarih (19:00, her gün), Tablo Serisi / Tarihi Magazin (18:00, gün aşırı) kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "Antik Stüdyo",
-   "vid": "huqxFZuhvv4",
-   "baslik": "Cezerî Elektrik Olmadan Kendi Kendine Su Döken Robotu Nasıl Yaptı? ⚙️💧 | 800 Yıllık Mühendislik #shorts",
-   "neden": "'Tarihin Deneyleri' serisi durduruldu; bu slotu Gündem + Tarih (19:00, her gün), Tablo Serisi / Tarihi Magazin (18:00, gün aşırı) kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "Antik Stüdyo",
-   "vid": "fVKrrDi0AIU",
-   "baslik": "Uluğ Bey Teleskopsuz Bir Yılın Uzunluğunu 58 Saniye Hatayla Nasıl Ölçtü? 🔭✨ #shorts",
-   "neden": "'Tarihin Deneyleri' serisi durduruldu; bu slotu Gündem + Tarih (19:00, her gün), Tablo Serisi / Tarihi Magazin (18:00, gün aşırı) kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "Antik Stüdyo",
-   "vid": "3LaF2nqdCRs",
-   "baslik": "Mimar Sinan Süleymaniye Kubbesine Neden 64 Boş Küp Yerleştirdi? 🕌🔊 #shorts",
-   "neden": "'Tarihin Deneyleri' serisi durduruldu; bu slotu Gündem + Tarih (19:00, her gün), Tablo Serisi / Tarihi Magazin (18:00, gün aşırı) kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "Antik Stüdyo",
-   "vid": "bnEnmHMWwxs",
-   "baslik": "1633'te İstanbul Boğazında Barutlu Roketle Uçan Adam! Lagâri Hasan Çelebi 🚀🌊 #shorts",
-   "neden": "'Tarihin Deneyleri' serisi durduruldu; bu slotu Gündem + Tarih (19:00, her gün), Tablo Serisi / Tarihi Magazin (18:00, gün aşırı) kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "Kozmos Lab",
-   "vid": "eqwgBMeTR0Q",
-   "baslik": "Why Do Astronauts Grow 2 Inches Taller in Space? 🚀📏 #shorts",
-   "neden": "'Did you know?' serisi durduruldu; bu slotu Real Footage, How It's Made kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "Kozmos Lab",
-   "vid": "9GhnVfk1Sy0",
-   "baslik": "Does It Really Rain Diamonds on Neptune and Uranus? 💎🪐 #shorts",
-   "neden": "'Did you know?' serisi durduruldu; bu slotu Real Footage, How It's Made kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "Kozmos Lab",
-   "vid": "AmPLZGp_4gI",
-   "baslik": "This James Webb Photo Is Actually a Time Machine Into 7,600 Years Ago! 🔭✨ #shorts",
-   "neden": "'Did you know?' serisi durduruldu; bu slotu Real Footage, How It's Made kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "Kozmos Lab",
-   "vid": "G2OjB_NB6Ds",
-   "baslik": "Saturn's Iconic Rings Are Slowly Disappearing! 🪐⏳ #shorts",
-   "neden": "'Did you know?' serisi durduruldu; bu slotu Real Footage, How It's Made kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "Kozmos Lab",
-   "vid": "rAh0jSM5WdI",
-   "baslik": "How Big Is the Supermassive Black Hole in This Real Photo? 🕳️🌌 #shorts",
-   "neden": "'Did you know?' serisi durduruldu; bu slotu Real Footage, How It's Made kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "LVL MAX",
-   "vid": "4rMaRzFsB68",
-   "baslik": "Paganini Caprice 24 on Collapsing 3D Notes 🌃 | 3D Piano #shorts",
-   "neden": "'Sheet Bounce 3D' serisi durduruldu; bu slotu en iyi seri kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "LVL MAX",
-   "vid": "RUOom92vlSI",
-   "baslik": "Moonlight Sonata Floating Over Ancient Glowing Ruins 🌋 | 3D Piano #shorts",
-   "neden": "'Sheet Bounce 3D' serisi durduruldu; bu slotu en iyi seri kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "LVL MAX",
-   "vid": "uR6VJzf2Hxw",
-   "baslik": "Mozart's Turkish March on Breaking 3D Ground 🗺️ | 3D Piano #shorts",
-   "neden": "'Sheet Bounce 3D' serisi durduruldu; bu slotu en iyi seri kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "LVL MAX",
-   "vid": "fljgsIqYPFQ",
-   "baslik": "Sahipsiz Köpeklerin Çevrelediği Kadını Polis Aracı Sirenle Böyle Kurtardı! #shorts",
-   "neden": "'Gündem + Tarih' serisi durduruldu; bu slotu en iyi seri kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "LVL MAX",
-   "vid": "6DLs1ZRXBJg",
-   "baslik": "Gerçek Hayatta GTA Anları! Los Santos'ta Sıradan Bir Gün #shorts",
-   "neden": "'Gündem + Tarih' serisi durduruldu; bu slotu en iyi seri kullanır"
-  },
-  {
-   "tur": "ERTELE",
    "kanal": "LVL MAX",
    "vid": "oaGjHoOsXF4",
    "baslik": "Tayland Polisinin Dar Sokaklarda Nefes Kesen Motosiklet Kovalamacası! (2x Hız) #shorts",
@@ -1995,6 +1916,13 @@
    "kanal": "LVL MAX",
    "vid": "7WQ3rsSd0ag",
    "baslik": "2025 NBA En İyi 10 Hareket! (Tekrarsız Hızlı Sıralama #10 → #1) #shorts",
+   "neden": "'Gündem + Tarih' serisi durduruldu; bu slotu en iyi seri kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "LVL MAX",
+   "vid": "ev4aHLH2hE4",
+   "baslik": "Chopin Nocturne on Glowing Arctic Ice Keys 🧊 | 3D Piano #shorts",
    "neden": "'Gündem + Tarih' serisi durduruldu; bu slotu en iyi seri kullanır"
   },
   {
@@ -2063,27 +1991,11 @@
   },
   {
    "tur": "HAFTALIK_KOTA",
-   "kanal": "Kozmos Lab",
-   "vid": "eqwgBMeTR0Q",
-   "baslik": "Why Do Astronauts Grow 2 Inches Taller in Space? 🚀📏 #shorts",
-   "tarih": "2026-12-10",
-   "neden": "odak dönemi: Kozmos Lab haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
-  },
-  {
-   "tur": "HAFTALIK_KOTA",
-   "kanal": "Kozmos Lab",
-   "vid": "rAh0jSM5WdI",
-   "baslik": "How Big Is the Supermassive Black Hole in This Real Photo? 🕳️🌌 #shorts",
-   "tarih": "2026-12-10",
-   "neden": "odak dönemi: Kozmos Lab haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
-  },
-  {
-   "tur": "HAFTALIK_KOTA",
-   "kanal": "Kozmos Lab",
-   "vid": "9GhnVfk1Sy0",
-   "baslik": "Does It Really Rain Diamonds on Neptune and Uranus? 💎🪐 #shorts",
-   "tarih": "2026-12-12",
-   "neden": "odak dönemi: Kozmos Lab haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
+   "kanal": "Ömür Dediğin",
+   "vid": "dKYQEape_kM",
+   "baslik": "Postacının getirdiği o mavi zarflı gurbet mektubu ✉️🥺",
+   "tarih": "2026-12-09",
+   "neden": "odak dönemi: Ömür Dediğin haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
   },
   {
    "tur": "HAFTALIK_KOTA",
@@ -2096,18 +2008,18 @@
   {
    "tur": "HAFTALIK_KOTA",
    "kanal": "Ömür Dediğin",
-   "vid": "p0hCwXFq2iE",
-   "baslik": "Ninemin taş değirmen bulguru 🌾 Eskiden bulgur nasıl yapılırdı?",
+   "vid": "FKKcHQPIaU8",
+   "baslik": "Kuzine sobanın üstünde kestane ve çay kokusu ☕🌰 Eskiden kış akşamları",
    "tarih": "2026-12-10",
    "neden": "odak dönemi: Ömür Dediğin haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
   },
   {
-   "tur": "KONU_TEKRARI",
-   "kanal": "Antik Stüdyo",
-   "vid": "bnEnmHMWwxs",
-   "baslik": "1633'te İstanbul Boğazında Barutlu Roketle Uçan Adam! Lagâri Hasan Çelebi 🚀🌊 #shorts",
+   "tur": "HAFTALIK_KOTA",
+   "kanal": "Ömür Dediğin",
+   "vid": "p0hCwXFq2iE",
+   "baslik": "Ninemin taş değirmen bulguru 🌾 Eskiden bulgur nasıl yapılırdı?",
    "tarih": "2026-12-10",
-   "neden": "'Boğaz / Kızıldeniz' konusu 2026-11-28 tarihinde işlendi; 14 gün dolmadan tekrar edilmez"
+   "neden": "odak dönemi: Ömür Dediğin haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
   }
  ],
  "bulgular": [
@@ -2163,21 +2075,21 @@
   "Ancient Studio: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %44 (hedef ≥%70).",
   "Antik Stüdyo: tutan Short'lar ortalama %60 izleniyor, tutmayanlar %58 → izleyen bitiriyor; sorun dağıtımda (konu/başlık ilgisi), kanca değil.",
   "Antik Stüdyo: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %42 (hedef ≥%70).",
-  "Estudio Antiguo: tutan Short'lar ortalama %62 izleniyor, tutmayanlar %61 → izleyen bitiriyor; sorun dağıtımda (konu/başlık ilgisi), kanca değil.",
+  "Estudio Antiguo: tutan Short'lar ortalama %62 izleniyor, tutmayanlar %55 → izleyen bitiriyor; sorun dağıtımda (konu/başlık ilgisi), kanca değil.",
   "Estudio Antiguo: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %28 (hedef ≥%70).",
   "Kozmos Lab: tutan Short'lar ortalama %53 izleniyor, tutmayanlar %49 → izleyen bitiriyor; sorun dağıtımda (konu/başlık ilgisi), kanca değil.",
   "Kozmos Lab: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %27 (hedef ≥%70).",
   "Kozmos Lab TR: tutan Short'lar ortalama %65 izleniyor, tutmayanlar %50 → sorun ilk saniyelerde (kanca/kapak); izleyici videoyu bırakıyor.",
   "Kozmos Lab TR: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %40 (hedef ≥%70).",
-  "LVL MAX: tutan Short'lar ortalama %74 izleniyor, tutmayanlar %93 → izleyen bitiriyor; sorun dağıtımda (konu/başlık ilgisi), kanca değil.",
-  "LVL MAX: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %56 (hedef ≥%70).",
+  "LVL MAX: tutan Short'lar ortalama %74 izleniyor, tutmayanlar %77 → izleyen bitiriyor; sorun dağıtımda (konu/başlık ilgisi), kanca değil.",
+  "LVL MAX: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %45 (hedef ≥%70).",
   "Nasıl Yapıldı: tutan Short'lar ortalama %53 izleniyor, tutmayanlar %71 → izleyen bitiriyor; sorun dağıtımda (konu/başlık ilgisi), kanca değil.",
-  "Nasıl Yapıldı: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %44 (hedef ≥%70).",
+  "Nasıl Yapıldı: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %45 (hedef ≥%70).",
   "Yolu Seç !: tutan Short'lar ortalama %57 izleniyor, tutmayanlar %65 → izleyen bitiriyor; sorun dağıtımda (konu/başlık ilgisi), kanca değil.",
   "Yolu Seç !: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %36 (hedef ≥%70).",
-  "Ömür Dediğin: tutan Short'lar ortalama %43 izleniyor, tutmayanlar %26 → sorun ilk saniyelerde (kanca/kapak); izleyici videoyu bırakıyor.",
-  "Ömür Dediğin: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %32 (hedef ≥%70).",
-  "Uzun videolar (17 yayında): medyan 12 izlenme → özel kapak (telefon doğrulaması) ve Shorts 'İlgili Video' köprüsü (14 eşleşme hazır) kritik.",
+  "Ömür Dediğin: tutan Short'lar ortalama %44 izleniyor, tutmayanlar %41 → izleyen bitiriyor; sorun dağıtımda (konu/başlık ilgisi), kanca değil.",
+  "Ömür Dediğin: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %37 (hedef ≥%70).",
+  "Uzun videolar (19 yayında): medyan 12 izlenme → özel kapak (telefon doğrulaması) ve Shorts 'İlgili Video' köprüsü (14 eşleşme hazır) kritik.",
   "TAKViM UYARISI · Antik Stüdyo 19:00 Gündem+Tarih slotu şu günlerde boş: 2026-12-09, 2026-12-10, 2026-12-11."
  ],
  "en_iyi": [

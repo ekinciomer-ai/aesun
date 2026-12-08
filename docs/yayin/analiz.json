@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-09T00:36+03:00",
+ "olusturma": "2026-12-09T00:57+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -1001,18 +1001,6 @@
   },
   {
    "kanal": "Yolu Seç !",
-   "seri": "Gündem + Tarih",
-   "karar": "DENE",
-   "neden": "0 ölçülmüş video var, karar için en az 3 gerekli",
-   "olculen": 0,
-   "erken": 1,
-   "medyan_48sa": null,
-   "tutma_orani": null,
-   "izlenme_yuzde": null,
-   "en_iyi": null
-  },
-  {
-   "kanal": "Yolu Seç !",
    "seri": "Kara Kutu · Hukuk Dosyaları",
    "karar": "DURDUR",
    "neden": "son 3 videonun hiçbiri tutmadı, tutma oranı %17",
@@ -1169,15 +1157,15 @@
   }
  ],
  "esikler": {
-  "Antik Stüdyo": 637,
-  "Ancient Studio": 219,
-  "Kozmos Lab TR": 216,
   "Estudio Antiguo": 136,
   "Yolu Seç !": 262,
-  "Ömür Dediğin": 71,
+  "Kozmos Lab": 95,
   "Nasıl Yapıldı": 255,
   "LVL MAX": 3315,
-  "Kozmos Lab": 95
+  "Antik Stüdyo": 637,
+  "Kozmos Lab TR": 216,
+  "Ömür Dediğin": 71,
+  "Ancient Studio": 219
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1907,6 +1895,13 @@
   {
    "tur": "ERTELE",
    "kanal": "LVL MAX",
+   "vid": "ev4aHLH2hE4",
+   "baslik": "Chopin Nocturne on Glowing Arctic Ice Keys 🧊 | 3D Piano #shorts",
+   "neden": "'Sheet Bounce 3D' serisi durduruldu; bu slotu en iyi seri kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "LVL MAX",
    "vid": "oaGjHoOsXF4",
    "baslik": "Tayland Polisinin Dar Sokaklarda Nefes Kesen Motosiklet Kovalamacası! (2x Hız) #shorts",
    "neden": "'Gündem + Tarih' serisi durduruldu; bu slotu en iyi seri kullanır"
@@ -1916,13 +1911,6 @@
    "kanal": "LVL MAX",
    "vid": "7WQ3rsSd0ag",
    "baslik": "2025 NBA En İyi 10 Hareket! (Tekrarsız Hızlı Sıralama #10 → #1) #shorts",
-   "neden": "'Gündem + Tarih' serisi durduruldu; bu slotu en iyi seri kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "LVL MAX",
-   "vid": "ev4aHLH2hE4",
-   "baslik": "Chopin Nocturne on Glowing Arctic Ice Keys 🧊 | 3D Piano #shorts",
    "neden": "'Gündem + Tarih' serisi durduruldu; bu slotu en iyi seri kullanır"
   },
   {

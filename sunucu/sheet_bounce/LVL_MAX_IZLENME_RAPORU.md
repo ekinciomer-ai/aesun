@@ -1,8 +1,8 @@
 # LVL MAX (`@lvlmaxtv`) Günlük İzlenme Takip Raporu
-- **Güncelleme:** `2026-12-08T22:27:15+03:00`
+- **Güncelleme:** `2026-12-08T22:54:03+03:00`
 - **Kontrol Edilen Son Shorts:** `21` | **Toplam İzlenme:** `0`
 - **Yayındaki Sheet Bounce 3D Shorts:** `7` | **Sheet Bounce Toplam İzlenme:** `0`
-- **Kuyruktaki / Üretilen Sheet Bounce Videoları:** `11`
+- **Kuyruktaki / Üretilen Sheet Bounce Videoları:** `12`
 
 ## 1. Sheet Bounce 3D Performansı
 | Video | 3D Dünya | İzlenme | Değişim | Link |
@@ -18,7 +18,6 @@
 ## 2. Kuyruktaki & Planlı Sheet Bounce Videoları
 | Kod | 3D Dünya | Parça | Planlı Yayın |
 |---|---|---|---|
-| `LM_SB_20261203_02_GPS_MIDNIGHT` | `gps_city` | `midnight_avenue_ballad` | `2026-12-03T19:00:00+03:00` |
 | `LM_SB_20261204_03_SKY_CHOPIN` | `sky_clouds` | `chopin_nocturne_op9` | `2026-12-04T17:00:00+03:00` |
 | `LM_SB_20261205_04_SKYLINE_DRIF` | `glacier` | `skyline_drift_piano` | `2026-12-05T17:00:00+03:00` |
 | `LM_SB_20261206_05_VIVALDI_WINT` | `neon_highway` | `vivaldi_winter_storm` | `2026-12-06T17:00:00+03:00` |
@@ -28,6 +27,7 @@
 | `LM_SB_20261210_09_FUR_ELISE_VI` | `cosmos` | `fur_elise_virtuoso` | `2026-12-10T17:00:00+03:00` |
 | `LM_SB_20261211_10_PAGANINI_CAP` | `cyber` | `paganini_caprice_24` | `2026-12-11T17:00:00+03:00` |
 | `LM_SB_20261212_11_MOONLIGHT_SO` | `volcanic` | `moonlight_sonata_1st` | `2026-12-12T17:00:00+03:00` |
+| `LM_SB_20261213_12_MOZART_TURKI` | `gps_city` | `mozart_turkish_march` | `2026-12-13T17:00:00+03:00` |
 
 ## 3. Kanaldaki Son En Çok İzlenen Shorts (Referans)
 | Video | İzlenme | Değişim | Link |

@@ -1,6 +1,6 @@
 {
- "son_mit_no": 51,
- "son_render_no": 52,
+ "son_mit_no": 54,
+ "son_render_no": 55,
  "not": "Yeni bölüm: mit_no=son_mit_no+1 (ekrandaki MİT #), render_no=son_render_no+1 (renderMit<N>, tl/mit<N>_tl.json), TTS kodu KK_MIT_<mit_no 2 hane> | 24.11.2026: MİT #15-17 için render_no 16-18 kullanıldı (iptal edilen eski #15/#16'nın render 16/17 numaraları sahnede hiç kullanılmamıştı); TTS kodları KK_MIT_15/16/17 (tamam/ içindeki eski KK_MIT_15.json üzerine yazıldı).",
  "bolumler": [
   {
@@ -457,6 +457,36 @@
    "sahne": "S[20].upd (07.12 yeni sahne buildS21: gündüz otoyol 3+3, sağda çelik tel çit ve onarılmamış açıklık; açıklıktan giren köpek sağ şeride koşar, otomobil kaçarken orta bariyere çarpar; kazanın biçimi kararda yok, TEMSİLİ; çarpma siyah ekran) + makeDog",
    "ses": "KK_MIT_51__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli) ; V4-V7 kota nedeniyle KK_MIT_51_B işiyle aynı model/seste okundu, KK_MIT_51__V4..7 adına kopyalandı",
    "teslim": "2026-12-07 (islem_havuz_kk_gunluk_20261207)"
+  },
+  {
+   "kaynak": "Yargıtay 12. Ceza Dairesi, E. 2023/5633, K. 2024/3811 (T. 10.07.2024) — düzelterek onama (gece, aydınlatmalı cadde, park cebi/izin yok; 3,02 promil alkollü sürücü park halindeki kamyona arkadan çarptı, 4 ölüm; kamyonu park eden şoför tali kusurlu; 21.200 TL adli para cezası, ehliyet 4 ay) — https://lexara.com.tr/karar/302245",
+   "kod": "KK_MIT_52_PARK_KAMYON",
+   "mit": "Park etmiş kamyona çarpan tek suçludur, kamyoncu sorumlu olmaz",
+   "mit_no": 52,
+   "render_no": 53,
+   "sahne": "S[16].upd2 (08.12 yeni: gece şehir içi aydınlatmalı iki yönlü cadde; sağ şeride park etmiş kamyon (cep/izin yok); otomobil zikzak çizip kamyona arkadan çarpar; çarpma siyah ekran; kazanın biçimi kararda ayrıntılı değil, TEMSİLİ)",
+   "ses": "KK_MIT_52__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 21 parçanın tamamı aynı model/seste, tek push)",
+   "teslim": "2026-12-08 (islem_havuz_kk_gunluk_20261208)"
+  },
+  {
+   "kaynak": "Yargıtay 17. Hukuk Dairesi, E. 2016/1624, K. 2019/297 (T. 17.01.2019) — onama (hava yastığı açılmadı iddiasıyla 151.000 TL tazminat davası; bilirkişi: yastık çalışsa da kurtuluş kesin değil; davanın reddi onandı) — https://lexara.com.tr/karar/3380063",
+   "kod": "KK_MIT_53_HAVA_YASTIGI",
+   "mit": "Kazada hava yastığı açılmadıysa araç firması tazminat öder",
+   "mit_no": 53,
+   "render_no": 54,
+   "sahne": "S[3].upd6 (08.12 yeni: gündüz şehir dışı bölünmüş yol; otomobil sağ şeritte önündeki kamyonu takip eder, yaklaşıp kamyonun sağ arka kısmına çarpar; çarpma siyah ekran; TEMSİLİ)",
+   "ses": "KK_MIT_53__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 21 parçanın tamamı aynı model/seste, tek push)",
+   "teslim": "2026-12-08 (islem_havuz_kk_gunluk_20261208)"
+  },
+  {
+   "kaynak": "Danıştay 15. Daire, E. 2014/9436, K. 2017/1487 (T. 03.04.2017) — onama (girişin yasak olduğunu gösteren işareti koymayan idare %60, sürücü %40, diğer sürücü kusursuz; 2 × 25.000 = 50.000 TL manevi tazminat) — https://lexara.com.tr/karar/18748589",
+   "kod": "KK_MIT_54_GIRIS_YASAK",
+   "mit": "Girişi yasak yola girip kaza yaptıysan suç tamamen sendedir",
+   "mit_no": 54,
+   "render_no": 55,
+   "sahne": "S[4].upd11 (08.12 yeni: gündüz kavşak; sağdaki yoldan gelen otomobil girişi yasak ama levhasız ana yola ters yönde döner, karşıdan kendi şeridinde gelen otomobille çarpışır; çarpma siyah ekran; kazanın biçimi kararda ayrıntılı değil, TEMSİLİ)",
+   "ses": "KK_MIT_54__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 21 parçanın tamamı aynı model/seste, tek push)",
+   "teslim": "2026-12-08 (islem_havuz_kk_gunluk_20261208)"
   }
  ],
  "ertelenen": [
@@ -483,7 +513,7 @@
   }
  ],
  "ertelenen_not": "05.12.2026: #43-#45 karar, senaryo, sahne (S[16].upd, S[0].upd7, S[4].upd9), bolumler_mit43_45.json ve kartlar (bekleyen_kart/) hazır; ns1 diski %100 dolu olduğu için tts_kuyruk iki kez çıktısız döndü (KK_MIT_43..45 ve KK_MIT_43_B..45_B tamam/'a taşındı, mp3 yok). Sıradaki oturum: disk boşaldıysa aynı metinlerle KK_MIT_43_C..45_C gönder; gen_gunluk.py'de e['kod'] yerine _C kodunu kullan (cikti ve tamam adları); sonra bitir.sh 44/45/46 ve teslim. Bu üç bölüm o günün 3 bölümüne sayılmaz.",
- "son_gun": "2026-12-07: #46, #47, #48 (06.12'den kalan, _C sesle) + #49, #50, #51 yeni teslim. Yeni: S[11].upd3 (yağmurlu viraj), S[4].upd10 (kaldırıma park + yaya), S[20] buildS21 (otoyol + tel çit) + makeDog. Ses: 6 iş tek push; #51 V4-V7 kota nedeniyle KK_MIT_51_B. Render: bu ortamda TEK Chrome güvenli (2 eşzamanlı render 'Target crashed' verdi).",
+ "son_gun": "2026-12-08: #52, #53, #54 yeni teslim. Yeni sahneler: S[16].upd2 (gece cadde + park etmiş kamyon), S[3].upd6 (gündüz yol, kamyonu takip edip sağ arkasına çarpan otomobil), S[4].upd11 (kavşaktan girişi yasak levhasız yola ters dönüp karşıdan gelenle çarpışma). Ses: 3 iş tek push, kota sorunu yok. Render: sırayla tek Chrome.",
  "iptal": [
   {
    "kod": "KK_MIT_15_KACMAK",

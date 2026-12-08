@@ -75,6 +75,10 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 55. Kaldırıma park eden araç kazada kusurlu sayılmaz — KK_MIT_50 · teslim 07.12 (Yargıtay 4. HD E.2023/6404 K.2023/10450, düzelterek onama: park eden %50, yaya %35, çarpan %15; 49.057 TL) https://lexara.com.tr/karar/252073
 56. Otoyola köpek girdiyse kimse ödemez — KK_MIT_51 · teslim 07.12 (Danıştay 15. D E.2014/398 K.2017/519, onama: tel çit açıklığı onarılmadı, 4 × 1.500 = 6.000 TL manevi) https://lexara.com.tr/karar/18747914
 
+57. Park etmiş kamyona çarpan tek suçludur — KK_MIT_52 · teslim 08.12 (Yargıtay 12. CD E.2023/5633 K.2024/3811, düzelterek onama: cep/izin yokken caddeye park eden kamyoncu tali kusurlu, 21.200 TL adli para cezası + ehliyet 4 ay) https://lexara.com.tr/karar/302245
+58. Hava yastığı açılmadıysa araç firması tazminat öder — KK_MIT_53 · teslim 08.12 (Yargıtay 17. HD E.2016/1624 K.2019/297, onama: yastık çalışsa da kurtuluş kesin değil, 151.000 TL dava reddedildi) https://lexara.com.tr/karar/3380063
+59. Girişi yasak yola giren tek suçludur — KK_MIT_54 · teslim 08.12 (Danıştay 15. D E.2014/9436 K.2017/1487, onama: işaret koymayan idare %60, sürücü %40; 50.000 TL manevi) https://lexara.com.tr/karar/18748589
+
 ## Bekleyen (öncelik sırası)
 6. Park halindeki araca çarpıp gitmek önemsizdir — park halindeki araca çarpıp kaçma, tazminat/ceza
 7. Ambulansa yol verirken kırmızıda geçen cezalandırılır — geçiş üstünlüğü olan araç, kusur
@@ -87,7 +91,7 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 35. Kasko ödediyse karşı taraftan başka hiçbir şey istenemez — kasko rücu, değer kaybı, tazminat (03.12 eklendi)
 36. Yeşil ışıkta ambulansa yol vermek zorunda değilsin — geçiş üstünlüğü, sirenli ambulans, kavşak, kusur (04.12 eklendi)
 38. Kırmızı ışıkta sağa dönmek serbesttir — kırmızıda sağa dönüş, kavşak, kusur (06.12 eklendi)
-39. Kazada hava yastığı açılmadıysa üretici sorumlu olmaz — hava yastığı, ayıplı mal, tazminat (06.12 eklendi)
 41. Trafik ışıkları sararken hızlanmak suç değildir — sarı ışık, kavşak, kusur, ceza (06.12 eklendi)
 43. İşaretsiz hız kesiciye (kasis) hızlı giren tek suçludur — kasis, işaretleme, idare kusuru (07.12 eklendi)
-44. Gece ışıksız park etmiş kamyona çarpan tek suçludur — park lambası, reflektör, kusur paylaşımı (07.12 eklendi)
+45. Arkadan gelen hızlıysa şerit değiştiren kusursuzdur — şerit değiştirme, sinyal, kusur paylaşımı (08.12 eklendi)
+46. Kaza yerinde üçgen reflektör koymamak önemsizdir — reflektör, ikinci kaza, kusur (08.12 eklendi)

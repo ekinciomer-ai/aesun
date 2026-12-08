@@ -1,0 +1,204 @@
+[
+ {
+  "N": 53,
+  "kod": "KK_MIT_52",
+  "havuz": "KK_MIT_52_PARK_KAMYON",
+  "hookNo": "MİT #52",
+  "src": "Yargıtay",
+  "sahne": "S[16].upd2 (08.12 yeni: gece şehir içi aydınlatmalı iki yönlü cadde; sağ şeride park etmiş kamyon (cep/izin yok); otomobil zikzak çizip kamyona arkadan çarpar; çarpma siyah ekran; kazanın biçimi kararda ayrıntılı değil, TEMSİLİ)",
+  "pollQ": "KAMYONCUYA NE OLDU?",
+  "opts": [
+   [
+    "A",
+    "Kusursuz, beraat etti"
+   ],
+   [
+    "B",
+    "Tali kusurlu, ceza aldı"
+   ],
+   [
+    "C",
+    "Tek suçlu sayıldı"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: KAMYONCUYA 21.200 TL ADLİ PARA CEZASI + EHLİYET 4 AY",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Çarpan sürücü 3,02 promil alkollüydü"
+   ],
+   [
+    "İkinci ipucu",
+    "Caddede park cebi yoktu"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Park izni veren işaret yoktu"
+   ]
+  ],
+  "reasons": [
+   [
+    "tali kusurluydu",
+    "Park eden şoför de tali kusurlu"
+   ],
+   [
+    "taksirle öldürmeden",
+    "Taksirle öldürmeden mahkûmiyet"
+   ],
+   [
+    "ehliyeti",
+    "Ehliyeti 4 ay geri alındı"
+   ]
+  ],
+  "hukumKey": "yirmi bir bin iki yüz lira",
+  "ders1": "Aracını nereye bıraktığın <b style=\"color:#ffb15c\">kazada kusur sayılabilir.</b>",
+  "ders2": "⚠️ Cep ya da izin yoksa:<br><b style=\"color:#34c759\">yolun üstüne park etme.</b>",
+  "black": "4 KİŞİ<br><span style=\"color:#ff453a\">HAYATINI KAYBETTİ</span>",
+  "sc": 16,
+  "upd": "upd2",
+  "tiL": 6.4,
+  "impKey": "kamyona arkadan",
+  "hookMain": "“PARK ETMİŞ<br>KAMYONA ÇARPAN<br><span style=\"color:#ffb15c;font-size:1.25em\">TEK SUÇLU</span><br>SENSİN”",
+  "camKaza": "{P=new THREE.Vector3(-5,12,18);L=new THREE.Vector3(-1,0,50);f=50;}",
+  "camRest": "{P=new THREE.Vector3(-5,12,18);L=new THREE.Vector3(-1,0,50);f=50;}",
+  "camKarar": "P=new THREE.Vector3(1.5,8,40);L=new THREE.Vector3(-2,0,56);f=50;",
+  "tagsK": "tg+=tag3(st.T,4.4,'PARK HALİNDEKİ KAMYON','#ff7a00','#111');tg+=tag3(st.car,1.9,'OTOMOBİL','#ffd60a','#111')",
+  "tagsS": "tg+=tag3(st.pk,1.2,'PARK CEBİ YOK','#ff453a')"
+ },
+ {
+  "N": 54,
+  "kod": "KK_MIT_53",
+  "havuz": "KK_MIT_53_HAVA_YASTIGI",
+  "hookNo": "MİT #53",
+  "src": "Yargıtay",
+  "sahne": "S[3].upd6 (08.12 yeni: gündüz şehir dışı bölünmüş yol; otomobil sağ şeritte önündeki kamyonu takip eder, yaklaşıp kamyonun sağ arka kısmına çarpar; çarpma siyah ekran; TEMSİLİ)",
+  "pollQ": "MAHKEME NE DEDİ?",
+  "opts": [
+   [
+    "A",
+    "Firma tam tazminat ödedi"
+   ],
+   [
+    "B",
+    "Dava reddedildi"
+   ],
+   [
+    "C",
+    "Firma yarısını ödedi"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: DAVA REDDEDİLDİ · FİRMA ÖDEMEDİ",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Aile 151.000 TL tazminat istedi"
+   ],
+   [
+    "İkinci ipucu",
+    "Firma: yastık açıldı, darbe tavandan"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Otomobil kamyona arkadan çarptı"
+   ]
+  ],
+  "reasons": [
+   [
+    "Bilirkişiye",
+    "Bilirkişi raporu esas alındı"
+   ],
+   [
+    "kurtulacağı kesin değildi",
+    "Yastık açılsa da kurtuluş kesin değildi"
+   ],
+   [
+    "yalnızca hava yastığı",
+    "Ölüm yalnız yastığa bağlanamadı"
+   ]
+  ],
+  "hukumKey": "davayı reddetti",
+  "ders1": "Hava yastığı açılmadı diye <b style=\"color:#ffb15c\">firma kendiliğinden ödemez.</b>",
+  "ders2": "⚠️ Kemerini tak,<br><b style=\"color:#34c759\">takip mesafeni koru.</b>",
+  "black": "SÜRÜCÜ<br><span style=\"color:#ff453a\">HAYATINI KAYBETTİ</span>",
+  "sc": 3,
+  "upd": "upd6",
+  "tiL": 6.2,
+  "impKey": "sağ arka",
+  "hookMain": "“HAVA YASTIĞI<br>AÇILMADIYSA<br><span style=\"color:#ffb15c;font-size:1.25em\">FİRMA</span><br>ÖDER”",
+  "camKaza": "{const z=st.T.position.z;P=new THREE.Vector3(10,14,z-48);L=new THREE.Vector3(-3,0,z-12);f=48;}",
+  "camRest": "{const z=st.T.position.z;P=new THREE.Vector3(10,14,z-48);L=new THREE.Vector3(-3,0,z-12);f=48;}",
+  "camKarar": "{const z=st.car.position.z;P=new THREE.Vector3(8,9,z-16);L=new THREE.Vector3(-3.5,0,z+6);f=50;}",
+  "tagsK": "tg+=tag3(st.T,4.4,'KAMYON','#ff7a00','#111');tg+=tag3(st.car,1.9,'OTOMOBİL','#ffd60a','#111')",
+  "tagsS": "tg+=tag3(st.car,1.9,'HAVA YASTIĞI?','#ff453a')"
+ },
+ {
+  "N": 55,
+  "kod": "KK_MIT_54",
+  "havuz": "KK_MIT_54_GIRIS_YASAK",
+  "hookNo": "MİT #54",
+  "src": "Danıştay",
+  "stamp": "'DANIŞTAY<br>ONADI'",
+  "sahne": "S[4].upd11 (08.12 yeni: gündüz kavşak; sağdaki yoldan gelen otomobil girişi yasak ama levhasız ana yola ters yönde döner, karşıdan kendi şeridinde gelen otomobille çarpışır; çarpma siyah ekran; kazanın biçimi kararda ayrıntılı değil, TEMSİLİ)",
+  "pollQ": "EN ÇOK KUSUR KİMDE?",
+  "opts": [
+   [
+    "A",
+    "Yasak yola giren sürücü"
+   ],
+   [
+    "B",
+    "Yolun idaresi"
+   ],
+   [
+    "C",
+    "Karşıdan gelen sürücü"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: İDARE %60 KUSURLU · 50.000 TL MANEVİ TAZMİNAT",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Giriş yasağı levhası yoktu"
+   ],
+   [
+    "İkinci ipucu",
+    "İşaret koymak idarenin göreviydi"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Sürücü de dikkatli olmalıydı"
+   ]
+  ],
+  "reasons": [
+   [
+    "işaret koymayan",
+    "İşaret koymayan idare %60"
+   ],
+   [
+    "yüzde kırk",
+    "Otomobilin sürücüsü %40"
+   ],
+   [
+    "kusursuz",
+    "Karşıdan gelen sürücü kusursuz"
+   ]
+  ],
+  "hukumKey": "elli bin lira",
+  "ders1": "Yolda işaret yoksa <b style=\"color:#ffb15c\">kusur idareye de yazılır.</b>",
+  "ders2": "⚠️ Bilmediğin yolda yavaş git,<br><b style=\"color:#34c759\">eksik levhayı bildir.</b>",
+  "black": "YOLCU<br><span style=\"color:#ff453a\">HAYATINI KAYBETTİ</span>",
+  "sc": 4,
+  "upd": "upd11",
+  "tiL": 6.2,
+  "impKey": "çarpışıyor",
+  "hookMain": "“GİRİŞİ YASAK<br>YOLA GİRDİYSEN<br><span style=\"color:#ffb15c;font-size:1.25em\">SUÇ</span><br>TAMAMEN SENDE”",
+  "camKaza": "{P=new THREE.Vector3(3,15,66);L=new THREE.Vector3(-4,0,40);f=50;}",
+  "camRest": "{P=new THREE.Vector3(3,15,66);L=new THREE.Vector3(-4,0,40);f=50;}",
+  "camKarar": "P=new THREE.Vector3(2,11,56);L=new THREE.Vector3(-4,0,40);f=50;",
+  "tagsK": "tg+=tag3(st.c2,1.9,'KAVŞAKTAN DÖNEN','#ff453a');tg+=tag3(st.car,1.9,'KENDİ ŞERİDİNDE','#ffd60a','#111')",
+  "tagsS": "tg+=tag3(st.ly,2.6,'GİRİŞ YASAK LEVHASI YOK','#ff453a')"
+ }
+]

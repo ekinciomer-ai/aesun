@@ -8,6 +8,7 @@ mk_tl.DISP.update({'dört bin beş yüz lira':'4.500 lira','otuz beş günlük':
 mk_tl.DISP.update({'bir yıl sekiz ay':'1 yıl 8 ay','Hız sınırı elli':'Hız sınırı 50','dört bisikletli':'4 bisikletli','üç yüz yirmi bin altı yüz yirmi dokuz lira':'320.629 lira','üç yüz yetmiş bir bin dört yüz doksan dört lira':'371.494 lira','otuz bin lira':'30.000 lira'})
 mk_tl.DISP.update({'bir yıl dört ay':'1 yıl 4 ay','Ehliyeti de bir yıl':'Ehliyeti de 1 yıl','yirmi beş bin sekiz yüz üç lira':'25.803 lira','on bin dokuz yüz yetmiş yedi lirası':'10.977 lirası','on bin altı yüz seksen bir lirayı':'10.681 lirayı','on beş yirmi metre':'15-20 metre','iki yüz on altı bin sekiz yüz elli sekiz lira':'216.858 lira','yetmiş beş bin lira':'75.000 lira'})
 mk_tl.DISP.update({'yirmi dört bin üç yüz lira':'24.300 lira','üç yıl':'3 yıl','yüzde elliyle':'%50 ile','yüzde otuz beş':'%35','yüzde on beş':'%15','kırk dokuz bin elli yedi lira':'49.057 lira','bin beş yüz lira':'1.500 lira','altı bin lira':'6.000 lira','Dört kişi':'4 kişi','dört kişinin':'4 kişinin','üç kişi':'3 kişi'})
+mk_tl.DISP.update({'yirmi bir bin iki yüz lira':'21.200 lira','dört ay':'4 ay','üç virgül sıfır iki promil':'3,02 promil','dört kişi':'4 kişi','yüz elli bir bin lira':'151.000 lira','yüzde altmış':'%60','yüzde kırk':'%40','yirmi beşer bin lira':"25.000'er lira"})
 def disp(x):
   for a,b in mk_tl.DISP.items(): x=x.replace(a,b)
   return x

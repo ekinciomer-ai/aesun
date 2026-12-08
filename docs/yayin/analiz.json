@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-08T10:54+03:00",
+ "olusturma": "2026-12-08T11:04+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -909,12 +909,12 @@
    "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 1,
    "erken": 0,
-   "medyan_48sa": 1336,
+   "medyan_48sa": 1338,
    "tutma_orani": 100,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "Türkiye'de iki ölçüm arasında 97 derece fark var!",
-    "i48": 1336
+    "i48": 1338
    }
   },
   {
@@ -1125,7 +1125,7 @@
    "kanal": "Ömür Dediğin",
    "seri": "Eskiden Nasıl Yapılırdı?",
    "karar": "ARTIR",
-   "neden": "videoların %67'i tuttu (eşik 66 izlenme / 48 sa)",
+   "neden": "videoların %67'i tuttu (eşik 71 izlenme / 48 sa)",
    "olculen": 3,
    "erken": 0,
    "medyan_48sa": 167,
@@ -1140,12 +1140,12 @@
   {
    "kanal": "Ömür Dediğin",
    "seri": "Toprak Uğruna",
-   "karar": "DENE",
-   "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
-   "olculen": 2,
-   "erken": 1,
-   "medyan_48sa": 290,
-   "tutma_orani": 50,
+   "karar": "ARTIR",
+   "neden": "videoların %67'i tuttu (eşik 71 izlenme / 48 sa)",
+   "olculen": 3,
+   "erken": 0,
+   "medyan_48sa": 244,
+   "tutma_orani": 67,
    "izlenme_yuzde": 21,
    "en_iyi": {
     "baslik": "Bayram sabahı kime ateş etti? 😱",
@@ -1155,15 +1155,15 @@
   }
  ],
  "esikler": {
-  "Nasıl Yapıldı": 254,
-  "LVL MAX": 3315,
-  "Antik Stüdyo": 637,
   "Kozmos Lab": 95,
+  "Antik Stüdyo": 637,
   "Estudio Antiguo": 136,
-  "Ömür Dediğin": 66,
   "Kozmos Lab TR": 216,
+  "Nasıl Yapıldı": 254,
   "Ancient Studio": 219,
-  "Yolu Seç !": 262
+  "LVL MAX": 3315,
+  "Yolu Seç !": 262,
+  "Ömür Dediğin": 71
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1338,8 +1338,8 @@
     "medyan": 167
    },
    "19:00": {
-    "n": 1,
-    "medyan": 7
+    "n": 2,
+    "medyan": 126
    },
    "22:00": {
     "n": 1,
@@ -1910,7 +1910,7 @@
   "LVL MAX: son 6 Short'tan 0 tanesi tuttu (eşik 3315 izlenme / 48 sa).",
   "Nasıl Yapıldı: son 6 Short'tan 6 tanesi tuttu (eşik 254 izlenme / 48 sa).",
   "Yolu Seç !: son 6 Short'tan 1 tanesi tuttu (eşik 262 izlenme / 48 sa).",
-  "Ömür Dediğin: son 5 Short'tan 3 tanesi tuttu (eşik 66 izlenme / 48 sa).",
+  "Ömür Dediğin: son 6 Short'tan 4 tanesi tuttu (eşik 71 izlenme / 48 sa).",
   "Ancient Studio · Tarihi Magazin: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Ancient Studio · Tarihin Patileri: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Antik Stüdyo · Gece Yasakları: ARTIR — videoların %60'i tuttu (eşik 637 izlenme / 48 sa).",
@@ -1938,7 +1938,8 @@
   "Yolu Seç ! · Mühürlü Dosya #01 · Bölüm 3 Destek: ARTIR — videoların %67'i tuttu (eşik 262 izlenme / 48 sa).",
   "Yolu Seç ! · Yolu Seç · Hayatta Kalma İkilemi: ARTIR — videoların %75'i tuttu (eşik 262 izlenme / 48 sa).",
   "Yolu Seç ! · Yolu Seç · Isınma Turu: ARTIR — videoların %58'i tuttu (eşik 262 izlenme / 48 sa).",
-  "Ömür Dediğin · Eskiden Nasıl Yapılırdı?: ARTIR — videoların %67'i tuttu (eşik 66 izlenme / 48 sa).",
+  "Ömür Dediğin · Eskiden Nasıl Yapılırdı?: ARTIR — videoların %67'i tuttu (eşik 71 izlenme / 48 sa).",
+  "Ömür Dediğin · Toprak Uğruna: ARTIR — videoların %67'i tuttu (eşik 71 izlenme / 48 sa).",
   "Antik Stüdyo: en iyi yayın saati şimdilik 02:00 (medyan 1060 izlenme, 3 video).",
   "Ancient Studio: en iyi yayın saati şimdilik 23:00 (medyan 213 izlenme, 2 video).",
   "Estudio Antiguo: en iyi yayın saati şimdilik 23:00 (medyan 67 izlenme, 7 video).",

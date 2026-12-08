@@ -160,7 +160,8 @@ Her parti: 3 konu kartı + 3 TTS metni + 3 önizleme isteği tek commit. Ömer �
 - Not: Süreler 63/57/51 sn (Gemini Charon/Puck/Charon), sesler ilk denemede tam; havuza teslim, plan 28-30.01 13:00 (onay bekliyor).
 
 ## Parti 25 — Karışık formatlar (2026-12-08)
-- [~] NY_SQ_14_DAG · Bilgi şıklı soru "Bu dağ hangi ilde?": Erciyes (Kayseri, yanardağ), Uludağ (Bursa, antik adı Olimpos), Nemrut Dağı (Adıyaman, UNESCO 1987; tuzak Bitlis/Malatya) — kanca: "Bir dağın zirvesinde dev taş başlar"
-- [~] NY_YM_14_HAMUR · Hangi ilin yemeği: Cantık (Bursa, mahreç 2021), Kayseri yağlaması/şebit (Kayseri), Islama köfte (Sakarya) — kanca: "Bu köftenin ekmeği et suyuna batırılıyor"
-- [~] NY_HF_15_SORU · Görsel hafıza "5 renk, 3 soru": Balıkesir, Ordu, Hakkari (+Sivas, Isparta) — mavi/yeşil/turuncu soruldu; bilgiler iki denize kıyı, fındık, Cilo vadi buzulu
+- [x] NY_SQ_14_DAG · Bilgi şıklı soru "Bu dağ hangi ilde?": Erciyes (Kayseri, yanardağ), Uludağ (Bursa, antik adı Olimpos), Nemrut Dağı (Adıyaman, UNESCO 1987; tuzak Bitlis/Malatya) — kanca: "Bir dağın zirvesinde dev taş başlar"
+- [x] NY_YM_14_HAMUR · Hangi ilin yemeği: Cantık (Bursa, mahreç 2021), Kayseri yağlaması/şebit (Kayseri), Islama köfte (Sakarya) — kanca: "Bu köftenin ekmeği et suyuna batırılıyor"
+- [x] NY_HF_15_SORU · Görsel hafıza "5 renk, 3 soru": Balıkesir, Ordu, Hakkari (+Sivas, Isparta) — mavi/yeşil/turuncu soruldu; bilgiler iki denize kıyı, fındık, Cilo vadi buzulu
 - Not: Dağ yükseklikleri (Erciyes 3.864/3.916/3.917 m), ıslama köfte tescil yılı (2005/2013) ve Ordu'nun fındık payı (%25–35) çelişkili, kullanılmadı. Yeni fotoğraflar: islama_kofte, cantik, tire_kofte (2. aday doğru; kullanılmadı), vakfikebir_ekmegi (kullanılmadı).
+- Not: Süreler 61/53/64 sn (Gemini Puck), sesler ilk denemede tam; havuza teslim, plan 31.01–02.02 13:00 (onay bekliyor). HF_15 hedefin biraz üstünde (88 kelime); hafıza videolarında ~80 kelime hedefle.

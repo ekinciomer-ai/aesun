@@ -1,0 +1,47 @@
+{
+ "kod": "KZ_MRK_51_MIKRO",
+ "kanal": "KZ_TR",
+ "platformlar": [
+  "youtube"
+ ],
+ "format": "Short",
+ "seri": "Merak Lab",
+ "dil": "tr",
+ "kategori": "27",
+ "sentetik": true,
+ "ekran_yazisi": "tasarim",
+ "ureten": "Claude",
+ "hedef_kitle": "Türkiye, 16-45, bilim/teknoloji/enerji meraklıları",
+ "konu": "Mikrodalga fırınla ışık hızını ölçebilir misin? 🍫 #shorts",
+ "grup": "KZ_MRK",
+ "amac": "Merak Lab serisi: soru kancası + 3D mekanizma + adım adım hesap + net cevap (chionglab formatının Kozmos Lab uyarlaması). Ölçüt: izlemeyi seçme ≥%55, ortalama izleme ≥%70, yorum sayısı.",
+ "baslik": "Mikrodalga fırınla ışık hızını ölçebilir misin? 🍫 #shorts",
+ "aciklama": "Ev tipi mikrodalga fırınların çoğu 2.450 MHz (2,45 GHz) frekansta çalışır. ABD Gıda ve İlaç Dairesi'ne (FDA) göre mikrodalgalar yemekteki su moleküllerini titreştirir, bu da ısı üretir. Döner tabla çıkarılınca fırının içinde duran dalgalar oluşur ve düz bir çikolata yalnızca belli noktalarda erir. Eriyen noktalar arası ≈ 6 cm = yarım dalga boyu → dalga boyu ≈ 12 cm. Hız = dalga boyu × frekans = 0,12 m × 2.450.000.000 /sn ≈ 294.000.000 m/sn ≈ 294.000 km/sn. Işığın boşluktaki hızı tam olarak 299.792.458 m/sn (NIST) → fark ≈ %2. Işık saniyede Dünya'nın çevresinde ≈ 7,5 tur atar (40.075 km).\n\nSenin tahminin neydi? Yorumlara yaz 👇\n\nAnimasyon şematiktir. Deney bilim eğitiminde sık yapılan bir sınıf deneyidir; ölçüm cetvel hassasiyetine göre değişir, fırını boş çalıştırmayın ve metal koymayın. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: FDA — Microwave Ovens (fda.gov); The Open University OpenLearn — Measure the speed of light with your microwave; University of Arizona Wyant College of Optical Sciences — Measure the Speed of Light with a Microwave; NIST — speed of light in vacuum (physics.nist.gov).\n\n#kozmoslab #mikrodalga #ışıkhızı #fizik #deney #bilim #merak #shorts",
+ "etiketler": [
+  "mikrodalga",
+  "ışık hızı",
+  "fizik deneyi",
+  "dalga boyu",
+  "frekans",
+  "bilim",
+  "deney",
+  "merak lab",
+  "kozmos lab",
+  "shorts"
+ ],
+ "kaynaklar": [
+  "FDA, Microwave Ovens (fda.gov/radiation-emitting-products/resources-you-radiation-emitting-products/microwave-ovens): 'Microwaves cause water molecules in food to vibrate, producing heat that cooks the food.'",
+  "The Open University OpenLearn, Measure the speed of light with your microwave: 'the frequency of the microwave: 2,450Mhz'; 'The distance between the melt points parts of the chocolate is half the wavelength'; 'melt points on the chocolate are 6cm apart – which is half the wavelength – so the wavelength is 12cm'; 'stop the hot plate from turning'",
+  "University of Arizona Wyant College of Optical Sciences (OSC Outreach), Measure the Speed of Light with a Microwave: 'The frequency of most microwaves is 2450MHz'; 'Remove the turntable'; 'should be around 6cm'; '2,450,000,000 x .12 = 294,000,000 m/s'",
+  "NIST CODATA 2022 (physics.nist.gov/cuu/Constants/Value/c.html): c = 299 792 458 m/s (exact)",
+  "Dünya nüfusu ≈ 8,2 milyar (#43 ile aynı); Dünya ekvator çevresi 40.075 km (NASA, #17/#25 ile aynı karşılaştırma); büyük yumurta boyu ≈ 6 cm (yaklaşık)",
+  "Hesap: 2,45 ÷ 8,2 ≈ 0,30 → 'üçte biri'; 0,12 × 2,45 × 10⁹ = 2,94 × 10⁸ m/s; (299.792 − 294.000) ÷ 299.792 ≈ %1,9; 299.792 ÷ 40.075 ≈ 7,48 tur"
+ ],
+ "lisans": {
+  "muzik": "özgün, kodla sentez (numpy) atmosfer + efektler, telif yok",
+  "gorsel": "kodla üretilmiş özgün 3D animasyon (three.js); gezegen dokuları kodla üretildi (kara maskesi: global-land-mask/GLOBE, kamu malı veri)",
+  "ses": "Google Gemini TTS (onaylı ses kütüphanesi), yapay zekâ sesi"
+ },
+ "kaynak_dosya": "/opt/aesun/video_bekleyen/KZ_MRK_51_MIKRO.mp4",
+ "kaynak_url": "https://raw.githubusercontent.com/ekinciomer-ai/aesun/video-onizleme/KZ_MRK_51_MIKRO.mp4"
+}

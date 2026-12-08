@@ -1,8 +1,8 @@
-"""istek.json'daki Topview görsellerini indirir. Yalnız https://api.topview.ai/s/<kod> kabul edilir."""
+"""istek.json'daki görselleri indirir. Yalnız https://api.topview.ai/s/<kod> ve Canva dışa aktarma (export-download.canva.com) kabul edilir."""
 import json, os, re, sys, time, urllib.request
 IST, OUT = sys.argv[1], sys.argv[2]; os.makedirs(OUT, exist_ok=True)
 for d in json.load(open(IST, encoding="utf-8"))["dosyalar"]:
-    if not re.fullmatch(r"https://api\.topview\.ai/s/[A-Za-z0-9]+", d["url"]) or not re.fullmatch(r"[a-z0-9_]+", d["ad"]):
+    if not (re.fullmatch(r"https://api\.topview\.ai/s/[A-Za-z0-9]+", d["url"]) or re.fullmatch(r"https://export-download\.canva\.com/[A-Za-z0-9_\-/\.]+\?[A-Za-z0-9%=&_\-\.]+", d["url"])) or not re.fullmatch(r"[a-z0-9_]+", d["ad"]):
         print("NOT: atlandı", d["ad"]); continue
     for dene in range(4):
         try:

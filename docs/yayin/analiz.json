@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-09T02:20+03:00",
+ "olusturma": "2026-12-09T05:00+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -923,15 +923,15 @@
    "kanal": "Nasıl Yapıldı",
    "seri": "Görsel Hafıza",
    "karar": "DENE",
-   "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
-   "olculen": 1,
-   "erken": 1,
-   "medyan_48sa": 1246,
+   "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
+   "olculen": 2,
+   "erken": 0,
+   "medyan_48sa": 1264,
    "tutma_orani": 100,
    "izlenme_yuzde": 46,
    "en_iyi": {
-    "baslik": "5 saniye bak, 3 soruyu bil! Hafızan ne kadar güçlü?",
-    "i48": 1246
+    "baslik": "5 saniye bak, 3 ili bul! Sonuncusu en zoru",
+    "i48": 1281
    },
    "kaydirmadan_izleme_yuzde": 55
   },
@@ -939,7 +939,7 @@
    "kanal": "Nasıl Yapıldı",
    "seri": "Sistem Nasıl Çalışır?",
    "karar": "ARTIR",
-   "neden": "videoların %83'i tuttu (eşik 255 izlenme / 48 sa)",
+   "neden": "videoların %83'i tuttu (eşik 258 izlenme / 48 sa)",
    "olculen": 6,
    "erken": 0,
    "medyan_48sa": 506,
@@ -955,7 +955,7 @@
    "kanal": "Nasıl Yapıldı",
    "seri": "Türkiye'nin En'leri",
    "karar": "ARTIR",
-   "neden": "videoların %100'i tuttu (eşik 255 izlenme / 48 sa)",
+   "neden": "videoların %100'i tuttu (eşik 258 izlenme / 48 sa)",
    "olculen": 4,
    "erken": 0,
    "medyan_48sa": 1016,
@@ -1157,15 +1157,15 @@
   }
  ],
  "esikler": {
-  "Antik Stüdyo": 637,
+  "Nasıl Yapıldı": 258,
   "Estudio Antiguo": 136,
+  "Ömür Dediğin": 71,
   "Kozmos Lab": 95,
   "LVL MAX": 3315,
-  "Ömür Dediğin": 71,
-  "Nasıl Yapıldı": 255,
+  "Ancient Studio": 219,
   "Yolu Seç !": 262,
-  "Kozmos Lab TR": 216,
-  "Ancient Studio": 219
+  "Antik Stüdyo": 637,
+  "Kozmos Lab TR": 216
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1388,8 +1388,8 @@
   },
   "Nasıl Yapıldı": {
    "13:00": {
-    "n": 12,
-    "medyan": 1028
+    "n": 13,
+    "medyan": 1037
    },
    "19:00": {
     "n": 2,
@@ -2018,7 +2018,7 @@
   "Kozmos Lab: son 6 Short'tan 0 tanesi tuttu (eşik 95 izlenme / 48 sa).",
   "Kozmos Lab TR: son 6 Short'tan 2 tanesi tuttu (eşik 216 izlenme / 48 sa).",
   "LVL MAX: son 6 Short'tan 0 tanesi tuttu (eşik 3315 izlenme / 48 sa).",
-  "Nasıl Yapıldı: son 6 Short'tan 6 tanesi tuttu (eşik 255 izlenme / 48 sa).",
+  "Nasıl Yapıldı: son 6 Short'tan 6 tanesi tuttu (eşik 258 izlenme / 48 sa).",
   "Yolu Seç !: son 6 Short'tan 1 tanesi tuttu (eşik 262 izlenme / 48 sa).",
   "Ömür Dediğin: son 6 Short'tan 4 tanesi tuttu (eşik 71 izlenme / 48 sa).",
   "Ancient Studio · Tarihi Magazin: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
@@ -2039,8 +2039,8 @@
   "LVL MAX · Gündem + Tarih: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %11.",
   "LVL MAX · Sheet Bounce 3D: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "LVL MAX · Tablo Serisi: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
-  "Nasıl Yapıldı · Sistem Nasıl Çalışır?: ARTIR — videoların %83'i tuttu (eşik 255 izlenme / 48 sa).",
-  "Nasıl Yapıldı · Türkiye'nin En'leri: ARTIR — videoların %100'i tuttu (eşik 255 izlenme / 48 sa).",
+  "Nasıl Yapıldı · Sistem Nasıl Çalışır?: ARTIR — videoların %83'i tuttu (eşik 258 izlenme / 48 sa).",
+  "Nasıl Yapıldı · Türkiye'nin En'leri: ARTIR — videoların %100'i tuttu (eşik 258 izlenme / 48 sa).",
   "Yolu Seç ! · 20 Yıllık Sır: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Yolu Seç ! · Kara Kutu · Hukuk Dosyaları: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %17.",
   "Yolu Seç ! · Kara Kutu · Tarihin Mahkeme Dosyaları: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
@@ -2057,7 +2057,7 @@
   "Kozmos Lab: en iyi yayın saati şimdilik 02:00 (medyan 34 izlenme, 10 video).",
   "Ömür Dediğin: en iyi yayın saati şimdilik 10:00 (medyan 167 izlenme, 3 video).",
   "Yolu Seç !: en iyi yayın saati şimdilik 17:00 (medyan 470 izlenme, 7 video).",
-  "Nasıl Yapıldı: en iyi yayın saati şimdilik 13:00 (medyan 1028 izlenme, 12 video).",
+  "Nasıl Yapıldı: en iyi yayın saati şimdilik 13:00 (medyan 1037 izlenme, 13 video).",
   "LVL MAX: en iyi yayın saati şimdilik 18:00 (medyan 7 izlenme, 5 video).",
   "Ancient Studio: tutan Short'lar ortalama %64 izleniyor, tutmayanlar %53 → sorun ilk saniyelerde (kanca/kapak); izleyici videoyu bırakıyor.",
   "Ancient Studio: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %44 (hedef ≥%70).",

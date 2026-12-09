@@ -6,6 +6,10 @@ EK=/opt/cutkoda/caddy-ek/tampon_flow.caddy
 ESKI=$(cat $EK)
 AD=$(grep -m1 -oE '^[a-z0-9.-]+\.sslip\.io' $EK)
 HASH=$(grep -m1 -oE 'omer [^ ]+' $EK | cut -d' ' -f2)
+# Kasada flow_panel_sifre varsa onu kullan (unutulan şifre yenilenir); yoksa mevcut şifre kalır
+SIF=$(/opt/aesun/kasa_coz.sh flow_panel_sifre 2>/dev/null || true)
+if [ ${#SIF} -ge 10 ]; then HASH=$(docker exec ck-caddy caddy hash-password --plaintext "$SIF"); echo "NOT: şifre kaynağı: flow_panel_sifre (yeni)"; else echo "NOT: kasada flow_panel_sifre yok/kısa, mevcut şifre korunuyor"; fi
+unset SIF
 [ -n "$AD" ] && [ -n "$HASH" ] || { echo "NOT: HATA ek dosya okunamadı"; exit 1; }
 cat > $EK <<C
 # Google Flow giriş ekranı (flow-tampon, noVNC) — tampon bölge

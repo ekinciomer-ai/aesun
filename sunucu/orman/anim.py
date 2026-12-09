@@ -175,7 +175,22 @@ def nabiz(p,t,T):
         ph=((t*0.9+j*0.5)%1.0); R=90+ph*120; k.d.ellipse((cx-R,cy-R,cx+R,cy+R),outline=KIR+(int(200*(1-ph)*a),),width=6)
     k.d.ellipse((cx-95,cy-95,cx+95,cy+95),fill=KIR+(int(240*a),)); k.yazi((cx,cy),p["buyuk"],F(92),BEY,a,"mm")
     k.yazi((cx,H-70),p["alt"],F(44,"Bold"),BEY,giris(t,0.3),"mm"); return k.im
-TURLER={"sayac":sayac,"halka":halka,"cubuklar":cubuklar,"yigin":yigin,"karsi":karsi,"izgara":izgara,"dilim":dilim,"sira":sira,"zaman":zaman,"nabiz":nabiz}
+def bant(p,t,T):
+    """Alt bant: sola kayarak girer."""
+    k=Kare(p["W"],p["H"]); a=giris(t,0,0.4); W,H=k.W,k.H; dx=(1-a)*-60
+    w=int(max(k.d.textlength(p["ust"],font=F(58)),k.d.textlength(p["alt"],font=F(42,"Bold")))+90)
+    k.d.rounded_rectangle((dx,10,dx+w,H-10),22,fill=(7,22,15,int(228*a))); k.d.rectangle((dx,10,dx+12,H-10),fill=YES+(int(255*a),))
+    k.yazi((dx+44,30),p["ust"],F(58),BEY,a); k.yazi((dx+44,108),p["alt"],F(42,"Bold"),YES,giris(t,0.2)); return k.im
+def kanca(p,t,T):
+    """Açılış kancası: büyük yazı zıplayarak gelir."""
+    k=Kare(p["W"],p["H"]); W,H=k.W,k.H; s=geri(t/0.5)
+    if s>0:
+        fn=F(max(1,int(150*min(1.15,s)))) if len(p["ust"])<10 else F(max(1,int(104*min(1.15,s))))
+        k.d.text((W//2+4,120+6),p["ust"],font=fn,fill=(0,0,0,150),anchor="mm"); k.yazi((W//2,120),p["ust"],fn,ALT,1,"mm")
+    for i,sat in enumerate(p["alt"].split("\n")):
+        a=giris(t,0.35+0.15*i); k.d.text((W//2+3,250+i*66+4),sat,font=F(56),fill=(0,0,0,int(150*a)),anchor="mm"); k.yazi((W//2,250+i*66),sat,F(56),BEY,a,"mm")
+    return k.im
+TURLER={"bant":bant,"kanca":kanca,"sayac":sayac,"halka":halka,"cubuklar":cubuklar,"yigin":yigin,"karsi":karsi,"izgara":izgara,"dilim":dilim,"sira":sira,"zaman":zaman,"nabiz":nabiz}
 def uret(tur,p,sure,out):
     W,H=p["W"],p["H"]; n=int(round(sure*FPS))
     pr=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgba","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-c:v","qtrle","-pix_fmt","argb",out],stdin=subprocess.PIPE)

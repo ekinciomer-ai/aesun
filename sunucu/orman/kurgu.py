@@ -110,7 +110,7 @@ ff("-f","concat","-safe","0","-i",f"{IS}/liste.txt","-c","copy",f"{IS}/goruntu.m
 # 4) ses: anlatım parçaları + müzik (anlatım altında kısılır)
 T=P["sure"]; ins=[]; fl=[]
 for j,s in enumerate(P["ses"]):
-    ins+=["-i",f"{SRC}/{s['dosya']}"]; d=int(s["bas"]*1000); hz=s.get("hiz",1.0); at=f"atempo={hz}," if hz!=1.0 else ""; fl.append(f"[{j}:a]{at}aresample=48000,aformat=channel_layouts=stereo,adelay={d}|{d}[a{j}]")
+    ins+=["-i",f"{SRC}/{s['dosya']}"]; d=int(s["bas"]*1000); hz=s.get("hiz",1.0); at=(f"atrim=start={s['ss']},asetpts=PTS-STARTPTS," if s.get("ss") else "")+(f"atrim=end={s['son']-s.get('ss',0)},asetpts=PTS-STARTPTS," if s.get("son") else "")+(f"atempo={hz}," if hz!=1.0 else ""); fl.append(f"[{j}:a]{at}aresample=48000,aformat=channel_layouts=stereo,adelay={d}|{d}[a{j}]")
 nj=len(P["ses"]); ins+=["-i",f"{SRC}/{P['muzik']}"]
 fc=";".join(fl)+f";{''.join(f'[a{j}]' for j in range(nj))}amix=inputs={nj}:normalize=0,apad=whole_dur={T}[nar];[nar]asplit[n1][n2];"
 fc+=f"[{nj}:a]aresample=48000,aloop=loop=-1:size=2e9,atrim=0:{T},volume={P.get('muzik_db',-6)}dB,afade=t=out:st={T-3}:d=3[m];"

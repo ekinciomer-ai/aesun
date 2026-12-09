@@ -699,5 +699,291 @@
 70,
 520
 ]
+},
+"d_tur": {
+"tur": "cubuklar",
+"p": {
+"bas": "Ağaç türleri (orman alanı %)",
+"satirlar": [
+[
+"Kızılçam",
+29.4,
+"%29,4",
+"yes"
+],
+[
+"Meşe",
+22.7,
+"%22,7",
+"nane"
+],
+[
+"Karaçam",
+18.3,
+"%18,3",
+"nane"
+],
+[
+"Kayın",
+8.2,
+"%8,2",
+"nane"
+],
+[
+"Ardıç",
+6.4,
+"%6,4",
+"nane"
+],
+[
+"Sarıçam",
+6.1,
+"%6,1",
+"nane"
+],
+[
+"Göknar",
+2.2,
+"%2,2",
+"nane"
+],
+[
+"Sedir",
+1.8,
+"%1,8",
+"nane"
+],
+[
+"Ladin",
+1.6,
+"%1,6",
+"nane"
+]
+],
+"maks": 29.4,
+"sol": 230,
+"sag": 130,
+"sh": 82,
+"y0": 100,
+"esz": 34,
+"ysz": 32,
+"kaynak": "ÇŞİDB · 2020",
+"W": 940,
+"H": 900
+},
+"xy": [
+70,
+300
+]
+},
+"d_kapali": {
+"tur": "yigin",
+"p": {
+"bas": "Ormanın yapısı",
+"gruplar": [
+[
+"Kapalılık",
+[
+[
+"Normal",
+0.594,
+"yes"
+],
+[
+"Boşluklu",
+0.406,
+"nane"
+]
+]
+],
+[
+"İşletme şekli",
+[
+[
+"Koru",
+0.947,
+"alt"
+],
+[
+"Baltalık",
+0.053,
+"acik"
+]
+]
+]
+],
+"kaynak": "OGM 2025",
+"W": 940,
+"H": 620
+},
+"xy": [
+70,
+520
+]
+},
+"d_servet": {
+"tur": "sayac",
+"p": {
+"bas": "Toplam ağaç serveti",
+"deger": 1.81,
+"ond": 2,
+"son": " milyar m³",
+"sz": 92,
+"alt": "her yıl ≈ 51 milyon m³\nkendiliğinden büyüyor",
+"kaynak": "OGM 2025",
+"W": 940,
+"H": 520
+},
+"xy": [
+70,
+520
+]
+},
+"d_agac": {
+"tur": "sayac",
+"p": {
+"bas": "2025'te yeni ağaçlandırma",
+"deger": 21862,
+"son": " ha",
+"sz": 120,
+"alt": "90 milyon+ fidan üretildi\n71 bin ha alanda bakım",
+"kaynak": "OGM 2025",
+"W": 940,
+"H": 520
+},
+"xy": [
+70,
+520
+]
+},
+"d_ab_dkaradeniz": {
+"tur": "bant",
+"p": {
+"ust": "DOĞU KARADENİZ",
+"alt": "ladin ve kayın",
+"W": 900,
+"H": 190
+},
+"xy": [
+90,
+960
+]
+},
+"d_ab_bkaradeniz": {
+"tur": "bant",
+"p": {
+"ust": "BATI KARADENİZ",
+"alt": "göknar, kayın, sarıçam",
+"W": 900,
+"H": 190
+},
+"xy": [
+90,
+960
+]
+},
+"d_ab_toros": {
+"tur": "bant",
+"p": {
+"ust": "TOROS DAĞLARI",
+"alt": "kızılçam → karaçam → sedir",
+"W": 900,
+"H": 190
+},
+"xy": [
+90,
+960
+]
+},
+"d_ab_kazdag": {
+"tur": "bant",
+"p": {
+"ust": "KAZ DAĞLARI",
+"alt": "Kazdağı göknarı",
+"W": 900,
+"H": 190
+},
+"xy": [
+90,
+960
+]
+},
+"d_ab_sigla": {
+"tur": "bant",
+"p": {
+"ust": "MUĞLA · KÖYCEĞİZ",
+"alt": "sığla ağacı",
+"W": 900,
+"H": 190
+},
+"xy": [
+90,
+960
+]
+},
+"d_ab_igneada": {
+"tur": "bant",
+"p": {
+"ust": "TRAKYA · İĞNEADA",
+"alt": "longoz ormanları",
+"W": 900,
+"H": 190
+},
+"xy": [
+90,
+960
+]
+},
+"d_kanca_tur": {
+"tur": "kanca",
+"p": {
+"ust": "4 ağaç",
+"alt": "Türkiye ormanlarının\nyüzde 78'i",
+"W": 940,
+"H": 380
+},
+"xy": [
+70,
+430
+]
+},
+"d_kanca_bolge": {
+"tur": "kanca",
+"p": {
+"ust": "6 bölge",
+"alt": "6 farklı orman",
+"W": 940,
+"H": 380
+},
+"xy": [
+70,
+430
+]
+},
+"d_kanca_agac": {
+"tur": "kanca",
+"p": {
+"ust": "21.862 ha",
+"alt": "bir yılda dikilen orman",
+"W": 940,
+"H": 380
+},
+"xy": [
+70,
+430
+]
+},
+"d_kanca_yapi": {
+"tur": "kanca",
+"p": {
+"ust": "23,4 milyon ha",
+"alt": "ama her orman aynı değil",
+"W": 940,
+"H": 380
+},
+"xy": [
+70,
+430
+]
 }
 }

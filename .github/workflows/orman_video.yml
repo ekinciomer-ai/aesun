@@ -7,8 +7,9 @@ on:
     inputs:
       adim: {description: "aday_al | kurgu", required: true}
       planlar: {description: "kurgu için plan adları (boşlukla), ör. yatay s1 s2 s3", required: false, default: "yatay s1 s2 s3"}
+      dal: {description: "çıktı dalı", required: false, default: "orman-calisma"}
 permissions: {contents: write}
-concurrency: {group: orman-video, cancel-in-progress: false}
+concurrency: {group: "orman-video-${{ inputs.dal }}", cancel-in-progress: false}
 jobs:
   calis:
     runs-on: ubuntu-24.04
@@ -64,7 +65,7 @@ jobs:
           ls -la /tmp/cikti /tmp/cikti/tam
       - name: Dala koy
         run: |
-          cd /tmp/cikti && git init -q && git checkout -q -b orman-calisma
+          cd /tmp/cikti && git init -q && git checkout -q -b "${{ inputs.dal }}"
           git config user.name "aesun-yayin"; git config user.email "yayin@aksarayenerji.net"
           git add -A && git commit -qm "orman: ${{ inputs.adim }} $(TZ=Europe/Istanbul date +'%d.%m %H:%M')"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" orman-calisma
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "${{ inputs.dal }}"

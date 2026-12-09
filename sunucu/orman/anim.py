@@ -140,7 +140,7 @@ def dilim(p,t,T):
     if mz: k.yazi((cx,cy-22),mz[0],F(58),BEY,giris(t,1.2),"mm"); k.yazi((cx,cy+34),mz[1],F(26,"Bold"),GRI,giris(t,1.3),"mm")
     lx=p.get("lx",cx+R+70); ly=p.get("ly",cy-len(p["dilimler"])*p.get("lh",80)/2+10)
     for i,(et,v,yz,rk) in enumerate(p["dilimler"]):
-        ai=giris(t,0.6+0.25*i); y=ly+i*p.get("lh",80)
+        ai=giris(t,0.6+0.25*i); kol=p.get("kolon",1); y=ly+(i//kol)*p.get("lh",80); lx=p.get("lx",cx+R+70)+(i%kol)*p.get("kg",420)
         k.d.rounded_rectangle((lx,y+4,lx+26,y+30),7,fill=renk(rk)+(int(255*ai),))
         k.yazi((lx+44,y),et,F(p.get("esz",34),"Bold"),BEY,ai); k.yazi((lx+44,y+42),yz,F(p.get("ysz",28),"Medium"),renk(rk),ai)
     k.yazi((48,H-46),p.get("kaynak",""),F(24,"Medium"),GRI,giris(t,1.0)); return k.im

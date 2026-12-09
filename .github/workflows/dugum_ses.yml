@@ -1,0 +1,40 @@
+name: Düğüm serisi – Chatterbox seslendirme
+# icerik/dugum/ses_kuyruk/*.json eklenince GitHub'ın ayrı makinesinde Chatterbox (MIT) ile Türkçe seslendirir; sunucuya yük yok.
+# Çıktı: icerik/dugum/ses_cikti/<kod>__<ad>.mp3
+on:
+  push:
+    branches: [main]
+    paths: ['icerik/dugum/ses_kuyruk/*.json', 'icerik/dugum/cb_seslendir.py', '.github/workflows/dugum_ses.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: dugum-ses, cancel-in-progress: false }
+jobs:
+  ses:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "icerik/dugum\n.github" }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Kur
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts
+      - name: Seslendir
+        env: { HF_HUB_DISABLE_TELEMETRY: '1', OMP_NUM_THREADS: '4' }
+        run: |
+          python icerik/dugum/cb_seslendir.py icerik/dugum/ses_kuyruk /tmp/cb 2>&1 | tee /tmp/c.txt
+          mkdir -p icerik/dugum/ses_cikti
+          for f in /tmp/cb/*.wav; do [ -f "$f" ] && ffmpeg -loglevel error -y -i "$f" -b:a 160k "icerik/dugum/ses_cikti/$(basename "${f%.wav}").mp3"; done
+          grep '^NOT:' /tmp/c.txt | sed 's/^NOT: *//' > icerik/dugum/ses_cikti/gunluk.txt || true
+      - name: Kaydet
+        if: always()
+        run: |
+          git config user.name "aesun-yayin"; git config user.email "yayin@aksarayenerji.net"
+          git add -A icerik/dugum/ses_cikti icerik/dugum/ses_kuyruk
+          git diff --cached --quiet && exit 0
+          git commit -qm "Düğüm serisi: Chatterbox sesleri hazır $(TZ=Europe/Istanbul date +'%d.%m %H:%M')"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

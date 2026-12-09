@@ -34,8 +34,27 @@ sed 's/^/NOT: derleme: /' $T/derleme.txt | tail -12
 [ $KOD -ne 0 ] && { echo "NOT: HATA derleme başarısız"; exit 1; }
 [ -f $K/apps/room-viewer/dist/index.html ] || { echo "NOT: HATA dist yok"; exit 1; }
 rm -rf $S.yeni && cp -a $K/apps/room-viewer/dist $S.yeni && rm -rf $S.eski && { [ -d $S ] && mv $S $S.eski; true; } && mv $S.yeni $S
+# Hız (9 Ara): dokular telefonda gereksiz büyük → en uzun kenar 1024 px, JPG kalite 80. Dosya adları değişmez.
+ONCE_MB=$(du -sm $S | cut -f1)
+docker run --rm -m 1g --cpus 2 -v $S:/s python:3.12-slim sh -c "pip install -q Pillow >/dev/null 2>&1; python3 -I - <<'PY'
+import os
+from PIL import Image
+n=0
+for k,_,fs in os.walk('/s'):
+  for f in fs:
+    p=os.path.join(k,f); e=f.lower().rsplit('.',1)[-1]
+    if e not in ('jpg','jpeg','png') or os.path.getsize(p)<120000: continue
+    try:
+      im=Image.open(p); im.load(); w,h=im.size; m=max(w,h)
+      if m>1024: im=im.resize((round(w*1024/m),round(h*1024/m)),Image.LANCZOS)
+      if e=='png': im.save(p,optimize=True)
+      else: im.convert('RGB').save(p,quality=80,optimize=True,progressive=True)
+      n+=1
+    except Exception as x: print('atla',f,x)
+print('kucultulen',n)
+PY" 2>&1 | tail -2 | sed 's/^/NOT: doku: /'
 chmod -R a+rX $T
-echo "NOT: site $(du -sh $S | cut -f1), $(find $S -type f | wc -l) dosya"
+echo "NOT: site ${ONCE_MB} MB → $(du -sm $S | cut -f1) MB, $(find $S -type f | wc -l) dosya"
 
 # 4) Skill testi (Python + Pillow, ayrı kapsayıcı)
 docker run --rm -m 1g --cpus 1 -v $K:/k -w /k python:3.12-slim sh -c \
@@ -66,6 +85,10 @@ $AD {
 		Permissions-Policy "camera=(), microphone=(), geolocation=()"
 		-Server
 	}
+	@kalici path /assets/*
+	header @kalici Cache-Control "public, max-age=31536000, immutable"
+	@doku path *.jpg *.jpeg *.png *.webp *.glb *.ktx2 *.bin
+	header @doku Cache-Control "public, max-age=2592000"
 	@yaz not method GET HEAD
 	respond @yaz 405
 	reverse_proxy tampon-3dma-web:80

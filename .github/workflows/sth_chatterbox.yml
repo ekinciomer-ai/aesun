@@ -1,0 +1,100 @@
+name: Nasıl Yapıldı (STH) – Chatterbox Seslendirme + Kelime Hizalama
+on:
+  workflow_dispatch:
+    inputs:
+      kodlar:
+        description: 'Virgülle ayrılmış bölüm kodları (ör. NY_STH_01_KILIT)'
+        required: true
+        default: 'NY_STH_01_KILIT'
+permissions:
+  contents: write
+
+jobs:
+  hazirla:
+    runs-on: ubuntu-24.04
+    outputs:
+      matris: ${{ steps.m.outputs.matris }}
+    steps:
+      - id: m
+        env:
+          KODLAR: ${{ inputs.kodlar }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          items = [x.strip() for x in os.environ["KODLAR"].split(",") if x.strip()]
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("matris=" + json.dumps(items) + "\n")
+          PY
+
+  seslendir:
+    needs: hazirla
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 15
+      matrix:
+        kod: ${{ fromJson(needs.hazirla.outputs.matris) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            video/sth
+            sunucu/ses_atolyesi/tohum/gm_charon.mp3
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: sth-chatterbox-whisper-v1
+      - name: Kur (Chatterbox + Faster-Whisper)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts soundfile faster-whisper "av==13.1.0"
+      - name: Chatterbox ses üret + hizala
+        env:
+          HF_HUB_DISABLE_TELEMETRY: '1'
+          GRADIO_ANALYTICS_ENABLED: 'False'
+          OMP_NUM_THREADS: '4'
+          KOD: ${{ matrix.kod }}
+        run: |
+          python video/sth/cb_synth.py "video/sth/scripts/${KOD}.json" "video/sth/ses/${KOD}" 2>&1 | tee /tmp/cb.log
+          grep '^NOT:' /tmp/cb.log | sed 's/^NOT: *//' | while IFS= read -r l; do echo "::notice::$l"; done
+      - name: Artefakt yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: sth-ses-${{ matrix.kod }}
+          path: video/sth/ses/${{ matrix.kod }}
+
+  kaydet:
+    needs: [hazirla, seslendir]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: video/sth
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: sth-ses-*
+          path: /tmp/sth_ses
+      - name: Depoya kaydet
+        run: |
+          mkdir -p video/sth/ses
+          for d in /tmp/sth_ses/sth-ses-*; do
+            [ -d "$d" ] || continue
+            K=$(basename "$d" | sed 's/^sth-ses-//')
+            mkdir -p "video/sth/ses/$K"
+            cp -r "$d/"* "video/sth/ses/$K/"
+          done
+          git config user.name "aesun-yayin"
+          git config user.email "yayin@aksarayenerji.net"
+          git add -A video/sth/ses
+          git diff --cached --quiet && exit 0
+          git commit -qm "STH Chatterbox seslendirme hazır $(TZ=Europe/Istanbul date +'%d.%m %H:%M')"
+          for i in 1 2 3 4; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && break
+            sleep 5
+          done

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;src:url(Montserrat.ttf);font-weight:100 900}
+html,body{margin:0;padding:0;background:#000;overflow:hidden}
+#wrap{position:relative;width:1080px;height:1920px}
+canvas{display:block}
+.ov{position:absolute;left:0;right:0;text-align:center;font-family:M}
+#brand{top:42px}
+#brand span{background:#1a1a1a;color:#f2c01a;font-weight:800;font-size:32px;padding:12px 26px;border-radius:20px;letter-spacing:1px}
+#title{top:150px;font-weight:900;font-size:66px;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.65)}
+#sub{top:238px;font-weight:600;font-size:34px;color:#f3e7d6;text-shadow:0 3px 12px rgba(0,0,0,.7)}
+#legend{top:300px;font-weight:700;font-size:28px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+#legend i{display:inline-block;width:46px;height:22px;border-radius:11px;border:3px solid #2a150a;vertical-align:middle;margin:0 10px 4px 30px}
+#cap{bottom:150px}
+#cap span{display:inline-block;background:rgba(20,20,20,.88);color:#fff;font-weight:800;font-size:44px;padding:20px 34px;border-radius:24px}
+#cap span.ok{background:rgba(26,112,52,.92)}
+#dots{bottom:80px}
+#dots b{display:inline-block;width:80px;height:16px;border-radius:8px;margin:0 8px;background:rgba(255,255,255,.45)}
+#dots b.on{background:#f39314}
+#fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+</style></head><body>
+<div id="wrap">
+  <div id="fade"></div>
+  <div class="ov" id="brand"><span>NASIL YAPILIR?</span></div>
+  <div class="ov" id="title"></div>
+  <div class="ov" id="sub"></div>
+  <div class="ov" id="legend"><i style="background:#ffcc33"></i>Üstten geçer<i style="background:#8c3a8c"></i>Alttan geçer</div>
+  <div class="ov" id="cap"><span></span></div>
+  <div class="ov" id="dots"></div>
+</div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="knot.js"></script>
+</body></html>

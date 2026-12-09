@@ -42,7 +42,7 @@ YENI_HESAP_GUN = 30          # hesap açılışından bu kadar gün "yeni hesap"
 SINIR_YENI = 1               # yeni hesapta günlük en fazla video (platform başına)
 SINIR_NORMAL = 4             # sonrasında bir kanalda günlük en fazla video (platform başına) · Ömer 16.11.2026
 SINIR_KANAL_UST = 4          # ayar dosyası ne derse desin bir kanalda günde 4'ü geçmez · Ömer 16.11.2026
-SINIR_TOPLAM = 8             # bütün kanallar toplamı: günde en fazla 8 video (platform başına) · Ömer 16.11.2026
+SINIR_TOPLAM = 96             # bütün kanallar toplamı: günde en fazla 8 video (platform başına) · Ömer 16.11.2026 · Ömer 10.12.2026: kanal başına 6-8, toplam sınır 96'ya açıldı
 MIN_ARA_SAAT = 3             # aynı kanal + platformda iki yayın arası en az saat
 SINIR_DOSYA = f"{KOK}/sinirlar.json"   # {"kanal": {"acilis": "YYYY-MM-DD", "gunluk": n, "ara_saat": n, "saatler": ["19:30"]}, "varsayilan": {...}}
 # Plan saatleri (Türkiye saati): kitleye göre varsayılan yayın saatleri; sinirlar.json "saatler" ile değiştirilebilir.

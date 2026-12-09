@@ -32,6 +32,11 @@ cat > $D/ayar/flow.config.json <<'J'
   "cdpPort": 9222,
   "headless": false,
   "videoGenerationTimeoutMs": 600000,
+  "imageModels": { "Nano Banana 3": "nano-banana-3", "Nano Banana Pro": "nano-banana-pro", "Nano Banana 2": "nano-banana-2", "Imagen 4": "imagen-4" },
+  "videoModels": { "Omni Flash": "omni-flash", "Veo 3.1 - Lite": "veo-3.1-lite", "Veo 3.1 - Fast": "veo-3.1-fast", "Veo 3.1 - Quality": "veo-3.1-quality" },
+  "ratios": ["16:9", "4:3", "1:1", "3:4", "9:16"],
+  "videoRatios": ["9:16", "16:9"],
+  "durations": ["4s", "6s", "8s", "10s"],
   "outputDir": "/veri/cikti"
 }
 J

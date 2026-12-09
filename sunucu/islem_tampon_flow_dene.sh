@@ -5,6 +5,9 @@ set -uo pipefail
 D=/opt/tampon/flow; Z=$(date +%Y%m%d_%H%M%S); C=$D/cikti/$Z
 docker ps --filter name=flow-tampon --format '{{.Status}}' | grep -q Up || { echo "NOT: HATA flow-tampon çalışmıyor"; exit 1; }
 mkdir -p $C && chown 1500:1500 $C
+# Çalışan kapsayıcıya: İngilizce arayüz adresi + flow.google.com uyum yaması (kur betiğiyle aynı)
+docker exec flow-tampon sh -c "sed -i 's#\"flowUrl\": \"[^\"]*\"#\"flowUrl\": \"https://flow.google.com/?hl=en\"#' /app/config/flow.config.json && sed -i \"s#'https://labs.google' + href#location.origin + href#\" /app/src/navigation/project-navigator.js" \
+  && echo "NOT: ayar: $(docker exec flow-tampon grep -o '"flowUrl": "[^"]*"' /app/config/flow.config.json) · yama $(docker exec flow-tampon grep -c 'location.origin + href' /app/src/navigation/project-navigator.js)"
 cat > /tmp/flow_dene.mjs <<'J'
 import fs from 'fs';
 const C = process.env.C;
@@ -13,8 +16,21 @@ const b = await chromium.connectOverCDP('http://127.0.0.1:9222');
 const ctx = b.contexts()[0];
 let pg = ctx.pages().find(p => p.url().includes('flow')) || ctx.pages()[0];
 await pg.bringToFront();
-await pg.goto('https://labs.google/fx/tools/flow', { waitUntil: 'domcontentloaded', timeout: 45000 }).catch(e => console.log('NOT: gezinme uyarısı ' + e.message.slice(0, 80)));
+await pg.goto('https://flow.google.com/?hl=en', { waitUntil: 'domcontentloaded', timeout: 45000 }).catch(e => console.log('NOT: gezinme uyarısı ' + e.message.slice(0, 80)));
 await pg.waitForTimeout(6000);
+// Tanıtım/karşılama pencerelerini kapat (Next/Got it/Skip/Close/Done), en çok 8 kez
+const dugmeler = async () => pg.evaluate(() => [...document.querySelectorAll('button,a,[role=button],[role=tab]')]
+  .filter(e => e.offsetParent !== null).map(e => (e.innerText || e.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' '))
+  .filter(x => x && x.length < 40 && !x.includes('@')));
+for (let i = 0; i < 8; i++) {
+  let tik = false;
+  for (const ad of ['Next', 'Got it', 'Skip', 'Done', 'Close', 'Dismiss', 'Get started', 'Continue', 'Accept', 'I agree']) {
+    const l = pg.getByRole('button', { name: ad, exact: true }).first();
+    if (await l.isVisible().catch(() => false)) { await l.click({ timeout: 5000 }).catch(() => {}); tik = true; console.log('NOT: tanıtım düğmesi: ' + ad); await pg.waitForTimeout(1500); break; }
+  }
+  if (!tik) { await pg.keyboard.press('Escape').catch(() => {}); break; }
+}
+console.log('NOT: ana ekran düğmeleri: ' + [...new Set(await dugmeler())].slice(0, 30).join(' | ').slice(0, 700));
 const url = pg.url(), baslik = await pg.title();
 await pg.screenshot({ path: `${C}/ekran_once.png` });
 const giris = !/accounts\.google|\/about/.test(url);
@@ -34,6 +50,9 @@ try {
   console.log(`NOT: üretim sonucu (${Math.round((Date.now() - t0) / 1000)} sn): ${txt}`);
 } catch (e) {
   console.log(`NOT: üretim HATA (${Math.round((Date.now() - t0) / 1000)} sn): ${String(e.message || e).slice(0, 300)}`);
+  try { const { getPage } = await import('/app/src/browser/connect.js'); const p = getPage();
+    console.log('NOT: hata anı adres ' + p.url().slice(0, 80));
+    console.log('NOT: hata anı düğmeler: ' + [...new Set(await p.evaluate(() => [...document.querySelectorAll('button,a,[role=button],[role=tab]')].filter(e => e.offsetParent !== null).map(e => (e.innerText || e.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ')).filter(x => x && x.length < 40 && !x.includes('@'))))].slice(0, 40).join(' | ').slice(0, 900)); } catch {}
 }
 const { getPage } = await import('/app/src/browser/connect.js');
 try { await getPage().screenshot({ path: `${C}/ekran_sonra.png` }); } catch {}

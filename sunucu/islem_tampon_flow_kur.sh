@@ -16,6 +16,8 @@ mkdir -p $D/profil $D/cikti $D/ayar
 rm -rf $D/kod.yeni && git clone -q https://github.com/gabrielgargiulodev/google-flow-mcp $D/kod.yeni && git -C $D/kod.yeni checkout -q $SURUM \
   || { echo "NOT: HATA kod indirilemedi"; rm -rf $D/kod.yeni; exit 1; }
 rm -rf $D/kod && mv $D/kod.yeni $D/kod
+# Uyum yaması: Flow artık flow.google.com'da; göreli proje bağlantısı sayfanın kendi adresine göre açılsın
+sed -i "s#'https://labs.google' + href#location.origin + href#" $D/kod/src/navigation/project-navigator.js
 echo "NOT: sürüm $(git -C $D/kod log -1 --format='%h %cs') · lisans $(head -1 $D/kod/LICENSE)"
 say() { grep -rIl --exclude-dir=.git -E "$1" $D/kod 2>/dev/null | wc -l; }
 echo "NOT: tarama: curl|sh=$(say 'curl[^|]*\|[[:space:]]*(ba)?sh') eval=$(say '[^a-z_]eval\(') ssh=$(say '\.ssh/') çerez-dosyası=$(say 'Login Data') dış-adres=$(grep -rIohE --exclude-dir=.git 'https?://[a-z0-9.-]+' $D/kod/src | sort -u | tr '\n' ' ')"
@@ -23,7 +25,7 @@ echo "NOT: tarama: curl|sh=$(say 'curl[^|]*\|[[:space:]]*(ba)?sh') eval=$(say '[
 # 2) Ayar (sunucuya göre)
 cat > $D/ayar/flow.config.json <<'J'
 {
-  "flowUrl": "https://labs.google/fx/tools/flow",
+  "flowUrl": "https://flow.google.com/?hl=en",
   "expectedAccount": "",
   "chromeUserDataDir": "/veri/profil",
   "chromePath": "/usr/bin/google-chrome",
@@ -48,7 +50,7 @@ while true; do
   google-chrome --no-sandbox --remote-debugging-port=9222 --remote-debugging-address=127.0.0.1 \
     --user-data-dir=/veri/profil --no-first-run --no-default-browser-check --password-store=basic \
     --disable-blink-features=AutomationControlled --disable-dev-shm-usage --start-maximized --lang=tr \
-    https://labs.google/fx/tools/flow >/dev/null 2>&1
+    https://flow.google.com/?hl=en >/dev/null 2>&1
   rm -f /veri/profil/Singleton* 2>/dev/null; sleep 3
 done
 B

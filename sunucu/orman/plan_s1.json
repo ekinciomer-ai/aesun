@@ -3,13 +3,13 @@
 "dosya": "KZ_ORMAN_S1",
 "W": 1080,
 "H": 1920,
-"sure": 46.03,
+"sure": 42.05,
 "cekimler": [
 {
 "tur": "klip",
 "klip": "335040",
 "k0": 1.0,
-"sure": 4.68,
+"sure": 2.15,
 "zoom": [
 1.0,
 1.08
@@ -19,20 +19,32 @@
 },
 {
 "tur": "klip",
+"klip": "335040",
+"k0": 3.15,
+"sure": 2.15,
+"zoom": [
+1.22,
+1.3
+],
+"cx": 0.38,
+"bas": 2.15
+},
+{
+"tur": "klip",
 "klip": "378132",
 "k0": 1.0,
-"sure": 2.56,
+"sure": 2.327,
 "zoom": [
 1.08,
 1.0
 ],
 "cx": 0.5,
-"bas": 4.68
+"bas": 4.3
 },
 {
 "tur": "harita",
 "harita": "tr",
-"sure": 8.88,
+"sure": 8.073,
 "orman": true,
 "orman_gir": 0.2,
 "zoom": [
@@ -43,120 +55,132 @@
 0.42,
 0.3
 ],
-"bas": 7.24
+"bas": 6.627
 },
 {
 "tur": "klip",
 "klip": "82216",
 "k0": 1.0,
-"sure": 4.482,
-"zoom": [
-1.08,
-1.0
-],
-"cx": 0.5,
-"bas": 16.12
-},
-{
-"tur": "klip",
-"klip": "86225",
-"k0": 1.0,
-"sure": 3.738,
+"sure": 2.038,
 "zoom": [
 1.0,
 1.08
 ],
 "cx": 0.5,
-"bas": 20.602
+"bas": 14.7
+},
+{
+"tur": "klip",
+"klip": "82216",
+"k0": 3.04,
+"sure": 2.037,
+"zoom": [
+1.22,
+1.3
+],
+"cx": 0.38,
+"bas": 16.738
+},
+{
+"tur": "klip",
+"klip": "86225",
+"k0": 1.0,
+"sure": 3.398,
+"zoom": [
+1.0,
+1.08
+],
+"cx": 0.5,
+"bas": 18.775
 },
 {
 "tur": "klip",
 "klip": "86226",
 "k0": 1.0,
-"sure": 2.76,
+"sure": 2.509,
 "zoom": [
 1.08,
 1.0
 ],
 "cx": 0.5,
-"bas": 24.34
+"bas": 22.173
 },
 {
 "tur": "klip",
 "klip": "5744",
 "k0": 1.0,
-"sure": 1.48,
+"sure": 1.345,
 "zoom": [
 1.0,
 1.08
 ],
 "cx": 0.5,
-"bas": 27.1
+"bas": 24.682
 },
 {
 "tur": "klip",
 "klip": "56592",
 "k0": 1.0,
-"sure": 0.9,
+"sure": 0.818,
 "zoom": [
 1.08,
 1.0
 ],
 "cx": 0.5,
-"bas": 28.58
+"bas": 26.027
 },
 {
 "tur": "klip",
 "klip": "28745",
 "k0": 1.0,
-"sure": 2.52,
+"sure": 2.291,
 "zoom": [
 1.0,
 1.08
 ],
 "cx": 0.5,
-"bas": 29.48
+"bas": 26.845
 },
 {
 "tur": "klip",
 "klip": "9797",
 "k0": 1.0,
-"sure": 1.46,
+"sure": 1.327,
 "zoom": [
 1.08,
 1.0
 ],
 "cx": 0.5,
-"bas": 32.0
+"bas": 29.136
 },
 {
 "tur": "klip",
 "klip": "386675",
 "k0": 1.0,
-"sure": 0.85,
+"sure": 0.773,
 "zoom": [
 1.0,
 1.08
 ],
 "cx": 0.5,
-"bas": 33.46
+"bas": 30.463
 },
 {
 "tur": "klip",
 "klip": "86225",
 "k0": 1.0,
-"sure": 3.55,
+"sure": 3.227,
 "zoom": [
 1.08,
 1.0
 ],
 "cx": 0.5,
-"bas": 34.31
+"bas": 31.236
 },
 {
 "tur": "harita",
 "harita": "tr",
-"sure": 3.84,
+"sure": 3.491,
 "orman": true,
 "orman_gir": 0.0,
 "zoom": [
@@ -167,82 +191,278 @@
 0.365,
 0.26
 ],
-"bas": 37.86
+"bas": 34.463
 },
 {
 "tur": "klip",
 "klip": "89745",
 "k0": 1.0,
-"sure": 4.33,
+"sure": 2.047,
 "zoom": [
-1.08,
-1.0
+1.0,
+1.08
 ],
 "cx": 0.5,
-"bas": 41.7
+"bas": 37.954
+},
+{
+"tur": "klip",
+"klip": "89745",
+"k0": 3.05,
+"sure": 2.048,
+"zoom": [
+1.22,
+1.3
+],
+"cx": 0.38,
+"bas": 40.001
 }
 ],
 "kaplama": [
 {
-"png": "gr/d_otuz.png",
-"bas": 8.41,
-"sure": 4.5
+"anim": {
+"tur": "halka",
+"p": {
+"bas": "Türkiye'nin orman oranı",
+"oran": 0.3,
+"R": 150,
+"cx": 220,
+"cy": 300,
+"gen": 34,
+"msz": 80,
+"tx": 420,
+"ty": 200,
+"satirlar": [
+[
+"23,4 M ha",
+64,
+"yes"
+],
+[
+"orman alanı",
+36,
+"bey"
+]
+],
+"kaynak": "OGM 2025",
+"W": 940,
+"H": 560
+}
+},
+"xy": [
+70,
+520
+],
+"bas": 7.7,
+"sure": 4.09,
+"ad": "d_otuz"
 },
 {
-"png": "gr/d_il10.png",
-"bas": 23.47,
-"sure": 1.7
+"anim": {
+"tur": "sira",
+"p": {
+"no": 10,
+"il": "Giresun",
+"oran": 52,
+"isz": 88,
+"W": 940,
+"H": 400
+}
+},
+"xy": [
+70,
+520
+],
+"bas": 21.39,
+"sure": 1.55,
+"ad": "d_il10"
 },
 {
-"png": "gr/d_il09.png",
-"bas": 24.39,
-"sure": 1.0
+"anim": {
+"tur": "sira",
+"p": {
+"no": 9,
+"il": "Antalya",
+"oran": 53,
+"isz": 88,
+"W": 940,
+"H": 400
+}
+},
+"xy": [
+70,
+520
+],
+"bas": 22.22,
+"sure": 0.91,
+"ad": "d_il09"
 },
 {
-"png": "gr/d_il08.png",
-"bas": 25.17,
-"sure": 1.3
+"anim": {
+"tur": "sira",
+"p": {
+"no": 8,
+"il": "Zonguldak",
+"oran": 53,
+"isz": 74,
+"W": 940,
+"H": 400
+}
+},
+"xy": [
+70,
+520
+],
+"bas": 22.93,
+"sure": 1.18,
+"ad": "d_il08"
 },
 {
-"png": "gr/d_il07.png",
-"bas": 27.15,
-"sure": 1.2
+"anim": {
+"tur": "sira",
+"p": {
+"no": 7,
+"il": "Bartın",
+"oran": 54,
+"isz": 88,
+"W": 940,
+"H": 400
+}
+},
+"xy": [
+70,
+520
+],
+"bas": 24.73,
+"sure": 1.09,
+"ad": "d_il07"
 },
 {
-"png": "gr/d_il06.png",
-"bas": 28.63,
-"sure": 1.6
+"anim": {
+"tur": "sira",
+"p": {
+"no": 6,
+"il": "Artvin",
+"oran": 55,
+"isz": 88,
+"W": 940,
+"H": 400
+}
+},
+"xy": [
+70,
+520
+],
+"bas": 26.08,
+"sure": 1.45,
+"ad": "d_il06"
 },
 {
-"png": "gr/d_il05.png",
-"bas": 29.53,
-"sure": 1.3
+"anim": {
+"tur": "sira",
+"p": {
+"no": 5,
+"il": "Sinop",
+"oran": 64,
+"isz": 88,
+"W": 940,
+"H": 400
+}
+},
+"xy": [
+70,
+520
+],
+"bas": 26.9,
+"sure": 1.18,
+"ad": "d_il05"
 },
 {
-"png": "gr/d_il04.png",
-"bas": 32.05,
-"sure": 1.1
+"anim": {
+"tur": "sira",
+"p": {
+"no": 4,
+"il": "Bolu",
+"oran": 65,
+"isz": 88,
+"W": 940,
+"H": 400
+}
+},
+"xy": [
+70,
+520
+],
+"bas": 29.19,
+"sure": 1.0,
+"ad": "d_il04"
 },
 {
-"png": "gr/d_il03.png",
-"bas": 33.51,
-"sure": 2.0
+"anim": {
+"tur": "sira",
+"p": {
+"no": 3,
+"il": "Kastamonu",
+"oran": 67,
+"isz": 74,
+"W": 940,
+"H": 400
+}
+},
+"xy": [
+70,
+520
+],
+"bas": 30.51,
+"sure": 1.82,
+"ad": "d_il03"
 },
 {
-"png": "gr/d_il02.png",
-"bas": 37.47,
-"sure": 2.6
+"anim": {
+"tur": "sira",
+"p": {
+"no": 2,
+"il": "Muğla",
+"oran": 68,
+"isz": 88,
+"W": 940,
+"H": 400
+}
+},
+"xy": [
+70,
+520
+],
+"bas": 34.11,
+"sure": 2.36,
+"ad": "d_il02"
 },
 {
-"png": "gr/d_il01.png",
-"bas": 40.77,
-"sure": 3.0
+"anim": {
+"tur": "sira",
+"p": {
+"no": 1,
+"il": "Karabük",
+"oran": 72,
+"isz": 88,
+"W": 940,
+"H": 400
+}
+},
+"xy": [
+70,
+520
+],
+"bas": 37.11,
+"sure": 2.73,
+"ad": "d_il01"
 }
 ],
 "ses": [
 {
 "dosya": "ses/KZ_ORMAN_S1__P1.mp3",
-"bas": 0.6
+"bas": 0.6,
+"hiz": 1.1
 }
 ],
 "muzik": "muzik_orman.mp3",

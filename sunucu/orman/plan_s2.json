@@ -3,13 +3,13 @@
 "dosya": "KZ_ORMAN_S2",
 "W": 1080,
 "H": 1920,
-"sure": 40.76,
+"sure": 37.25,
 "cekimler": [
 {
 "tur": "klip",
 "klip": "76209",
 "k0": 1.0,
-"sure": 5.56,
+"sure": 2.55,
 "zoom": [
 1.0,
 1.08
@@ -19,141 +19,228 @@
 },
 {
 "tur": "klip",
+"klip": "76209",
+"k0": 3.55,
+"sure": 2.55,
+"zoom": [
+1.22,
+1.3
+],
+"cx": 0.38,
+"bas": 2.55
+},
+{
+"tur": "klip",
 "klip": "86226",
 "k0": 1.0,
-"sure": 1.48,
+"sure": 1.345,
 "zoom": [
 1.08,
 1.0
 ],
 "cx": 0.5,
-"bas": 5.56
+"bas": 5.1
 },
 {
 "tur": "klip",
 "klip": "86225",
 "k0": 1.0,
-"sure": 3.6,
+"sure": 3.273,
 "zoom": [
 1.0,
 1.08
 ],
 "cx": 0.5,
-"bas": 7.04
+"bas": 6.445
 },
 {
 "tur": "klip",
 "klip": "86225",
 "k0": 1.0,
-"sure": 3.98,
+"sure": 3.618,
 "zoom": [
 1.08,
 1.0
 ],
 "cx": 0.5,
-"bas": 10.64
+"bas": 9.718
 },
 {
 "tur": "klip",
 "klip": "231119",
 "k0": 1.0,
-"sure": 5.9,
+"sure": 2.682,
 "zoom": [
 1.0,
 1.08
 ],
 "cx": 0.5,
-"bas": 14.62
+"bas": 13.336
+},
+{
+"tur": "klip",
+"klip": "231119",
+"k0": 3.68,
+"sure": 2.682,
+"zoom": [
+1.22,
+1.3
+],
+"cx": 0.38,
+"bas": 16.018
 },
 {
 "tur": "klip",
 "klip": "204361",
 "k0": 1.0,
-"sure": 2.24,
+"sure": 2.036,
 "zoom": [
 1.08,
 1.0
 ],
 "cx": 0.5,
-"bas": 20.52
+"bas": 18.7
 },
 {
 "tur": "klip",
 "klip": "19712",
 "k0": 1.0,
-"sure": 2.98,
+"sure": 2.709,
 "zoom": [
 1.0,
 1.08
 ],
 "cx": 0.5,
-"bas": 22.76
+"bas": 20.736
 },
 {
 "tur": "klip",
 "klip": "25739",
 "k0": 1.0,
-"sure": 1.44,
+"sure": 1.309,
 "zoom": [
 1.08,
 1.0
 ],
 "cx": 0.5,
-"bas": 25.74
+"bas": 23.445
 },
 {
 "tur": "klip",
 "klip": "8934",
 "k0": 1.0,
-"sure": 6.24,
+"sure": 2.837,
 "zoom": [
 1.0,
 1.08
 ],
 "cx": 0.5,
-"bas": 27.18
+"bas": 24.754
+},
+{
+"tur": "klip",
+"klip": "8934",
+"k0": 3.84,
+"sure": 2.836,
+"zoom": [
+1.22,
+1.3
+],
+"cx": 0.38,
+"bas": 27.591
 },
 {
 "tur": "klip",
 "klip": "97842",
 "k0": 1.0,
-"sure": 4.12,
+"sure": 3.745,
 "zoom": [
 1.08,
 1.0
 ],
 "cx": 0.5,
-"bas": 33.42
+"bas": 30.427
 },
 {
 "tur": "klip",
 "klip": "367098",
 "k0": 1.0,
-"sure": 3.22,
+"sure": 3.077,
 "zoom": [
 1.0,
 1.08
 ],
 "cx": 0.5,
-"bas": 37.54
+"bas": 34.172
 }
 ],
 "kaplama": [
 {
-"png": "gr/d_kizilcam.png",
-"bas": 7.09,
-"sure": 4.5
+"anim": {
+"tur": "halka",
+"p": {
+"bas": "Kızılçamın payı",
+"oran": 0.294,
+"ond": 1,
+"R": 150,
+"cx": 220,
+"cy": 300,
+"gen": 34,
+"msz": 66,
+"tx": 420,
+"ty": 200,
+"satirlar": [
+[
+"6,7 M ha",
+64,
+"yes"
+],
+[
+"en yaygın ağaç",
+36,
+"bey"
+]
+],
+"kaynak": "ÇŞİDB · 2020",
+"W": 940,
+"H": 560
+}
+},
+"xy": [
+70,
+520
+],
+"bas": 6.5,
+"sure": 4.09,
+"ad": "d_kizilcam"
 },
 {
-"png": "gr/d_15yas.png",
-"bas": 28.74,
-"sure": 4.5
+"anim": {
+"tur": "zaman",
+"p": {
+"buyuk": "< 15 yaş",
+"alt": "genç kızılçam ormanı\nyangından sonra geri gelemeyebilir",
+"esik": 15,
+"maks": 40,
+"kaynak": "Tavşanoğlu 2021",
+"W": 940,
+"H": 600
+}
+},
+"xy": [
+70,
+520
+],
+"bas": 26.17,
+"sure": 4.09,
+"ad": "d_15yas"
 }
 ],
 "ses": [
 {
 "dosya": "ses/KZ_ORMAN_S2__P1.mp3",
-"bas": 0.6
+"bas": 0.6,
+"hiz": 1.1
 }
 ],
 "muzik": "muzik_orman.mp3",

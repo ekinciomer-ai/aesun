@@ -1,0 +1,703 @@
+{
+"v_toplam": {
+"tur": "halka",
+"p": {
+"bas": "Türkiye'nin orman alanı",
+"oran": 0.3,
+"R": 170,
+"cx": 250,
+"cy": 280,
+"tx": 500,
+"ty": 150,
+"satirlar": [
+[
+"23.375.331 ha",
+84,
+"yes"
+],
+[
+"yüzölçümünün yaklaşık %30'u",
+40,
+"bey"
+],
+[
+"≈ 23,4 milyon hektar",
+34,
+"gri"
+]
+],
+"kaynak": "Kaynak: OGM 2025 Faaliyet Raporu",
+"W": 1240,
+"H": 520
+},
+"xy": [
+340,
+240
+]
+},
+"v_kapali": {
+"tur": "yigin",
+"p": {
+"bas": "Ormanın yapısı",
+"gruplar": [
+[
+"Kapalılık",
+[
+[
+"Normal kapalı",
+0.594,
+"yes"
+],
+[
+"Boşluklu kapalı",
+0.406,
+"nane"
+]
+]
+],
+[
+"İşletme şekli",
+[
+[
+"Koru ormanı",
+0.947,
+"alt"
+],
+[
+"Baltalık",
+0.053,
+"acik"
+]
+]
+]
+],
+"kaynak": "Kaynak: OGM 2025 Faaliyet Raporu",
+"W": 1300,
+"H": 560
+},
+"xy": [
+310,
+220
+]
+},
+"v_servet": {
+"tur": "sayac",
+"p": {
+"bas": "Toplam ağaç serveti",
+"deger": 1.81,
+"ond": 2,
+"son": " milyar m³",
+"alt": "her yıl ≈ 50,9 milyon m³ büyüyor",
+"kaynak": "Kaynak: OGM 2025 Faaliyet Raporu",
+"cubuk": [
+0.28172911938894113,
+"yıllık artım, toplam servetin ≈ %2,8'i"
+],
+"W": 1200,
+"H": 470
+},
+"xy": [
+360,
+265
+]
+},
+"v_hektar": {
+"tur": "sayac",
+"p": {
+"bas": "Bir hektar ormanda",
+"deger": 77,
+"on": "≈ ",
+"son": " m³",
+"alt": "ortalama ağaç hacmi · yılda ≈ 2,2 m³ artış",
+"kaynak": "Hesap: OGM 2025 verisiyle",
+"W": 1200,
+"H": 430
+},
+"xy": [
+360,
+285
+]
+},
+"v_futbol": {
+"tur": "izgara",
+"p": {
+"bas": "2025'te yanan orman",
+"n": 114,
+"toplam": 114,
+"sutun": 12,
+"kare": 30,
+"bosluk": 8,
+"gy": 110,
+"deger": 114000,
+"renk": "alt",
+"alt": "futbol sahası kadar alan\n81.473 hektar",
+"birim": "1 kare = 1.000 futbol sahası",
+"kaynak": "Kaynak: OGM · saha 0,714 ha",
+"tx": 620,
+"ty": 110,
+"W": 1400,
+"H": 520
+},
+"xy": [
+260,
+240
+]
+},
+"v_agac": {
+"tur": "sayac",
+"p": {
+"bas": "2025'te yeni ağaçlandırma",
+"deger": 21862,
+"son": " ha",
+"alt": "90,3 milyon fidan üretildi\n71.211 ha alanda bakım",
+"kaynak": "Kaynak: OGM 2025 Faaliyet Raporu",
+"W": 1200,
+"H": 470
+},
+"xy": [
+360,
+265
+]
+},
+"v_tur": {
+"tur": "cubuklar",
+"p": {
+"bas": "Ağaç türlerine göre orman alanı (2020)",
+"satirlar": [
+[
+"Kızılçam",
+29.4,
+"%29,4",
+"yes"
+],
+[
+"Meşe",
+22.7,
+"%22,7",
+"nane"
+],
+[
+"Karaçam",
+18.3,
+"%18,3",
+"nane"
+],
+[
+"Kayın",
+8.2,
+"%8,2",
+"nane"
+],
+[
+"Ardıç",
+6.4,
+"%6,4",
+"nane"
+],
+[
+"Sarıçam",
+6.1,
+"%6,1",
+"nane"
+],
+[
+"Göknar",
+2.2,
+"%2,2",
+"nane"
+],
+[
+"Sedir",
+1.8,
+"%1,8",
+"nane"
+],
+[
+"Ladin",
+1.6,
+"%1,6",
+"nane"
+]
+],
+"maks": 29.4,
+"sol": 260,
+"sag": 150,
+"sh": 68,
+"y0": 100,
+"kaynak": "Kaynak: ÇŞİDB Çevresel Göstergeler",
+"W": 1400,
+"H": 800
+},
+"xy": [
+260,
+120
+]
+},
+"v_yangin": {
+"tur": "karsi",
+"p": {
+"bas": "Yanan orman alanı",
+"sol": [
+"2024",
+27485,
+"27.485 ha",
+"turuncu"
+],
+"sag": [
+"2025",
+81473,
+"81.473 ha",
+"kir"
+],
+"rozet": "×3",
+"kaynak": "Kaynak: OGM yangın istatistikleri · yangın sayısı 3.797 → 3.224",
+"cw": 200,
+"W": 1100,
+"H": 600
+},
+"xy": [
+410,
+200
+]
+},
+"v_neden": {
+"tur": "dilim",
+"p": {
+"bas": "2025 yangınları: neden ve yanan alan",
+"dilimler": [
+[
+"İhmal / kaza",
+40032,
+"1.774 yangın · 40.032 ha",
+"kir"
+],
+[
+"Bilinmeyen",
+37626,
+"1.012 yangın · 37.626 ha",
+"gri"
+],
+[
+"Kasıt",
+3546,
+"160 yangın · 3.546 ha",
+"tur"
+],
+[
+"Doğal (yıldırım)",
+269,
+"278 yangın · 269 ha",
+"yes"
+]
+],
+"merkez": [
+"81.473",
+"hektar"
+],
+"R": 200,
+"cx": 290,
+"cy": 320,
+"gen": 70,
+"lx": 620,
+"ly": 130,
+"lh": 100,
+"kaynak": "Kaynak: OGM 2025 yangın istatistiği",
+"W": 1500,
+"H": 600
+},
+"xy": [
+210,
+200
+]
+},
+"d_otuz": {
+"tur": "halka",
+"p": {
+"bas": "Türkiye'nin orman oranı",
+"oran": 0.3,
+"R": 150,
+"cx": 220,
+"cy": 300,
+"gen": 34,
+"msz": 80,
+"tx": 420,
+"ty": 200,
+"satirlar": [
+[
+"23,4 M ha",
+64,
+"yes"
+],
+[
+"orman alanı",
+36,
+"bey"
+]
+],
+"kaynak": "OGM 2025",
+"W": 940,
+"H": 560
+},
+"xy": [
+70,
+520
+]
+},
+"d_il10": {
+"tur": "sira",
+"p": {
+"no": 10,
+"il": "Giresun",
+"oran": 52,
+"isz": 88,
+"W": 940,
+"H": 400
+},
+"xy": [
+70,
+520
+]
+},
+"d_il09": {
+"tur": "sira",
+"p": {
+"no": 9,
+"il": "Antalya",
+"oran": 53,
+"isz": 88,
+"W": 940,
+"H": 400
+},
+"xy": [
+70,
+520
+]
+},
+"d_il08": {
+"tur": "sira",
+"p": {
+"no": 8,
+"il": "Zonguldak",
+"oran": 53,
+"isz": 74,
+"W": 940,
+"H": 400
+},
+"xy": [
+70,
+520
+]
+},
+"d_il07": {
+"tur": "sira",
+"p": {
+"no": 7,
+"il": "Bartın",
+"oran": 54,
+"isz": 88,
+"W": 940,
+"H": 400
+},
+"xy": [
+70,
+520
+]
+},
+"d_il06": {
+"tur": "sira",
+"p": {
+"no": 6,
+"il": "Artvin",
+"oran": 55,
+"isz": 88,
+"W": 940,
+"H": 400
+},
+"xy": [
+70,
+520
+]
+},
+"d_il05": {
+"tur": "sira",
+"p": {
+"no": 5,
+"il": "Sinop",
+"oran": 64,
+"isz": 88,
+"W": 940,
+"H": 400
+},
+"xy": [
+70,
+520
+]
+},
+"d_il04": {
+"tur": "sira",
+"p": {
+"no": 4,
+"il": "Bolu",
+"oran": 65,
+"isz": 88,
+"W": 940,
+"H": 400
+},
+"xy": [
+70,
+520
+]
+},
+"d_il03": {
+"tur": "sira",
+"p": {
+"no": 3,
+"il": "Kastamonu",
+"oran": 67,
+"isz": 74,
+"W": 940,
+"H": 400
+},
+"xy": [
+70,
+520
+]
+},
+"d_il02": {
+"tur": "sira",
+"p": {
+"no": 2,
+"il": "Muğla",
+"oran": 68,
+"isz": 88,
+"W": 940,
+"H": 400
+},
+"xy": [
+70,
+520
+]
+},
+"d_il01": {
+"tur": "sira",
+"p": {
+"no": 1,
+"il": "Karabük",
+"oran": 72,
+"isz": 88,
+"W": 940,
+"H": 400
+},
+"xy": [
+70,
+520
+]
+},
+"d_kizilcam": {
+"tur": "halka",
+"p": {
+"bas": "Kızılçamın payı",
+"oran": 0.294,
+"ond": 1,
+"R": 150,
+"cx": 220,
+"cy": 300,
+"gen": 34,
+"msz": 66,
+"tx": 420,
+"ty": 200,
+"satirlar": [
+[
+"6,7 M ha",
+64,
+"yes"
+],
+[
+"en yaygın ağaç",
+36,
+"bey"
+]
+],
+"kaynak": "ÇŞİDB · 2020",
+"W": 940,
+"H": 560
+},
+"xy": [
+70,
+520
+]
+},
+"d_15yas": {
+"tur": "zaman",
+"p": {
+"buyuk": "< 15 yaş",
+"alt": "genç kızılçam ormanı\nyangından sonra geri gelemeyebilir",
+"esik": 15,
+"maks": 40,
+"kaynak": "Tavşanoğlu 2021",
+"W": 940,
+"H": 600
+},
+"xy": [
+70,
+520
+]
+},
+"d_3kat": {
+"tur": "karsi",
+"p": {
+"bas": "Yanan orman alanı",
+"sol": [
+"2024",
+27485,
+"27.485",
+"turuncu"
+],
+"sag": [
+"2025",
+81473,
+"81.473",
+"kir"
+],
+"rozet": "×3",
+"kaynak": "OGM · hektar",
+"cw": 180,
+"W": 940,
+"H": 640
+},
+"xy": [
+70,
+520
+]
+},
+"d_81bin": {
+"tur": "sayac",
+"p": {
+"bas": "2025'te yanan orman",
+"deger": 81473,
+"son": " ha",
+"sz": 120,
+"renk": "kir",
+"alt": "2024: 27.485 ha",
+"kaynak": "OGM",
+"W": 940,
+"H": 480
+},
+"xy": [
+70,
+520
+]
+},
+"d_sayi": {
+"tur": "karsi",
+"p": {
+"bas": "Orman yangını sayısı",
+"sol": [
+"2024",
+3797,
+"3.797",
+"turuncu"
+],
+"sag": [
+"2025",
+3224,
+"3.224",
+"alt"
+],
+"rozet": "−%15",
+"rrenk": "yes",
+"kaynak": "OGM",
+"cw": 180,
+"W": 940,
+"H": 640
+},
+"xy": [
+70,
+520
+]
+},
+"d_ihmal": {
+"tur": "dilim",
+"p": {
+"bas": "Yanan alanın nedeni (2025)",
+"dilimler": [
+[
+"İhmal / kaza",
+40032,
+"40.032 ha",
+"kir"
+],
+[
+"Bilinmeyen",
+37626,
+"37.626 ha",
+"gri"
+],
+[
+"Kasıt",
+3546,
+"3.546 ha",
+"tur"
+],
+[
+"Doğal",
+269,
+"269 ha",
+"yes"
+]
+],
+"merkez": [
+"%49",
+"ihmal"
+],
+"R": 160,
+"cx": 470,
+"cy": 290,
+"gen": 56,
+"lx": 90,
+"ly": 500,
+"lh": 88,
+"kaynak": "OGM 2025",
+"W": 940,
+"H": 900
+},
+"xy": [
+70,
+520
+]
+},
+"d_dogal": {
+"tur": "sayac",
+"p": {
+"bas": "Doğal nedenli yangınlar",
+"deger": 269,
+"son": " ha",
+"sz": 130,
+"alt": "yanan alanın yalnızca %0,3'ü",
+"kaynak": "OGM 2025",
+"cubuk": [
+0.099,
+"81.473 ha içinde"
+],
+"W": 940,
+"H": 480
+},
+"xy": [
+70,
+520
+]
+},
+"d_112": {
+"tur": "nabiz",
+"p": {
+"buyuk": "112",
+"alt": "Yangın görürsen ara",
+"W": 940,
+"H": 520
+},
+"xy": [
+70,
+520
+]
+}
+}

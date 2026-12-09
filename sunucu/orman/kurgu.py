@@ -1,6 +1,7 @@
 # Kozmos Lab · Türkiye ormanları kurgu motoru (yalnız stdlib + ffmpeg). Kullanım: kurgu.py plan.json
 # Çekimler tek tek basılır (bellek ~2,5 GB), en son yeniden kodlamadan birleştirilir; ses ayrı karıştırılıp eklenir.
 import json, os, sys, subprocess, urllib.request, urllib.parse, hashlib
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import anim
 P=json.load(open(sys.argv[1],encoding="utf-8")); KOK=os.environ["KOK"]; SRC=os.environ["SRC"]  # SRC: depo içi sunucu/orman
 W,H,FPS=P["W"],P["H"],30; AD=P["ad"]
 os.makedirs(f"{KOK}/klip",exist_ok=True); os.makedirs(f"{KOK}/harita",exist_ok=True); IS=f"{KOK}/is_{AD}"; os.makedirs(IS,exist_ok=True)
@@ -84,9 +85,17 @@ for i,c in enumerate(P["cekimler"]):
     kap=[k for k in P.get("kaplama",[]) if k["bas"]<c["bas"]+c["sure"]-0.01 and k["bas"]+k["sure"]>c["bas"]+0.01]
     fc=v0; last="b"; base_in=g.count("-i")
     for j,k in enumerate(kap):
-        g+=["-loop","1","-framerate",str(FPS),"-i",f"{SRC}/{k['png']}"]
         s=max(0,k["bas"]-c["bas"]); e=min(c["sure"],k["bas"]+k["sure"]-c["bas"]); fi=min(0.5,(e-s)/3)
         x,y=k.get("xy",[0,0])
+        if k.get("anim"):
+            A=k["anim"]; os.makedirs(f"{KOK}/anim",exist_ok=True)
+            mov=f"{KOK}/anim/"+hashlib.md5((json.dumps(A,sort_keys=True)+str(k["sure"])+str(os.path.getmtime(f"{SRC}/anim.py"))).encode()).hexdigest()[:12]+".mov"
+            if not os.path.exists(mov): anim.uret(A["tur"],A["p"],k["sure"]+0.1,mov+".tmp.mov"); os.replace(mov+".tmp.mov",mov)
+            g+=["-i",mov]; t0=max(0,c["bas"]-k["bas"]); fo=min(0.4,(e-s)/3)
+            kuyruk=(k["bas"]+k["sure"]-c["bas"])<=c["sure"]+0.01  # kaplama bu çekimde bitiyor mu
+            fc+=(f";[{base_in+j}:v]trim=start={t0:.3f},setpts=PTS-STARTPTS+{s:.3f}/TB,format=rgba"+(f",fade=t=out:st={e-fo:.3f}:d={fo:.3f}:alpha=1" if kuyruk else "")+f"[k{j}];"
+                 f"[{last}][k{j}]overlay={x}:{y}:eof_action=pass:enable='between(t,{s},{e})'[v{j}]"); last=f"v{j}"; continue
+        g+=["-loop","1","-framerate",str(FPS),"-i",f"{SRC}/{k['png']}"]
         fc+=(f";[{base_in+j}:v]format=rgba,fade=t=in:st={s}:d={fi}:alpha=1,fade=t=out:st={e-fi}:d={fi}:alpha=1[k{j}];"
              f"[{last}][k{j}]overlay={x}:{y}:enable='between(t,{s},{e})'[v{j}]"); last=f"v{j}"
     if P.get("filigran"):
@@ -101,7 +110,7 @@ ff("-f","concat","-safe","0","-i",f"{IS}/liste.txt","-c","copy",f"{IS}/goruntu.m
 # 4) ses: anlatım parçaları + müzik (anlatım altında kısılır)
 T=P["sure"]; ins=[]; fl=[]
 for j,s in enumerate(P["ses"]):
-    ins+=["-i",f"{SRC}/{s['dosya']}"]; d=int(s["bas"]*1000); fl.append(f"[{j}:a]aresample=48000,aformat=channel_layouts=stereo,adelay={d}|{d}[a{j}]")
+    ins+=["-i",f"{SRC}/{s['dosya']}"]; d=int(s["bas"]*1000); hz=s.get("hiz",1.0); at=f"atempo={hz}," if hz!=1.0 else ""; fl.append(f"[{j}:a]{at}aresample=48000,aformat=channel_layouts=stereo,adelay={d}|{d}[a{j}]")
 nj=len(P["ses"]); ins+=["-i",f"{SRC}/{P['muzik']}"]
 fc=";".join(fl)+f";{''.join(f'[a{j}]' for j in range(nj))}amix=inputs={nj}:normalize=0,apad=whole_dur={T}[nar];[nar]asplit[n1][n2];"
 fc+=f"[{nj}:a]aresample=48000,aloop=loop=-1:size=2e9,atrim=0:{T},volume={P.get('muzik_db',-6)}dB,afade=t=out:st={T-3}:d=3[m];"

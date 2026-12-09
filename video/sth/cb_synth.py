@@ -171,20 +171,18 @@ def synth_clean_sentence(model, whisper, sr_cb: int, sent: str, ref_wav: Path, b
         extra_words = max(0, len(w_words) - len(exp_words))
         score = sim - 0.12 * max(0, extra_words - 1)
 
-        # Cleanly trim start/end using Whisper word boundaries (eliminates trailing sighs/clicks!)
+        # Cleanly trim start/end using Whisper word boundaries (generous +0.24s tail so final syllable is NEVER clipped!)
         trimmed = arr
         if w_words:
-            # Find last word that matches expected text
             end_t = w_words[-1]["end"]
-            if extra_words > 0 and len(w_words) >= len(exp_words):
-                end_t = w_words[len(exp_words) - 1]["end"]
-            start_t = max(0.0, w_words[0]["start"] - 0.04)
+            if extra_words >= 3 and len(w_words) >= len(exp_words):
+                end_t = w_words[len(exp_words)]["end"]
+            start_t = max(0.0, w_words[0]["start"] - 0.05)
             i0 = max(0, int(start_t * sr_cb))
-            i1 = min(len(arr), int((end_t + 0.10) * sr_cb))
+            i1 = min(len(arr), int((end_t + 0.24) * sr_cb))
             if i1 - i0 > int(0.25 * sr_cb):
                 trimmed = arr[i0:i1].copy()
-                # Smooth 20ms fade-out so zero click at cut boundary
-                fade = min(int(0.025 * sr_cb), len(trimmed) // 4)
+                fade = min(int(0.030 * sr_cb), len(trimmed) // 4)
                 if fade > 0:
                     trimmed[-fade:] *= np.linspace(1.0, 0.0, fade, dtype=np.float32)
 

@@ -3,7 +3,7 @@
 # Betik: /opt/aesun/bakim/disk_bakim.sh · zamanlayıcı: aesun-disk-bakim.timer (her gece 04:45, yedekten sonra).
 set -u
 B=/opt/aesun/bakim; mkdir -p $B
-install -m 700 sunucu/bakim/disk_bakim.sh $B/disk_bakim.sh
+install -m 700 sunucu/bakim/disk_bakim.sh sunucu/bakim/medya_arsiv.py sunucu/bakim/medya_geri.sh $B/
 # depodaki betik/iş akışı metni: sunucuda olmayan ama ileride çalıştırılacak imaj adları da korunur
 find sunucu .github 2>/dev/null -type f -size -2M \( -name '*.sh' -o -name '*.py' -o -name '*.yml' -o -name 'Dockerfile*' -o -name '*.yaml' \) -print0 | xargs -0 cat > $B/repo_kaynak.txt 2>/dev/null
 cat > /etc/systemd/system/aesun-disk-bakim.service <<S

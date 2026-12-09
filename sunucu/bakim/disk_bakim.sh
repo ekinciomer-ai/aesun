@@ -54,6 +54,8 @@ journalctl --vacuum-size=300M >/dev/null 2>&1
 apt-get clean >/dev/null 2>&1
 rm -rf /root/.cache/pip /root/.npm/_cacache 2>/dev/null
 find /tmp -xdev -type f -mtime +2 -not -name '*.lock' -not -path '/tmp/aesun_paket_*' -delete 2>/dev/null
+# Yayınlandığı platform kaydında görülen, 3 günden eski videolar Drive'a doğrulamalı taşınır (Ömer onayı 9 Ara)
+[ -x $B/medya_arsiv.py ] && [ -f /opt/aesun/drive/rclone.conf ] && timeout 10800 python3 -I $B/medya_arsiv.py tasi >> $L 2>&1
 SONRA=$(bos)
 echo "sonra boş ${SONRA} GB · silinen imaj $sil · tutulan yerel $tut_yerel · tutulan başvurulu $tut_ref" >> $L
 UY=""; [ "$SONRA" -lt 15 ] && UY="UYARI: temizlikten sonra bile boş alan 15 GB altında"

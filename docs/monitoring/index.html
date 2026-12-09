@@ -746,7 +746,7 @@ function sistemBekciNot(sb) {
   const renk = dk > 40 ? '#F5B83D' : n ? '#F04438' : '#2BD27A';
   el.innerHTML = '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:' + renk + ';margin-right:6px"></span>Sistem bekçisi: '
     + (dk > 40 ? dk + ' dk önce' : n ? n + ' sorun' : 'işler zamanında') + (sb.bilgi && sb.bilgi.isler ? '<br><span style="opacity:.8">' + Object.entries(sb.bilgi.isler).map(([a, v]) => esc(a.split(' ')[0]) + ' ' + (v == null ? '—' : v + ' dk')).join(' · ') + '</span>' : '');
-  el.title = n ? Object.values(sb.sorunlar).join('\n') : 'ns1 sunucusu, merkez API ve bildirim/arşiv/analiz işleri saha Pi\'sinden 10 dk\'da bir denetleniyor';
+  el.title = n ? Object.values(sb.sorunlar).join('\n') : 'Merkez sunucu, merkez API ve bildirim/arşiv/analiz işleri saha Pi\'sinden 10 dk\'da bir denetleniyor';
 }
 function cizGenel() {
   const { son, osos, mad } = D;
@@ -3877,7 +3877,7 @@ async function cizBildirim(zorla) {
   h += '<details class="panel" style="gap:8px"' + (BILD_EKLE_ACIK ? ' open' : '') + ' ontoggle="BILD_EKLE_ACIK=this.open"><summary style="cursor:pointer;font-weight:700;font-size:16px">Yeni numara eklemek <span class="k" style="font-weight:400;font-size:13px">(Adım adım kurulum rehberi)</span></summary><div style="display:flex;flex-direction:column;gap:8px;margin-top:10px"><ol style="margin:0;padding-left:20px;line-height:1.8">'
     + '<li>Yukarıda <b>+ Kişi ekle</b>, adını ve numaranın son 4 hanesini yazın, konularını işaretleyin, <b>Test</b>\'i işaretleyip <b>Kaydet</b>.</li>'
     + '<li>Numarayı GitHub\'a gizli değişken olarak ekleyin: <a href="https://github.com/ekinciomer-ai/epias-ptf/settings/secrets/actions/new" target="_blank" rel="noopener">epias-ptf → Settings → Secrets → Actions → New secret</a>. Ad: <code>BILDIRIM_K5</code> (tablodaki yeni kişinin anahtarı; K1–K8), değer: <code>+905xxxxxxxxx</code>.</li>'
-    + '<li>Bildirimler sunucuda (ns1) çalıştığı için numarayı sunucuya aktarın: <a href="https://github.com/ekinciomer-ai/epias-ptf/actions/workflows/sunucuya_sir.yml" target="_blank" rel="noopener">epias-ptf → Actions → Sırları ns1\'e aktar (işler)</a> → <b>Run workflow</b>, <b>etkin = 1</b> yazın (0 bırakılırsa sunucudaki işler durur).</li>'
+    + '<li>Bildirimler merkez sunucuda çalıştığı için numarayı sunucuya aktarın: <a href="https://github.com/ekinciomer-ai/epias-ptf/actions/workflows/sunucuya_sir.yml" target="_blank" rel="noopener">epias-ptf → Actions → Sırları merkez sunucuya aktar (işler)</a> → <b>Run workflow</b>, <b>etkin = 1</b> yazın (0 bırakılırsa sunucudaki işler durur).</li>'
     + '<li>Yeni kişi WhatsApp\'tan <b>+1 743 433 6868</b> (AEMonitoring) numarasına herhangi bir mesaj göndermeli (ör. “merhaba”). WhatsApp kuralı: kişi son 24 saatte bu numaraya yazmadıysa mesaj teslim edilmez (“24 saat penceresi dışında”). Onaylı mesaj şablonu tanımlanana kadar uyarı almak isteyen kişi numaraya günde bir kez yazmalı. Teslim olmazsa "Son mesaj" sütununda nedeni yazar.</li></ol>'
     + '<div class="k">Kaydetmek için GitHub anahtarı: github.com → Settings → Developer settings → Fine-grained tokens → yalnız <b>epias-ptf</b> deposu, <b>Contents: Read and write</b>. Anahtar yalnız bu tarayıcıda saklanır.</div></div></details>';
   const son = kay.slice(-40).reverse();
@@ -3947,7 +3947,7 @@ function kmpSema(K) {
   g += t(34, 30 + osH + 16, 'endüktif / kapasitif (ay başından)', ' font-size="10" fill="#6A707A"');
   g += kutu(20, 260, 210, 74, '#1E2125') + t(34, 282, 'İnverter ölçümü', ' font-weight="700"') + t(34, 300, 'FusionSolar · Sungrow', ' font-size="11" fill="#5A606A"') + t(34, 318, 'anlık Q (kVAr), cosφ', ' font-size="11" fill="#5A606A"');
   // veri: ns1
-  g += kutu(262, 140, 128, 70, '#1E2125', '#F7F8F9') + t(326, 168, 'ns1 veri deposu', ' font-weight="700" text-anchor="middle"') + t(326, 188, 'api.aksarayenerji.net', ' font-size="10" fill="#6A707A" text-anchor="middle"');
+  g += kutu(262, 140, 128, 70, '#1E2125', '#F7F8F9') + t(326, 168, 'Merkez sunucu', ' font-weight="700" text-anchor="middle"') + t(326, 188, 'api.aksarayenerji.net', ' font-size="10" fill="#6A707A" text-anchor="middle"');
   g += ok('M230 120 C 248 120, 246 160, 260 165') + ok('M230 297 C 248 297, 246 200, 260 192');
   // Pi döngüsü
   g += kutu(420, 30, 380, 330, '#1E2125', '#FBFCFD');
@@ -4918,7 +4918,7 @@ function sefOfis() {
     { k: 'hata', ad: 'Hata bekçisi', alt: 'son 24 saatte hata', sorun: kotuG('hata') ? 'denetçi: ' + (gr.hata.toplam - gr.hata.ok) + ' hata kaydı' : null, deger: gr.hata ? gr.hata.ok + '/' + gr.hata.toplam + ' temiz' : '—' },
     { k: 'cihaz', ad: 'Cihaz bekçisi (Pi)', alt: 'takılan cihazı kurtarır', sorun: kopuk ? kopuk + ' cihaz yanıtsız' : null, deger: dev.length ? dev.filter(x => x.online || x.sleeping).length + ' cihaz izleniyor' : '—' },
     { k: 'pi', ad: 'Sistem bekçisi (Pi)', alt: 'sahadan dışarıya bakar', sorun: sbYas > 40 ? 'Pi ' + sbYas + ' dk sessiz' : null, deger: sbYas < 9999 ? anah.length + ' bulgu · ' + sbYas + ' dk önce' : '—' },
-    { k: 'ns1', ad: 'Sunucu bekçisi (ns1)', alt: 'API, zamanlayıcı, tarama', sorun: ilk(a => /^(ns1|api)/.test(a)) || (ns1.durum === 'sorun' && (ns1.onarim_24s || 0) >= 3 ? 'sık onarım' : null), deger: 'onarım 24 sa: ' + (ns1.onarim_24s ?? '—') }];
+    { k: 'ns1', ad: 'Merkez sunucu bekçisi', alt: 'API, zamanlayıcı, tarama', sorun: ilk(a => /^(ns1|api)/.test(a)) || (ns1.durum === 'sorun' && (ns1.onarim_24s || 0) >= 3 ? 'sık onarım' : null), deger: 'onarım 24 sa: ' + (ns1.onarim_24s ?? '—') }];
   const W = 1120, H = 572;
   const T = (x, y, m, o) => '<text x="' + x + '" y="' + y + '"' + (o || '') + '>' + m + '</text>';
   const viz = (k, x, y, w, h, kotu) => {   // monitör içi canlı gösterim (x,y monitörün sol üstü)
@@ -5077,7 +5077,7 @@ function denetimKarti(d) {
   return '<section class="panel" id="sistemSagligi" style="gap:12px"><div class="bas"><h2>Sistem sağlığı (Tüm Portal İşleri)</h2><span style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap"><a class="btn" href="../denetci/" style="font-size:12.5px;padding:4px 10px;background:#F3E8FF;color:#6D28D9;border-color:#DDD6FE;text-decoration:none">🛡️ Sistem Denetçisi (Şematik İzleme) →</a><span class="k">Portal AI Bekçi · ' + (bayat ? '<b style="color:#B42318">' + yas + ' dk önce (bekçi gecikti)</b>' : yas + ' dk önce') + ' · ' + ok + '/' + top + ' yolunda</span></span></div>'
     + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;align-items:start">' + gr + '</div>'
     + ai
-    + '<div class="k">30 dk\'da bir ücretsiz denetim: tüm portal modülleri (Portal, Monitoring, Müşteri Monitoring, Saha, Fatura/GesFin, AeCAD, Gündem, Kapasite), ns1 ve Saha Pi işleri, veri kaynakları, hız, sürüm ve GitHub hataları.</div></section>';
+    + '<div class="k">30 dk\'da bir ücretsiz denetim: tüm portal modülleri (Portal, Monitoring, Müşteri Monitoring, Saha, Fatura/GesFin, AeCAD, Gündem, Kapasite), merkez sunucu ve Saha Pi işleri, veri kaynakları, hız, sürüm ve GitHub hataları.</div></section>';
 }
 async function yukle(taze) {
   try {

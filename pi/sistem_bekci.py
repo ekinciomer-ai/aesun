@@ -1,6 +1,6 @@
 """AEMonitoring · Sistem bekçisi (dış gözlemci, saha Pi'sinde; cihaz_detay.py içinden 10 dk'da bir).
 
-ns1 kendi bekçisiyle (sunucu/aesun/bekci.sh) kapsayıcıları onarır; bu modül sunucudan BAĞIMSIZ olarak dışarıdan bakar:
+Merkez sunucu (eski adı ns1; 28.10.2026'dan beri 159.198.76.80) kendi bekçisiyle (sunucu/aesun/bekci.sh) kapsayıcıları onarır; bu modül sunucudan BAĞIMSIZ olarak dışarıdan bakar:
   - merkez API ve ns1 bekçisi yanıt veriyor mu, ns1 bekçisi sorun bildiriyor mu, son 24 saatte kaç onarım yaptı
   - işler zamanında çalışıyor mu (epias-ptf n8n/is_hatalari.json — ns1 tamamen çökse de GitHub'dan okunur)
       Bildirimler 15 dk (sınır 45 dk) · Veri arşivi 1 sa (150 dk) · Durum analizi 1 sa (150 dk)
@@ -103,16 +103,16 @@ def calis(simdi=None):
         if s.get("durum") != "ok":
             sorun["api"] = f"Merkez API sorunlu: eşitleme {s.get('esitleme_sn_once')} sn önce ({str(s.get('hata') or '')[:60]})"
     except Exception as e:
-        sorun["api"] = f"Merkez sunucuya (ns1) ulaşılamıyor: {str(e)[:60]}"
+        sorun["api"] = f"Merkez sunucuya ulaşılamıyor: {str(e)[:60]}"
     try:
         b = _get("bekci")
         bilgi["ns1_bekci"] = {k: b.get(k) for k in ("t", "durum", "onarim_24s", "son_onarim")}
         if (b.get("yas_sn") or 0) > 900:
-            sorun["ns1_bekci"] = f"ns1 bekçisi {round(b['yas_sn'] / 60)} dk'dır çalışmıyor"
+            sorun["ns1_bekci"] = f"Merkez sunucu bekçisi {round(b['yas_sn'] / 60)} dk'dır çalışmıyor"
         elif b.get("durum") == "sorun":
             m = "; ".join(x for x in ((b.get("api") or {}).get("sorun"), (b.get("isler") or {}).get("sorun")) if x)
             if m:
-                sorun["ns1_sorun"] = f"ns1 bekçisi sorun görüyor: {m[:120]}"
+                sorun["ns1_sorun"] = f"Merkez sunucu bekçisi sorun görüyor: {m[:120]}"
             if (b.get("veri") or {}).get("sorun"):
                 sorun["veri"] = f"Eksik veri: {b['veri']['sorun'][:160]}"
             for g in [g for g in ((b.get("tarama") or {}).get("geciken") or []) if not _kapandi(g.get("dosya", ""), simdi)][:5]:
@@ -121,10 +121,10 @@ def calis(simdi=None):
             for u in ((b.get("uclar") or {}).get("kalan") or [])[:5]:          # duman testi: yanıt vermeyen uç
                 sorun["uc:" + u["ad"]] = f"{u['ad']} çalışmıyor — {u['neden']}"
         if (b.get("onarim_24s") or 0) >= 3 and _onarim_taze(b):   # eski (2 sa'ten önce bitmiş) onarımlar sorun sayılmaz
-            sorun["ns1_onarim"] = f"ns1 son 24 saatte {b['onarim_24s']} kez kendini onardı — kalıcı bir arıza olabilir"
+            sorun["ns1_onarim"] = f"Merkez sunucu son 24 saatte {b['onarim_24s']} kez kendini onardı — kalıcı bir arıza olabilir"
     except Exception as e:
         if "api" not in sorun:
-            sorun["ns1_bekci"] = f"ns1 bekçi durumu okunamadı: {str(e)[:60]}"
+            sorun["ns1_bekci"] = f"Merkez sunucu bekçi durumu okunamadı: {str(e)[:60]}"
 
     # 2) işler (GitHub'daki kayıttan — ns1'den bağımsız)
     yedek_son = st.get("yedek", {})

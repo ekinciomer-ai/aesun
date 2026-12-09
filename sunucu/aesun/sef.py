@@ -95,7 +95,7 @@ def main():
             ok = int(kalan or 0) <= 2 and int(kalan_geri or 0) <= 5
             return (f"depo main dalına sıfırlandı (ileri:{ileri}->{kalan}, geri:{geri}->{kalan_geri})" if ok else f"sıfırlanamadı (ileri:{kalan}, geri:{kalan_geri})"), ok
         if yap("itme", ("yarıda kalmış rebase · " if rb else "") + f"sığ klon koptu (ileri:{ileri}, geri:{geri})", itme) is False:
-            acik.append({"sorun": "ns1 iş çıktıları GitHub'a gönderilemiyor", "neden": "itme denemesi başarısız"})
+            acik.append({"sorun": "Merkez sunucu iş çıktıları GitHub'a gönderilemiyor", "neden": "itme denemesi başarısız"})
 
     # ---- 2) zamanlayıcı canlı mı?
     dj = {}
@@ -113,14 +113,14 @@ def main():
     # ---- 2b) işler kapalı mı? (ETKIN=0 — ör. sır paketi etkin=0 ile yenilendi). Bakım işareti (/opt/aesun/BAKIM) yoksa şef açar.
     if dj and dj.get("etkin") is False:
         if os.path.exists(D + "/BAKIM"):
-            acik.append({"sorun": "ns1 işleri kapalı (bakım modu)", "neden": "/opt/aesun/BAKIM var — bilinçli kapatma"})
+            acik.append({"sorun": "Merkez sunucu işleri kapalı (bakım modu)", "neden": "/opt/aesun/BAKIM var — bilinçli kapatma"})
         else:
             def ac():
                 k, o, e = dx("python", "sef_github.py", "ac", t=240)
                 try: a = json.loads(o.strip().splitlines()[-1]).get("ac") or {}
                 except Exception: a = {}
                 return ("sır paketi etkin=1 ile yeniden üretildi; işler 2–3 dk içinde başlar" if a.get("ok") else f"açılamadı ({a.get('kod') or (e or o)[-100:]})"), bool(a.get("ok"))
-            if yap("etkin", "ns1 işleri kapalı (ETKIN=0) — hiçbir iş çalışmıyor", ac) is None and not any(e["eylem"] == "etkin" for e in eylemler):
+            if yap("etkin", "Merkez sunucu işleri kapalı (ETKIN=0) — hiçbir iş çalışmıyor", ac) is None and not any(e["eylem"] == "etkin" for e in eylemler):
                 pass
     # ---- 3) işler GitHub'da görünüyor mu? (dışarıdan gerçek)
     k, o, _ = git("show", "origin/main:n8n/is_hatalari.json")
@@ -181,7 +181,7 @@ def main():
                              "eylem": "gh_kapat", "sonuc": f"{len(g['kapanan'])} hata sonraki başarılı çalışmayla kapatıldı", "ok": True}) if any(x["id"] not in {y["id"] for y in (st.get("github") or {}).get("kapanan") or []} for x in g["kapanan"]) else None
     gozlem["github"] = {k2: len(v) if isinstance(v, list) else v for k2, v in gh.items() if not k2.startswith("_")}
     if gh.get("anahtar", "").startswith("geçersiz"):
-        acik.append({"sorun": "ns1'deki GitHub anahtarı (PAT_TOKEN) geçersiz", "neden": "şef başarısız işleri yeniden çalıştıramaz; GitHub'da yeni anahtar oluşturup epias-ptf sırlarında PAT_TOKEN'ı güncelleyin, sonra 'Sunucuya sır' işini çalıştırın"})
+        acik.append({"sorun": "Merkez sunucudaki GitHub anahtarı (PAT_TOKEN) geçersiz", "neden": "şef başarısız işleri yeniden çalıştıramaz; GitHub'da yeni anahtar oluşturup epias-ptf sırlarında PAT_TOKEN'ı güncelleyin, sonra 'Sırları merkez sunucuya aktar' (etkin=1) ve aesun 'Sunucu işlemi' → gh_anahtar_yenile çalıştırın"})
     for x in gh.get("acik") or []:
         acik.append({"sorun": f"GitHub işi başarısız: {x.get('ad')} ({x.get('depo')})", "neden": x.get("neden", "") + " — elle bakılmalı"})
     st["github"] = gh
@@ -222,7 +222,7 @@ def main():
         if ns1:
             if yakin or not (geciken or ileri):
                 continue   # şef üzerinde çalışıyor ya da dışarıdan bakınca düzelmiş (Pi bekçisi bir sonraki turda temizler)
-            acik.append({"sorun": mesaj, "neden": "ns1 — " + ("işler kapalı (ETKIN=0)" if dj.get("etkin") is False else "şef müdahale etti, 40 dk'da düzelmedi")})
+            acik.append({"sorun": mesaj, "neden": "Merkez sunucu — " + ("işler kapalı (ETKIN=0)" if dj.get("etkin") is False else "şef müdahale etti, 40 dk'da düzelmedi")})
         else:
             acik.append({"sorun": mesaj, "neden": "Pi tarafı ya da dış servis — şefin çözüm yolu yok"})
     def _taze(v, dk=120):            # son onarım 2 saatten eskiyse sorun bitmiştir; 24 saatlik sayaç tek başına "açık" sayılmaz
@@ -232,7 +232,7 @@ def main():
         except Exception:
             return True
     if (bk.get("onarim_24s") or 0) >= 3 and _taze(bk.get("son_onarim")):
-        acik.append({"sorun": f"ns1 son 24 saatte {bk['onarim_24s']} kez kendini onardı", "neden": "kalıcı arıza olabilir"})
+        acik.append({"sorun": f"Merkez sunucu son 24 saatte {bk['onarim_24s']} kez kendini onardı", "neden": "kalıcı arıza olabilir"})
 
     gecmis = (st.get("gecmis") or []) + eylemler
     cikti = {"t": simdi.isoformat(timespec="seconds"), "durum": "mudahale" if eylemler else ("acik" if acik else "sakin"),

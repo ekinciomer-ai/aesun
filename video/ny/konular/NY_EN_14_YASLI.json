@@ -1,0 +1,158 @@
+{
+ "kanal": "NY",
+ "seri": "Türkiye'nin En'leri",
+ "dil": "tr",
+ "kod": "NY_EN_14_YASLI",
+ "baslik_bant": "65 YAŞ ÜSTÜ ORANI EN YÜKSEK 4 İL",
+ "tip": "dag",
+ "birim": "",
+ "birim_on": "%",
+ "ondalik": 1,
+ "abartma": 11,
+ "tema": "illustre",
+ "ogeler": [
+  {
+   "id": "artvin",
+   "ad": "ARTVİN",
+   "ll": [
+    41.82,
+    41.18
+   ],
+   "sabit": 1,
+   "deger": 19.2,
+   "sira": 4,
+   "renk": "#2fe0b0",
+   "alt": "Gürcistan sınırında",
+   "etiket": []
+  },
+  {
+   "id": "giresun",
+   "ad": "GİRESUN",
+   "ll": [
+    38.39,
+    40.91
+   ],
+   "sabit": 1,
+   "deger": 20.0,
+   "sira": 3,
+   "renk": "#4aa8ff",
+   "alt": "Fındığın başkenti",
+   "etiket": []
+  },
+  {
+   "id": "kastamonu",
+   "ad": "KASTAMONU",
+   "ll": [
+    33.78,
+    41.38
+   ],
+   "sabit": 1,
+   "deger": 21.1,
+   "sira": 2,
+   "renk": "#ffd23f",
+   "alt": "Sinop'un komşusu",
+   "etiket": []
+  },
+  {
+   "id": "sinop",
+   "ad": "SİNOP",
+   "ll": [
+    35.15,
+    42.03
+   ],
+   "sabit": 1,
+   "deger": 21.7,
+   "sira": 1,
+   "renk": "#ff3b2f",
+   "alt": "Türkiye ortalamasının 2 katına yakın",
+   "etiket": []
+  }
+ ],
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "5'TE 1",
+   "ust": "BİR İLİMİZDE NEREDEYSE",
+   "alt": "65 YAŞIN ÜSTÜNDE",
+   "alt_kelime": "altmış"
+  },
+  {
+   "id": "s02",
+   "sahne": "soru",
+   "buyuk": "?"
+  },
+  {
+   "id": "s03",
+   "sahne": "sira",
+   "oge": "artvin"
+  },
+  {
+   "id": "s04",
+   "sahne": "sira",
+   "oge": "giresun"
+  },
+  {
+   "id": "s05",
+   "sahne": "sira",
+   "oge": "kastamonu"
+  },
+  {
+   "id": "s06",
+   "sahne": "bir_giris",
+   "oge": "sinop"
+  },
+  {
+   "id": "s07",
+   "sahne": "sira",
+   "oge": "sinop"
+  },
+  {
+   "id": "s08",
+   "sahne": "ek",
+   "oge": "sinop",
+   "cipler": [
+    "TÜRKİYE: %11,1",
+    "ŞIRNAK: %3,8"
+   ],
+   "cip_kelime": [
+    "ortalaması",
+    "Şırnak"
+   ]
+  },
+  {
+   "id": "s09",
+   "sahne": "kapanis",
+   "cta": "SENİN İLİNDE ORAN KAÇ?"
+  }
+ ],
+ "kaynaklar": [
+  "Habertürk (12.03.2026) – TÜİK İstatistiklerle Yaşlılar 2025: 'Yaşlı nüfus oranının en yüksek olduğu il, 2025'te, yüzde 21,7 ile Sinop'; ardından Kastamonu 21,1 ve Giresun 20; en düşük Şırnak 3,8 https://www.haberturk.com/tuik-acikladi-iste-turkiye-nin-en-genc-ve-en-yasli-illeri-listesi-3869131-ekonomi",
+  "Milli Gazete (2026) – TÜİK 2025: Sinop 21,7; Kastamonu 21,1; Giresun 20,0; Artvin 19,2; Çankırı ve Balıkesir 18,2; en düşük Şırnak 3,8; Türkiye 65+ oranı %11,1 https://www.milligazete.com.tr/turkiye-hizla-yaslaniyor-2025-nufus-verileri-aciklandi-iste-en-yasli-ve-en-genc-illerimiz",
+  "Ekonomi Gazetesi (09.02.2026) – TÜİK ADNKS 2025: 65 yaş ve üstü nüfusun oranı %11,1 https://www.ekonomigazetesi.com/ekonomi/turkiyenin-nufusu-86-milyon-92-bin-168-72084",
+  "Hesap: 21,7/3,8 ≈ 5,7; 21,7/11,1 ≈ 2",
+  "Not: 5. sırada Çankırı ve Balıkesir eşit (18,2) olduğu için liste 4'le sınırlandı. Ortanca yaş (Sinop 44) tek kaynakta bulunduğu için kullanılmadı.",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Bu ilde neredeyse her 5 kişiden 1'i 65 yaşın üstünde! Hangi il?",
+  "aciklama": "Türkiye'de 65 yaş ve üstü nüfusun oranı yüzde 11,1 (TÜİK, 2025). Peki yaşlı nüfus oranı en yüksek 4 il hangileri? İpucu: dördü de aynı bölgede.\n\n💬 Senin ilinde bu oran kaç? Yorumlara yaz.",
+  "etiketler": [
+   "yaşlı nüfus",
+   "türkiye nüfusu",
+   "tüik",
+   "sinop",
+   "kastamonu",
+   "giresun",
+   "artvin",
+   "karadeniz",
+   "türkiyenin en'leri",
+   "shorts"
+  ],
+  "tiktok_metin": "Bu ilde neredeyse her 5 kişiden 1'i 65 yaşın üstünde 👀 Hangi il? #türkiye #coğrafya #bilgi",
+  "amac": "Türkiye'nin En'leri sıralama serisi (yaşlı nüfus oranı); merak kancası + yorum etkileşimi",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "kanal": "NY",
+ "seri": "Bilgi Şıklı Soru",
+ "dil": "tr",
+ "kod": "NY_SQ_15_MUZE",
+ "baslik_bant": "BU MÜZE HANGİ İLDE?",
+ "tip": "quiz",
+ "abartma": 11,
+ "tema": "illustre",
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "PORTRE",
+   "ust": "BİR MÜZENİN YILDIZI BİR",
+   "alt": "HANGİ İLDE? CEVAP SONDA",
+   "alt_kelime": "yıldızı"
+  },
+  {
+   "id": "s02",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "MEVLÂNA MÜZESİ HANGİ İLDE?",
+   "siklar": [
+    "Karaman",
+    "Konya",
+    "Aksaray",
+    "Kayseri"
+   ],
+   "dogru": 1,
+   "bekle": 3,
+   "il": "Konya"
+  },
+  {
+   "id": "s03",
+   "sahne": "q_cevap",
+   "il": "Konya"
+  },
+  {
+   "id": "s04",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "TROYA MÜZESİ HANGİ İLDE?",
+   "siklar": [
+    "Çanakkale",
+    "Balıkesir",
+    "İzmir",
+    "Edirne"
+   ],
+   "dogru": 0,
+   "bekle": 3,
+   "il": "Çanakkale"
+  },
+  {
+   "id": "s05",
+   "sahne": "q_cevap",
+   "il": "Çanakkale"
+  },
+  {
+   "id": "s06",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "ZEUGMA MOZAİK MÜZESİ HANGİ İLDE?",
+   "siklar": [
+    "Şanlıurfa",
+    "Adıyaman",
+    "Hatay",
+    "Gaziantep"
+   ],
+   "dogru": 3,
+   "bekle": 3,
+   "il": "Gaziantep"
+  },
+  {
+   "id": "s07",
+   "sahne": "q_cevap",
+   "il": "Gaziantep"
+  },
+  {
+   "id": "s08",
+   "sahne": "kapanis",
+   "cta": "KAÇ DOĞRU YAPTIN?",
+   "cta_alt": "PUANINI YORUMA YAZ ↓"
+  }
+ ],
+ "kaynaklar": [
+  "Gazete Vatan (11.12.2025) – Mevlâna Müzesi, Konya; Yeşil Kubbe 1274 yılında Tebrizli Bedrettin tarafından yapıldı https://www.gazetevatan.com/sehirler/konya/maneviyatin-ve-tarihin-bulustugu-yer-mevlana-muzesi-2333146",
+  "TDV İslâm Ansiklopedisi – Mevlânâ Külliyesi: türbe 673 (1274), mimar Bedreddîn-i Tebrîzî https://islamansiklopedisi.org.tr/mevlana-kulliyesi",
+  "NTV/AA (10.10.2018) – Çanakkale'deki Troya Müzesi ziyarete açıldı https://www.ntv.com.tr/sanat/troya-muzesi-ziyarete-acildi,Y3OCeicQUkiz5eGdQ3X-PA",
+  "DHA (07.05.2021) – Troya Müzesi '2020 Avrupa Yılın Müzesi Özel Ödülü'nü aldı (European Museum Forum) https://www.dha.com.tr/kultur-sanat/troya-destani-avrupa-yilin-muzesi-ozel-odulunu-getirdi-1825645",
+  "NTV/AA (16.07.2018) – Gaziantep Zeugma Mozaik Müzesi'nde 'Çingene kızı' mozaiği en ilgi çeken eserler arasında https://www.ntv.com.tr/sanat/zeugma-mozaik-muzesine-ziyaret-yuzde-70-artti,Wu5Togc7NECYwYCL5hus7g",
+  "Hürriyet (2026) – 'Buranın başyapıtı Çingene Kızı Mozaiği'dir' (Gaziantep Zeugma Müzesi) https://www.hurriyet.com.tr/gundem/zeugmanin-sirlari-cingene-kizi-kacakcilardan-nasil-kacti-43175988",
+  "CNN Türk – Zeugma kent kültürünün en bilinen simgesi 'Çingene Kızı' mozaiği https://cnnturk.com/kultur-sanat/diger/dunya-kultur-tarihinin-en-zengin-miraslarindan-biri-zeugma-mozaik-muzesi",
+  "Not: Mevlâna Müzesi'nin açılış yılı (1926/1927), Troya Müzesi açılış tarihi (Ekim 2018 / 18 Mart 2019), Zeugma müzesi alanı (1.700/30.000 m²) ve 'dünyanın en büyük mozaik müzesi' iddiası kaynaklarda çelişkili, kullanılmadı.",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Bu müzenin yıldızı bir kız portresi! Hangi ilde biliyor musun?",
+  "aciklama": "3 müze, 3 soru: Yeşil Kubbesiyle Mevlâna Müzesi, Avrupa'dan özel ödül alan Troya Müzesi ve başyapıtı Çingene Kızı mozaiği olan Zeugma Mozaik Müzesi. Hangileri hangi ilde? Cevaplar videoda.\n\n💬 Kaç doğru yaptın? Puanını yorumlara yaz.",
+  "etiketler": [
+   "bu müze hangi ilde",
+   "zeugma",
+   "çingene kızı",
+   "troya müzesi",
+   "mevlana müzesi",
+   "müze",
+   "tarih",
+   "quiz",
+   "shorts"
+  ],
+  "tiktok_metin": "Bu müzenin yıldızı bir kız portresi 🖼️ Hangi ilde biliyor musun? #müze #türkiye #quiz",
+  "amac": "Bilgi şıklı soru serisi; tahmin + yorum etkileşimi",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

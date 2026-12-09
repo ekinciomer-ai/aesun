@@ -50,6 +50,7 @@ kontrol şeridi `rapor/kontrol/<KOD>.jpg`, günlük rapor `rapor/<YYYY-AA-GG>.js
   `gol` (dolma animasyonu). Yeni tip eklenirse buraya yaz.
   `dag` tipi nokta olarak da kullanılır (köprü vb.): öğeye `"sabit": 1` verilirse `ll` en yüksek komşu noktaya kaydırılmaz.
 - `bilgi` sahnesinde `"yil": 1` → sayı yıl olarak noktasız ve sayaçsız yazılır (1875).
+- Konu kartında `"ondalik": 1` → sıralama kartı ve kapanış grafiğinde değerler ondalıklı (21,7); `"birim_on": "%"` → birim sayının önüne (%21,7), `birim` boş bırakılabilir.
 - `bilgi` sahnesinde `"ondalik": 1` → sayı ondalıklı yazılır (50,5 °C). Altyazıda "kırk altı virgül dört" → 46,4; "... yılı" önündeki yıl 2025 (noktasız).
 - Sahne türleri (`parcalar[].sahne`): `kanca` (merak sorusu, büyük sayı + damga), `soru` (?),
   `sira` (#N kart + sayaç), `bir_giris` (karartma + gerilim + 1 numaranın adı), `ek` (bilgi çipleri),

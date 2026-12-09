@@ -165,3 +165,10 @@ Her parti: 3 konu kartı + 3 TTS metni + 3 önizleme isteği tek commit. Ömer �
 - [x] NY_HF_15_SORU · Görsel hafıza "5 renk, 3 soru": Balıkesir, Ordu, Hakkari (+Sivas, Isparta) — mavi/yeşil/turuncu soruldu; bilgiler iki denize kıyı, fındık, Cilo vadi buzulu
 - Not: Dağ yükseklikleri (Erciyes 3.864/3.916/3.917 m), ıslama köfte tescil yılı (2005/2013) ve Ordu'nun fındık payı (%25–35) çelişkili, kullanılmadı. Yeni fotoğraflar: islama_kofte, cantik, tire_kofte (2. aday doğru; kullanılmadı), vakfikebir_ekmegi (kullanılmadı).
 - Not: Süreler 61/53/64 sn (Gemini Puck), sesler ilk denemede tam; havuza teslim, plan 31.01–02.02 13:00 (onay bekliyor). HF_15 hedefin biraz üstünde (88 kelime); hafıza videolarında ~80 kelime hedefle.
+
+## Parti 26 — Karışık formatlar (2026-12-09)
+- [~] NY_EN_14_YASLI · 65 yaş üstü oranı en yüksek 4 il (TÜİK 2025): Artvin %19,2, Giresun %20,0, Kastamonu %21,1, Sinop %21,7 (Türkiye %11,1, Şırnak %3,8) — kanca: "Bir ilimizde neredeyse her 5 kişiden 1'i 65 yaşın üstünde"
+- [~] NY_BL_14_LEZZET · UNESCO gastronomi şehirleri: Gaziantep 2015, Hatay 2017, Afyonkarahisar 2019 (Trabzon 4. olmayı hedefliyor) — kanca: "Sonuncusu şaşırtıyor"
+- [~] NY_SQ_15_MUZE · Bilgi şıklı soru "Bu müze hangi ilde?": Mevlâna (Konya, Yeşil Kubbe 1274), Troya (Çanakkale, Avrupa Yılın Müzesi Özel Ödülü), Zeugma Mozaik (Gaziantep, Çingene Kızı) — kanca: "Bir müzenin yıldızı bir portre"
+- Not: 5. sırada Çankırı/Balıkesir eşit (18,2), liste 4'le sınırlandı; ortanca yaş tek kaynakta olduğu için kullanılmadı. Kayseri (2021) yalnız ulusal aday listesi, sayılmadı. Mevlâna Müzesi açılış yılı (1926/1927), Troya Müzesi açılışı (Ekim 2018 / Mart 2019), Zeugma alanı (1.700/30.000 m²) ve "en büyük mozaik müzesi" çelişkili, kullanılmadı.
+- Not: Motora sıralama için `ondalik` ve `birim_on` eklendi (yüzdeli sıralamalar).

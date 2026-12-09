@@ -1,0 +1,43 @@
+{
+ "kod": "KZ8_HGS_PUCK",
+ "motor": "gemini",
+ "ses": "puck",
+ "model_tercih": "gemini-3.1-flash-tts-preview",
+ "parcalar": [
+  {
+   "ad": "P1",
+   "ses": "puck",
+   "tek_istek": true,
+   "ton": "gizem",
+   "metin": "Gişede durmadan nasıl ödeme yapıyoruz?"
+  },
+  {
+   "ad": "P2",
+   "ses": "puck",
+   "tek_istek": true,
+   "ton": "anlatici",
+   "metin": "Ön camdaki ince etiketin içinde bir anten ve küçük bir çip var. Pili yok. Buna pasif RFID denir. Sökülürse bozulur, başka araca takılamaz."
+  },
+  {
+   "ad": "P3",
+   "ses": "puck",
+   "tek_istek": true,
+   "ton": "anlatici",
+   "metin": "Gişedeki okuyucu radyo dalgası gönderir. Etiket, çalışmak için gereken enerjiyi bu dalgadan alır ve kimliğini geri yansıtır. Hepsi göz açıp kapayana kadar olur."
+  },
+  {
+   "ad": "P4",
+   "ses": "puck",
+   "tek_istek": true,
+   "ton": "anlatici",
+   "metin": "Kimlik sunucuya gider ve ücret hesabından düşer. Etiket okunmazsa plaka kamerası yedekte bekler."
+  },
+  {
+   "ad": "P5",
+   "ses": "puck",
+   "tek_istek": true,
+   "ton": "ciddi",
+   "metin": "Bakiye yetmezse süresi içinde öde. Yoksa dört kat ceza gelir. En çok hangi köprüden geçiyorsun? Yorumlara yaz."
+  }
+ ]
+}

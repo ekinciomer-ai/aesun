@@ -45,7 +45,7 @@ for i,c in enumerate(P["cekimler"]):
         src=f"{KOK}/klip/{c['klip']}.mp4"; L=sure(src); k0=min(c.get("k0",0),max(0,L-1)); hiz=1.0
         if L-k0<c["sure"]: hiz=max((L-k0)/c["sure"],1/1.6); k0=max(0,L-c["sure"]*hiz)
         cx=c.get("cx",0.5)
-        g=["-ss",str(k0),"-i",src]; v0=(f"[0:v]setpts=(PTS-STARTPTS)/{hiz},fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,"
+        g=["-ss",str(k0),"-i",src]; v0=(f"[0:v]setpts=(PTS-STARTPTS)/{hiz},fps={FPS},tpad=stop_mode=clone:stop_duration=30,scale={W}:{H}:force_original_aspect_ratio=increase,"
             f"crop={W}:{H}:'max(0,min(iw-{W},iw*{cx}-{W}/2))':'(ih-{H})/2',{zoomvf(z0,z1,n)},{RENK},setsar=1[b]")
         if c.get("bulanik"): v0=v0[:-3]+f",boxblur=18:2,eq=brightness=-0.22[b]"
     elif c["tur"]=="harita":
@@ -58,7 +58,7 @@ for i,c in enumerate(P["cekimler"]):
             g+=["-loop","1","-framerate",str(FPS),"-i",f"{SRC}/{c['etiket']}"]; a1=c.get("etiket_gir",1.5)
             fc+=f";[{k}:v]format=rgba,fade=t=in:st={a1}:d=0.8:alpha=1[e];[{last}][e]overlay=0:0[ze]"; last="ze"; k+=1
         pan=c.get("pan",[0.5,0.5])  # hedef merkez (oran)
-        fc+=(f";[{last}]scale={W*2}:-2,fps={FPS},zoompan=z='{z0}+({z1}-{z0})*on/{max(n-1,1)}':x='max(0,min(iw-iw/zoom,iw*{pan[0]}-iw/zoom/2))':y='max(0,min(ih-ih/zoom,ih*{pan[1]}-ih/zoom/2))':d=1:s={W}x{H}:fps={FPS},setsar=1[b]")
+        fc+=(f";[{last}]scale=w='max({2*W},{2*H}*iw/ih)':h=-2,fps={FPS},zoompan=z='{z0}+({z1}-{z0})*on/{max(n-1,1)}':x='max(0,min(iw-iw/zoom,iw*{pan[0]}-iw/zoom/2))':y='max(0,min(ih-ih/zoom,ih*{pan[1]}-ih/zoom/2))':d=1:s={W}x{H}:fps={FPS},setsar=1[b]")
         v0=fc
     elif c["tur"]=="duz":
         g=["-f","lavfi","-i",f"color=c={c.get('renk','0x0b1a12')}:s={W}x{H}:r={FPS}"]; v0="[0:v]setsar=1[b]"

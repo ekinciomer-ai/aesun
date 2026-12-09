@@ -23,7 +23,7 @@ yayinda = {k for k, v in idx.items() if v.get("durum") in ("yayinda", "arsiv", "
 KLASOR = {
   "/opt/aesun/havuz/video": lambda k: k in yayinda,
   "/opt/aesun/video_bekleyen": lambda k: k in yt,
-  "/opt/aesun/youtube/medya": lambda k: k in tt,
+  "/opt/aesun/youtube/medya": lambda k: k in tt or k in yt,  # YouTube'a yüklenmiş kopya; TikTok için gerekirse medya_geri.sh geri getirir
 }
 GB = lambda b: round(b / 1073741824, 1)
 toplam = 0; secim = {}

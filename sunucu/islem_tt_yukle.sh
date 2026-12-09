@@ -9,7 +9,7 @@ H=${TT_HESAP:-}; KOK=/opt/aesun/tiktok${H:+_$H}; KAP=tt-tarayici${H:+-$H}; IMAJ=
 mkdir -p "$KOK/adim" "$KOK/is"; rm -f "$KOK/is/"*
 docker ps --format '{{.Names}}' | grep -qx "$KAP" || { echo "NOT: HATA $KAP çalışmıyor"; echo "===TT==="; echo "[]"; echo "===SON==="; exit 1; }
 cp kuyruk/* "$KOK/is/" 2>/dev/null
-for j in "$KOK"/is/*.json; do [ -f "$j" ] || continue; k=$(basename "$j" .json); [ -f "$KOK/is/$k.mp4" ] || cp "/opt/aesun/youtube/medya/$k.mp4" "$KOK/is/$k.mp4" 2>/dev/null; done
+for j in "$KOK"/is/*.json; do [ -f "$j" ] || continue; k=$(basename "$j" .json); [ -f "/opt/aesun/youtube/medya/$k.mp4" ] || /opt/aesun/bakim/medya_geri.sh "$k" >/dev/null 2>&1; [ -f "$KOK/is/$k.mp4" ] || cp "/opt/aesun/youtube/medya/$k.mp4" "$KOK/is/$k.mp4" 2>/dev/null; done  # Drive arşivinden geri getirme (9 Ara)
 cat > "$KOK/yukle.py" <<'PY'
 import json, time, glob, os, re, sys
 from datetime import datetime

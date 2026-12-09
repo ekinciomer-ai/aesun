@@ -22,6 +22,14 @@ DERLEM=$B/derlem.txt
     -not -path '*/node_modules/*' -not -path '/opt/tampon/*/kod/*' -print0 2>/dev/null | xargs -0 cat 2>/dev/null
   crontab -l 2>/dev/null; } > $DERLEM
 
+# 14 günden uzun süredir duran, compose'a ait olmayan deneme kapsayıcıları (tampon denemeleri) kaldırılır; birimleri silinmez
+for c in $(docker ps -aq --filter status=exited --filter status=created); do
+  [ -n "$(docker inspect -f '{{index .Config.Labels "com.docker.compose.project"}}' $c 2>/dev/null)" ] && continue
+  bitis=$(docker inspect -f '{{.State.FinishedAt}}' $c | cut -c1-19); [ "${bitis:0:4}" = "0001" ] && bitis=$(docker inspect -f '{{.Created}}' $c | cut -c1-19)
+  yas=$(( ($(date +%s) - $(date -d "$bitis" +%s 2>/dev/null || date +%s)) / 86400 ))
+  [ $yas -lt 14 ] && continue
+  ad=$(docker inspect -f '{{.Name}} {{.Config.Image}}' $c); docker rm $c >/dev/null 2>&1 && echo "KAPSAYICI SİLİNDİ ($yas gün duruyordu): $ad" >> $L
+done
 KULLANILAN=$(docker ps -aq | xargs -r docker inspect -f '{{.Image}}' | sort -u)
 sil=0; tut_yerel=0; tut_ref=0
 for id in $(docker images -q --no-trunc | sort -u); do
@@ -44,6 +52,7 @@ docker builder prune -af >/dev/null 2>&1
 docker image prune -f >/dev/null 2>&1
 journalctl --vacuum-size=300M >/dev/null 2>&1
 apt-get clean >/dev/null 2>&1
+rm -rf /root/.cache/pip /root/.npm/_cacache 2>/dev/null
 find /tmp -xdev -type f -mtime +2 -not -name '*.lock' -not -path '/tmp/aesun_paket_*' -delete 2>/dev/null
 SONRA=$(bos)
 echo "sonra boş ${SONRA} GB · silinen imaj $sil · tutulan yerel $tut_yerel · tutulan başvurulu $tut_ref" >> $L

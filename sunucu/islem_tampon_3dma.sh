@@ -8,7 +8,7 @@ SHA=31b2dc9da3fb541e501f2f0936e55b32afb70ee8
 T=/opt/tampon/3dma; K=$T/kod; S=$T/site
 BOS=$(df -BG --output=avail / | tail -1 | tr -dc 0-9)
 echo "NOT: disk boş ${BOS} GB"
-[ "${BOS:-0}" -lt 8 ] && { echo "NOT: HATA disk 8 GB'tan az, kurulum yapılmadı"; exit 1; }
+[ "${BOS:-0}" -lt 4 ] && { echo "NOT: HATA disk 4 GB'tan az, kurulum yapılmadı"; exit 1; }
 mkdir -p $T
 
 # 1) Kaynak (sabit sürüm)

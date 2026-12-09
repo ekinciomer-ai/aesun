@@ -35,7 +35,9 @@ jobs:
           if [ "$KILIT" = /var/lock/aesun_sistem.lock ]; then
             tar --exclude='*.mp4' --exclude='*.mp3' --exclude='*.wav' --exclude='*.mov' --exclude='*.webm' --exclude='*.m4a' --exclude='*.png' --exclude='*.jpg' -czf /tmp/paket.tgz sunucu izleme
           else
-            tar --exclude='sunucu/yt_kuyruk/*.mp4' --exclude='sunucu/tts_kuyruk/cikti/*.mp3' --exclude='sunucu/ses_kuyruk/cikti/*.mp3' -czf /tmp/paket.tgz sunucu izleme
+            # Havuz medyası (~3 GB) yalnız betiği "havuz"u anan işlere gider (9 Ara: disk doluyken her iş 3,3 GB /tmp açıyordu).
+            EKH=""; grep -q 'havuz' "sunucu/islem_${ISLEM}.sh" || EKH="--exclude=sunucu/havuz"
+            tar $EKH --exclude='sunucu/yt_kuyruk/*.mp4' --exclude='sunucu/tts_kuyruk/cikti/*.mp3' --exclude='sunucu/ses_kuyruk/cikti/*.mp3' -czf /tmp/paket.tgz sunucu izleme
           fi
           # değişiklik yapan her işlemden önce anlık yedek (salt okunur işlemler hariç); yedek alınamazsa işlem durur
           case "$ISLEM" in *_bak|*bak|durum*|envanter|*tani*|kapasite*|*_tur|veri_tani|yedek_kur|yedek_*) ON="";;

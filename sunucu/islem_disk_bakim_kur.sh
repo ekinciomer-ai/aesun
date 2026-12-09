@@ -28,6 +28,9 @@ systemctl daemon-reload && systemctl enable --now aesun-disk-bakim.timer >/dev/n
 echo "NOT: zamanlayıcı: $(systemctl is-active aesun-disk-bakim.timer) · sonraki $(systemctl show aesun-disk-bakim.timer -p NextElapseUSecRealtime --value)"
 # şimdi bir kez (bu işlem zaten kilidin içinde çalıştığından kilitsiz)
 echo "NOT: $($B/disk_bakim.sh)"
+# tek seferlik: 4 haftadır duran slidev denemesinin playwright imajı (3,4 GB, yeniden indirilebilir; gerekirse slidev betiği kendisi indirir)
+if [ -z "$(docker ps -aq --filter ancestor=mcr.microsoft.com/playwright:v1.58.2-noble)" ]; then docker rmi mcr.microsoft.com/playwright:v1.58.2-noble >/dev/null 2>&1 && echo "NOT: slidev playwright imajı silindi (3,4 GB)"; fi
+echo "NOT: son boş alan $(df -h / | tail -1 | awk '{print $4}')"
 L=$(python3 -c "import json;print(json.load(open('$B/durum.json'))['kayit'])")
 echo "NOT: en büyük silinenler: $(grep '^SİLİNDİ' $L | sort -k2 -rn | head -8 | cut -d' ' -f2-4 | tr '\n' ';')"
 echo "NOT: tutulan yerel derleme: $(grep -c '^TUT yerel' $L) · başvurulu: $(grep -c '^TUT başvurulu' $L)"

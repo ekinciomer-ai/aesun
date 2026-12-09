@@ -1,0 +1,1639 @@
+{
+  "kod": "NY_STH_01_KILIT",
+  "voice_engine": "chatterbox_multilingual",
+  "voice_id": "cb_charon_canli",
+  "title": "Kilit.",
+  "eyebrow": "ASLINDA NASIL ÇALIŞIR",
+  "subtitle": "Küçük bir metal parça çelik kapıyı nasıl açar?",
+  "total_duration": 97.571,
+  "outro_start": 94.921,
+  "segments": [
+    {
+      "id": "hook_1",
+      "start": 0.22,
+      "end": 4.71,
+      "duration": 4.49,
+      "pill": "orange",
+      "text": "Cebindeki küçücük bir metal parçası, koca bir çelik kapıyı nasıl açıyor?",
+      "sfx": [
+        {
+          "type": "key_jingle",
+          "offset": 0.15,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "cutaway_open",
+      "start": 4.96,
+      "end": 11.414,
+      "duration": 6.455,
+      "pill": "orange",
+      "text": "Kilidi ortadan keselim. İnanmayacaksın ama içi sadece dört parçadan oluşuyor.",
+      "sfx": [
+        {
+          "type": "whoosh_slice",
+          "offset": 0.1,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "explode_parts_1",
+      "start": 11.694,
+      "end": 17.05,
+      "duration": 5.356,
+      "pill": "blue",
+      "text": "Dışarıda sabit bir gövde, ortada ise dönmesi gereken iç silindir var.",
+      "sfx": [
+        {
+          "type": "air_lift",
+          "offset": 0.05,
+          "gain": 0.45
+        },
+        {
+          "type": "pop_badge",
+          "offset": 0.55,
+          "gain": 0.3
+        },
+        {
+          "type": "pop_badge",
+          "offset": 2.1,
+          "gain": 0.3
+        }
+      ]
+    },
+    {
+      "id": "explode_parts_2",
+      "start": 17.27,
+      "end": 22.586,
+      "duration": 5.315,
+      "pill": "blue",
+      "text": "Üstlerinde beş çift pirinç pim ve onları aşağı iten beş minik yay.",
+      "sfx": [
+        {
+          "type": "pop_badge",
+          "offset": 0.4,
+          "gain": 0.32
+        },
+        {
+          "type": "spring_ping",
+          "offset": 2.25,
+          "gain": 0.38
+        }
+      ]
+    },
+    {
+      "id": "snap_back",
+      "start": 22.846,
+      "end": 29.583,
+      "duration": 6.737,
+      "pill": "blue",
+      "text": "Hepsini yerine takalım. İşte bütün sır burada başlıyor.",
+      "sfx": [
+        {
+          "type": "snap_clack",
+          "offset": 0.35,
+          "gain": 0.65
+        }
+      ]
+    },
+    {
+      "id": "shear_line",
+      "start": 29.833,
+      "end": 34.953,
+      "duration": 5.12,
+      "pill": "blue",
+      "text": "Dış gövdeyle iç silindir arasında incecik bir çizgi var: kesme çizgisi.",
+      "sfx": [
+        {
+          "type": "laser_hum",
+          "offset": 1.65,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "blocked_default",
+      "start": 35.173,
+      "end": 44.482,
+      "duration": 9.31,
+      "pill": "blue",
+      "text": "Anahtar yokken yaylar üst pimleri bu çizginin içine iter. Tıpkı beş küçük cıvata gibi silindiri kilitlerler.",
+      "sfx": [
+        {
+          "type": "pin_drop",
+          "offset": 0.9,
+          "gain": 0.35
+        },
+        {
+          "type": "lock_jam",
+          "offset": 3.4,
+          "gain": 0.6
+        },
+        {
+          "type": "lock_jam",
+          "offset": 4.25,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "id": "wrong_key",
+      "start": 44.782,
+      "end": 51.504,
+      "duration": 6.721,
+      "pill": "blue",
+      "text": "Yanlış bir anahtar sokarsan, bazı pimleri fazla yukarı iter, bazılarını ise aşağıda bırakır.",
+      "sfx": [
+        {
+          "type": "key_slide",
+          "offset": 0.25,
+          "gain": 0.5
+        },
+        {
+          "type": "pin_click",
+          "offset": 0.85,
+          "gain": 0.3
+        },
+        {
+          "type": "pin_click",
+          "offset": 1.15,
+          "gain": 0.3
+        },
+        {
+          "type": "pin_click",
+          "offset": 1.45,
+          "gain": 0.3
+        },
+        {
+          "type": "pin_click",
+          "offset": 1.75,
+          "gain": 0.3
+        }
+      ]
+    },
+    {
+      "id": "wrong_key_jam",
+      "start": 51.704,
+      "end": 56.43,
+      "duration": 4.726,
+      "pill": "blue",
+      "text": "Tek bir pim bile çizgiyi geçerse, silindir milim oynamaz.",
+      "sfx": [
+        {
+          "type": "lock_jam",
+          "offset": 1.4,
+          "gain": 0.68
+        },
+        {
+          "type": "error_buzz",
+          "offset": 1.45,
+          "gain": 0.32
+        },
+        {
+          "type": "lock_jam",
+          "offset": 2.25,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "right_key_slide",
+      "start": 56.77,
+      "end": 62.78,
+      "duration": 6.01,
+      "pill": "blue",
+      "text": "Ama doğru anahtarı taktığında, üzerindeki her diş ilgili pimi tam doğru yüksekliğe kaldırır.",
+      "sfx": [
+        {
+          "type": "key_slide",
+          "offset": 0.35,
+          "gain": 0.45
+        },
+        {
+          "type": "pin_click_bright",
+          "offset": 1.15,
+          "gain": 0.42
+        },
+        {
+          "type": "pin_click_bright",
+          "offset": 1.65,
+          "gain": 0.44
+        },
+        {
+          "type": "pin_click_bright",
+          "offset": 2.15,
+          "gain": 0.46
+        },
+        {
+          "type": "pin_click_bright",
+          "offset": 2.65,
+          "gain": 0.48
+        },
+        {
+          "type": "pin_click_bright",
+          "offset": 3.15,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "id": "alignment_magic",
+      "start": 63.02,
+      "end": 72.023,
+      "duration": 9.002,
+      "pill": "blue",
+      "text": "Beş pimin arasındaki boşluk aynı anda kesme çizgisinde hizalanır. Artık hiçbir engel kalmadı.",
+      "sfx": [
+        {
+          "type": "align_chime",
+          "offset": 1.45,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "unlock_turn",
+      "start": 72.263,
+      "end": 77.688,
+      "duration": 5.426,
+      "pill": "blue",
+      "text": "Silindir rahatça döner, arkadaki dil geri çekilir ve çelik kapı açılır.",
+      "sfx": [
+        {
+          "type": "cylinder_turn",
+          "offset": 0.25,
+          "gain": 0.55
+        },
+        {
+          "type": "bolt_retract",
+          "offset": 1.55,
+          "gain": 0.68
+        }
+      ]
+    },
+    {
+      "id": "twist_fact",
+      "start": 77.968,
+      "end": 86.794,
+      "duration": 8.825,
+      "pill": "blue",
+      "text": "Üstelik tek bir diş yarım milimetre bile aşınırsa kilit takılır. Yani anahtarın aslında beş gizli yüksekliğin metal şifresidir.",
+      "sfx": [
+        {
+          "type": "pop_badge",
+          "offset": 0.8,
+          "gain": 0.3
+        },
+        {
+          "type": "pin_click_bright",
+          "offset": 3.8,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "outro_callback",
+      "start": 87.074,
+      "end": 95.021,
+      "duration": 7.947,
+      "pill": "blue",
+      "text": "Bir dahaki sefere kapını açtığında, içeride hizaya giren o beş minik pimi hayal et. Meğer böyleymiş.",
+      "sfx": [
+        {
+          "type": "pin_click_bright",
+          "offset": 2.6,
+          "gain": 0.32
+        },
+        {
+          "type": "cylinder_turn",
+          "offset": 3.2,
+          "gain": 0.38
+        },
+        {
+          "type": "outro_swell",
+          "offset": 4.7,
+          "gain": 0.48
+        }
+      ]
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.22,
+      "end": 1.58,
+      "pill": "orange",
+      "words": [
+        {
+          "text": "Cebindeki",
+          "start": 0.22,
+          "end": 1.06
+        },
+        {
+          "text": "küçücük",
+          "start": 1.06,
+          "end": 1.48
+        },
+        {
+          "text": "bir",
+          "start": 1.48,
+          "end": 1.58
+        }
+      ]
+    },
+    {
+      "start": 1.58,
+      "end": 2.5,
+      "pill": "orange",
+      "words": [
+        {
+          "text": "metal",
+          "start": 1.58,
+          "end": 1.9
+        },
+        {
+          "text": "parçası,",
+          "start": 1.9,
+          "end": 2.5
+        }
+      ]
+    },
+    {
+      "start": 2.76,
+      "end": 3.88,
+      "pill": "orange",
+      "words": [
+        {
+          "text": "koca",
+          "start": 2.76,
+          "end": 3.1
+        },
+        {
+          "text": "bir",
+          "start": 3.1,
+          "end": 3.22
+        },
+        {
+          "text": "çelik",
+          "start": 3.22,
+          "end": 3.56
+        },
+        {
+          "text": "kapıyı",
+          "start": 3.56,
+          "end": 3.88
+        }
+      ]
+    },
+    {
+      "start": 3.88,
+      "end": 4.46,
+      "pill": "orange",
+      "words": [
+        {
+          "text": "nasıl",
+          "start": 3.88,
+          "end": 4.08
+        },
+        {
+          "text": "açıyor?",
+          "start": 4.08,
+          "end": 4.46
+        }
+      ]
+    },
+    {
+      "start": 4.96,
+      "end": 7.14,
+      "pill": "orange",
+      "words": [
+        {
+          "text": "Kilidi",
+          "start": 4.96,
+          "end": 5.4
+        },
+        {
+          "text": "ortadan",
+          "start": 5.74,
+          "end": 6.38
+        },
+        {
+          "text": "keselim.",
+          "start": 6.38,
+          "end": 7.14
+        }
+      ]
+    },
+    {
+      "start": 7.58,
+      "end": 9.16,
+      "pill": "orange",
+      "words": [
+        {
+          "text": "İnanmayacaksın",
+          "start": 7.58,
+          "end": 8.34
+        },
+        {
+          "text": "ama",
+          "start": 8.7,
+          "end": 8.86
+        },
+        {
+          "text": "içi",
+          "start": 8.86,
+          "end": 9.16
+        }
+      ]
+    },
+    {
+      "start": 9.16,
+      "end": 10.3,
+      "pill": "orange",
+      "words": [
+        {
+          "text": "sadece",
+          "start": 9.16,
+          "end": 9.46
+        },
+        {
+          "text": "dört",
+          "start": 9.46,
+          "end": 9.86
+        },
+        {
+          "text": "parçadan",
+          "start": 9.86,
+          "end": 10.3
+        }
+      ]
+    },
+    {
+      "start": 10.3,
+      "end": 10.76,
+      "pill": "orange",
+      "words": [
+        {
+          "text": "oluşuyor.",
+          "start": 10.3,
+          "end": 10.76
+        }
+      ]
+    },
+    {
+      "start": 11.694,
+      "end": 12.734,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "Dışarıda",
+          "start": 11.694,
+          "end": 12.154
+        },
+        {
+          "text": "sabit",
+          "start": 12.154,
+          "end": 12.594
+        },
+        {
+          "text": "bir",
+          "start": 12.594,
+          "end": 12.734
+        }
+      ]
+    },
+    {
+      "start": 12.734,
+      "end": 13.374,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "gövde,",
+          "start": 12.734,
+          "end": 13.194
+        }
+      ]
+    },
+    {
+      "start": 13.374,
+      "end": 14.674,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "ortada",
+          "start": 13.374,
+          "end": 13.934
+        },
+        {
+          "text": "ise",
+          "start": 13.934,
+          "end": 14.134
+        },
+        {
+          "text": "dönmesi",
+          "start": 14.134,
+          "end": 14.674
+        }
+      ]
+    },
+    {
+      "start": 14.674,
+      "end": 16.054,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "gereken",
+          "start": 14.674,
+          "end": 15.154
+        },
+        {
+          "text": "iç",
+          "start": 15.154,
+          "end": 15.494
+        },
+        {
+          "text": "silindir",
+          "start": 15.494,
+          "end": 16.054
+        }
+      ]
+    },
+    {
+      "start": 16.054,
+      "end": 16.194,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "var.",
+          "start": 16.054,
+          "end": 16.194
+        }
+      ]
+    },
+    {
+      "start": 17.27,
+      "end": 18.83,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "Üstlerinde",
+          "start": 17.27,
+          "end": 17.99
+        },
+        {
+          "text": "beş",
+          "start": 17.99,
+          "end": 18.53
+        },
+        {
+          "text": "çift",
+          "start": 18.53,
+          "end": 18.83
+        }
+      ]
+    },
+    {
+      "start": 18.83,
+      "end": 20.67,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "pirinç",
+          "start": 18.83,
+          "end": 19.37
+        },
+        {
+          "text": "pim",
+          "start": 19.47,
+          "end": 19.73
+        },
+        {
+          "text": "ve",
+          "start": 19.73,
+          "end": 20.25
+        },
+        {
+          "text": "onları",
+          "start": 20.25,
+          "end": 20.67
+        }
+      ]
+    },
+    {
+      "start": 20.67,
+      "end": 22.15,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "aşağı",
+          "start": 20.67,
+          "end": 21.07
+        },
+        {
+          "text": "iten",
+          "start": 21.07,
+          "end": 21.49
+        },
+        {
+          "text": "beş",
+          "start": 21.49,
+          "end": 21.77
+        },
+        {
+          "text": "minik",
+          "start": 21.77,
+          "end": 22.15
+        }
+      ]
+    },
+    {
+      "start": 22.15,
+      "end": 22.37,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "yay.",
+          "start": 22.15,
+          "end": 22.37
+        }
+      ]
+    },
+    {
+      "start": 22.846,
+      "end": 24.166,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "Hepsini",
+          "start": 22.846,
+          "end": 23.346
+        },
+        {
+          "text": "yerine",
+          "start": 23.346,
+          "end": 23.746
+        },
+        {
+          "text": "takalım.",
+          "start": 23.746,
+          "end": 24.166
+        }
+      ]
+    },
+    {
+      "start": 27.166,
+      "end": 28.666,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "İşte",
+          "start": 27.166,
+          "end": 27.546
+        },
+        {
+          "text": "bütün",
+          "start": 27.546,
+          "end": 27.926
+        },
+        {
+          "text": "sır",
+          "start": 27.926,
+          "end": 28.286
+        },
+        {
+          "text": "burada",
+          "start": 28.286,
+          "end": 28.666
+        }
+      ]
+    },
+    {
+      "start": 28.666,
+      "end": 29.246,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "başlıyor.",
+          "start": 28.666,
+          "end": 29.246
+        }
+      ]
+    },
+    {
+      "start": 29.833,
+      "end": 30.953,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "Dış",
+          "start": 29.833,
+          "end": 30.033
+        },
+        {
+          "text": "gövdeyle",
+          "start": 30.033,
+          "end": 30.613
+        },
+        {
+          "text": "iç",
+          "start": 30.613,
+          "end": 30.953
+        }
+      ]
+    },
+    {
+      "start": 30.953,
+      "end": 32.033,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "silindir",
+          "start": 30.953,
+          "end": 31.513
+        },
+        {
+          "text": "arasında",
+          "start": 31.513,
+          "end": 32.033
+        }
+      ]
+    },
+    {
+      "start": 32.033,
+      "end": 33.473,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "incecik",
+          "start": 32.033,
+          "end": 32.753
+        },
+        {
+          "text": "bir",
+          "start": 32.753,
+          "end": 32.853
+        },
+        {
+          "text": "çizgi",
+          "start": 32.853,
+          "end": 33.273
+        },
+        {
+          "text": "var:",
+          "start": 33.273,
+          "end": 33.473
+        }
+      ]
+    },
+    {
+      "start": 33.853,
+      "end": 34.773,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "kesme",
+          "start": 33.853,
+          "end": 34.293
+        },
+        {
+          "text": "çizgisi.",
+          "start": 34.293,
+          "end": 34.773
+        }
+      ]
+    },
+    {
+      "start": 35.173,
+      "end": 36.693,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "Anahtar",
+          "start": 35.173,
+          "end": 35.593
+        },
+        {
+          "text": "yokken",
+          "start": 35.593,
+          "end": 35.973
+        },
+        {
+          "text": "yaylar",
+          "start": 36.253,
+          "end": 36.693
+        }
+      ]
+    },
+    {
+      "start": 36.693,
+      "end": 38.293,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "üst",
+          "start": 36.693,
+          "end": 36.873
+        },
+        {
+          "text": "pimleri",
+          "start": 36.873,
+          "end": 37.353
+        },
+        {
+          "text": "bu",
+          "start": 37.353,
+          "end": 37.773
+        },
+        {
+          "text": "çizginin",
+          "start": 37.773,
+          "end": 38.293
+        }
+      ]
+    },
+    {
+      "start": 38.293,
+      "end": 38.933,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "içine",
+          "start": 38.293,
+          "end": 38.613
+        },
+        {
+          "text": "iter.",
+          "start": 38.613,
+          "end": 38.933
+        }
+      ]
+    },
+    {
+      "start": 39.453,
+      "end": 41.293,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "Tıpkı",
+          "start": 39.453,
+          "end": 40.053
+        },
+        {
+          "text": "beş",
+          "start": 40.053,
+          "end": 40.573
+        },
+        {
+          "text": "küçük",
+          "start": 40.573,
+          "end": 40.833
+        },
+        {
+          "text": "cıvata",
+          "start": 40.833,
+          "end": 41.293
+        }
+      ]
+    },
+    {
+      "start": 41.293,
+      "end": 42.413,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "gibi",
+          "start": 41.293,
+          "end": 41.533
+        },
+        {
+          "text": "silindiri",
+          "start": 41.533,
+          "end": 42.413
+        }
+      ]
+    },
+    {
+      "start": 42.413,
+      "end": 43.213,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "kilitlerler.",
+          "start": 42.413,
+          "end": 43.213
+        }
+      ]
+    },
+    {
+      "start": 44.782,
+      "end": 46.062,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "Yanlış",
+          "start": 44.782,
+          "end": 45.302
+        },
+        {
+          "text": "bir",
+          "start": 45.302,
+          "end": 45.462
+        },
+        {
+          "text": "anahtar",
+          "start": 45.462,
+          "end": 46.062
+        }
+      ]
+    },
+    {
+      "start": 46.062,
+      "end": 46.742,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "sokarsan,",
+          "start": 46.062,
+          "end": 46.742
+        }
+      ]
+    },
+    {
+      "start": 47.242,
+      "end": 48.142,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "bazı",
+          "start": 47.242,
+          "end": 47.602
+        },
+        {
+          "text": "pimleri",
+          "start": 47.602,
+          "end": 47.902
+        },
+        {
+          "text": "fazla",
+          "start": 47.902,
+          "end": 48.142
+        }
+      ]
+    },
+    {
+      "start": 48.142,
+      "end": 49.042,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "yukarı",
+          "start": 48.142,
+          "end": 48.622
+        },
+        {
+          "text": "iter,",
+          "start": 48.622,
+          "end": 49.042
+        }
+      ]
+    },
+    {
+      "start": 49.422,
+      "end": 50.862,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "bazılarını",
+          "start": 49.422,
+          "end": 50.042
+        },
+        {
+          "text": "ise",
+          "start": 50.042,
+          "end": 50.282
+        },
+        {
+          "text": "aşağıda",
+          "start": 50.282,
+          "end": 50.862
+        }
+      ]
+    },
+    {
+      "start": 50.862,
+      "end": 51.242,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "bırakır.",
+          "start": 50.862,
+          "end": 51.242
+        }
+      ]
+    },
+    {
+      "start": 51.704,
+      "end": 52.504,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "Tek",
+          "start": 51.704,
+          "end": 51.844
+        },
+        {
+          "text": "bir",
+          "start": 51.844,
+          "end": 52.084
+        },
+        {
+          "text": "pim",
+          "start": 52.084,
+          "end": 52.304
+        },
+        {
+          "text": "bile",
+          "start": 52.304,
+          "end": 52.504
+        }
+      ]
+    },
+    {
+      "start": 52.504,
+      "end": 53.564,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "çizgiyi",
+          "start": 52.504,
+          "end": 52.964
+        },
+        {
+          "text": "geçerse,",
+          "start": 52.964,
+          "end": 53.564
+        }
+      ]
+    },
+    {
+      "start": 53.564,
+      "end": 55.364,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "silindir",
+          "start": 53.564,
+          "end": 54.504
+        },
+        {
+          "text": "milim",
+          "start": 54.504,
+          "end": 54.784
+        },
+        {
+          "text": "oynamaz.",
+          "start": 54.784,
+          "end": 55.364
+        }
+      ]
+    },
+    {
+      "start": 56.77,
+      "end": 57.79,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "Ama",
+          "start": 56.77,
+          "end": 56.95
+        },
+        {
+          "text": "doğru",
+          "start": 56.95,
+          "end": 57.25
+        },
+        {
+          "text": "anahtarı",
+          "start": 57.25,
+          "end": 57.79
+        }
+      ]
+    },
+    {
+      "start": 57.79,
+      "end": 58.45,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "taktığında,",
+          "start": 57.79,
+          "end": 58.45
+        }
+      ]
+    },
+    {
+      "start": 58.45,
+      "end": 59.79,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "üzerindeki",
+          "start": 58.45,
+          "end": 59.39
+        },
+        {
+          "text": "her",
+          "start": 59.39,
+          "end": 59.61
+        },
+        {
+          "text": "diş",
+          "start": 59.61,
+          "end": 59.79
+        }
+      ]
+    },
+    {
+      "start": 59.79,
+      "end": 61.49,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "ilgili",
+          "start": 59.79,
+          "end": 60.17
+        },
+        {
+          "text": "pimi",
+          "start": 60.17,
+          "end": 60.63
+        },
+        {
+          "text": "tam",
+          "start": 60.63,
+          "end": 61.19
+        },
+        {
+          "text": "doğru",
+          "start": 61.19,
+          "end": 61.49
+        }
+      ]
+    },
+    {
+      "start": 61.49,
+      "end": 62.57,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "yüksekliğe",
+          "start": 61.49,
+          "end": 62.13
+        },
+        {
+          "text": "kaldırır.",
+          "start": 62.13,
+          "end": 62.57
+        }
+      ]
+    },
+    {
+      "start": 63.02,
+      "end": 64.36,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "Beş",
+          "start": 63.02,
+          "end": 63.28
+        },
+        {
+          "text": "pimin",
+          "start": 63.28,
+          "end": 63.64
+        },
+        {
+          "text": "arasındaki",
+          "start": 63.64,
+          "end": 64.36
+        }
+      ]
+    },
+    {
+      "start": 64.36,
+      "end": 66.72,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "boşluk",
+          "start": 64.36,
+          "end": 64.96
+        },
+        {
+          "text": "aynı",
+          "start": 64.96,
+          "end": 65.52
+        },
+        {
+          "text": "anda",
+          "start": 65.52,
+          "end": 66.02
+        },
+        {
+          "text": "kesme",
+          "start": 66.02,
+          "end": 66.72
+        }
+      ]
+    },
+    {
+      "start": 66.72,
+      "end": 68.0,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "çizgisinde",
+          "start": 66.72,
+          "end": 67.28
+        },
+        {
+          "text": "hizalanır.",
+          "start": 67.28,
+          "end": 68.0
+        }
+      ]
+    },
+    {
+      "start": 68.32,
+      "end": 70.02,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "Artık",
+          "start": 68.32,
+          "end": 68.96
+        },
+        {
+          "text": "hiçbir",
+          "start": 68.96,
+          "end": 69.38
+        },
+        {
+          "text": "engel",
+          "start": 69.38,
+          "end": 70.02
+        }
+      ]
+    },
+    {
+      "start": 70.02,
+      "end": 70.44,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "kalmadı.",
+          "start": 70.02,
+          "end": 70.44
+        }
+      ]
+    },
+    {
+      "start": 72.263,
+      "end": 74.283,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "Silindir",
+          "start": 72.263,
+          "end": 72.943
+        },
+        {
+          "text": "rahatça",
+          "start": 73.343,
+          "end": 73.943
+        },
+        {
+          "text": "döner,",
+          "start": 73.943,
+          "end": 74.283
+        }
+      ]
+    },
+    {
+      "start": 74.563,
+      "end": 75.663,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "arkadaki",
+          "start": 74.563,
+          "end": 75.183
+        },
+        {
+          "text": "dil",
+          "start": 75.183,
+          "end": 75.403
+        },
+        {
+          "text": "geri",
+          "start": 75.403,
+          "end": 75.663
+        }
+      ]
+    },
+    {
+      "start": 75.663,
+      "end": 76.943,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "çekilir",
+          "start": 75.663,
+          "end": 76.223
+        },
+        {
+          "text": "ve",
+          "start": 76.223,
+          "end": 76.383
+        },
+        {
+          "text": "çelik",
+          "start": 76.383,
+          "end": 76.703
+        },
+        {
+          "text": "kapı",
+          "start": 76.703,
+          "end": 76.943
+        }
+      ]
+    },
+    {
+      "start": 76.943,
+      "end": 77.303,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "açılır.",
+          "start": 76.943,
+          "end": 77.303
+        }
+      ]
+    },
+    {
+      "start": 77.968,
+      "end": 79.388,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "Üstelik",
+          "start": 77.968,
+          "end": 78.548
+        },
+        {
+          "text": "tek",
+          "start": 78.548,
+          "end": 78.788
+        },
+        {
+          "text": "bir",
+          "start": 78.788,
+          "end": 79.028
+        },
+        {
+          "text": "diş",
+          "start": 79.028,
+          "end": 79.388
+        }
+      ]
+    },
+    {
+      "start": 79.388,
+      "end": 80.328,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "yarım",
+          "start": 79.388,
+          "end": 79.668
+        },
+        {
+          "text": "milimetre",
+          "start": 79.668,
+          "end": 80.208
+        },
+        {
+          "text": "bile",
+          "start": 80.208,
+          "end": 80.328
+        }
+      ]
+    },
+    {
+      "start": 80.328,
+      "end": 82.348,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "aşınırsa",
+          "start": 80.328,
+          "end": 81.048
+        },
+        {
+          "text": "kilit",
+          "start": 81.048,
+          "end": 81.648
+        },
+        {
+          "text": "takılır.",
+          "start": 81.648,
+          "end": 82.108
+        }
+      ]
+    },
+    {
+      "start": 82.348,
+      "end": 83.788,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "Yani",
+          "start": 82.348,
+          "end": 82.708
+        },
+        {
+          "text": "anahtarın",
+          "start": 82.708,
+          "end": 83.508
+        },
+        {
+          "text": "aslında",
+          "start": 83.508,
+          "end": 83.788
+        }
+      ]
+    },
+    {
+      "start": 83.788,
+      "end": 85.348,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "beş",
+          "start": 83.788,
+          "end": 84.288
+        },
+        {
+          "text": "gizli",
+          "start": 84.288,
+          "end": 84.648
+        },
+        {
+          "text": "yüksekliğin",
+          "start": 84.648,
+          "end": 85.348
+        }
+      ]
+    },
+    {
+      "start": 85.348,
+      "end": 86.508,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "metal",
+          "start": 85.348,
+          "end": 85.848
+        },
+        {
+          "text": "şifresidir.",
+          "start": 85.848,
+          "end": 86.508
+        }
+      ]
+    },
+    {
+      "start": 87.074,
+      "end": 88.034,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "Bir",
+          "start": 87.074,
+          "end": 87.274
+        },
+        {
+          "text": "dahaki",
+          "start": 87.274,
+          "end": 87.674
+        },
+        {
+          "text": "sefere",
+          "start": 87.674,
+          "end": 88.034
+        }
+      ]
+    },
+    {
+      "start": 88.034,
+      "end": 89.514,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "kapını",
+          "start": 88.034,
+          "end": 88.374
+        },
+        {
+          "text": "açtığında,",
+          "start": 88.374,
+          "end": 89.314
+        }
+      ]
+    },
+    {
+      "start": 89.514,
+      "end": 90.834,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "içeride",
+          "start": 89.514,
+          "end": 89.914
+        },
+        {
+          "text": "hizaya",
+          "start": 89.914,
+          "end": 90.314
+        },
+        {
+          "text": "giren",
+          "start": 90.314,
+          "end": 90.654
+        },
+        {
+          "text": "o",
+          "start": 90.654,
+          "end": 90.834
+        }
+      ]
+    },
+    {
+      "start": 90.834,
+      "end": 91.894,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "beş",
+          "start": 90.834,
+          "end": 91.154
+        },
+        {
+          "text": "minik",
+          "start": 91.154,
+          "end": 91.454
+        },
+        {
+          "text": "pimi",
+          "start": 91.454,
+          "end": 91.654
+        },
+        {
+          "text": "hayal",
+          "start": 91.654,
+          "end": 91.894
+        }
+      ]
+    },
+    {
+      "start": 91.894,
+      "end": 92.134,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "et.",
+          "start": 91.894,
+          "end": 92.134
+        }
+      ]
+    },
+    {
+      "start": 92.494,
+      "end": 93.874,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "Meğer",
+          "start": 92.494,
+          "end": 92.974
+        },
+        {
+          "text": "böyleymiş.",
+          "start": 92.974,
+          "end": 93.674
+        }
+      ]
+    }
+  ]
+}

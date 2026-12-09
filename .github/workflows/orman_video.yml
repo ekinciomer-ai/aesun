@@ -33,8 +33,13 @@ jobs:
           curl -s -m 60 -o /tmp/a.png -w "cop map %{http_code} %{size_download}\n" "$U?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=HRL_ForestType_2018&STYLES=&SRS=EPSG:4326&BBOX=30,38,32,40&WIDTH=512&HEIGHT=512&FORMAT=image/png&TRANSPARENT=TRUE"; file /tmp/a.png; head -c 300 /tmp/a.png; echo
           curl -s -m 60 -o /tmp/b.png -w "cop map2 %{http_code} %{size_download}\n" "$U?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=HRL_ForestType_2018&STYLES=&CRS=EPSG:4326&BBOX=38,30,40,32&WIDTH=512&HEIGHT=512&FORMAT=image/png&TRANSPARENT=TRUE"; file /tmp/b.png
           W="https://services.terrascope.be/wms/v2"
-          curl -s -m 60 -o /tmp/c.png -w "worldcover %{http_code} %{size_download}\n" "$W?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=WORLDCOVER_2021_MAP&STYLES=&SRS=EPSG:4326&BBOX=25.4,34.575,45.2,43.225&WIDTH=1920&HEIGHT=1080&FORMAT=image/png&TRANSPARENT=TRUE"; file /tmp/c.png
-          curl -s -m 60 -o /tmp/d.png -w "hansen %{http_code} %{size_download}\n" "https://storage.googleapis.com/earthenginepartners-hansen/tiles/gfc_v1.11/tree_alpha/6/37/24.png"; file /tmp/d.png
+          curl -s -m 180 -o /tmp/c.png -w "worldcover %{http_code} %{size_download}\n" "$W?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=WORLDCOVER_2021_MAP&STYLES=&SRS=EPSG:4326&BBOX=30,38,32,40&WIDTH=512&HEIGHT=512&FORMAT=image/png"; file /tmp/c.png
+          for v in 1.12 1.11 1.10 1.9 1.8 1.7 1.6 1.4; do curl -s -m 30 -o /tmp/h$v.png -w "hansen $v %{http_code} %{size_download}\n" "https://storage.googleapis.com/earthenginepartners-hansen/tiles/gfc_v$v/tree_alpha/6/37/24.png"; done
+          G="https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi"
+          curl -s -m 60 -o /tmp/g.png -w "gibs igbp %{http_code} %{size_download}\n" "$G?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=MODIS_Combined_L3_IGBP_Land_Cover_Type_Annual&STYLES=&SRS=EPSG:4326&BBOX=25.4,34.575,45.2,43.225&WIDTH=1920&HEIGHT=1080&FORMAT=image/png&TIME=2022-01-01"; file /tmp/g.png
+          curl -s -m 60 -o /tmp/g2.png -w "gibs igbp notime %{http_code} %{size_download}\n" "$G?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=MODIS_Combined_L3_IGBP_Land_Cover_Type_Annual&STYLES=&SRS=EPSG:4326&BBOX=25.4,34.575,45.2,43.225&WIDTH=1920&HEIGHT=1080&FORMAT=image/png"; file /tmp/g2.png
+          sleep 60; curl -s -m 60 -o /tmp/a2.png -w "cop tekrar %{http_code} %{size_download}\n" "$U?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=HRL_ForestType_2018:FTY_MosaicSymbology&STYLES=&SRS=EPSG:4326&BBOX=30,38,32,40&WIDTH=512&HEIGHT=512&FORMAT=image/png&TRANSPARENT=TRUE"; file /tmp/a2.png
+          grep -o "<title>[^<]*" /tmp/a.png | head -2
           mkdir -p /tmp/cikti/tani; cp /tmp/*.png /tmp/cikti/tani/ 2>/dev/null; true
       - name: Ortam
         if: inputs.adim == 'kurgu'

@@ -2014,6 +2014,113 @@ function buildS21(){const s=new THREE.Scene();s.environment=ENV.day;s.background
   return {dt,car:C,dog:D,gap:gapMk,M}}
  return {s,upd,M,bright:1.0}}
 S.push(buildS21());window.__S=S;
+// ================= SCENE 22 (S[21]): gündüz tek yönlü sokak, dört yönlü kavşakta geri manevra yapan taksi + yaya (09.12) =================
+function buildS22(){const s=new THREE.Scene();s.environment=ENV.day;s.background=ENV.day;s.backgroundBlurriness=.3;s.environmentIntensity=.9;s.fog=new THREE.Fog(0xc4ccd2,70,240);
+ const sun=new THREE.DirectionalLight(0xfff0dc,2.6);sun.position.set(-25,45,-20);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-45,right:45,top:45,bottom:-45,far:200});sun.shadow.bias=-.0004;s.add(sun);s.add(new THREE.HemisphereLight(0xdfe8ff,0x50463c,.6));
+ const JZ=8; // kavşak merkezi (çapraz yol x boyunca, z=4..12)
+ const rd=new THREE.Mesh(new THREE.PlaneGeometry(8,300),asphaltMat([2,60]));rd.rotation.x=-Math.PI/2;rd.receiveShadow=true;s.add(rd);
+ const rx=new THREE.Mesh(new THREE.PlaneGeometry(300,8),asphaltMat([60,2]));rx.rotation.x=-Math.PI/2;rx.position.set(0,.002,JZ);rx.receiveShadow=true;s.add(rx);
+ const cm=concreteMat([1,40]);
+ [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sz])=>{const sw=new THREE.Mesh(new THREE.BoxGeometry(146,.18,146),cm);sw.position.set(sx*(4+73),.09,JZ+sz*(4+73));sw.receiveShadow=true;s.add(sw)});
+ // yaya geçitleri (kavşak girişleri)
+ for(let x=-3.4;x<=3.4;x+=1.1){stripe(s,x,2.4,.6,2.6);stripe(s,x,13.6,.6,2.6)}
+ for(let z=-150;z<0;z+=7)stripe(s,0,z,.12,3.5);
+ // tek yön okları (yolda)
+ const arM=new THREE.MeshStandardMaterial({color:0xf2f2ec,roughness:.7,polygonOffset:true,polygonOffsetFactor:-2});
+ [-20,-45].forEach(z=>{const a=new THREE.Mesh(new THREE.PlaneGeometry(.35,3),arM);a.rotation.x=-Math.PI/2;a.position.set(-2,.013,z);s.add(a);const h=new THREE.Mesh(new THREE.CircleGeometry(.6,3),arM);h.rotation.set(-Math.PI/2,0,Math.PI/2);h.position.set(-2,.013,z+1.8);s.add(h)});
+ const r=rng(2201);
+ for(let i=0;i<7;i++){const w=10+r()*5,h=12+r()*14;building(s,-(13+r()*1.5),-100+i*14,w,10,h,700+i,false);building(s,(13+r()*1.5),-100+i*14,w,10,h*.9,720+i,false)}
+ for(let i=0;i<6;i++){const w=10+r()*5,h=12+r()*14;building(s,-(13+r()*1.5),24+i*14,w,10,h,740+i,false);building(s,(13+r()*1.5),24+i*14,w,10,h*.9,760+i,false)}
+ for(let i=0;i<5;i++){building(s,-30-i*14,-4.5-6,12,10,14+r()*10,780+i,false);building(s,30+i*14,-4.5-6,12,10,14+r()*10,790+i,false)}
+ for(let i=0;i<8;i++)tree(s,(i%2?1:-1)*5.3,-70+i*9,.8,r);
+ // park etmiş araçlar (sol kenar)
+ [[3.0,-14],[3.0,-26],[3.0,-38]].forEach(([x,z],i)=>{const c=makeCar([0x8c8f93,0x2b4f8a,0x6a2a22][i]);c.position.set(x,0,z);s.add(c)});
+ // taksi (sıradan sedan, sarı + tepe lambası)
+ const C=makeCar(0xe8b400);const tp=new THREE.Mesh(new THREE.BoxGeometry(.7,.2,.3),new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xffe9a0,emissiveIntensity:.8}));tp.position.set(0,1.62,0);C.add(tp);s.add(C);
+ const ped=makePed();s.add(ped.m);
+ const O=[makeCar(0xd0ccc2),makeCar(0x3d5f86)];O.forEach(o=>{o.rotation.y=Math.PI/2;s.add(o)});
+ const M={ti:6.2,xC:-1.2,zStop:15.5,pz:2.4};M.zImp=M.pz+2.45;
+ const sh=shards(s,60),du=dust(s,8,0x9a958c);
+ // taksi z(lt): 0-3.3 ileri (yavaşlayarak), 3.3-3.9 durur, 3.9-ti geri geri hızlanarak
+ function zT(lt){if(lt<3.3){const u=lt/3.3;return M.zStop-34*(1-u)*(1-u)}if(lt<3.9)return M.zStop;const T=M.ti-3.9,u=(lt-3.9)/T;return M.zStop-(M.zStop-M.zImp)*u*u}
+ function upd(lt){const dt=lt-M.ti;let z,ry=0;
+  if(dt<0)z=zT(lt);else{z=M.zImp-.35*(1-Math.exp(-dt*6));ry=.05*(1-Math.exp(-dt*4))}
+  C.position.set(M.xC,0,z);C.rotation.set(dt>0&&dt<.3?-.02:0,ry,0);spinWheels(C,z);C.userData.hl.emissiveIntensity=.6;C.userData.bl.emissiveIntensity=(lt>3.1)?6:.5;
+  // yaya: sağ kaldırımdan (x=+5.5) sola, geçitte yürür; çarpmada taksinin sol arkasına denk gelir
+  const pv=1.0,xI=M.xC+1.0,tP=M.ti-(5.5-xI)/pv;const pt=lt-tP;const px=pt<0?5.5:5.5-pv*pt;
+  ped.m.position.set(px,pt<0?.18:(px>4?.18:0),M.pz);ped.m.rotation.y=-Math.PI/2;ped.mixer.setTime(pt<0?0:pt*.85);ped.m.visible=dt<0;
+  O[0].position.set(-8+14*lt,0,JZ-2);spinWheels(O[0],14*lt);O[1].position.set(125-12*lt,0,JZ+2);O[1].rotation.y=-Math.PI/2;spinWheels(O[1],12*lt);
+  const ip=new THREE.Vector3(M.xC+.8,.7,M.pz);sh.upd(ip,dt,new THREE.Vector3(.3,0,-1));du.upd(ip.clone().setY(.3),dt);
+  return {dt,car:C,ped:ped.m,M}}
+ return {s,upd,M,bright:1.0}}
+S.push(buildS22());
+
+// ================= SCENE 23 (S[22]): gündüz şehir caddesi, belediye otobüsü kasise hızla girer (09.12) =================
+function buildS23(){const s=new THREE.Scene();s.environment=ENV.day;s.background=ENV.day;s.backgroundBlurriness=.3;s.environmentIntensity=.9;s.fog=new THREE.Fog(0xc4ccd2,70,260);
+ const sun=new THREE.DirectionalLight(0xfff0dc,2.6);sun.position.set(-30,45,10);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-50,right:50,top:50,bottom:-50,far:220});sun.shadow.bias=-.0004;s.add(sun);s.add(new THREE.HemisphereLight(0xdfe8ff,0x50463c,.6));
+ const K=40;
+ const rd=new THREE.Mesh(new THREE.PlaneGeometry(8,400),asphaltMat([2,80]));rd.rotation.x=-Math.PI/2;rd.receiveShadow=true;s.add(rd);
+ for(let z=-200;z<200;z+=8)stripe(s,0,z,.13,4);
+ const cm=concreteMat([1,60]);[-1,1].forEach(sx=>{const sw=new THREE.Mesh(new THREE.BoxGeometry(5,.18,400),cm);sw.position.set(sx*6.5,.09,0);sw.receiveShadow=true;s.add(sw)});
+ // kasis: sarı-siyah çizgili tümsek
+ const kt=canvasTex(512,64,(g,w,h)=>{for(let i=0;i<16;i++){g.fillStyle=i%2?'#111':'#f2c200';g.fillRect(i*32,0,32,h)}});
+ const kg=new THREE.Group();{const km=new THREE.MeshStandardMaterial({map:kt,roughness:.6});const top=new THREE.Mesh(new THREE.BoxGeometry(8,.12,.5),km);top.position.y=.06;top.castShadow=true;kg.add(top);[-1,1].forEach(sz=>{const sl=new THREE.Mesh(new THREE.BoxGeometry(8,.02,.42),km);sl.position.set(0,.055,sz*.43);sl.rotation.x=sz*.26;kg.add(sl)})}kg.position.set(0,0,K);s.add(kg);
+ // kasis levhası
+ const st=canvasTex(256,256,(g,w,h)=>{g.fillStyle='#fff';g.beginPath();g.moveTo(128,10);g.lineTo(246,236);g.lineTo(10,236);g.closePath();g.fill();g.strokeStyle='#d01c1c';g.lineWidth=22;g.stroke();g.fillStyle='#111';g.font='bold 54px Fira Sans, sans-serif';g.textAlign='center';g.fillText('KASİS',128,200)});
+ const sg=new THREE.Mesh(new THREE.PlaneGeometry(1.1,1.1),new THREE.MeshStandardMaterial({map:st,transparent:true,roughness:.5}));sg.position.set(-4.6,2.7,K-22);s.add(sg);pole(s,-4.6,K-22.05,2.2,metalMat);
+ const r=rng(2301);for(let i=0;i<14;i++){const w=10+r()*6,h=12+r()*16;building(s,-(15+r()*2),-60+i*18,w,10,h,800+i,false);building(s,(15+r()*2),-60+i*18,w,10,h*.9,830+i,false)}
+ for(let i=0;i<12;i++)tree(s,(i%2?1:-1)*5.6,-20+i*10,.85,r);
+ const B=makeBus();s.add(B);const O=[makeCar(0xd0ccc2),makeCar(0x7a1a14),makeCar(0x3d5f86)];O[0].rotation.y=O[1].rotation.y=Math.PI;O.forEach(o=>s.add(o));
+ const M={ti:6.0,K,v:11,xB:-1.9};const AF=4.3,AR=3.7; // ön dingil +4.3, arka dingiller ~-3.7
+ const tF=M.ti-(AF+AR)/M.v;
+ const bump=d=>d<0||d>.35?0:Math.sin(d/.35*Math.PI);
+ function upd(lt){const dt=lt-M.ti;let z;
+  if(dt<0)z=M.K+AR+M.v*dt;else{const k=1.4;z=M.K+AR+M.v*(1-Math.exp(-dt*k))/k}
+  const f=bump(lt-tF),rr=bump(dt);
+  B.position.set(M.xB,.1*f+.16*rr,z);B.rotation.set(-.03*f+.05*rr,0,0);B.userData.wheels.forEach(w=>w.rotation.x=z/.5);B.userData.bl.emissiveIntensity=dt>.1?4:1;
+  O[0].position.set(1.9,0,K+120-13*lt);spinWheels(O[0],13*lt);O[1].position.set(1.9,0,K+175-13*lt);spinWheels(O[1],13*lt);O[2].position.set(M.xB,0,K+AR+M.v*Math.min(dt,0)-26+ (dt>0?M.v*(1-Math.exp(-dt*1.4))/1.4:0));spinWheels(O[2],O[2].position.z);
+  return {dt,car:B,kas:kg,M}}
+ return {s,upd,M,bright:1.0}}
+S.push(buildS23());
+
+// ================= SCENE 24 (S[23]): gece, aydınlatmasız iki yönlü yol, köprü; şeritte hayvan ölüsü (09.12) =================
+function buildS24(){const s=new THREE.Scene();s.environment=ENV.night;s.background=new THREE.Color(0x070a12);s.environmentIntensity=.3;s.fog=new THREE.FogExp2(0x0b0f18,.011);
+ s.add(new THREE.HemisphereLight(0x8a9ab8,0x2a2622,.3));const moon=new THREE.DirectionalLight(0x9fb0d0,.8);moon.position.set(-20,40,10);s.add(moon);
+ const B0=20,B1=70;
+ const field=new THREE.Mesh(new THREE.PlaneGeometry(400,900),new THREE.MeshStandardMaterial({map:grassPhoto,roughness:1,color:0x5a6450}));field.rotation.x=-Math.PI/2;field.position.y=-.05;s.add(field);
+ const water=new THREE.Mesh(new THREE.PlaneGeometry(400,B1-B0-6),new THREE.MeshStandardMaterial({color:0x0a1420,roughness:.15,metalness:.4}));water.rotation.x=-Math.PI/2;water.position.set(0,-3.5,(B0+B1)/2);s.add(water);
+ const hole=new THREE.Mesh(new THREE.PlaneGeometry(400,B1-B0-6),new THREE.MeshBasicMaterial({color:0x05070a}));hole.rotation.x=-Math.PI/2;hole.position.set(0,-.04,(B0+B1)/2);hole.visible=false;s.add(hole);
+ // nehir yatağı için zemini kes: iki parça alan
+ field.visible=false;[[-200,B0+3],[B1-3,450]].forEach(([a,b])=>{const f=new THREE.Mesh(new THREE.PlaneGeometry(400,b-a),new THREE.MeshStandardMaterial({map:grassPhoto,roughness:1,color:0x5a6450}));f.rotation.x=-Math.PI/2;f.position.set(0,-.05,(a+b)/2);s.add(f)});
+ const rd=new THREE.Mesh(new THREE.PlaneGeometry(7.4,650),asphaltMat([2,120]));rd.rotation.x=-Math.PI/2;rd.position.z=125;rd.receiveShadow=true;s.add(rd);
+ for(let z=-200;z<450;z+=9)stripe(s,0,z,.13,4.5);stripe(s,-3.5,125,.13,650);stripe(s,3.5,125,.13,650);
+ const cm=concreteMat([1,20]);
+ // köprü tabliyesi kenarları + korkuluk (parapet)
+ [-1,1].forEach(sx=>{const p=new THREE.Mesh(new THREE.BoxGeometry(.45,1.0,B1-B0),cm);p.position.set(sx*4.0,.5,(B0+B1)/2);p.castShadow=true;s.add(p);const d=new THREE.Mesh(new THREE.BoxGeometry(1.2,1.2,B1-B0),cm);d.position.set(sx*4.2,-.6,(B0+B1)/2);s.add(d)});
+ [B0+6,(B0+B1)/2,B1-6].forEach(z=>{const pr=new THREE.Mesh(new THREE.BoxGeometry(9,3.4,1.6),cm);pr.position.set(0,-2.2,z);s.add(pr)});
+ // reflektör çubukları (yol kenarı)
+ const rfM=new THREE.MeshStandardMaterial({color:0x222222,emissive:0xff8a2a,emissiveIntensity:2.5});
+ for(let z=-120;z<B0;z+=12)[-1,1].forEach(sx=>{const p=new THREE.Mesh(new THREE.BoxGeometry(.12,.9,.12),new THREE.MeshStandardMaterial({color:0xdddddd}));p.position.set(sx*4.4,.45,z);s.add(p);const q=new THREE.Mesh(new THREE.BoxGeometry(.13,.12,.13),rfM);q.position.set(sx*4.4,.8,z);s.add(q)});
+ for(let z=B0;z<B1;z+=6)[-1,1].forEach(sx=>{const q=new THREE.Mesh(new THREE.BoxGeometry(.06,.1,.2),rfM);q.position.set(sx*3.76,.85,z);s.add(q)});
+ const r=rng(2401);for(let i=0;i<40;i++){tree(s,-(9+r()*40),-150+r()*160,1+r()*.8,r);tree(s,9+r()*40,-150+r()*160,1+r()*.8,r)}for(let i=0;i<20;i++){tree(s,-(9+r()*40),B1+5+r()*120,1+r()*.8,r);tree(s,9+r()*40,B1+5+r()*120,1+r()*.8,r)}
+ // uzakta yerleşim ışıkları
+ const wm=new THREE.MeshStandardMaterial({color:0x111111,emissive:0xffc777,emissiveIntensity:2});for(let i=0;i<14;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(5+r()*4,3+r()*3,5),new THREE.MeshStandardMaterial({color:0x1a1c20}));b.position.set((r()<.5?-1:1)*(14+r()*30),1.5,B1+30+r()*60);s.add(b);const w=new THREE.Mesh(new THREE.PlaneGeometry(.8,.6),wm);w.position.set(b.position.x,b.position.y+.3,b.position.z-2.55);w.rotation.y=Math.PI;s.add(w)}
+ // hayvan ölüsü: yan yatmış büyükbaş (koyu renk)
+ const A=makeCow();A.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.color=new THREE.Color(0x5a4a3a)}});A.rotation.set(0,.4,Math.PI/2);A.position.set(-2.0,.5,52);s.add(A);
+ const C=makeCar(0x8c8f93);s.add(C);const O=makeCar(0xd0ccc2);O.rotation.y=Math.PI;s.add(O);
+ const hl=(car,z)=>{const sp=new THREE.SpotLight(0xfff1d6,320,70,.42,.5,1.2);sp.position.set(0,1.0,1.8);car.add(sp);const t=new THREE.Object3D();t.position.set(0,0,z);car.add(t);sp.target=t;return sp};
+ hl(C,25);hl(O,25);[C,O].forEach(c=>c.userData.hl.emissiveIntensity=3);
+ const M={ti:6.4,v:15,zA:52,xC:-1.85};M.zI=M.zA-2.5;
+ const sh=shards(s,70),du=dust(s,10,0x8c8478);
+ function upd(lt){const dt=lt-M.ti;let x=M.xC,z,yw=0;
+  if(dt<0)z=M.zI+M.v*dt;else{const k=1.8;z=M.zI+M.v*(1-Math.exp(-dt*k))/k;x=M.xC-1.4*sm(dt/.5);yw=-.55*sm(dt/.7)}
+  C.position.set(x,dt>0&&dt<.25?.15*Math.sin(dt/.25*Math.PI):0,z);C.rotation.set(0,yw,0);spinWheels(C,z);C.userData.bl.emissiveIntensity=dt>.05?6:.5;
+  O.position.set(1.85,0,M.zI+150-16*lt);spinWheels(O,16*lt);
+  const ip=new THREE.Vector3(M.xC,.6,M.zA-1);sh.upd(ip,dt,new THREE.Vector3(-.3,0,1));du.upd(ip.clone().setY(.3),dt);
+  return {dt,car:C,an:A,M}}
+ return {s,upd,M,bright:1.25}}
+S.push(buildS24());window.__S=S;
+
 
 window.__S=S;window.__THREE=THREE;window.__testCam=function(si,u,lt,P,L,f){const sc=S[si];const st=sc[u](lt);camera.position.set(...P);camera.fov=f||48;camera.updateProjectionMatrix();camera.lookAt(new THREE.Vector3(...L));renderer.toneMappingExposure=sc.bright||1;renderer.render(sc.s,camera);document.querySelectorAll('#ov,#tags,#cap').forEach(e=>e&&(e.innerHTML=''));return st.dt};
 // ---- kamera çekim listesi: CAMSEQ(t,T,st,[[çekim, başlangıç-anahtarı, +sn], ...]) ----

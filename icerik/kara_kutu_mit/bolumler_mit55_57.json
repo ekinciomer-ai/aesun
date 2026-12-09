@@ -1,0 +1,204 @@
+[
+ {
+  "N": 56,
+  "kod": "KK_MIT_55",
+  "havuz": "KK_MIT_55_GERI_MANEVRA",
+  "hookNo": "MİT #55",
+  "src": "Yargıtay",
+  "sahne": "S[21].upd (09.12 yeni sahne buildS22: gündüz şehir içi tek yönlü sokak, dört yönlü kavşak; sarı taksi kavşağa girip durur, geri geri gelir, kavşak girişindeki yaya geçidinde karşıya geçen yayaya sol arkasıyla çarpar; çarpma siyah ekran; TEMSİLİ)",
+  "pollQ": "ŞOFÖRE NE OLDU?",
+  "opts": [
+   [
+    "A",
+    "Kusursuz, beraat etti"
+   ],
+   [
+    "B",
+    "Kusur yayayla paylaşıldı"
+   ],
+   [
+    "C",
+    "Tam kusurlu, ceza aldı"
+   ]
+  ],
+  "dogru": "Doğru şık: C",
+  "sonuc": "SONUÇ: ŞOFÖRE 4.500 TL ADLİ PARA CEZASI",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Taksi kavşağın içinde geri gidiyordu"
+   ],
+   [
+    "İkinci ipucu",
+    "Yaya kavşakta karşıya geçiyordu"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Geri giderken kontrol sürücüde"
+   ]
+  ],
+  "reasons": [
+   [
+    "tam kusurlu",
+    "Taksi şoförü kazada tam kusurlu"
+   ],
+   [
+    "Taksirle yaralamadan",
+    "Suç: taksirle yaralama"
+   ],
+   [
+    "beraat isteği",
+    "Beraat isteği kabul edilmedi"
+   ]
+  ],
+  "hukumKey": "kabul edilmedi",
+  "ders1": "Geri manevrada <b style=\"color:#ffb15c\">yolu kontrol etmek sürücünün işi.</b>",
+  "ders2": "⚠️ Geri vitesten önce arkana bak,<br><b style=\"color:#34c759\">emin değilsen in ve kontrol et.</b>",
+  "black": "YAYA<br><span style=\"color:#ff453a\">AĞIR YARALANDI</span>",
+  "sc": 21,
+  "upd": "upd",
+  "tiL": 6.2,
+  "impKey": "yayaya çarpıyor",
+  "hookMain": "“GERİ GİDERKEN<br>ARKANA GİREN<br><span style=\"color:#ffb15c;font-size:1.25em\">YAYA</span><br>SUÇLUDUR”",
+  "camKaza": "{P=new THREE.Vector3(-8,10,-7);L=new THREE.Vector3(0,0,7);f=46;}",
+  "camRest": "{P=new THREE.Vector3(-8,10,-7);L=new THREE.Vector3(0,0,7);f=46;}",
+  "camKarar": "P=new THREE.Vector3(-6,7,-3);L=new THREE.Vector3(0,0,6);f=46;",
+  "tagsK": "tg+=tag3(st.car,1.9,'GERİ GERİ GİDEN TAKSİ','#ffd60a','#111');tg+=tag3(st.ped,2.1,'YAYA','#ff453a')",
+  "tagsS": "tg+=tag3(st.car,1.9,'GERİ MANEVRA','#ff453a');tg+=tag3(st.ped,2.1,'KAVŞAKTA YAYA','#ffd60a','#111')"
+ },
+ {
+  "N": 57,
+  "kod": "KK_MIT_56",
+  "havuz": "KK_MIT_56_KASIS",
+  "hookNo": "MİT #56",
+  "src": "Yargıtay",
+  "sahne": "S[22].upd (09.12 yeni sahne buildS23: gündüz şehir caddesi, sarı-siyah kasis + KASİS levhası; belediye otobüsü sağ şeritte kasise hızla girer, ön ve arka dingilde sarsılır; arka dingil kasisteyken siyah ekran; TEMSİLİ)",
+  "pollQ": "YOLCU TAZMİNAT ALDI MI?",
+  "opts": [
+   [
+    "A",
+    "Alamadı, tutunmamıştı"
+   ],
+   [
+    "B",
+    "Aldı: maddi + manevi"
+   ],
+   [
+    "C",
+    "Yalnız tedavi masrafını"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: 102.739 TL MADDİ + 25.000 TL MANEVİ TAZMİNAT",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Yolcuya göre otobüs kasise hızlı girdi"
+   ],
+   [
+    "İkinci ipucu",
+    "Savunma: yolcu sıkı tutunmadı"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Kusuru bilirkişi inceledi"
+   ]
+  ],
+  "reasons": [
+   [
+    "kusur dağılımını",
+    "Bilirkişinin kusur dağılımı benimsendi"
+   ],
+   [
+    "işleteni ve şoförü",
+    "İşleten ve şoför birlikte ödeyecek"
+   ],
+   [
+    "yaralı yolcuya",
+    "Manevi: yolcuya 20.000, diğer davacıya 5.000 TL"
+   ]
+  ],
+  "hukumKey": "diğer davacıya",
+  "ders1": "“Tutunmadı” savunması <b style=\"color:#ffb15c\">tazminatı engellemedi.</b>",
+  "ders2": "⚠️ Otobüste otururken de<br><b style=\"color:#34c759\">tutunmayı unutma.</b>",
+  "black": "YOLCU<br><span style=\"color:#ff453a\">AĞIR YARALANDI</span>",
+  "sc": 22,
+  "upd": "upd",
+  "tiL": 6.0,
+  "impKey": "yerinden",
+  "hookMain": "“TUTUNMADIYSAN<br>OTOBÜSTE<br><span style=\"color:#ffb15c;font-size:1.25em\">TAZMİNAT</span><br>YOK”",
+  "camKaza": "{const cz=Math.min(st.car.position.z,st.M.K+8);P=new THREE.Vector3(-5,7.5,cz-24);L=new THREE.Vector3(0,1,cz+6);f=50;}",
+  "camRest": "{const cz=Math.min(st.car.position.z,st.M.K+8);P=new THREE.Vector3(-5,7.5,cz-24);L=new THREE.Vector3(0,1,cz+6);f=50;}",
+  "camKarar": "P=new THREE.Vector3(-5,6,st.M.K-14);L=new THREE.Vector3(-1,1,st.M.K+4);f=50;",
+  "tagsK": "tg+=tag3(st.car,3.9,'BELEDİYE OTOBÜSÜ','#ffd60a','#111');tg+=tag3(st.kas,1.0,'KASİS','#ff453a')",
+  "tagsS": "tg+=tag3(st.car,3.9,'YOLCU EN ARKA KOLTUKTA','#ff453a')"
+ },
+ {
+  "N": 58,
+  "kod": "KK_MIT_57",
+  "havuz": "KK_MIT_57_HAYVAN_OLUSU",
+  "hookNo": "MİT #57",
+  "src": "Danıştay",
+  "stamp": "'DANIŞTAY<br>ONADI'",
+  "sahne": "S[23].upd (09.12 yeni sahne buildS24: gece, aydınlatmasız iki yönlü yol ve köprü; sağ şeritte yan yatmış hayvan ölüsü; otomobil farlarıyla gelir, çarpar, sağa savrulup köprü korkuluğuna yanaşır; çarpma siyah ekran; kazanın biçimi kararda ayrıntılı değil, TEMSİLİ)",
+  "pollQ": "ZARARI KİM ÖDEDİ?",
+  "opts": [
+   [
+    "A",
+    "Kimse, şanssızlık sayıldı"
+   ],
+   [
+    "B",
+    "Büyük kısmını idare"
+   ],
+   [
+    "C",
+    "Tamamını sürücü"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: İDARE %75 KUSURLU · 7.200 TL TAZMİNAT",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Hayvan ölüsü önceden bildirilmişti"
+   ],
+   [
+    "İkinci ipucu",
+    "İdare önlem almadı"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Sürücü de dikkatsizdi"
+   ]
+  ],
+  "reasons": [
+   [
+    "idare yüzde yetmiş beş",
+    "İdare %75 kusurlu"
+   ],
+   [
+    "sürücü yüzde yirmi beş",
+    "Sürücü %25 kusurlu"
+   ],
+   [
+    "dokuz bin altı yüz liralık",
+    "9.600 TL zararın 7.200 TL'si idareden"
+   ]
+  ],
+  "hukumKey": "yedi bin iki yüz lirasını",
+  "ders1": "Bildirilen tehlikeyi kaldırmamak <b style=\"color:#ffb15c\">idarenin kusuru.</b>",
+  "ders2": "⚠️ Gece yavaş git,<br><b style=\"color:#34c759\">yoldaki engeli hemen bildir.</b>",
+  "black": "ARAÇ<br><span style=\"color:#ff453a\">HASAR GÖRDÜ</span>",
+  "sc": 23,
+  "upd": "upd",
+  "tiL": 6.4,
+  "impKey": "fark etmeden",
+  "hookMain": "“ÖLÜ HAYVANA<br>ÇARPTIYSAN<br><span style=\"color:#ffb15c;font-size:1.25em\">KİMSE</span><br>ÖDEMEZ”",
+  "camKaza": "{const cz=Math.min(st.car.position.z,st.M.zA+2);P=new THREE.Vector3(-9,8,cz-16);L=new THREE.Vector3(-1,0,cz+12);f=50;}",
+  "camRest": "{const cz=Math.min(st.car.position.z,st.M.zA+2);P=new THREE.Vector3(-9,8,cz-16);L=new THREE.Vector3(-1,0,cz+12);f=50;}",
+  "camKarar": "P=new THREE.Vector3(-8,6,st.M.zA-14);L=new THREE.Vector3(-1,0,st.M.zA);f=50;",
+  "tagsK": "tg+=tag3(st.car,1.9,'OTOMOBİL','#ffd60a','#111');tg+=tag3(st.an,1.2,'HAYVAN ÖLÜSÜ','#ff453a')",
+  "tagsS": "tg+=tag3(st.an,1.4,'ÖNCEDEN BİLDİRİLMİŞTİ','#ff453a')"
+ }
+]

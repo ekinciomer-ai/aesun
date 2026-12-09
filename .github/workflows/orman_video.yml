@@ -1,0 +1,52 @@
+name: Kozmos Lab · Türkiye ormanları (aday al / kurgu)
+# YAYINLAMAZ. adim=aday_al: sunucudaki Pixabay aday panolarını "orman-calisma" dalına koyar.
+# adim=kurgu: sunucu/orman/plan_*.json planlarını GitHub makinesinde basar (Pixabay CDN, NASA GIBS, Copernicus WMS buradan indirilir),
+# ön izleme + pano + 95 MB'lık parçalara bölünmüş tam çözünürlük dosyayı "orman-calisma" dalına koyar (dal her seferinde sıfırlanır).
+on:
+  workflow_dispatch:
+    inputs:
+      adim: {description: "aday_al | kurgu", required: true}
+      planlar: {description: "kurgu için plan adları (boşlukla), ör. yatay s1 s2 s3", required: false, default: "yatay s1 s2 s3"}
+permissions: {contents: write}
+concurrency: {group: orman-video, cancel-in-progress: false}
+jobs:
+  calis:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Aday panolarını sunucudan al
+        if: inputs.adim == 'aday_al'
+        env: {ANAHTAR: "${{ secrets.SUNUCU_SSH }}", ADRES: "${{ secrets.SUNUCU_ADRES }}"}
+        run: |
+          mkdir -p ~/.ssh /tmp/cikti/aday
+          printf '%s' "$ANAHTAR" | python3 -c "import sys,re; t=sys.stdin.read().replace(chr(13),''); m=re.search(r'-----BEGIN ([A-Z ]+)-----(.*?)-----END \\1-----', t, re.S); g=re.sub(r'\\s+','',m.group(2)); print('-----BEGIN '+m.group(1)+'-----'); [print(g[i:i+70]) for i in range(0,len(g),70)]; print('-----END '+m.group(1)+'-----')" > ~/.ssh/k
+          chmod 600 ~/.ssh/k
+          ssh -i ~/.ssh/k -o StrictHostKeyChecking=accept-new -o BatchMode=yes -o ConnectTimeout=20 root@${ADRES} "tar czf - -C /opt/tampon/orman/aday pano" | tar xzf - -C /tmp/cikti/aday
+          rm -f ~/.ssh/k; ls /tmp/cikti/aday/pano | head
+      - name: Ortam
+        if: inputs.adim == 'kurgu'
+        run: |
+          sudo timeout 120 apt-get -qq update || true
+          sudo timeout 300 apt-get -qq install -y --no-install-recommends ffmpeg >/dev/null || true
+          ffmpeg -version | head -1
+      - name: Kurgu
+        if: inputs.adim == 'kurgu'
+        env: {PLANLAR: "${{ inputs.planlar }}"}
+        run: |
+          set -e
+          export KOK=/tmp/k SRC=$PWD/sunucu/orman; mkdir -p /tmp/cikti
+          for p in $PLANLAR; do
+            case "$p" in *[!a-z0-9_]*) echo "::error::geçersiz plan"; exit 1;; esac
+            python3 sunucu/orman/kurgu.py sunucu/orman/plan_$p.json 2>&1 | tee -a /tmp/cikti/gunluk.txt | grep -E "^NOT|Error|error" || true
+          done
+          cp /tmp/k/cikti/*_onizleme.mp4 /tmp/k/cikti/*_pano.jpg /tmp/cikti/ 2>/dev/null || true
+          mkdir -p /tmp/cikti/tam; cd /tmp/k/cikti
+          for f in $(ls *.mp4 | grep -v _onizleme); do split -b 95m -d "$f" "/tmp/cikti/tam/$f.parca"; sha256sum "$f" >> /tmp/cikti/tam/sha256.txt; done
+          ls -la /tmp/cikti /tmp/cikti/tam
+      - name: Dala koy
+        run: |
+          cd /tmp/cikti && git init -q && git checkout -q -b orman-calisma
+          git config user.name "aesun-yayin"; git config user.email "yayin@aksarayenerji.net"
+          git add -A && git commit -qm "orman: ${{ inputs.adim }} $(TZ=Europe/Istanbul date +'%d.%m %H:%M')"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" orman-calisma

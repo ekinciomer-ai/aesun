@@ -1,0 +1,46 @@
+{
+ "kod": "KZ_MRK_53_WATT",
+ "kanal": "KZ_TR",
+ "platformlar": [
+  "youtube"
+ ],
+ "format": "Short",
+ "seri": "Merak Lab",
+ "dil": "tr",
+ "kategori": "27",
+ "sentetik": true,
+ "ekran_yazisi": "tasarim",
+ "ureten": "Claude",
+ "hedef_kitle": "Türkiye, 16-45, bilim/teknoloji/enerji meraklıları",
+ "konu": "Sen kaç vatlık bir makinesin? 💡 #shorts",
+ "grup": "KZ_MRK",
+ "amac": "Merak Lab serisi: soru kancası + 3D mekanizma + adım adım hesap + net cevap (chionglab formatının Kozmos Lab uyarlaması). Ölçüt: izlemeyi seçme ≥%55, ortalama izleme ≥%70, yorum sayısı.",
+ "baslik": "Sen kaç vatlık bir makinesin? 💡 #shorts",
+ "aciklama": "ABD Gıda ve İlaç Dairesi (FDA) besin etiketlerinde günde 2.000 kaloriyi genel ölçü olarak kullanır (gerçek ihtiyaç yaş, boy, kilo ve hareketliliğe göre değişir). Besin etiketindeki 'kalori' kilokaloridir; USGS'ye göre 1 kilokalori = 4.184 jul. 2.000 × 4.184 = 8.368.000 J ≈ 8,4 milyon J. Bir günde 86.400 saniye var: 8.368.000 ÷ 86.400 ≈ 97 W, yani eski tip 100 W'lık bir akkor ampul kadar. Günlük toplam 8.368.000 ÷ 3.600 ≈ 2.324 Wh ≈ 2,3 kWh. Telefon pili 5.000 mAh × 3,85 V ≈ 19 Wh → ≈ 120 telefon. Elli kişi × 97 W ≈ 4.850 W; bu, 2.000 W'lık iki su ısıtıcısından fazla. Vücudun harcadığı enerjinin büyük kısmı sonunda ısı olarak çevreye geçer; kalabalık odaların ısınması bundandır.\n\nSenin tahminin neydi? Yorumlara yaz 👇\n\nBu video bir fizik hesabıdır, beslenme tavsiyesi değildir. Animasyon şematiktir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: FDA — Calories on the Nutrition Facts Label (fda.gov); USGS Water Science School — Specific Heat Capacity and Water (1 kcal = 4.184 J); telefon pili 5.000 mAh × 3,85 V (önceki bölümlerle aynı varsayım).\n\n#kozmoslab #enerji #fizik #watt #kalori #bilim #merak #shorts",
+ "etiketler": [
+  "watt",
+  "kalori",
+  "enerji",
+  "insan vücudu",
+  "fizik",
+  "jul",
+  "kilovatsaat",
+  "merak lab",
+  "kozmos lab",
+  "shorts"
+ ],
+ "kaynaklar": [
+  "FDA, Calories on the Nutrition Facts Label (fda.gov/food/nutrition-facts-label/calories-nutrition-facts-label): '2,000 calories a day is used as a general guide for nutrition advice' (ihtiyacın yaş, cinsiyet, boy, kilo ve harekete göre değiştiği de belirtilir)",
+  "FDA, How to Understand and Use the Nutrition Facts Label: '2,000 calories a day is used as a general guide for nutrition advice.'",
+  "USGS Water Science School – Specific Heat Capacity and Water: '4,184 Joules of heat (1 kilocalorie)' (besin kalorisi = kilokalori)",
+  "Hesap: 2.000 × 4.184 = 8.368.000 J; ÷ 86.400 sn = 96,85 W ≈ 97 W; ÷ 3.600 = 2.324 Wh ≈ 2,3 kWh; ÷ 19,25 Wh ≈ 121 telefon; 50 × 96,85 ≈ 4.843 W ≈ 4.850 W > 2 × 2.000 W",
+  "Telefon pili: 5.000 mAh × 3,85 V nominal = 19,25 Wh (#02, #20, #24 ile aynı varsayım); su ısıtıcısı 2.000 W (#24 ile aynı varsayım); eski tip akkor ampul 100 W (genel ürün sınıfı)"
+ ],
+ "lisans": {
+  "muzik": "özgün, kodla sentez (numpy) atmosfer + efektler, telif yok",
+  "gorsel": "kodla üretilmiş özgün 3D animasyon (three.js); gezegen dokuları kodla üretildi (kara maskesi: global-land-mask/GLOBE, kamu malı veri)",
+  "ses": "Google Gemini TTS (onaylı ses kütüphanesi), yapay zekâ sesi"
+ },
+ "kaynak_dosya": "/opt/aesun/video_bekleyen/KZ_MRK_53_WATT.mp4",
+ "kaynak_url": "https://raw.githubusercontent.com/ekinciomer-ai/aesun/video-onizleme/KZ_MRK_53_WATT.mp4"
+}

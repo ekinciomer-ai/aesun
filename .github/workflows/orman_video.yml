@@ -1,6 +1,7 @@
 name: Kozmos Lab · Türkiye ormanları (aday al / kurgu)
 # YAYINLAMAZ. adim=aday_al: sunucudaki Pixabay aday panolarını "orman-calisma" dalına koyar.
 # adim=kurgu: sunucu/orman/plan_*.json planlarını GitHub makinesinde basar (Pixabay CDN, NASA GIBS, Copernicus WMS buradan indirilir),
+# adim=sunucuya: biten videoları orman-calisma* dallarından birleştirip sunucuda /opt/aesun/video_bekleyen/ altına koyar (YouTube kuyruğu sunucu_video ile kullanır).
 # ön izleme + pano + 95 MB'lık parçalara bölünmüş tam çözünürlük dosyayı "orman-calisma" dalına koyar (dal her seferinde sıfırlanır).
 on:
   workflow_dispatch:
@@ -63,7 +64,32 @@ jobs:
           mkdir -p /tmp/cikti/tam; cd /tmp/k/cikti
           for f in $(ls *.mp4 | grep -v _onizleme); do split -b 95m -d "$f" "/tmp/cikti/tam/$f.parca"; sha256sum "$f" >> /tmp/cikti/tam/sha256.txt; done
           ls -la /tmp/cikti /tmp/cikti/tam
+      - name: Sunucuya gönder
+        if: inputs.adim == 'sunucuya'
+        env: {ANAHTAR: "${{ secrets.SUNUCU_SSH }}", ADRES: "${{ secrets.SUNUCU_ADRES }}", PLANLAR: "${{ inputs.planlar }}"}
+        run: |
+          set -e
+          mkdir -p ~/.ssh /tmp/gon
+          printf '%s' "$ANAHTAR" | python3 -c "import sys,re; t=sys.stdin.read().replace(chr(13),''); m=re.search(r'-----BEGIN ([A-Z ]+)-----(.*?)-----END \\1-----', t, re.S); g=re.sub(r'\\s+','',m.group(2)); print('-----BEGIN '+m.group(1)+'-----'); [print(g[i:i+70]) for i in range(0,len(g),70)]; print('-----END '+m.group(1)+'-----')" > ~/.ssh/k
+          chmod 600 ~/.ssh/k
+          S="ssh -i $HOME/.ssh/k -o StrictHostKeyChecking=accept-new -o BatchMode=yes -o ConnectTimeout=20 root@$ADRES"
+          # PLANLAR biçimi: dal:DOSYA dal:DOSYA ...  (ör. orman-calisma-3:KZ_ORMAN_YATAY)
+          for x in $PLANLAR; do
+            dal=${x%%:*}; ad=${x#*:}
+            case "$dal$ad" in *[!A-Za-z0-9_-]*) echo "::error::geçersiz girdi"; exit 1;; esac
+            rm -rf /tmp/d && mkdir /tmp/d && git fetch -q --depth=1 origin "$dal" && git archive FETCH_HEAD tam | tar x -C /tmp/d
+            cat /tmp/d/tam/$ad.mp4.parca* > /tmp/gon/$ad.mp4
+            (cd /tmp/gon && grep " $ad.mp4\$" /tmp/d/tam/sha256.txt | sha256sum -c -)
+          done
+          ls -la /tmp/gon; TOPLAM=$(du -sm /tmp/gon | cut -f1)
+          BOS=$($S "mkdir -p /opt/aesun/video_bekleyen && df -m --output=avail /opt/aesun/video_bekleyen | tail -1")
+          echo "NOT: gönderilecek ${TOPLAM} MB, sunucuda boş ${BOS} MB"
+          if [ "$BOS" -lt $((TOPLAM+800)) ]; then echo "::error::sunucuda yer yok (${BOS} MB)"; exit 1; fi
+          for f in /tmp/gon/*.mp4; do $S "cat > /opt/aesun/video_bekleyen/$(basename $f).tmp && mv /opt/aesun/video_bekleyen/$(basename $f).tmp /opt/aesun/video_bekleyen/$(basename $f)" < "$f"; done
+          $S "ls -la /opt/aesun/video_bekleyen/ | grep KZ_ORMAN; df -h /opt/aesun | tail -1"
+          rm -f ~/.ssh/k
       - name: Dala koy
+        if: inputs.adim != 'sunucuya'
         run: |
           cd /tmp/cikti && git init -q && git checkout -q -b "${{ inputs.dal }}"
           git config user.name "aesun-yayin"; git config user.email "yayin@aksarayenerji.net"

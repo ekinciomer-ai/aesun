@@ -32,7 +32,7 @@ jobs:
           # değişiklik yapan her işlemden önce anlık yedek (salt okunur işlemler hariç); yedek alınamazsa işlem durur
           case "$ISLEM" in *_bak|*bak|durum*|envanter|*tani*|kapasite*|*_tur|veri_tani|yedek_kur|yedek_*) ON="";;
             disk_temizle|tampon_temizle) ON="";;  # yalnız yeniden üretilebilen önbellek/imaj/günlük siler; disk doluyken ön yedek alınamaz
-            gh_anahtar_yenile) ON="";;  # kendi dosya yedeğini alır (.env.yedek_*); acil işte 15 dk'lık tam yedek beklenmez
+            gh_anahtar_yenile|saglik_hizli) ON="";;  # kendi dosya yedeğini alır (.env.yedek_*); acil işte 15 dk'lık tam yedek beklenmez
             yt_kur) ON="mkdir -p /opt/aesun/youtube/yedek && cp -a /opt/aesun/youtube/kanallar /opt/aesun/youtube/yedek/kanallar_$(date +%Y%m%d_%H%M%S) 2>/dev/null || true; echo 'NOT: youtube hizli yedek alindi';";;
             *) ON="if [ -x /opt/aesun/yedek/yedekle.sh ]; then timeout 900 /opt/aesun/yedek/yedekle.sh on_degisiklik && echo 'NOT: ön yedek alındı' || { echo 'NOT: HATA ön yedek alınamadı, işlem durduruldu'; exit 1; }; fi;";; esac
           # Acil/sistem işleri ayrı kilitte: uzun medya işlerinin (video, ses, indirme) arkasında beklemez (9 Ara).

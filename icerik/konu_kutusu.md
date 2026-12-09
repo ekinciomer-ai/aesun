@@ -46,3 +46,7 @@ Yazım: `- [tarih verildi] konu · (varsa not)`
 - [08.12.2026] FIVB Kadınlar Kulüpler Dünya Şampiyonası (VakıfBank, Eczacıbaşı) ↔ voleybolun İstanbul'a gelişi 1919 · AS_SP_VOLEYBOL1919 · önerilen 09.12 13:00 (gündem, otomatik, 2D)
 - [08.12.2026] LASK–Fenerbahçe (9 Aralık, Şampiyonlar Ligi) ↔ Fenerbahçe'nin ilk Avrupa maçı, Csepel 1959 · AS_SP_FENER1959 · önerilen 09.12 16:30 (gündem, otomatik, eskiz)
 - [08.12.2026] 10 Aralık Nobel ödül töreni ↔ Alfred Nobel'in vasiyeti 1895 · AS_GT_NOBEL1895 · önerilen 09.12 19:30 (gündem, otomatik, 2D)
+- [09.12.2026] 10 Aralık Dünya İnsan Hakları Günü ↔ İnsan Hakları Evrensel Beyannamesi, 10.12.1948 · AS_GT_INSANHAK1948 · önerilen 10.12 10:00 (gündem, otomatik, eskiz)
+- [09.12.2026] Petrol fiyatları manşette (Brent 90 $ üstü) ↔ Türkiye'nin ilk petrolü, Raman 1946 · AS_GT_RAMAN1946 · önerilen 10.12 13:00 (gündem, otomatik, 2D)
+- [09.12.2026] Türkiye zeytinyağında dünya ikincisi ↔ Klazomenai zeytinyağı işliği, MÖ 6. yy Urla · AS_GT_KLAZOMENAI · önerilen 10.12 16:30 (gündem, otomatik, eskiz)
+- [09.12.2026] Leverkusen–Beşiktaş (10 Aralık, Avrupa Ligi) ↔ Beşiktaş'ın Avrupa'daki ilk maçları 1958 · AS_SP_BJK1958 · önerilen 10.12 19:30 (gündem, otomatik, 2D)

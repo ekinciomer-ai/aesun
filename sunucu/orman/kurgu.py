@@ -23,22 +23,28 @@ for hk,h in P.get("haritalar",{}).items():
     zem=f"{KOK}/harita/{hk}_zemin.jpg"; orm=f"{KOK}/harita/{hk}_orman.png"
     wms("https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi",{"SERVICE":"WMS","REQUEST":"GetMap","VERSION":"1.1.1","LAYERS":"BlueMarble_ShadedRelief_Bathymetry","STYLES":"","SRS":"EPSG:4326","BBOX":bb,"WIDTH":w,"HEIGHT":hh,"FORMAT":"image/jpeg"},zem)
     if h.get("orman") and not (os.path.exists(orm) and os.path.getsize(orm)>5000):
-        # Copernicus ImageServer büyük isteklerde 503 verebiliyor: 4x4 parça + yeniden deneme, sonra birleştir
-        import time
-        x0,y0,x1,y1=h["bbox"]; n=4; pw,ph=w//n,hh//n; par=[]
-        for j in range(n):
-            for i in range(n):
-                b=(x0+(x1-x0)*i/n, y1-(y1-y0)*(j+1)/n, x0+(x1-x0)*(i+1)/n, y1-(y1-y0)*j/n); yol=f"{KOK}/harita/{hk}_o_{j}{i}.png"
-                for dene in range(6):
-                    try:
-                        wms("https://image.discomap.eea.europa.eu/arcgis/services/GioLandPublic/HRL_ForestType_2018/ImageServer/WMSServer",{"SERVICE":"WMS","REQUEST":"GetMap","VERSION":"1.1.1","LAYERS":"HRL_ForestType_2018:FTY_MosaicSymbology","STYLES":"","SRS":"EPSG:4326","BBOX":",".join(str(v) for v in b),"WIDTH":pw,"HEIGHT":ph,"FORMAT":"image/png","TRANSPARENT":"TRUE"},yol); break
-                    except Exception as e:
-                        print("orman parçası yeniden",j,i,type(e).__name__,flush=True); time.sleep(5+dene*5)
-                else: raise SystemExit("NOT: HATA Copernicus orman katmanı alınamadı")
-                par.append(yol)
-        g=[]; [g.extend(["-i",p]) for p in par]
-        lay="|".join(f"{(k%n)*pw}_{(k//n)*ph}" for k in range(n*n))
-        ff(*g,"-filter_complex","".join(f"[{k}:v]format=rgba[p{k}];" for k in range(n*n))+"".join(f"[p{k}]" for k in range(n*n))+f"xstack=inputs={n*n}:layout={lay}:fill=0x00000000,format=rgba[v]","-map","[v]","-frames:v","1",orm)
+        # Ağaç örtüsü: Hansen/UMD/Google/USGS/NASA Global Forest Change (Landsat, 2000 ağaç örtüsü, CC BY 4.0).
+        # Web Mercator karoları (z=7) indirilir, EPSG:4326 eşdikdörtgen bbox'a yeniden örneklenir.
+        import math, numpy as np
+        from PIL import Image
+        Z=h.get("z",7); N=2**Z; x0,y0,x1,y1=h["bbox"]
+        def tx(lon): return (lon+180)/360*N
+        def ty(lat): r=math.radians(lat); return (1-math.log(math.tan(r)+1/math.cos(r))/math.pi)/2*N
+        X0,X1=int(tx(x0)),int(tx(x1)); Y0,Y1=int(ty(y1)),int(ty(y0))
+        mos=np.zeros(((Y1-Y0+1)*256,(X1-X0+1)*256),dtype=np.uint8)
+        for X in range(X0,X1+1):
+            for Y in range(Y0,Y1+1):
+                yol=f"{KOK}/harita/h{Z}_{X}_{Y}.png"
+                try: indir(f"https://storage.googleapis.com/earthenginepartners-hansen/tiles/gfc_v1.4/tree_alpha/{Z}/{X}/{Y}.png",yol)
+                except Exception as e: print("karo yok",X,Y,type(e).__name__); continue
+                a_=np.array(Image.open(yol).convert("RGBA"))[:,:,3]; mos[(Y-Y0)*256:(Y-Y0+1)*256,(X-X0)*256:(X-X0+1)*256]=a_
+        lons=np.linspace(x0,x1,w,endpoint=False)+(x1-x0)/w/2; lats=np.linspace(y1,y0,hh,endpoint=False)-(y1-y0)/hh/2
+        px=((lons+180)/360*N-X0)*256; r=np.radians(lats); py=((1-np.log(np.tan(r)+1/np.cos(r))/np.pi)/2*N-Y0)*256
+        px=np.clip(px.astype(int),0,mos.shape[1]-1); py=np.clip(py.astype(int),0,mos.shape[0]-1)
+        cov=mos[py[:,None],px[None,:]].astype(float)  # 0..100 ağaç örtüsü %
+        al=np.clip((cov-10)/50,0,1)**0.8*235  # %10 altı gösterilmez
+        out=np.zeros((hh,w,4),dtype=np.uint8); out[...,0]=np.where(cov>50,20,90); out[...,1]=np.where(cov>50,150,215); out[...,2]=np.where(cov>50,60,110); out[...,3]=al.astype(np.uint8)
+        Image.fromarray(out,"RGBA").save(orm); print("NOT: ağaç örtüsü katmanı hazır",X1-X0+1,"x",Y1-Y0+1,"karo")
 print("NOT: haritalar hazır")
 RENK="eq=contrast=1.06:saturation=1.12:brightness=0.0,vignette=PI/6"
 def zoomvf(z0,z1,n):

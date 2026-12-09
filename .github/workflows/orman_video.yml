@@ -47,6 +47,7 @@ jobs:
           sudo timeout 120 apt-get -qq update || true
           sudo timeout 300 apt-get -qq install -y --no-install-recommends ffmpeg >/dev/null || true
           ffmpeg -version | head -1
+          python3 -m pip install -q --break-system-packages pillow numpy || pip install -q pillow numpy
       - name: Kurgu
         if: inputs.adim == 'kurgu'
         env: {PLANLAR: "${{ inputs.planlar }}"}

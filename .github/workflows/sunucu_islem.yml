@@ -36,7 +36,7 @@ jobs:
             yt_kur) ON="mkdir -p /opt/aesun/youtube/yedek && cp -a /opt/aesun/youtube/kanallar /opt/aesun/youtube/yedek/kanallar_$(date +%Y%m%d_%H%M%S) 2>/dev/null || true; echo 'NOT: youtube hizli yedek alindi';";;
             *) ON="if [ -x /opt/aesun/yedek/yedekle.sh ]; then timeout 900 /opt/aesun/yedek/yedekle.sh on_degisiklik && echo 'NOT: ön yedek alındı' || { echo 'NOT: HATA ön yedek alınamadı, işlem durduruldu'; exit 1; }; fi;";; esac
           # Acil/sistem işleri ayrı kilitte: uzun medya işlerinin (video, ses, indirme) arkasında beklemez (9 Ara).
-          case "$ISLEM" in gh_anahtar_yenile|isler_bak|isler_ac|isler_guncelle|onar_esitleme|bekci_guncelle|api_guncelle) KILIT=/var/lock/aesun_sistem.lock;;
+          case "$ISLEM" in gh_anahtar_yenile|saglik_hizli|isler_bak|isler_ac|isler_guncelle|onar_esitleme|bekci_guncelle|api_guncelle) KILIT=/var/lock/aesun_sistem.lock;;
             *) KILIT=/var/lock/aesun_islem.lock;; esac
           echo "NOT: sırada bekleniyor ($KILIT)"
           set +e  # hata olsa da NOT satırları duyuruya düşsün

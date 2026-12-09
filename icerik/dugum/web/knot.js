@@ -283,7 +283,28 @@ function mooringScene() {
   water.position.set(0, 18, -0.6); g.add(water);
   return g;
 }
-const PROPS = { stake: stakeScene(), fence: fenceScene(), mooring: mooringScene(), bollard: bollard(), trunk: trunk(), ring: ring(), pulley: pulley(), plate: plate(), fairlead: fairlead() };
+function bundle(kind) {
+  const g = new THREE.Group(), Rb = 1.4, Lb = 5.2;
+  if (kind === 'logs') {
+    const bark = barkTexture(), end = new THREE.MeshStandardMaterial({ color: 0xc8a06a, roughness: 0.9 });
+    const side = new THREE.MeshStandardMaterial({ map: bark, bumpMap: bark, bumpScale: 3, roughness: 0.95 });
+    const r = 0.36;
+    for (let a = 0; a < 3; a++) for (let i = -3; i <= 3; i++) {
+      const y0 = -0.95 + a * 0.62, x0 = i * 0.68 * 0.62 + (a % 2) * 0.2; if (x0 * x0 + (y0) ** 2 > (Rb - r) ** 2) continue;
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, Lb - Math.random() * 0.6, 20), [side, end, end]);
+      m.position.set(x0, 0, Rb + y0); m.castShadow = m.receiveShadow = true; g.add(m);
+    }
+    const core = new THREE.Mesh(new THREE.CylinderGeometry(Rb - 0.12, Rb - 0.12, Lb - 0.9, 32), side); core.position.z = Rb; core.receiveShadow = true; g.add(core);
+  } else {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(Rb, Rb, Lb, 48),
+      new THREE.MeshStandardMaterial(kind === 'mat' ? { color: 0x2f6fb3, roughness: 0.85 } : { color: 0xf2efe6, roughness: 0.7 }));
+    m.position.z = Rb; m.castShadow = m.receiveShadow = true; g.add(m);
+    const sp = new THREE.Mesh(new THREE.TorusGeometry(Rb * 0.55, 0.04, 8, 48), new THREE.MeshStandardMaterial({ color: kind === 'mat' ? 0x1d4f86 : 0xcfcabc }));
+    sp.rotation.x = Math.PI / 2; sp.position.set(0, Lb / 2 + 0.01, Rb); g.add(sp);
+  }
+  return g;
+}
+const PROPS = { logs: bundle('logs'), mat: bundle('mat'), sail: bundle('sail'), stake: stakeScene(), fence: fenceScene(), mooring: mooringScene(), bollard: bollard(), trunk: trunk(), ring: ring(), pulley: pulley(), plate: plate(), fairlead: fairlead() };
 Object.values(PROPS).forEach(p => { p.visible = false; props.add(p); });
 
 // ---------- zaman çizelgesi ----------
@@ -388,10 +409,10 @@ function postFrame(F, f) {
   let pr = PROPS[KN.post];
   if (F.k === 'usage') {
     pr = PROPS[USAGE[F.j][0]]; TINT = 0.0;
-    ground.material.map = USAGE[F.j][0] === 'mooring' ? WOOD_T : GRASS_T;
+    ground.material.map = ['mooring', 'sail'].includes(USAGE[F.j][0]) ? WOOD_T : GRASS_T;
     setRope(sampleCurve(PT), 1e9);
     const a = -0.7 + F.u * 0.8;
-    camera.up.set(0, 0, 1); camera.position.set(Math.sin(a) * 7.8, -Math.cos(a) * 7.8, 3.6); camera.lookAt(0, 0, 1.6);
+    { const C = KN.cam || { d: 7.8, h: 3.6, tz: 1.6 }; camera.up.set(0, 0, 1); camera.position.set(Math.sin(a) * C.d, -Math.cos(a) * C.d, C.h); camera.lookAt(0, 0, C.tz); }
     setText('NEREDE KULLANILIR?', KN.usageSub, USAGE[F.j][1], false, [F.j, NU], false);
     if (F.u < 0.12) $('fade').style.opacity = 1 - F.u / 0.12;
   } else {
@@ -402,8 +423,9 @@ function postFrame(F, f) {
     else { const u = F.k === 'tight' ? F.u : 1; setRope(sampleCurve(lerpCP(P, PT, u)), 1e9);
       zoom = F.k === 'end' ? ease(Math.min(1, F.u / 0.5)) : 0;
       setText(KN.title, '', F.k === 'tight' ? KN.tightCap : KN.endCap, F.k === 'end', null, true); }
-    const d = 8.6 - zoom * 2.4, a = F.k === 'title' ? -0.5 + t * 0.12 : Math.sin(t * 0.25) * 0.12;
-    camera.up.set(0, 0, 1); camera.position.set(Math.sin(a) * d, -Math.cos(a) * d, 3.5 - zoom * 0.6); camera.lookAt(0, 0, 1.65);
+    const C = KN.cam || { d: 8.6, h: 3.5, tz: 1.65 };
+    const d = C.d - zoom * C.d * 0.28, a = F.k === 'title' ? -0.5 + t * 0.12 : Math.sin(t * 0.25) * 0.12;
+    camera.up.set(0, 0, 1); camera.position.set(Math.sin(a) * d, -Math.cos(a) * d, C.h - zoom * 0.6); camera.lookAt(0, 0, C.tz);
   }
   ground.material.needsUpdate = true; pr.visible = true;
   renderer.render(scene, camera); return true;

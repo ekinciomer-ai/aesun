@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-09T13:09+03:00",
+ "olusturma": "2026-12-09T13:19+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -124,10 +124,14 @@
   "Yolu Seç !": {
    "gunluk_short_kotasi": 4,
    "seri_dagilimi": {
-    "Yolu Seç · Hayatta Kalma İkilemi": 2,
-    "Mühürlü Dosya #01 · Bölüm 2 Destek": 2
+    "Yaban Hayatı": 2
    },
    "durdurulan": [
+    "Yolu Seç · Hayatta Kalma İkilemi",
+    "Mühürlü Dosya #01 · Bölüm 2 Destek",
+    "Yolu Seç · Isınma Turu",
+    "Mühürlü Dosya #01 · Bölüm 3 Destek",
+    "Mühürlü Dosya · Bilgi Kartları",
     "Kara Kutu · Hukuk Dosyaları",
     "Kara Kutu · Tarihin Mahkeme Dosyaları",
     "20 Yıllık Sır"
@@ -1003,11 +1007,11 @@
    "kanal": "Yolu Seç !",
    "seri": "Kara Kutu · Hukuk Dosyaları",
    "karar": "DURDUR",
-   "neden": "son 3 videonun hiçbiri tutmadı, tutma oranı %17",
+   "neden": "son 3 videonun hiçbiri tutmadı, tutma oranı %0",
    "olculen": 6,
    "erken": 0,
    "medyan_48sa": 114,
-   "tutma_orani": 17,
+   "tutma_orani": 0,
    "izlenme_yuzde": 52,
    "en_iyi": {
     "baslik": "Evi Boyatmadan Çıktı, Depozitosunu Geri Aldı! | KARA KUTU #1",
@@ -1034,12 +1038,12 @@
   {
    "kanal": "Yolu Seç !",
    "seri": "Mühürlü Dosya #01 · Bölüm 2 Destek",
-   "karar": "ARTIR",
-   "neden": "videoların %100'i tuttu (eşik 262 izlenme / 48 sa)",
+   "karar": "DURDUR",
+   "neden": "son 3 videonun hiçbiri tutmadı, tutma oranı %0",
    "olculen": 3,
    "erken": 0,
    "medyan_48sa": 470,
-   "tutma_orani": 100,
+   "tutma_orani": 0,
    "izlenme_yuzde": 39,
    "en_iyi": {
     "baslik": "Kör kuyunun ucunda 7 yıllık ses cihazı buldun: Alır mısın, kuyuya mı inersin? 💾🐍 #shorts",
@@ -1050,12 +1054,12 @@
   {
    "kanal": "Yolu Seç !",
    "seri": "Mühürlü Dosya #01 · Bölüm 3 Destek",
-   "karar": "ARTIR",
-   "neden": "videoların %67'i tuttu (eşik 262 izlenme / 48 sa)",
+   "karar": "DURDUR",
+   "neden": "son 3 videonun hiçbiri tutmadı, tutma oranı %0",
    "olculen": 3,
    "erken": 0,
    "medyan_48sa": 407,
-   "tutma_orani": 67,
+   "tutma_orani": 0,
    "izlenme_yuzde": 44,
    "en_iyi": {
     "baslik": "2019 ses kaydında halat koptu! Mert’in son saniyelerinde ne duyuldu? 🎙️🕳️ #shorts",
@@ -1066,12 +1070,12 @@
   {
    "kanal": "Yolu Seç !",
    "seri": "Mühürlü Dosya · Bilgi Kartları",
-   "karar": "SÜRDÜR",
-   "neden": "tutma oranı %17",
+   "karar": "DURDUR",
+   "neden": "son 3 videonun hiçbiri tutmadı, tutma oranı %0",
    "olculen": 6,
    "erken": 0,
    "medyan_48sa": 128,
-   "tutma_orani": 17,
+   "tutma_orani": 0,
    "izlenme_yuzde": 31,
    "en_iyi": {
     "baslik": "Kuyunun ağzında tozlar aşağı çekiliyor: İner misin, kaçar mısın? 🌪️🕳️ #shorts",
@@ -1082,24 +1086,27 @@
   {
    "kanal": "Yolu Seç !",
    "seri": "Yaban Hayatı",
-   "karar": "DENE",
-   "neden": "0 ölçülmüş video var, karar için en az 3 gerekli",
-   "olculen": 0,
-   "erken": 3,
-   "medyan_48sa": null,
-   "tutma_orani": null,
+   "karar": "ARTIR",
+   "neden": "videoların %67'i tuttu (eşik 7094 izlenme / 48 sa)",
+   "olculen": 3,
+   "erken": 0,
+   "medyan_48sa": 9493,
+   "tutma_orani": 67,
    "izlenme_yuzde": null,
-   "en_iyi": null
+   "en_iyi": {
+    "baslik": "Kara Kurt vs Dağ Keçisi: Uçurumda İnanılmaz Final! 🐺🏔️ #shorts",
+    "i48": 92666
+   }
   },
   {
    "kanal": "Yolu Seç !",
    "seri": "Yolu Seç · Hayatta Kalma İkilemi",
-   "karar": "ARTIR",
-   "neden": "videoların %75'i tuttu (eşik 262 izlenme / 48 sa)",
+   "karar": "DURDUR",
+   "neden": "son 3 videonun hiçbiri tutmadı, tutma oranı %0",
    "olculen": 4,
    "erken": 0,
    "medyan_48sa": 612,
-   "tutma_orani": 75,
+   "tutma_orani": 0,
    "izlenme_yuzde": 57,
    "en_iyi": {
     "baslik": "Deniz bir anda 50 metre çekildi: Kalıp izler misin, tepeye mi koşarsın? 🌊⚠️ #shorts",
@@ -1110,12 +1117,12 @@
   {
    "kanal": "Yolu Seç !",
    "seri": "Yolu Seç · Isınma Turu",
-   "karar": "ARTIR",
-   "neden": "videoların %58'i tuttu (eşik 262 izlenme / 48 sa)",
+   "karar": "DURDUR",
+   "neden": "son 3 videonun hiçbiri tutmadı, tutma oranı %0",
    "olculen": 12,
    "erken": 0,
    "medyan_48sa": 450,
-   "tutma_orani": 58,
+   "tutma_orani": 0,
    "izlenme_yuzde": 56,
    "en_iyi": {
     "baslik": "Yıllardır kapalı bir mağara kapısını aralarsan dışarı ilk ne sızar? ⚠️🌫️ #shorts",
@@ -1157,15 +1164,15 @@
   }
  ],
  "esikler": {
-  "LVL MAX": 3315,
   "Nasıl Yapıldı": 258,
-  "Yolu Seç !": 262,
-  "Ancient Studio": 219,
+  "Yolu Seç !": 7094,
   "Antik Stüdyo": 637,
-  "Estudio Antiguo": 136,
-  "Kozmos Lab TR": 216,
+  "Ancient Studio": 219,
+  "Kozmos Lab": 95,
+  "LVL MAX": 3315,
   "Ömür Dediğin": 71,
-  "Kozmos Lab": 95
+  "Kozmos Lab TR": 216,
+  "Estudio Antiguo": 136
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1382,8 +1389,8 @@
     "medyan": 255
    },
    "21:00": {
-    "n": 3,
-    "medyan": 247
+    "n": 6,
+    "medyan": 2404
    }
   },
   "Nasıl Yapıldı": {
@@ -1997,7 +2004,7 @@
   "Kozmos Lab TR: son 6 Short'tan 2 tanesi tuttu (eşik 216 izlenme / 48 sa).",
   "LVL MAX: son 6 Short'tan 0 tanesi tuttu (eşik 3315 izlenme / 48 sa).",
   "Nasıl Yapıldı: son 6 Short'tan 6 tanesi tuttu (eşik 258 izlenme / 48 sa).",
-  "Yolu Seç !: son 6 Short'tan 1 tanesi tuttu (eşik 262 izlenme / 48 sa).",
+  "Yolu Seç !: son 6 Short'tan 2 tanesi tuttu (eşik 7094 izlenme / 48 sa).",
   "Ömür Dediğin: son 6 Short'tan 4 tanesi tuttu (eşik 71 izlenme / 48 sa).",
   "Ancient Studio · Tarihi Magazin: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Ancient Studio · Tarihin Patileri: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
@@ -2020,12 +2027,14 @@
   "Nasıl Yapıldı · Sistem Nasıl Çalışır?: ARTIR — videoların %83'i tuttu (eşik 258 izlenme / 48 sa).",
   "Nasıl Yapıldı · Türkiye'nin En'leri: ARTIR — videoların %100'i tuttu (eşik 258 izlenme / 48 sa).",
   "Yolu Seç ! · 20 Yıllık Sır: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
-  "Yolu Seç ! · Kara Kutu · Hukuk Dosyaları: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %17.",
+  "Yolu Seç ! · Kara Kutu · Hukuk Dosyaları: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Yolu Seç ! · Kara Kutu · Tarihin Mahkeme Dosyaları: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
-  "Yolu Seç ! · Mühürlü Dosya #01 · Bölüm 2 Destek: ARTIR — videoların %100'i tuttu (eşik 262 izlenme / 48 sa).",
-  "Yolu Seç ! · Mühürlü Dosya #01 · Bölüm 3 Destek: ARTIR — videoların %67'i tuttu (eşik 262 izlenme / 48 sa).",
-  "Yolu Seç ! · Yolu Seç · Hayatta Kalma İkilemi: ARTIR — videoların %75'i tuttu (eşik 262 izlenme / 48 sa).",
-  "Yolu Seç ! · Yolu Seç · Isınma Turu: ARTIR — videoların %58'i tuttu (eşik 262 izlenme / 48 sa).",
+  "Yolu Seç ! · Mühürlü Dosya #01 · Bölüm 2 Destek: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
+  "Yolu Seç ! · Mühürlü Dosya #01 · Bölüm 3 Destek: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
+  "Yolu Seç ! · Mühürlü Dosya · Bilgi Kartları: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
+  "Yolu Seç ! · Yaban Hayatı: ARTIR — videoların %67'i tuttu (eşik 7094 izlenme / 48 sa).",
+  "Yolu Seç ! · Yolu Seç · Hayatta Kalma İkilemi: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
+  "Yolu Seç ! · Yolu Seç · Isınma Turu: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Ömür Dediğin · Eskiden Nasıl Yapılırdı?: ARTIR — videoların %67'i tuttu (eşik 71 izlenme / 48 sa).",
   "Ömür Dediğin · Toprak Uğruna: ARTIR — videoların %67'i tuttu (eşik 71 izlenme / 48 sa).",
   "Antik Stüdyo: en iyi yayın saati şimdilik 02:00 (medyan 1060 izlenme, 3 video).",
@@ -2034,7 +2043,7 @@
   "Kozmos Lab TR: en iyi yayın saati şimdilik 21:00 (medyan 950 izlenme, 14 video).",
   "Kozmos Lab: en iyi yayın saati şimdilik 02:00 (medyan 34 izlenme, 10 video).",
   "Ömür Dediğin: en iyi yayın saati şimdilik 10:00 (medyan 167 izlenme, 3 video).",
-  "Yolu Seç !: en iyi yayın saati şimdilik 17:00 (medyan 470 izlenme, 7 video).",
+  "Yolu Seç !: en iyi yayın saati şimdilik 21:00 (medyan 2404 izlenme, 6 video).",
   "Nasıl Yapıldı: en iyi yayın saati şimdilik 13:00 (medyan 1037 izlenme, 13 video).",
   "LVL MAX: en iyi yayın saati şimdilik 17:00 (medyan 9 izlenme, 3 video).",
   "Ancient Studio: tutan Short'lar ortalama %64 izleniyor, tutmayanlar %53 → sorun ilk saniyelerde (kanca/kapak); izleyici videoyu bırakıyor.",
@@ -2051,7 +2060,6 @@
   "LVL MAX: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %45 (hedef ≥%70).",
   "Nasıl Yapıldı: tutan Short'lar ortalama %53 izleniyor, tutmayanlar %71 → izleyen bitiriyor; sorun dağıtımda (konu/başlık ilgisi), kanca değil.",
   "Nasıl Yapıldı: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %45 (hedef ≥%70).",
-  "Yolu Seç !: tutan Short'lar ortalama %57 izleniyor, tutmayanlar %65 → izleyen bitiriyor; sorun dağıtımda (konu/başlık ilgisi), kanca değil.",
   "Yolu Seç !: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %36 (hedef ≥%70).",
   "Ömür Dediğin: tutan Short'lar ortalama %44 izleniyor, tutmayanlar %41 → izleyen bitiriyor; sorun dağıtımda (konu/başlık ilgisi), kanca değil.",
   "Ömür Dediğin: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %37 (hedef ≥%70).",
@@ -2060,9 +2068,19 @@
  ],
  "en_iyi": [
   {
+   "kanal": "Yolu Seç !",
+   "baslik": "Kara Kurt vs Dağ Keçisi: Uçurumda İnanılmaz Final! 🐺🏔️ #shorts",
+   "i48": 92666
+  },
+  {
    "kanal": "LVL MAX",
    "baslik": "Polise Çalım Atıp BMX Bisikletini Geri Aldı ve Kaçtı! #shorts",
    "i48": 41704
+  },
+  {
+   "kanal": "Yolu Seç !",
+   "baslik": "Kurdun Hızı ve Dişleri Var... Ama Merdiveni Yok! 🏔️🐺 #shorts",
+   "i48": 9493
   },
   {
    "kanal": "LVL MAX",
@@ -2070,19 +2088,9 @@
    "i48": 6818
   },
   {
-   "kanal": "Antik Stüdyo",
-   "baslik": "Mimar Sinan Süleymaniye inşaatını neden 1 yıl durdurdu? 🕌 | Cevahir Minaresi #shorts",
-   "i48": 4114
-  },
-  {
-   "kanal": "Antik Stüdyo",
-   "baslik": "Çığlık'taki adam aslında çığlık atmıyor 😱",
-   "i48": 2759
-  },
-  {
-   "kanal": "Antik Stüdyo",
-   "baslik": "Son Akşam Yemeği neden yok oluyor? 🍞",
-   "i48": 2687
+   "kanal": "Yolu Seç !",
+   "baslik": "Kurt Akşam Yemeğine Geldi, Buzul Nehrinden Zor Çıktı! ❄️🐺 #shorts",
+   "i48": 4254
   }
  ],
  "en_zayif": [

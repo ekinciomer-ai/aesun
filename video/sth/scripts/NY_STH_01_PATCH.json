@@ -1,0 +1,40 @@
+{
+  "kod": "NY_STH_01_PATCH",
+  "title": "Kilit.",
+  "eyebrow": "ASLINDA NASIL ÇALIŞIR",
+  "subtitle": "Küçük bir metal parça çelik kapıyı nasıl açar?",
+  "cb_exaggeration_hook": 0.54,
+  "cb_cfg_hook": 0.5,
+  "cb_exaggeration_body": 0.5,
+  "cb_cfg_body": 0.52,
+  "cb_speed": 1.07,
+  "outro_hold": 0.5,
+  "segments": [
+    {
+      "id": "snap_back",
+      "text": "Hepsini yerine takalım. İşte bütün sır burada başlıyor.",
+      "pill": "blue",
+      "pause_after": 0.25,
+      "sfx": [
+        {
+          "type": "snap_clack",
+          "offset": 0.35,
+          "gain": 0.65
+        }
+      ]
+    },
+    {
+      "id": "shear_line",
+      "text": "Dış gövdeyle iç silindir arasında incecik bir çizgi var: kesme çizgisi.",
+      "pill": "blue",
+      "pause_after": 0.22,
+      "sfx": [
+        {
+          "type": "laser_hum",
+          "offset": 1.65,
+          "gain": 0.35
+        }
+      ]
+    }
+  ]
+}

@@ -113,7 +113,7 @@ function ropeGeometry(curve, smax) {
   g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
   g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   g.setIndex(idx);
-  return { g, end: P_[n - 1], endT: T[n - 1], start: P_[0] };
+  return { g, end: P_[n - 1], endT: T[n - 1], start: P_[0], startT: T[0] };
 }
 
 // ---------- sahne ----------
@@ -188,6 +188,7 @@ rope.castShadow = true; rope.receiveShadow = true; ropeG.add(rope);
 const tape = new THREE.Mesh(new THREE.CylinderGeometry(R * 1.03, R * 1.03, R * 1.6, 24),
   new THREE.MeshStandardMaterial({ color: 0x1f4fbf, roughness: 0.45 }));
 tape.castShadow = true; ropeG.add(tape);
+const tape2 = tape.clone(); ropeG.add(tape2);
 const capM = new THREE.Mesh(new THREE.SphereGeometry(R * 0.98, 20, 12),
   new THREE.MeshStandardMaterial({ color: 0xd9581a, roughness: 0.9 }));
 ropeG.add(capM);
@@ -304,7 +305,38 @@ function bundle(kind) {
   }
   return g;
 }
-const PROPS = { logs: bundle('logs'), mat: bundle('mat'), sail: bundle('sail'), stake: stakeScene(), fence: fenceScene(), mooring: mooringScene(), bollard: bollard(), trunk: trunk(), ring: ring(), pulley: pulley(), plate: plate(), fairlead: fairlead() };
+function box() {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 512; const x = c.getContext('2d');
+  x.fillStyle = '#b98a55'; x.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 1400; i++) { x.fillStyle = `rgba(${90 + Math.random() * 60 | 0},${60 + Math.random() * 40 | 0},30,0.18)`; x.fillRect(Math.random() * 512, Math.random() * 512, 2 + Math.random() * 6, 1); }
+  x.fillStyle = 'rgba(230,215,180,0.55)'; x.fillRect(226, 0, 60, 512);  // bant
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(new THREE.BoxGeometry(4.9, 5.4, 1.3), new THREE.MeshStandardMaterial({ map: t, roughness: 0.85 }));
+  m.position.z = 0.65; m.castShadow = m.receiveShadow = true;
+  const g = new THREE.Group(); g.add(m); return g;
+}
+function bohca() {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 512; const x = c.getContext('2d');
+  x.fillStyle = '#8e1f2b'; x.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 16; i++) for (let j = 0; j < 16; j++) { x.fillStyle = (i + j) % 2 ? '#d9b35a' : '#f1e6cf'; x.beginPath(); x.arc(i * 32 + 16, j * 32 + 16, 6, 0, 7); x.fill(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const geo = new THREE.BoxGeometry(4.9, 5.4, 1.3, 12, 12, 4); const p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) { const z = p.getZ(i); if (z > 0) { const f = 1 - 0.05 * ((p.getX(i) / 2.45) ** 2 + (p.getY(i) / 2.7) ** 2); p.setZ(i, z * f); } }
+  geo.computeVertexNormals();
+  const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: t, roughness: 0.95 })); m.position.z = 0.65; m.castShadow = m.receiveShadow = true;
+  const g = new THREE.Group(); g.add(m); return g;
+}
+function books() {
+  const g = new THREE.Group(), cols = [0x2f5d8a, 0xb8432f, 0x3f7a4a, 0xd9a441, 0x5b3f78];
+  for (let i = 0; i < 5; i++) {
+    const w = 4.9 - Math.random() * 0.4, d = 5.4 - Math.random() * 0.5;
+    const b = new THREE.Mesh(new THREE.BoxGeometry(w, d, 0.25), [new THREE.MeshStandardMaterial({ color: 0xf3eee0, roughness: 0.9 }), new THREE.MeshStandardMaterial({ color: cols[i], roughness: 0.6 })].map((m, j) => m)[1]);
+    b.position.set((Math.random() - 0.5) * 0.15, (Math.random() - 0.5) * 0.15, 0.13 + i * 0.26); b.rotation.z = (Math.random() - 0.5) * 0.04;
+    b.castShadow = b.receiveShadow = true; g.add(b);
+  }
+  return g;
+}
+const PROPS = { box: box(), bohca: bohca(), books: books(), logs: bundle('logs'), mat: bundle('mat'), sail: bundle('sail'), stake: stakeScene(), fence: fenceScene(), mooring: mooringScene(), bollard: bollard(), trunk: trunk(), ring: ring(), pulley: pulley(), plate: plate(), fairlead: fairlead() };
 Object.values(PROPS).forEach(p => { p.visible = false; props.add(p); });
 
 // ---------- zaman çizelgesi ----------
@@ -344,6 +376,8 @@ function setRope(curve, smax) {
   tape.position.copy(r.end).addScaledVector(r.endT, -R * 0.8);
   tape.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), r.endT);
   capM.position.copy(r.end);
+  const t0 = r.g.attributes.position; tape2.visible = !!KN.twoEnds;
+  if (KN.twoEnds) { tape2.position.copy(r.start).addScaledVector(r.startT, R * 0.8); tape2.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), r.startT); }
 }
 function cam(px, py, pz, tx, ty, tz) { camera.up.set(0, 1, 0); camera.position.set(px, py, pz); camera.lookAt(tx, ty, tz); }
 
@@ -409,14 +443,14 @@ function postFrame(F, f) {
   let pr = PROPS[KN.post];
   if (F.k === 'usage') {
     pr = PROPS[USAGE[F.j][0]]; TINT = 0.0;
-    ground.material.map = ['mooring', 'sail'].includes(USAGE[F.j][0]) ? WOOD_T : GRASS_T;
+    ground.material.map = ['mooring', 'sail', 'box', 'bohca', 'books'].includes(USAGE[F.j][0]) ? WOOD_T : GRASS_T;
     setRope(sampleCurve(PT), 1e9);
     const a = -0.7 + F.u * 0.8;
     { const C = KN.cam || { d: 7.8, h: 3.6, tz: 1.6 }; camera.up.set(0, 0, 1); camera.position.set(Math.sin(a) * C.d, -Math.cos(a) * C.d, C.h); camera.lookAt(0, 0, C.tz); }
     setText('NEREDE KULLANILIR?', KN.usageSub, USAGE[F.j][1], false, [F.j, NU], false);
     if (F.u < 0.12) $('fade').style.opacity = 1 - F.u / 0.12;
   } else {
-    ground.material.map = GRASS_T;
+    ground.material.map = KN.post === 'box' ? WOOD_T : GRASS_T;
     let zoom = 0;
     if (F.k === 'title') { TINT = 0.0; setRope(sampleCurve(PT), 1e9); setText(KN.title, KN.sub, '', false, null, false); }
     else if (F.k === 'step') { setRope(LOOSE, F.smax); setText(KN.title, '', STEPS[F.j][2], false, [F.j, NS], true); }

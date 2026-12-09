@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-10T00:01+03:00",
+ "olusturma": "2026-12-10T00:43+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -1177,15 +1177,15 @@
   }
  ],
  "esikler": {
-  "Estudio Antiguo": 136,
+  "Nasıl Yapıldı": 261,
   "Yolu Seç !": 8023,
   "Kozmos Lab TR": 216,
-  "Ancient Studio": 219,
-  "Kozmos Lab": 95,
-  "Antik Stüdyo": 637,
-  "LVL MAX": 3315,
   "Ömür Dediğin": 71,
-  "Nasıl Yapıldı": 261
+  "LVL MAX": 3315,
+  "Antik Stüdyo": 637,
+  "Kozmos Lab": 95,
+  "Ancient Studio": 219,
+  "Estudio Antiguo": 136
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1914,6 +1914,41 @@
   },
   {
    "tur": "ERTELE",
+   "kanal": "Antik Stüdyo",
+   "vid": "jFyv3z0khF8",
+   "baslik": "İbn-i Sînâ Tek Kelime Sormadan Hastanın Sırrını Nabzından Nasıl Bildi? 💓🩺 #shorts",
+   "neden": "'Tarihin Deneyleri' serisi durduruldu; bu slotu Gündem + Tarih (19:00, her gün), Tablo Serisi / Tarihi Magazin (18:00, gün aşırı) kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Antik Stüdyo",
+   "vid": "V9V1GmTx6qE",
+   "baslik": "Farabi Müziğin İnsan Duygularını Nasıl Yönettiğini Tek Enstrümanla Kanıtladı! 🎶🧠 #shorts",
+   "neden": "'Tarihin Deneyleri' serisi durduruldu; bu slotu Gündem + Tarih (19:00, her gün), Tablo Serisi / Tarihi Magazin (18:00, gün aşırı) kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Kozmos Lab",
+   "vid": "EANoDhg_a88",
+   "baslik": "Jupiter's Icy Moon Europa Has Twice As Much Water As All of Earth! 🌊🪐 #shorts",
+   "neden": "'Did you know?' serisi durduruldu; bu slotu Real Footage, How It's Made kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Kozmos Lab",
+   "vid": "cZKvKlFBbzM",
+   "baslik": "The Famous Pillars of Creation May Already Be Destroyed! 🌌💥 #shorts",
+   "neden": "'Did you know?' serisi durduruldu; bu slotu Real Footage, How It's Made kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "LVL MAX",
+   "vid": "1B-sI3hbb2o",
+   "baslik": "Bach Toccata in D Minor in Liquid Gold 3D ✨ | 3D Piano #shorts",
+   "neden": "'Sheet Bounce 3D' serisi durduruldu; bu slotu en iyi seri kullanır"
+  },
+  {
+   "tur": "ERTELE",
    "kanal": "LVL MAX",
    "vid": "25ZE80N1B-k",
    "baslik": "İngiltere'de Polise Direnen Şüpheliye K-9 Polis Köpeği Müdahalesi! #shorts",
@@ -1966,6 +2001,22 @@
   {
    "tur": "HAFTALIK_KOTA",
    "kanal": "Ancient Studio",
+   "vid": "xl6JbbkKKks",
+   "baslik": "The Actress in This Famous Painting Nearly Froze to Death! ❄️🖼️ #shorts",
+   "tarih": "2026-12-11",
+   "neden": "odak dönemi: Ancient Studio haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
+  },
+  {
+   "tur": "HAFTALIK_KOTA",
+   "kanal": "Ancient Studio",
+   "vid": "6JiL9v3hQJc",
+   "baslik": "The Horrifying True Survival Story Behind The Raft of the Medusa! 🌊⛵ #shorts",
+   "tarih": "2026-12-11",
+   "neden": "odak dönemi: Ancient Studio haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
+  },
+  {
+   "tur": "HAFTALIK_KOTA",
+   "kanal": "Ancient Studio",
    "vid": "WrpYjWipDQU",
    "baslik": "Why Did Victorian Doctors Prescribe Arsenic for Beauty? ☠️🪞 #shorts",
    "tarih": "2026-12-12",
@@ -1985,6 +2036,22 @@
    "vid": "cTswstBf-gk",
    "baslik": "¿Por qué Velázquez se pintó a sí mismo en Las Meninas? 🎨👑 #shorts",
    "tarih": "2026-12-10",
+   "neden": "odak dönemi: Estudio Antiguo haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
+  },
+  {
+   "tur": "HAFTALIK_KOTA",
+   "kanal": "Estudio Antiguo",
+   "vid": "tLHoe8G8Hxk",
+   "baslik": "¿Por qué se llama Las Lanzas al cuadro más famoso de Velázquez sobre la guerra? ⚔️🎨 #shorts",
+   "tarih": "2026-12-11",
+   "neden": "odak dönemi: Estudio Antiguo haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
+  },
+  {
+   "tur": "HAFTALIK_KOTA",
+   "kanal": "Estudio Antiguo",
+   "vid": "GHhq1hf4gvc",
+   "baslik": "El truco de velocidad que Velázquez inventó 200 años antes que la fotografía! 🌀🎨 #shorts",
+   "tarih": "2026-12-11",
    "neden": "odak dönemi: Estudio Antiguo haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
   },
   {
@@ -2013,6 +2080,22 @@
   },
   {
    "tur": "HAFTALIK_KOTA",
+   "kanal": "Kozmos Lab TR",
+   "vid": "lFqWzsK6gok",
+   "baslik": "Hiç sıkılmaya izin vermemek yaratıcılığını nasıl öldürüyor? 💡🚆 #shorts",
+   "tarih": "2026-12-11",
+   "neden": "odak dönemi: Kozmos Lab TR haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
+  },
+  {
+   "tur": "HAFTALIK_KOTA",
+   "kanal": "Kozmos Lab TR",
+   "vid": "4eXllzGlM0k",
+   "baslik": "Zamanın nasıl geçtiğini unuttuğun 'Akış Hâli'ne (Flow) beyin nasıl geçiyor? ⚡🎯 #shorts",
+   "tarih": "2026-12-11",
+   "neden": "odak dönemi: Kozmos Lab TR haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
+  },
+  {
+   "tur": "HAFTALIK_KOTA",
    "kanal": "Ömür Dediğin",
    "vid": "FKKcHQPIaU8",
    "baslik": "Kuzine sobanın üstünde kestane ve çay kokusu ☕🌰 Eskiden kış akşamları",
@@ -2025,6 +2108,22 @@
    "vid": "p0hCwXFq2iE",
    "baslik": "Ninemin taş değirmen bulguru 🌾 Eskiden bulgur nasıl yapılırdı?",
    "tarih": "2026-12-10",
+   "neden": "odak dönemi: Ömür Dediğin haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
+  },
+  {
+   "tur": "HAFTALIK_KOTA",
+   "kanal": "Ömür Dediğin",
+   "vid": "jw7FfILXUaY",
+   "baslik": "Akşam 8'de bütün aileyi toplayan o lambalı ahşap radyo 📻💛",
+   "tarih": "2026-12-11",
+   "neden": "odak dönemi: Ömür Dediğin haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
+  },
+  {
+   "tur": "HAFTALIK_KOTA",
+   "kanal": "Ömür Dediğin",
+   "vid": "lBBmcuwep_g",
+   "baslik": "Ninemin sac üstünde pişen köy yufkası 🥖🔥 Eskiden ekmek nasıl yapılırdı?",
+   "tarih": "2026-12-11",
    "neden": "odak dönemi: Ömür Dediğin haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
   }
  ],

@@ -1,0 +1,299 @@
+{
+  "title": "Kilit.",
+  "eyebrow": "ASLINDA NASIL ÇALIŞIR",
+  "subtitle": "Küçük bir metal parça çelik kapıyı nasıl açar?",
+  "voice": "tr-TR-AhmetNeural",
+  "rate": "+6%",
+  "pitch": "-1Hz",
+  "outro_hold": 2.4,
+  "segments": [
+    {
+      "id": "hook_1",
+      "text": "Cebindeki küçücük bir metal parçası, koca bir çelik kapıyı nasıl açıyor?",
+      "pill": "orange",
+      "pause_after": 0.25,
+      "sfx": [
+        {
+          "type": "key_jingle",
+          "offset": 0.15,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "cutaway_open",
+      "text": "Kilidi ortadan keselim. İnanmayacaksın ama içi sadece dört parçadan oluşuyor.",
+      "pill": "orange",
+      "pause_after": 0.28,
+      "sfx": [
+        {
+          "type": "whoosh_slice",
+          "offset": 0.1,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "explode_parts_1",
+      "text": "Dışarıda sabit bir gövde, ortada ise dönmesi gereken iç silindir var.",
+      "pill": "blue",
+      "pause_after": 0.22,
+      "sfx": [
+        {
+          "type": "air_lift",
+          "offset": 0.05,
+          "gain": 0.45
+        },
+        {
+          "type": "pop_badge",
+          "offset": 0.55,
+          "gain": 0.3
+        },
+        {
+          "type": "pop_badge",
+          "offset": 2.1,
+          "gain": 0.3
+        }
+      ]
+    },
+    {
+      "id": "explode_parts_2",
+      "text": "Üstlerinde beş çift pirinç pim ve onları aşağı iten beş minik yay.",
+      "pill": "blue",
+      "pause_after": 0.26,
+      "sfx": [
+        {
+          "type": "pop_badge",
+          "offset": 0.4,
+          "gain": 0.32
+        },
+        {
+          "type": "spring_ping",
+          "offset": 2.25,
+          "gain": 0.38
+        }
+      ]
+    },
+    {
+      "id": "snap_back",
+      "text": "Hepsini yerine takalım. İşte bütün sır burada başlıyor.",
+      "pill": "blue",
+      "pause_after": 0.25,
+      "sfx": [
+        {
+          "type": "snap_clack",
+          "offset": 0.35,
+          "gain": 0.65
+        }
+      ]
+    },
+    {
+      "id": "shear_line",
+      "text": "Dış gövdeyle iç silindir arasında incecik bir çizgi var: kesme çizgisi.",
+      "pill": "blue",
+      "pause_after": 0.22,
+      "sfx": [
+        {
+          "type": "laser_hum",
+          "offset": 1.65,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "blocked_default",
+      "text": "Anahtar yokken yaylar üst pimleri bu çizginin içine iter. Tıpkı beş küçük cıvata gibi silindiri kilitlerler.",
+      "pill": "blue",
+      "pause_after": 0.3,
+      "sfx": [
+        {
+          "type": "pin_drop",
+          "offset": 0.9,
+          "gain": 0.35
+        },
+        {
+          "type": "lock_jam",
+          "offset": 3.4,
+          "gain": 0.6
+        },
+        {
+          "type": "lock_jam",
+          "offset": 4.25,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "id": "wrong_key",
+      "text": "Yanlış bir anahtar sokarsan, bazı pimleri fazla yukarı iter, bazılarını ise aşağıda bırakır.",
+      "pill": "blue",
+      "pause_after": 0.2,
+      "sfx": [
+        {
+          "type": "key_slide",
+          "offset": 0.25,
+          "gain": 0.5
+        },
+        {
+          "type": "pin_click",
+          "offset": 0.85,
+          "gain": 0.3
+        },
+        {
+          "type": "pin_click",
+          "offset": 1.15,
+          "gain": 0.3
+        },
+        {
+          "type": "pin_click",
+          "offset": 1.45,
+          "gain": 0.3
+        },
+        {
+          "type": "pin_click",
+          "offset": 1.75,
+          "gain": 0.3
+        }
+      ]
+    },
+    {
+      "id": "wrong_key_jam",
+      "text": "Tek bir pim bile çizgiyi geçerse, silindir milim oynamaz.",
+      "pill": "blue",
+      "pause_after": 0.34,
+      "sfx": [
+        {
+          "type": "lock_jam",
+          "offset": 1.4,
+          "gain": 0.68
+        },
+        {
+          "type": "error_buzz",
+          "offset": 1.45,
+          "gain": 0.32
+        },
+        {
+          "type": "lock_jam",
+          "offset": 2.25,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "right_key_slide",
+      "text": "Ama doğru anahtarı taktığında, üzerindeki her diş ilgili pimi tam doğru yüksekliğe kaldırır.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "key_slide",
+          "offset": 0.35,
+          "gain": 0.45
+        },
+        {
+          "type": "pin_click_bright",
+          "offset": 1.15,
+          "gain": 0.42
+        },
+        {
+          "type": "pin_click_bright",
+          "offset": 1.65,
+          "gain": 0.44
+        },
+        {
+          "type": "pin_click_bright",
+          "offset": 2.15,
+          "gain": 0.46
+        },
+        {
+          "type": "pin_click_bright",
+          "offset": 2.65,
+          "gain": 0.48
+        },
+        {
+          "type": "pin_click_bright",
+          "offset": 3.15,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "id": "alignment_magic",
+      "text": "Beş pimin arasındaki boşluk aynı anda kesme çizgisinde hizalanır. Artık hiçbir engel kalmadı.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "align_chime",
+          "offset": 1.45,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "unlock_turn",
+      "text": "Silindir rahatça döner, arkadaki dil geri çekilir ve çelik kapı açılır.",
+      "pill": "blue",
+      "pause_after": 0.28,
+      "sfx": [
+        {
+          "type": "cylinder_turn",
+          "offset": 0.25,
+          "gain": 0.55
+        },
+        {
+          "type": "bolt_retract",
+          "offset": 1.55,
+          "gain": 0.68
+        }
+      ]
+    },
+    {
+      "id": "twist_fact",
+      "text": "Üstelik tek bir diş yarım milimetre bile aşınırsa kilit takılır. Yani anahtarın aslında beş gizli yüksekliğin metal şifresidir.",
+      "pill": "blue",
+      "pause_after": 0.28,
+      "sfx": [
+        {
+          "type": "pop_badge",
+          "offset": 0.8,
+          "gain": 0.3
+        },
+        {
+          "type": "pin_click_bright",
+          "offset": 3.8,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "outro_callback",
+      "text": "Bir dahaki sefere kapını açtığında, içeride hizaya giren o beş minik pimi hayal et. Meğer böyleymiş.",
+      "pill": "blue",
+      "pause_after": 0.15,
+      "sfx": [
+        {
+          "type": "pin_click_bright",
+          "offset": 2.6,
+          "gain": 0.32
+        },
+        {
+          "type": "cylinder_turn",
+          "offset": 3.2,
+          "gain": 0.38
+        },
+        {
+          "type": "outro_swell",
+          "offset": 4.7,
+          "gain": 0.48
+        }
+      ]
+    }
+  ],
+  "kod": "NY_STH_01_KILIT",
+  "cb_exaggeration_hook": 0.72,
+  "cb_cfg_hook": 0.3,
+  "cb_exaggeration_body": 0.65,
+  "cb_cfg_body": 0.34,
+  "cb_speed": 1.05
+}

@@ -43,9 +43,8 @@ while tt<DUR:
             if q in (0,2): add(kick, tt+q*beat, 0.45)
             hn=int(SR*0.05); hat=rng.uniform(-1,1,hn)*np.exp(-np.arange(hn)/SR*90)
             hat=np.diff(np.concatenate([[0],hat]))
-            add(hat, tt+q*beat+beat/2, 0.10, pan=0.3)
             if q in (1,3):
-                sn=rng.uniform(-1,1,int(SR*0.15))*np.exp(-np.arange(int(SR*0.15))/SR*25); add(sn, tt+q*beat, 0.08)
+                pass
     tt+=bar; b+=1
 # giriş/çıkış sönümü + normalize
 fi=int(SR*1.0); fo=int(SR*2.5)

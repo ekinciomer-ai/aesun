@@ -1,7 +1,8 @@
 import json, numpy as np, wave, sys
 SR=44100; rng=np.random.default_rng(11)
-D=json.load(open(sys.argv[1] if len(sys.argv)>1 else "dur.json"))
-w=wave.open("karisim.wav"); a=np.frombuffer(w.readframes(w.getnframes()),np.int16).reshape(-1,2).astype(np.float32)/32768
+D=json.load(open(sys.argv[1])); GIR=sys.argv[2]; CIK=sys.argv[3]; KIND=sys.argv[4] if len(sys.argv)>4 else "izbarco"
+NS=len(D)-6
+w=wave.open(GIR); a=np.frombuffer(w.readframes(w.getnframes()),np.int16).reshape(-1,2).astype(np.float32)/32768
 a=a.copy()
 def lp(x,k):  # basit tek kutuplu alçak geçiren
     y=np.empty_like(x); c=0.0
@@ -64,18 +65,22 @@ def chain(dur=0.6):
         s[i:i+len(c)]+=c
     return s
 T=np.concatenate([[0],np.cumsum(D)])
-add(impact(),0.0,0.8); add(whoosh(0.8),0.0,0.4)
-for j in range(1,6):                       # adımlar: geçiş + halat sürtünmesi (hareket süresince)
-    add(whoosh(),T[j]-0.15,0.32)
-    add(rope_rub(D[j]*0.85),T[j],0.5,pan=(-0.2 if j%2 else 0.2))
-add(whoosh(),T[6]-0.15,0.32); add(rope_rub(D[6]*0.8),T[6],0.6); add(creak(),T[6]+0.2,1.0)
-add(whoosh(0.7),T[7]-0.2,0.45); add(chime(),T[7]+0.1,0.7)
-# kullanım sahneleri: ortam sesleri
-add(whoosh(),T[8]-0.15,0.3); add(waves(D[8]+0.3),T[8],0.55); add(wood_creak(),T[8]+0.8,0.8)
-add(whoosh(),T[9]-0.15,0.3); add(wind_leaves(D[9]+0.3),T[9],0.5)
-for k in range(4): add(bird(),T[9]+0.4+k*0.55+rng.uniform(0,0.2),0.6,pan=rng.uniform(-0.6,0.6))
-add(whoosh(),T[10]-0.15,0.3); add(clink(),T[10]+0.25,0.9); add(chain(0.8),T[10]+0.5,0.6)
+add(impact(),0.0,0.8); add(whoosh(0.8),0.0,0.2)
+for j in range(1,NS+1): add(whoosh(),T[j]-0.15,0.15)
+add(whoosh(),T[NS+1]-0.15,0.15); add(creak(),T[NS+1]+0.2,1.0)
+add(whoosh(0.7),T[NS+2]-0.2,0.2); add(chime(),T[NS+2]+0.1,0.7)
+u0=NS+3
+for j in range(3): add(whoosh(),T[u0+j]-0.15,0.15)
+if KIND=="izbarco":
+    add(wood_creak(),T[u0]+0.8,0.8)
+    for k in range(4): add(bird(),T[u0+1]+0.4+k*0.55+rng.uniform(0,0.2),0.6,pan=rng.uniform(-0.6,0.6))
+    add(clink(),T[u0+2]+0.25,0.9); add(chain(0.8),T[u0+2]+0.5,0.6)
+elif KIND=="sekiz":
+    add(clink(),T[u0]+0.3,0.7); add(wood_creak(),T[u0+1]+0.5,0.8); add(clink(),T[u0+2]+0.3,0.6)
+elif KIND=="kazik":
+    for k in range(4): add(bird(),T[u0]+0.4+k*0.6+rng.uniform(0,0.2),0.6,pan=rng.uniform(-0.6,0.6))
+    add(wood_creak(),T[u0+1]+0.6,0.8); add(clink(),T[u0+2]+0.3,0.6)
 a/=max(1.0,np.abs(a).max()/0.95)
-with wave.open("karisim_sfx2.wav","wb") as o:
+with wave.open(CIK,"wb") as o:
     o.setnchannels(2); o.setsampwidth(2); o.setframerate(SR); o.writeframes((a*32767).astype(np.int16).tobytes())
 print("ok")

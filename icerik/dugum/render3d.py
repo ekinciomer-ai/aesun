@@ -20,7 +20,7 @@ async def main():
         msgs = []
         pg.on("console", lambda m: msgs.append(m.text)); pg.on("pageerror", lambda e: msgs.append(str(e)))
         if os.environ.get("DUR"): await pg.add_init_script(f"window.DUR={os.environ['DUR']};")
-        await pg.goto(f"http://127.0.0.1:{PORT}/index.html")
+        await pg.goto(f"http://127.0.0.1:{PORT}/index.html?k={os.environ.get('KNOT','izbarco')}")
         try:
             await pg.wait_for_function("window.READY === true", timeout=60000)
         except Exception:

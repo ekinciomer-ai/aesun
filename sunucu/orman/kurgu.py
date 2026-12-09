@@ -22,11 +22,23 @@ for hk,h in P.get("haritalar",{}).items():
     bb=",".join(str(x) for x in h["bbox"]); w,hh=h["px"]
     zem=f"{KOK}/harita/{hk}_zemin.jpg"; orm=f"{KOK}/harita/{hk}_orman.png"
     wms("https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi",{"SERVICE":"WMS","REQUEST":"GetMap","VERSION":"1.1.1","LAYERS":"BlueMarble_ShadedRelief_Bathymetry","STYLES":"","SRS":"EPSG:4326","BBOX":bb,"WIDTH":w,"HEIGHT":hh,"FORMAT":"image/jpeg"},zem)
-    if h.get("orman"):
-        # ImageServer 4096 sınırı: gerekirse iki parça
-        try:
-            wms("https://image.discomap.eea.europa.eu/arcgis/services/GioLandPublic/HRL_ForestType_2018/ImageServer/WMSServer",{"SERVICE":"WMS","REQUEST":"GetMap","VERSION":"1.1.1","LAYERS":"HRL_ForestType_2018:FTY_MosaicSymbology","STYLES":"","SRS":"EPSG:4326","BBOX":bb,"WIDTH":w,"HEIGHT":hh,"FORMAT":"image/png","TRANSPARENT":"TRUE"},orm)
-        except Exception as e: print("NOT: HATA orman katmanı",hk,type(e).__name__); raise
+    if h.get("orman") and not (os.path.exists(orm) and os.path.getsize(orm)>5000):
+        # Copernicus ImageServer büyük isteklerde 503 verebiliyor: 4x4 parça + yeniden deneme, sonra birleştir
+        import time
+        x0,y0,x1,y1=h["bbox"]; n=4; pw,ph=w//n,hh//n; par=[]
+        for j in range(n):
+            for i in range(n):
+                b=(x0+(x1-x0)*i/n, y1-(y1-y0)*(j+1)/n, x0+(x1-x0)*(i+1)/n, y1-(y1-y0)*j/n); yol=f"{KOK}/harita/{hk}_o_{j}{i}.png"
+                for dene in range(6):
+                    try:
+                        wms("https://image.discomap.eea.europa.eu/arcgis/services/GioLandPublic/HRL_ForestType_2018/ImageServer/WMSServer",{"SERVICE":"WMS","REQUEST":"GetMap","VERSION":"1.1.1","LAYERS":"HRL_ForestType_2018:FTY_MosaicSymbology","STYLES":"","SRS":"EPSG:4326","BBOX":",".join(str(v) for v in b),"WIDTH":pw,"HEIGHT":ph,"FORMAT":"image/png","TRANSPARENT":"TRUE"},yol); break
+                    except Exception as e:
+                        print("orman parçası yeniden",j,i,type(e).__name__,flush=True); time.sleep(5+dene*5)
+                else: raise SystemExit("NOT: HATA Copernicus orman katmanı alınamadı")
+                par.append(yol)
+        g=[]; [g.extend(["-i",p]) for p in par]
+        lay="|".join(f"{(k%n)*pw}_{(k//n)*ph}" for k in range(n*n))
+        ff(*g,"-filter_complex","".join(f"[{k}:v]format=rgba[p{k}];" for k in range(n*n))+"".join(f"[p{k}]" for k in range(n*n))+f"xstack=inputs={n*n}:layout={lay}:fill=0x00000000,format=rgba[v]","-map","[v]","-frames:v","1",orm)
 print("NOT: haritalar hazır")
 RENK="eq=contrast=1.06:saturation=1.12:brightness=0.0,vignette=PI/6"
 def zoomvf(z0,z1,n):

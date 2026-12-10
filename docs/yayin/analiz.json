@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-10T21:28+03:00",
+ "olusturma": "2026-12-10T22:10+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -547,7 +547,7 @@
    "karar": "DENE",
    "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 1,
-   "erken": 3,
+   "erken": 4,
    "medyan_48sa": 5,
    "tutma_orani": 0,
    "izlenme_yuzde": 62,
@@ -850,9 +850,9 @@
    "seri": "Gündem + Tarih",
    "karar": "DURDUR",
    "neden": "son 3 videonun hiçbiri tutmadı, tutma oranı %10",
-   "olculen": 20,
-   "erken": 2,
-   "medyan_48sa": 4,
+   "olculen": 21,
+   "erken": 1,
+   "medyan_48sa": 3,
    "tutma_orani": 10,
    "izlenme_yuzde": 54,
    "en_iyi": {
@@ -1191,14 +1191,14 @@
   }
  ],
  "esikler": {
-  "Ancient Studio": 219,
   "Kozmos Lab TR": 216,
-  "Ömür Dediğin": 71,
-  "LVL MAX": 3315,
-  "Nasıl Yapıldı": 261,
-  "Estudio Antiguo": 136,
-  "Antik Stüdyo": 637,
   "Kozmos Lab": 95,
+  "Ömür Dediğin": 71,
+  "Estudio Antiguo": 136,
+  "LVL MAX": 3315,
+  "Ancient Studio": 219,
+  "Nasıl Yapıldı": 261,
+  "Antik Stüdyo": 637,
   "Yolu Seç !": 8023
  },
  "saatler": {
@@ -1448,8 +1448,8 @@
     "medyan": 8
    },
    "06:00": {
-    "n": 5,
-    "medyan": 6
+    "n": 6,
+    "medyan": 4
    },
    "12:00": {
     "n": 5,
@@ -2016,14 +2016,6 @@
   {
    "tur": "HAFTALIK_KOTA",
    "kanal": "Estudio Antiguo",
-   "vid": "cTswstBf-gk",
-   "baslik": "¿Por qué Velázquez se pintó a sí mismo en Las Meninas? 🎨👑 #shorts",
-   "tarih": "2026-12-10",
-   "neden": "odak dönemi: Estudio Antiguo haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
-  },
-  {
-   "tur": "HAFTALIK_KOTA",
-   "kanal": "Estudio Antiguo",
    "vid": "tLHoe8G8Hxk",
    "baslik": "¿Por qué se llama Las Lanzas al cuadro más famoso de Velázquez sobre la guerra? ⚔️🎨 #shorts",
    "tarih": "2026-12-11",
@@ -2227,11 +2219,6 @@
  ],
  "en_zayif": [
   {
-   "kanal": "Kozmos Lab",
-   "baslik": "What is a supermoon? 🌕 #shorts",
-   "i48": 0
-  },
-  {
    "kanal": "LVL MAX",
    "baslik": "Çalıntı Araçla Kavşağa Daldı, İçinde 2 Çocuk Varken Kaçmaya Çalıştı!",
    "i48": 0
@@ -2249,6 +2236,11 @@
   {
    "kanal": "LVL MAX",
    "baslik": "Dev Sel ve Çamur Dalgası Sınır Kapısını Saniyeler İçinde Yuttu! (Açı 1) #shorts",
+   "i48": 0
+  },
+  {
+   "kanal": "LVL MAX",
+   "baslik": "2025 NBA En İyi 10 Hareket! (Tekrarsız Hızlı Sıralama #10 → #1) #shorts",
    "i48": 0
   }
  ]

@@ -13,7 +13,7 @@ async def main():
         await pg.goto(f"http://127.0.0.1:{PORT}/index.html?s=1&ov=1")
         await pg.wait_for_function("window.READY===true",timeout=120000); await pg.evaluate("document.fonts.ready")
         total=await pg.evaluate("window.TOTAL"); print("toplam",total,flush=True)
-        ff=subprocess.Popen(["ffmpeg","-y","-loglevel","error","-f","image2pipe","-framerate","24","-c:v","png","-i","-","-c:v","qtrle",OUT],stdin=subprocess.PIPE)
+        ff=subprocess.Popen(["ffmpeg","-y","-loglevel","error","-f","image2pipe","-framerate","24","-c:v","png","-i","-","-c:v","qtrle","-pix_fmt","argb",OUT],stdin=subprocess.PIPE)
         for f in range(total):
             await pg.evaluate(f"window.setFrame({f})"); ff.stdin.write(await pg.screenshot(type="png",omit_background=True))
             if f%300==0: print("ov",f,flush=True)

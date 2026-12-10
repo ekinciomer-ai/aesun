@@ -1,0 +1,1360 @@
+{
+  "kod": "NY_STH_39_TRAFIK_SENSORU",
+  "voice_engine": "chatterbox_multilingual",
+  "voice_id": "cb_charon_canli",
+  "title": "Trafik Sensörü.",
+  "eyebrow": "ASLINDA NASIL ÇALIŞIR",
+  "subtitle": "Asfaltın altındaki tel arabanı nasıl hisseder?",
+  "total_duration": 73.635,
+  "outro_start": 70.895,
+  "segments": [
+    {
+      "id": "hook_1",
+      "start": 0.22,
+      "end": 9.821,
+      "duration": 9.601,
+      "pill": "orange",
+      "text": "Kırmızı ışıkta durduğunda asfaltın üstünde dikdörtgen siyah kesik çizgiler gördün mü? Çoğu kişi onu ağırlık tartısı sanıyor; oysa bambaşka bir şey!",
+      "sfx": [
+        {
+          "type": "pop_badge",
+          "offset": 0.4,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "cutaway_open",
+      "start": 10.061,
+      "end": 16.453,
+      "duration": 6.391,
+      "pill": "orange",
+      "text": "Asfaltı saydam yapıp altına bakalım. Yola gömülü olan şey bir terazi değil; dev bir metal dedektörü.",
+      "sfx": [
+        {
+          "type": "whoosh_slice",
+          "offset": 0.1,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "explode_parts",
+      "start": 16.693,
+      "end": 23.595,
+      "duration": 6.902,
+      "pill": "blue",
+      "text": "Asfaltın birkaç santimetre altında sekizgen sarılı bakır kablo döngüsü ve yol kenarında frekans ölçen kontrol kutusu bulunur.",
+      "sfx": [
+        {
+          "type": "air_lift",
+          "offset": 0.1,
+          "gain": 0.45
+        },
+        {
+          "type": "snap_clack",
+          "offset": 4.2,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "core_mech_1",
+      "start": 23.835,
+      "end": 30.247,
+      "duration": 6.413,
+      "pill": "blue",
+      "text": "Bakır telden sürekli düşük bir elektrik akımı geçer ve yol yüzeyinin hemen üstünde sabit bir manyetik alan oluşur.",
+      "sfx": [
+        {
+          "type": "laser_hum",
+          "offset": 1.6,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "core_mech_2",
+      "start": 30.487,
+      "end": 37.89,
+      "duration": 7.403,
+      "pill": "blue",
+      "text": "Otomobilin bu alanın üstünde durduğunda tonlarca çelik şasi manyetik alanı büküp devrenin frekansını anında değiştirir.",
+      "sfx": [
+        {
+          "type": "align_chime",
+          "offset": 1.8,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "contrast_fail",
+      "start": 38.13,
+      "end": 46.361,
+      "duration": 8.231,
+      "pill": "blue",
+      "text": "Karbon kadrolu bir bisiklet ya da küçük bir motosiklet çok az metal taşıdığı için sensörü bazen tetikleyemez ve yeşil ışık hiç yanmaz.",
+      "sfx": [
+        {
+          "type": "error_buzz",
+          "offset": 2.0,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "aha_action",
+      "start": 46.601,
+      "end": 56.136,
+      "duration": 9.535,
+      "pill": "blue",
+      "text": "Yol kenarındaki kutu frekans değişimini yakaladığı anda kavşak bilgisayarına araç bekliyor sinyali yollar ve ışığı yeşile çevirir.",
+      "sfx": [
+        {
+          "type": "pin_click_bright",
+          "offset": 1.8,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "id": "twist_fact",
+      "start": 56.376,
+      "end": 62.229,
+      "duration": 5.853,
+      "pill": "blue",
+      "text": "Bu yüzden durma çizgisini fazla geçip ileri çıkarsan telin üstünden ayrılırsın ve sistem orada kimse yok sanabilir.",
+      "sfx": [
+        {
+          "type": "pop_badge",
+          "offset": 1.2,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "outro_callback",
+      "start": 62.469,
+      "end": 70.995,
+      "duration": 8.526,
+      "pill": "blue",
+      "text": "Bir dahaki sefere kırmızı ışıkta asfaltın üstündeki o siyah çizgiyi gördüğünde altındaki manyetik halkayı hatırla. Meğer böyleymiş.",
+      "sfx": [
+        {
+          "type": "outro_swell",
+          "offset": 4.2,
+          "gain": 0.45
+        }
+      ]
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.22,
+      "end": 1.08,
+      "pill": "orange",
+      "words": [
+        {
+          "text": "Kırmızı",
+          "start": 0.22,
+          "end": 0.74
+        },
+        {
+          "text": "ışıkta",
+          "start": 0.74,
+          "end": 1.08
+        }
+      ]
+    },
+    {
+      "start": 1.08,
+      "end": 2.4,
+      "pill": "orange",
+      "words": [
+        {
+          "text": "durduğunda",
+          "start": 1.08,
+          "end": 1.62
+        },
+        {
+          "text": "asfaltın",
+          "start": 1.62,
+          "end": 2.4
+        }
+      ]
+    },
+    {
+      "start": 2.4,
+      "end": 3.62,
+      "pill": "orange",
+      "words": [
+        {
+          "text": "üstünde",
+          "start": 2.4,
+          "end": 2.82
+        },
+        {
+          "text": "dikdörtgen",
+          "start": 2.82,
+          "end": 3.62
+        }
+      ]
+    },
+    {
+      "start": 3.62,
+      "end": 4.64,
+      "pill": "orange",
+      "words": [
+        {
+          "text": "siyah",
+          "start": 3.62,
+          "end": 3.98
+        },
+        {
+          "text": "kesik",
+          "start": 3.98,
+          "end": 4.22
+        },
+        {
+          "text": "çizgiler",
+          "start": 4.22,
+          "end": 4.64
+        }
+      ]
+    },
+    {
+      "start": 4.64,
+      "end": 5.18,
+      "pill": "orange",
+      "words": [
+        {
+          "text": "gördün",
+          "start": 4.64,
+          "end": 5.0
+        },
+        {
+          "text": "mü?",
+          "start": 5.0,
+          "end": 5.18
+        }
+      ]
+    },
+    {
+      "start": 5.58,
+      "end": 7.0,
+      "pill": "orange",
+      "words": [
+        {
+          "text": "Çoğu",
+          "start": 5.58,
+          "end": 5.9
+        },
+        {
+          "text": "kişi",
+          "start": 5.9,
+          "end": 6.12
+        },
+        {
+          "text": "onu",
+          "start": 6.12,
+          "end": 6.54
+        },
+        {
+          "text": "ağırlık",
+          "start": 6.54,
+          "end": 7.0
+        }
+      ]
+    },
+    {
+      "start": 7.0,
+      "end": 8.78,
+      "pill": "orange",
+      "words": [
+        {
+          "text": "tartısı",
+          "start": 7.0,
+          "end": 7.48
+        },
+        {
+          "text": "sanıyor;",
+          "start": 7.48,
+          "end": 7.92
+        },
+        {
+          "text": "oysa",
+          "start": 8.32,
+          "end": 8.78
+        }
+      ]
+    },
+    {
+      "start": 8.78,
+      "end": 9.6,
+      "pill": "orange",
+      "words": [
+        {
+          "text": "bambaşka",
+          "start": 8.78,
+          "end": 9.24
+        },
+        {
+          "text": "bir",
+          "start": 9.24,
+          "end": 9.38
+        },
+        {
+          "text": "şey!",
+          "start": 9.38,
+          "end": 9.6
+        }
+      ]
+    },
+    {
+      "start": 10.061,
+      "end": 11.521,
+      "pill": "orange",
+      "words": [
+        {
+          "text": "Asfaltı",
+          "start": 10.061,
+          "end": 10.801
+        },
+        {
+          "text": "saydam",
+          "start": 10.801,
+          "end": 11.161
+        },
+        {
+          "text": "yapıp",
+          "start": 11.161,
+          "end": 11.521
+        }
+      ]
+    },
+    {
+      "start": 11.521,
+      "end": 12.241,
+      "pill": "orange",
+      "words": [
+        {
+          "text": "altına",
+          "start": 11.521,
+          "end": 11.921
+        },
+        {
+          "text": "bakalım.",
+          "start": 11.921,
+          "end": 12.241
+        }
+      ]
+    },
+    {
+      "start": 12.561,
+      "end": 13.641,
+      "pill": "orange",
+      "words": [
+        {
+          "text": "Yola",
+          "start": 12.561,
+          "end": 12.881
+        },
+        {
+          "text": "gömülü",
+          "start": 12.881,
+          "end": 13.201
+        },
+        {
+          "text": "olan",
+          "start": 13.201,
+          "end": 13.381
+        },
+        {
+          "text": "şey",
+          "start": 13.381,
+          "end": 13.641
+        }
+      ]
+    },
+    {
+      "start": 13.641,
+      "end": 15.101,
+      "pill": "orange",
+      "words": [
+        {
+          "text": "bir",
+          "start": 13.641,
+          "end": 13.801
+        },
+        {
+          "text": "terazi",
+          "start": 13.801,
+          "end": 14.321
+        },
+        {
+          "text": "değil;",
+          "start": 14.321,
+          "end": 14.481
+        },
+        {
+          "text": "dev",
+          "start": 14.821,
+          "end": 15.101
+        }
+      ]
+    },
+    {
+      "start": 15.101,
+      "end": 16.221,
+      "pill": "orange",
+      "words": [
+        {
+          "text": "bir",
+          "start": 15.101,
+          "end": 15.301
+        },
+        {
+          "text": "metal",
+          "start": 15.301,
+          "end": 15.661
+        },
+        {
+          "text": "dedektörü.",
+          "start": 15.661,
+          "end": 16.221
+        }
+      ]
+    },
+    {
+      "start": 16.693,
+      "end": 17.713,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "Asfaltın",
+          "start": 16.693,
+          "end": 17.333
+        },
+        {
+          "text": "birkaç",
+          "start": 17.333,
+          "end": 17.713
+        }
+      ]
+    },
+    {
+      "start": 17.713,
+      "end": 18.593,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "santimetre",
+          "start": 17.713,
+          "end": 18.253
+        },
+        {
+          "text": "altında",
+          "start": 18.253,
+          "end": 18.593
+        }
+      ]
+    },
+    {
+      "start": 18.593,
+      "end": 19.653,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "sekizgen",
+          "start": 18.593,
+          "end": 19.053
+        },
+        {
+          "text": "sarılı",
+          "start": 19.053,
+          "end": 19.353
+        },
+        {
+          "text": "bakır",
+          "start": 19.353,
+          "end": 19.653
+        }
+      ]
+    },
+    {
+      "start": 19.913,
+      "end": 21.233,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "kablo",
+          "start": 19.913,
+          "end": 20.173
+        },
+        {
+          "text": "döngüsü",
+          "start": 20.173,
+          "end": 20.873
+        },
+        {
+          "text": "ve",
+          "start": 20.873,
+          "end": 20.973
+        },
+        {
+          "text": "yol",
+          "start": 20.973,
+          "end": 21.233
+        }
+      ]
+    },
+    {
+      "start": 21.233,
+      "end": 22.293,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "kenarında",
+          "start": 21.233,
+          "end": 21.573
+        },
+        {
+          "text": "frekans",
+          "start": 21.573,
+          "end": 21.933
+        },
+        {
+          "text": "ölçen",
+          "start": 21.933,
+          "end": 22.293
+        }
+      ]
+    },
+    {
+      "start": 22.293,
+      "end": 23.373,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "kontrol",
+          "start": 22.293,
+          "end": 22.653
+        },
+        {
+          "text": "kutusu",
+          "start": 22.653,
+          "end": 23.013
+        },
+        {
+          "text": "bulunur.",
+          "start": 23.013,
+          "end": 23.373
+        }
+      ]
+    },
+    {
+      "start": 23.835,
+      "end": 25.255,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "Bakır",
+          "start": 23.835,
+          "end": 24.295
+        },
+        {
+          "text": "telden",
+          "start": 24.515,
+          "end": 24.855
+        },
+        {
+          "text": "sürekli",
+          "start": 24.855,
+          "end": 25.255
+        }
+      ]
+    },
+    {
+      "start": 25.255,
+      "end": 26.095,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "düşük",
+          "start": 25.255,
+          "end": 25.535
+        },
+        {
+          "text": "bir",
+          "start": 25.535,
+          "end": 25.635
+        },
+        {
+          "text": "elektrik",
+          "start": 25.635,
+          "end": 26.095
+        }
+      ]
+    },
+    {
+      "start": 26.095,
+      "end": 27.295,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "akımı",
+          "start": 26.095,
+          "end": 26.395
+        },
+        {
+          "text": "geçer",
+          "start": 26.395,
+          "end": 26.775
+        },
+        {
+          "text": "ve",
+          "start": 26.775,
+          "end": 27.095
+        },
+        {
+          "text": "yol",
+          "start": 27.095,
+          "end": 27.295
+        }
+      ]
+    },
+    {
+      "start": 27.295,
+      "end": 28.455,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "yüzeyinin",
+          "start": 27.295,
+          "end": 27.755
+        },
+        {
+          "text": "hemen",
+          "start": 27.755,
+          "end": 27.975
+        },
+        {
+          "text": "üstünde",
+          "start": 27.975,
+          "end": 28.455
+        }
+      ]
+    },
+    {
+      "start": 28.455,
+      "end": 29.675,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "sabit",
+          "start": 28.455,
+          "end": 28.935
+        },
+        {
+          "text": "bir",
+          "start": 28.935,
+          "end": 29.035
+        },
+        {
+          "text": "manyetik",
+          "start": 29.035,
+          "end": 29.355
+        },
+        {
+          "text": "alan",
+          "start": 29.355,
+          "end": 29.675
+        }
+      ]
+    },
+    {
+      "start": 29.675,
+      "end": 30.035,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "oluşur.",
+          "start": 29.675,
+          "end": 30.035
+        }
+      ]
+    },
+    {
+      "start": 30.487,
+      "end": 31.687,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "Otomobilin",
+          "start": 30.487,
+          "end": 31.187
+        },
+        {
+          "text": "bu",
+          "start": 31.187,
+          "end": 31.347
+        },
+        {
+          "text": "alanın",
+          "start": 31.347,
+          "end": 31.687
+        }
+      ]
+    },
+    {
+      "start": 31.687,
+      "end": 33.027,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "üstünde",
+          "start": 31.687,
+          "end": 32.227
+        },
+        {
+          "text": "durduğunda",
+          "start": 32.227,
+          "end": 32.827
+        }
+      ]
+    },
+    {
+      "start": 33.027,
+      "end": 34.427,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "tonlarca",
+          "start": 33.027,
+          "end": 33.567
+        },
+        {
+          "text": "çelik",
+          "start": 33.567,
+          "end": 33.847
+        },
+        {
+          "text": "şasi",
+          "start": 33.847,
+          "end": 34.187
+        }
+      ]
+    },
+    {
+      "start": 34.427,
+      "end": 35.587,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "manyetik",
+          "start": 34.427,
+          "end": 34.967
+        },
+        {
+          "text": "alanı",
+          "start": 34.967,
+          "end": 35.247
+        },
+        {
+          "text": "büküp",
+          "start": 35.247,
+          "end": 35.587
+        }
+      ]
+    },
+    {
+      "start": 35.587,
+      "end": 36.647,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "devrenin",
+          "start": 35.587,
+          "end": 36.007
+        },
+        {
+          "text": "frekansını",
+          "start": 36.007,
+          "end": 36.647
+        }
+      ]
+    },
+    {
+      "start": 36.647,
+      "end": 37.667,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "anında",
+          "start": 36.647,
+          "end": 37.067
+        },
+        {
+          "text": "değiştirir.",
+          "start": 37.067,
+          "end": 37.667
+        }
+      ]
+    },
+    {
+      "start": 38.13,
+      "end": 39.19,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "Karbon",
+          "start": 38.13,
+          "end": 38.57
+        },
+        {
+          "text": "kadrolu",
+          "start": 38.57,
+          "end": 39.03
+        },
+        {
+          "text": "bir",
+          "start": 39.03,
+          "end": 39.19
+        }
+      ]
+    },
+    {
+      "start": 39.19,
+      "end": 40.37,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "bisiklet",
+          "start": 39.19,
+          "end": 39.71
+        },
+        {
+          "text": "ya",
+          "start": 39.71,
+          "end": 40.09
+        },
+        {
+          "text": "da",
+          "start": 40.09,
+          "end": 40.23
+        },
+        {
+          "text": "küçük",
+          "start": 40.23,
+          "end": 40.37
+        }
+      ]
+    },
+    {
+      "start": 40.37,
+      "end": 41.81,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "bir",
+          "start": 40.37,
+          "end": 40.63
+        },
+        {
+          "text": "motosiklet",
+          "start": 40.63,
+          "end": 41.27
+        },
+        {
+          "text": "çok",
+          "start": 41.27,
+          "end": 41.63
+        },
+        {
+          "text": "az",
+          "start": 41.63,
+          "end": 41.81
+        }
+      ]
+    },
+    {
+      "start": 41.81,
+      "end": 42.69,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "metal",
+          "start": 41.81,
+          "end": 42.03
+        },
+        {
+          "text": "taşıdığı",
+          "start": 42.03,
+          "end": 42.49
+        },
+        {
+          "text": "için",
+          "start": 42.49,
+          "end": 42.69
+        }
+      ]
+    },
+    {
+      "start": 42.69,
+      "end": 43.79,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "sensörü",
+          "start": 42.69,
+          "end": 43.45
+        },
+        {
+          "text": "bazen",
+          "start": 43.45,
+          "end": 43.79
+        }
+      ]
+    },
+    {
+      "start": 43.79,
+      "end": 45.19,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "tetikleyemez",
+          "start": 43.79,
+          "end": 44.51
+        },
+        {
+          "text": "ve",
+          "start": 44.51,
+          "end": 44.85
+        },
+        {
+          "text": "yeşil",
+          "start": 44.85,
+          "end": 45.19
+        }
+      ]
+    },
+    {
+      "start": 45.19,
+      "end": 46.13,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "ışık",
+          "start": 45.19,
+          "end": 45.49
+        },
+        {
+          "text": "hiç",
+          "start": 45.49,
+          "end": 45.73
+        },
+        {
+          "text": "yanmaz.",
+          "start": 45.73,
+          "end": 46.13
+        }
+      ]
+    },
+    {
+      "start": 46.601,
+      "end": 48.361,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "Yol",
+          "start": 46.601,
+          "end": 46.941
+        },
+        {
+          "text": "kenarındaki",
+          "start": 46.941,
+          "end": 47.461
+        },
+        {
+          "text": "kutu",
+          "start": 47.461,
+          "end": 48.241
+        }
+      ]
+    },
+    {
+      "start": 48.361,
+      "end": 49.341,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "frekans",
+          "start": 48.361,
+          "end": 48.841
+        },
+        {
+          "text": "değişimini",
+          "start": 48.841,
+          "end": 49.341
+        }
+      ]
+    },
+    {
+      "start": 49.341,
+      "end": 50.921,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "yakaladığı",
+          "start": 49.341,
+          "end": 49.841
+        },
+        {
+          "text": "anda",
+          "start": 49.841,
+          "end": 50.121
+        },
+        {
+          "text": "kavşak",
+          "start": 50.121,
+          "end": 50.921
+        }
+      ]
+    },
+    {
+      "start": 50.921,
+      "end": 51.841,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "bilgisayarına",
+          "start": 50.921,
+          "end": 51.501
+        },
+        {
+          "text": "araç",
+          "start": 51.501,
+          "end": 51.841
+        }
+      ]
+    },
+    {
+      "start": 51.841,
+      "end": 54.121,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "bekliyor",
+          "start": 51.841,
+          "end": 52.261
+        },
+        {
+          "text": "sinyali",
+          "start": 52.721,
+          "end": 53.541
+        },
+        {
+          "text": "yollar",
+          "start": 53.781,
+          "end": 54.121
+        }
+      ]
+    },
+    {
+      "start": 54.121,
+      "end": 55.501,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "ve",
+          "start": 54.121,
+          "end": 54.761
+        },
+        {
+          "text": "ışığı",
+          "start": 54.761,
+          "end": 55.141
+        },
+        {
+          "text": "yeşile",
+          "start": 55.141,
+          "end": 55.501
+        }
+      ]
+    },
+    {
+      "start": 55.501,
+      "end": 55.881,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "çevirir.",
+          "start": 55.501,
+          "end": 55.881
+        }
+      ]
+    },
+    {
+      "start": 56.376,
+      "end": 57.116,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "Bu",
+          "start": 56.376,
+          "end": 56.556
+        },
+        {
+          "text": "yüzden",
+          "start": 56.556,
+          "end": 56.776
+        },
+        {
+          "text": "durma",
+          "start": 56.776,
+          "end": 57.116
+        }
+      ]
+    },
+    {
+      "start": 57.116,
+      "end": 58.216,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "çizgisini",
+          "start": 57.116,
+          "end": 57.536
+        },
+        {
+          "text": "fazla",
+          "start": 57.536,
+          "end": 57.756
+        },
+        {
+          "text": "geçip",
+          "start": 57.756,
+          "end": 58.216
+        }
+      ]
+    },
+    {
+      "start": 58.216,
+      "end": 59.376,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "ileri",
+          "start": 58.216,
+          "end": 58.516
+        },
+        {
+          "text": "çıkarsan",
+          "start": 58.516,
+          "end": 59.036
+        },
+        {
+          "text": "telin",
+          "start": 59.036,
+          "end": 59.376
+        }
+      ]
+    },
+    {
+      "start": 59.376,
+      "end": 60.556,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "üstünden",
+          "start": 59.376,
+          "end": 59.716
+        },
+        {
+          "text": "ayrılırsın",
+          "start": 59.716,
+          "end": 60.296
+        },
+        {
+          "text": "ve",
+          "start": 60.296,
+          "end": 60.556
+        }
+      ]
+    },
+    {
+      "start": 60.556,
+      "end": 61.636,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "sistem",
+          "start": 60.556,
+          "end": 60.816
+        },
+        {
+          "text": "orada",
+          "start": 60.816,
+          "end": 61.056
+        },
+        {
+          "text": "kimse",
+          "start": 61.056,
+          "end": 61.376
+        },
+        {
+          "text": "yok",
+          "start": 61.376,
+          "end": 61.636
+        }
+      ]
+    },
+    {
+      "start": 61.636,
+      "end": 62.016,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "sanabilir.",
+          "start": 61.636,
+          "end": 62.016
+        }
+      ]
+    },
+    {
+      "start": 62.469,
+      "end": 63.509,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "Bir",
+          "start": 62.469,
+          "end": 62.709
+        },
+        {
+          "text": "dahaki",
+          "start": 62.709,
+          "end": 63.109
+        },
+        {
+          "text": "sefere",
+          "start": 63.109,
+          "end": 63.509
+        }
+      ]
+    },
+    {
+      "start": 63.509,
+      "end": 65.429,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "kırmızı",
+          "start": 63.509,
+          "end": 64.029
+        },
+        {
+          "text": "ışıkta",
+          "start": 64.029,
+          "end": 64.429
+        },
+        {
+          "text": "asfaltın",
+          "start": 64.429,
+          "end": 65.429
+        }
+      ]
+    },
+    {
+      "start": 65.429,
+      "end": 66.709,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "üstündeki",
+          "start": 65.429,
+          "end": 66.069
+        },
+        {
+          "text": "o",
+          "start": 66.069,
+          "end": 66.409
+        },
+        {
+          "text": "siyah",
+          "start": 66.409,
+          "end": 66.709
+        }
+      ]
+    },
+    {
+      "start": 66.709,
+      "end": 67.509,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "çizgiyi",
+          "start": 66.709,
+          "end": 67.069
+        },
+        {
+          "text": "gördüğünde",
+          "start": 67.069,
+          "end": 67.509
+        }
+      ]
+    },
+    {
+      "start": 67.509,
+      "end": 68.409,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "altındaki",
+          "start": 67.509,
+          "end": 67.949
+        },
+        {
+          "text": "manyetik",
+          "start": 67.949,
+          "end": 68.409
+        }
+      ]
+    },
+    {
+      "start": 68.409,
+      "end": 69.369,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "halkayı",
+          "start": 68.409,
+          "end": 68.869
+        },
+        {
+          "text": "hatırla.",
+          "start": 68.869,
+          "end": 69.369
+        }
+      ]
+    },
+    {
+      "start": 69.729,
+      "end": 70.929,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "Meğer",
+          "start": 69.729,
+          "end": 70.149
+        },
+        {
+          "text": "böyleymiş.",
+          "start": 70.149,
+          "end": 70.729
+        }
+      ]
+    }
+  ]
+}

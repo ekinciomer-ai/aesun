@@ -1,0 +1,1399 @@
+{
+  "kod": "NY_STH_36_BARKOD",
+  "voice_engine": "chatterbox_multilingual",
+  "voice_id": "cb_charon_canli",
+  "title": "Barkod Okuyucu.",
+  "eyebrow": "ASLINDA NASIL ÇALIŞIR",
+  "subtitle": "Kırmızı çizgi siyah-beyaz çizgileri nasıl okur?",
+  "total_duration": 74.481,
+  "outro_start": 71.741,
+  "segments": [
+    {
+      "id": "hook_1",
+      "start": 0.22,
+      "end": 11.347,
+      "duration": 11.127,
+      "pill": "orange",
+      "text": "Kasada ürünün üstünden kırmızı bir çizgi saniyenin onda birinde geçiyor ve fiyat anında ekrana düşüyor. Çoğu kişi siyah çizgilerin okunduğunu sanır; oysa tam tersi!",
+      "sfx": [
+        {
+          "type": "pin_click_bright",
+          "offset": 0.4,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "id": "cutaway_open",
+      "start": 11.587,
+      "end": 18.99,
+      "duration": 7.402,
+      "pill": "orange",
+      "text": "Tarayıcının başlığını açalım. Gördüğün kırmızı çizgi aslında saniyede yüzlerce kez gidip gelen tek bir lazer noktası.",
+      "sfx": [
+        {
+          "type": "whoosh_slice",
+          "offset": 0.1,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "explode_parts",
+      "start": 19.23,
+      "end": 26.627,
+      "duration": 7.397,
+      "pill": "blue",
+      "text": "İçinde kırmızı lazer diyotu, hızla titreyen minik bir ayna, ışığı ölçen fotodiyot sensör ve şifre çözücü çip yer alır.",
+      "sfx": [
+        {
+          "type": "air_lift",
+          "offset": 0.1,
+          "gain": 0.45
+        },
+        {
+          "type": "snap_clack",
+          "offset": 4.2,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "core_mech_1",
+      "start": 26.867,
+      "end": 34.634,
+      "duration": 7.767,
+      "pill": "blue",
+      "text": "Titreşen ayna lazer ışınını barkodun üstünde bir baştan bir başa tarar; gözün hızlı olduğu için bunu düz bir çizgi sanır.",
+      "sfx": [
+        {
+          "type": "laser_hum",
+          "offset": 1.6,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "core_mech_2",
+      "start": 34.874,
+      "end": 42.371,
+      "duration": 7.497,
+      "pill": "blue",
+      "text": "Işık siyah çizgiye geldiğinde emilir ve geri dönmez; beyaz boşluğa geldiğinde ise güçlü biçimde sensöre geri yansır.",
+      "sfx": [
+        {
+          "type": "pin_click_bright",
+          "offset": 1.8,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "contrast_fail",
+      "start": 42.611,
+      "end": 49.581,
+      "duration": 6.97,
+      "pill": "blue",
+      "text": "Etiket kırışır ya da üstüne parlak bant parlaması düşerse yansıma desenleri bozulur ve kasa ürünü okuyamaz.",
+      "sfx": [
+        {
+          "type": "error_buzz",
+          "offset": 2.0,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "aha_action",
+      "start": 49.821,
+      "end": 57.068,
+      "duration": 7.248,
+      "pill": "blue",
+      "text": "Sensör parlak ve karanlık anların genişliğini sıfır ve birlerden oluşan bir sayıya çevirir; bilgisayar o numarayı fiyatla eşler.",
+      "sfx": [
+        {
+          "type": "align_chime",
+          "offset": 1.8,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "id": "twist_fact",
+      "start": 57.308,
+      "end": 64.153,
+      "duration": 6.845,
+      "pill": "blue",
+      "text": "Barkodu ters de tutsan okunur; çünkü baştaki ve sondaki kılavuz çizgiler tarayıcıya hangi yönden baktığını anında söyler.",
+      "sfx": [
+        {
+          "type": "pop_badge",
+          "offset": 1.2,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "outro_callback",
+      "start": 64.393,
+      "end": 71.841,
+      "duration": 7.448,
+      "pill": "blue",
+      "text": "Bir dahaki sefere kasada o bip sesini duyduğunda aslında beyaz boşluklardan yansıyan ışığın okunduğunu hatırla. Meğer böyleymiş.",
+      "sfx": [
+        {
+          "type": "pin_click_bright",
+          "offset": 1.4,
+          "gain": 0.48
+        },
+        {
+          "type": "outro_swell",
+          "offset": 4.2,
+          "gain": 0.45
+        }
+      ]
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.22,
+      "end": 1.44,
+      "pill": "orange",
+      "words": [
+        {
+          "text": "Kasada",
+          "start": 0.22,
+          "end": 0.66
+        },
+        {
+          "text": "ürünün",
+          "start": 0.66,
+          "end": 1.0
+        },
+        {
+          "text": "üstünden",
+          "start": 1.0,
+          "end": 1.44
+        }
+      ]
+    },
+    {
+      "start": 1.44,
+      "end": 2.42,
+      "pill": "orange",
+      "words": [
+        {
+          "text": "kırmızı",
+          "start": 1.44,
+          "end": 1.96
+        },
+        {
+          "text": "bir",
+          "start": 1.96,
+          "end": 2.06
+        },
+        {
+          "text": "çizgi",
+          "start": 2.06,
+          "end": 2.42
+        }
+      ]
+    },
+    {
+      "start": 2.42,
+      "end": 3.54,
+      "pill": "orange",
+      "words": [
+        {
+          "text": "saniyenin",
+          "start": 2.42,
+          "end": 2.94
+        },
+        {
+          "text": "onda",
+          "start": 2.94,
+          "end": 3.14
+        },
+        {
+          "text": "birinde",
+          "start": 3.14,
+          "end": 3.54
+        }
+      ]
+    },
+    {
+      "start": 3.54,
+      "end": 5.02,
+      "pill": "orange",
+      "words": [
+        {
+          "text": "geçiyor",
+          "start": 3.54,
+          "end": 4.0
+        },
+        {
+          "text": "ve",
+          "start": 4.0,
+          "end": 4.46
+        },
+        {
+          "text": "fiyat",
+          "start": 4.46,
+          "end": 4.78
+        },
+        {
+          "text": "anında",
+          "start": 4.78,
+          "end": 5.02
+        }
+      ]
+    },
+    {
+      "start": 5.02,
+      "end": 5.9,
+      "pill": "orange",
+      "words": [
+        {
+          "text": "ekrana",
+          "start": 5.02,
+          "end": 5.5
+        },
+        {
+          "text": "düşüyor.",
+          "start": 5.5,
+          "end": 5.9
+        }
+      ]
+    },
+    {
+      "start": 6.34,
+      "end": 7.48,
+      "pill": "orange",
+      "words": [
+        {
+          "text": "Çoğu",
+          "start": 6.34,
+          "end": 6.68
+        },
+        {
+          "text": "kişi",
+          "start": 6.68,
+          "end": 6.9
+        },
+        {
+          "text": "siyah",
+          "start": 6.9,
+          "end": 7.48
+        }
+      ]
+    },
+    {
+      "start": 7.48,
+      "end": 8.64,
+      "pill": "orange",
+      "words": [
+        {
+          "text": "çizgilerin",
+          "start": 7.48,
+          "end": 8.04
+        },
+        {
+          "text": "okunduğunu",
+          "start": 8.04,
+          "end": 8.64
+        }
+      ]
+    },
+    {
+      "start": 8.64,
+      "end": 11.32,
+      "pill": "orange",
+      "words": [
+        {
+          "text": "sanır;",
+          "start": 8.64,
+          "end": 9.08
+        },
+        {
+          "text": "oysa",
+          "start": 9.76,
+          "end": 10.36
+        },
+        {
+          "text": "tam",
+          "start": 10.36,
+          "end": 10.7
+        },
+        {
+          "text": "tersi!",
+          "start": 10.7,
+          "end": 11.32
+        }
+      ]
+    },
+    {
+      "start": 11.587,
+      "end": 12.567,
+      "pill": "orange",
+      "words": [
+        {
+          "text": "Tarayıcının",
+          "start": 11.587,
+          "end": 12.127
+        },
+        {
+          "text": "başlığını",
+          "start": 12.127,
+          "end": 12.567
+        }
+      ]
+    },
+    {
+      "start": 12.567,
+      "end": 12.887,
+      "pill": "orange",
+      "words": [
+        {
+          "text": "açalım.",
+          "start": 12.567,
+          "end": 12.887
+        }
+      ]
+    },
+    {
+      "start": 13.227,
+      "end": 14.607,
+      "pill": "orange",
+      "words": [
+        {
+          "text": "Gördüğün",
+          "start": 13.227,
+          "end": 13.787
+        },
+        {
+          "text": "kırmızı",
+          "start": 13.787,
+          "end": 14.247
+        },
+        {
+          "text": "çizgi",
+          "start": 14.247,
+          "end": 14.607
+        }
+      ]
+    },
+    {
+      "start": 14.967,
+      "end": 15.987,
+      "pill": "orange",
+      "words": [
+        {
+          "text": "aslında",
+          "start": 14.967,
+          "end": 15.327
+        },
+        {
+          "text": "saniyede",
+          "start": 15.327,
+          "end": 15.987
+        }
+      ]
+    },
+    {
+      "start": 15.987,
+      "end": 17.327,
+      "pill": "orange",
+      "words": [
+        {
+          "text": "yüzlerce",
+          "start": 15.987,
+          "end": 16.547
+        },
+        {
+          "text": "kez",
+          "start": 16.547,
+          "end": 16.887
+        },
+        {
+          "text": "gidip",
+          "start": 16.887,
+          "end": 17.327
+        }
+      ]
+    },
+    {
+      "start": 17.327,
+      "end": 18.287,
+      "pill": "orange",
+      "words": [
+        {
+          "text": "gelen",
+          "start": 17.327,
+          "end": 17.507
+        },
+        {
+          "text": "tek",
+          "start": 17.507,
+          "end": 17.747
+        },
+        {
+          "text": "bir",
+          "start": 17.747,
+          "end": 17.947
+        },
+        {
+          "text": "lazer",
+          "start": 17.947,
+          "end": 18.287
+        }
+      ]
+    },
+    {
+      "start": 18.287,
+      "end": 18.727,
+      "pill": "orange",
+      "words": [
+        {
+          "text": "noktası.",
+          "start": 18.287,
+          "end": 18.727
+        }
+      ]
+    },
+    {
+      "start": 19.23,
+      "end": 20.52,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "İçinde",
+          "start": 19.23,
+          "end": 19.65
+        },
+        {
+          "text": "kırmızı",
+          "start": 19.65,
+          "end": 20.15
+        },
+        {
+          "text": "lazer",
+          "start": 20.15,
+          "end": 20.52
+        }
+      ]
+    },
+    {
+      "start": 20.52,
+      "end": 20.89,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "diyotu,",
+          "start": 20.52,
+          "end": 20.89
+        }
+      ]
+    },
+    {
+      "start": 21.35,
+      "end": 22.43,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "hızla",
+          "start": 21.35,
+          "end": 21.67
+        },
+        {
+          "text": "titreyen",
+          "start": 21.67,
+          "end": 22.11
+        },
+        {
+          "text": "minik",
+          "start": 22.11,
+          "end": 22.43
+        }
+      ]
+    },
+    {
+      "start": 22.43,
+      "end": 23.05,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "bir",
+          "start": 22.43,
+          "end": 22.53
+        },
+        {
+          "text": "ayna,",
+          "start": 22.53,
+          "end": 23.05
+        }
+      ]
+    },
+    {
+      "start": 23.33,
+      "end": 24.53,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "ışığı",
+          "start": 23.33,
+          "end": 23.67
+        },
+        {
+          "text": "ölçen",
+          "start": 23.67,
+          "end": 24.07
+        },
+        {
+          "text": "fotodiyot",
+          "start": 24.07,
+          "end": 24.53
+        }
+      ]
+    },
+    {
+      "start": 24.53,
+      "end": 25.81,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "sensör",
+          "start": 24.53,
+          "end": 24.97
+        },
+        {
+          "text": "ve",
+          "start": 24.97,
+          "end": 25.09
+        },
+        {
+          "text": "şifre",
+          "start": 25.09,
+          "end": 25.41
+        },
+        {
+          "text": "çözücü",
+          "start": 25.41,
+          "end": 25.81
+        }
+      ]
+    },
+    {
+      "start": 25.81,
+      "end": 26.39,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "çip",
+          "start": 25.81,
+          "end": 25.99
+        },
+        {
+          "text": "yer",
+          "start": 25.99,
+          "end": 26.13
+        },
+        {
+          "text": "alır.",
+          "start": 26.13,
+          "end": 26.39
+        }
+      ]
+    },
+    {
+      "start": 26.867,
+      "end": 28.167,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "Titreşen",
+          "start": 26.867,
+          "end": 27.487
+        },
+        {
+          "text": "ayna",
+          "start": 27.487,
+          "end": 27.787
+        },
+        {
+          "text": "lazer",
+          "start": 27.787,
+          "end": 28.167
+        }
+      ]
+    },
+    {
+      "start": 28.167,
+      "end": 29.047,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "ışınını",
+          "start": 28.167,
+          "end": 28.507
+        },
+        {
+          "text": "barkodun",
+          "start": 28.507,
+          "end": 29.047
+        }
+      ]
+    },
+    {
+      "start": 29.047,
+      "end": 30.847,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "üstünde",
+          "start": 29.047,
+          "end": 29.527
+        },
+        {
+          "text": "bir",
+          "start": 29.527,
+          "end": 30.147
+        },
+        {
+          "text": "baştan",
+          "start": 30.147,
+          "end": 30.667
+        },
+        {
+          "text": "bir",
+          "start": 30.667,
+          "end": 30.847
+        }
+      ]
+    },
+    {
+      "start": 30.847,
+      "end": 32.467,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "başa",
+          "start": 30.847,
+          "end": 31.167
+        },
+        {
+          "text": "tarar;",
+          "start": 31.167,
+          "end": 31.527
+        },
+        {
+          "text": "gözün",
+          "start": 31.647,
+          "end": 32.167
+        },
+        {
+          "text": "hızlı",
+          "start": 32.167,
+          "end": 32.467
+        }
+      ]
+    },
+    {
+      "start": 32.467,
+      "end": 33.627,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "olduğu",
+          "start": 32.467,
+          "end": 32.667
+        },
+        {
+          "text": "için",
+          "start": 32.667,
+          "end": 33.007
+        },
+        {
+          "text": "bunu",
+          "start": 33.007,
+          "end": 33.327
+        },
+        {
+          "text": "düz",
+          "start": 33.327,
+          "end": 33.627
+        }
+      ]
+    },
+    {
+      "start": 33.627,
+      "end": 34.407,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "bir",
+          "start": 33.627,
+          "end": 33.747
+        },
+        {
+          "text": "çizgi",
+          "start": 33.747,
+          "end": 34.107
+        },
+        {
+          "text": "sanır.",
+          "start": 34.107,
+          "end": 34.407
+        }
+      ]
+    },
+    {
+      "start": 34.874,
+      "end": 36.014,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "Işık",
+          "start": 34.874,
+          "end": 35.254
+        },
+        {
+          "text": "siyah",
+          "start": 35.254,
+          "end": 35.514
+        },
+        {
+          "text": "çizgiye",
+          "start": 35.514,
+          "end": 36.014
+        }
+      ]
+    },
+    {
+      "start": 36.014,
+      "end": 37.494,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "geldiğinde",
+          "start": 36.014,
+          "end": 36.454
+        },
+        {
+          "text": "emilir",
+          "start": 36.454,
+          "end": 36.854
+        },
+        {
+          "text": "ve",
+          "start": 36.854,
+          "end": 37.494
+        }
+      ]
+    },
+    {
+      "start": 37.494,
+      "end": 38.934,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "geri",
+          "start": 37.494,
+          "end": 37.714
+        },
+        {
+          "text": "dönmez;",
+          "start": 37.714,
+          "end": 38.234
+        },
+        {
+          "text": "beyaz",
+          "start": 38.554,
+          "end": 38.934
+        }
+      ]
+    },
+    {
+      "start": 38.934,
+      "end": 40.054,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "boşluğa",
+          "start": 38.934,
+          "end": 39.354
+        },
+        {
+          "text": "geldiğinde",
+          "start": 39.354,
+          "end": 39.834
+        },
+        {
+          "text": "ise",
+          "start": 39.834,
+          "end": 40.054
+        }
+      ]
+    },
+    {
+      "start": 40.054,
+      "end": 41.554,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "güçlü",
+          "start": 40.054,
+          "end": 40.614
+        },
+        {
+          "text": "biçimde",
+          "start": 40.614,
+          "end": 41.014
+        },
+        {
+          "text": "sensöre",
+          "start": 41.014,
+          "end": 41.554
+        }
+      ]
+    },
+    {
+      "start": 41.554,
+      "end": 42.134,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "geri",
+          "start": 41.554,
+          "end": 41.734
+        },
+        {
+          "text": "yansır.",
+          "start": 41.734,
+          "end": 42.134
+        }
+      ]
+    },
+    {
+      "start": 42.611,
+      "end": 44.251,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "Etiket",
+          "start": 42.611,
+          "end": 43.371
+        },
+        {
+          "text": "kırışır",
+          "start": 43.371,
+          "end": 43.831
+        },
+        {
+          "text": "ya",
+          "start": 43.831,
+          "end": 43.971
+        },
+        {
+          "text": "da",
+          "start": 43.971,
+          "end": 44.251
+        }
+      ]
+    },
+    {
+      "start": 44.251,
+      "end": 45.351,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "üstüne",
+          "start": 44.251,
+          "end": 44.771
+        },
+        {
+          "text": "parlak",
+          "start": 44.771,
+          "end": 45.171
+        },
+        {
+          "text": "bant",
+          "start": 45.171,
+          "end": 45.351
+        }
+      ]
+    },
+    {
+      "start": 45.351,
+      "end": 46.471,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "parlaması",
+          "start": 45.351,
+          "end": 45.891
+        },
+        {
+          "text": "düşerse",
+          "start": 45.891,
+          "end": 46.471
+        }
+      ]
+    },
+    {
+      "start": 46.471,
+      "end": 47.731,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "yansıma",
+          "start": 46.471,
+          "end": 47.251
+        },
+        {
+          "text": "desenleri",
+          "start": 47.251,
+          "end": 47.731
+        }
+      ]
+    },
+    {
+      "start": 47.731,
+      "end": 48.851,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "bozulur",
+          "start": 47.731,
+          "end": 48.171
+        },
+        {
+          "text": "ve",
+          "start": 48.171,
+          "end": 48.271
+        },
+        {
+          "text": "kasa",
+          "start": 48.271,
+          "end": 48.571
+        },
+        {
+          "text": "ürünü",
+          "start": 48.571,
+          "end": 48.851
+        }
+      ]
+    },
+    {
+      "start": 48.851,
+      "end": 49.331,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "okuyamaz.",
+          "start": 48.851,
+          "end": 49.331
+        }
+      ]
+    },
+    {
+      "start": 49.821,
+      "end": 50.761,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "Sensör",
+          "start": 49.821,
+          "end": 50.181
+        },
+        {
+          "text": "parlak",
+          "start": 50.261,
+          "end": 50.661
+        },
+        {
+          "text": "ve",
+          "start": 50.661,
+          "end": 50.761
+        }
+      ]
+    },
+    {
+      "start": 50.761,
+      "end": 51.621,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "karanlık",
+          "start": 50.761,
+          "end": 51.201
+        },
+        {
+          "text": "anların",
+          "start": 51.301,
+          "end": 51.621
+        }
+      ]
+    },
+    {
+      "start": 51.621,
+      "end": 52.621,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "genişliğini",
+          "start": 51.621,
+          "end": 52.141
+        },
+        {
+          "text": "sıfır",
+          "start": 52.141,
+          "end": 52.381
+        },
+        {
+          "text": "ve",
+          "start": 52.381,
+          "end": 52.621
+        }
+      ]
+    },
+    {
+      "start": 52.621,
+      "end": 53.561,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "birlerden",
+          "start": 52.621,
+          "end": 53.101
+        },
+        {
+          "text": "oluşan",
+          "start": 53.101,
+          "end": 53.441
+        },
+        {
+          "text": "bir",
+          "start": 53.441,
+          "end": 53.561
+        }
+      ]
+    },
+    {
+      "start": 53.561,
+      "end": 54.711,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "sayıya",
+          "start": 53.561,
+          "end": 54.001
+        },
+        {
+          "text": "çevirir;",
+          "start": 54.001,
+          "end": 54.711
+        }
+      ]
+    },
+    {
+      "start": 54.711,
+      "end": 56.141,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "bilgisayar",
+          "start": 54.711,
+          "end": 55.421
+        },
+        {
+          "text": "o",
+          "start": 55.721,
+          "end": 55.801
+        },
+        {
+          "text": "numarayı",
+          "start": 55.801,
+          "end": 56.141
+        }
+      ]
+    },
+    {
+      "start": 56.141,
+      "end": 56.841,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "fiyatla",
+          "start": 56.141,
+          "end": 56.491
+        },
+        {
+          "text": "eşler.",
+          "start": 56.491,
+          "end": 56.841
+        }
+      ]
+    },
+    {
+      "start": 57.308,
+      "end": 58.628,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "Barkodu",
+          "start": 57.308,
+          "end": 57.635
+        },
+        {
+          "text": "ters",
+          "start": 57.635,
+          "end": 57.961
+        },
+        {
+          "text": "de",
+          "start": 57.961,
+          "end": 58.288
+        },
+        {
+          "text": "tutsan",
+          "start": 58.288,
+          "end": 58.628
+        }
+      ]
+    },
+    {
+      "start": 58.628,
+      "end": 59.988,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "okunur;",
+          "start": 58.628,
+          "end": 58.968
+        },
+        {
+          "text": "çünkü",
+          "start": 59.268,
+          "end": 59.508
+        },
+        {
+          "text": "baştaki",
+          "start": 59.508,
+          "end": 59.988
+        }
+      ]
+    },
+    {
+      "start": 59.988,
+      "end": 61.088,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "ve",
+          "start": 59.988,
+          "end": 60.088
+        },
+        {
+          "text": "sondaki",
+          "start": 60.088,
+          "end": 60.468
+        },
+        {
+          "text": "kılavuz",
+          "start": 60.468,
+          "end": 60.908
+        }
+      ]
+    },
+    {
+      "start": 61.088,
+      "end": 62.188,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "çizgiler",
+          "start": 61.088,
+          "end": 61.588
+        },
+        {
+          "text": "tarayıcıya",
+          "start": 61.588,
+          "end": 62.188
+        }
+      ]
+    },
+    {
+      "start": 62.188,
+      "end": 63.088,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "hangi",
+          "start": 62.188,
+          "end": 62.448
+        },
+        {
+          "text": "yönden",
+          "start": 62.448,
+          "end": 62.728
+        },
+        {
+          "text": "baktığını",
+          "start": 62.728,
+          "end": 63.088
+        }
+      ]
+    },
+    {
+      "start": 63.088,
+      "end": 63.928,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "anında",
+          "start": 63.088,
+          "end": 63.528
+        },
+        {
+          "text": "söyler.",
+          "start": 63.528,
+          "end": 63.928
+        }
+      ]
+    },
+    {
+      "start": 64.393,
+      "end": 65.413,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "Bir",
+          "start": 64.393,
+          "end": 64.673
+        },
+        {
+          "text": "dahaki",
+          "start": 64.673,
+          "end": 65.073
+        },
+        {
+          "text": "sefere",
+          "start": 65.073,
+          "end": 65.413
+        }
+      ]
+    },
+    {
+      "start": 65.413,
+      "end": 66.593,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "kasada",
+          "start": 65.413,
+          "end": 65.793
+        },
+        {
+          "text": "o",
+          "start": 65.793,
+          "end": 65.973
+        },
+        {
+          "text": "bip",
+          "start": 65.973,
+          "end": 66.193
+        },
+        {
+          "text": "sesini",
+          "start": 66.193,
+          "end": 66.593
+        }
+      ]
+    },
+    {
+      "start": 66.593,
+      "end": 67.373,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "duyduğunda",
+          "start": 66.593,
+          "end": 67.073
+        },
+        {
+          "text": "aslında",
+          "start": 67.073,
+          "end": 67.373
+        }
+      ]
+    },
+    {
+      "start": 67.373,
+      "end": 68.513,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "beyaz",
+          "start": 67.373,
+          "end": 67.953
+        },
+        {
+          "text": "boşluklardan",
+          "start": 67.953,
+          "end": 68.513
+        }
+      ]
+    },
+    {
+      "start": 68.513,
+      "end": 69.213,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "yansıyan",
+          "start": 68.513,
+          "end": 68.863
+        },
+        {
+          "text": "ışığın",
+          "start": 68.863,
+          "end": 69.213
+        }
+      ]
+    },
+    {
+      "start": 69.213,
+      "end": 70.193,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "okunduğunu",
+          "start": 69.213,
+          "end": 69.733
+        },
+        {
+          "text": "hatırla.",
+          "start": 69.733,
+          "end": 70.193
+        }
+      ]
+    },
+    {
+      "start": 70.553,
+      "end": 71.773,
+      "pill": "blue",
+      "words": [
+        {
+          "text": "Meğer",
+          "start": 70.553,
+          "end": 70.993
+        },
+        {
+          "text": "böyleymiş.",
+          "start": 70.993,
+          "end": 71.573
+        }
+      ]
+    }
+  ]
+}

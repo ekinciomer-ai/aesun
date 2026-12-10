@@ -3,7 +3,8 @@ import * as THREE from 'three';
 // ---------------- ayarlar ----------------
 const Q = new URLSearchParams(location.search);
 const SC = parseFloat(Q.get('s') || '1');               // 0.5 = önizleme (540x960)
-const W = Math.round(1080 * SC), H = Math.round(1920 * SC), FPS = 30;
+const OV = Q.get('ov') === '1';
+const W = Math.round(1080 * SC), H = Math.round(1920 * SC), FPS = OV ? 24 : 30;
 document.getElementById('wrap').style.transform = `scale(${SC})`;
 document.body.style.width = W + 'px'; document.body.style.height = H + 'px';
 
@@ -51,7 +52,8 @@ renderer.localClippingEnabled = true;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-document.getElementById('wrap').prepend(renderer.domElement);
+if (!OV) document.getElementById('wrap').prepend(renderer.domElement);
+else { document.documentElement.style.background = 'transparent'; document.body.style.background = 'transparent'; }
 renderer.domElement.style.width = '1080px'; renderer.domElement.style.height = '1920px';
 
 const scene = new THREE.Scene();
@@ -423,7 +425,7 @@ function setFrame(fr) {
   sun.color.set('#fff1d6').lerp(new THREE.Color('#ffb36b'), gold * .8);
   sun.position.set(lerp(160, 260, gold), lerp(220, 110, gold), lerp(120, -60, gold));
   setCam(st, t); setText(st, t);
-  renderer.render(scene, camera);
+  if (!OV) renderer.render(scene, camera);
 }
 window.setFrame = setFrame;
 setFrame(0);

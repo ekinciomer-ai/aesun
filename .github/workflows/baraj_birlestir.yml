@@ -1,0 +1,51 @@
+name: Baraj birleştir
+# Blender parçalarını birleştirir, yazı katmanını ve sesi bindirir. Final: sunucu /opt/aesun/video_bekleyen/, önizleme: video-onizleme dalı.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id: {description: "baraj_blender çalışma kimliği", required: true}
+      ad: {description: "çıktı adı", required: false, default: "NY_ATATURK_BARAJI"}
+permissions: {contents: write, actions: read}
+jobs:
+  birlestir:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "icerik/baraj"}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "baraj-parca-*", path: /tmp/p, merge-multiple: true, run-id: "${{ inputs.run_id }}", github-token: "${{ github.token }}"}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Kur
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q playwright && python -m playwright install --with-deps chromium >/dev/null
+          cd icerik/baraj/ov && npm i --silent
+      - name: Yazı katmanı
+        run: |
+          cd icerik/baraj/ov && DUR="$(cat ../bl/dur.json)" python ov.py /tmp/ov.mov | tail -3
+      - name: Birleştir
+        run: |
+          ls /tmp/p; cd /tmp/p && for f in $(ls parca_*.mp4 | sort); do echo "file '$PWD/$f'"; done > liste.txt
+          ffmpeg -loglevel error -y -f concat -safe 0 -i liste.txt -c copy /tmp/blender.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 /tmp/blender.mp4
+          ffmpeg -loglevel error -y -i /tmp/blender.mp4 -i /tmp/ov.mov -i $GITHUB_WORKSPACE/icerik/baraj/ov/ses.m4a \
+            -filter_complex "[0:v]scale=1080:1920:flags=lanczos,unsharp=5:5:0.6,eq=saturation=1.08[b];[b][1:v]overlay=0:0:format=auto,format=yuv420p[v]" \
+            -map "[v]" -map 2:a -r 24 -c:v libx264 -preset slow -crf 18 -c:a aac -b:a 192k -shortest -movflags +faststart /tmp/${{ inputs.ad }}.mp4
+          ffmpeg -loglevel error -y -i /tmp/${{ inputs.ad }}.mp4 -vf scale=540:-2 -c:v libx264 -preset veryfast -crf 26 -c:a aac -b:a 128k -movflags +faststart /tmp/onizleme_${{ inputs.ad }}.mp4
+          ls -la /tmp/*.mp4
+      - name: Sunucuya
+        env: {ANAHTAR: "${{ secrets.SUNUCU_SSH }}", ADRES: "${{ secrets.SUNUCU_ADRES }}"}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s' "$ANAHTAR" | python3 -c "import sys,re; t=sys.stdin.read().replace(chr(13),''); m=re.search(r'-----BEGIN ([A-Z ]+)-----(.*?)-----END \\1-----', t, re.S); g=re.sub(r'\\s+','',m.group(2)); print('-----BEGIN '+m.group(1)+'-----'); [print(g[i:i+70]) for i in range(0,len(g),70)]; print('-----END '+m.group(1)+'-----')" > ~/.ssh/k
+          chmod 600 ~/.ssh/k; O="-i $HOME/.ssh/k -o StrictHostKeyChecking=accept-new -o BatchMode=yes -o ConnectTimeout=20"
+          ssh $O root@$ADRES "mkdir -p /opt/aesun/video_bekleyen"
+          scp $O /tmp/${{ inputs.ad }}.mp4 root@$ADRES:/opt/aesun/video_bekleyen/${{ inputs.ad }}.mp4 && echo "NOT: sunucuda"; rm -f ~/.ssh/k
+      - name: Önizleme dalı
+        run: |
+          cd /tmp && rm -rf o && mkdir o && cd o && git init -q && git config user.name "aesun-yayin" && git config user.email "yayin@aksarayenerji.net"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          if git fetch -q --depth 1 origin video-onizleme; then git checkout -q -b video-onizleme FETCH_HEAD; else git checkout -q --orphan video-onizleme; fi
+          cp /tmp/onizleme_${{ inputs.ad }}.mp4 ${{ inputs.ad }}.mp4 && git add -A && git commit -qm "önizleme: ${{ inputs.ad }}" && git push -q origin HEAD:video-onizleme

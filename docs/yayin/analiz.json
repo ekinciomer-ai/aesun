@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-10T22:10+03:00",
+ "olusturma": "2026-12-11T00:02+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -141,7 +141,9 @@
   },
   "LVL MAX": {
    "gunluk_short_kotasi": 1,
-   "seri_dagilimi": {},
+   "seri_dagilimi": {
+    "Tarihin Patileri": 1
+   },
    "durdurulan": [
     "Sheet Bounce 3D",
     "Tablo Serisi",
@@ -894,6 +896,18 @@
    "kaydirmadan_izleme_yuzde": 44
   },
   {
+   "kanal": "LVL MAX",
+   "seri": "Tarihin Patileri",
+   "karar": "DENE",
+   "neden": "0 ölçülmüş video var, karar için en az 3 gerekli",
+   "olculen": 0,
+   "erken": 1,
+   "medyan_48sa": null,
+   "tutma_orani": null,
+   "izlenme_yuzde": null,
+   "en_iyi": null
+  },
+  {
    "kanal": "Nasıl Yapıldı",
    "seri": "Bilgi Şıklı Soru",
    "karar": "DENE",
@@ -1191,15 +1205,15 @@
   }
  ],
  "esikler": {
-  "Kozmos Lab TR": 216,
-  "Kozmos Lab": 95,
+  "Ancient Studio": 219,
   "Ömür Dediğin": 71,
+  "Kozmos Lab TR": 216,
+  "Antik Stüdyo": 637,
+  "Yolu Seç !": 8023,
   "Estudio Antiguo": 136,
   "LVL MAX": 3315,
-  "Ancient Studio": 219,
-  "Nasıl Yapıldı": 261,
-  "Antik Stüdyo": 637,
-  "Yolu Seç !": 8023
+  "Kozmos Lab": 95,
+  "Nasıl Yapıldı": 261
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1476,14 +1490,6 @@
  "takvim_aciklari": [
   {
    "kanal": "Antik Stüdyo",
-   "tarih": "2026-12-10",
-   "planli_short": 0,
-   "hedef_kota": 2,
-   "eksik": 2,
-   "uyari": "19:00 Gündem+Tarih slotu BOŞ"
-  },
-  {
-   "kanal": "Antik Stüdyo",
    "tarih": "2026-12-11",
    "planli_short": 0,
    "hedef_kota": 2,
@@ -1496,6 +1502,14 @@
    "planli_short": 0,
    "hedef_kota": 2,
    "eksik": 2,
+   "uyari": "19:00 Gündem+Tarih slotu BOŞ"
+  },
+  {
+   "kanal": "Antik Stüdyo",
+   "tarih": "2026-12-13",
+   "planli_short": 1,
+   "hedef_kota": 2,
+   "eksik": 1,
    "uyari": "19:00 Gündem+Tarih slotu BOŞ"
   }
  ],
@@ -1959,35 +1973,35 @@
    "kanal": "LVL MAX",
    "vid": "UgPxaRK21Pw",
    "baslik": "Kaliforniya'da Polisten Kaçarken Benzin İstasyonunda Durup Yakıt Aldı ve İzini Kaybettirdi! #shorts",
-   "neden": "'Gündem + Tarih' serisi durduruldu; bu slotu en iyi seri kullanır"
+   "neden": "'Gündem + Tarih' serisi durduruldu; bu slotu Tarihin Patileri kullanır"
   },
   {
    "tur": "ERTELE",
    "kanal": "LVL MAX",
    "vid": "zVsLPAJrCuA",
    "baslik": "Elleri Arkadan Kelepçeli Şüpheli Bir Anda Nehre Atlayıp Böyle Kaçtı! #shorts",
-   "neden": "'Gündem + Tarih' serisi durduruldu; bu slotu en iyi seri kullanır"
+   "neden": "'Gündem + Tarih' serisi durduruldu; bu slotu Tarihin Patileri kullanır"
   },
   {
    "tur": "ERTELE",
    "kanal": "LVL MAX",
    "vid": "oHGtYEVlQcQ",
    "baslik": "4 Polis ve DEA Ajanının Arasından Bir Anda Fırlayıp Böyle Kaçtı! #shorts",
-   "neden": "'Gündem + Tarih' serisi durduruldu; bu slotu en iyi seri kullanır"
+   "neden": "'Gündem + Tarih' serisi durduruldu; bu slotu Tarihin Patileri kullanır"
   },
   {
    "tur": "ERTELE",
    "kanal": "LVL MAX",
    "vid": "26ZPWAhOyCc",
    "baslik": "Emekli Polis Köpeklerini Sahiplenirsen Alışveriş Listesinde Asla Bunu Deme! #shorts",
-   "neden": "'Gündem + Tarih' serisi durduruldu; bu slotu en iyi seri kullanır"
+   "neden": "'Gündem + Tarih' serisi durduruldu; bu slotu Tarihin Patileri kullanır"
   },
   {
    "tur": "ERTELE",
    "kanal": "LVL MAX",
    "vid": "8LzeQq6Wc8A",
    "baslik": "Sert Görevlerin Kahramanı K-9 Polis Köpeği Eğitmeninin Kucağında Bebek Gibi! #shorts",
-   "neden": "'Gündem + Tarih' serisi durduruldu; bu slotu en iyi seri kullanır"
+   "neden": "'Gündem + Tarih' serisi durduruldu; bu slotu Tarihin Patileri kullanır"
   },
   {
    "tur": "HAFTALIK_KOTA",
@@ -2119,7 +2133,7 @@
   }
  ],
  "bulgular": [
-  "Dün (2026-12-09) 37241 izlenme geldi; bir önceki gün 91880.",
+  "Dün (2026-12-10) 65870 izlenme geldi; bir önceki gün 37241.",
   "Ancient Studio: son 6 Short'tan 2 tanesi tuttu (eşik 219 izlenme / 48 sa).",
   "Antik Stüdyo: son 6 Short'tan 4 tanesi tuttu (eşik 637 izlenme / 48 sa).",
   "Estudio Antiguo: son 6 Short'tan 1 tanesi tuttu (eşik 136 izlenme / 48 sa).",
@@ -2188,7 +2202,7 @@
   "Ömür Dediğin: tutan Short'lar ortalama %44 izleniyor, tutmayanlar %41 → izleyen bitiriyor; sorun dağıtımda (konu/başlık ilgisi), kanca değil.",
   "Ömür Dediğin: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %35 (hedef ≥%70).",
   "Uzun videolar (19 yayında): medyan 14 izlenme → özel kapak (telefon doğrulaması) ve Shorts 'İlgili Video' köprüsü (15 eşleşme hazır) kritik.",
-  "TAKViM UYARISI · Antik Stüdyo 19:00 Gündem+Tarih slotu şu günlerde boş: 2026-12-10, 2026-12-11, 2026-12-12."
+  "TAKViM UYARISI · Antik Stüdyo 19:00 Gündem+Tarih slotu şu günlerde boş: 2026-12-11, 2026-12-12, 2026-12-13."
  ],
  "en_iyi": [
   {

@@ -50,3 +50,7 @@ Yazım: `- [tarih verildi] konu · (varsa not)`
 - [09.12.2026] Petrol fiyatları manşette (Brent 90 $ üstü) ↔ Türkiye'nin ilk petrolü, Raman 1946 · AS_GT_RAMAN1946 · önerilen 10.12 13:00 (gündem, otomatik, 2D)
 - [09.12.2026] Türkiye zeytinyağında dünya ikincisi ↔ Klazomenai zeytinyağı işliği, MÖ 6. yy Urla · AS_GT_KLAZOMENAI · önerilen 10.12 16:30 (gündem, otomatik, eskiz)
 - [09.12.2026] Leverkusen–Beşiktaş (10 Aralık, Avrupa Ligi) ↔ Beşiktaş'ın Avrupa'daki ilk maçları 1958 · AS_SP_BJK1958 · önerilen 10.12 19:30 (gündem, otomatik, 2D)
+- [10.12.2026] TCMB yılın son faiz kararı ↔ Merkez Bankası kuruluşu, 1715 sayılı kanun 1930, açılış 3 Ekim 1931 · AS_GT_TCMB1931 · önerilen 11.12 10:00 (gündem, otomatik, eskiz)
+- [10.12.2026] Yerli yapay zekâ BİLGE açılıyor ↔ Cezerî'nin mekanik aletler kitabı, 1200'lerin başı · AS_GT_CEZERI · önerilen 11.12 13:00 (gündem, otomatik, 2D)
+- [10.12.2026] İlk Türk Kadın Mitingi 107. yıl ↔ Kastamonu 10 Aralık 1919 · AS_GT_KADINMITING1919 · önerilen 11.12 16:30 (gündem, otomatik, eskiz)
+- [10.12.2026] Fenerbahçe–Anadolu Efes EuroLeague derbisi ↔ Türkiye'de basketbolun başlangıcı 1904–1921 · AS_SP_BASKET1904 · önerilen 11.12 19:30 (gündem, otomatik, 2D)

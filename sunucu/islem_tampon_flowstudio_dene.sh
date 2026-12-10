@@ -20,6 +20,10 @@ const token = fs.readFileSync('/data/config/token', 'utf8').trim();
 const api = async (m, body) => { const r = await fetch('http://127.0.0.1:8787/api/' + m, { method: 'POST', headers: { 'content-type': 'application/json', 'x-flow-token': token, 'host': '127.0.0.1:8787' }, body: JSON.stringify(body) }); return r.json(); };
 const kisa = o => JSON.stringify(o).replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '<e-posta>').slice(0, 500);
 try { console.log('NOT: durum ' + kisa(await api('status', { detailed: true }))); } catch (e) { console.log('NOT: durum HATA ' + e.message); }
+// Flow'da açık proje yoksa en yenisini aç (yoksa yeni proje oluştur)
+try { const st = await api('status', { detailed: false }); const pr = st?.flow?.projects || [];
+  const o = pr.length ? await api('open_project', { project: pr[0] }) : await api('new_project', { title: 'Tampon Deneme' });
+  console.log('NOT: proje açıldı ' + kisa(o).slice(0, 160)); } catch (e) { console.log('NOT: proje açma HATA ' + e.message); }
 const t0 = Date.now();
 const g = await api('generate', { project: process.env.P, scenes: [JSON.parse(process.env.SAHNE)] });
 console.log('NOT: gönderildi ' + kisa(g));

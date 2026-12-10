@@ -1,0 +1,24 @@
+name: Flow çıktısını dala yaz
+# Sunucu işinin "disari" çıktısındaki flow_*.tgz görsellerini flow-cikti dalına yazar (yalnız üretilen görseller; ekran görüntüsü yok).
+on:
+  workflow_dispatch:
+    inputs:
+      calisma: { description: "sunucu_islem çalışma numarası", required: true }
+permissions:
+  contents: write
+  actions: read
+jobs:
+  yaz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: disari, path: disari, run-id: "${{ inputs.calisma }}", github-token: "${{ github.token }}" }
+      - run: |
+          set -e
+          D=$RUNNER_TEMP/dal
+          git clone -q --depth 1 --branch flow-cikti https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} $D 2>/dev/null || { git init -q $D; git -C $D checkout -q -b flow-cikti; git -C $D remote add origin https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}; }
+          mkdir -p $D/${{ inputs.calisma }}
+          for t in disari/flow_*.tgz; do tar xzf "$t" -C $D/${{ inputs.calisma }}; done
+          find $D/${{ inputs.calisma }} -type f ! -name 'flow_*' -delete
+          ls -la $D/${{ inputs.calisma }}
+          cd $D && git add -A && git -c user.name=flow-bot -c user.email=bot@users.noreply.github.com commit -q -m "flow çıktı ${{ inputs.calisma }}" && git push -q origin flow-cikti

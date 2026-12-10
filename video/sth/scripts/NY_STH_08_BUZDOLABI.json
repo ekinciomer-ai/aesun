@@ -1,0 +1,173 @@
+{
+  "kod": "NY_STH_08_BUZDOLABI",
+  "num": 8,
+  "builder": "refrigerator",
+  "eyebrow": "ASLINDA NASIL ÇALIŞIR",
+  "title": "Buzdolabı.",
+  "subtitle": "Elektrik ısıyı içeriden dışarı nasıl taşır?",
+  "badges": [
+    "KOMPRESÖR",
+    "ARKA KONDENSER",
+    "GENLEŞME VALFİ",
+    "İÇ EVAPORATÖR",
+    "SICAK GAZ",
+    "SOĞUK SIVI"
+  ],
+  "cb_exaggeration_hook": 0.56,
+  "cb_cfg_hook": 0.48,
+  "cb_exaggeration_body": 0.5,
+  "cb_cfg_body": 0.52,
+  "cb_speed": 1.07,
+  "outro_hold": 2.4,
+  "yt_meta": {
+    "kod": "NY_STH_08_BUZDOLABI",
+    "kanal": "NY",
+    "baslik": "Buzdolabı Soğuk Üretmez! Peki İçini Nasıl Buz Gibi Yapar? ❄️🔥 #shorts",
+    "aciklama": "Buzdolabının içi buz gibi ama elini arkasına koyduğunda resmen sıcak. Soğuk üreten bir makine neden ısınır?\n\nKapalı bir boru devresinde dört parça döner: kompresör, arka radyatör, ince genleşme valfi ve iç soğutma boruları. Alttaki kompresör özel gazı sıkıştırır; sıkışan gaz aşırı ısınır ve arka metal ızgarada ısısını mutfağa bırakıp sıvılaşır. Ardından bu sıvı daracık genleşme valfinden geçer; basınç aniden düşünce sıcaklık eksi yirmi dereceye iner. Arka ızgara tozla kapanır ya da duvara yapışırsa ısı dışarı atılamaz; kompresör durmadan çalışıp elektrik yakar. Buz gibi sıvı dolabın iç borularında akarken yemeklerin ısısını sünger gibi emer, tekrar gaza dönüp kompresöre gider.\n\nBir dahaki sefere dolabın arkası sıcak geldiğinde içeriden dışarı taşınan o ısı döngüsünü hayal et. Meğer böyleymiş.\n\nNot: Bu videoda 3D mekanizma canlandırması ve yapay zekâ seslendirme (Chatterbox) kullanılmıştır.\n\n#buzdolabınasılçalışır #kompresör #soğutma #aslındanasılçalışır #3danimasyon #shorts",
+    "etiketler": [
+      "buzdolabı nasıl çalışır",
+      "kompresör",
+      "soğutma",
+      "aslında nasıl çalışır",
+      "3d animasyon",
+      "shorts"
+    ],
+    "kategori": "27",
+    "publishAt": "2027-01-02T19:00:00+03:00",
+    "en_erken_yukle": "2026-12-12",
+    "sentetik": true,
+    "seri": "Aslında Nasıl Çalışır?",
+    "kaynaklar": [
+      "3D Mekanizma Canlandırması: Özgün Three.js 3D sahnesi",
+      "Seslendirme: Chatterbox Multilingual (cb_charon_canli)"
+    ],
+    "muzik_lisans": "Ozgun sentez (CC0)",
+    "ust_bant_izinli": true,
+    "ureten": "Antigravity",
+    "tur": "Short"
+  },
+  "segments": [
+    {
+      "id": "hook_1",
+      "text": "Buzdolabının içi buz gibi ama elini arkasına koyduğunda resmen sıcak. Soğuk üreten bir makine neden ısınır?",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "laser_hum",
+          "offset": 0.4,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "cutaway_open",
+      "text": "Çünkü buzdolabı aslında soğuk üretmez; içerideki ısıyı çalıp odana dışarı taşır. Gel içini açalım.",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "whoosh_slice",
+          "offset": 0.1,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "explode_parts",
+      "text": "Kapalı bir boru devresinde dört parça döner: kompresör, arka radyatör, ince genleşme valfi ve iç soğutma boruları.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "air_lift",
+          "offset": 0.1,
+          "gain": 0.45
+        },
+        {
+          "type": "snap_clack",
+          "offset": 4.2,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "core_mech_1",
+      "text": "Alttaki kompresör özel gazı sıkıştırır; sıkışan gaz aşırı ısınır ve arka metal ızgarada ısısını mutfağa bırakıp sıvılaşır.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "cylinder_turn",
+          "offset": 1.6,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "core_mech_2",
+      "text": "Ardından bu sıvı daracık genleşme valfinden geçer; basınç aniden düşünce sıcaklık eksi yirmi dereceye iner.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "whoosh_slice",
+          "offset": 2.0,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "contrast_fail",
+      "text": "Arka ızgara tozla kapanır ya da duvara yapışırsa ısı dışarı atılamaz; kompresör durmadan çalışıp elektrik yakar.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "lock_jam",
+          "offset": 2.2,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "aha_action",
+      "text": "Buz gibi sıvı dolabın iç borularında akarken yemeklerin ısısını sünger gibi emer, tekrar gaza dönüp kompresöre gider.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "align_chime",
+          "offset": 1.8,
+          "gain": 0.42
+        }
+      ]
+    },
+    {
+      "id": "twist_fact",
+      "text": "Bu yüzden yazın dolabın kapağını açık bırakırsan oda serinlemez; arka taraftan daha fazla ısı çıktığı için oda ısınır.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "pop_badge",
+          "offset": 1.2,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "outro_callback",
+      "text": "Bir dahaki sefere dolabın arkası sıcak geldiğinde içeriden dışarı taşınan o ısı döngüsünü hayal et. Meğer böyleymiş.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "outro_swell",
+          "offset": 4.2,
+          "gain": 0.45
+        }
+      ]
+    }
+  ]
+}

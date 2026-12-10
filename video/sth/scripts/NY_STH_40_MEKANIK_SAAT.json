@@ -1,0 +1,183 @@
+{
+  "kod": "NY_STH_40_MEKANIK_SAAT",
+  "num": 40,
+  "builder": "mechanical_watch",
+  "eyebrow": "ASLINDA NASIL ÇALIŞIR",
+  "title": "Mekanik Saat.",
+  "subtitle": "Pilsiz tek bir yay aylarca nasıl saniye sayar?",
+  "badges": [
+    "ANA ZEMBEREK YAYI",
+    "DİŞLİ ZİNCİRİ",
+    "EŞAPMAN ÇARKI",
+    "ÇAPA MAŞASI",
+    "BALANS ÇARKI",
+    "PİLSİZ RİTİM"
+  ],
+  "cb_exaggeration_hook": 0.56,
+  "cb_cfg_hook": 0.48,
+  "cb_exaggeration_body": 0.5,
+  "cb_cfg_body": 0.52,
+  "cb_speed": 1.07,
+  "outro_hold": 2.4,
+  "yt_meta": {
+    "kod": "NY_STH_40_MEKANIK_SAAT",
+    "kanal": "NY",
+    "baslik": "Pilsiz Mekanik Saat Tek Bir Yayla Saniyeyi Nasıl Hiç Şaşırmaz? ⌚⚙️ #shorts",
+    "aciklama": "İçinde ne bir pil ne de tek bir mikroçip var; sadece küçücük dişliler ve sarılı bir yay. Peki bu mekanik saat saniyeleri nasıl bir anda boşaltmadan sayıyor?\n\nDört ana parça var: enerji depolayan ana zemberek yayı, dişli zinciri, çapa şeklindeki eşapman ve salınan altın balans çarkı. Kurma kolunu çevirdiğinde ya da bileğini salladığında ince çelik zemberek yayı sıkıca sarılır ve tüm dişlileri döndürmeye çalışır. Altın balans çarkı saç telinden ince bir yayla ileri geri salınır; her salınımda çapa maşası eşapman çarkından sadece tek bir dişin geçmesine izin verir. Eğer bu eşapman freni olmasaydı sarılı zemberek yayı bir saniyede vızıldayarak boşalır ve ibreler delice dönerdi. Her diş geçişinde çark balansa minik bir itme verip salınımı sürdürür; işte duyduğun o meşhur tik tak sesi bu çapanın vuruşudur.\n\nBir dahaki sefere bir mekanik saatin kulağına yaklaştırdığında o altın balansın kalp atışını dinlediğini hatırla. Meğer böyleymiş.\n\nNot: Bu videoda 3D mekanizma canlandırması ve yapay zekâ seslendirme (Chatterbox) kullanılmıştır.\n\n#mekaniksaatnasılçalışır #eşapman #balansçarkı #aslındanasılçalışır #3danimasyon #shorts",
+    "etiketler": [
+      "mekanik saat nasıl çalışır",
+      "eşapman",
+      "balans çarkı",
+      "aslında nasıl çalışır",
+      "3d animasyon",
+      "shorts"
+    ],
+    "kategori": "27",
+    "publishAt": "2027-01-18T19:00:00+03:00",
+    "en_erken_yukle": "2026-12-20",
+    "sentetik": true,
+    "seri": "Aslında Nasıl Çalışır?",
+    "kaynaklar": [
+      "3D Mekanizma Canlandırması: Özgün Three.js 3D sahnesi",
+      "Seslendirme: Chatterbox Multilingual (cb_charon_canli)"
+    ],
+    "muzik_lisans": "Ozgun sentez (CC0)",
+    "ust_bant_izinli": true,
+    "ureten": "Antigravity",
+    "tur": "Short"
+  },
+  "segments": [
+    {
+      "id": "hook_1",
+      "text": "İçinde ne bir pil ne de tek bir mikroçip var; sadece küçücük dişliler ve sarılı bir yay. Peki bu mekanik saat saniyeleri nasıl bir anda boşaltmadan sayıyor?",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "pin_click_bright",
+          "offset": 0.4,
+          "gain": 0.42
+        }
+      ]
+    },
+    {
+      "id": "cutaway_open",
+      "text": "Safir cam kapağı açalım. İçeride yüzlerce yıllık bir mikromühendislik şaheseri tıkır tıkır atıyor.",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "whoosh_slice",
+          "offset": 0.1,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "explode_parts",
+      "text": "Dört ana parça var: enerji depolayan ana zemberek yayı, dişli zinciri, çapa şeklindeki eşapman ve salınan altın balans çarkı.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "air_lift",
+          "offset": 0.1,
+          "gain": 0.45
+        },
+        {
+          "type": "snap_clack",
+          "offset": 4.2,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "core_mech_1",
+      "text": "Kurma kolunu çevirdiğinde ya da bileğini salladığında ince çelik zemberek yayı sıkıca sarılır ve tüm dişlileri döndürmeye çalışır.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "cylinder_turn",
+          "offset": 1.6,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "core_mech_2",
+      "text": "Altın balans çarkı saç telinden ince bir yayla ileri geri salınır; her salınımda çapa maşası eşapman çarkından sadece tek bir dişin geçmesine izin verir.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "pin_click_bright",
+          "offset": 1.6,
+          "gain": 0.42
+        },
+        {
+          "type": "pin_click_bright",
+          "offset": 2.2,
+          "gain": 0.42
+        }
+      ]
+    },
+    {
+      "id": "contrast_fail",
+      "text": "Eğer bu eşapman freni olmasaydı sarılı zemberek yayı bir saniyede vızıldayarak boşalır ve ibreler delice dönerdi.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "whoosh_slice",
+          "offset": 1.8,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "aha_action",
+      "text": "Her diş geçişinde çark balansa minik bir itme verip salınımı sürdürür; işte duyduğun o meşhur tik tak sesi bu çapanın vuruşudur.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "pin_click_bright",
+          "offset": 1.4,
+          "gain": 0.45
+        },
+        {
+          "type": "pin_click_bright",
+          "offset": 2.0,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "twist_fact",
+      "text": "Modern mekanik saatlerin balans çarkı saniyede sekiz kez salınır; yani bir yılda iki yüz elli milyon kez şaşmadan tik tak atar.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "align_chime",
+          "offset": 1.8,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "outro_callback",
+      "text": "Bir dahaki sefere bir mekanik saatin kulağına yaklaştırdığında o altın balansın kalp atışını dinlediğini hatırla. Meğer böyleymiş.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "outro_swell",
+          "offset": 4.2,
+          "gain": 0.45
+        }
+      ]
+    }
+  ]
+}

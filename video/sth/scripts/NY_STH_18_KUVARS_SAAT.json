@@ -1,0 +1,178 @@
+{
+  "kod": "NY_STH_18_KUVARS_SAAT",
+  "num": 18,
+  "builder": "quartz_watch",
+  "eyebrow": "ASLINDA NASIL ÇALIŞIR",
+  "title": "Kuvars Saat.",
+  "subtitle": "İçindeki minik kristal saniyeyi nasıl hiç şaşırmaz?",
+  "badges": [
+    "DÜĞME PİL",
+    "KUVARS KRİSTALİ",
+    "32.768 HZ TİTREŞİM",
+    "MİKROÇİP BÖLÜCÜ",
+    "ADIM MOTORU",
+    "SANİYE DİŞLİSİ"
+  ],
+  "cb_exaggeration_hook": 0.56,
+  "cb_cfg_hook": 0.48,
+  "cb_exaggeration_body": 0.5,
+  "cb_cfg_body": 0.52,
+  "cb_speed": 1.07,
+  "outro_hold": 2.4,
+  "yt_meta": {
+    "kod": "NY_STH_18_KUVARS_SAAT",
+    "kanal": "NY",
+    "baslik": "Kuvars Saat İçindeki Minik Kristalle Saniyeyi Nasıl Hiç Şaşırmaz? ⌚💎 #shorts",
+    "aciklama": "Kolundaki ucuz bir kuvars saat aylar boyunca tek bir saniye bile şaşmıyor. Zamanın tam bir saniye olduğunu nereden biliyor?\n\nİçinde dört temel parça var: düğme pil, kuvars kristali, küçük bir mikroçip ve tek bobinli adım motoru. Pil kristale elektrik verdiğinde kuvars piezoelektrik etkiyle saniyede tam otuz iki bin yedi yüz altmış sekiz kez titreşir. Mikroçip bu titreşimleri on beş kez arka arkaya ikiye böler ve geriye kusursuz biçimde saniyede tek bir darbe kalır. Kristal çok soğuk ya da aşırı sıcak ortama girerse titreşim hızı milimetrenin binde biri kadar kayar ve saat geri kalabilir. Her saniyelik elektrik darbesi adım motorunu yarım tur döndürür ve dişliler saniye ibresini tık diye bir adım ilerletir.\n\nBir dahaki sefere saate baktığında kadranın altında saniyede binlerce kez titreyen o kristali hayal et. Meğer böyleymiş.\n\nNot: Bu videoda 3D mekanizma canlandırması ve yapay zekâ seslendirme (Chatterbox) kullanılmıştır.\n\n#kuvarssaatnasılçalışır #kristalosilatör #piezoelektrik #aslındanasılçalışır #3danimasyon #shorts",
+    "etiketler": [
+      "kuvars saat nasıl çalışır",
+      "kristal osilatör",
+      "piezoelektrik",
+      "aslında nasıl çalışır",
+      "3d animasyon",
+      "shorts"
+    ],
+    "kategori": "27",
+    "publishAt": "2027-01-07T19:00:00+03:00",
+    "en_erken_yukle": "2026-12-15",
+    "sentetik": true,
+    "seri": "Aslında Nasıl Çalışır?",
+    "kaynaklar": [
+      "3D Mekanizma Canlandırması: Özgün Three.js 3D sahnesi",
+      "Seslendirme: Chatterbox Multilingual (cb_charon_canli)"
+    ],
+    "muzik_lisans": "Ozgun sentez (CC0)",
+    "ust_bant_izinli": true,
+    "ureten": "Antigravity",
+    "tur": "Short"
+  },
+  "segments": [
+    {
+      "id": "hook_1",
+      "text": "Kolundaki ucuz bir kuvars saat aylar boyunca tek bir saniye bile şaşmıyor. Zamanın tam bir saniye olduğunu nereden biliyor?",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "pin_click_bright",
+          "offset": 0.4,
+          "gain": 0.4
+        }
+      ]
+    },
+    {
+      "id": "cutaway_open",
+      "text": "Kadranı kaldıralım. Sır, küçücük metal bir tüpün içinde saklanan çatal biçimli bir kuvars kristalinde.",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "whoosh_slice",
+          "offset": 0.1,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "explode_parts",
+      "text": "İçinde dört temel parça var: düğme pil, kuvars kristali, küçük bir mikroçip ve tek bobinli adım motoru.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "air_lift",
+          "offset": 0.1,
+          "gain": 0.45
+        },
+        {
+          "type": "snap_clack",
+          "offset": 4.2,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "core_mech_1",
+      "text": "Pil kristale elektrik verdiğinde kuvars piezoelektrik etkiyle saniyede tam otuz iki bin yedi yüz altmış sekiz kez titreşir.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "laser_hum",
+          "offset": 1.6,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "core_mech_2",
+      "text": "Mikroçip bu titreşimleri on beş kez arka arkaya ikiye böler ve geriye kusursuz biçimde saniyede tek bir darbe kalır.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "pin_click_bright",
+          "offset": 2.2,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "id": "contrast_fail",
+      "text": "Kristal çok soğuk ya da aşırı sıcak ortama girerse titreşim hızı milimetrenin binde biri kadar kayar ve saat geri kalabilir.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "error_buzz",
+          "offset": 2.0,
+          "gain": 0.32
+        }
+      ]
+    },
+    {
+      "id": "aha_action",
+      "text": "Her saniyelik elektrik darbesi adım motorunu yarım tur döndürür ve dişliler saniye ibresini tık diye bir adım ilerletir.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "pin_click_bright",
+          "offset": 1.4,
+          "gain": 0.5
+        },
+        {
+          "type": "pin_click_bright",
+          "offset": 2.4,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "id": "twist_fact",
+      "text": "Neden tam otuz iki bin yedi yüz altmış sekiz? Çünkü bu iki üzeri on beştir ve insan kulağının duyamayacağı kadar sessizdir.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "align_chime",
+          "offset": 1.6,
+          "gain": 0.42
+        }
+      ]
+    },
+    {
+      "id": "outro_callback",
+      "text": "Bir dahaki sefere saate baktığında kadranın altında saniyede binlerce kez titreyen o kristali hayal et. Meğer böyleymiş.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "outro_swell",
+          "offset": 4.2,
+          "gain": 0.45
+        }
+      ]
+    }
+  ]
+}

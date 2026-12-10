@@ -1,0 +1,178 @@
+{
+  "kod": "NY_STH_02_KALEM",
+  "num": 2,
+  "builder": "ballpoint_pen",
+  "eyebrow": "ASLINDA NASIL ÇALIŞIR",
+  "title": "Kalem.",
+  "subtitle": "Tek tıkla uç nasıl dışarıda kilitlenir?",
+  "badges": [
+    "DIŞ GÖVDE",
+    "KAM DİŞLİSİ",
+    "İTİCİ BORU",
+    "GERİ İTME YAYI",
+    "KİLİT ÇENTİĞİ",
+    "TUNGSTEN BİLYE"
+  ],
+  "cb_exaggeration_hook": 0.56,
+  "cb_cfg_hook": 0.48,
+  "cb_exaggeration_body": 0.5,
+  "cb_cfg_body": 0.52,
+  "cb_speed": 1.07,
+  "outro_hold": 2.4,
+  "yt_meta": {
+    "kod": "NY_STH_02_KALEM",
+    "kanal": "NY",
+    "baslik": "Tükenmez Kalem Tek Tıkla Nasıl Kilitlenir? 🖊️⚙️ #shorts",
+    "aciklama": "Tükenmez kaleme bir kez basıyorsun uç kilitleniyor, bir kez daha basıyorsun içeri kaçıyor. İçinde ne var?\n\nÜstte basma düğmesi, altında tırtıklı bir kam, ortada dönebilen itici boru ve uçta çelik bir yay. Düğmeye bastığında açılı dişler birbirini iterek ortadaki kam parçasını kırk beş derece döndürür. Parmağını çektiğinde uçtaki yay onu geri iter ama dönen dişler gövdedeki kısa çentiğe oturur ve kalem kilitlenir. İkinci kez bastığında dişler bir adım daha döner, bu kez derin kanala denk gelir ve yay ucu hızla içeri çeker. Peki mürekkep neden akmıyor? Uçtaki yarım milimetrelik minik metal bilye sadece kağıda sürtününce dönüp mürekkep taşır.\n\nBir dahaki sefere kalemini çıtlattığında içeride dönen o minik dişliyi hayal et. Meğer böyleymiş.\n\nNot: Bu videoda 3D mekanizma canlandırması ve yapay zekâ seslendirme (Chatterbox) kullanılmıştır.\n\n#tükenmezkalem #kalemnasılçalışır #aslındanasılçalışır #3danimasyon #nasılyapıldı #shorts",
+    "etiketler": [
+      "tükenmez kalem",
+      "kalem nasıl çalışır",
+      "aslında nasıl çalışır",
+      "3d animasyon",
+      "nasıl yapıldı",
+      "shorts"
+    ],
+    "kategori": "27",
+    "publishAt": "2026-12-30T19:00:00+03:00",
+    "en_erken_yukle": "2026-12-11",
+    "sentetik": true,
+    "seri": "Aslında Nasıl Çalışır?",
+    "kaynaklar": [
+      "3D Mekanizma Canlandırması: Özgün Three.js 3D sahnesi",
+      "Seslendirme: Chatterbox Multilingual (cb_charon_canli)"
+    ],
+    "muzik_lisans": "Ozgun sentez (CC0)",
+    "ust_bant_izinli": true,
+    "ureten": "Antigravity",
+    "tur": "Short"
+  },
+  "segments": [
+    {
+      "id": "hook_1",
+      "text": "Tükenmez kaleme bir kez basıyorsun uç kilitleniyor, bir kez daha basıyorsun içeri kaçıyor. İçinde ne var?",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "pin_click_bright",
+          "offset": 0.4,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "id": "cutaway_open",
+      "text": "Kalemi ortadan keselim. Bütün bu çıt sesi sadece dört minik plastik ve metal parçadan çıkıyor.",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "whoosh_slice",
+          "offset": 0.1,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "explode_parts",
+      "text": "Üstte basma düğmesi, altında tırtıklı bir kam, ortada dönebilen itici boru ve uçta çelik bir yay.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "air_lift",
+          "offset": 0.1,
+          "gain": 0.45
+        },
+        {
+          "type": "snap_clack",
+          "offset": 4.2,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "core_mech_1",
+      "text": "Düğmeye bastığında açılı dişler birbirini iterek ortadaki kam parçasını kırk beş derece döndürür.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "pin_click_bright",
+          "offset": 1.6,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "id": "core_mech_2",
+      "text": "Parmağını çektiğinde uçtaki yay onu geri iter ama dönen dişler gövdedeki kısa çentiğe oturur ve kalem kilitlenir.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "snap_clack",
+          "offset": 2.4,
+          "gain": 0.6
+        }
+      ]
+    },
+    {
+      "id": "contrast_fail",
+      "text": "İkinci kez bastığında dişler bir adım daha döner, bu kez derin kanala denk gelir ve yay ucu hızla içeri çeker.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "spring_ping",
+          "offset": 2.6,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "id": "aha_action",
+      "text": "Peki mürekkep neden akmıyor? Uçtaki yarım milimetrelik minik metal bilye sadece kağıda sürtününce dönüp mürekkep taşır.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "cylinder_turn",
+          "offset": 1.5,
+          "gain": 0.4
+        }
+      ]
+    },
+    {
+      "id": "twist_fact",
+      "text": "Aynı kalemin çıt mekanizması bozulmadan on binlerce kez kilitlenebilir, içinde tek bir elektronik parça bile yoktur.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "align_chime",
+          "offset": 1.4,
+          "gain": 0.4
+        }
+      ]
+    },
+    {
+      "id": "outro_callback",
+      "text": "Bir dahaki sefere kalemini çıtlattığında içeride dönen o minik dişliyi hayal et. Meğer böyleymiş.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "pin_click_bright",
+          "offset": 2.4,
+          "gain": 0.45
+        },
+        {
+          "type": "outro_swell",
+          "offset": 4.2,
+          "gain": 0.45
+        }
+      ]
+    }
+  ]
+}

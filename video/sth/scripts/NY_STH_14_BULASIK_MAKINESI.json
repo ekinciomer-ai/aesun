@@ -1,0 +1,173 @@
+{
+  "kod": "NY_STH_14_BULASIK_MAKINESI",
+  "num": 14,
+  "builder": "dishwasher",
+  "eyebrow": "ASLINDA NASIL ÇALIŞIR",
+  "title": "Bulaşık Makinesi.",
+  "subtitle": "İçinde dönen kollar nasıl motorsuz döner?",
+  "badges": [
+    "ISITICI REZİSTANS",
+    "BASINÇ POMPASI",
+    "AÇILI JET DELİKLERİ",
+    "ETKİ-TEPKİ DÖNÜŞÜ",
+    "FİLTRE HAVUZU",
+    "SU TASARRUFU"
+  ],
+  "cb_exaggeration_hook": 0.56,
+  "cb_cfg_hook": 0.48,
+  "cb_exaggeration_body": 0.5,
+  "cb_cfg_body": 0.52,
+  "cb_speed": 1.07,
+  "outro_hold": 2.4,
+  "yt_meta": {
+    "kod": "NY_STH_14_BULASIK_MAKINESI",
+    "kanal": "NY",
+    "baslik": "Bulaşık Makinesinin Pervanesinde Motor Yok! Peki Nasıl Dönüyor? 🍽️💦 #shorts",
+    "aciklama": "Bulaşık makinesinin kapağını açtığında alttaki plastik pervane serbestçe dönüyor ama ona bağlı tek bir motor yok. Nasıl dönüyor?\n\nTabanda sadece birkaç litre su biriken havuz, ısıtıcı halka, güçlü basınç pompası ve açılı delikli fıskiye kolları var. Pompa altmış derecelik sıcak suyu yüksek basınçla pervane kollarının içine basar. Kolların ucundaki delikler düz değil yana eğiktir; su geriye fışkırdıkça tıpkı bir roket gibi kolu ters yöne döndürür. Uzun bir kepçe ya da büyük bir tava kolun önüne sarkarsa pervane dönemez ve üst raftaki bardaklar kirli kalır. Dönen kollar suyu tabaklara çarptırır; akan su tabandaki filtreden süzülüp yüzlerce kez tekrar pompalanır.\n\nBir dahaki sefere bulaşık makinesini çalıştırdığında içinde su roketi gibi dönen o kolları hayal et. Meğer böyleymiş.\n\nNot: Bu videoda 3D mekanizma canlandırması ve yapay zekâ seslendirme (Chatterbox) kullanılmıştır.\n\n#bulaşıkmakinesinasılçalışır #newtonüçüncüyasası #subasıncı #aslındanasılçalışır #3danimasyon #shorts",
+    "etiketler": [
+      "bulaşık makinesi nasıl çalışır",
+      "newton üçüncü yasası",
+      "su basıncı",
+      "aslında nasıl çalışır",
+      "3d animasyon",
+      "shorts"
+    ],
+    "kategori": "27",
+    "publishAt": "2027-01-05T19:00:00+03:00",
+    "en_erken_yukle": "2026-12-14",
+    "sentetik": true,
+    "seri": "Aslında Nasıl Çalışır?",
+    "kaynaklar": [
+      "3D Mekanizma Canlandırması: Özgün Three.js 3D sahnesi",
+      "Seslendirme: Chatterbox Multilingual (cb_charon_canli)"
+    ],
+    "muzik_lisans": "Ozgun sentez (CC0)",
+    "ust_bant_izinli": true,
+    "ureten": "Antigravity",
+    "tur": "Short"
+  },
+  "segments": [
+    {
+      "id": "hook_1",
+      "text": "Bulaşık makinesinin kapağını açtığında alttaki plastik pervane serbestçe dönüyor ama ona bağlı tek bir motor yok. Nasıl dönüyor?",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "pop_badge",
+          "offset": 0.3,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "cutaway_open",
+      "text": "Makinenin kapağını saydam yapıp içine bakalım. Koca makine sanıldığı gibi suyla dolmuyor.",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "whoosh_slice",
+          "offset": 0.1,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "explode_parts",
+      "text": "Tabanda sadece birkaç litre su biriken havuz, ısıtıcı halka, güçlü basınç pompası ve açılı delikli fıskiye kolları var.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "air_lift",
+          "offset": 0.1,
+          "gain": 0.45
+        },
+        {
+          "type": "snap_clack",
+          "offset": 4.2,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "core_mech_1",
+      "text": "Pompa altmış derecelik sıcak suyu yüksek basınçla pervane kollarının içine basar.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "cylinder_turn",
+          "offset": 1.4,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "core_mech_2",
+      "text": "Kolların ucundaki delikler düz değil yana eğiktir; su geriye fışkırdıkça tıpkı bir roket gibi kolu ters yöne döndürür.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "whoosh_slice",
+          "offset": 2.0,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "id": "contrast_fail",
+      "text": "Uzun bir kepçe ya da büyük bir tava kolun önüne sarkarsa pervane dönemez ve üst raftaki bardaklar kirli kalır.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "lock_jam",
+          "offset": 2.0,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "aha_action",
+      "text": "Dönen kollar suyu tabaklara çarptırır; akan su tabandaki filtreden süzülüp yüzlerce kez tekrar pompalanır.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "align_chime",
+          "offset": 1.8,
+          "gain": 0.42
+        }
+      ]
+    },
+    {
+      "id": "twist_fact",
+      "text": "Bu devirdaim sayesinde makine tüm yıkamada sadece on litre su harcar; elde yıkamak bunun beş katını tüketir.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "pop_badge",
+          "offset": 1.2,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "outro_callback",
+      "text": "Bir dahaki sefere bulaşık makinesini çalıştırdığında içinde su roketi gibi dönen o kolları hayal et. Meğer böyleymiş.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "outro_swell",
+          "offset": 4.2,
+          "gain": 0.45
+        }
+      ]
+    }
+  ]
+}

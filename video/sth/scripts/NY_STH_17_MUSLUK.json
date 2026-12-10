@@ -1,0 +1,173 @@
+{
+  "kod": "NY_STH_17_MUSLUK",
+  "num": 17,
+  "builder": "faucet_cartridge",
+  "eyebrow": "ASLINDA NASIL ÇALIŞIR",
+  "title": "Batarya Musluk.",
+  "subtitle": "Tek kolla sıcaklık ve akış aynı anda nasıl ayarlanır?",
+  "badges": [
+    "KROM KOL",
+    "ÜST SERAMİK DİSK",
+    "ALT SABİT DİSK",
+    "SICAK SU GİRİŞİ",
+    "SOĞUK SU GİRİŞİ",
+    "KARIŞIM ODASI"
+  ],
+  "cb_exaggeration_hook": 0.56,
+  "cb_cfg_hook": 0.48,
+  "cb_exaggeration_body": 0.5,
+  "cb_cfg_body": 0.52,
+  "cb_speed": 1.07,
+  "outro_hold": 2.4,
+  "yt_meta": {
+    "kod": "NY_STH_17_MUSLUK",
+    "kanal": "NY",
+    "baslik": "Tek Kollu Musluk Sıcaklık ve Basıncı Aynı Anda Nasıl Ayarlar? 🚰🔥❄️ #shorts",
+    "aciklama": "Tek bir kolu yukarı kaldırınca su hızlanıyor, sola çevirince kaynar, sağa çevirince buz gibi akıyor. İçinde ne dönüyor?\n\nAltta sıcak ve soğuk su girişli sabit bir seramik disk, üstünde ise kolla birlikte kayan delikli ikinci bir disk oturur. Kol kapalıyken üst disk delikleri tamamen örter; iki seramik yüzeyi o kadar pürüzsüzdür ki tek bir damla bile sızamaz. Kolu yukarı kaldırdığında üst disk geriye kayar; açılan boşluk ne kadar genişse su o kadar gür akar. Disklerin arasına küçücük bir kireç ya da kum tanesi girerse yüzey çizilir ve musluk kapatılsa bile damlatmaya başlar. Kolu sağa ya da sola çevirdiğinde üst disk dönerek sıcak ve soğuk deliklerin oranını milimetrik değiştirir.\n\nBir dahaki sefere musluğu ılık suya ayarlarken üst üste kayan o iki beyaz seramik diski hayal et. Meğer böyleymiş.\n\nNot: Bu videoda 3D mekanizma canlandırması ve yapay zekâ seslendirme (Chatterbox) kullanılmıştır.\n\n#bataryamusluk #seramikkartuş #musluknasılçalışır #aslındanasılçalışır #3danimasyon #shorts",
+    "etiketler": [
+      "batarya musluk",
+      "seramik kartuş",
+      "musluk nasıl çalışır",
+      "aslında nasıl çalışır",
+      "3d animasyon",
+      "shorts"
+    ],
+    "kategori": "27",
+    "publishAt": "2027-01-07T13:00:00+03:00",
+    "en_erken_yukle": "2026-12-15",
+    "sentetik": true,
+    "seri": "Aslında Nasıl Çalışır?",
+    "kaynaklar": [
+      "3D Mekanizma Canlandırması: Özgün Three.js 3D sahnesi",
+      "Seslendirme: Chatterbox Multilingual (cb_charon_canli)"
+    ],
+    "muzik_lisans": "Ozgun sentez (CC0)",
+    "ust_bant_izinli": true,
+    "ureten": "Antigravity",
+    "tur": "Short"
+  },
+  "segments": [
+    {
+      "id": "hook_1",
+      "text": "Tek bir kolu yukarı kaldırınca su hızlanıyor, sola çevirince kaynar, sağa çevirince buz gibi akıyor. İçinde ne dönüyor?",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "cylinder_turn",
+          "offset": 0.4,
+          "gain": 0.4
+        }
+      ]
+    },
+    {
+      "id": "cutaway_open",
+      "text": "Krom musluğu ortadan keselim. Artık eski lastik contalar yok; içeride elmas kadar sert iki seramik disk var.",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "whoosh_slice",
+          "offset": 0.1,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "explode_parts",
+      "text": "Altta sıcak ve soğuk su girişli sabit bir seramik disk, üstünde ise kolla birlikte kayan delikli ikinci bir disk oturur.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "air_lift",
+          "offset": 0.1,
+          "gain": 0.45
+        },
+        {
+          "type": "snap_clack",
+          "offset": 4.2,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "core_mech_1",
+      "text": "Kol kapalıyken üst disk delikleri tamamen örter; iki seramik yüzeyi o kadar pürüzsüzdür ki tek bir damla bile sızamaz.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "snap_clack",
+          "offset": 1.6,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "id": "core_mech_2",
+      "text": "Kolu yukarı kaldırdığında üst disk geriye kayar; açılan boşluk ne kadar genişse su o kadar gür akar.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "key_slide",
+          "offset": 1.8,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "contrast_fail",
+      "text": "Disklerin arasına küçücük bir kireç ya da kum tanesi girerse yüzey çizilir ve musluk kapatılsa bile damlatmaya başlar.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "error_buzz",
+          "offset": 2.0,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "aha_action",
+      "text": "Kolu sağa ya da sola çevirdiğinde üst disk dönerek sıcak ve soğuk deliklerin oranını milimetrik değiştirir.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "align_chime",
+          "offset": 1.8,
+          "gain": 0.42
+        }
+      ]
+    },
+    {
+      "id": "twist_fact",
+      "text": "Bu seramik kartuşlar fabrikada beş yüz bin açma kapama testinden geçer; yani neredeyse ömür boyu aşınmazlar.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "pop_badge",
+          "offset": 1.2,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "outro_callback",
+      "text": "Bir dahaki sefere musluğu ılık suya ayarlarken üst üste kayan o iki beyaz seramik diski hayal et. Meğer böyleymiş.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "outro_swell",
+          "offset": 4.2,
+          "gain": 0.45
+        }
+      ]
+    }
+  ]
+}

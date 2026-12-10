@@ -1,0 +1,173 @@
+{
+  "kod": "NY_STH_23_DORT_ZAMANLI_MOTOR",
+  "num": 23,
+  "builder": "car_engine_4stroke",
+  "eyebrow": "ASLINDA NASIL ÇALIŞIR",
+  "title": "4 Zamanlı Motor.",
+  "subtitle": "Bir damla yakıt tekerleği nasıl döndürür?",
+  "badges": [
+    "EMME SÜBABI",
+    "BUJİ KIVILCIMI",
+    "ÇELİK PİSTON",
+    "BİYEL KOLU",
+    "KRANK MİLİ",
+    "EGZOZ ÇIKIŞI"
+  ],
+  "cb_exaggeration_hook": 0.56,
+  "cb_cfg_hook": 0.48,
+  "cb_exaggeration_body": 0.5,
+  "cb_cfg_body": 0.52,
+  "cb_speed": 1.07,
+  "outro_hold": 2.4,
+  "yt_meta": {
+    "kod": "NY_STH_23_DORT_ZAMANLI_MOTOR",
+    "kanal": "NY",
+    "baslik": "Bir Damla Benzin 2 Tonluk Arabayı Nasıl İlerletir? 4 Zamanlı Motor! 🔥🚗 #shorts",
+    "aciklama": "Gaza hafifçe dokunuyorsun ve kaputun altında her saniye onlarca minik patlama arabanı ileri fırlatıyor. Bu güç nasıl dönme hareketine dönüşüyor?\n\nÜstte iki sübap ve bir buji, ortada aşağı yukarı inen piston, altta ise bu hareketi döndüren krank mili var. Birinci adımda piston inerken hava ve yakıt içeri çekilir. İkinci adımda piston yukarı çıkıp bu karışımı on kat sıkıştırır. Üçüncü adımda buji kıvılcım çakar; kontrollü patlama pistonu müthiş bir kuvvetle aşağı iter ve krank milini döndürür. Sübap zamanlaması milisaniye bile şaşarsa patlama erken olur; motor vuruntu yapar ve pistonlara zarar verir. Dördüncü adımda piston son kez yükselip yanmış gazı egzozdan dışarı iter ve döngü dakikada üç bin kez tekrarlanır.\n\nBir dahaki sefere gaza bastığında kaputun altında senkronize çalışan o dört adımı hayal et. Meğer böyleymiş.\n\nNot: Bu videoda 3D mekanizma canlandırması ve yapay zekâ seslendirme (Chatterbox) kullanılmıştır.\n\n#4zamanlımotor #piston #arabamotorunasılçalışır #aslındanasılçalışır #3danimasyon #shorts",
+    "etiketler": [
+      "4 zamanlı motor",
+      "piston",
+      "araba motoru nasıl çalışır",
+      "aslında nasıl çalışır",
+      "3d animasyon",
+      "shorts"
+    ],
+    "kategori": "27",
+    "publishAt": "2027-01-10T13:00:00+03:00",
+    "en_erken_yukle": "2026-12-16",
+    "sentetik": true,
+    "seri": "Aslında Nasıl Çalışır?",
+    "kaynaklar": [
+      "3D Mekanizma Canlandırması: Özgün Three.js 3D sahnesi",
+      "Seslendirme: Chatterbox Multilingual (cb_charon_canli)"
+    ],
+    "muzik_lisans": "Ozgun sentez (CC0)",
+    "ust_bant_izinli": true,
+    "ureten": "Antigravity",
+    "tur": "Short"
+  },
+  "segments": [
+    {
+      "id": "hook_1",
+      "text": "Gaza hafifçe dokunuyorsun ve kaputun altında her saniye onlarca minik patlama arabanı ileri fırlatıyor. Bu güç nasıl dönme hareketine dönüşüyor?",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "cylinder_turn",
+          "offset": 0.4,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "cutaway_open",
+      "text": "Motor bloğunu ortadan keselim. Tek bir silindirin içinde dört adımlı kusursuz bir dans dönüyor.",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "whoosh_slice",
+          "offset": 0.1,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "explode_parts",
+      "text": "Üstte iki sübap ve bir buji, ortada aşağı yukarı inen piston, altta ise bu hareketi döndüren krank mili var.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "air_lift",
+          "offset": 0.1,
+          "gain": 0.45
+        },
+        {
+          "type": "snap_clack",
+          "offset": 4.2,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "core_mech_1",
+      "text": "Birinci adımda piston inerken hava ve yakıt içeri çekilir. İkinci adımda piston yukarı çıkıp bu karışımı on kat sıkıştırır.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "key_slide",
+          "offset": 1.6,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "core_mech_2",
+      "text": "Üçüncü adımda buji kıvılcım çakar; kontrollü patlama pistonu müthiş bir kuvvetle aşağı iter ve krank milini döndürür.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "bolt_retract",
+          "offset": 1.4,
+          "gain": 0.65
+        }
+      ]
+    },
+    {
+      "id": "contrast_fail",
+      "text": "Sübap zamanlaması milisaniye bile şaşarsa patlama erken olur; motor vuruntu yapar ve pistonlara zarar verir.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "lock_jam",
+          "offset": 2.0,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "aha_action",
+      "text": "Dördüncü adımda piston son kez yükselip yanmış gazı egzozdan dışarı iter ve döngü dakikada üç bin kez tekrarlanır.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "cylinder_turn",
+          "offset": 1.8,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "id": "twist_fact",
+      "text": "Dört silindirli bir motorda bu patlamalar sırayla gerçekleşir; biri egzoz yaparken diğeri güç üretip tekerleği hiç kesintisiz döndürür.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "align_chime",
+          "offset": 1.6,
+          "gain": 0.42
+        }
+      ]
+    },
+    {
+      "id": "outro_callback",
+      "text": "Bir dahaki sefere gaza bastığında kaputun altında senkronize çalışan o dört adımı hayal et. Meğer böyleymiş.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "outro_swell",
+          "offset": 4.2,
+          "gain": 0.45
+        }
+      ]
+    }
+  ]
+}

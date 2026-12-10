@@ -1,0 +1,173 @@
+{
+  "kod": "NY_STH_24_TURBOSARJ",
+  "num": 24,
+  "builder": "turbocharger",
+  "eyebrow": "ASLINDA NASIL ÇALIŞIR",
+  "title": "Turboşarj.",
+  "subtitle": "Egzoz gazı motoru nasıl daha güçlü yapar?",
+  "badges": [
+    "SICAK EGZOZ",
+    "TÜRBİN ÇARKI",
+    "ORTAK ÇELİK MİL",
+    "KOMPRESÖR ÇARKI",
+    "SIKIŞMIŞ HAVA",
+    "ARA SOĞUTUCU"
+  ],
+  "cb_exaggeration_hook": 0.56,
+  "cb_cfg_hook": 0.48,
+  "cb_exaggeration_body": 0.5,
+  "cb_cfg_body": 0.52,
+  "cb_speed": 1.07,
+  "outro_hold": 2.4,
+  "yt_meta": {
+    "kod": "NY_STH_24_TURBOSARJ",
+    "kanal": "NY",
+    "baslik": "Turbo Motor Atık Egzoz Gazıyla Nasıl Dev Güç Üretir? 🌪️🏎️ #shorts",
+    "aciklama": "Bugün küçücük bir litre motorlar, eskiden iki litre motorların ürettiği gücü rahatça çıkarıyor. Bu ekstra güç nereden geliyor?\n\nİçinde tek bir çelik mille birbirine bağlı iki pervane var: sıcak tarafta türbin çarkı, soğuk tarafta kompresör çarkı. Motordan hızla çıkan sıcak egzoz gazı sıcak türbine çarpar ve onu dakikada yüz elli bin devire kadar döndürür. Aynı milin diğer ucundaki soğuk pervane dışarıdan bolca temiz hava çeker, sıkıştırır ve motorun içine zorla basar. Düşük devirde egzoz gazı henüz yavaş aktığı için pervanenin hızlanması bir saniye sürer; işte buna turbo gecikmesi denir. Silindire ne kadar çok oksijen sıkıştırılırsa o kadar verimli yakıt yanar ve küçük motor aniden büyük bir güce kavuşur.\n\nBir dahaki sefere gaza bastığında o ince ıslık sesini duyarsan, saniyede iki bin beş yüz kez dönen o çarkı hayal et. Meğer böyleymiş.\n\nNot: Bu videoda 3D mekanizma canlandırması ve yapay zekâ seslendirme (Chatterbox) kullanılmıştır.\n\n#turboşarjnasılçalışır #turbomotor #türbin #aslındanasılçalışır #3danimasyon #shorts",
+    "etiketler": [
+      "turboşarj nasıl çalışır",
+      "turbo motor",
+      "türbin",
+      "aslında nasıl çalışır",
+      "3d animasyon",
+      "shorts"
+    ],
+    "kategori": "27",
+    "publishAt": "2027-01-10T19:00:00+03:00",
+    "en_erken_yukle": "2026-12-16",
+    "sentetik": true,
+    "seri": "Aslında Nasıl Çalışır?",
+    "kaynaklar": [
+      "3D Mekanizma Canlandırması: Özgün Three.js 3D sahnesi",
+      "Seslendirme: Chatterbox Multilingual (cb_charon_canli)"
+    ],
+    "muzik_lisans": "Ozgun sentez (CC0)",
+    "ust_bant_izinli": true,
+    "ureten": "Antigravity",
+    "tur": "Short"
+  },
+  "segments": [
+    {
+      "id": "hook_1",
+      "text": "Bugün küçücük bir litre motorlar, eskiden iki litre motorların ürettiği gücü rahatça çıkarıyor. Bu ekstra güç nereden geliyor?",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "air_lift",
+          "offset": 0.4,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "cutaway_open",
+      "text": "Motorun yanındaki salyangoz şekilli metal parçayı keselim. Turbo aslında boşa giden egzoz gazını geri dönüştürüyor.",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "whoosh_slice",
+          "offset": 0.1,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "explode_parts",
+      "text": "İçinde tek bir çelik mille birbirine bağlı iki pervane var: sıcak tarafta türbin çarkı, soğuk tarafta kompresör çarkı.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "air_lift",
+          "offset": 0.1,
+          "gain": 0.45
+        },
+        {
+          "type": "snap_clack",
+          "offset": 4.2,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "core_mech_1",
+      "text": "Motordan hızla çıkan sıcak egzoz gazı sıcak türbine çarpar ve onu dakikada yüz elli bin devire kadar döndürür.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "cylinder_turn",
+          "offset": 1.6,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "id": "core_mech_2",
+      "text": "Aynı milin diğer ucundaki soğuk pervane dışarıdan bolca temiz hava çeker, sıkıştırır ve motorun içine zorla basar.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "whoosh_slice",
+          "offset": 1.8,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "id": "contrast_fail",
+      "text": "Düşük devirde egzoz gazı henüz yavaş aktığı için pervanenin hızlanması bir saniye sürer; işte buna turbo gecikmesi denir.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "error_buzz",
+          "offset": 2.0,
+          "gain": 0.32
+        }
+      ]
+    },
+    {
+      "id": "aha_action",
+      "text": "Silindire ne kadar çok oksijen sıkıştırılırsa o kadar verimli yakıt yanar ve küçük motor aniden büyük bir güce kavuşur.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "align_chime",
+          "offset": 1.8,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "twist_fact",
+      "text": "Sıkışan hava aşırı ısındığı için silindire girmeden önce ön tampondaki intercooler radyatöründen geçip soğutularak yoğunlaştırılır.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "pop_badge",
+          "offset": 1.2,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "outro_callback",
+      "text": "Bir dahaki sefere gaza bastığında o ince ıslık sesini duyarsan, saniyede iki bin beş yüz kez dönen o çarkı hayal et. Meğer böyleymiş.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "outro_swell",
+          "offset": 4.2,
+          "gain": 0.45
+        }
+      ]
+    }
+  ]
+}

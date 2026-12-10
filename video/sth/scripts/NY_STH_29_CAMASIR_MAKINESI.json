@@ -1,0 +1,173 @@
+{
+  "kod": "NY_STH_29_CAMASIR_MAKINESI",
+  "num": 29,
+  "builder": "washing_machine",
+  "eyebrow": "ASLINDA NASIL ÇALIŞIR",
+  "title": "Çamaşır Makinesi.",
+  "subtitle": "Sıkarken neden yerinden fırlamaz?",
+  "badges": [
+    "DELİKLİ TAMBUR",
+    "BETON BLOKLAR",
+    "ÜST ASKI YAYLARI",
+    "ALT AMORTİSÖRLER",
+    "MERKEZKAÇ SUYU",
+    "DENGE SENSÖRÜ"
+  ],
+  "cb_exaggeration_hook": 0.56,
+  "cb_cfg_hook": 0.48,
+  "cb_exaggeration_body": 0.5,
+  "cb_cfg_body": 0.52,
+  "cb_speed": 1.07,
+  "outro_hold": 2.4,
+  "yt_meta": {
+    "kod": "NY_STH_29_CAMASIR_MAKINESI",
+    "kanal": "NY",
+    "baslik": "Çamaşır Makinesi 1200 Devirde Sıkarken Neden Yerinden Fırlamıyor? 🧺🧱 #shorts",
+    "aciklama": "Çamaşır makinesini taşırken neden bu kadar inanılmaz ağır? Ve içinde ıslak havlular bin iki yüz devirde dönerken banyoda neden uçmuyor?\n\nOrtada delikli çelik tambur, etrafında ağır beton denge taşları, üstte askı yayları ve altta araba gibi amortisörler vardır. Sıkma başlayınca tambur hızla döner; merkezkaç kuvveti suyu çamaşırlardan fırlatıp minik deliklerden dış kazana atar. Islak çamaşırlar tamburun bir tarafında toplanınca müthiş bir savrulma kuvveti doğar; dış gövdedeki yirmi kiloluk beton bloklar bu sarsıntıyı ezer. Yeni alınan makinenin arkasındaki nakliye vidaları sökülmezse yaylar kilitli kalır ve ilk sıkmada makine odada zıplamaya başlar. Üst yaylar kazanı havada asılı tutarken alt amortisörler titreşimi sönümler; dış sac neredeyse hiç sarsılmaz.\n\nBir dahaki sefere makine sıkmaya geçtiğinde içeride yaylar üstünde dans eden o ağır beton blokları hayal et. Meğer böyleymiş.\n\nNot: Bu videoda 3D mekanizma canlandırması ve yapay zekâ seslendirme (Chatterbox) kullanılmıştır.\n\n#çamaşırmakinesinasılçalışır #betonağırlık #süspansiyon #aslındanasılçalışır #3danimasyon #shorts",
+    "etiketler": [
+      "çamaşır makinesi nasıl çalışır",
+      "beton ağırlık",
+      "süspansiyon",
+      "aslında nasıl çalışır",
+      "3d animasyon",
+      "shorts"
+    ],
+    "kategori": "27",
+    "publishAt": "2027-01-13T13:00:00+03:00",
+    "en_erken_yukle": "2026-12-18",
+    "sentetik": true,
+    "seri": "Aslında Nasıl Çalışır?",
+    "kaynaklar": [
+      "3D Mekanizma Canlandırması: Özgün Three.js 3D sahnesi",
+      "Seslendirme: Chatterbox Multilingual (cb_charon_canli)"
+    ],
+    "muzik_lisans": "Ozgun sentez (CC0)",
+    "ust_bant_izinli": true,
+    "ureten": "Antigravity",
+    "tur": "Short"
+  },
+  "segments": [
+    {
+      "id": "hook_1",
+      "text": "Çamaşır makinesini taşırken neden bu kadar inanılmaz ağır? Ve içinde ıslak havlular bin iki yüz devirde dönerken banyoda neden uçmuyor?",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "cylinder_turn",
+          "offset": 0.4,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "cutaway_open",
+      "text": "Ön sac kapağı kaldıralım. Makinenin ağırlığının neredeyse yarısı içine cıvatalanmış dev beton bloklardan geliyor.",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "whoosh_slice",
+          "offset": 0.1,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "explode_parts",
+      "text": "Ortada delikli çelik tambur, etrafında ağır beton denge taşları, üstte askı yayları ve altta araba gibi amortisörler vardır.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "air_lift",
+          "offset": 0.1,
+          "gain": 0.45
+        },
+        {
+          "type": "snap_clack",
+          "offset": 4.2,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "core_mech_1",
+      "text": "Sıkma başlayınca tambur hızla döner; merkezkaç kuvveti suyu çamaşırlardan fırlatıp minik deliklerden dış kazana atar.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "whoosh_slice",
+          "offset": 1.6,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "id": "core_mech_2",
+      "text": "Islak çamaşırlar tamburun bir tarafında toplanınca müthiş bir savrulma kuvveti doğar; dış gövdedeki yirmi kiloluk beton bloklar bu sarsıntıyı ezer.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "bolt_retract",
+          "offset": 2.0,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "contrast_fail",
+      "text": "Yeni alınan makinenin arkasındaki nakliye vidaları sökülmezse yaylar kilitli kalır ve ilk sıkmada makine odada zıplamaya başlar.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "lock_jam",
+          "offset": 2.0,
+          "gain": 0.6
+        }
+      ]
+    },
+    {
+      "id": "aha_action",
+      "text": "Üst yaylar kazanı havada asılı tutarken alt amortisörler titreşimi sönümler; dış sac neredeyse hiç sarsılmaz.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "align_chime",
+          "offset": 1.8,
+          "gain": 0.42
+        }
+      ]
+    },
+    {
+      "id": "twist_fact",
+      "text": "Makine sıkmadan önce birkaç kez yavaşça sağa sola döner; sensörler ağırlığın dengesiz olduğunu görürse hızlanmadan çamaşırı yeniden dağıtır.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "pop_badge",
+          "offset": 1.4,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "outro_callback",
+      "text": "Bir dahaki sefere makine sıkmaya geçtiğinde içeride yaylar üstünde dans eden o ağır beton blokları hayal et. Meğer böyleymiş.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "outro_swell",
+          "offset": 4.2,
+          "gain": 0.45
+        }
+      ]
+    }
+  ]
+}

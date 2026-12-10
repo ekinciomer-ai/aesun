@@ -1,0 +1,173 @@
+{
+  "kod": "NY_STH_19_DOKUNMATIK",
+  "num": 19,
+  "builder": "touchscreen",
+  "eyebrow": "ASLINDA NASIL ÇALIŞIR",
+  "title": "Dokunmatik Ekran.",
+  "subtitle": "Parmağını algılar ama kalemi neden görmez?",
+  "badges": [
+    "KORUYUCU CAM",
+    "ŞEFFAF ELEKTROT AĞI",
+    "ELEKTRİK ALANI",
+    "İNSAN PARMAĞI",
+    "KOORDİNAT ÇİPİ",
+    "YALITKAN PLASTİK"
+  ],
+  "cb_exaggeration_hook": 0.56,
+  "cb_cfg_hook": 0.48,
+  "cb_exaggeration_body": 0.5,
+  "cb_cfg_body": 0.52,
+  "cb_speed": 1.07,
+  "outro_hold": 2.4,
+  "yt_meta": {
+    "kod": "NY_STH_19_DOKUNMATIK",
+    "kanal": "NY",
+    "baslik": "Telefon Ekranı Parmağını Hisseder Ama Plastik Kalemi Neden Görmez? 📱⚡ #shorts",
+    "aciklama": "Telefon ekranına parmağınla dokununca anında tepki veriyor ama plastik bir kalem ya da kalın eldivenle bastığında hiç kıpırdamıyor. Neden?\n\nDış camın hemen altında görünmez elmas desenli şeffaf iletken ızgara, altta ise görüntü paneli ve kontrol çipi bulunur. Bu şeffaf ızgara cam yüzeyinin birkaç milimetre üstünde görünmez ve çok zayıf bir elektrik alanı oluşturur. İnsan vücudu su ve minerallerle dolu olduğu için iletkendir; parmağın yaklaşınca o noktadaki elektrik yükünün küçük bir kısmını çeker. Plastik bir kalem ya da yün eldiven ise yalıtkandır; elektrik alanını bozmadığı için ekran orada hiçbir şey görmez. Kontrol çipi hangi yatay ve dikey kesişimde yük düştüğünü saniyede yüz yirmi kez tarar ve tam dokunduğun pikseli bulur.\n\nBir dahaki sefere ekranı kaydırdığında camın altında çalışan o görünmez elektrik ağını hayal et. Meğer böyleymiş.\n\nNot: Bu videoda 3D mekanizma canlandırması ve yapay zekâ seslendirme (Chatterbox) kullanılmıştır.\n\n#dokunmatikekran #kapasitifekran #telefonteknolojisi #aslındanasılçalışır #3danimasyon #shorts",
+    "etiketler": [
+      "dokunmatik ekran",
+      "kapasitif ekran",
+      "telefon teknolojisi",
+      "aslında nasıl çalışır",
+      "3d animasyon",
+      "shorts"
+    ],
+    "kategori": "27",
+    "publishAt": "2027-01-08T13:00:00+03:00",
+    "en_erken_yukle": "2026-12-15",
+    "sentetik": true,
+    "seri": "Aslında Nasıl Çalışır?",
+    "kaynaklar": [
+      "3D Mekanizma Canlandırması: Özgün Three.js 3D sahnesi",
+      "Seslendirme: Chatterbox Multilingual (cb_charon_canli)"
+    ],
+    "muzik_lisans": "Ozgun sentez (CC0)",
+    "ust_bant_izinli": true,
+    "ureten": "Antigravity",
+    "tur": "Short"
+  },
+  "segments": [
+    {
+      "id": "hook_1",
+      "text": "Telefon ekranına parmağınla dokununca anında tepki veriyor ama plastik bir kalem ya da kalın eldivenle bastığında hiç kıpırdamıyor. Neden?",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "pop_badge",
+          "offset": 0.4,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "cutaway_open",
+      "text": "Ekran camının katmanlarına yakınlaşalım. Aslında ekran baskıyı değil, vücudundaki elektriği ölçüyor.",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "whoosh_slice",
+          "offset": 0.1,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "explode_parts",
+      "text": "Dış camın hemen altında görünmez elmas desenli şeffaf iletken ızgara, altta ise görüntü paneli ve kontrol çipi bulunur.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "air_lift",
+          "offset": 0.1,
+          "gain": 0.45
+        },
+        {
+          "type": "snap_clack",
+          "offset": 4.2,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "core_mech_1",
+      "text": "Bu şeffaf ızgara cam yüzeyinin birkaç milimetre üstünde görünmez ve çok zayıf bir elektrik alanı oluşturur.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "laser_hum",
+          "offset": 1.6,
+          "gain": 0.42
+        }
+      ]
+    },
+    {
+      "id": "core_mech_2",
+      "text": "İnsan vücudu su ve minerallerle dolu olduğu için iletkendir; parmağın yaklaşınca o noktadaki elektrik yükünün küçük bir kısmını çeker.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "pop_badge",
+          "offset": 2.2,
+          "gain": 0.4
+        }
+      ]
+    },
+    {
+      "id": "contrast_fail",
+      "text": "Plastik bir kalem ya da yün eldiven ise yalıtkandır; elektrik alanını bozmadığı için ekran orada hiçbir şey görmez.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "error_buzz",
+          "offset": 2.0,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "aha_action",
+      "text": "Kontrol çipi hangi yatay ve dikey kesişimde yük düştüğünü saniyede yüz yirmi kez tarar ve tam dokunduğun pikseli bulur.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "align_chime",
+          "offset": 1.8,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "twist_fact",
+      "text": "Ekrana su damladığında telefonun kendi kendine tıklamasının sebebi de suyun iletken olup parmak gibi davranmasıdır.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "pop_badge",
+          "offset": 1.2,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "outro_callback",
+      "text": "Bir dahaki sefere ekranı kaydırdığında camın altında çalışan o görünmez elektrik ağını hayal et. Meğer böyleymiş.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "outro_swell",
+          "offset": 4.2,
+          "gain": 0.45
+        }
+      ]
+    }
+  ]
+}

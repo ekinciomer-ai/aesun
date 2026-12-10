@@ -1,0 +1,173 @@
+{
+  "kod": "NY_STH_25_AMORTISOR",
+  "num": 25,
+  "builder": "shock_absorber",
+  "eyebrow": "ASLINDA NASIL ÇALIŞIR",
+  "title": "Amortisör.",
+  "subtitle": "Çukurdan geçerken araba neden zıplamaz?",
+  "badges": [
+    "HELEZON YAY",
+    "HİDROLİK YAĞ",
+    "DELİKLİ PİSTON",
+    "VALF KANALLARI",
+    "GAZ ODASI",
+    "SÖNÜMLEME"
+  ],
+  "cb_exaggeration_hook": 0.56,
+  "cb_cfg_hook": 0.48,
+  "cb_exaggeration_body": 0.5,
+  "cb_cfg_body": 0.52,
+  "cb_speed": 1.07,
+  "outro_hold": 2.4,
+  "yt_meta": {
+    "kod": "NY_STH_25_AMORTISOR",
+    "kanal": "NY",
+    "baslik": "Araba Çukurdan Geçerken Neden Yay Gibi Zıplamıyor? Amortisör Sırrı! 🚗⚙️ #shorts",
+    "aciklama": "Arabanın tekerleklerinde dev çelik yaylar var. Bir çukurdan geçince yay seni dakikalarca zıplatmalıydı; peki araba nasıl tek seferde duruluyor?\n\nDışta darbe emen çelik yay, ortada yoğun hidrolik yağ dolu silindir ve içinde minik delikli bir piston bulunur. Tekerlek çukura girdiğinde yay sıkışır ve darbenin enerjisini emer. Sonra hemen geri açılıp arabayı yukarı fırlatmak ister. Ama piston hareket edebilmek için yoğun hidrolik yağı üzerindeki iğne deliği kadar dar kanallardan geçirmek zorundadır. Amortisör patlayıp yağını kaçırırsa sadece yay kalır; en küçük tümsekte araba defalarca yaylanıp yol tutuşunu kaybeder. Yağ dar deliklerden zorla süzülürken zıplama enerjisini anında ısıya çevirir ve araba tek hareketle yola yapışır.\n\nBir dahaki sefere hız tümseğinden yumuşacık geçtiğinde o daracık yağ deliklerinden geçen hidroliği hayal et. Meğer böyleymiş.\n\nNot: Bu videoda 3D mekanizma canlandırması ve yapay zekâ seslendirme (Chatterbox) kullanılmıştır.\n\n#amortisörnasılçalışır #süspansiyon #hidrolik #aslındanasılçalışır #3danimasyon #shorts",
+    "etiketler": [
+      "amortisör nasıl çalışır",
+      "süspansiyon",
+      "hidrolik",
+      "aslında nasıl çalışır",
+      "3d animasyon",
+      "shorts"
+    ],
+    "kategori": "27",
+    "publishAt": "2027-01-11T13:00:00+03:00",
+    "en_erken_yukle": "2026-12-17",
+    "sentetik": true,
+    "seri": "Aslında Nasıl Çalışır?",
+    "kaynaklar": [
+      "3D Mekanizma Canlandırması: Özgün Three.js 3D sahnesi",
+      "Seslendirme: Chatterbox Multilingual (cb_charon_canli)"
+    ],
+    "muzik_lisans": "Ozgun sentez (CC0)",
+    "ust_bant_izinli": true,
+    "ureten": "Antigravity",
+    "tur": "Short"
+  },
+  "segments": [
+    {
+      "id": "hook_1",
+      "text": "Arabanın tekerleklerinde dev çelik yaylar var. Bir çukurdan geçince yay seni dakikalarca zıplatmalıydı; peki araba nasıl tek seferde duruluyor?",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "spring_ping",
+          "offset": 0.4,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "id": "cutaway_open",
+      "text": "Helezon yayın tam ortasındaki siyah tüpü keselim. Zıplamayı öldüren asıl kahraman onun içinde.",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "whoosh_slice",
+          "offset": 0.1,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "explode_parts",
+      "text": "Dışta darbe emen çelik yay, ortada yoğun hidrolik yağ dolu silindir ve içinde minik delikli bir piston bulunur.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "air_lift",
+          "offset": 0.1,
+          "gain": 0.45
+        },
+        {
+          "type": "snap_clack",
+          "offset": 4.2,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "core_mech_1",
+      "text": "Tekerlek çukura girdiğinde yay sıkışır ve darbenin enerjisini emer. Sonra hemen geri açılıp arabayı yukarı fırlatmak ister.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "spring_ping",
+          "offset": 1.6,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "core_mech_2",
+      "text": "Ama piston hareket edebilmek için yoğun hidrolik yağı üzerindeki iğne deliği kadar dar kanallardan geçirmek zorundadır.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "key_slide",
+          "offset": 1.8,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "id": "contrast_fail",
+      "text": "Amortisör patlayıp yağını kaçırırsa sadece yay kalır; en küçük tümsekte araba defalarca yaylanıp yol tutuşunu kaybeder.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "lock_jam",
+          "offset": 2.0,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "id": "aha_action",
+      "text": "Yağ dar deliklerden zorla süzülürken zıplama enerjisini anında ısıya çevirir ve araba tek hareketle yola yapışır.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "align_chime",
+          "offset": 1.8,
+          "gain": 0.42
+        }
+      ]
+    },
+    {
+      "id": "twist_fact",
+      "text": "Tekerlek hızla çarpınca delikler daha çok direnç gösterir; bu yüzden yavaş esnemede konforlu, sert virajda kaya gibi sağlamdır.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "pop_badge",
+          "offset": 1.2,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "outro_callback",
+      "text": "Bir dahaki sefere hız tümseğinden yumuşacık geçtiğinde o daracık yağ deliklerinden geçen hidroliği hayal et. Meğer böyleymiş.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "outro_swell",
+          "offset": 4.2,
+          "gain": 0.45
+        }
+      ]
+    }
+  ]
+}

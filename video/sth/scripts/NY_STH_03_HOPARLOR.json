@@ -1,0 +1,178 @@
+{
+  "kod": "NY_STH_03_HOPARLOR",
+  "num": 3,
+  "builder": "speaker",
+  "eyebrow": "ASLINDA NASIL ÇALIŞIR",
+  "title": "Hoparlör.",
+  "subtitle": "Bir mıknatıs havayı nasıl müziğe çevirir?",
+  "badges": [
+    "KAĞIT KONİ",
+    "BAKIR BOBİN",
+    "SABİT MIKNATIS",
+    "MANYETİK ALAN",
+    "SES DALGASI",
+    "AKUSTİK KUTU"
+  ],
+  "cb_exaggeration_hook": 0.56,
+  "cb_cfg_hook": 0.48,
+  "cb_exaggeration_body": 0.5,
+  "cb_cfg_body": 0.52,
+  "cb_speed": 1.07,
+  "outro_hold": 2.4,
+  "yt_meta": {
+    "kod": "NY_STH_03_HOPARLOR",
+    "kanal": "NY",
+    "baslik": "Bir Mıknatıs Havayı Nasıl Müziğe Çevirir? 🔊🧲 #shorts",
+    "aciklama": "Kablodan sadece elektrik geçiyor ama karşındaki hoparlör odayı müzikle dolduruyor. Nasıl oluyor?\n\nÖnde esnek bir kağıt koni, ortada ince bakır tel sarılı bir bobin ve arkada ağır bir mıknatıs halkası. Telefonundan gelen müzik sinyali bobine elektrik yollar ve bakır bobin anında geçici bir mıknatısa dönüşür. Akım yön değiştirdikçe bobin sabit mıknatıs tarafından saniyede yüzlerce kez ileri itilir ve geri çekilir. Koni öne iterken arkası havayı geri çeker. Kutu olmazsa bu iki dalga çarpışıp bas sesini neredeyse sıfırlar. İşte bu yüzden hoparlör kapalı kutuya konur. Koni odadaki havayı ritmik sıkıştırır ve kulağın bunu müzik olarak duyar.\n\nBir dahaki sefere müzik dinlerken koninin arkasında zıplayan o küçük bakır bobini hayal et. Meğer böyleymiş.\n\nNot: Bu videoda 3D mekanizma canlandırması ve yapay zekâ seslendirme (Chatterbox) kullanılmıştır.\n\n#hoparlörnasılçalışır #mıknatıs #sesdalgası #aslındanasılçalışır #3danimasyon #shorts",
+    "etiketler": [
+      "hoparlör nasıl çalışır",
+      "mıknatıs",
+      "ses dalgası",
+      "aslında nasıl çalışır",
+      "3d animasyon",
+      "shorts"
+    ],
+    "kategori": "27",
+    "publishAt": "2026-12-31T13:00:00+03:00",
+    "en_erken_yukle": "2026-12-11",
+    "sentetik": true,
+    "seri": "Aslında Nasıl Çalışır?",
+    "kaynaklar": [
+      "3D Mekanizma Canlandırması: Özgün Three.js 3D sahnesi",
+      "Seslendirme: Chatterbox Multilingual (cb_charon_canli)"
+    ],
+    "muzik_lisans": "Ozgun sentez (CC0)",
+    "ust_bant_izinli": true,
+    "ureten": "Antigravity",
+    "tur": "Short"
+  },
+  "segments": [
+    {
+      "id": "hook_1",
+      "text": "Kablodan sadece elektrik geçiyor ama karşındaki hoparlör odayı müzikle dolduruyor. Nasıl oluyor?",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "laser_hum",
+          "offset": 0.3,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "cutaway_open",
+      "text": "Hoparlörü ortadan keselim. Karmaşık görünür ama içi aslında sadece üç ana parçadan oluşur.",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "whoosh_slice",
+          "offset": 0.1,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "explode_parts",
+      "text": "Önde esnek bir kağıt koni, ortada ince bakır tel sarılı bir bobin ve arkada ağır bir mıknatıs halkası.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "air_lift",
+          "offset": 0.1,
+          "gain": 0.45
+        },
+        {
+          "type": "snap_clack",
+          "offset": 4.2,
+          "gain": 0.6
+        }
+      ]
+    },
+    {
+      "id": "core_mech_1",
+      "text": "Telefonundan gelen müzik sinyali bobine elektrik yollar ve bakır bobin anında geçici bir mıknatısa dönüşür.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "laser_hum",
+          "offset": 1.4,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "core_mech_2",
+      "text": "Akım yön değiştirdikçe bobin sabit mıknatıs tarafından saniyede yüzlerce kez ileri itilir ve geri çekilir.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "pin_click_bright",
+          "offset": 1.2,
+          "gain": 0.35
+        },
+        {
+          "type": "pin_click_bright",
+          "offset": 1.9,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "contrast_fail",
+      "text": "Koni öne iterken arkası havayı geri çeker. Kutu olmazsa bu iki dalga çarpışıp bas sesini neredeyse sıfırlar.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "lock_jam",
+          "offset": 2.4,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "id": "aha_action",
+      "text": "İşte bu yüzden hoparlör kapalı kutuya konur. Koni odadaki havayı ritmik sıkıştırır ve kulağın bunu müzik olarak duyar.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "align_chime",
+          "offset": 1.8,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "twist_fact",
+      "text": "İnce tiz notalarda bu bobin saniyede yirmi bin kez titrer; çıplak gözle hiç kıpırdamıyor sanırsın.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "pop_badge",
+          "offset": 1.0,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "outro_callback",
+      "text": "Bir dahaki sefere müzik dinlerken koninin arkasında zıplayan o küçük bakır bobini hayal et. Meğer böyleymiş.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "outro_swell",
+          "offset": 4.2,
+          "gain": 0.45
+        }
+      ]
+    }
+  ]
+}

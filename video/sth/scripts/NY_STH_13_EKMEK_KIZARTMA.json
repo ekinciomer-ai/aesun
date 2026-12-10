@@ -1,0 +1,173 @@
+{
+  "kod": "NY_STH_13_EKMEK_KIZARTMA",
+  "num": 13,
+  "builder": "toaster",
+  "eyebrow": "ASLINDA NASIL ÇALIŞIR",
+  "title": "Ekmek Kızartma.",
+  "subtitle": "Ekmek yanmadan tam zamanında nasıl fırlar?",
+  "badges": [
+    "NİKROM TELLER",
+    "ELEKTROMIKNATIS",
+    "YAYLI KIZAK",
+    "BİMETAL ŞERİT",
+    "KIZARMA AYARI",
+    "OTOMATİK FIRLATMA"
+  ],
+  "cb_exaggeration_hook": 0.56,
+  "cb_cfg_hook": 0.48,
+  "cb_exaggeration_body": 0.5,
+  "cb_cfg_body": 0.52,
+  "cb_speed": 1.07,
+  "outro_hold": 2.4,
+  "yt_meta": {
+    "kod": "NY_STH_13_EKMEK_KIZARTMA",
+    "kanal": "NY",
+    "baslik": "Ekmek Kızartma Makinesi Kolu Aşağıda Nasıl Tutar ve Tam Zamanında Fırlatır? 🍞⚡ #shorts",
+    "aciklama": "Fişi çekili ekmek kızartma makinesinin koluna bastığında aşağıda durmuyor ama fişe takınca hemen kilitleniyor. Neden?\n\nİçinde kızaran nikrom ısıtıcı teller, yaylı ekmek kızağı, küçük bir elektromıknatıs ve ısıya duyarlı bimetal şerit var. Kolu aşağı bastığında devre kapanır; hem teller kıpkırmızı kızarır hem de alttaki elektromıknatıs kızağı sımsıkı yapıştırır. Teller ekmeği kızartırken içerideki farklı iki metalden yapılmış bimetal şerit ya da zamanlayıcı devre yavaşça ısınır. Elektrik kesilirse elektromıknatıs anında gücünü kaybeder; yay kızağı yukarı fırlatır ki ekmek içeride yanmasın. Seçtiğin ayara ulaşılınca şerit bükülüp akımı keser, mıknatıs bırakır ve güçlü yay kızarmış ekmeği zıplatır.\n\nBir dahaki sefere ekmek çıt diye zıpladığında elektriği bırakıp serbest kalan o mıknatısı hayal et. Meğer böyleymiş.\n\nNot: Bu videoda 3D mekanizma canlandırması ve yapay zekâ seslendirme (Chatterbox) kullanılmıştır.\n\n#ekmekkızartmamakinesi #elektromıknatıs #bimetal #aslındanasılçalışır #3danimasyon #shorts",
+    "etiketler": [
+      "ekmek kızartma makinesi",
+      "elektromıknatıs",
+      "bimetal",
+      "aslında nasıl çalışır",
+      "3d animasyon",
+      "shorts"
+    ],
+    "kategori": "27",
+    "publishAt": "2027-01-05T13:00:00+03:00",
+    "en_erken_yukle": "2026-12-14",
+    "sentetik": true,
+    "seri": "Aslında Nasıl Çalışır?",
+    "kaynaklar": [
+      "3D Mekanizma Canlandırması: Özgün Three.js 3D sahnesi",
+      "Seslendirme: Chatterbox Multilingual (cb_charon_canli)"
+    ],
+    "muzik_lisans": "Ozgun sentez (CC0)",
+    "ust_bant_izinli": true,
+    "ureten": "Antigravity",
+    "tur": "Short"
+  },
+  "segments": [
+    {
+      "id": "hook_1",
+      "text": "Fişi çekili ekmek kızartma makinesinin koluna bastığında aşağıda durmuyor ama fişe takınca hemen kilitleniyor. Neden?",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "pin_click",
+          "offset": 0.5,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "cutaway_open",
+      "text": "Krom gövdeyi ortadan keselim. Kolu aşağıda tutan mekanik bir kanca değil, küçücük bir elektromıknatıs.",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "whoosh_slice",
+          "offset": 0.1,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "explode_parts",
+      "text": "İçinde kızaran nikrom ısıtıcı teller, yaylı ekmek kızağı, küçük bir elektromıknatıs ve ısıya duyarlı bimetal şerit var.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "air_lift",
+          "offset": 0.1,
+          "gain": 0.45
+        },
+        {
+          "type": "snap_clack",
+          "offset": 4.2,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "core_mech_1",
+      "text": "Kolu aşağı bastığında devre kapanır; hem teller kıpkırmızı kızarır hem de alttaki elektromıknatıs kızağı sımsıkı yapıştırır.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "snap_clack",
+          "offset": 1.6,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "core_mech_2",
+      "text": "Teller ekmeği kızartırken içerideki farklı iki metalden yapılmış bimetal şerit ya da zamanlayıcı devre yavaşça ısınır.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "laser_hum",
+          "offset": 1.6,
+          "gain": 0.4
+        }
+      ]
+    },
+    {
+      "id": "contrast_fail",
+      "text": "Elektrik kesilirse elektromıknatıs anında gücünü kaybeder; yay kızağı yukarı fırlatır ki ekmek içeride yanmasın.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "spring_ping",
+          "offset": 2.0,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "id": "aha_action",
+      "text": "Seçtiğin ayara ulaşılınca şerit bükülüp akımı keser, mıknatıs bırakır ve güçlü yay kızarmış ekmeği zıplatır.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "spring_ping",
+          "offset": 2.2,
+          "gain": 0.62
+        }
+      ]
+    },
+    {
+      "id": "twist_fact",
+      "text": "Öndeki bir ile beş arasındaki numaralar genellikle dakika değil, sadece kızarma süresini belirleyen direnç seviyesidir.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "pop_badge",
+          "offset": 1.2,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "outro_callback",
+      "text": "Bir dahaki sefere ekmek çıt diye zıpladığında elektriği bırakıp serbest kalan o mıknatısı hayal et. Meğer böyleymiş.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "outro_swell",
+          "offset": 4.2,
+          "gain": 0.45
+        }
+      ]
+    }
+  ]
+}

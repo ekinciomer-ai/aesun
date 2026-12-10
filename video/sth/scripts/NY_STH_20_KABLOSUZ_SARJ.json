@@ -1,0 +1,173 @@
+{
+  "kod": "NY_STH_20_KABLOSUZ_SARJ",
+  "num": 20,
+  "builder": "wireless_charging",
+  "eyebrow": "ASLINDA NASIL ÇALIŞIR",
+  "title": "Kablosuz Şarj.",
+  "subtitle": "Kablo olmadan elektrik havadan nasıl geçer?",
+  "badges": [
+    "VERİCİ BOBİN",
+    "MANYETİK DALGA",
+    "ALICI BOBİN",
+    "DOĞRULTUCU ÇİP",
+    "PİL HÜCRESİ",
+    "HİZALAMA KAYBI"
+  ],
+  "cb_exaggeration_hook": 0.56,
+  "cb_cfg_hook": 0.48,
+  "cb_exaggeration_body": 0.5,
+  "cb_cfg_body": 0.52,
+  "cb_speed": 1.07,
+  "outro_hold": 2.4,
+  "yt_meta": {
+    "kod": "NY_STH_20_KABLOSUZ_SARJ",
+    "kanal": "NY",
+    "baslik": "Kablosuz Şarj Elektriği Havadan Telefona Nasıl Aktarır? 🔋🧲 #shorts",
+    "aciklama": "Telefonu plastik bir pedin üstüne bırakıyorsun ve tek bir kablo takmadan batarya dolmaya başlıyor. Elektrik havadan nasıl atlıyor?\n\nAltta verici bakır bobin, telefonun arkasında incecik alıcı bobin, arada ise doğrultucu çip ve lityum pil bulunur. Prizden gelen elektrik alt bobinde hızla yön değiştirince üstünde sürekli titreşen bir manyetik alan oluşturur. Bu manyetik dalga telefonun arka camından geçip üstteki alıcı bobini keser ve içinde yeniden elektrik akımı doğurur. Telefonu merkezden biraz kaydırırsan ya da araya metal kılıf girerse manyetik alan boşa gider ve cihaz hızla ısınır. İki bobin tam üst üste geldiğinde doğrultucu çip akımı sabit güce çevirir ve pilin güvenle dolmaya başlar.\n\nBir dahaki sefere telefonunu pede koyduğunda aradaki birkaç milimetrede akan o manyetik köprüyü hayal et. Meğer böyleymiş.\n\nNot: Bu videoda 3D mekanizma canlandırması ve yapay zekâ seslendirme (Chatterbox) kullanılmıştır.\n\n#kablosuzşarj #elektromanyetikindüksiyon #telefonşarjı #aslındanasılçalışır #3danimasyon #shorts",
+    "etiketler": [
+      "kablosuz şarj",
+      "elektromanyetik indüksiyon",
+      "telefon şarjı",
+      "aslında nasıl çalışır",
+      "3d animasyon",
+      "shorts"
+    ],
+    "kategori": "27",
+    "publishAt": "2027-01-08T19:00:00+03:00",
+    "en_erken_yukle": "2026-12-15",
+    "sentetik": true,
+    "seri": "Aslında Nasıl Çalışır?",
+    "kaynaklar": [
+      "3D Mekanizma Canlandırması: Özgün Three.js 3D sahnesi",
+      "Seslendirme: Chatterbox Multilingual (cb_charon_canli)"
+    ],
+    "muzik_lisans": "Ozgun sentez (CC0)",
+    "ust_bant_izinli": true,
+    "ureten": "Antigravity",
+    "tur": "Short"
+  },
+  "segments": [
+    {
+      "id": "hook_1",
+      "text": "Telefonu plastik bir pedin üstüne bırakıyorsun ve tek bir kablo takmadan batarya dolmaya başlıyor. Elektrik havadan nasıl atlıyor?",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "align_chime",
+          "offset": 0.5,
+          "gain": 0.4
+        }
+      ]
+    },
+    {
+      "id": "cutaway_open",
+      "text": "Hem şarj pedini hem de telefonun arka kapağını açalım. İkisinin içinde birbirine bakan iki bakır halka var.",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "whoosh_slice",
+          "offset": 0.1,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "explode_parts",
+      "text": "Altta verici bakır bobin, telefonun arkasında incecik alıcı bobin, arada ise doğrultucu çip ve lityum pil bulunur.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "air_lift",
+          "offset": 0.1,
+          "gain": 0.45
+        },
+        {
+          "type": "snap_clack",
+          "offset": 4.2,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "core_mech_1",
+      "text": "Prizden gelen elektrik alt bobinde hızla yön değiştirince üstünde sürekli titreşen bir manyetik alan oluşturur.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "laser_hum",
+          "offset": 1.6,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "core_mech_2",
+      "text": "Bu manyetik dalga telefonun arka camından geçip üstteki alıcı bobini keser ve içinde yeniden elektrik akımı doğurur.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "align_chime",
+          "offset": 2.0,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "contrast_fail",
+      "text": "Telefonu merkezden biraz kaydırırsan ya da araya metal kılıf girerse manyetik alan boşa gider ve cihaz hızla ısınır.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "error_buzz",
+          "offset": 2.0,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "aha_action",
+      "text": "İki bobin tam üst üste geldiğinde doğrultucu çip akımı sabit güce çevirir ve pilin güvenle dolmaya başlar.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "align_chime",
+          "offset": 1.8,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "id": "twist_fact",
+      "text": "Yeni nesil mıknatıslı halkalar işte bu yüzden çıktı: iki bobini milimetrik hizalayıp enerji kaybını yarıya indirirler.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "snap_clack",
+          "offset": 1.6,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "outro_callback",
+      "text": "Bir dahaki sefere telefonunu pede koyduğunda aradaki birkaç milimetrede akan o manyetik köprüyü hayal et. Meğer böyleymiş.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "outro_swell",
+          "offset": 4.2,
+          "gain": 0.45
+        }
+      ]
+    }
+  ]
+}

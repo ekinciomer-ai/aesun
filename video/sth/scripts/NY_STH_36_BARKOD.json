@@ -1,0 +1,178 @@
+{
+  "kod": "NY_STH_36_BARKOD",
+  "num": 36,
+  "builder": "barcode_scanner",
+  "eyebrow": "ASLINDA NASIL ÇALIŞIR",
+  "title": "Barkod Okuyucu.",
+  "subtitle": "Kırmızı çizgi siyah-beyaz çizgileri nasıl okur?",
+  "badges": [
+    "KIRMIZI LAZER",
+    "TİTREŞEN AYNA",
+    "BEYAZ YANSIMA",
+    "SİYAH EMİLİM",
+    "FOTODİYOT SENSÖR",
+    "0 VE 1 KODU"
+  ],
+  "cb_exaggeration_hook": 0.56,
+  "cb_cfg_hook": 0.48,
+  "cb_exaggeration_body": 0.5,
+  "cb_cfg_body": 0.52,
+  "cb_speed": 1.07,
+  "outro_hold": 2.4,
+  "yt_meta": {
+    "kod": "NY_STH_36_BARKOD",
+    "kanal": "NY",
+    "baslik": "Market Kasasındaki Barkod Okuyucu Siyah Çizgileri Değil Beyazları Okur! 🛒🔴 #shorts",
+    "aciklama": "Kasada ürünün üstünden kırmızı bir çizgi saniyenin onda birinde geçiyor ve fiyat anında ekrana düşüyor. Çoğu kişi siyah çizgilerin okunduğunu sanır; oysa tam tersi!\n\nİçinde kırmızı lazer diyotu, hızla titreyen minik bir ayna, ışığı ölçen fotodiyot sensör ve şifre çözücü çip yer alır. Titreşen ayna lazer ışınını barkodun üstünde bir baştan bir başa tarar; gözün hızlı olduğu için bunu düz bir çizgi sanır. Işık siyah çizgiye geldiğinde emilir ve geri dönmez; beyaz boşluğa geldiğinde ise güçlü biçimde sensöre geri yansır. Etiket kırışır ya da üstüne parlak bant parlaması düşerse yansıma desenleri bozulur ve kasa ürünü okuyamaz. Sensör parlak ve karanlık anların genişliğini sıfır ve birlerden oluşan bir sayıya çevirir; bilgisayar o numarayı fiyatla eşler.\n\nBir dahaki sefere kasada o bip sesini duyduğunda aslında beyaz boşluklardan yansıyan ışığın okunduğunu hatırla. Meğer böyleymiş.\n\nNot: Bu videoda 3D mekanizma canlandırması ve yapay zekâ seslendirme (Chatterbox) kullanılmıştır.\n\n#barkodokuyucu #lazertarayıcı #ikilikod #aslındanasılçalışır #3danimasyon #shorts",
+    "etiketler": [
+      "barkod okuyucu",
+      "lazer tarayıcı",
+      "ikili kod",
+      "aslında nasıl çalışır",
+      "3d animasyon",
+      "shorts"
+    ],
+    "kategori": "27",
+    "publishAt": "2027-01-16T19:00:00+03:00",
+    "en_erken_yukle": "2026-12-19",
+    "sentetik": true,
+    "seri": "Aslında Nasıl Çalışır?",
+    "kaynaklar": [
+      "3D Mekanizma Canlandırması: Özgün Three.js 3D sahnesi",
+      "Seslendirme: Chatterbox Multilingual (cb_charon_canli)"
+    ],
+    "muzik_lisans": "Ozgun sentez (CC0)",
+    "ust_bant_izinli": true,
+    "ureten": "Antigravity",
+    "tur": "Short"
+  },
+  "segments": [
+    {
+      "id": "hook_1",
+      "text": "Kasada ürünün üstünden kırmızı bir çizgi saniyenin onda birinde geçiyor ve fiyat anında ekrana düşüyor. Çoğu kişi siyah çizgilerin okunduğunu sanır; oysa tam tersi!",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "pin_click_bright",
+          "offset": 0.4,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "id": "cutaway_open",
+      "text": "Tarayıcının başlığını açalım. Gördüğün kırmızı çizgi aslında saniyede yüzlerce kez gidip gelen tek bir lazer noktası.",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "whoosh_slice",
+          "offset": 0.1,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "explode_parts",
+      "text": "İçinde kırmızı lazer diyotu, hızla titreyen minik bir ayna, ışığı ölçen fotodiyot sensör ve şifre çözücü çip yer alır.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "air_lift",
+          "offset": 0.1,
+          "gain": 0.45
+        },
+        {
+          "type": "snap_clack",
+          "offset": 4.2,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "core_mech_1",
+      "text": "Titreşen ayna lazer ışınını barkodun üstünde bir baştan bir başa tarar; gözün hızlı olduğu için bunu düz bir çizgi sanır.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "laser_hum",
+          "offset": 1.6,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "core_mech_2",
+      "text": "Işık siyah çizgiye geldiğinde emilir ve geri dönmez; beyaz boşluğa geldiğinde ise güçlü biçimde sensöre geri yansır.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "pin_click_bright",
+          "offset": 1.8,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "contrast_fail",
+      "text": "Etiket kırışır ya da üstüne parlak bant parlaması düşerse yansıma desenleri bozulur ve kasa ürünü okuyamaz.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "error_buzz",
+          "offset": 2.0,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "aha_action",
+      "text": "Sensör parlak ve karanlık anların genişliğini sıfır ve birlerden oluşan bir sayıya çevirir; bilgisayar o numarayı fiyatla eşler.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "align_chime",
+          "offset": 1.8,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "id": "twist_fact",
+      "text": "Barkodu ters de tutsan okunur; çünkü baştaki ve sondaki kılavuz çizgiler tarayıcıya hangi yönden baktığını anında söyler.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "pop_badge",
+          "offset": 1.2,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "outro_callback",
+      "text": "Bir dahaki sefere kasada o bip sesini duyduğunda aslında beyaz boşluklardan yansıyan ışığın okunduğunu hatırla. Meğer böyleymiş.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "pin_click_bright",
+          "offset": 1.4,
+          "gain": 0.48
+        },
+        {
+          "type": "outro_swell",
+          "offset": 4.2,
+          "gain": 0.45
+        }
+      ]
+    }
+  ]
+}

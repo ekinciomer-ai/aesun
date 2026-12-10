@@ -1,0 +1,173 @@
+{
+  "kod": "NY_STH_07_SIFON",
+  "num": 7,
+  "builder": "toilet_cistern",
+  "eyebrow": "ASLINDA NASIL ÇALIŞIR",
+  "title": "Rezervuar.",
+  "subtitle": "Su tam seviyesinde elektrik olmadan nasıl durur?",
+  "badges": [
+    "ŞAMANDIRA TOPU",
+    "DOLUM VANASI",
+    "TAHLİYE KLAPESİ",
+    "TAŞMA BORUSU",
+    "SU SEVİYESİ",
+    "BASINÇ DENGESİ"
+  ],
+  "cb_exaggeration_hook": 0.56,
+  "cb_cfg_hook": 0.48,
+  "cb_exaggeration_body": 0.5,
+  "cb_cfg_body": 0.52,
+  "cb_speed": 1.07,
+  "outro_hold": 2.4,
+  "yt_meta": {
+    "kod": "NY_STH_07_SIFON",
+    "kanal": "NY",
+    "baslik": "Sifon Rezervuarı Taşmadan Suyu Tam Seviyede Nasıl Durdurur? 💧⚙️ #shorts",
+    "aciklama": "Sifona basıyorsun tank boşalıyor, sonra doluyor ve tek bir elektrik kablosu olmadan tam çizgide duruyor. Nasıl?\n\nSadece üç ana parça var: tabandaki kauçuk tahliye kapağı, su giriş vanası ve içi hava dolu bir şamandıra. Düğmeye bastığında tabandaki kauçuk kapak yukarı kalkar ve altı litre su yerçekimiyle hızla aşağı boşalır. Su alçaldıkça şamandıra da aşağı iner; bağlı olduğu kol giriş vanasını açar ve tank tekrar dolmaya başlar. Şamandıra takılır ya da vana bozulursa su yükselmeye devam eder ama ortadaki taşma borusu evi su basmasını önler. Su tam yüksekliğe ulaştığında havalı şamandıranın kaldırma kuvveti kolu yukarı iter ve giriş vanasını sımsıkı kapatır.\n\nBir dahaki sefere su sesinin aniden kesildiğini duyduğunda yukarı çıkan o şamandırayı hayal et. Meğer böyleymiş.\n\nNot: Bu videoda 3D mekanizma canlandırması ve yapay zekâ seslendirme (Chatterbox) kullanılmıştır.\n\n#sifonnasılçalışır #şamandıra #rezervuar #aslındanasılçalışır #3danimasyon #shorts",
+    "etiketler": [
+      "sifon nasıl çalışır",
+      "şamandıra",
+      "rezervuar",
+      "aslında nasıl çalışır",
+      "3d animasyon",
+      "shorts"
+    ],
+    "kategori": "27",
+    "publishAt": "2027-01-02T13:00:00+03:00",
+    "en_erken_yukle": "2026-12-12",
+    "sentetik": true,
+    "seri": "Aslında Nasıl Çalışır?",
+    "kaynaklar": [
+      "3D Mekanizma Canlandırması: Özgün Three.js 3D sahnesi",
+      "Seslendirme: Chatterbox Multilingual (cb_charon_canli)"
+    ],
+    "muzik_lisans": "Ozgun sentez (CC0)",
+    "ust_bant_izinli": true,
+    "ureten": "Antigravity",
+    "tur": "Short"
+  },
+  "segments": [
+    {
+      "id": "hook_1",
+      "text": "Sifona basıyorsun tank boşalıyor, sonra doluyor ve tek bir elektrik kablosu olmadan tam çizgide duruyor. Nasıl?",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "whoosh_slice",
+          "offset": 0.4,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "cutaway_open",
+      "text": "Seramik kapağı kaldıralım. İçinde yüz elli yıldır değişmeyen dahiyane bir denge mekanizması çalışıyor.",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "whoosh_slice",
+          "offset": 0.1,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "explode_parts",
+      "text": "Sadece üç ana parça var: tabandaki kauçuk tahliye kapağı, su giriş vanası ve içi hava dolu bir şamandıra.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "air_lift",
+          "offset": 0.1,
+          "gain": 0.45
+        },
+        {
+          "type": "snap_clack",
+          "offset": 4.2,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "core_mech_1",
+      "text": "Düğmeye bastığında tabandaki kauçuk kapak yukarı kalkar ve altı litre su yerçekimiyle hızla aşağı boşalır.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "bolt_retract",
+          "offset": 1.2,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "id": "core_mech_2",
+      "text": "Su alçaldıkça şamandıra da aşağı iner; bağlı olduğu kol giriş vanasını açar ve tank tekrar dolmaya başlar.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "cylinder_turn",
+          "offset": 1.8,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "contrast_fail",
+      "text": "Şamandıra takılır ya da vana bozulursa su yükselmeye devam eder ama ortadaki taşma borusu evi su basmasını önler.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "error_buzz",
+          "offset": 2.0,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "aha_action",
+      "text": "Su tam yüksekliğe ulaştığında havalı şamandıranın kaldırma kuvveti kolu yukarı iter ve giriş vanasını sımsıkı kapatır.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "snap_clack",
+          "offset": 2.6,
+          "gain": 0.58
+        }
+      ]
+    },
+    {
+      "id": "twist_fact",
+      "text": "Çift kademeli düğmelerin küçük tuşu kapağı yarı yükseklikte bırakıp yarım depo su harcar; yılda binlerce litre tasarruf sağlar.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "align_chime",
+          "offset": 1.6,
+          "gain": 0.42
+        }
+      ]
+    },
+    {
+      "id": "outro_callback",
+      "text": "Bir dahaki sefere su sesinin aniden kesildiğini duyduğunda yukarı çıkan o şamandırayı hayal et. Meğer böyleymiş.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "outro_swell",
+          "offset": 4.0,
+          "gain": 0.45
+        }
+      ]
+    }
+  ]
+}

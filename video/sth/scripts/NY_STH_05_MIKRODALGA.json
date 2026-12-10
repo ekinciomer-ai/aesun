@@ -1,0 +1,173 @@
+{
+  "kod": "NY_STH_05_MIKRODALGA",
+  "num": 5,
+  "builder": "microwave",
+  "eyebrow": "ASLINDA NASIL ÇALIŞIR",
+  "title": "Mikrodalga.",
+  "subtitle": "Tabak soğukken yemek nasıl kaynar?",
+  "badges": [
+    "MAGNETRON",
+    "DALGA KILAVUZU",
+    "MİKRODALGA IŞINI",
+    "SU MOLEKÜLLERİ",
+    "DÖNER TABLA",
+    "METAL KAFES"
+  ],
+  "cb_exaggeration_hook": 0.56,
+  "cb_cfg_hook": 0.48,
+  "cb_exaggeration_body": 0.5,
+  "cb_cfg_body": 0.52,
+  "cb_speed": 1.07,
+  "outro_hold": 2.4,
+  "yt_meta": {
+    "kod": "NY_STH_05_MIKRODALGA",
+    "kanal": "NY",
+    "baslik": "Mikrodalga Tabağı Isıtmadan Yemeği Nasıl Kaynatır? 🍲⚡ #shorts",
+    "aciklama": "Mikrodalgadan çıkardığın çorba fokur fokur kaynıyor ama seramik kase neredeyse soğuk. Nasıl mümkün oluyor?\n\nSırrı üç parçada: yüksek voltajlı magnetron tüpü, metal dalga kanalı ve cam döner tabla. Magnetron görünmez radyo dalgaları üretir ve bu dalgalar metal duvarlardan sekerek yemeğin içine girer. Yemeğin içindeki su molekülleri minik mıknatıslar gibidir; dalgalar onları saniyede iki buçuk milyar kez ters yüz eder. Tabla dönmezse dalgalar bazı noktalarda birikir; yemeğin bir tarafı yanarken ortası buz gibi kalır. Sürtünen su molekülleri yemeği içeriden ısıtır. Kuru seramik tabakta su olmadığı için dalgalar tabaktan geçip gider.\n\nBir dahaki sefere mikrodalgayı açtığında yemeğin içinde dans eden milyarlarca su molekülünü hayal et. Meğer böyleymiş.\n\nNot: Bu videoda 3D mekanizma canlandırması ve yapay zekâ seslendirme (Chatterbox) kullanılmıştır.\n\n#mikrodalgafırın #magnetron #aslındanasılçalışır #3danimasyon #nasılyapıldı #shorts",
+    "etiketler": [
+      "mikrodalga fırın",
+      "magnetron",
+      "aslında nasıl çalışır",
+      "3d animasyon",
+      "nasıl yapıldı",
+      "shorts"
+    ],
+    "kategori": "27",
+    "publishAt": "2027-01-01T13:00:00+03:00",
+    "en_erken_yukle": "2026-12-12",
+    "sentetik": true,
+    "seri": "Aslında Nasıl Çalışır?",
+    "kaynaklar": [
+      "3D Mekanizma Canlandırması: Özgün Three.js 3D sahnesi",
+      "Seslendirme: Chatterbox Multilingual (cb_charon_canli)"
+    ],
+    "muzik_lisans": "Ozgun sentez (CC0)",
+    "ust_bant_izinli": true,
+    "ureten": "Antigravity",
+    "tur": "Short"
+  },
+  "segments": [
+    {
+      "id": "hook_1",
+      "text": "Mikrodalgadan çıkardığın çorba fokur fokur kaynıyor ama seramik kase neredeyse soğuk. Nasıl mümkün oluyor?",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "pop_badge",
+          "offset": 0.3,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "cutaway_open",
+      "text": "Fırının yan duvarını açalım. İçinde ne bir alev ne de kızaran bir ısıtıcı tel var.",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "whoosh_slice",
+          "offset": 0.1,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "explode_parts",
+      "text": "Sırrı üç parçada: yüksek voltajlı magnetron tüpü, metal dalga kanalı ve cam döner tabla.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "air_lift",
+          "offset": 0.1,
+          "gain": 0.45
+        },
+        {
+          "type": "snap_clack",
+          "offset": 4.0,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "core_mech_1",
+      "text": "Magnetron görünmez radyo dalgaları üretir ve bu dalgalar metal duvarlardan sekerek yemeğin içine girer.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "laser_hum",
+          "offset": 1.2,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "core_mech_2",
+      "text": "Yemeğin içindeki su molekülleri minik mıknatıslar gibidir; dalgalar onları saniyede iki buçuk milyar kez ters yüz eder.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "cylinder_turn",
+          "offset": 1.8,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "contrast_fail",
+      "text": "Tabla dönmezse dalgalar bazı noktalarda birikir; yemeğin bir tarafı yanarken ortası buz gibi kalır.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "error_buzz",
+          "offset": 2.0,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "aha_action",
+      "text": "Sürtünen su molekülleri yemeği içeriden ısıtır. Kuru seramik tabakta su olmadığı için dalgalar tabaktan geçip gider.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "align_chime",
+          "offset": 1.8,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "twist_fact",
+      "text": "Kapaktaki delikli metal ızgara ışığı geçirir ama santimetre boyundaki mikrodalgaları içeride hapseder.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "pop_badge",
+          "offset": 1.0,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "outro_callback",
+      "text": "Bir dahaki sefere mikrodalgayı açtığında yemeğin içinde dans eden milyarlarca su molekülünü hayal et. Meğer böyleymiş.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "outro_swell",
+          "offset": 4.2,
+          "gain": 0.45
+        }
+      ]
+    }
+  ]
+}

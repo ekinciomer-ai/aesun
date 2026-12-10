@@ -1,0 +1,173 @@
+{
+  "kod": "NY_STH_39_TRAFIK_SENSORU",
+  "num": 39,
+  "builder": "traffic_light_sensor",
+  "eyebrow": "ASLINDA NASIL ÇALIŞIR",
+  "title": "Trafik Sensörü.",
+  "subtitle": "Asfaltın altındaki tel arabanı nasıl hisseder?",
+  "badges": [
+    "ASFALT KESİĞİ",
+    "BAKIR TEL DÖNGÜSÜ",
+    "MANYETİK ALAN",
+    "ÇELİK ŞASİ",
+    "KONTROL KUTUSU",
+    "YEŞİL IŞIK"
+  ],
+  "cb_exaggeration_hook": 0.56,
+  "cb_cfg_hook": 0.48,
+  "cb_exaggeration_body": 0.5,
+  "cb_cfg_body": 0.52,
+  "cb_speed": 1.07,
+  "outro_hold": 2.4,
+  "yt_meta": {
+    "kod": "NY_STH_39_TRAFIK_SENSORU",
+    "kanal": "NY",
+    "baslik": "Trafik Işığı Beklediğini Nasıl Anlıyor? Asfaltın Altındaki Gizli Tel! 🚦🚗 #shorts",
+    "aciklama": "Kırmızı ışıkta durduğunda asfaltın üstünde dikdörtgen siyah kesik çizgiler gördün mü? Çoğu kişi onu ağırlık tartısı sanıyor; oysa bambaşka bir şey!\n\nAsfaltın birkaç santimetre altında sekizgen sarılı bakır kablo döngüsü ve yol kenarında frekans ölçen kontrol kutusu bulunur. Bakır telden sürekli düşük bir elektrik akımı geçer ve yol yüzeyinin hemen üstünde sabit bir manyetik alan oluşur. Otomobilin bu alanın üstünde durduğunda tonlarca çelik şasi manyetik alanı büküp devrenin frekansını anında değiştirir. Karbon kadrolu bir bisiklet ya da küçük bir motosiklet çok az metal taşıdığı için sensörü bazen tetikleyemez ve yeşil ışık hiç yanmaz. Yol kenarındaki kutu frekans değişimini yakaladığı anda kavşak bilgisayarına araç bekliyor sinyali yollar ve ışığı yeşile çevirir.\n\nBir dahaki sefere kırmızı ışıkta asfaltın üstündeki o siyah çizgiyi gördüğünde altındaki manyetik halkayı hatırla. Meğer böyleymiş.\n\nNot: Bu videoda 3D mekanizma canlandırması ve yapay zekâ seslendirme (Chatterbox) kullanılmıştır.\n\n#trafikışığısensörü #endüktifdöngü #asfaltkesikleri #aslındanasılçalışır #3danimasyon #shorts",
+    "etiketler": [
+      "trafik ışığı sensörü",
+      "endüktif döngü",
+      "asfalt kesikleri",
+      "aslında nasıl çalışır",
+      "3d animasyon",
+      "shorts"
+    ],
+    "kategori": "27",
+    "publishAt": "2027-01-18T13:00:00+03:00",
+    "en_erken_yukle": "2026-12-20",
+    "sentetik": true,
+    "seri": "Aslında Nasıl Çalışır?",
+    "kaynaklar": [
+      "3D Mekanizma Canlandırması: Özgün Three.js 3D sahnesi",
+      "Seslendirme: Chatterbox Multilingual (cb_charon_canli)"
+    ],
+    "muzik_lisans": "Ozgun sentez (CC0)",
+    "ust_bant_izinli": true,
+    "ureten": "Antigravity",
+    "tur": "Short"
+  },
+  "segments": [
+    {
+      "id": "hook_1",
+      "text": "Kırmızı ışıkta durduğunda asfaltın üstünde dikdörtgen siyah kesik çizgiler gördün mü? Çoğu kişi onu ağırlık tartısı sanıyor; oysa bambaşka bir şey!",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "pop_badge",
+          "offset": 0.4,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "cutaway_open",
+      "text": "Asfaltı saydam yapıp altına bakalım. Yola gömülü olan şey bir terazi değil; dev bir metal dedektörü.",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "whoosh_slice",
+          "offset": 0.1,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "explode_parts",
+      "text": "Asfaltın birkaç santimetre altında sekizgen sarılı bakır kablo döngüsü ve yol kenarında frekans ölçen kontrol kutusu bulunur.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "air_lift",
+          "offset": 0.1,
+          "gain": 0.45
+        },
+        {
+          "type": "snap_clack",
+          "offset": 4.2,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "core_mech_1",
+      "text": "Bakır telden sürekli düşük bir elektrik akımı geçer ve yol yüzeyinin hemen üstünde sabit bir manyetik alan oluşur.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "laser_hum",
+          "offset": 1.6,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "core_mech_2",
+      "text": "Otomobilin bu alanın üstünde durduğunda tonlarca çelik şasi manyetik alanı büküp devrenin frekansını anında değiştirir.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "align_chime",
+          "offset": 1.8,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "contrast_fail",
+      "text": "Karbon kadrolu bir bisiklet ya da küçük bir motosiklet çok az metal taşıdığı için sensörü bazen tetikleyemez ve yeşil ışık hiç yanmaz.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "error_buzz",
+          "offset": 2.0,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "aha_action",
+      "text": "Yol kenarındaki kutu frekans değişimini yakaladığı anda kavşak bilgisayarına araç bekliyor sinyali yollar ve ışığı yeşile çevirir.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "pin_click_bright",
+          "offset": 1.8,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "id": "twist_fact",
+      "text": "Bu yüzden durma çizgisini fazla geçip ileri çıkarsan telin üstünden ayrılırsın ve sistem orada kimse yok sanabilir.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "pop_badge",
+          "offset": 1.2,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "outro_callback",
+      "text": "Bir dahaki sefere kırmızı ışıkta asfaltın üstündeki o siyah çizgiyi gördüğünde altındaki manyetik halkayı hatırla. Meğer böyleymiş.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "outro_swell",
+          "offset": 4.2,
+          "gain": 0.45
+        }
+      ]
+    }
+  ]
+}

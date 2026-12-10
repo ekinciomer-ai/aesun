@@ -1,0 +1,173 @@
+{
+  "kod": "NY_STH_30_KLIMA",
+  "num": 30,
+  "builder": "air_conditioner",
+  "eyebrow": "ASLINDA NASIL ÇALIŞIR",
+  "title": "Klima.",
+  "subtitle": "Odayı soğuturken dışarıya neden sıcak hava üfler?",
+  "badges": [
+    "İÇ EVAPORATÖR",
+    "BAKIR BORU HATTI",
+    "DIŞ KOMPRESÖR",
+    "DIŞ KONDENSER",
+    "SICAKLIK TAŞIMA",
+    "DRENAJ SUYU"
+  ],
+  "cb_exaggeration_hook": 0.56,
+  "cb_cfg_hook": 0.48,
+  "cb_exaggeration_body": 0.5,
+  "cb_cfg_body": 0.52,
+  "cb_speed": 1.07,
+  "outro_hold": 2.4,
+  "yt_meta": {
+    "kod": "NY_STH_30_KLIMA",
+    "kanal": "NY",
+    "baslik": "Klima Dışarıdan Hava Çekmiyor! Peki Odayı Nasıl Buz Gibi Yapıyor? ❄️☀️ #shorts",
+    "aciklama": "Çoğu kişi klimanın dışarıdaki havayı soğutup odaya üflediğini sanır. Oysa dış üniteyle oda arasında tek bir hava kanalı bile yok!\n\nİçeride soğuk serpantin ve sessiz fan, dışarıda ise kompresör, sıcak radyatör ve büyük dış fan kapalı bir gaz hattıyla döner. İç ünite odanın kendi sıcak havasını emer, buz gibi gaz akan bakır boruların üstünden geçirip serinlemiş olarak odaya geri üfler. Odanın ısısını yutan soğutucu gaz bakır boruyla dış üniteye gider; kompresör onu sıkıştırıp daha da ısıtır ve dış fan o ısıyı sokağa atar. İç filtre tozla dolarsa soğuk borular buz tutar; hava geçemediği için klima soğutmaz ve su akıtmaya başlar. Kışın ısıtma moduna bastığında ise küçük bir dört yollu vana akışı tersine çevirir; bu kez dışarıdaki soğuk havadan bile ısı çekip odaya taşır.\n\nBir dahaki sefere klimanın dış ünitesinden sıcak hava geldiğinde odandan dışarı atılan ısıyı hissettiğini hatırla. Meğer böyleymiş.\n\nNot: Bu videoda 3D mekanizma canlandırması ve yapay zekâ seslendirme (Chatterbox) kullanılmıştır.\n\n#klimanasılçalışır #ısıpompası #soğutmaçevrimi #aslındanasılçalışır #3danimasyon #shorts",
+    "etiketler": [
+      "klima nasıl çalışır",
+      "ısı pompası",
+      "soğutma çevrimi",
+      "aslında nasıl çalışır",
+      "3d animasyon",
+      "shorts"
+    ],
+    "kategori": "27",
+    "publishAt": "2027-01-13T19:00:00+03:00",
+    "en_erken_yukle": "2026-12-18",
+    "sentetik": true,
+    "seri": "Aslında Nasıl Çalışır?",
+    "kaynaklar": [
+      "3D Mekanizma Canlandırması: Özgün Three.js 3D sahnesi",
+      "Seslendirme: Chatterbox Multilingual (cb_charon_canli)"
+    ],
+    "muzik_lisans": "Ozgun sentez (CC0)",
+    "ust_bant_izinli": true,
+    "ureten": "Antigravity",
+    "tur": "Short"
+  },
+  "segments": [
+    {
+      "id": "hook_1",
+      "text": "Çoğu kişi klimanın dışarıdaki havayı soğutup odaya üflediğini sanır. Oysa dış üniteyle oda arasında tek bir hava kanalı bile yok!",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "air_lift",
+          "offset": 0.4,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "cutaway_open",
+      "text": "Duvarın iki yanını aynı anda açalım. İki üniteyi bağlayan sadece iki ince bakır boru var.",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "whoosh_slice",
+          "offset": 0.1,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "explode_parts",
+      "text": "İçeride soğuk serpantin ve sessiz fan, dışarıda ise kompresör, sıcak radyatör ve büyük dış fan kapalı bir gaz hattıyla döner.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "air_lift",
+          "offset": 0.1,
+          "gain": 0.45
+        },
+        {
+          "type": "snap_clack",
+          "offset": 4.2,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "core_mech_1",
+      "text": "İç ünite odanın kendi sıcak havasını emer, buz gibi gaz akan bakır boruların üstünden geçirip serinlemiş olarak odaya geri üfler.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "whoosh_slice",
+          "offset": 1.6,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "core_mech_2",
+      "text": "Odanın ısısını yutan soğutucu gaz bakır boruyla dış üniteye gider; kompresör onu sıkıştırıp daha da ısıtır ve dış fan o ısıyı sokağa atar.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "cylinder_turn",
+          "offset": 1.8,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "contrast_fail",
+      "text": "İç filtre tozla dolarsa soğuk borular buz tutar; hava geçemediği için klima soğutmaz ve su akıtmaya başlar.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "error_buzz",
+          "offset": 2.0,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "aha_action",
+      "text": "Kışın ısıtma moduna bastığında ise küçük bir dört yollu vana akışı tersine çevirir; bu kez dışarıdaki soğuk havadan bile ısı çekip odaya taşır.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "align_chime",
+          "offset": 2.0,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "twist_fact",
+      "text": "Dışarıdaki ince hortumdan damlayan su klimanın kendi suyu değil, soğuk borulara çarpan oda havasındaki nemin yoğunlaşmasıdır.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "pop_badge",
+          "offset": 1.2,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "outro_callback",
+      "text": "Bir dahaki sefere klimanın dış ünitesinden sıcak hava geldiğinde odandan dışarı atılan ısıyı hissettiğini hatırla. Meğer böyleymiş.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "outro_swell",
+          "offset": 4.2,
+          "gain": 0.45
+        }
+      ]
+    }
+  ]
+}

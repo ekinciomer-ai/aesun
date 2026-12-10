@@ -1,0 +1,173 @@
+{
+  "kod": "NY_STH_21_ANC_KULAKLIK",
+  "num": 21,
+  "builder": "noise_canceling",
+  "eyebrow": "ASLINDA NASIL ÇALIŞIR",
+  "title": "Gürültü Engelleme.",
+  "subtitle": "Ses, başka bir sesle nasıl yok edilir?",
+  "badges": [
+    "DIŞ MİKROFON",
+    "GÜRÜLTÜ DALGASI",
+    "DSP İŞLEMCİ",
+    "TERS ANTİ-DALGA",
+    "İÇ HOPARLÖR",
+    "SIFIR SESSİZLİK"
+  ],
+  "cb_exaggeration_hook": 0.56,
+  "cb_cfg_hook": 0.48,
+  "cb_exaggeration_body": 0.5,
+  "cb_cfg_body": 0.52,
+  "cb_speed": 1.07,
+  "outro_hold": 2.4,
+  "yt_meta": {
+    "kod": "NY_STH_21_ANC_KULAKLIK",
+    "kanal": "NY",
+    "baslik": "Gürültü Engelleyici Kulaklık Uçak Sesini Nasıl Anında Yok Eder? 🎧🔇 #shorts",
+    "aciklama": "Uçak motoru gürlerken kulaklığın tek bir düğmesine basıyorsun ve dünya bir anda susuyor. Sünger bu sesi tek başına kesemez; sır ne?\n\nDış kabukta dinleme mikrofonu, ortada yüksek hızlı ses işlemcisi ve içeride kendi hoparlör sürücüsü yer alır. Dış mikrofon motorun ses dalgasını havada yakalar; işlemci bu dalganın tam yüz seksen derece ters kopyasını hesaplar. Gürültünün tepesi geldiği milisaniyede hoparlör senin kulağına o dalganın tam çukurunu çalar. İnsan konuşması gibi aniden değişen sesleri tahmin etmek zordur; bu yüzden uğultu tamamen silinirken ani bağırışlar kısmen duyulur. İki zıt dalga kulak zarından hemen önce çarpışır, artı ile eksi birbirini götürür ve geriye derin bir sessizlik kalır.\n\nBir dahaki sefere gürültü engellemeyi açtığında aslında iki ses dalgasının birbirini yok edişini dinliyorsun. Meğer böyleymiş.\n\nNot: Bu videoda 3D mekanizma canlandırması ve yapay zekâ seslendirme (Chatterbox) kullanılmıştır.\n\n#gürültüengelleme #anckulaklık #sesdalgası #aslındanasılçalışır #3danimasyon #shorts",
+    "etiketler": [
+      "gürültü engelleme",
+      "anc kulaklık",
+      "ses dalgası",
+      "aslında nasıl çalışır",
+      "3d animasyon",
+      "shorts"
+    ],
+    "kategori": "27",
+    "publishAt": "2027-01-09T13:00:00+03:00",
+    "en_erken_yukle": "2026-12-16",
+    "sentetik": true,
+    "seri": "Aslında Nasıl Çalışır?",
+    "kaynaklar": [
+      "3D Mekanizma Canlandırması: Özgün Three.js 3D sahnesi",
+      "Seslendirme: Chatterbox Multilingual (cb_charon_canli)"
+    ],
+    "muzik_lisans": "Ozgun sentez (CC0)",
+    "ust_bant_izinli": true,
+    "ureten": "Antigravity",
+    "tur": "Short"
+  },
+  "segments": [
+    {
+      "id": "hook_1",
+      "text": "Uçak motoru gürlerken kulaklığın tek bir düğmesine basıyorsun ve dünya bir anda susuyor. Sünger bu sesi tek başına kesemez; sır ne?",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "laser_hum",
+          "offset": 0.3,
+          "gain": 0.4
+        }
+      ]
+    },
+    {
+      "id": "cutaway_open",
+      "text": "Kulaklığın kapağını açalım. Bu kulaklık gürültüyü engellemiyor; ona karşı yeni bir ses üretip yok ediyor.",
+      "pill": "orange",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "whoosh_slice",
+          "offset": 0.1,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "explode_parts",
+      "text": "Dış kabukta dinleme mikrofonu, ortada yüksek hızlı ses işlemcisi ve içeride kendi hoparlör sürücüsü yer alır.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "air_lift",
+          "offset": 0.1,
+          "gain": 0.45
+        },
+        {
+          "type": "snap_clack",
+          "offset": 4.2,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "core_mech_1",
+      "text": "Dış mikrofon motorun ses dalgasını havada yakalar; işlemci bu dalganın tam yüz seksen derece ters kopyasını hesaplar.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "laser_hum",
+          "offset": 1.6,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "core_mech_2",
+      "text": "Gürültünün tepesi geldiği milisaniyede hoparlör senin kulağına o dalganın tam çukurunu çalar.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "pop_badge",
+          "offset": 1.8,
+          "gain": 0.38
+        }
+      ]
+    },
+    {
+      "id": "contrast_fail",
+      "text": "İnsan konuşması gibi aniden değişen sesleri tahmin etmek zordur; bu yüzden uğultu tamamen silinirken ani bağırışlar kısmen duyulur.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "error_buzz",
+          "offset": 2.0,
+          "gain": 0.32
+        }
+      ]
+    },
+    {
+      "id": "aha_action",
+      "text": "İki zıt dalga kulak zarından hemen önce çarpışır, artı ile eksi birbirini götürür ve geriye derin bir sessizlik kalır.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "align_chime",
+          "offset": 2.0,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "twist_fact",
+      "text": "Bu hesaplama saniyede kırk sekiz bin kez yapılır; üstelik aynı anda çalan müziğin bu iptalden hiç etkilenmez.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "pop_badge",
+          "offset": 1.2,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "outro_callback",
+      "text": "Bir dahaki sefere gürültü engellemeyi açtığında aslında iki ses dalgasının birbirini yok edişini dinliyorsun. Meğer böyleymiş.",
+      "pill": "blue",
+      "pause_after": 0.24,
+      "sfx": [
+        {
+          "type": "outro_swell",
+          "offset": 4.2,
+          "gain": 0.45
+        }
+      ]
+    }
+  ]
+}

@@ -12,7 +12,7 @@ if [ "$TUR" = video ]; then
   ILK=/data/output/$P/$(basename "$ILK")
   SAHNE="{\"prompt\":\"Slow cinematic drone push-in over Cappadocia fairy chimneys at sunrise, hot air balloons gently rising and drifting, soft morning mist moving through the valley, warm golden light, ambient wind sound\",\"type\":\"video\",\"model\":\"Omni 1.2 Flash\",\"aspect_ratio\":\"9:16\",\"duration\":6,\"resolution\":\"720p\",\"max_credits\":25,\"first_frame\":\"$ILK\"}"
 else
-  SAHNE='{"prompt":"Cappadocia fairy chimneys at sunrise, dozens of colorful hot air balloons floating over the valley, warm golden light, soft mist, cinematic vertical composition, highly detailed, photorealistic","type":"image","aspect_ratio":"9:16","max_credits":0,"download_quality":"upscaled"}'
+  SAHNE='{"prompt":"Cappadocia fairy chimneys at sunrise, dozens of colorful hot air balloons floating over the valley, warm golden light, soft mist, vertical portrait 9:16 aspect ratio, tall frame, cinematic composition, highly detailed, photorealistic","type":"image","max_credits":0,"download_quality":"upscaled"}'
 fi
 cat > /tmp/fs_dene.mjs <<'J'
 import fs from 'fs';
@@ -22,7 +22,8 @@ const kisa = o => JSON.stringify(o).replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '<e-post
 try { console.log('NOT: durum ' + kisa(await api('status', { detailed: true }))); } catch (e) { console.log('NOT: durum HATA ' + e.message); }
 // Flow'da açık proje yoksa en yenisini aç (yoksa yeni proje oluştur)
 try { const st = await api('status', { detailed: false }); const pr = st?.flow?.projects || [];
-  const o = pr.length ? await api('open_project', { project: pr[0] }) : await api('new_project', { title: 'Tampon Deneme' });
+  const ad = pr.find(x => x === 'Tampon Deneme') || pr[0];
+  const o = ad ? await api('open_project', { project: ad }) : await api('new_project', { title: 'Tampon Deneme' });
   console.log('NOT: proje açıldı ' + kisa(o).slice(0, 160)); } catch (e) { console.log('NOT: proje açma HATA ' + e.message); }
 const t0 = Date.now();
 const g = await api('generate', { project: process.env.P, scenes: [JSON.parse(process.env.SAHNE)] });

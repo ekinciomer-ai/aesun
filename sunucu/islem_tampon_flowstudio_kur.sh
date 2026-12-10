@@ -21,6 +21,10 @@ echo "NOT: tarama: curl|sh=$(say 'curl[^|]*\|[[:space:]]*(ba)?sh') eval=$(say '[
 # 2) İmaj (projenin kendi Dockerfile'ı)
 docker build -q -t $IMAJ $D/kod >/tmp/fsb.txt 2>&1 || { tail -6 /tmp/fsb.txt | sed 's/^/NOT: /'; echo "NOT: HATA imaj kurulamadı"; exit 1; }
 echo "NOT: imaj hazır $(docker image inspect $IMAJ --format '{{.Size}}' | awk '{printf "%.1f GB", $1/1e9}')"
+# Sunucunun eski Docker yapıcısı RUN <<heredoc çalıştırmıyor: başlangıç betiği ek katmanla konur
+mkdir -p $D/ek && awk "/cat > \/usr\/local\/bin\/flow-container-start <<'EOF'/{f=1;next} /^EOF\$/{f=0} f" $D/kod/Dockerfile > $D/ek/flow-container-start && chmod 755 $D/ek/flow-container-start
+printf 'FROM %s\nUSER root\nCOPY flow-container-start /usr/local/bin/flow-container-start\nRUN chmod 755 /usr/local/bin/flow-container-start\nUSER node\n' "$IMAJ" > $D/ek/Dockerfile
+docker build -q -t ${IMAJ}-onar $D/ek >/dev/null 2>&1 && IMAJ=${IMAJ}-onar || { echo "NOT: HATA ek imaj kurulamadı"; exit 1; }
 UIDN=$(docker run --rm --entrypoint id $IMAJ -u)
 
 # 3) VNC şifresi (kasa) → yalnız okunur dosya

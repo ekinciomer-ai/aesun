@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-10T19:05+03:00",
+ "olusturma": "2026-12-10T20:07+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -834,7 +834,7 @@
    "karar": "DENE",
    "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 2,
-   "erken": 3,
+   "erken": 4,
    "medyan_48sa": 515,
    "tutma_orani": 50,
    "izlenme_yuzde": 35,
@@ -1178,14 +1178,14 @@
   }
  ],
  "esikler": {
-  "Yolu Seç !": 8023,
-  "Antik Stüdyo": 637,
-  "Nasıl Yapıldı": 261,
   "Kozmos Lab": 95,
-  "Ömür Dediğin": 71,
-  "LVL MAX": 3315,
-  "Kozmos Lab TR": 216,
   "Estudio Antiguo": 136,
+  "Nasıl Yapıldı": 261,
+  "Yolu Seç !": 8023,
+  "LVL MAX": 3315,
+  "Ömür Dediğin": 71,
+  "Antik Stüdyo": 637,
+  "Kozmos Lab TR": 216,
   "Ancient Studio": 219
  },
  "saatler": {
@@ -1952,6 +1952,14 @@
    "neden": "2026-12-10 15:00 planlıydı, hâlâ yayında görünmüyor"
   },
   {
+   "tur": "KONTROL",
+   "kanal": "Yolu Seç !",
+   "platform": "YouTube",
+   "vid": "tafduQgN3Xc",
+   "baslik": "Aslanın Pençesinden Kaçan Zebra: 300 Kiloluk İnanılmaz Karşı Hamle! 🦓🦁 #shorts",
+   "neden": "2026-12-10 18:00 planlıydı, hâlâ yayında görünmüyor"
+  },
+  {
    "tur": "ERTELE",
    "kanal": "Antik Stüdyo",
    "vid": "jFyv3z0khF8",
@@ -2049,14 +2057,6 @@
    "baslik": "¿Por qué en España y Latinoamérica se le teme al Martes 13? 🐈‍⬛📅 #shorts",
    "tarih": "2026-12-12",
    "neden": "odak dönemi: Estudio Antiguo haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
-  },
-  {
-   "tur": "HAFTALIK_KOTA",
-   "kanal": "Kozmos Lab TR",
-   "vid": "JprKkkUNbYk",
-   "baslik": "Telefon kapalı bile olsa masada duruyorsa IQ skorun neden düşüyor? 📱📉 #shorts",
-   "tarih": "2026-12-10",
-   "neden": "odak dönemi: Kozmos Lab TR haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
   },
   {
    "tur": "HAFTALIK_KOTA",

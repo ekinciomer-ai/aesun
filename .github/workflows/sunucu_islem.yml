@@ -29,7 +29,7 @@ jobs:
           S="ssh -i $HOME/.ssh/k -o StrictHostKeyChecking=accept-new -o BatchMode=yes -o ConnectTimeout=20 root@$ADRES"
           # betik ve ek dosyalar (sunucu/aesun/ klasörü) tek SSH bağlantısıyla sunucuya taşınır ve çalıştırılır
           # Acil/sistem işleri ayrı kilitte: uzun medya işlerinin (video, ses, indirme) arkasında beklemez (9 Ara).
-          case "$ISLEM" in gh_anahtar_yenile|saglik_hizli|acil_disk|isler_bak|isler_ac|isler_guncelle|onar_esitleme|bekci_guncelle|api_guncelle) KILIT=/var/lock/aesun_sistem.lock;;
+          case "$ISLEM" in gh_anahtar_yenile|saglik_hizli|acil_disk|tasima_bak|isler_bak|isler_ac|isler_guncelle|onar_esitleme|bekci_guncelle|api_guncelle) KILIT=/var/lock/aesun_sistem.lock;;
             *) KILIT=/var/lock/aesun_islem.lock;; esac
           # Sistem işleri medya istemez: paket ≈3 GB (havuz/yt_kuyruk mp4) yerine birkaç MB gider.
           if [ "$KILIT" = /var/lock/aesun_sistem.lock ]; then

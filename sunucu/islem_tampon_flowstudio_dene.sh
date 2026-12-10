@@ -27,12 +27,16 @@ try { const st = await api('status', { detailed: false }); const pr = st?.flow?.
 const t0 = Date.now();
 const g = await api('generate', { project: process.env.P, scenes: [JSON.parse(process.env.SAHNE)] });
 console.log('NOT: gönderildi ' + kisa(g));
-let son;
+const ids = (g.jobs || []).map(j => j.id);
+let son, is;
 for (let i = 0; i < 60; i++) {
-  son = await api('wait', { timeout_seconds: 60 });
-  if (son.finished || son.done || (Array.isArray(son.jobs) && son.jobs.every(j => !['queued', 'running'].includes(j.status)))) break;
-  if (i % 3 === 0) console.log(`NOT: bekleniyor (${Math.round((Date.now() - t0) / 1000)} sn) ${kisa(son).slice(0, 160)}`);
+  son = await api('wait', { job_ids: ids, timeout_seconds: 60 });
+  is = (son.jobs || []).filter(j => ids.includes(j.id));
+  if (is.length && is.every(j => !['queued', 'running'].includes(j.status))) break;
+  if (i % 3 === 0) console.log(`NOT: bekleniyor (${Math.round((Date.now() - t0) / 1000)} sn) ${is.map(j => j.status + ' ' + (j.progress || '')).join(' ; ').slice(0, 160)}`);
+  await new Promise(r => setTimeout(r, 5000));
 }
+son = is;
 console.log(`NOT: bitti (${Math.round((Date.now() - t0) / 1000)} sn) ${kisa(son)}`);
 J
 docker cp /tmp/fs_dene.mjs flowstudio-tampon:/tmp/fs_dene.mjs >/dev/null

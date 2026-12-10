@@ -1,0 +1,117 @@
+{
+ "kanal": "NY",
+ "seri": "Bilgi Şıklı Soru",
+ "dil": "tr",
+ "kod": "NY_SQ_16_KAYAK",
+ "baslik_bant": "BU KAYAK MERKEZİ HANGİ İLDE?",
+ "tip": "quiz",
+ "abartma": 11,
+ "tema": "illustre",
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "SABAH KAYAK",
+   "ust": "ÖĞLEDEN SONRA DENİZ",
+   "alt": "HANGİ İLDE? CEVAP SONDA",
+   "alt_kelime": "denize"
+  },
+  {
+   "id": "s02",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "PALANDÖKEN HANGİ İLDE?",
+   "siklar": [
+    "Erzurum",
+    "Erzincan",
+    "Ağrı",
+    "Bayburt"
+   ],
+   "dogru": 0,
+   "bekle": 3,
+   "il": "Erzurum"
+  },
+  {
+   "id": "s03",
+   "sahne": "q_cevap",
+   "il": "Erzurum"
+  },
+  {
+   "id": "s04",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "SARIKAMIŞ HANGİ İLDE?",
+   "siklar": [
+    "Ardahan",
+    "Iğdır",
+    "Kars",
+    "Ağrı"
+   ],
+   "dogru": 2,
+   "bekle": 3,
+   "il": "Kars"
+  },
+  {
+   "id": "s05",
+   "sahne": "q_cevap",
+   "il": "Kars"
+  },
+  {
+   "id": "s06",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "SAKLIKENT HANGİ İLDE?",
+   "siklar": [
+    "Muğla",
+    "Isparta",
+    "Burdur",
+    "Antalya"
+   ],
+   "dogru": 3,
+   "bekle": 3,
+   "il": "Antalya"
+  },
+  {
+   "id": "s07",
+   "sahne": "q_cevap",
+   "il": "Antalya"
+  },
+  {
+   "id": "s08",
+   "sahne": "kapanis",
+   "cta": "HANGİSİNDE KAYMAK İSTERDİN?",
+   "cta_alt": "YORUMA YAZ ↓"
+  }
+ ],
+ "kaynaklar": [
+  "Wikipedia – Palandöken Ski Center: Erzurum ili; 2011 Kış Universiade (27 Ocak – 6 Şubat) yarışmaları https://en.wikipedia.org/wiki/Paland%C3%B6ken_Ski_Center",
+  "Wikipedia – 2011 Winter Universiade: Erzurum, 27 Ocak – 6 Şubat 2011 https://en.wikipedia.org/wiki/2011_Winter_Universiade",
+  "Küre Ansiklopedi – Erzurum Palandöken Kayak Merkezi: Erzurum ili, 2011 Universiade https://kureansiklopedi.com/tr/detay/erzurum-palandoken-kayak-merkezi-b3111",
+  "NTV / İHA (21.12.2025) – Sarıkamış: \"kristal kar\" yapısıyla bilinen merkez, sarıçam ormanlarında kayak https://www.ntv.com.tr/galeri/yerel-haberler/dunyada-sadece-alplere-mahsus-kristal-kar-yapisiyla-da-biliniyor-1704098",
+  "NTV / AA (10.01.2018) – \"Kristal kar üstünde kayağın adresi: Sarıkamış Cıbıltepe\"; Kars'a 54 km, sarıçam ormanları arasında https://www.ntv.com.tr/yasam/galeri-kristal-kar-ustunde-kayagin-adresi-sarikamis-cibiltepe-5SwcNPxKYUqMFzp_XYGowQ",
+  "T.C. Kültür ve Turizm Bakanlığı – Antalya-Saklıkent: \"one of the few places in the world that people can ski in the mornings, then swim in the sea in the afternoon\" https://www.ktb.gov.tr/EN-99228/antalya-saklikent.html",
+  "Cumhuriyet / AA (10.03.2023) – Antalya'da zirvede (Saklıkent) kış sporları yapılırken aynı gün Konyaaltı'nda denize girenler oldu https://www.cumhuriyet.com.tr/yasam/galeri-antalyada-zirvede-kis-sporlari-yapilirken-sahilde-denize-girenler-oldu-2059732",
+  "Not: Palandöken zirve yüksekliği (3.176 / 3.271 m), şehre uzaklığı (4/5/7 km), Saklıkent'in Antalya'ya uzaklığı (45/50 km) çelişkili, kullanılmadı. \"Dünyada yalnız Alpler ve Sarıkamış'ta kristal kar\" iddiası yalnız yetkili beyanı olduğu için söylenmedi. Saklıkent Kanyonu (Muğla) ile karışmaması için soru 'Saklıkent Kayak Merkezi' diye soruldu.",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Sabah kayak, öğleden sonra deniz! Bu kayak merkezi hangi ilde?",
+  "aciklama": "3 kayak merkezi, 3 soru: Üniversiteler Kış Oyunları'na ev sahipliği yapan Palandöken, sarıçam ormanları arasındaki Sarıkamış ve sabah kayak yapıp öğleden sonra denize girebileceğin Saklıkent. Hangileri hangi ilde? Cevaplar videoda.\n\n💬 Sen hangisinde kaymak isterdin? Yorumlara yaz.",
+  "etiketler": [
+   "kayak merkezi",
+   "palandöken",
+   "sarıkamış",
+   "saklıkent",
+   "kış turizmi",
+   "bu yer hangi ilde",
+   "coğrafya",
+   "quiz",
+   "shorts"
+  ],
+  "tiktok_metin": "Sabah kayak, öğleden sonra deniz ⛷️🌊 Bu kayak merkezi hangi ilde? #kayak #türkiye #quiz",
+  "amac": "Bilgi şıklı soru serisi; mevsime uygun konu, tahmin + yorum etkileşimi",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "kanal": "NY",
+ "seri": "İllere Göre Yemekler",
+ "dil": "tr",
+ "kod": "NY_YM_15_TESCIL",
+ "baslik_bant": "BU TESCİLLİ LEZZET HANGİ İLİN?",
+ "tip": "quiz",
+ "abartma": 11,
+ "tema": "illustre",
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "AB YOLUNDA",
+   "ust": "BU EKMEK",
+   "alt": "HANGİ İLİN? CEVAP SONDA",
+   "alt_kelime": "ekmeği"
+  },
+  {
+   "id": "s02",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU ŞİŞ KÖFTE HANGİ İLİN?",
+   "siklar": [
+    "Aydın",
+    "İzmir",
+    "Manisa",
+    "Denizli"
+   ],
+   "dogru": 1,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/tire_kofte.jpg"
+  },
+  {
+   "id": "s03",
+   "sahne": "q_cevap",
+   "il": "İzmir"
+  },
+  {
+   "id": "s04",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU KÖFTE HANGİ İLİN?",
+   "siklar": [
+    "Bilecik",
+    "Kütahya",
+    "Bursa",
+    "Sakarya"
+   ],
+   "dogru": 2,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/pideli_kofte.jpg"
+  },
+  {
+   "id": "s05",
+   "sahne": "q_cevap",
+   "il": "Bursa"
+  },
+  {
+   "id": "s06",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU EKMEK HANGİ İLİN?",
+   "siklar": [
+    "Rize",
+    "Artvin",
+    "Ordu",
+    "Trabzon"
+   ],
+   "dogru": 3,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/vakfikebir_ekmegi.jpg"
+  },
+  {
+   "id": "s07",
+   "sahne": "q_cevap",
+   "il": "Trabzon"
+  },
+  {
+   "id": "s08",
+   "sahne": "kapanis",
+   "cta": "KAÇ DOĞRU YAPTIN?",
+   "cta_alt": "PUANINI YORUMA YAZ ↓"
+  }
+ ],
+ "kaynaklar": [
+  "Küre Ansiklopedi – Tire Şiş Köfte: \"Coğrafi Sınır: İzmir ili Tire ilçesi\"; mahreç işareti, tescil 12.02.2021 (başvuran Tire Ticaret Odası); bakır tavada tereyağında pişirilerek sunulur https://kureansiklopedi.com/tr/detay/tire-sis-kofte-8e848",
+  "Yeni Asır / AA (31.12.2021) – Tire şiş köftesi şubatta Tire Ticaret Odasının girişimleriyle TÜRKPATENT'ten coğrafi işaret tescil belgesi aldı; servis öncesi tereyağında kızartılıyor https://www.yeniasir.com.tr/izmir/2021/12/31/tire-sis-koftesinin-lezzeti-ulkeye-yayiliyor",
+  "Küre Ansiklopedi – Bursa Pideli Köfte: \"Bursa iline özgü coğrafi işaret tescilli bir yemektir\"; mahreç işareti, tescil no 930 (25.10.2021); küp/dikdörtgen kesilmiş pide üzerinde https://kureansiklopedi.com/tr/detay/bursa-pideli-kofte-afcb8",
+  "Milliyet (16.09.2020) – Bursa Ticaret Borsası pideli köfte için coğrafi işaret başvurusu yaptı https://www.milliyet.com.tr/yemek/tarif/bursanin-pideli-koftesine-cografi-isaret-geliyor-6307920",
+  "Küre Ansiklopedi – Vakfıkebir Ekmeği: İl Trabzon; mahreç işareti, tescil no 372 (03.08.2018); taş tabanlı fırınlarda odun ateşinde pişirilir https://kureansiklopedi.com/tr/detay/vakfikebir-ekmegi-7ebe4",
+  "Wikipedia – Vakfıkebir bread: Trabzon; \"wood-fired stone oven\" https://en.wikipedia.org/wiki/Vakf%C4%B1kebir_bread",
+  "DHA (03.02.2026) – Vakfıkebir Belediyesi AB tescili için başvurdu, süreç devam ediyor https://www.dha.com.tr/foto-galeri/ab-tescili-yolundaki-unlu-ekmek-muzeyle-dunya-vitrinine-cikiyor-2810908",
+  "Not: Vakfıkebir ekmeği ağırlığı (0,45–7,5 / 2–7 kg) ve dayanma süresi (5–15 / 7–10 gün), Tire köftesinin pişirildiği ateş (odun / mangal kömürü) kaynaklarda çelişkili, kullanılmadı.",
+  "Fotoğraflar: Wikimedia Commons (serbest lisans, yazarlar lisans.json'da) · Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Bu ekmek Avrupa tescili yolunda! Hangi ilin biliyor musun?",
+  "aciklama": "3 coğrafi işaretli lezzet, 3 soru: tereyağıyla sunulan şiş köfte, pide üstünde gelen köfte ve taş fırında odun ateşinde pişen kocaman bir ekmek. Hangisi hangi ilin? Cevaplar videoda.\n\n💬 Kaç doğru yaptın? Puanını yorumlara yaz.",
+  "etiketler": [
+   "bu yemek hangi ilin",
+   "tire köftesi",
+   "pideli köfte",
+   "vakfıkebir ekmeği",
+   "coğrafi işaret",
+   "yöresel yemekler",
+   "türk mutfağı",
+   "quiz",
+   "shorts"
+  ],
+  "tiktok_metin": "Bu ekmek Avrupa tescili yolunda 🍞 Hangi ilin biliyor musun? #yemek #türkiye #quiz",
+  "amac": "İllere göre yemekler serisi; tahmin + yorum etkileşimi",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

@@ -10,6 +10,7 @@ mk_tl.DISP.update({'bir yıl dört ay':'1 yıl 4 ay','Ehliyeti de bir yıl':'Ehl
 mk_tl.DISP.update({'yirmi dört bin üç yüz lira':'24.300 lira','üç yıl':'3 yıl','yüzde elliyle':'%50 ile','yüzde otuz beş':'%35','yüzde on beş':'%15','kırk dokuz bin elli yedi lira':'49.057 lira','bin beş yüz lira':'1.500 lira','altı bin lira':'6.000 lira','Dört kişi':'4 kişi','dört kişinin':'4 kişinin','üç kişi':'3 kişi'})
 mk_tl.DISP.update({'yirmi bir bin iki yüz lira':'21.200 lira','dört ay':'4 ay','üç virgül sıfır iki promil':'3,02 promil','dört kişi':'4 kişi','yüz elli bir bin lira':'151.000 lira','yüzde altmış':'%60','yüzde kırk':'%40','yirmi beşer bin lira':"25.000'er lira"})
 mk_tl.DISP.update({'yüz iki bin yedi yüz otuz dokuz lira':'102.739 lira','yirmi bin lira':'20.000 lira','beş bin lira':'5.000 lira','yüzde yetmiş beş':'%75','dokuz bin altı yüz liralık':'9.600 liralık','yedi bin iki yüz lirasını':'7.200 lirasını'})
+mk_tl.DISP.update({'Dokuz bin altı yüz liralık':'9.600 liralık','Sekiz bin altı yüz seksen üç lira':'8.683 lira','sekiz bin altı yüz seksen üç lira':'8.683 lira','bin lira manevi':'1.000 lira manevi','beş bin beş yüz altmış altı lira':'5.566 lira'})
 def disp(x):
   for a,b in mk_tl.DISP.items(): x=x.replace(a,b)
   return x

@@ -79,10 +79,13 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 58. Hava yastığı açılmadıysa araç firması tazminat öder — KK_MIT_53 · teslim 08.12 (Yargıtay 17. HD E.2016/1624 K.2019/297, onama: yastık çalışsa da kurtuluş kesin değil, 151.000 TL dava reddedildi) https://lexara.com.tr/karar/3380063
 59. Girişi yasak yola giren tek suçludur — KK_MIT_54 · teslim 08.12 (Danıştay 15. D E.2014/9436 K.2017/1487, onama: işaret koymayan idare %60, sürücü %40; 50.000 TL manevi) https://lexara.com.tr/karar/18748589
 
-## Hazırlandı, ses bekliyor (09.12; ns1 disk dolu)
-60. Geri geri giderken arkana yaya girdiyse kusur yayadadır — KK_MIT_55 (Yargıtay 12. CD E.2021/2566 K.2024/8134, onama: taksi tam kusurlu, 4.500 TL adli para cezası) https://lexara.com.tr/karar/982935
-61. Otobüste tutunmadıysan tazminat alamazsın (kasis) — KK_MIT_56 (Yargıtay 17. HD E.2016/3129 K.2018/10903, onama: 102.739 TL maddi + 20.000/5.000 TL manevi) https://lexara.com.tr/karar/3653452
-62. Yoldaki ölü hayvana çarparsan kimse ödemez — KK_MIT_57 (Danıştay 15. D E.2014/651 K.2017/810, onama: bildirime rağmen önlem almayan idare %75, 7.200 TL) https://lexara.com.tr/karar/18748172
+60. Geri geri giderken arkana yaya girdiyse kusur yayadadır — KK_MIT_55 · teslim 10.12 (Yargıtay 12. CD E.2021/2566 K.2024/8134, onama: taksi tam kusurlu, 4.500 TL adli para cezası) https://lexara.com.tr/karar/982935
+61. Otobüste tutunmadıysan tazminat alamazsın (kasis) — KK_MIT_56 · teslim 10.12 (Yargıtay 17. HD E.2016/3129 K.2018/10903, onama: 102.739 TL maddi + 20.000/5.000 TL manevi) https://lexara.com.tr/karar/3653452
+62. Yoldaki ölü hayvana çarparsan kimse ödemez — KK_MIT_57 · teslim 10.12 (Danıştay 15. D E.2014/651 K.2017/810, onama: bildirime rağmen önlem almayan idare %75, 7.200 TL) https://lexara.com.tr/karar/18748172
+
+63. Şerit değiştirirken arkadan çarpılırsan suç her zaman arkadakidir — KK_MIT_58 · teslim 10.12 (Yargıtay 12. CD E.2019/13553 K.2021/4075, onama: geçişi beklemeden şerit değiştiren kusurlu, minibüs şoförü beraat) https://lexara.com.tr/karar/1450584
+64. Çocuk servisten indikten sonra başına gelenden servis sorumlu olmaz — KK_MIT_59 · teslim 10.12 (Yargıtay 11. HD E.2015/7921 K.2016/2503, onama: hostessiz, evin karşısında indirildi; servis şirketi dahil 8.683 TL maddi + 1.000 TL manevi) https://lexara.com.tr/karar/3293555
+65. Yola dökülmüş akaryakıta kayıp kaza yaptıysan zarar sana kalır — KK_MIT_60 · teslim 10.12 (Danıştay 15. D E.2014/4560 K.2017/1163, onama: ATK idare %100 kusurlu, 5.566 TL rücu) https://lexara.com.tr/karar/18748345
 
 ## Bekleyen (öncelik sırası)
 6. Park halindeki araca çarpıp gitmek önemsizdir — park halindeki araca çarpıp kaçma, tazminat/ceza
@@ -97,7 +100,7 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 38. Kırmızı ışıkta sağa dönmek serbesttir — kırmızıda sağa dönüş, kavşak, kusur (06.12 eklendi)
 41. Trafik ışıkları sararken hızlanmak suç değildir — sarı ışık, kavşak, kusur, ceza (06.12 eklendi)
 43. İşaretsiz hız kesiciye (kasis) hızlı giren tek suçludur — kasis, işaretleme, idare kusuru (07.12 eklendi)
-45. Arkadan gelen hızlıysa şerit değiştiren kusursuzdur — şerit değiştirme, sinyal, kusur paylaşımı (08.12 eklendi)
 46. Kaza yerinde üçgen reflektör koymamak önemsizdir — reflektör, ikinci kaza, kusur (08.12 eklendi)
 47. Kırmızıda yaya geçidinde bekleyen araca arkadan çarpan tek suçludur — yaya geçidi, duran araç, zincirleme kaza (09.12 eklendi)
-48. Okul taşıtından inen çocuğa çarpan sürücü kusursuz sayılır — durakta inen yolcu, okul taşıtı, kusur (09.12 eklendi)
+49. Gece yol kenarında ışıksız duran traktöre çarpan tek suçludur — ışıksız tarım aracı, kusur paylaşımı (10.12 eklendi)
+50. Kavşakta yeşil yanınca bakmadan çıkabilirsin — kavşak içinde kalan araç, yeşil ışık, kusur (10.12 eklendi)

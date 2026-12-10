@@ -1,0 +1,204 @@
+[
+ {
+  "N": 59,
+  "kod": "KK_MIT_58",
+  "havuz": "KK_MIT_58_SERIT_DEGISTIRME",
+  "hookNo": "MİT #58",
+  "src": "Yargıtay",
+  "sahne": "S[24].upd (10.12 yeni sahne buildS25: gündüz yerleşim yerinde refüjlü bölünmüş yol; sağ şeritteki gri otomobil sola dönmek için yan şeride geçer, o şeritte arkadan gelen minibüs sol arkasına çarpar; çarpma siyah ekran; TEMSİLİ)",
+  "pollQ": "MİNİBÜS ŞOFÖRÜNE NE OLDU?",
+  "opts": [
+   [
+    "A",
+    "Kusursuz bulundu, beraat etti"
+   ],
+   [
+    "B",
+    "Kusur paylaşıldı, ceza aldı"
+   ],
+   [
+    "C",
+    "Tam kusurlu, hapis cezası"
+   ]
+  ],
+  "dogru": "Doğru şık: A",
+  "sonuc": "SONUÇ: MİNİBÜS ŞOFÖRÜ BERAAT ETTİ",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Minibüs kendi şeridindeydi"
+   ],
+   [
+    "İkinci ipucu",
+    "Otomobil minibüsün geçmesini beklemedi"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Savcı şoförü kusurlu görüp temyiz etti"
+   ]
+  ],
+  "reasons": [
+   [
+    "gireceği şeritteki",
+    "Şeritteki aracın geçişi beklenmedi"
+   ],
+   [
+    "kusuruyla oldu",
+    "Kusur: şerit değiştiren sürücüde"
+   ],
+   [
+    "taksir görülmedi",
+    "Minibüs şoföründe taksir yok"
+   ]
+  ],
+  "hukumKey": "beraat etti",
+  "ders1": "Arkadan çarpan <b style=\"color:#ffb15c\">her zaman suçlu değil.</b>",
+  "ders2": "⚠️ Şerit değiştirmeden önce<br><b style=\"color:#34c759\">o şeritteki aracı geçir.</b>",
+  "black": "SÜRÜCÜ<br><span style=\"color:#ff453a\">HAFİF YARALANDI</span>",
+  "sc": 24,
+  "upd": "upd",
+  "tiL": 6.2,
+  "impKey": "otomobile çarpıyor",
+  "hookMain": "“ŞERİT<br>DEĞİŞTİRİRKEN<br>ARKADAN ÇARPAN<br><span style=\"color:#ffb15c;font-size:1.25em\">HEP</span><br>SUÇLUDUR”",
+  "camKaza": "{const cz=Math.min(st.car.position.z,st.M.zI+6);P=new THREE.Vector3(-12,13,cz-30);L=new THREE.Vector3(-2,0,cz+3);f=52;}",
+  "camRest": "{const cz=Math.min(st.car.position.z,st.M.zI+6);P=new THREE.Vector3(-12,13,cz-30);L=new THREE.Vector3(-2,0,cz+3);f=52;}",
+  "camKarar": "P=new THREE.Vector3(-12,12,st.M.zI-22);L=new THREE.Vector3(-2,0,st.M.zI+4);f=50;",
+  "tagsK": "tg+=tag3(st.car,1.9,'ŞERİT DEĞİŞTİREN OTOMOBİL','#ffd60a','#111');tg+=tag3(st.mb,3.3,'MİNİBÜS','#ff453a')",
+  "tagsS": "tg+=tag3(st.car,1.9,'GEÇİŞİ BEKLEMEDİ','#ff453a');tg+=tag3(st.mb,3.3,'KENDİ ŞERİDİNDE','#ffd60a','#111')"
+ },
+ {
+  "N": 60,
+  "kod": "KK_MIT_59",
+  "havuz": "KK_MIT_59_OKUL_SERVISI",
+  "hookNo": "MİT #59",
+  "src": "Yargıtay",
+  "sahne": "S[25].upd (10.12 yeni sahne buildS26: gündüz iki yönlü mahalle caddesi; OKUL TAŞITI levhalı minibüs sağ kenarda durur (dörtlüler), çocuk (küçük yüzsüz manken) evin karşısında tek başına iner, servisin arkasından karşıya geçerken karşı yönden gelen otomobil çarpar; çarpma siyah ekran; TEMSİLİ)",
+  "pollQ": "SERVİS TARAFI DA ÖDEDİ Mİ?",
+  "opts": [
+   [
+    "A",
+    "Hayır, yalnız çarpan sürücü"
+   ],
+   [
+    "B",
+    "Evet, servis şirketi de ödedi"
+   ],
+   [
+    "C",
+    "Hayır, kusur veliye kaldı"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: 8.683 TL MADDİ + 1.000 TL MANEVİ TAZMİNAT",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Hostes çocuğa eşlik etmedi"
+   ],
+   [
+    "İkinci ipucu",
+    "Çocuk yolun karşısında indirildi"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Servis ücreti okula ödeniyordu"
+   ]
+  ],
+  "reasons": [
+   [
+    "dikkatsizce indirilmişti",
+    "Çocuk dikkatsizce indirildi"
+   ],
+   [
+    "hostesinin hatasından",
+    "Şirket, şoför ve hostesin hatasından sorumlu"
+   ],
+   [
+    "sekiz bin altı yüz seksen üç lira",
+    "8.683 TL maddi + 1.000 TL manevi"
+   ]
+  ],
+  "hukumKey": "birlikte ödeyecek",
+  "ders1": "Çocuğu güvenle teslim etmek <b style=\"color:#ffb15c\">servisin sorumluluğu.</b>",
+  "ders2": "⚠️ Çocuk evin önünde,<br><b style=\"color:#34c759\">refakatle indirilmeli.</b>",
+  "black": "ÇOCUK<br><span style=\"color:#ff453a\">YARALANDI</span>",
+  "sc": 25,
+  "upd": "upd",
+  "tiL": 6.2,
+  "impKey": "ayağına çarpıyor",
+  "hookMain": "“SERVİSTEN<br>İNEN ÇOCUKTAN<br><span style=\"color:#ffb15c;font-size:1.25em\">SERVİS</span><br>SORUMLU DEĞİL”",
+  "camKaza": "{P=new THREE.Vector3(-6,11,st.M.SZ-30);L=new THREE.Vector3(3,0,st.M.SZ-2);f=55;}",
+  "camRest": "{P=new THREE.Vector3(-6,11,st.M.SZ-30);L=new THREE.Vector3(3,0,st.M.SZ-2);f=55;}",
+  "camKarar": "P=new THREE.Vector3(-7,8,st.M.SZ-20);L=new THREE.Vector3(2,0,st.M.SZ-3);f=52;",
+  "tagsK": "tg+=tag3(st.bus,3.6,'OKUL SERVİSİ','#ffd60a','#111');tg+=tag3(st.ped,1.4,'ÇOCUK','#ff453a');tg+=tag3(st.home,4.5,'ÇOCUĞUN EVİ','#ffffff','#111')",
+  "tagsS": "tg+=tag3(st.bus,3.6,'HOSTES EŞLİK ETMEDİ','#ff453a');tg+=tag3(st.home,4.5,'EV KARŞI TARAFTA','#ffd60a','#111')"
+ },
+ {
+  "N": 61,
+  "kod": "KK_MIT_60",
+  "havuz": "KK_MIT_60_AKARYAKIT",
+  "hookNo": "MİT #60",
+  "src": "Danıştay",
+  "stamp": "'DANIŞTAY<br>ONADI'",
+  "sahne": "S[26].upd (10.12 yeni sahne buildS27: gündüz, bölünmüş yol girişi (refüj burnu + yön levhası); sol şeritte dökülmüş akaryakıt lekesi; beyaz otomobil lekeye girer, kayar, sağ şeritteki kırmızı otomobilin sol arkasına çarpar; çarpma siyah ekran; kazanın biçimi kararda ayrıntılı değil, TEMSİLİ)",
+  "pollQ": "ZARARI KİM ÖDEDİ?",
+  "opts": [
+   [
+    "A",
+    "Tamamını sürücü tarafı"
+   ],
+   [
+    "B",
+    "İdare, tam kusurlu bulundu"
+   ],
+   [
+    "C",
+    "Kimse, kaza sayıldı"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: İDARE %100 KUSURLU · 5.566 TL TAZMİNAT",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Yolun bakımı idarenin işiydi"
+   ],
+   [
+    "İkinci ipucu",
+    "Sigorta şirketi idareye dava açtı"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Kusuru Adli Tıp inceledi"
+   ]
+  ],
+  "reasons": [
+   [
+    "Adli Tıp raporuna",
+    "Adli Tıp raporu esas alındı"
+   ],
+   [
+    "yüzde yüz kusurluydu",
+    "Akaryakıt yüzünden idare %100 kusurlu"
+   ],
+   [
+    "ödenmiş prim",
+    "Sigortaya ödenmiş prim düşüldü"
+   ]
+  ],
+  "hukumKey": "beş bin beş yüz altmış altı lira",
+  "ders1": "Yoldaki akaryakıt <b style=\"color:#ffb15c\">idarenin sorumluluğu.</b>",
+  "ders2": "⚠️ Parlak, kaygan leke görürsen<br><b style=\"color:#34c759\">yavaşla ve bildir.</b>",
+  "black": "ARAÇLAR<br><span style=\"color:#ff453a\">HASAR GÖRDÜ</span>",
+  "sc": 26,
+  "upd": "upd",
+  "tiL": 6.2,
+  "impKey": "başka bir araca",
+  "hookMain": "“DÖKÜLMÜŞ<br>AKARYAKITA<br><span style=\"color:#ffb15c;font-size:1.25em\">KAYDIYSAN</span><br>ZARAR SENDE”",
+  "camKaza": "{const cz=Math.min(st.car.position.z,st.M.zI+6);P=new THREE.Vector3(-12,10,cz-20);L=new THREE.Vector3(-2,0,cz+6);f=50;}",
+  "camRest": "{const cz=Math.min(st.car.position.z,st.M.zI+6);P=new THREE.Vector3(-12,10,cz-20);L=new THREE.Vector3(-2,0,cz+6);f=50;}",
+  "camKarar": "P=new THREE.Vector3(-12,12,st.M.zA-12);L=new THREE.Vector3(-3,0,st.M.zA+12);f=52;",
+  "tagsK": "tg+=tag3(st.car,1.9,'OTOMOBİL','#ffd60a','#111');tg+=tag3(st.fuel,.6,'DÖKÜLMÜŞ AKARYAKIT','#ff453a')",
+  "tagsS": "tg+=tag3(st.fuel,.6,'YOLUN BAKIMI İDAREDE','#ff453a')"
+ }
+]

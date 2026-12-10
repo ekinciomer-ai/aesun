@@ -1,6 +1,6 @@
 {
- "son_mit_no": 57,
- "son_render_no": 58,
+ "son_mit_no": 60,
+ "son_render_no": 61,
  "not": "Yeni bölüm: mit_no=son_mit_no+1 (ekrandaki MİT #), render_no=son_render_no+1 (renderMit<N>, tl/mit<N>_tl.json), TTS kodu KK_MIT_<mit_no 2 hane> | 24.11.2026: MİT #15-17 için render_no 16-18 kullanıldı (iptal edilen eski #15/#16'nın render 16/17 numaraları sahnede hiç kullanılmamıştı); TTS kodları KK_MIT_15/16/17 (tamam/ içindeki eski KK_MIT_15.json üzerine yazıldı).",
  "bolumler": [
   {
@@ -487,9 +487,7 @@
    "sahne": "S[4].upd11 (08.12 yeni: gündüz kavşak; sağdaki yoldan gelen otomobil girişi yasak ama levhasız ana yola ters yönde döner, karşıdan kendi şeridinde gelen otomobille çarpışır; çarpma siyah ekran; kazanın biçimi kararda ayrıntılı değil, TEMSİLİ)",
    "ses": "KK_MIT_54__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 21 parçanın tamamı aynı model/seste, tek push)",
    "teslim": "2026-12-08 (islem_havuz_kk_gunluk_20261208)"
-  }
- ],
- "ertelenen": [
+  },
   {
    "mit_no": 55,
    "render_no": 56,
@@ -497,7 +495,8 @@
    "mit": "Geri geri giderken arkana yaya girdiyse kusur yayadadır",
    "kaynak": "Yargıtay 12. Ceza Dairesi, E. 2021/2566, K. 2024/8134 (T. 26.12.2024) — onama (yerleşim yeri içi tek yönlü sokakta dört yönlü kavşakta geri manevra yapan taksi sürücüsü kavşakta karşıya geçen yayaya çarptı; tam kusurlu, TCK 89/1 taksirle yaralama, 4.500 TL adli para cezası; HAGB/beraat temyizi reddedildi) — https://lexara.com.tr/karar/982935",
    "sahne": "S[21].upd (09.12 yeni sahne buildS22: gündüz şehir içi tek yönlü sokak, dört yönlü kavşak; sarı taksi kavşağa girip durur, geri geri gelir, kavşak girişindeki yaya geçidinde karşıya geçen yayaya sol arkasıyla çarpar; çarpma siyah ekran; TEMSİLİ)",
-   "tts": "KK_MIT_55 (tamam/ içinde metin hazır; mp3 yok)"
+   "ses": "KK_MIT_55_B → KK_MIT_55__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 10.12)",
+   "teslim": "2026-12-10 (islem_havuz_kk_gunluk_20261210); 09.12 hazırlandı, ses 10.12 (ns1 disk dolu idi); günün 3 bölümüne sayılmaz"
   },
   {
    "mit_no": 56,
@@ -506,7 +505,8 @@
    "mit": "Otobüste sıkı tutunmadıysan yaralandığında tazminat alamazsın",
    "kaynak": "Yargıtay 17. Hukuk Dairesi, E. 2016/3129, K. 2018/10903 (T. 19.11.2018) — onama (belediye otobüsünün hızla kasise girmesiyle arka koltuktaki yolcu yerinden fırlayıp yaralandı; bilirkişi kusur dağılımı benimsendi; işleten ve sürücüden müştereken 102.739,88 TL maddi, 20.000 TL + 5.000 TL manevi tazminat) — https://lexara.com.tr/karar/3653452",
    "sahne": "S[22].upd (09.12 yeni sahne buildS23: gündüz şehir caddesi, sarı-siyah kasis + KASİS levhası; belediye otobüsü sağ şeritte kasise hızla girer, ön ve arka dingilde sarsılır; arka dingil kasisteyken siyah ekran; TEMSİLİ)",
-   "tts": "KK_MIT_56 (tamam/ içinde metin hazır; mp3 yok)"
+   "ses": "KK_MIT_56_B → KK_MIT_56__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 10.12)",
+   "teslim": "2026-12-10 (islem_havuz_kk_gunluk_20261210); 09.12 hazırlandı, ses 10.12 (ns1 disk dolu idi); günün 3 bölümüne sayılmaz"
   },
   {
    "mit_no": 57,
@@ -515,11 +515,43 @@
    "mit": "Gece yolda ölü bir hayvana çarptıysan kimse ödemez",
    "kaynak": "Danıştay 15. Daire, E. 2014/651, K. 2017/810 (T. 20.02.2017) — onama (gece aydınlatmasız mahalde köprü üzerindeki hayvan ölüsüne çarpma; ATK: sürücü %25, makul süre önce bildirildiği halde önlem almayan idare %75 kusurlu; 9.600 TL talepten 7.200 TL maddi tazminat) — https://lexara.com.tr/karar/18748172",
    "sahne": "S[23].upd (09.12 yeni sahne buildS24: gece, aydınlatmasız iki yönlü yol ve köprü; sağ şeritte yan yatmış hayvan ölüsü; otomobil farlarıyla gelir, çarpar, sağa savrulup köprü korkuluğuna yanaşır; çarpma siyah ekran; kazanın biçimi kararda ayrıntılı değil, TEMSİLİ)",
-   "tts": "KK_MIT_57 (tamam/ içinde metin hazır; mp3 yok)"
+   "ses": "KK_MIT_57_B → KK_MIT_57__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 10.12)",
+   "teslim": "2026-12-10 (islem_havuz_kk_gunluk_20261210); 09.12 hazırlandı, ses 10.12 (ns1 disk dolu idi); günün 3 bölümüne sayılmaz"
+  },
+  {
+   "kaynak": "Yargıtay 12. Ceza Dairesi, E. 2019/13553, K. 2021/4075 (T. 28.04.2021) — onama (yerleşim yerinde gündüz bölünmüş yolda sağ şeritten sola dönüş için şerit değiştiren otomobile, gireceği şeritte seyreden minibüs çarptı; şerit değiştiren katılan kusurlu, minibüs sürücüsünde taksir yok; beraat hükmü, savcının temyizi reddedilerek onandı) — https://lexara.com.tr/karar/1450584",
+   "kod": "KK_MIT_58_SERIT_DEGISTIRME",
+   "mit": "Şerit değiştirirken arkadan çarpılırsan suç her zaman arkadakidir",
+   "mit_no": 58,
+   "render_no": 59,
+   "sahne": "S[24].upd (10.12 yeni sahne buildS25: gündüz yerleşim yerinde refüjlü bölünmüş yol; sağ şeritteki gri otomobil sola dönmek için yan şeride geçer, o şeritte arkadan gelen minibüs sol arkasına çarpar; çarpma siyah ekran; TEMSİLİ)",
+   "ses": "KK_MIT_58__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli)",
+   "teslim": "2026-12-10 (islem_havuz_kk_gunluk_20261210)"
+  },
+  {
+   "kaynak": "Yargıtay 11. Hukuk Dairesi, E. 2015/7921, K. 2016/2503 (T. 07.03.2016) — onama (okul servisi öğrenciyi hostes refakati olmadan evin karşı tarafında indirdi, karşıya geçen çocuğa araç çarptı; servis şirketi şoför ve hostesin eylemlerinden istihdam eden olarak sorumlu; 8.683 TL maddi + 1.000 TL manevi tazminat müştereken ve müteselsilen) — https://lexara.com.tr/karar/3293555",
+   "kod": "KK_MIT_59_OKUL_SERVISI",
+   "mit": "Çocuk servisten indikten sonra başına gelenden servis sorumlu olmaz",
+   "mit_no": 59,
+   "render_no": 60,
+   "sahne": "S[25].upd (10.12 yeni sahne buildS26: gündüz iki yönlü mahalle caddesi; OKUL TAŞITI levhalı minibüs sağ kenarda durur (dörtlüler), çocuk (küçük yüzsüz manken) evin karşısında tek başına iner, servisin arkasından karşıya geçerken karşı yönden gelen otomobil çarpar; çarpma siyah ekran; TEMSİLİ)",
+   "ses": "KK_MIT_59__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli); V4-V7 KK_MIT_59_B (aynı model/ses, ilk işte sunucu çıktısı 60 satırda kesildi)",
+   "teslim": "2026-12-10 (islem_havuz_kk_gunluk_20261210)"
+  },
+  {
+   "kaynak": "Danıştay 15. Daire, E. 2014/4560, K. 2017/1163 (T. 14.03.2017) — onama (bölünmüş yol girişinde yola dökülmüş akaryakıt nedeniyle kayıp başka araca çarpan sigortalı araç; ATK: idare %100 kusurlu; sigorta şirketinin rücu davasında önceden ödenen 1.684,99 TL prim düşülerek 5.566 TL; kabule ilişkin kısım onandı) — https://lexara.com.tr/karar/18748345",
+   "kod": "KK_MIT_60_AKARYAKIT",
+   "mit": "Yola dökülmüş akaryakıta kayıp kaza yaptıysan zarar sana kalır",
+   "mit_no": 60,
+   "render_no": 61,
+   "sahne": "S[26].upd (10.12 yeni sahne buildS27: gündüz, bölünmüş yol girişi (refüj burnu + yön levhası); sol şeritte dökülmüş akaryakıt lekesi; beyaz otomobil lekeye girer, kayar, sağ şeritteki kırmızı otomobilin sol arkasına çarpar; çarpma siyah ekran; kazanın biçimi kararda ayrıntılı değil, TEMSİLİ)",
+   "ses": "KK_MIT_60__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli); tamamı KK_MIT_60_B (aynı model/ses)",
+   "teslim": "2026-12-10 (islem_havuz_kk_gunluk_20261210)"
   }
  ],
- "ertelenen_not": "09.12.2026: #55-#57 karar, senaryo, 3 yeni sahne (buildS22/S23/S24 → S[21..23].upd; kamera ilk kare testleri gözle kontrol edildi), bolumler_mit55_57.json, gen_gunluk DISP ve kartlar (bekleyen_kart/) hazır; sunucu/islem_havuz_kk_gunluk_20261209.sh yazıldı. ns1 diski dolu: tts_kuyruk docker içinde 'No space left on device' (tts_kuyruk_tani ile doğrulandı; 12:23'ten sonraki tüm ses işleri boş döndü). Disk temizliği bu oturumda izin almadı, yapılmadı. Sıradaki oturum: disk boşaldıysa sunucu/tts_kuyruk/tamam/KK_MIT_55..57.json metinleriyle KK_MIT_55_B..57_B gönder (aynı Gemini/Charon, model kilitli), çıktıları KK_MIT_5N__V*.mp3 adına kopyala; AESUN=... python3 gen_gunluk.py bolumler_mit55_57.json → test kareleri (tam zaman çizelgesiyle) → bitir.sh 56/57/58 → kartları sunucu/havuz/teslim/'e taşı → islem_havuz_kk_gunluk_20261209 teslim+planla. Bu üç bölüm o günün 3 bölümüne sayılmaz.",
- "son_gun": "2026-12-09: teslim yok (ns1 disk dolu, ses üretilemedi). #55-#57 hazırlandı, ertelenen'de.",
+ "ertelenen": [],
+ "ertelenen_not": "10.12.2026: #55-#57 tamamlandı ve teslim edildi.",
+ "son_gun": "2026-12-10: 3 yeni bölüm (#58-#60) + ertelenen #55-#57 teslim edildi.",
  "iptal": [
   {
    "kod": "KK_MIT_15_KACMAK",

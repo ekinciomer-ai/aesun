@@ -15,3 +15,17 @@ dist_site/
 dist_portal/
 _saha/
 docs/tampon/tiktok/adim/*.png
+
+# --- Video/medya git'e girmez: sunucudaki havuzdan akar ---
+# video_aktar.yml videoyu /opt/aesun/video_bekleyen/ altina koyar,
+# yt_kuyruk.yml oradan alir. Depoya sadece <kod>.json is karti girer.
+sunucu/yt_kuyruk/*.mp4
+sunucu/yt_kuyruk/*.jpg
+sunucu/yt_kuyruk/*.png
+sunucu/yt_kuyruk/tamam/*.mp4
+sunucu/yt_kuyruk/tamam/*.jpg
+sunucu/yt_kuyruk/tamam/*.png
+*.mp4
+*.mov
+*.mkv
+*.webm

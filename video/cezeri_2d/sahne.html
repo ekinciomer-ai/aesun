@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Cezeri 2D</title>
+<style>
+@font-face{font-family:Kalam;src:url(fonts/kalam-latin-400-normal.woff2) format('woff2');font-weight:400;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+25BC,U+FEFF,U+FFFD}
+@font-face{font-family:Kalam;src:url(fonts/kalam-latin-ext-400-normal.woff2) format('woff2');font-weight:400;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Kalam;src:url(fonts/kalam-latin-700-normal.woff2) format('woff2');font-weight:700;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+25BC,U+FEFF,U+FFFD}
+@font-face{font-family:Kalam;src:url(fonts/kalam-latin-ext-700-normal.woff2) format('woff2');font-weight:700;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Baloo;src:url(fonts/baloo-2-latin-800-normal.woff2) format('woff2');font-weight:800;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+25BC,U+FEFF,U+FFFD}
+@font-face{font-family:Baloo;src:url(fonts/baloo-2-latin-ext-800-normal.woff2) format('woff2');font-weight:800;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+html,body{margin:0;background:#e9d8b0;overflow:hidden}
+svg{display:block;width:100vw;height:100vh}
+</style></head>
+<body>
+<svg id="s" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice"></svg>
+<script>
+// Beşiktaş 1958 2D Short'u — 2D vektör çizgi film canlandırması (Antik Stüdyo "Cevahir" tarzı: kalın mürekkep çizgi, parşömen renkler).
+// Kayıt sözleşmesi (video/arac/kayit.js): window.kurgu(K), window.kare(t), window.HAZIR
+const SV=document.getElementById('s');let K=null;
+const INK='#3a2c1e',PAPER='#ead9b2',P2='#dcc597',RED='#b8442e',GOLD='#d9a531',SEA='#6fa3ad',SEA2='#5a8d97',HILL='#c8b07a',HILL2='#b59c66',
+TREE='#6f8a4f',TREE2='#5b7440',SKIN='#f0c9a0',SKY='#f2e4c0',NIGHT='#3f4f6b',NIGHT2='#2f3c54';
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=p=>1-Math.pow(1-cl(p),3),pop=p=>{p=cl(p);return 1+Math.sin(p*Math.PI)*0.12*(1-p)};
+const W=5; // mürekkep kalınlığı
+const PS=1.32; // karakter büyütme
+const st=(f,w=W)=>`fill="${f}" stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+const g=(x,y,s,inner,r=0,op=1)=>`<g transform="translate(${x},${y}) rotate(${r}) scale(${s})" opacity="${op}">${inner}</g>`;
+
+// ---------- yapı taşları ----------
+function cloud(x,y,s){return g(x,y,s,`<path d="M-90,20 Q-95,-25 -50,-20 Q-40,-60 5,-45 Q35,-75 65,-35 Q105,-35 95,20 Z" ${st('#fbf3df',4)}/>`)}
+function sun(x,y,r,t){let ray='';for(let i=0;i<12;i++){const a=i*30+t*12;ray+=`<line x1="${Math.cos(a*Math.PI/180)*(r+14)}" y1="${Math.sin(a*Math.PI/180)*(r+14)}" x2="${Math.cos(a*Math.PI/180)*(r+34)}" y2="${Math.sin(a*Math.PI/180)*(r+34)}" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`}
+ return g(x,y,1,ray+`<circle r="${r}" ${st(GOLD)}/>`)}
+function bird(x,y,t){const f=Math.sin(t*9)*10;return `<path d="M${x-18},${y+f*0.3} Q${x-8},${y-10-f} ${x},${y} Q${x+8},${y-10-f} ${x+18},${y+f*0.3}" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`}
+function tree(x,y,s){return g(x,y,s,`<rect x="-9" y="-40" width="18" height="44" ${st('#8a6a44',4)}/><path d="M0,-150 C55,-150 70,-90 50,-60 C70,-30 30,-20 0,-25 C-30,-20 -70,-30 -50,-60 C-70,-90 -55,-150 0,-150Z" ${st(TREE)}/>`)}
+function cypress(x,y,s){return g(x,y,s,`<path d="M0,-190 C25,-120 28,-40 18,0 L-18,0 C-28,-40 -25,-120 0,-190Z" ${st(TREE2)}/>`)}
+function shrub(x,y,s,t,tears){let d='';if(tears)for(let i=0;i<5;i++){const yy=-20+((t*30+i*17)%40);d+=`<ellipse cx="${-40+i*20}" cy="${yy}" rx="6" ry="8" ${st(GOLD,3)}/>`}
+ return g(x,y,s,`<path d="M-15,0 Q-20,-30 -40,-40 M15,0 Q25,-35 45,-45" stroke="#7a5a38" stroke-width="10" fill="none" stroke-linecap="round"/><ellipse cx="0" cy="-70" rx="85" ry="48" ${st(TREE)}/><ellipse cx="-45" cy="-55" rx="40" ry="28" ${st(TREE2,4)}/>`+d)}
+function house(x,y,s,dome){return g(x,y,s,`<rect x="-45" y="-80" width="90" height="80" ${st('#f6efe0')}/><rect x="-14" y="-40" width="28" height="40" ${st('#8fb3bd',4)}/><rect x="-36" y="-66" width="18" height="16" ${st('#8fb3bd',3)}/><rect x="18" y="-66" width="18" height="16" ${st('#8fb3bd',3)}/>`+
+ (dome?`<path d="M-32,-80 A32,32 0 0 1 32,-80Z" ${st('#5c8aa8')}/>`:`<path d="M-55,-78 L0,-118 L55,-78Z" ${st('#c46a4a')}/>`))}
+function hills(y,c1,c2){return `<path d="M0,${y} C160,${y-140} 300,${y-150} 460,${y-40} C600,${y-170} 820,${y-160} 1080,${y-30} L1080,${y+60} L0,${y+60}Z" ${st(c2)}/>`+
+ `<path d="M0,${y+40} C220,${y-60} 420,${y-40} 600,${y+20} C760,${y-50} 920,${y-40} 1080,${y+20} L1080,${y+200} L0,${y+200}Z" ${st(c1)}/>`}
+function waves(y,t,c=SEA){let d=`<rect x="-10" y="${y}" width="1100" height="260" fill="${c}" stroke="${INK}" stroke-width="${W}"/>`;
+ for(let r=0;r<3;r++)for(let i=0;i<7;i++){const x=((i*170+t*40*(r%2?1:-1)+r*60)%1250+1250)%1250-80,yy=y+50+r*70;d+=`<path d="M${x},${yy} q20,-14 40,0 q20,14 40,0" fill="none" stroke="#e9f2f2" stroke-width="4" stroke-linecap="round" opacity=".8"/>`}return d}
+function ground(y){return `<rect x="-10" y="${y}" width="1100" height="${1920-y}" fill="#d8bf8a" stroke="${INK}" stroke-width="${W}"/>`+
+ [[120,60],[400,140],[760,90],[950,180],[250,260]].map(([x,dy])=>`<path d="M${x},${y+dy} l12,-14 l8,10 l10,-16" fill="none" stroke="#9c7f50" stroke-width="4" stroke-linecap="round"/>`).join('')}
+function sparkle(x,y,s,t,ph=0){const k=0.6+0.4*Math.sin(t*8+ph);return g(x,y,s*k,`<path d="M0,-26 L6,-6 L26,0 L6,6 L0,26 L-6,6 L-26,0 L-6,-6Z" fill="#fff6c8" stroke="${GOLD}" stroke-width="3"/>`,t*40+ph*20)}
+function crate(x,y,s,full=true){return g(x,y,s,`<rect x="-60" y="-70" width="120" height="70" ${st('#b8864f')}/><line x1="-60" y1="-35" x2="60" y2="-35" stroke="${INK}" stroke-width="4"/>`+
+ (full?[-36,-12,12,36].map((xx,i)=>`<ellipse cx="${xx}" cy="-76" rx="13" ry="10" ${st('#f5e7b0',3)}/>`).join(''):''))}
+function jar(x,y,s,lid,t){return g(x,y,s,`<ellipse cx="0" cy="0" rx="150" ry="26" ${st('#c99a3a')}/>`+
+ `<path d="M-90,-10 C-120,-80 -100,-150 -60,-170 L60,-170 C100,-150 120,-80 90,-10 Z" ${st('#cfd4d8')}/>`+
+ `<path d="M-60,-120 Q0,-95 60,-120" fill="none" stroke="${INK}" stroke-width="4"/><path d="M-70,-70 Q0,-45 70,-70" fill="none" stroke="#9aa1a6" stroke-width="4"/>`+
+ `<circle cx="-30" cy="-95" r="7" fill="#9aa1a6"/><circle cx="0" cy="-90" r="7" fill="#9aa1a6"/><circle cx="30" cy="-95" r="7" fill="#9aa1a6"/>`+
+ `<g transform="translate(0,${-170-lid*90}) rotate(${-lid*14})"><path d="M-70,0 Q0,-50 70,0Z" ${st('#dfe3e6')}/><circle cy="-34" r="12" ${st('#dfe3e6',4)}/></g>`+
+ (lid>0.3?[-40,-15,10,35].map((xx,i)=>`<ellipse cx="${xx}" cy="${-178-Math.sin(t*3+i)*4}" rx="16" ry="12" fill="#f8edc2" stroke="${INK}" stroke-width="3"/>`).join(''):''))}
+function galley(x,y,s,t){let oars='';for(let i=0;i<7;i++){const a=Math.sin(t*5+i*0.3)*14;oars+=`<line x1="${-150+i*48}" y1="10" x2="${-150+i*48+Math.sin(a*Math.PI/180)*60-20}" y2="80" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`}
+ return g(x,y,s,oars+`<path d="M-230,-10 L220,-10 Q200,45 150,50 L-170,50 Q-215,40 -230,-10Z" ${st('#9b6a3e')}/><line x1="-220" y1="12" x2="210" y2="12" stroke="${INK}" stroke-width="4"/>`+
+ `<line x1="-20" y1="-10" x2="-20" y2="-300" stroke="${INK}" stroke-width="8"/><path d="M-20,-290 Q90,-200 140,-40 L-20,-40Z" ${st('#fbf3df')}/>`+
+ `<path d="M-20,-300 L40,-285 L-20,-270Z" fill="${RED}" stroke="${INK}" stroke-width="4"/><path d="M170,-10 L240,-60" stroke="${INK}" stroke-width="6"/>`)}
+function bed(x,y,s,c){return g(x,y,s,`<rect x="-230" y="-60" width="460" height="90" ${st('#9b6a3e')}/><rect x="-250" y="-200" width="40" height="230" ${st('#9b6a3e')}/>`+
+ `<rect x="-215" y="-110" width="430" height="70" rx="20" ${st(c)}/>`)}
+function windowNight(x,y,s,t){return g(x,y,s,`<rect x="-130" y="-170" width="260" height="300" ${st(NIGHT2)}/><circle cx="50" cy="-90" r="34" fill="#f8efc6" stroke="${INK}" stroke-width="4"/><circle cx="64" cy="-100" r="30" fill="${NIGHT2}"/>`+
+ [[-70,-120],[-30,-40],[-90,40],[40,20],[80,80]].map(([a,b],i)=>`<circle cx="${a}" cy="${b}" r="${3+Math.sin(t*4+i)*1.5}" fill="#f8efc6"/>`).join('')+`<line x1="0" y1="-170" x2="0" y2="130" stroke="${INK}" stroke-width="6"/><line x1="-130" y1="-20" x2="130" y2="-20" stroke="${INK}" stroke-width="6"/>`)}
+
+// ---------- karakter: ayaklar (x,y) ----------
+function person(x,y,s,o){o=Object.assign({robe:'#3f6b4a',robe2:null,skin:SKIN,head:'turban',beard:null,a1:20,a2:-20,mouth:'smile',blink:false,glasses:false,bob:0,hair:null,face:1},o);
+ const sh=-200,hy=-262,eye=o.blink?`<path d="M-17,${hy} q7,4 14,0 M5,${hy} q7,4 14,0" stroke="${INK}" stroke-width="4" fill="none"/>`:`<circle cx="-10" cy="${hy}" r="5.5" fill="${INK}"/><circle cx="12" cy="${hy}" r="5.5" fill="${INK}"/>`;
+ const mouth={smile:`<path d="M-12,${hy+22} q12,10 24,0" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`,o:`<ellipse cx="1" cy="${hy+24}" rx="8" ry="10" fill="#7a2e22" stroke="${INK}" stroke-width="3"/>`,
+  laugh:`<path d="M-15,${hy+18} q16,26 32,0Z" fill="#7a2e22" stroke="${INK}" stroke-width="3"/>`,grin:`<path d="M-16,${hy+18} q16,14 32,0" fill="#fff" stroke="${INK}" stroke-width="3"/>`,chew:`<ellipse cx="1" cy="${hy+24}" rx="10" ry="${3+Math.abs(o.chew||0)*6}" fill="#7a2e22" stroke="${INK}" stroke-width="3"/>`}[o.mouth];
+ const arm=(sx,a,flip)=>`<g transform="translate(${sx},${sh+12}) rotate(${a})"><path d="M0,0 L${flip*8},92" stroke="${o.robe2||o.robe}" stroke-width="26" stroke-linecap="round"/><path d="M0,0 L${flip*8},92" stroke="${INK}" stroke-width="34" stroke-linecap="round" opacity="0"/><circle cx="${flip*8}" cy="100" r="15" ${st(o.skin,4)}/></g>`;
+ let head='';
+ if(o.head==='turban')head=`<ellipse cx="0" cy="${hy-48}" rx="50" ry="34" ${st('#f7f1e3')}/><path d="M-44,${hy-40} q44,-22 88,0" fill="none" stroke="${INK}" stroke-width="3"/><circle cx="0" cy="${hy-84}" r="9" ${st(RED,3)}/>`;
+ let back='';if(o.head==='scarf'){back=`<path d="M-62,${hy+20} C-70,${hy-80} 70,${hy-80} 62,${hy+20} L56,${hy+60} L-56,${hy+60}Z" ${st('#f7f1e3')}/>`;head=`<path d="M-44,${hy-22} Q0,${hy-58} 44,${hy-22} Q0,${hy-36} -44,${hy-22}Z" fill="#f7f1e3" stroke="${INK}" stroke-width="4"/>`}
+ if(o.head==='scarfFront')head='';
+ if(o.head==='tricorne')head=`<path d="M-72,${hy-30} Q0,${hy-110} 72,${hy-30} Q0,${hy-52} -72,${hy-30}Z" ${st('#2c2a35')}/><path d="M-50,${hy-20} q-14,24 -4,46 M50,${hy-20} q14,24 4,46" stroke="#f3efe6" stroke-width="16" fill="none" stroke-linecap="round"/>`;
+ if(o.head==='bork')head=`<path d="M-34,${hy-30} L-26,${hy-150} Q0,${hy-170} 26,${hy-150} L34,${hy-30}Z" ${st('#f7f1e3')}/><rect x="-40" y="${hy-44}" width="80" height="20" ${st(GOLD,4)}/>`;
+ if(o.head==='cap')head=`<path d="M-48,${hy-20} Q0,${hy-90} 48,${hy-20}Z" ${st('#2c2a35')}/><rect x="-46" y="${hy-12}" width="92" height="14" fill="#2c2a35"/>`;
+ const hair=o.hair==='curly'?[-44,-24,0,24,44,-34,34].map((xx,i)=>`<circle cx="${xx}" cy="${hy-36+(i>4?18:0)}" r="${i>4?20:22}" ${st('#5a3a22',4)}/>`).join(''):(o.hair==='wig'?`<path d="M-48,${hy-10} q-14,40 0,60 M48,${hy-10} q14,40 0,60" stroke="#f3efe6" stroke-width="18" fill="none"/>`:'');
+ const beard=o.beard?`<path d="M-38,${hy+10} Q-30,${hy+80} 0,${hy+92} Q30,${hy+80} 38,${hy+10} Q0,${hy+40} -38,${hy+10}Z" ${st(o.beard,4)}/>`:'';
+ const mus=o.mus?`<path d="M-30,${hy+16} q15,-12 30,0 q15,-12 30,0" fill="${INK}" stroke="${INK}" stroke-width="3"/>`:'';
+ const mask=o.mask?`<rect x="-46" y="${hy-12}" width="92" height="22" rx="10" fill="#222"/><circle cx="-10" cy="${hy}" r="4" fill="#fff"/><circle cx="12" cy="${hy}" r="4" fill="#fff"/>`:'';
+ const gl=o.glasses?`<circle cx="-11" cy="${hy}" r="13" fill="none" stroke="${INK}" stroke-width="3.5"/><circle cx="13" cy="${hy}" r="13" fill="none" stroke="${INK}" stroke-width="3.5"/><line x1="2" y1="${hy}" x2="0" y2="${hy}" stroke="${INK}" stroke-width="3"/>`:'';
+ const stripes=o.stripes?[0,1,2,3].map(i=>`<line x1="-48" y1="${-170+i*36}" x2="48" y2="${-170+i*36}" stroke="#f3efe6" stroke-width="10"/>`).join(''):'';
+ const body=`<path d="M-42,${sh} L42,${sh} L62,0 L-62,0Z" ${st(o.robe)}/>`+stripes+(o.sash?`<rect x="-50" y="-120" width="100" height="18" ${st(o.sash,3)}/>`:'')+`<rect x="-34" y="-6" width="26" height="10" rx="5" fill="${INK}"/><rect x="8" y="-6" width="26" height="10" rx="5" fill="${INK}"/>`;
+ return g(x,y+o.bob,s*PS,arm(-38,o.a1,-1)+body+arm(38,o.a2,1)+back+hair+`<circle cx="0" cy="${hy}" r="${46*o.face}" ${st(o.skin)}/>`+beard+mus+eye+gl+mask+mouth+head)}
+
+// ---------- başlık, sayaç, altyazı ----------
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const trU=s=>s.replace(/i/g,'İ').replace(/ı/g,'I').toUpperCase();
+function baslik(s,ts,op){const a=ease(ts/0.4)*op;let o='';let y=210;
+ if(s.etiket){const w=s.etiket.length*21+50;o+=`<g opacity="${a}"><rect x="${540-w/2}" y="${y-48}" width="${w}" height="56" rx="14" fill="${INK}"/><text x="540" y="${y-10}" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="34" fill="${GOLD}">${esc(s.etiket)}</text></g>`;y+=78}
+ const t1=trU(s.b1),t2=trU(s.b2),f1=Math.min(96,1750/Math.max(10,t1.length)),f2=Math.min(84,1650/Math.max(10,t2.length));
+ const b1=ease((ts-0.1)/0.4)*op,b2=ease((ts-0.25)/0.4)*op;
+ o+=`<text x="540" y="${y+(1-b1)*24}" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="${f1}" fill="${INK}" opacity="${b1}" stroke="${PAPER}" stroke-width="10" paint-order="stroke">${esc(t1)}</text>`;
+ o+=`<text x="540" y="${y+f2+6+(1-b2)*24}" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="${f2}" fill="${RED}" opacity="${b2}" stroke="${PAPER}" stroke-width="10" paint-order="stroke">${esc(t2)}</text>`;
+ return o}
+function sayac(x,y,label,val,col){return `<text x="${x}" y="${y}" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="40" fill="${col}">${esc(label)}</text><text x="${x}" y="${y+92}" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="104" fill="${col}">${val}</text>`}
+let GRUP=[];
+function grupla(){GRUP=[];let tam=[];const KW=K.kelimeler;
+ const bos=j=>{if(!tam.length)return;const t0=KW[tam[0]].b,t1=j+1<KW.length?KW[j+1].b:KW[j].s+0.8;GRUP.push({t0,t1,w:tam.map(i=>KW[i].k)});tam=[]};
+ KW.forEach((w,i)=>{tam.push(i);if(tam.length===3||/[.!?…:;]$/.test(w.k))bos(i)});bos(KW.length-1)}
+const nrm=w=>w.toLowerCase().replace(/İ/g,'i').replace(/[^\wçğıöşüâ]/g,'');
+function sari(w){const n=nrm(w);return K.anahtar.some(a=>n.startsWith(nrm(a)))}
+function altyazi(t){const G=GRUP.find(x=>t>=x.t0&&t<x.t1);if(!G)return'';const u=ease((t-G.t0)/0.15);
+ const parts=G.w.map(w=>`<tspan fill="${sari(w)?RED:INK}">${esc(w)}</tspan>`).join(' ');const fs=Math.min(78,1700/Math.max(12,G.w.join(' ').length));
+ return `<g opacity="${u}" transform="translate(540,1560) scale(${0.92+0.08*u})"><rect x="-500" y="-78" width="1000" height="112" rx="26" fill="#f7eed6" stroke="${INK}" stroke-width="4" opacity=".93"/><text x="0" y="0" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="${fs}">${parts}</text></g>`}
+
+// ---------- Çiftbozan: ek yapı taşları ----------
+function sheep(x,y,s,t,ph=0){const b=Math.abs(Math.sin(t*6+ph))*-6;return g(x,y+b,s,`<line x1="-26" y1="0" x2="-26" y2="34" stroke="${INK}" stroke-width="7"/><line x1="22" y1="0" x2="22" y2="34" stroke="${INK}" stroke-width="7"/>`+
+ `<path d="M-50,0 q-12,-30 10,-42 q8,-26 34,-18 q18,-20 40,-2 q28,-6 30,22 q18,22 -10,40 q-50,14 -104,0Z" ${st('#fbf6ea',4)}/><ellipse cx="58" cy="-14" rx="18" ry="22" fill="${INK}"/><circle cx="64" cy="-20" r="3.5" fill="#fff"/>`)}
+function ox(x,y,s,t){const st2=Math.sin(t*5)*6;return g(x,y,s,`<line x1="-60" y1="10" x2="${-60+st2}" y2="70" stroke="${INK}" stroke-width="12"/><line x1="40" y1="10" x2="${40-st2}" y2="70" stroke="${INK}" stroke-width="12"/>`+
+ `<rect x="-90" y="-60" width="170" height="80" rx="36" ${st('#a0724a')}/><ellipse cx="100" cy="-40" rx="34" ry="30" ${st('#a0724a')}/><path d="M86,-66 q-10,-26 -26,-28 M116,-66 q10,-26 26,-28" stroke="#f3ead2" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="112" cy="-44" r="4" fill="${INK}"/>`)}
+function plough(x,y,s){return g(x,y,s,`<path d="M0,0 L120,-70" stroke="#7a5a38" stroke-width="12" stroke-linecap="round"/><path d="M-10,0 L40,24 L60,6Z" ${st('#9aa1a6',4)}/><path d="M100,-60 L130,-110" stroke="#7a5a38" stroke-width="10" stroke-linecap="round"/>`)}
+function coin(x,y,s,lbl){return g(x,y,s,`<circle r="36" ${st(GOLD,4)}/><circle r="26" fill="none" stroke="#b07f1c" stroke-width="3"/>`+(lbl?`<text y="12" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="30" fill="${INK}">${lbl}</text>`:''))}
+function scroll(x,y,s,txt,r=0){return g(x,y,s,`<rect x="-150" y="-110" width="300" height="220" ${st('#f6ecd0')}/><rect x="-170" y="-124" width="340" height="30" rx="15" ${st('#c99a3a',4)}/><rect x="-170" y="94" width="340" height="30" rx="15" ${st('#c99a3a',4)}/>`+
+ `<text y="-30" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="40" fill="${INK}">${txt}</text><line x1="-110" y1="10" x2="110" y2="10" stroke="${INK}" stroke-width="3"/><line x1="-110" y1="40" x2="80" y2="40" stroke="${INK}" stroke-width="3"/><circle cx="90" cy="70" r="20" fill="${RED}" stroke="${INK}" stroke-width="3"/>`,r)}
+function stamp(x,y,s,txt){return g(x,y,s,`<rect x="-150" y="-55" width="300" height="110" rx="12" fill="none" stroke="${RED}" stroke-width="10"/><text y="22" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="70" fill="${RED}">${txt}</text>`,-12,0.9)}
+function bundle(x,y,s){return g(x,y,s,`<line x1="-60" y1="40" x2="60" y2="-60" stroke="#7a5a38" stroke-width="8"/><circle cx="60" cy="-70" r="34" ${st('#c46a4a',4)}/><path d="M48,-98 l12,-12 l12,12" fill="none" stroke="${INK}" stroke-width="4"/>`)}
+function suitcase(x,y,s){return g(x,y,s,`<rect x="-50" y="-70" width="100" height="70" rx="10" ${st('#d9a531',4)}/><path d="M-18,-70 v-16 h36 v16" fill="none" stroke="${INK}" stroke-width="5"/>`)}
+function horse(x,y,s,t){const l=Math.sin(t*14)*22;return g(x,y,s,`<line x1="-70" y1="0" x2="${-70+l}" y2="80" stroke="${INK}" stroke-width="12"/><line x1="-40" y1="0" x2="${-40-l}" y2="80" stroke="${INK}" stroke-width="12"/><line x1="50" y1="0" x2="${50-l}" y2="80" stroke="${INK}" stroke-width="12"/><line x1="80" y1="0" x2="${80+l}" y2="80" stroke="${INK}" stroke-width="12"/>`+
+ `<rect x="-100" y="-60" width="200" height="80" rx="38" ${st('#6b4a2e')}/><path d="M80,-40 L130,-120 L170,-110 L150,-60Z" ${st('#6b4a2e')}/><path d="M-100,-40 q-40,10 -50,50" stroke="${INK}" stroke-width="12" fill="none"/><circle cx="148" cy="-104" r="4" fill="#fff"/><rect x="-40" y="-74" width="70" height="22" rx="8" ${st(RED,3)}/>`)}
+function road(t){return `<path d="M440,1420 L520,900 L560,900 L760,1420Z" fill="#d8bf8a" stroke="${INK}" stroke-width="${W}"/>`}
+function field(y,t){let o=`<rect x="-10" y="${y}" width="1100" height="${1420-y}" fill="#b89a5e" stroke="${INK}" stroke-width="${W}"/>`;for(let i=0;i<8;i++)o+=`<path d="M-10,${y+30+i*44} Q540,${y+10+i*44} 1090,${y+30+i*44}" fill="none" stroke="#8f7442" stroke-width="5"/>`;return o}
+function village(){return house(170,1000,0.75)+house(300,980,0.8,true)+house(860,1000,0.75)+house(960,990,0.7)+cypress(420,1010,0.6)+tree(740,1010,0.7)}
+const sky=()=>`<rect x="-10" y="420" width="1100" height="1000" fill="${SKY}" stroke="${INK}" stroke-width="${W}"/>`;
+const VILLAGER={robe:'#8a6a44',robe2:'#7a5a38',head:'turban',mus:true};
+
+// ---------- Tekaüt: ek yapı taşları ----------
+function cane(x,y,s){return g(x,y,s,`<path d="M0,0 L0,-150 Q0,-180 30,-180 Q55,-180 55,-155" fill="none" stroke="#7a5a38" stroke-width="12" stroke-linecap="round"/>`)}
+function elder(x,y,s,o){return person(x,y,s,Object.assign({robe:'#6c7a8a',robe2:'#5a6878',head:'turban',beard:'#e8e4da',a1:20,a2:-40,mouth:'smile'},o))+cane(x+70*s,y,s*1.2)}
+function yeniceri(x,y,s,t,ph=0,o={}){return person(x,y,s,Object.assign({robe:'#2f5f86',robe2:'#264f70',head:'bork',mus:true,a1:20*Math.sin(t*6+ph),a2:-20*Math.sin(t*6+ph),mouth:'smile',sash:RED},o))}
+function chest(x,y,s,open,coins,t){let o=`<rect x="-130" y="-110" width="260" height="110" ${st('#9b6a3e')}/><rect x="-130" y="-60" width="260" height="14" fill="${GOLD}" stroke="${INK}" stroke-width="3"/><rect x="-20" y="-80" width="40" height="40" ${st(GOLD,3)}/>`;
+ if(coins)for(let i=0;i<coins;i++)o+=`<ellipse cx="${-90+(i%7)*30}" cy="${-118-Math.floor(i/7)*14}" rx="16" ry="10" ${st(GOLD,3)}/>`;
+ o+=`<g transform="translate(-130,-110) rotate(${-open*70})"><path d="M0,0 Q130,-70 260,0Z" ${st('#a87a4a')}/></g>`;return g(x,y,s,o)}
+function calendar(x,y,s,txt){return g(x,y,s,`<rect x="-110" y="-120" width="220" height="220" rx="14" ${st('#fbf3df')}/><rect x="-110" y="-120" width="220" height="60" rx="14" ${st(RED)}/><circle cx="-60" cy="-120" r="10" ${st('#ccc',3)}/><circle cx="60" cy="-120" r="10" ${st('#ccc',3)}/><text y="50" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="74" fill="${INK}">${txt}</text>`)}
+function desk(x,y,s){return g(x,y,s,`<rect x="-200" y="-90" width="400" height="30" ${st('#9b6a3e')}/><rect x="-180" y="-60" width="30" height="60" ${st('#7a5a38',4)}/><rect x="150" y="-60" width="30" height="60" ${st('#7a5a38',4)}/><rect x="-80" y="-130" width="120" height="40" ${st('#fbf3df',3)}/><path d="M80,-90 L110,-170" stroke="${INK}" stroke-width="5"/>`)}
+function fez(x,y,s,o){return person(x,y,s,Object.assign({robe:'#2c2a35',robe2:'#2c2a35',head:'none',mus:true},o))+g(x,y,s*PS,`<path d="M-34,-300 L-28,-350 L28,-350 L34,-300Z" ${st('#b8442e',4)}/><path d="M20,-350 q20,10 18,40" stroke="${INK}" stroke-width="4" fill="none"/>`)}
+function cobweb(x,y,s){return g(x,y,s,[0,30,60,90].map(a=>`<line x1="0" y1="0" x2="${Math.cos(a*Math.PI/180)*120}" y2="${Math.sin(a*Math.PI/180)*120}" stroke="#7a6a5a" stroke-width="2.5"/>`).join('')+[40,80,115].map(r=>`<path d="M${r},0 Q${r*0.8},${r*0.3} ${r*0.86},${r*0.5} Q${r*0.55},${r*0.65} ${r*0.5},${r*0.86} Q${r*0.3},${r*0.8} 0,${r}" fill="none" stroke="#7a6a5a" stroke-width="2.5"/>`).join(''))}
+const room=c=>`<rect x="-10" y="420" width="1100" height="1000" fill="${c||'#e3cfa2'}" stroke="${INK}" stroke-width="${W}"/><rect x="-10" y="1220" width="1100" height="200" fill="#8a5a3a" stroke="${INK}" stroke-width="${W}"/>`;
+const qmark=(x,y,s,t)=>g(x,y+Math.sin(t*3)*12,s,`<text text-anchor="middle" font-family="Baloo" font-weight="800" font-size="220" fill="${GOLD}" stroke="${INK}" stroke-width="8" paint-order="stroke">?</text>`,Math.sin(t*4)*6);
+// ---------- Kadın futbolu: ek yapı taşları ----------
+function top2(x,y,s,r=0){return g(x,y,s,`<circle r="40" fill="#fff" stroke="${INK}" stroke-width="5"/><path d="M0,-14 L13,-4 L8,12 L-8,12 L-13,-4Z" fill="${INK}"/>`+[0,72,144,216,288].map(a=>`<line x1="${Math.sin(a*Math.PI/180)*16}" y1="${-Math.cos(a*Math.PI/180)*16}" x2="${Math.sin(a*Math.PI/180)*38}" y2="${-Math.cos(a*Math.PI/180)*38}" stroke="${INK}" stroke-width="3"/>`).join(''),r)}
+function oyuncu(x,y,s,o){o=Object.assign({forma:RED,forma2:'#fff',sac:'#5a3a22',mouth:'grin',a1:30,a2:-30,no:''},o);const k=PS*s;
+ const kuyruk=g(x,y+(o.bob||0),k,`<path d="M30,-300 Q90,-290 80,-220 Q66,-250 36,-262Z" ${st(o.sac,4)}/>`);
+ const sac=g(x,y+(o.bob||0),k,`<path d="M-46,-268 Q-40,-320 0,-318 Q40,-320 46,-268 Q20,-290 -46,-268Z" ${st(o.sac,4)}/>`);
+ return kuyruk+person(x,y,s,{robe:o.forma,robe2:o.forma,head:'none',mouth:o.mouth,a1:o.a1,a2:o.a2,bob:o.bob||0,skin:o.skin||SKIN,blink:o.blink})+sac+
+  (o.no?g(x,y+(o.bob||0),k,`<text x="0" y="-110" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="56" fill="${o.forma2}">${o.no}</text>`):'')}
+function saha(y){let o=`<rect x="-10" y="${y}" width="1100" height="${1420-y}" fill="#79a85a" stroke="${INK}" stroke-width="${W}"/>`;for(let i=0;i<5;i++)o+=`<rect x="${i*220}" y="${y}" width="110" height="${1420-y}" fill="#6f9c52"/>`;
+ return o+`<ellipse cx="540" cy="${y+170}" rx="200" ry="60" fill="none" stroke="#f3efe6" stroke-width="6"/><line x1="-10" y1="${y+170}" x2="1090" y2="${y+170}" stroke="#f3efe6" stroke-width="6"/>`}
+function kale(x,y,s){return g(x,y,s,`<rect x="-150" y="-140" width="300" height="140" fill="none" stroke="#f3efe6" stroke-width="12"/>`+[1,2,3,4,5].map(i=>`<line x1="${-150+i*50}" y1="-140" x2="${-150+i*50}" y2="0" stroke="#f3efe6" stroke-width="2" opacity=".6"/>`).join('')+[1,2].map(i=>`<line x1="-150" y1="${-140+i*46}" x2="150" y2="${-140+i*46}" stroke="#f3efe6" stroke-width="2" opacity=".6"/>`).join(''))}
+function palmiye(x,y,s,t){const w=Math.sin(t*1.5)*4;return g(x,y,s,`<path d="M-8,0 Q-14,-120 6,-240 L18,-240 Q4,-120 10,0Z" ${st('#9b6a3e',4)}/>`+[-60,-20,20,60,100].map((a,i)=>g(12,-240,1,`<path d="M0,0 Q60,-30 130,10 Q60,-10 0,0Z" ${st(TREE,4)}/>`,a+w+180*(i%2))).join(''))}
+function saatKule(x,y,s){return g(x,y,s,`<rect x="-50" y="-320" width="100" height="320" ${st('#f6efe0')}/><circle cy="-250" r="34" ${st('#fbf3df',4)}/><line x1="0" y1="-250" x2="0" y2="-272" stroke="${INK}" stroke-width="4"/><line x1="0" y1="-250" x2="16" y2="-250" stroke="${INK}" stroke-width="4"/><path d="M-60,-320 L0,-380 L60,-320Z" ${st('#c46a4a')}/><rect x="-18" y="-60" width="36" height="60" ${st('#8fb3bd',3)}/>`)}
+function kupaD(x,y,s){return g(x,y,s,`<rect x="-50" y="-30" width="100" height="30" ${st('#9b6a3e',4)}/><rect x="-14" y="-80" width="28" height="50" ${st(GOLD,4)}/><path d="M-90,-230 L90,-230 L70,-140 L0,-80 L-70,-140Z" ${st(GOLD)}/><path d="M-90,-210 Q-150,-200 -110,-140 M90,-210 Q150,-200 110,-140" fill="none" stroke="${INK}" stroke-width="8"/>`)}
+// ---------- Seçim 1934: ek yapı taşları (özgün çizim) ----------
+function kadin(x,y,s,o){o=Object.assign({robe:'#3d6d9a',sac:'#5a3a22',hat:true,a1:20,a2:-20,mouth:'smile'},o);const k=PS*s,b=o.bob||0;
+ return g(x,y+b,k,`<path d="M-50,-262 Q-56,-215 -38,-205 L38,-205 Q56,-215 50,-262Z" ${st(o.sac,4)}/>`)+person(x,y,s,{robe:o.robe,robe2:o.robe,head:'none',mouth:o.mouth,a1:o.a1,a2:o.a2,bob:b,blink:o.blink})+
+  g(x,y+b,k,(o.hat?`<path d="M-54,-286 Q-50,-345 0,-345 Q50,-345 54,-286Z" ${st(o.hatc||'#8a4a5a')}/><path d="M-66,-284 L66,-284" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`:`<path d="M-48,-280 Q-40,-322 0,-320 Q40,-322 48,-280 Q20,-296 -48,-280Z" ${st(o.sac,4)}/>`))}
+function sandikK(x,y,s,k){return g(x,y,s,`<rect x="-120" y="-150" width="240" height="150" ${st('#c99a60')}/><rect x="-60" y="-158" width="120" height="16" rx="6" fill="${INK}"/>`+
+ `<g transform="translate(0,${-240+k*90})" opacity="${k<1?1:0}"><rect x="-50" y="-30" width="100" height="60" ${st('#fbf3df',4)}/><path d="M-50,-30 L0,6 L50,-30" fill="none" stroke="${INK}" stroke-width="3"/></g><text y="-60" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="40" fill="${INK}">OY</text>`)}
+function merdiven(n,k){let o='';for(let i=0;i<n;i++){const x=140+i*260,y=1300-i*150;o+=`<rect x="${x}" y="${y}" width="270" height="${1430-y}" ${st(['#d8bf8a','#cfb27a','#c4a56c'][i%3])}/>`}return o}
+function meclis(x,y,s,kapi){return g(x,y,s,`<rect x="-330" y="-300" width="660" height="300" ${st('#f1e6cc')}/><path d="M-360,-300 L0,-400 L360,-300Z" ${st('#e2d3ae')}/>`+[-260,-170,170,260].map(xx=>`<rect x="${xx-22}" y="-290" width="44" height="290" ${st('#fbf6ea',4)}/>`).join('')+
+ `<rect x="-90" y="-210" width="180" height="210" fill="#6b4a2e" stroke="${INK}" stroke-width="5"/><g transform="translate(-90,-210) scale(${1-kapi*0.85},1)"><rect width="90" height="210" ${st('#9b6a3e',4)}/></g><g transform="translate(90,-210) scale(${-(1-kapi*0.85)},1)"><rect width="90" height="210" ${st('#9b6a3e',4)}/></g>`+
+ (kapi>0.2?`<rect x="-80" y="-200" width="160" height="200" fill="#f8e07a" opacity="${kapi*0.6}"/>`:'')+`<rect x="-360" y="0" width="720" height="26" ${st('#cfc2a0',4)}/>`)}
+function sira(x,y,s){return g(x,y,s,`<rect x="-200" y="-40" width="400" height="40" ${st('#9b6a3e')}/><rect x="-200" y="0" width="400" height="60" ${st('#7a5a38',4)}/>`)}
+function dagS(x,y,s){return g(x,y,s,`<path d="M-200,0 L-100,-200 L-40,-110 L40,-260 L200,0Z" ${st('#b9c4c9')}/><path d="M40,-260 L72,-196 L10,-200Z M-100,-200 L-78,-158 L-120,-160Z" fill="#fff" stroke="${INK}" stroke-width="3"/>`)}
+const KR=['#3d6d9a','#8a4a5a','#6f8a4f','#b8442e','#5a4636','#c99a3a'];
+// ---------- Saraçoğlu 1944: ek yapı taşları (özgün çizim; kurum logosu yok) ----------
+function blok(x,y,s,c,kat=3,sd=0){let o=`<rect x="-150" y="${-kat*90-20}" width="300" height="${kat*90+20}" ${st(c)}/><path d="M-170,${-kat*90-20} L0,${-kat*90-90} L170,${-kat*90-20}Z" ${st('#c46a4a')}/>`;
+ for(let k=0;k<kat;k++)for(let j=0;j<3;j++)o+=`<rect x="${-110+j*80}" y="${-kat*90+k*90}" width="56" height="56" ${st('#8fb3bd',3)}/>`;return g(x,y,s,o+`<rect x="-26" y="-70" width="52" height="70" ${st('#9b6a3e',4)}/>`)}
+function apartman(x,y,s,c,kat=8){let o=`<rect x="-130" y="${-kat*70}" width="260" height="${kat*70}" ${st(c)}/>`;for(let k=0;k<kat;k++)for(let j=0;j<3;j++)o+=`<rect x="${-100+j*70}" y="${-kat*70+16+k*70}" width="44" height="40" ${st('#bfe1ee',3)}/>`;return g(x,y,s,o)}
+function anahtar(x,y,s,r=0){return g(x,y,s,`<circle r="40" fill="none" stroke="${INK}" stroke-width="14"/><circle r="40" fill="none" stroke="${GOLD}" stroke-width="8"/><path d="M40,0 L170,0 M130,0 L130,36 M160,0 L160,28" stroke="${INK}" stroke-width="16" stroke-linecap="round"/><path d="M40,0 L170,0 M130,0 L130,36 M160,0 L160,28" stroke="${GOLD}" stroke-width="8" stroke-linecap="round"/>`,r)}
+function kuraTambur(x,y,s,t){let o=`<rect x="-20" y="0" width="40" height="160" ${st('#9b6a3e',4)}/><rect x="-140" y="150" width="280" height="30" ${st('#9b6a3e',4)}/>`;
+ o+=`<g transform="rotate(${t*90})"><circle r="150" fill="#dfeff4" fill-opacity=".7" stroke="${INK}" stroke-width="${W}"/>`+[0,1,2,3,4,5,6].map(i=>`<circle cx="${Math.cos(i)*80}" cy="${Math.sin(i*1.7)*80}" r="22" ${st(KR[i%6],3)}/>`).join('')+`</g>`;return g(x,y,s,o)}
+function zarf(x,y,s,kesik){return g(x,y,s,`<rect x="-170" y="-110" width="340" height="220" ${st('#f6ecd0')}/><path d="M-170,-110 L0,20 L170,-110" fill="none" stroke="${INK}" stroke-width="4"/><text y="80" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="40" fill="${INK}">MAAŞ</text>`+
+ (kesik?`<g transform="translate(220,-90)"><rect x="-90" y="-34" width="180" height="68" rx="12" ${st('#fbf3df',4)}/><text y="14" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="40" fill="${RED}">− KİRA</text></g>`:''))}
+function cizimMasa(x,y,s,t){return g(x,y,s,`<path d="M-220,0 L-180,-260 L220,-260 L260,0Z" ${st('#e9e4d4')}/><path d="M-200,40 L-180,0 M240,40 L220,0" stroke="${INK}" stroke-width="10"/>`+
+ [0,1,2].map(i=>`<rect x="${-150+i*110}" y="-200" width="80" height="${60+i*20}" fill="none" stroke="#3d6d9a" stroke-width="4"/>`).join('')+`<line x1="-160" y1="-60" x2="180" y2="-60" stroke="#3d6d9a" stroke-width="3"/><line x1="${-100+Math.sin(t*2)*60}" y1="-240" x2="${-60+Math.sin(t*2)*60}" y2="-30" stroke="${RED}" stroke-width="6"/>`)}
+function gazeteK(x,y,s,baslik,r=0){return g(x,y,s,`<rect x="-220" y="-280" width="440" height="560" ${st('#f8f4ea')}/><text y="-210" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="52" fill="${INK}">${baslik}</text><line x1="-190" y1="-185" x2="190" y2="-185" stroke="${INK}" stroke-width="5"/>`+
+ [0,1,2,3,4,5].map(i=>`<line x1="-190" y1="${130+i*22}" x2="${i%2?120:190}" y2="${130+i*22}" stroke="#9a8f7a" stroke-width="6"/>`).join(''),r)}
+function memur(x,y,s,o){return person(x,y,s,Object.assign({robe:'#4a4f5a',robe2:'#3d424c',head:'cap',mus:true},o))}
+function kurdele2(k){return `<path d="M-10,1180 Q540,${1160+k*40} 1090,1180" fill="none" stroke="${RED}" stroke-width="16"/>`}
+// ---------- Memleket Sandığı 1863: ek yapı taşları (özgün çizim; banka logosu yok) ----------
+function sandikM(x,y,s,acik,t){let o=`<rect x="-170" y="-150" width="340" height="150" ${st('#9b6a3e')}/><rect x="-170" y="-96" width="340" height="16" fill="${GOLD}" stroke="${INK}" stroke-width="3"/><rect x="-24" y="-120" width="48" height="48" ${st(GOLD,3)}/><circle cy="-96" r="7" fill="${INK}"/>`;
+ if(acik>0.3)for(let i=0;i<7;i++)o+=`<ellipse cx="${-110+i*36}" cy="${-160-Math.abs(Math.sin(t*3+i))*6}" rx="18" ry="11" ${st(GOLD,3)}/>`;
+ o+=`<g transform="translate(-170,-150) rotate(${-acik*65})"><path d="M0,0 Q170,-80 340,0Z" ${st('#a87a4a')}/></g>`;return g(x,y,s,o)}
+function bugday(x,y,s,t,ph=0){const a=Math.sin(t*2+ph)*5;return g(x,y,s,`<path d="M0,0 Q${a},-80 ${a*2},-160" fill="none" stroke="#b08a3c" stroke-width="6"/>`+[0,1,2,3].map(i=>`<ellipse cx="${a*2+(i%2?10:-10)}" cy="${-150+i*22}" rx="9" ry="16" fill="${GOLD}" stroke="${INK}" stroke-width="3" transform="rotate(${i%2?25:-25},${a*2+(i%2?10:-10)},${-150+i*22})"/>`).join(''))}
+function tarlaB(y,t){let o=field(y,t);for(let i=0;i<12;i++)o+=bugday(70+i*85,y+120+(i%2)*40,0.7,t,i);return o}
+function tefeci(x,y,s,t){return person(x,y,s,{robe:'#3a3a44',robe2:'#2f2f38',head:'tricorne',mus:true,mouth:'grin',a2:-100+Math.sin(t*4)*10})+g(x+70*s*PS,y-160*s*PS,s*PS,`<circle r="34" ${st(GOLD,4)}/><text y="12" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="34" fill="${INK}">%</text>`)}
+function harita(k){return `<path d="M200,980 C260,860 420,820 520,860 C620,820 800,850 860,960 C900,1060 820,1160 700,1180 C560,1220 380,1200 280,1140 C200,1090 180,1040 200,980Z" ${st('#e8d7a8')}/>`+
+ `<path d="M210,1010 C380,1000 520,1040 700,1010 C780,1000 840,1020 870,1030" fill="none" stroke="${SEA}" stroke-width="10"/><text x="540" y="1110" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="34" fill="${SEA2}">Tuna</text>`+
+ `<circle cx="430" cy="930" r="${16+Math.sin(k*6)*3}" ${st(RED,4)}/><text x="430" y="895" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="44" fill="${INK}">PİROT</text>`}
+function banka(x,y,s){return g(x,y,s,`<rect x="-300" y="-320" width="600" height="320" ${st('#f1e6cc')}/><path d="M-330,-320 L0,-410 L330,-320Z" ${st('#e2d3ae')}/>`+[-230,-120,120,230].map(xx=>`<rect x="${xx-22}" y="-300" width="44" height="300" ${st('#fbf6ea',4)}/>`).join('')+
+ `<rect x="-70" y="-200" width="140" height="200" ${st('#6b4a2e')}/><rect x="-200" y="-380" width="400" height="0" /><text y="-340" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="36" fill="${INK}">1888</text>`)}
+// ---------- Yeşilköy 1912: ek yapı taşları (özgün çizim; fotoğraf/logo yok) ----------
+function ucakEski(x,y,s,t,ad='OSMANLI'){const p=t*30;return g(x,y,s,`<path d="M-200,0 L120,-10 L170,0 L120,12 L-200,10Z" ${st('#e9d6a8')}/><rect x="-60" y="-14" width="70" height="24" ${st('#d9c38f',3)}/><path d="M-120,-4 L-80,-120 L-40,-120 L-60,-4Z" ${st('#f3e8c8')}/><path d="M-120,6 L-80,110 L-40,110 L-60,6Z" ${st('#f3e8c8')}/>`+
+ `<path d="M140,-6 L200,-60 L215,-60 L190,0Z" ${st('#f3e8c8',4)}/><circle cx="-160" cy="30" r="22" ${st('#555',4)}/><line x1="-160" y1="10" x2="-140" y2="-6" stroke="${INK}" stroke-width="4"/>`+
+ `<g transform="translate(-206,0) scale(1,${Math.cos(p)})"><rect x="-6" y="-70" width="12" height="140" rx="6" ${st('#8a6a44',3)}/></g>`+(ad?`<text x="80" y="60" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="44" fill="${RED}" stroke="${PAPER}" stroke-width="6" paint-order="stroke">${ad}</text>`:''))}
+function jet(x,y,s,r=0){return g(x,y,s,`<path d="M-220,0 Q-220,-30 -170,-30 L180,-30 Q230,-30 240,0 Q230,24 180,24 L-170,24 Q-220,24 -220,0Z" ${st('#f4f6f8')}/><path d="M-40,-10 L60,-10 L-60,-130 L-100,-130Z" ${st('#c9d6de')}/><path d="M-40,14 L60,14 L-60,130 L-100,130Z" ${st('#c9d6de')}/><path d="M-200,-20 L-230,-100 L-190,-100 L-160,-24Z" ${st(RED)}/>`+[ -120,-80,-40,0,40,80,120].map(xx=>`<circle cx="${xx}" cy="-6" r="7" fill="#7fb0c8"/>`).join(''),r)}
+function terminal(x,y,s){return g(x,y,s,`<path d="M-380,0 L-380,-160 Q0,-260 380,-160 L380,0Z" ${st('#dfe8ee')}/>`+[-300,-200,-100,0,100,200,300].map(xx=>`<rect x="${xx-34}" y="-140" width="68" height="120" ${st('#8fc1dd',3)}/>`).join(''))}
+function cimen(y){let o=`<rect x="-10" y="${y}" width="1100" height="${1430-y}" fill="#8db86a" stroke="${INK}" stroke-width="${W}"/>`;for(let i=0;i<22;i++){const x=40+i*47,yy=y+40+(i%3)*60;o+=`<path d="M${x},${yy} l6,-18 M${x+8},${yy} l-2,-20 M${x+14},${yy} l8,-16" stroke="#5b7440" stroke-width="3"/>`}return o}
+function subay(x,y,s,o){return person(x,y,s,Object.assign({robe:'#5b6b4a',robe2:'#4e5d3f',head:'cap',mus:true},o))}
+function cubukC(n,k){let o=`<line x1="80" y1="1330" x2="1000" y2="1330" stroke="${INK}" stroke-width="6"/>`;const H=[620,600,520,470,450,420,400,380,330,330],tr=[0,8,9];for(let i=0;i<n;i++){const h=H[i]*k;o+=`<rect x="${100+i*90}" y="${1330-h}" width="66" height="${h}" ${st(tr.includes(i)?RED:'#c9bfa8',4)}/><text x="${133+i*90}" y="${1380}" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="34" fill="${INK}">${i+1}</text>`}return o}
+function hangar(x,y,s){return g(x,y,s,`<path d="M-260,0 L-260,-160 Q0,-300 260,-160 L260,0Z" ${st('#c9b48a')}/><path d="M-150,0 L-150,-140 L150,-140 L150,0Z" fill="#5a4a38" stroke="${INK}" stroke-width="${W}"/>`+[-200,200].map(xx=>`<line x1="${xx}" y1="-10" x2="${xx}" y2="-160" stroke="${INK}" stroke-width="3"/>`).join(''))}
+function tabelaD(x,y,s,txt){const w=txt.length*25+70;return g(x,y,s,`<rect x="${-w/2}" y="-50" width="${w}" height="80" rx="10" ${st('#fbf3df')}/><text y="8" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="40" fill="${INK}">${txt}</text><line x1="${-w/2+40}" y1="30" x2="${-w/2+40}" y2="120" stroke="${INK}" stroke-width="8"/><line x1="${w/2-40}" y1="30" x2="${w/2-40}" y2="120" stroke="${INK}" stroke-width="8"/>`)}
+// ---------- Evliya 1611: ek yapı taşları (özgün 2D çizim; portre/minyatür kopyası yok; Peygamber tasvir edilmez) ----------
+function evliya(x,y,s,o){return person(x,y,s,Object.assign({robe:'#3f6b4a',robe2:'#355a3e',head:'turban',mus:true,a1:20,a2:-30,mouth:'smile'},o))}
+function konusmaD(x,y,s,txt,ters=false){const w=txt.length*28+60;return g(x,y,s,`<path d="M${-w/2},-60 L${w/2},-60 L${w/2},50 L${ters?-w/2+120:-w/2+80},50 L${ters?-w/2+150:-w/2+40},110 L${ters?-w/2+90:-w/2+50},50 L${-w/2},50Z" ${st('#fff')}/><text y="14" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="52" fill="${INK}">${txt}</text>`)}
+function kitapY(x,y,s,c,i){return g(x,y,s,`<rect x="-120" y="-34" width="240" height="34" ${st(c,4)}/><text x="0" y="-8" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="24" fill="#fff">${i}</text>`)}
+function isik(x,y,s,t){return g(x,y,s,`<circle r="${150+Math.sin(t*2)*10}" fill="#fff6c8" opacity=".55"/><circle r="90" fill="#fff9e0" opacity=".8"/>`+[0,1,2,3,4,5,6,7].map(i=>{const a=i*0.785+t*0.3;return `<line x1="${Math.cos(a)*100}" y1="${Math.sin(a)*100}" x2="${Math.cos(a)*170}" y2="${Math.sin(a)*170}" stroke="#f3d77a" stroke-width="8" stroke-linecap="round"/>`}).join(''))}
+function dunya(k){const P=[[230,900],[330,1010],[470,880],[560,1000],[640,860],[760,960],[850,1080],[420,1110],[700,1130]];
+ return `<path d="M140,900 C220,760 460,740 560,800 C700,740 900,780 950,920 C990,1060 900,1200 740,1210 C560,1240 340,1230 220,1150 C130,1080 110,980 140,900Z" ${st('#e8d7a8')}/><path d="M300,1180 C420,1120 520,1150 600,1120" fill="none" stroke="${SEA}" stroke-width="12"/>`+
+  P.map(([a,b],i)=>i/P.length<k?`<circle cx="${a}" cy="${b}" r="16" ${st(RED,4)}/>`:'').join('')+`<path d="M${P.map(p=>p.join(',')).join(' L')}" fill="none" stroke="${RED}" stroke-width="5" stroke-dasharray="${2400*k} 2400"/>`}
+// ---------- Nobel 1895: ek yapı taşları (özgün çizim; madalya/portre kopyası, gerçek fotoğraf yok) ----------
+function madalya(x,y,s,t,yazi=''){return g(x,y,s,`<path d="M-40,-200 L-10,-60 L10,-60 L40,-200Z" ${st('#3d6d9a',4)}/><circle r="90" ${st(GOLD)}/><circle r="68" fill="none" stroke="#b07f1c" stroke-width="5"/>`+(yazi?`<text y="16" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="${yazi.length>4?34:50}" fill="${INK}">${yazi}</text>`:'')+`<path d="M-50,-40 L-30,-60" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".6"/>`,Math.sin((t||0)*2)*5)}
+function salonK(t){let o=`<rect x="-10" y="420" width="1100" height="1000" fill="#3d6d9a" stroke="${INK}" stroke-width="${W}"/>`;for(let i=0;i<6;i++)o+=`<rect x="${40+i*180}" y="520" width="60" height="720" fill="#5a85ad" stroke="${INK}" stroke-width="4"/>`;
+ o+=`<rect x="-10" y="1240" width="1100" height="180" fill="#b8442e" stroke="${INK}" stroke-width="${W}"/>`;for(let i=0;i<8;i++)o+=`<circle cx="${80+i*130}" cy="1330" r="${18+Math.sin(t*3+i)*2}" fill="#f3e2a8" opacity=".85"/>`;return o}
+function dinamit(x,y,s,sd=0){return g(x,y,s,[-36,0,36].map(xx=>`<rect x="${xx-16}" y="-150" width="32" height="150" rx="8" ${st('#c4553a',4)}/>`).join('')+`<rect x="-60" y="-100" width="120" height="26" ${st('#d9c08a',4)}/><path d="M0,-150 Q20,-200 50,-210" fill="none" stroke="${INK}" stroke-width="5"/>`)}
+function belge(x,y,s,txt,r=0){return g(x,y,s,`<rect x="-120" y="-160" width="240" height="320" ${st('#f8f4ea')}/>`+[-110,-70,-30,10,50,90].map(yy=>`<line x1="-90" y1="${yy}" x2="${yy%20?70:90}" y2="${yy}" stroke="${INK}" stroke-width="4" opacity=".5"/>`).join('')+`<text y="-120" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="30" fill="${INK}">${txt}</text>`,r)}
+function ikon5(i,x,y,s){const I=[
+ `<circle r="16" fill="${RED}"/><ellipse rx="70" ry="24" fill="none" stroke="${INK}" stroke-width="5"/><ellipse rx="70" ry="24" fill="none" stroke="${INK}" stroke-width="5" transform="rotate(60)"/><ellipse rx="70" ry="24" fill="none" stroke="${INK}" stroke-width="5" transform="rotate(-60)"/>`,
+ `<path d="M-20,-70 L20,-70 L20,-20 L60,60 L-60,60 L-20,-20Z" ${st('#bcd6dc')}/><path d="M-44,30 L44,30 L60,60 L-60,60Z" fill="#9cc47a"/>`,
+ `<rect x="-20" y="-70" width="40" height="140" rx="6" ${st(RED)}/><rect x="-70" y="-20" width="140" height="40" rx="6" ${st(RED)}/>`,
+ `<path d="M-70,-50 L0,-36 L70,-50 L70,50 L0,64 L-70,50Z" ${st('#f8f4ea')}/><line x1="0" y1="-36" x2="0" y2="64" stroke="${INK}" stroke-width="5"/>`,
+ `<path d="M-60,20 Q-70,-30 -20,-40 Q20,-70 50,-30 Q80,-30 70,10 Q40,40 -60,20Z" ${st('#f8f4ea')}/><path d="M60,-10 L90,-40" stroke="${TREE}" stroke-width="8"/><ellipse cx="96" cy="-46" rx="14" ry="8" fill="${TREE}"/>`][i];
+ const L=['FİZİK','KİMYA','TIP','EDEBİYAT','BARIŞ'][i];
+ return g(x,y,s,`<circle r="105" fill="#fbf3df" stroke="${INK}" stroke-width="5"/>`+I+`<text y="150" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="38" fill="${INK}">${L}</text>`)}
+function cerceve(x,y,s){return g(x,y,s,`<rect x="-150" y="-190" width="300" height="380" ${st('#9b6a3e')}/><rect x="-118" y="-158" width="236" height="316" fill="#efe3c4" stroke="${INK}" stroke-width="4"/><circle cx="0" cy="-30" r="56" fill="#c9b48a"/><path d="M-90,150 Q-90,40 0,40 Q90,40 90,150Z" fill="#c9b48a"/>`)}
+function mum(x,y,s,t){const f=1+Math.sin(t*12)*0.08;return g(x,y,s,`<circle cy="-170" r="${80*f}" fill="#fff6c8" opacity=".45"/><rect x="-24" y="-130" width="48" height="130" ${st('#f8f4ea',4)}/><path d="M0,${-150-26*f} C16,-160 12,-138 0,-132 C-12,-138 -16,-160 0,${-150-26*f}Z" fill="#f39c12" stroke="${INK}" stroke-width="3"/>`)}
+// ---------- Beşiktaş 1958: ek yapı taşları (özgün çizim; kulüp arması/logosu, gerçek oyuncu yüzü, maç görüntüsü yok) ----------
+const BJK={forma:'#24242a',stripes:true},RMA='#f3efe6';
+function bjkO(x,y,s,o){return person(x,y,s,Object.assign({robe:'#24242a',robe2:'#24242a',stripes:true,head:'none',hair:null,mouth:'grin',a1:30,a2:-30},o))}
+function rakip(x,y,s,c,o){return person(x,y,s,Object.assign({robe:c,robe2:c,head:'none',mouth:'smile',a1:20,a2:-20},o))}
+function skor(x,y,s,a,b){return g(x,y,s,`<rect x="-260" y="-110" width="520" height="220" rx="20" ${st('#2c2a35')}/><text x="-120" y="45" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="150" fill="${GOLD}">${a}</text><text y="35" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="110" fill="#fff">-</text><text x="120" y="45" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="150" fill="${GOLD}">${b}</text>`)}
+function kapi(x,y,s,k,t){return g(x,y,s,`<rect x="-170" y="-420" width="340" height="420" fill="#fff6c8" stroke="${INK}" stroke-width="${W}"/>`+isik(0,-210,0.9*k,t)+`<path d="M-170,-420 L${-170+300*(1-k)},${-400+40*k} L${-170+300*(1-k)},${-20-40*k} L-170,0Z" ${st('#9b6a3e')}/><rect x="-200" y="-440" width="400" height="30" ${st('#7a5a38',4)}/>`)}
+function gece(){return `<rect x="-10" y="420" width="1100" height="1000" fill="${NIGHT}" stroke="${INK}" stroke-width="${W}"/>`+[[150,520],[400,600],[700,540],[920,640],[260,700]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="4" fill="#fff"/>`).join('')}
+function isikDirek(x,y,s,t){return g(x,y,s,`<rect x="-10" y="-520" width="20" height="520" ${st('#9aa1a6',4)}/><rect x="-70" y="-580" width="140" height="70" ${st('#dfe3e6',4)}/>`+[-40,0,40].map(xx=>`<circle cx="${xx}" cy="-545" r="14" fill="#fff6c8"/>`).join('')+`<path d="M-70,-510 L-260,0 L260,0 L70,-510Z" fill="#fff6c8" opacity="${0.18+0.04*Math.sin(t*3)}"/>`)}
+// ---------- Cezerî: ek yapı taşları (özgün çizim; el yazması minyatür kopyası yok) ----------
+function laptop(x,y,s,t,yazi='BİLGE'){return g(x,y,s,`<rect x="-230" y="-300" width="460" height="290" rx="18" ${st('#3a3a44')}/><rect x="-206" y="-276" width="412" height="242" rx="8" fill="#e8f4f6" stroke="${INK}" stroke-width="4"/>`+
+ `<text y="-140" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="84" fill="${RED}">${yazi}</text>`+[0,1,2].map(i=>`<rect x="-150" y="${-110+i*22}" width="${(i==2?160:300)*cl(t*0.8-i*0.3)}" height="10" rx="5" fill="#9fb8c0"/>`).join('')+`<path d="M-280,-10 L280,-10 L310,30 L-310,30Z" ${st('#9aa1a6')}/>`)}
+function cark(x,y,s,r,t,c=GOLD,n=10){let d='';for(let i=0;i<n;i++){const a=i*2*Math.PI/n;d+=`<rect x="-12" y="${-r-22}" width="24" height="30" ${st(c,3)} transform="rotate(${a*180/Math.PI})"/>`}return g(x,y,s,d+`<circle r="${r}" ${st(c)}/><circle r="${r*0.3}" ${st('#fbf3df',4)}/>`,t*40)}
+function suSaati(x,y,s,t,dolu=0.5){return g(x,y,s,`<rect x="-120" y="-360" width="240" height="300" rx="14" ${st('#e8d7a8')}/><rect x="-100" y="${-80-220*dolu}" width="200" height="${220*dolu}" fill="${SEA}" stroke="${INK}" stroke-width="3"/>`+
+ `<circle cx="0" cy="${-90-220*dolu}" r="22" ${st('#f6efe0',4)}/><line x1="0" y1="${-112-220*dolu}" x2="0" y2="-400" stroke="${INK}" stroke-width="5"/><path d="M-160,-60 L160,-60 L130,0 L-130,0Z" ${st('#9b6a3e')}/>`+
+ `<circle cy="-440" r="44" ${st('#fbf3df')}/><line x1="0" y1="-440" x2="${Math.sin(t*1.5)*30}" y2="${-440-Math.cos(t*1.5)*30}" stroke="${RED}" stroke-width="6" stroke-linecap="round"/>`+
+ [0,1,2].map(i=>{const k=(t*1.2+i/3)%1;return `<ellipse cx="0" cy="${-360+k*40}" rx="6" ry="9" fill="${SEA}" opacity="${1-k}"/>`}).join(''))}
+function kilit(x,y,s,acik){return g(x,y,s,`<path d="M-60,-120 L-60,${acik?-220:-190} Q0,${acik?-290:-260} 60,${acik?-220:-190} L60,-170" fill="none" stroke="#9aa1a6" stroke-width="22" stroke-linecap="round"/><rect x="-100" y="-130" width="200" height="140" rx="16" ${st(GOLD)}/>`+[-50,0,50].map((xx,i)=>`<circle cx="${xx}" cy="-60" r="20" ${st('#fbf3df',3)}/><text x="${xx}" y="-50" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="26" fill="${INK}">${[7,2,4][i]}</text>`).join(''))}
+function kayik(x,y,s,t){const b=Math.sin(t*2)*6;return g(x,y+b,s,`<path d="M-220,0 Q0,70 220,0 L180,-40 L-180,-40Z" ${st('#9b6a3e')}/>`+[-120,-40,40,120].map((xx,i)=>person(xx,-40,0.28,{robe:['#3d6d9a','#b8442e','#6f8a4f','#7a6aa0'][i],head:'turban',a1:-60+Math.sin(t*8+i)*30,a2:60-Math.sin(t*8+i)*30,mouth:'smile'})).join(''))}
+function nota2(x,y,s,t,ph){const k=(t*0.8+ph)%1;return g(x,y-k*160,s,`<ellipse rx="16" ry="12" fill="${INK}" transform="rotate(-20)"/><line x1="14" y1="-4" x2="14" y2="-60" stroke="${INK}" stroke-width="5"/>`,0,1-k)}
+function cezeriK(x,y,s,o){return person(x,y,s,Object.assign({robe:'#3f6b4a',robe2:'#355a3e',head:'turban',beard:'#5a4636',a1:20,a2:-40,mouth:'smile'},o))}
+function robotK(x,y,s,t){const a=Math.sin(t*4)*30;return g(x,y,s,`<rect x="-60" y="-260" width="120" height="180" rx="16" ${st('#c99a3a')}/><rect x="-50" y="-360" width="100" height="90" rx="14" ${st('#e2c98a')}/><circle cx="-20" cy="-318" r="10" fill="${INK}"/><circle cx="20" cy="-318" r="10" fill="${INK}"/><rect x="-24" y="-292" width="48" height="8" rx="4" fill="${INK}"/>`+
+ `<g transform="translate(-60,-240) rotate(${a})"><rect x="-90" y="-12" width="90" height="24" rx="10" ${st('#c99a3a',4)}/></g><g transform="translate(60,-240) rotate(${-a})"><rect x="0" y="-12" width="90" height="24" rx="10" ${st('#c99a3a',4)}/></g>`+
+ `<rect x="-50" y="-80" width="30" height="80" ${st('#9b6a3e',4)}/><rect x="20" y="-80" width="30" height="80" ${st('#9b6a3e',4)}/>`+cark(0,-170,0.5,40,t,'#fbf3df',8))}
+function kelimeYagmur(t){let o='';const W=['tarih','su','saat','makine','bilgi','dil','kitap','ses'];for(let i=0;i<10;i++){const k=(t*0.5+i*0.1)%1;o+=`<text x="${120+i*90}" y="${520+k*700}" font-family="Kalam" font-weight="700" font-size="${30+(i%3)*8}" fill="${INK}" opacity="${0.25+0.5*(1-k)}">${W[i%8]}</text>`}return o}
+const SAHNE={
+ bilge(ts,u,t){return room('#e8eef0')+laptop(540,1220,1.25*pop(ts/0.5),ts)+sparkle(200,700,1.4,t)+sparkle(880,760,1.2,t,2)},
+ kelime(ts,u,t){const v=ts<0.6?0:1;return room('#efe3c4')+kelimeYagmur(t)+[0,1,2,3,4,5].map(i=>kitapY(300,1210-i*36,1.1,['#3d6d9a','#b8442e','#6f8a4f','#c99a3a','#7a6aa0','#5a4636'][i],'')).join('')+g(740,960,1.05*pop((ts-0.4)/0.5),`<rect x="-230" y="-100" width="460" height="200" rx="20" ${st('#fbf3df')}/><text y="-10" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="88" fill="${RED}">1 TRİLYON</text><text y="66" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="48" fill="${INK}">Türkçe kelime</text>`,0,v||cl(ts/0.6))},
+ soru(ts,u,t){return room('#e3cfa2')+person(330,1420,0.95*pop(ts/0.5),{robe:'#6c7a8a',head:'none',hair:'curly',a2:-120,mouth:'o'})+cark(800,900,1.2,70,t)+qmark(780,1250,1.3,t)},
+ yil(ts,u,t){return room('#efe3c4')+calendar(540,980,1.8*pop(ts/0.5),'800+')+`<text x="540" y="802" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="40" fill="#fff">YIL</text>`},
+ cezeri(ts,u,t){return room('#e3cfa2')+`<path d="M600,520 L1000,520 L1000,820 Q800,700 600,820Z" fill="#d9c08a" stroke="${INK}" stroke-width="${W}"/>`+desk(560,1300,1.3)+cezeriK(330,1420,0.9*pop(ts/0.4),{a2:-70+Math.sin(t*5)*8})+scroll(780,940,0.9*pop((ts-0.3)/0.5),'')+tabelaD(780,690,0.72,'HASANKEYF')},
+ icerik1(ts,u,t){return room('#efe3c4')+suSaati(330,1350,1.15*pop(ts/0.5),t,0.3+0.4*cl(u))+jar(780,1300,0.8*pop((ts-0.6)/0.5),0,t)+tabelaD(780,800,0.7*pop((ts-0.9)/0.4),'OTOMATİK KAP')},
+ icerik2(ts,u,t){return room('#e8eef0')+waves(1180,t)+kayik(380,1170,1.15*pop(ts/0.5),t)+nota2(300,900,1.4,t,0)+nota2(460,950,1.2,t,0.4)+kilit(800,1350,1.1*pop((ts-0.8)/0.5),ts>2.2)},
+ su(ts,u,t){return sky()+waves(1250,t)+cark(330,1110,1.6*pop(ts/0.5),90,t,'#9b6a3e',12)+suSaati(780,1300,0.9,t,0.25+0.5*cl(u))},
+ sembol(ts,u,t){return room('#efe3c4')+g(540,1000,1.5*pop(ts/0.5),`<rect x="-260" y="-200" width="520" height="400" ${st('#f6ecd0')}/>`+cark(-110,-40,0.7,60,t,'#fbf3df')+cark(40,40,0.55,50,-t,'#fbf3df')+`<path d="M90,-120 L220,-120 M150,-160 L150,-80 M-220,140 L220,140" stroke="${RED}" stroke-width="6" stroke-dasharray="${400*cl(ts/2)} 400"/><circle cx="160" cy="70" r="26" fill="none" stroke="${RED}" stroke-width="6"/>`)+cezeriK(880,1420,0.55,{a1:-80})},
+ yeniden(ts,u,t){return room('#e3cfa2')+robotK(540,1380,1.5*pop(ts/0.5),t)+(ts>1.2?stamp(800,760,0.6*pop((ts-1.2)/0.4),'ÇALIŞTI'):'')},
+ dunbugun(ts,u,t){return room('#efe3c4')+`<line x1="540" y1="460" x2="540" y2="1380" stroke="${INK}" stroke-width="6" stroke-dasharray="20 16"/>`+suSaati(280,1350,0.85*pop(ts/0.5),t,0.5)+laptop(800,1250,0.75*pop((ts-0.5)/0.5),ts)+tabelaD(280,620,0.6,'DÜN')+tabelaD(800,620,0.6,'BUGÜN')},
+ final(ts,u,t){return room('#e8eef0')+robotK(330,1400,1.05,t)+qmark(780,1100,1.5,t)}
+};
+
+// ---------- kare ----------
+let ilk=true;
+function kare(t){if(ilk){grupla();ilk=false}
+ const S=K.sahneler;let i=S.findIndex(s=>t>=s.bas&&t<s.son);if(i<0)i=t<S[0].bas?0:S.length-1;const s=S[i],ts=t-s.bas,u=cl(ts/(s.son-s.bas));
+ const GEC=0.35;let o=`<rect width="1080" height="1920" fill="${PAPER}"/>`;
+ // sahne görüntüsü: hafif kamera yakınlaşması + geçişte çapraz kararma
+ const cam=(si,tt)=>{const ss=S[si],uu=cl((tt-ss.bas)/(ss.son-ss.bas));const z=1+0.05*ease(uu);return `<g transform="translate(540,920) scale(${z}) translate(-540,-920)">${SAHNE[ss.ad](tt-ss.bas,uu,tt,ss)}</g>`};
+ o+=`<g clip-path="url(#kes)">`+cam(i,t);if(i>0&&ts<GEC)o+=`<g opacity="${1-ease(ts/GEC)}">${cam(i-1,t)}</g>`;o+=`</g>`;
+ o+=`<rect x="20" y="420" width="1040" height="1000" rx="28" fill="none" stroke="${INK}" stroke-width="10"/>`;
+ // üst: ilerleme + başlık
+ o+=`<rect x="0" y="0" width="1080" height="12" fill="${P2}"/><rect x="0" y="0" width="${1080*t/K.toplam}" height="12" fill="${RED}"/>`;
+ const son=K.kelimeler[K.kelimeler.length-1].s;
+ if(t>son-0.2){const a=ease((t-(son-0.2))/0.4);o+=`<text x="540" y="230" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="76" fill="${INK}" opacity="${a}" stroke="${PAPER}" stroke-width="10" paint-order="stroke">TAMAMI KANALDA</text><text x="540" y="320" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="64" fill="${RED}" opacity="${a}" stroke="${PAPER}" stroke-width="10" paint-order="stroke">YORUMLARA YAZ ▼</text>`}
+ else{o+=baslik(s,ts,1);if(i>0&&ts<GEC)o+=baslik(S[i-1],ts+5,1-ease(ts/GEC))}
+ o+=altyazi(t);
+ o+=`<text x="540" y="1830" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="34" fill="${INK}">ANTİK STÜDYO</text><text x="540" y="1872" text-anchor="middle" font-family="Kalam" font-size="24" fill="#6b5a46">Özgün vektörel canlandırma · Ses: yapay zekâ seslendirmesi · Müzik: kanal üretimi</text>`;
+ if(t>K.toplam-0.6)o+=`<rect width="1080" height="1920" fill="#000" opacity="${(t-(K.toplam-0.6))/0.6}"/>`;
+ SV.innerHTML=`<defs><clipPath id="kes"><rect x="20" y="420" width="1040" height="1000" rx="28"/></clipPath></defs>`+o}
+window.kurgu=k=>{K=k;ilk=true};window.kare=kare;
+document.fonts.load('800 40px Baloo').then(()=>document.fonts.load('700 40px Kalam')).then(()=>document.fonts.load('400 40px Kalam')).then(()=>{window.HAZIR=true});
+setTimeout(()=>{window.HAZIR=true},4000);
+</script></body></html>

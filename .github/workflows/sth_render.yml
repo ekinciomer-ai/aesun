@@ -1,0 +1,120 @@
+name: Nasıl Yapıldı (STH) – 3D Kesit Render + YouTube Kuyruğu
+on:
+  workflow_dispatch:
+    inputs:
+      kodlar:
+        description: 'Virgülle ayrılmış bölüm kodları (ör. NY_STH_02_KALEM,NY_STH_03_HOPARLOR)'
+        required: true
+        default: 'NY_STH_02_KALEM'
+      kuyruga_ekle:
+        description: 'Bitince sunucu/yt_kuyruk/ klasörüne ekle'
+        type: boolean
+        default: true
+      fps:
+        description: 'Kare hızı (25 veya 30)'
+        required: false
+        default: '25'
+permissions:
+  contents: write
+
+jobs:
+  hazirla:
+    runs-on: ubuntu-24.04
+    outputs:
+      matris: ${{ steps.m.outputs.matris }}
+    steps:
+      - id: m
+        env:
+          KODLAR: ${{ inputs.kodlar }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          items = [x.strip() for x in os.environ["KODLAR"].split(",") if x.strip()]
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("matris=" + json.dumps(items) + "\n")
+          PY
+
+  render:
+    needs: hazirla
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        kod: ${{ fromJson(needs.hazirla.outputs.matris) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            video/sth/engine
+            video/sth/cloud_render_episode.py
+            video/sth/scripts/${{ matrix.kod }}.json
+            video/sth/ses/${{ matrix.kod }}
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: sth-playwright-chromium-v1
+      - name: Kur (FFmpeg + Playwright Chromium)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libnss3 libnspr4 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 > /dev/null
+          pip install -q numpy playwright
+          playwright install chromium
+      - name: 3D Kesit Render + Ses Miksaj
+        env:
+          KOD: ${{ matrix.kod }}
+          FPS: ${{ inputs.fps }}
+        run: |
+          python video/sth/cloud_render_episode.py \
+            --script "video/sth/scripts/${KOD}.json" \
+            --ses-dir "video/sth/ses/${KOD}" \
+            --engine "video/sth/engine" \
+            --out-dir "/tmp/sth_out/${KOD}" \
+            --fps "${FPS}" 2>&1 | tee /tmp/render.log
+          grep '^NOT:' /tmp/render.log | sed 's/^NOT: *//' | while IFS= read -r l; do echo "::notice::$l"; done
+      - name: Artefakt yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: sth-vid-${{ matrix.kod }}
+          path: /tmp/sth_out/${{ matrix.kod }}
+
+  kuyrukla:
+    needs: [hazirla, render]
+    if: always() && inputs.kuyruga_ekle
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: video/sth/scripts
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: sth-vid-*
+          path: /tmp/sth_vid
+      - name: sunucu/yt_kuyruk/ içine atomik yaz ve it
+        run: |
+          mkdir -p sunucu/yt_kuyruk
+          COUNT=0
+          for d in /tmp/sth_vid/sth-vid-*; do
+            [ -d "$d" ] || continue
+            K=$(basename "$d" | sed 's/^sth-vid-//')
+            if [ -f "$d/$K.mp4" ] && [ -f "$d/$K.jpg" ] && [ -f "$d/$K.json" ]; then
+              cp "$d/$K.mp4" "$d/$K.jpg" "$d/$K.json" sunucu/yt_kuyruk/
+              COUNT=$((COUNT+1))
+            fi
+          done
+          echo "Kuyruğa eklenecek video sayısı: $COUNT"
+          [ "$COUNT" -gt 0 ] || exit 0
+          git config user.name "aesun-yayin"
+          git config user.email "yayin@aksarayenerji.net"
+          git add --sparse sunucu/yt_kuyruk/NY_STH_*.mp4 sunucu/yt_kuyruk/NY_STH_*.jpg sunucu/yt_kuyruk/NY_STH_*.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "STH 3D Shorts kuyruğa eklendi ($COUNT video) $(TZ=Europe/Istanbul date +'%d.%m %H:%M')"
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && break
+            sleep 6
+          done

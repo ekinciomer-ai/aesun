@@ -174,3 +174,11 @@ Her parti: 3 konu kartı + 3 TTS metni + 3 önizleme isteği tek commit. Ömer �
 - Not: Motora sıralama için `ondalik` ve `birim_on` eklendi (yüzdeli sıralamalar).
 - Not: EN_14 ilk okumada Gemini 15,7 sn kısa ses döndürdü (kanca sonundaki soru s02'deki soruyla tekrar ediyordu); kanca sadeleştirilip yeniden okutuldu. BL_14'te Gemini s05'in sonuna 208 sn sessizlik/gürültü ekledi; parça 5,6 sn'ye kırpıldı, ilk render iptal edilip yeniden yapıldı.
 - Not: Süreler 49/48/60 sn (Gemini Charon/Charon/Puck); havuza teslim, plan 03-05.02 13:00 (onay bekliyor).
+
+## Parti 27 — Karışık formatlar (2026-12-10)
+- [x] NY_YM_15_TESCIL · Bu tescilli lezzet hangi ilin: Tire köftesi (İzmir, mahreç 2021), Bursa pideli köfte (Bursa, mahreç 2021), Vakfıkebir ekmeği (Trabzon, mahreç 2018, AB başvurusu sürüyor) — kanca: "Bu ekmek AB yolunda"
+- [x] NY_HF_16_SINAV · Görsel hafıza "5 saniyelik harita sınavı": Kastamonu, Eskişehir, Tunceli (+Afyonkarahisar, Van) — sarı/mor/mavi soruldu; bilgiler Taşköprü sarımsağı (AB tescilli), lületaşı "beyaz altın", Munzur Vadisi Milli Parkı
+- [x] NY_SQ_16_KAYAK · Bilgi şıklı soru "Bu kayak merkezi hangi ilde?": Palandöken (Erzurum, 2011 Universiade), Sarıkamış (Kars, sarıçam + kristal kar), Saklıkent (Antalya, sabah kayak öğleden sonra deniz — KTB) — kanca: "Sabah kayak, öğleden sonra deniz"
+- Not: Kartalkaya (Bolu) 2025 otel yangını nedeniyle seçilmedi. Vakfıkebir ekmeği ağırlığı/dayanma süresi, Tire köftesinin ateşi (odun/kömür), Palandöken zirve yüksekliği (3.176/3.271 m), Saklıkent'in Antalya'ya uzaklığı (45/50 km), Taşköprü AB tescil yılı çelişkili/belirsiz, kullanılmadı. "Yalnız Alpler ve Sarıkamış'ta kristal kar" yetkili beyanı olduğu için söylenmedi.
+- Not: liste.json "sec" 0 tabanlı (sec 1 = 2. aday). Tire köftesi ve pideli köfte fotoğrafları 2. adayla değiştirildi. Kullanılmamış hazır fotoğraflar: sivas_kofte (balmumu heykel, uygun değil), civil_peynir (etikette "Erzurum" yazıyor, uygun değil), sobiyet, hamsi_tava.
+- Not: Süreler 63/65/67 sn (Gemini Puck, ilk denemede tam) — hedefin üstünde; Puck'ta YM/SQ ~85, HF ~75 kelimeyi aşma. Havuza teslim, plan 10-12.02 13:00 (onay bekliyor).

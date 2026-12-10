@@ -628,8 +628,19 @@ def _yerel_komut_uygula(eylem, hedefler, gecikme_sn=0):
 
 def komut_gonder(eylem, a, neden, hedefler="all"):
     if (AESUN / "cevrimdisi").exists():          # internet yok: çevrimdışı bekçi yerel ağdan yönetiyor; GitHub kuyruğuna
-        log("KOMUT ATLANDI (çevrimdışı)", eylem, "-", neden)   # yazılan komut internet gelince geç uygulanmasın
-        return None
+        # yazılan komut internet gelince geç uygulanmasın. İşaret bayatsa (bekçi durumu "çevrimiçi" diyor) kaldırılır ve
+        # komut gönderilir (10 Ara 15:42–20:00: bayat işaret yüzünden "uyut" komutları sessizce atlandı).
+        try:
+            cd = json.loads((AESUN / "cevrimdisi_durum.json").read_text())
+            bayat = cd.get("cevrimdisi") is False and (datetime.now(TR) - zaman(cd.get("t"))) < timedelta(minutes=5)
+        except Exception:
+            bayat = False
+        if bayat:
+            (AESUN / "cevrimdisi").unlink(missing_ok=True)
+            log("bayat çevrimdışı işareti kaldırıldı; komut gönderiliyor", eylem)
+        else:
+            log("KOMUT ATLANDI (çevrimdışı)", eylem, "-", neden)
+            return None
     kom, sha = gh("antminer_commands.json")
     kom = kom or {"commands": []}
     cmd = {"id": str(uuid.uuid4())[:8], "action": eylem, "targets": hedefler, "delay_sec": a["sirali_gecikme_sn"],
@@ -765,6 +776,12 @@ def calistir():
             toplam_kw = sum(float(t.get("anlik_guc_kw") or 0) for t in tes)
             kay = [t for t in tes if t.get("kisa") == a.get("gunes_kaynak")]
             uretim_kw = toplam_kw if a.get("gunes_kaynak") == "toplam" or not kay else float(kay[0].get("anlik_guc_kw") or 0)
+            # Kaynak santral "disconnected" iken FusionSolar anlık gücü 0 yazar; bu gerçek üretim değildir (10 Ara 11:11 ve
+            # 14:20: Sera-2 bağlantısı koptu, 0 kW okunup gün ortasında 28 cihaz uyutuldu). Okuma eski sayılır (değişiklik yok).
+            kopuk = [t for t in (tes if a.get("gunes_kaynak") == "toplam" or not kay else kay) if t.get("durum") == "disconnected"]
+            if kopuk:
+                log("FusionSolar: " + ", ".join(str(t.get("kisa")) for t in kopuk) + " bağlantısız — anlık güç kullanılmıyor")
+                fs_taze = False
         except Exception:
             pass
     uretim = (uretim_kw or 0) > 0.5 if fs_taze else None

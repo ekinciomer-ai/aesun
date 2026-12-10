@@ -274,10 +274,20 @@ def main():
         ISARET.unlink(missing_ok=True)
         yaz(DURUM, d)
         kesinti_yaz(d)
+    elif not d.get("cevrimdisi") and net and ISARET.exists():
+        # Bayat işaret: durum "çevrimiçi" ama işaret duruyor (ör. işaret yazıldıktan sonra uygulama hata verip durum
+        # kaydedilemedi ya da elektrik kesintisinde yarım kaldı). İşaret kalırsa cihaz_yonetimi.py komutları sessizce
+        # atlar (10 Ara 15:42–20:00: "uyut" gönderildi görünüyor, kuyruğa hiçbir komut yazılmadı, 28 cihaz pahalı saatte çalıştı).
+        ISARET.unlink(missing_ok=True)
+        olay(d, "bayat çevrimdışı işareti kaldırıldı (internet var)")
+    yaz(DURUM, d)                                             # işaret/durum tutarlı kalsın: uygulama hata verse de durum kayıtlı
     if d.get("cevrimdisi") and not KAPALI.exists():
         if not d.get("son_uygula") or t - datetime.fromisoformat(d["son_uygula"]) >= timedelta(minutes=5):
-            karar, n, neden = karar_ver(t, len(cihazlar()))
-            uygula(d, karar, n, neden)
+            try:
+                karar, n, neden = karar_ver(t, len(cihazlar()))
+                uygula(d, karar, n, neden)
+            except Exception as e:
+                olay(d, f"çevrimdışı uygulama hatası: {str(e)[:120]}")
             d["son_uygula"] = t.isoformat(timespec="seconds")
     if havuz and d.get("havuz_dondu") and t - datetime.fromisoformat(d["havuz_dondu"]) <= timedelta(minutes=25) and not KAPALI.exists():
         kurtar(d)                                             # havuz döndükten sonraki 25 dk: hızlı toparlanma

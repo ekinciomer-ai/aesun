@@ -1,0 +1,70 @@
+name: Nasıl Yapıldı (STH) – Hazır Artefaktları Kuyruğa İşle
+on:
+  workflow_dispatch:
+    inputs:
+      run_ids:
+        description: 'Virgülle ayrılmış sth_render run ID listesi'
+        required: true
+        default: '48591578339,48597595258,48597611063,48594687394'
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  topla:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: video/sth/scripts
+      - name: Artefaktları indir, doğrula ve parti parti sunucu/yt_kuyruk/ içine it
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_IDS: ${{ inputs.run_ids }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          git config user.name "aesun-yayin"
+          git config user.email "yayin@aksarayenerji.net"
+          mkdir -p sunucu/yt_kuyruk
+
+          TOTAL_ADDED=0
+          IFS=',' read -ra IDS <<< "$RUN_IDS"
+          for RID in "${IDS[@]}"; do
+            RID=$(echo "$RID" | xargs)
+            [ -n "$RID" ] || continue
+            echo "=== Downloading artifacts from run $RID ==="
+            rm -rf /tmp/sth_batch && mkdir -p /tmp/sth_batch
+            gh run download "$RID" --repo "$GITHUB_REPOSITORY" --pattern "sth-vid-*" --dir /tmp/sth_batch
+
+            COUNT=0
+            for d in /tmp/sth_batch/sth-vid-*; do
+              [ -d "$d" ] || continue
+              K=$(basename "$d" | sed 's/^sth-vid-//')
+              if [ -f "$d/$K.mp4" ] && [ -f "$d/$K.jpg" ] && [ -f "$d/$K.json" ]; then
+                RES=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 "$d/$K.mp4")
+                DUR=$(ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 "$d/$K.mp4")
+                SZ=$(du -h "$d/$K.mp4" | cut -f1)
+                echo "  OK $K | ${RES} | ${DUR}s | ${SZ}"
+                cp "$d/$K.mp4" "$d/$K.jpg" "$d/$K.json" sunucu/yt_kuyruk/
+                COUNT=$((COUNT+1))
+              else
+                echo "  MISSING FILES in $d"
+              fi
+            done
+
+            if [ "$COUNT" -gt 0 ]; then
+              git add -f --sparse sunucu/yt_kuyruk/NY_STH_*.mp4 sunucu/yt_kuyruk/NY_STH_*.jpg sunucu/yt_kuyruk/NY_STH_*.json
+              if ! git diff --cached --quiet; then
+                git commit -qm "STH 3D Shorts kuyruğa eklendi (Run $RID — $COUNT video)"
+                for attempt in 1 2 3 4 5; do
+                  git pull -q --rebase origin main && git push -q origin HEAD:main && break
+                  sleep 6
+                done
+                echo "::notice::Run $RID -> $COUNT video sunucu/yt_kuyruk/ içine eklendi!"
+              fi
+              TOTAL_ADDED=$((TOTAL_ADDED+COUNT))
+            fi
+          done
+          echo "::notice::TOPLAM $TOTAL_ADDED adet STH 3D video sunucu/yt_kuyruk/ içine eklendi!"

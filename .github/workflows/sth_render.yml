@@ -111,7 +111,7 @@ jobs:
           [ "$COUNT" -gt 0 ] || exit 0
           git config user.name "aesun-yayin"
           git config user.email "yayin@aksarayenerji.net"
-          git add --sparse sunucu/yt_kuyruk/NY_STH_*.mp4 sunucu/yt_kuyruk/NY_STH_*.jpg sunucu/yt_kuyruk/NY_STH_*.json
+          git add -f --sparse sunucu/yt_kuyruk/NY_STH_*.mp4 sunucu/yt_kuyruk/NY_STH_*.jpg sunucu/yt_kuyruk/NY_STH_*.json
           git diff --cached --quiet && exit 0
           git commit -qm "STH 3D Shorts kuyruğa eklendi ($COUNT video) $(TZ=Europe/Istanbul date +'%d.%m %H:%M')"
           for i in 1 2 3 4 5; do

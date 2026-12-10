@@ -7,7 +7,7 @@ TUR=${TUR:-gorsel}
 D=/opt/tampon/flowstudio; P=Kapadokya_Deneme
 docker ps --filter name=flowstudio-tampon --format '{{.Status}}' | grep -q Up || { echo "NOT: HATA flowstudio-tampon çalışmıyor"; exit 1; }
 if [ "$TUR" = video ]; then
-  ILK=$(ls -t $D/data/output/$P/*.png $D/data/output/$P/*.jpg $D/data/output/$P/*.webp 2>/dev/null | head -1)
+  ILK=$(ls -t $D/data/output/$P/*.png $D/data/output/$P/*.jpg $D/data/output/$P/*.jpeg $D/data/output/$P/*.webp 2>/dev/null | head -1)
   [ -z "$ILK" ] && { echo "NOT: HATA önce görsel denemesi gerekli"; exit 1; }
   ILK=/data/output/$P/$(basename "$ILK")
   SAHNE="{\"prompt\":\"Slow cinematic drone push-in over Cappadocia fairy chimneys at sunrise, hot air balloons gently rising and drifting, soft morning mist moving through the valley, warm golden light, ambient wind sound\",\"type\":\"video\",\"model\":\"Omni 1.2 Flash\",\"aspect_ratio\":\"9:16\",\"duration\":6,\"resolution\":\"720p\",\"max_credits\":25,\"first_frame\":\"$ILK\"}"
@@ -47,5 +47,5 @@ k=${PIPESTATUS[0]}; rm -f /tmp/fs_dene.mjs
 rm -f /tmp/fs_dene.err
 echo "NOT: proje klasörü: $(ls -t $D/data/output/$P 2>/dev/null | head -8 | tr '\n' ' ')"
 mkdir -p /opt/tampon/disari
-YENI=$(find $D/data/output/$P -type f \( -name '*.png' -o -name '*.jpg' -o -name '*.webp' -o -name '*.mp4' \) -mmin -70 2>/dev/null)
+YENI=$(find $D/data/output/$P -type f \( -name '*.png' -o -name '*.jpg' -o -name '*.jpeg' -o -name '*.webp' -o -name '*.mp4' \) -mmin -70 2>/dev/null)
 [ -n "$YENI" ] && tar czf /opt/tampon/disari/flow_$TUR.tgz --transform 's#.*/#flow_#' $YENI && echo "NOT: geri gönderildi $(du -h /opt/tampon/disari/flow_$TUR.tgz | cut -f1)"

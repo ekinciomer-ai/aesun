@@ -37,7 +37,7 @@ for (let i = 0; i < 60; i++) {
   await new Promise(r => setTimeout(r, 5000));
 }
 son = is;
-console.log(`NOT: bitti (${Math.round((Date.now() - t0) / 1000)} sn) ${kisa(son)}`);
+console.log(`NOT: bitti (${Math.round((Date.now() - t0) / 1000)} sn) ` + (son || []).map(j => `${j.status} dosya=${(j.files||[]).length} ${(j.error||j.note||"").replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,"<e-posta>").slice(0,1500)}`).join(" ; "));
 J
 docker cp /tmp/fs_dene.mjs flowstudio-tampon:/tmp/fs_dene.mjs >/dev/null
 timeout 3600 docker exec -e P=$P -e SAHNE="$SAHNE" flowstudio-tampon node /tmp/fs_dene.mjs 2>/tmp/fs_dene.err | grep '^NOT:'

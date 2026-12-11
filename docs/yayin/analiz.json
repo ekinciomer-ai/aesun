@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-11T20:12+03:00",
+ "olusturma": "2026-12-11T20:22+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -862,7 +862,7 @@
    "neden": "son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir",
    "olculen": 4,
    "erken": 4,
-   "medyan_48sa": 113,
+   "medyan_48sa": 114,
    "tutma_orani": 25,
    "izlenme_yuzde": 35,
    "en_iyi": {
@@ -1062,12 +1062,12 @@
    "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 1,
    "erken": 2,
-   "medyan_48sa": 223,
+   "medyan_48sa": 244,
    "tutma_orani": 0,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "5 Yıl Önce Verdiğin Kira Depozitosunu Ev Sahibi Aynı Rakamdan mı İade Eder? (2026) #shorts",
-    "i48": 223
+    "i48": 244
    }
   },
   {
@@ -1232,15 +1232,15 @@
   }
  ],
  "esikler": {
-  "Antik Stüdyo": 637,
-  "Kozmos Lab TR": 216,
-  "LVL MAX": 3315,
-  "Kozmos Lab": 95,
-  "Ancient Studio": 219,
-  "Estudio Antiguo": 159,
   "Yolu Seç !": 8023,
+  "Estudio Antiguo": 159,
+  "Kozmos Lab": 95,
   "Nasıl Yapıldı": 261,
-  "Ömür Dediğin": 164
+  "Antik Stüdyo": 637,
+  "LVL MAX": 3315,
+  "Ömür Dediğin": 164,
+  "Ancient Studio": 219,
+  "Kozmos Lab TR": 216
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1380,7 +1380,7 @@
    },
    "17:00": {
     "n": 4,
-    "medyan": 113
+    "medyan": 114
    },
    "19:00": {
     "n": 23,
@@ -1388,7 +1388,7 @@
    },
    "20:00": {
     "n": 1,
-    "medyan": 17
+    "medyan": 19
    },
    "21:00": {
     "n": 14,
@@ -1466,7 +1466,7 @@
    },
    "19:00": {
     "n": 1,
-    "medyan": 223
+    "medyan": 244
    },
    "20:00": {
     "n": 8,

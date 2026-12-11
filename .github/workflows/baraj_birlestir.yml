@@ -6,6 +6,7 @@ on:
       run_id: {description: "baraj_blender çalışma kimliği", required: true}
       ad: {description: "çıktı adı", required: false, default: "NY_ATATURK_BARAJI"}
       run_id2: {description: "düzeltme render kimliği (parçaları üzerine yazar)", required: false, default: ""}
+      run_id3: {description: "ikinci düzeltme render kimliği", required: false, default: ""}
 permissions: {contents: write, actions: read}
 jobs:
   birlestir:
@@ -22,6 +23,12 @@ jobs:
       - name: Düzeltmeleri uygula
         if: ${{ inputs.run_id2 != '' }}
         run: cp -v /tmp/p2/*.mp4 /tmp/p/
+      - uses: actions/download-artifact@v4
+        if: ${{ inputs.run_id3 != '' }}
+        with: {pattern: "baraj-parca-*", path: /tmp/p3, merge-multiple: true, run-id: "${{ inputs.run_id3 }}", github-token: "${{ github.token }}"}
+      - name: İkinci düzeltmeler
+        if: ${{ inputs.run_id3 != '' }}
+        run: cp -v /tmp/p3/*.mp4 /tmp/p/
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - name: Kur

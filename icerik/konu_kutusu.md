@@ -54,3 +54,7 @@ Yazım: `- [tarih verildi] konu · (varsa not)`
 - [10.12.2026] Yerli yapay zekâ BİLGE açılıyor ↔ Cezerî'nin mekanik aletler kitabı, 1200'lerin başı · AS_GT_CEZERI · önerilen 11.12 13:00 (gündem, otomatik, 2D)
 - [10.12.2026] İlk Türk Kadın Mitingi 107. yıl ↔ Kastamonu 10 Aralık 1919 · AS_GT_KADINMITING1919 · önerilen 11.12 16:30 (gündem, otomatik, eskiz)
 - [10.12.2026] Fenerbahçe–Anadolu Efes EuroLeague derbisi ↔ Türkiye'de basketbolun başlangıcı 1904–1921 · AS_SP_BASKET1904 · önerilen 11.12 19:30 (gündem, otomatik, 2D)
+- [11.12.2026] Türkiye'de 2,3 milyon şirket (Yeni Şafak manşeti) ↔ ilk anonim şirket Şirket-i Hayriye 1851 · AS_GT_SIRKET1851 · önerilen 12.12 10:00 (gündem, otomatik, eskiz)
+- [11.12.2026] HGS'de tek işlemle ödeme ↔ Galata Köprüsü geçiş ücreti 1845–1930 · AS_GT_KOPRU1845 · önerilen 12.12 13:00 (gündem, otomatik, 2D)
+- [11.12.2026] İstanbul 2027 Avrupa Oyunları tanıtımı ↔ 1971 İzmir Akdeniz Oyunları · AS_SP_AKDENIZ1971 · önerilen 12.12 16:30 (gündem, otomatik, eskiz)
+- [11.12.2026] MEB'in 283 terimlik yapay zekâ sözlüğü ↔ Dîvânu Lugâti't-Türk 1072–1074, tek nüsha · AS_GT_DIVAN1072 · önerilen 12.12 19:30 (gündem, otomatik, 2D)

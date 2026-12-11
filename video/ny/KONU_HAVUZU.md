@@ -184,7 +184,8 @@ Her parti: 3 konu kartı + 3 TTS metni + 3 önizleme isteği tek commit. Ömer �
 - Not: Süreler 63/65/67 sn (Gemini Puck, ilk denemede tam) — hedefin üstünde; Puck'ta YM/SQ ~85, HF ~75 kelimeyi aşma. Havuza teslim, plan 10-12.02 13:00 (onay bekliyor).
 
 ## Parti 28 — Karışık formatlar (2026-12-11)
-- [~] NY_EN_15_GENC · Ortanca yaşı en düşük 3 il (TÜİK ADNKS 2025): Siirt 25, Şırnak 23,3, Şanlıurfa 21,8 (Türkiye 34,9, Sinop 44) — kanca: "Bir ilimizde nüfusun yarısı 22 yaşından genç" (EN_14'ün tersi)
-- [~] NY_BL_15_SANAYI · 3 sanayi durağı: Kayseri ilk uçak fabrikası 1926 (Junkers ortaklığı), Eskişehir Devrim 1961 (4 adet), Bursa Togg Gemlik fabrikası 2022 (29 Ekim; açılışta Devrim sergilendi) — kanca: "İlk yerli otomobil ilk gün neden durdu?" → benzini bitmişti
-- [~] NY_HF_17_RENK · Görsel hafıza "5 saniye bak, 3 soruyu bil": Isparta, Sivas, Erzincan (+Ardahan, Çanakkale) — turuncu/yeşil/mor soruldu; bilgiler Eğirdir Gölü, Divriği Ulu Camii (UNESCO), Erzincan tulum peyniri (AB tescilli)
+- [x] NY_EN_15_GENC · Ortanca yaşı en düşük 3 il (TÜİK ADNKS 2025): Siirt 25, Şırnak 23,3, Şanlıurfa 21,8 (Türkiye 34,9, Sinop 44) — kanca: "Bir ilimizde nüfusun yarısı 22 yaşından genç" (EN_14'ün tersi)
+- [x] NY_BL_15_SANAYI · 3 sanayi durağı: Kayseri ilk uçak fabrikası 1926 (Junkers ortaklığı), Eskişehir Devrim 1961 (4 adet), Bursa Togg Gemlik fabrikası 2022 (29 Ekim; açılışta Devrim sergilendi) — kanca: "İlk yerli otomobil ilk gün neden durdu?" → benzini bitmişti
+- [x] NY_HF_17_RENK · Görsel hafıza "5 saniye bak, 3 soruyu bil": Isparta, Sivas, Erzincan (+Ardahan, Çanakkale) — turuncu/yeşil/mor soruldu; bilgiler Eğirdir Gölü, Divriği Ulu Camii (UNESCO), Erzincan tulum peyniri (AB tescilli)
 - Not: Ortanca yaşta haberler yalnız ilk 3 ili sayıyla veriyor, liste 3'le sınırlandı. Devrim'in yapım süresi (130 gün / 4,5 ay), mühendis sayısı, durmadan önce gittiği mesafe; TOMTAŞ'ın ürettiği uçak sayısı (18/100+/130/200), Vecihi Hürkuş'un ilk uçuş yeri ve İzmir–Aydın demiryolunun başlangıç yılı (1856/1858/1866) çelişkili, kullanılmadı. Eğirdir Gölü'nün büyüklük sırası (2./4.) farklı, verilmedi.
+- Not: Süreler 51/45/59 sn (Gemini Charon/Charon/Puck), sesler ilk denemede tam; havuza teslim, plan 13-15.02 13:00 (onay bekliyor). BL_15 hedefin biraz altında (106 kelime ≈ 45 sn); bilgi videolarında ~115 kelime hedefle.

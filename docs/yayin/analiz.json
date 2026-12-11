@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-11T23:24+03:00",
+ "olusturma": "2026-12-11T23:35+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -1221,7 +1221,7 @@
    "neden": "videoların %75'i tuttu (eşik 165 izlenme / 48 sa)",
    "olculen": 4,
    "erken": 0,
-   "medyan_48sa": 325,
+   "medyan_48sa": 326,
    "tutma_orani": 75,
    "izlenme_yuzde": 42,
    "en_iyi": {
@@ -1232,15 +1232,15 @@
   }
  ],
  "esikler": {
-  "Kozmos Lab TR": 216,
   "Estudio Antiguo": 159,
-  "Ancient Studio": 219,
-  "Yolu Seç !": 8023,
-  "Antik Stüdyo": 637,
   "Kozmos Lab": 95,
   "Ömür Dediğin": 165,
   "Nasıl Yapıldı": 261,
-  "LVL MAX": 3315
+  "Yolu Seç !": 8023,
+  "Kozmos Lab TR": 216,
+  "Ancient Studio": 219,
+  "LVL MAX": 3315,
+  "Antik Stüdyo": 637
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1332,7 +1332,7 @@
    },
    "21:00": {
     "n": 10,
-    "medyan": 36
+    "medyan": 34
    },
    "23:00": {
     "n": 2,
@@ -1506,7 +1506,7 @@
    },
    "06:00": {
     "n": 6,
-    "medyan": 4
+    "medyan": 5
    },
    "12:00": {
     "n": 6,
@@ -2276,6 +2276,11 @@
  ],
  "en_zayif": [
   {
+   "kanal": "Kozmos Lab",
+   "baslik": "What is a supermoon? 🌕 #shorts",
+   "i48": 0
+  },
+  {
    "kanal": "LVL MAX",
    "baslik": "Çalıntı Araçla Kavşağa Daldı, İçinde 2 Çocuk Varken Kaçmaya Çalıştı!",
    "i48": 0
@@ -2293,11 +2298,6 @@
   {
    "kanal": "LVL MAX",
    "baslik": "Dev Sel ve Çamur Dalgası Sınır Kapısını Saniyeler İçinde Yuttu! (Açı 1) #shorts",
-   "i48": 0
-  },
-  {
-   "kanal": "LVL MAX",
-   "baslik": "2025 NBA En İyi 10 Hareket! (Tekrarsız Hızlı Sıralama #10 → #1) #shorts",
    "i48": 0
   }
  ]

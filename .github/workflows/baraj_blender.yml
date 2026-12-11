@@ -5,13 +5,14 @@ on:
     inputs:
       genislik: {description: "render genişliği", required: false, default: "720"}
       ornek: {description: "örnek sayısı", required: false, default: "24"}
+      parcalar: {description: "JSON parça listesi", required: false, default: "[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]"}
 jobs:
   render:
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     strategy:
       fail-fast: false
-      matrix: {parca: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]}
+      matrix: {parca: "${{ fromJSON(inputs.parcalar) }}"}
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: icerik/baraj/bl}

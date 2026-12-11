@@ -157,6 +157,30 @@ def mesh_from(name, v, faces, smooth=True):
     if smooth: me.shade_smooth()
     ob = bpy.data.objects.new(name, me); sc.collection.objects.link(ob); return ob
 terrain = mesh_from('Arazi', verts, q)
+
+from math import comb
+def tun_route(kx, n=80):
+    o = kx * 3.2; ctrl = [(-8, -78), (-40 - o, -55), (-58 - o, -20), (-58 - o, 20), (-40 - o, 55), (-8, 78)]; m = len(ctrl) - 1; out = []
+    for j in range(n):
+        t = j / (n - 1)
+        x = sum(comb(m, i) * (1 - t) ** (m - i) * t ** i * ctrl[i][0] for i in range(m + 1))
+        z = sum(comb(m, i) * (1 - t) ** (m - i) * t ** i * ctrl[i][1] for i in range(m + 1))
+        out.append((x, z))
+    return out
+def xr_of(s):
+    i, u = s['i'], s['u']
+    if i == 2: return sm(.05, .3, u)
+    if i == 3: return 1.
+    if i == 7: return sm(0, .08, u) * (1 - sm(.3, .45, u))
+    return 0.
+RP = np.array(tun_route(1, 200))
+VX, VZ = XX.ravel(), ZZ.ravel(); dmin = np.full(VX.shape, 1e9)
+for k in range(0, len(RP)):
+    dmin = np.minimum(dmin, np.hypot(VX - RP[k, 0], VZ - RP[k, 1]))
+XM = (smv(34, 10, dmin) * smv(2, 6, YY.ravel())).astype(np.float32)
+ca = terrain.data.color_attributes.new('xmask', 'FLOAT_COLOR', 'POINT')
+cols = np.zeros((len(XM), 4), np.float32); cols[:, 0] = XM; cols[:, 1] = XM; cols[:, 2] = XM; cols[:, 3] = 1
+ca.data.foreach_set('color', cols.ravel())
 m, nt, bs = mat('Arazi')
 tc = N(nt, 'ShaderNodeTexCoord'); sep = N(nt, 'ShaderNodeSeparateXYZ'); L(nt, tc.outputs['Object'], sep.inputs[0])
 n1 = N(nt, 'ShaderNodeTexNoise', Scale=.012, Detail=8., Roughness=.6); L(nt, tc.outputs['Object'], n1.inputs['Vector'])
@@ -184,6 +208,18 @@ v1 = N(nt, 'ShaderNodeTexVoronoi', Scale=.6); L(nt, tc.outputs['Object'], v1.inp
 n2 = N(nt, 'ShaderNodeTexNoise', Scale=1.6, Detail=10., Roughness=.7); L(nt, tc.outputs['Object'], n2.inputs['Vector'])
 hs_ = N(nt, 'ShaderNodeMath', operation='ADD'); L(nt, v1.outputs['Distance'], hs_.inputs[0]); L(nt, n2.outputs['Fac'], hs_.inputs[1])
 L(nt, bump(nt, hs_.outputs[0], .9, 2.), bs.inputs['Normal'])
+outN = [n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'][0]
+at = N(nt, 'ShaderNodeAttribute', attribute_name='xmask'); xv = N(nt, 'ShaderNodeValue')
+xv.outputs[0].default_value = 0.
+for f in range(1, NF + 1, 2):
+    xv.outputs[0].default_value = xr_of(S[f - 1]); xv.outputs[0].keyframe_insert('default_value', frame=f)
+fm = N(nt, 'ShaderNodeMath', operation='MULTIPLY', use_clamp=True); L(nt, at.outputs['Fac'], fm.inputs[0]); L(nt, xv.outputs[0], fm.inputs[1])
+tr_ = N(nt, 'ShaderNodeBsdfTransparent'); lw = N(nt, 'ShaderNodeLayerWeight', Blend=.35)
+em = N(nt, 'ShaderNodeEmission', Strength=1.2); em.inputs['Color'].default_value = hexc('#8fd6ff')
+g1 = N(nt, 'ShaderNodeMixShader'); L(nt, lw.outputs['Facing'], g1.inputs[0]); L(nt, tr_.outputs[0], g1.inputs[1]); L(nt, em.outputs[0], g1.inputs[2])
+g2 = N(nt, 'ShaderNodeMixShader', Fac=.18); g2.inputs[0].default_value = .18; L(nt, g1.outputs[0], g2.inputs[1]); L(nt, bs.outputs[0], g2.inputs[2])
+mx = N(nt, 'ShaderNodeMixShader'); L(nt, fm.outputs[0], mx.inputs[0]); L(nt, bs.outputs[0], mx.inputs[1]); L(nt, g2.outputs[0], mx.inputs[2])
+L(nt, mx.outputs[0], outN.inputs[0])
 terrain.data.materials.append(m)
 
 # çalılar (nehir kenarı + seyrek plato)
@@ -340,22 +376,22 @@ tcA = N(nt, 'ShaderNodeTexCoord'); mpA = N(nt, 'ShaderNodeMapping'); L(nt, tcA.o
 wA = N(nt, 'ShaderNodeTexWave', wave_type='BANDS', bands_direction='X', Scale=6.); L(nt, tcA.outputs['Generated'], wA.inputs['Vector'])
 wA.inputs['Phase Offset'].default_value = 0; wA.inputs['Phase Offset'].keyframe_insert('default_value', frame=1)
 wA.inputs['Phase Offset'].default_value = -TOTAL * 6; wA.inputs['Phase Offset'].keyframe_insert('default_value', frame=NF)
-emA = N(nt, 'ShaderNodeMath', operation='MULTIPLY'); L(nt, wA.outputs['Fac'], emA.inputs[0]); emA.inputs[1].default_value = 6.
+emA = N(nt, 'ShaderNodeMath', operation='MULTIPLY'); L(nt, wA.outputs['Fac'], emA.inputs[0]); emA.inputs[1].default_value = 3.
 L(nt, emA.outputs[0], bs.inputs['Emission Strength'])
 M_FLOW = m
-import itertools
+M_WFLOW = M_FLOW
 for kx in range(3):
-    o = kx * 3.2; ctrl = [(-8, -78), (-40 - o, -55), (-58 - o, -20), (-58 - o, 20), (-40 - o, 55), (-8, 78)]
-    # yoğun örnekle, araziye otur
-    from math import comb
-    pts = []
-    for j in range(60):
-        t = j / 59; n = len(ctrl) - 1
-        x = sum(comb(n, i) * (1 - t) ** (n - i) * t ** i * ctrl[i][0] for i in range(n + 1))
-        z = sum(comb(n, i) * (1 - t) ** (n - i) * t ** i * ctrl[i][1] for i in range(n + 1))
-        pts.append(B(x, max(h1(x, z), .2) + 2.5, z))
-    tb = tube(f'TunelOk{kx}', pts, 1.1, M_FLOW)
-    key_vis(tb, [s['tun'] > .5 and s['closed'] < .5 for s in S])
+    rp = tun_route(kx, 70); pts = []
+    for j, (x, z) in enumerate(rp):
+        yy = 1.4 if 3 < j < len(rp) - 4 else .9
+        pts.append(B(x, yy, z))
+    tb = tube(f'TunelSu{kx}', pts, 1.05, M_WFLOW)
+    key_vis(tb, [s['i'] in (2, 3, 7) and s['tun'] > .3 and s['closed'] < .5 for s in S])
+    for j in range(4, len(rp) - 4, 3):     # beton kaplama halkaları
+        x, z = rp[j]; x2, z2 = rp[j + 1]; ang = math.atan2(-(z2 - z), x2 - x)
+        bpy.ops.mesh.primitive_torus_add(major_radius=1.45, minor_radius=.32, major_segments=20, minor_segments=6, location=B(x, 1.4, z))
+        r = bpy.context.active_object; r.rotation_euler = (0, math.radians(90), ang); r.data.materials.append(M_CONC)
+        key_vis(r, [s['i'] in (2, 3, 7) and s['tun'] > .05 for s in S])
 for zz in (-78, 78):
     p = bpy.ops.mesh.primitive_torus_add(major_radius=3.2, minor_radius=.7, location=B(-12, .3, zz), rotation=(0, math.radians(90), 0))
     po = bpy.context.active_object; po.data.materials.append(M_CONC); po.scale = (1, 1, 1)

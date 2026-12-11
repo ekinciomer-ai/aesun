@@ -87,6 +87,10 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 64. Çocuk servisten indikten sonra başına gelenden servis sorumlu olmaz — KK_MIT_59 · teslim 10.12 (Yargıtay 11. HD E.2015/7921 K.2016/2503, onama: hostessiz, evin karşısında indirildi; servis şirketi dahil 8.683 TL maddi + 1.000 TL manevi) https://lexara.com.tr/karar/3293555
 65. Yola dökülmüş akaryakıta kayıp kaza yaptıysan zarar sana kalır — KK_MIT_60 · teslim 10.12 (Danıştay 15. D E.2014/4560 K.2017/1163, onama: ATK idare %100 kusurlu, 5.566 TL rücu) https://lexara.com.tr/karar/18748345
 
+66. Gece öndeki araca arkadan çarpan tek suçludur (ışıksız traktör) — KK_MIT_61 · teslim 11.12 (Yargıtay 12. CD E.2022/9026 K.2025/5176, onama: tepe lambasız/reflektörsüz traktör sürücüsü asli kusurlu, bilinçli taksir, 3 yıl 4 ay hapis → 15.200 TL adli para cezası üzerinden infaz, ehliyet 2 yıl) https://lexara.com.tr/karar/797105
+67. Yaya araca zarar verse de hiçbir şey ödemez — KK_MIT_62 · teslim 11.12 (Yargıtay 17. HD E.2017/472 K.2018/1272, onama: üst geçidi kullanmayan yaya 24.427 TL ödeyecek) https://lexara.com.tr/karar/2530299
+68. Gece yol bitip köprüden düştüysen suç tamamen sendedir — KK_MIT_63 · teslim 11.12 (Danıştay 15. D E.2016/4685 K.2017/2503, onama: işaretlemesiz yol sonu, idare %70, 13.650 TL) https://lexara.com.tr/karar/18748901
+
 ## Bekleyen (öncelik sırası)
 6. Park halindeki araca çarpıp gitmek önemsizdir — park halindeki araca çarpıp kaçma, tazminat/ceza
 7. Ambulansa yol verirken kırmızıda geçen cezalandırılır — geçiş üstünlüğü olan araç, kusur
@@ -97,10 +101,11 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 31. Yolda çalışan işçiye çarpan sürücü tek başına kusurludur — yol çalışması, işaretleme, kusur paylaşımı (01.12 eklendi)
 35. Kasko ödediyse karşı taraftan başka hiçbir şey istenemez — kasko rücu, değer kaybı, tazminat (03.12 eklendi)
 36. Yeşil ışıkta ambulansa yol vermek zorunda değilsin — geçiş üstünlüğü, sirenli ambulans, kavşak, kusur (04.12 eklendi)
-38. Kırmızı ışıkta sağa dönmek serbesttir — kırmızıda sağa dönüş, kavşak, kusur (06.12 eklendi)
+38. Kırmızı ışıkta sağa dönmek serbesttir — kırmızıda sağa dönüş, kavşak, kusur (06.12 eklendi; not 11.12: Yargıtay 12. CD E.2013/9772 K.2014/2367 onama uygun ama ceza miktarı metinde yok, miktarı net başka dava ara)
 41. Trafik ışıkları sararken hızlanmak suç değildir — sarı ışık, kavşak, kusur, ceza (06.12 eklendi)
-43. İşaretsiz hız kesiciye (kasis) hızlı giren tek suçludur — kasis, işaretleme, idare kusuru (07.12 eklendi)
+43. İşaretsiz hız kesiciye (kasis) hızlı giren tek suçludur — kasis, işaretleme, idare kusuru (07.12 eklendi; not 11.12: Lexara Danıştay'da 'kasis' araması sonuç vermedi)
 46. Kaza yerinde üçgen reflektör koymamak önemsizdir — reflektör, ikinci kaza, kusur (08.12 eklendi)
 47. Kırmızıda yaya geçidinde bekleyen araca arkadan çarpan tek suçludur — yaya geçidi, duran araç, zincirleme kaza (09.12 eklendi)
-49. Gece yol kenarında ışıksız duran traktöre çarpan tek suçludur — ışıksız tarım aracı, kusur paylaşımı (10.12 eklendi)
 50. Kavşakta yeşil yanınca bakmadan çıkabilirsin — kavşak içinde kalan araç, yeşil ışık, kusur (10.12 eklendi)
+51. Gece aydınlatma direkleri yanmıyorsa kaza tamamen sürücünün suçudur — yol aydınlatması arızası, rücu, kusur (11.12 eklendi)
+52. Önde giden aracın yükü yola düşerse kimse ödemez — yük düşmesi, arkadaki araç hasarı, tazminat (11.12 eklendi)

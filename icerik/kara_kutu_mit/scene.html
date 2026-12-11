@@ -2237,6 +2237,128 @@ function buildS27(){const s=new THREE.Scene();s.environment=ENV.day;s.background
  return {s,upd,M,bright:1.0}}
 S.push(buildS27());window.__S=S;
 
+// ================= SCENE 28 (S[27]): gece, aydınlatmasız iki yönlü yol + tepe üstü; tepe lambasız, reflektörü sönük römorklu traktöre arkadan çarpan otomobil (11.12, MİT #61) =================
+function makeTractor(){const g=new THREE.Group();
+ const body=new THREE.MeshPhysicalMaterial({color:0x2f6b2c,metalness:.3,roughness:.5,clearcoat:.4});const dark=new THREE.MeshStandardMaterial({color:0x1a1b1c,roughness:.8});const tire=new THREE.MeshStandardMaterial({color:0x161616,roughness:.95});const rim=new THREE.MeshStandardMaterial({color:0xb8a23a,roughness:.5,metalness:.3});
+ const eng=new THREE.Mesh(new THREE.BoxGeometry(1.0,.9,1.9),body);eng.position.set(0,1.25,1.0);eng.castShadow=true;g.add(eng);
+ const hood=new THREE.Mesh(new THREE.BoxGeometry(1.05,.12,1.95),body);hood.position.set(0,1.75,1.0);g.add(hood);
+ const seat=new THREE.Mesh(new THREE.BoxGeometry(1.3,.5,1.2),body);seat.position.set(0,1.3,-.4);g.add(seat);
+ [[-.62,.75],[.62,.75],[-.62,-.95],[.62,-.95]].forEach(([x,z])=>{const p=new THREE.Mesh(new THREE.BoxGeometry(.07,1.6,.07),dark);p.position.set(x,2.3,z);g.add(p)});
+ const roof=new THREE.Mesh(new THREE.BoxGeometry(1.45,.08,1.9),dark);roof.position.set(0,3.1,-.1);g.add(roof);
+ const ex=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,1.0,8),dark);ex.position.set(.35,2.25,1.6);g.add(ex);
+ const W=[];const wh=(x,z,r,w)=>{const m=new THREE.Group();const t=new THREE.Mesh(new THREE.CylinderGeometry(r,r,w,24),tire);t.rotation.z=Math.PI/2;m.add(t);const c=new THREE.Mesh(new THREE.CylinderGeometry(r*.55,r*.55,w+.02,16),rim);c.rotation.z=Math.PI/2;m.add(c);m.position.set(x,r,z);g.add(m);W.push(m)};
+ wh(-.85,-.6,.78,.45);wh(.85,-.6,.78,.45);wh(-.7,1.6,.45,.3);wh(.7,1.6,.45,.3);
+ const hl=new THREE.MeshStandardMaterial({color:0xdddddd,emissive:0xfff1c8,emissiveIntensity:2.5});[-.35,.35].forEach(x=>{const h=new THREE.Mesh(new THREE.CircleGeometry(.09,12),hl);h.position.set(x,1.3,1.96);g.add(h)});
+ // römork
+ const trM=new THREE.MeshStandardMaterial({color:0x6b4a2c,roughness:.9});const R=new THREE.Group();R.position.set(0,0,-1.6);g.add(R);
+ const bar=new THREE.Mesh(new THREE.BoxGeometry(.12,.12,1.2),dark);bar.position.set(0,.7,-.4);R.add(bar);
+ const bed=new THREE.Mesh(new THREE.BoxGeometry(2.0,.2,4.0),trM);bed.position.set(0,.95,-3.0);bed.castShadow=true;R.add(bed);
+ [-1,1].forEach(sx=>{const sd=new THREE.Mesh(new THREE.BoxGeometry(.06,.6,4.0),trM);sd.position.set(sx*.98,1.35,-3.0);R.add(sd)});
+ const fr=new THREE.Mesh(new THREE.BoxGeometry(2.0,.6,.06),trM);fr.position.set(0,1.35,-1.0);R.add(fr);const bk=new THREE.Mesh(new THREE.BoxGeometry(2.0,.6,.06),trM);bk.position.set(0,1.35,-5.0);R.add(bk);
+ [-.9,.9].forEach(x=>{const t=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.28,20),tire);t.rotation.z=Math.PI/2;t.position.set(x,.42,-3.0);R.add(t);W.push(t)});
+ // eskimiş, kirli reflektör levhası + sönük arka lambalar
+ const dirtyRef=new THREE.MeshStandardMaterial({color:0x4a3a2a,emissive:0x3a1408,emissiveIntensity:.25,roughness:1});
+ const rp=new THREE.Mesh(new THREE.PlaneGeometry(.5,.18),dirtyRef);rp.rotation.y=Math.PI;rp.position.set(0,1.25,-5.04);R.add(rp);
+ const tlM=new THREE.MeshStandardMaterial({color:0x3a0000,emissive:0xff1a00,emissiveIntensity:.9});[-.85,.85].forEach(x=>{const l=new THREE.Mesh(new THREE.CircleGeometry(.05,10),tlM);l.rotation.y=Math.PI;l.position.set(x,.9,-5.11);R.add(l)});
+ const back=new THREE.Object3D();back.position.set(0,1.2,-5.0);R.add(back);
+ g.userData={W,back};return g}
+function buildS28(){const s=new THREE.Scene();s.environment=ENV.night;s.background=new THREE.Color(0x0a0e18);s.environmentIntensity=.32;s.fog=new THREE.FogExp2(0x0d121c,.010);
+ s.add(new THREE.HemisphereLight(0x8a9ab8,0x2a2622,.38));const moon=new THREE.DirectionalLight(0xa9b8d8,1.0);moon.position.set(-25,40,30);s.add(moon);
+ const ZC=150,HH=3.2;const hf=z=>HH*Math.exp(-(((z-ZC)/42)**2));const sl=z=>(hf(z+.5)-hf(z-.5));
+ const hillPlane=(w,l,nw,nl,cx,cz,mat,y0)=>{const geo=new THREE.PlaneGeometry(w,l,nw,nl);const p=geo.attributes.position;for(let i=0;i<p.count;i++){const wz=cz-p.getY(i);p.setZ(i,hf(wz)+(y0||0))}geo.computeVertexNormals();const m=new THREE.Mesh(geo,mat);m.rotation.x=-Math.PI/2;m.position.set(cx,0,cz);m.receiveShadow=true;s.add(m);return m};
+ hillPlane(400,700,4,350,0,150,new THREE.MeshStandardMaterial({map:grassPhoto,roughness:1,color:0x4e5844}),-.05);
+ hillPlane(6.6,700,1,350,0,150,asphaltMat([2,120]),0);
+ const dm=paintMat;for(let z=-150;z<450;z+=9){const st=new THREE.Mesh(new THREE.PlaneGeometry(.13,4.5),dm);st.rotation.x=-Math.PI/2+Math.atan(sl(z));st.position.set(0,hf(z)+.02,z);s.add(st)}
+ const r=rng(2801);const tr=(x,z,sc)=>{const gg=new THREE.Group();tree(gg,x,z,sc,r);gg.position.y=hf(z)-.1;s.add(gg)};
+ for(let i=0;i<70;i++){const side=r()<.5?-1:1;tr(side*(15+r()*45),-50+r()*400,1+r()*.9)}
+ // uzak köy ışıkları
+ const wm=new THREE.MeshStandardMaterial({color:0x111111,emissive:0xffc777,emissiveIntensity:2});for(let i=0;i<10;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(6,3.5,5),new THREE.MeshStandardMaterial({color:0x1a1c20}));const bz=ZC+60+r()*120;b.position.set((r()<.5?-1:1)*(30+r()*40),1.7+hf(bz),bz);s.add(b);const w=new THREE.Mesh(new THREE.PlaneGeometry(.9,.6),wm);w.position.set(b.position.x,b.position.y+.4,bz-2.55);w.rotation.y=Math.PI;s.add(w)}
+ const T=makeTractor();s.add(T);const C=makeCar(0x9aa0a6);s.add(C);
+ const sp=new THREE.SpotLight(0xfff1d6,380,80,.40,.5,1.2);sp.position.set(0,1.0,1.8);C.add(sp);const spt=new THREE.Object3D();spt.position.set(0,0,30);C.add(spt);sp.target=spt;C.userData.hl.emissiveIntensity=3;
+ const tsp=new THREE.SpotLight(0xfff1d6,120,45,.45,.5,1.3);tsp.position.set(0,1.3,2);T.add(tsp);const tst=new THREE.Object3D();tst.position.set(0,0,20);T.add(tst);tsp.target=tst;
+ const M={ti:6.2,vT:5,vC:19,xL:-1.75};M.zT=ZC+4;M.zI=M.zT-6.6-2.2; // çarpma anında C merkezi
+ const sh=shards(s,80),du=dust(s,10,0x8c8478);
+ function upd(lt){const dt=lt-M.ti;
+  let zt=M.zT+M.vT*Math.min(dt,0)+(dt>0?(1-Math.exp(-dt*3))*1.6:0);T.position.set(M.xL,hf(zt),zt);T.rotation.set(-Math.atan(sl(zt)),dt>0?.08*sm(dt/.6):0,0);T.userData.W.forEach(w=>w.rotation.x=zt/.6);
+  let zc;if(dt<0)zc=M.zI+M.vC*dt;else{const k=3.5;zc=M.zI+(M.vC-M.vT)*.15*(1-Math.exp(-dt*k))/k+M.vT*.0;}
+  C.position.set(M.xL,hf(zc),zc);C.rotation.set(-Math.atan(sl(zc)),0,0);spinWheels(C,zc);C.userData.bl.emissiveIntensity=dt>-.4?6:.5;
+  const ip=new THREE.Vector3(M.xL,hf(M.zI+2.2)+.8,M.zI+2.3);sh.upd(ip,dt,new THREE.Vector3(0,.3,1));du.upd(ip.clone(),dt);
+  return {dt,car:C,tr:T,back:T.userData.back,M,hf}}
+ return {s,upd,M,bright:1.35}}
+S.push(buildS28());window.__S=S;
+
+// ================= SCENE 29 (S[28]): gündüz, şehirde 2+2 bölünmüş geniş cadde + yaya üst geçidi; yaya geçidi kullanmadan yola girer, otomobil yayaya çarpıp önde duran araca vurur (11.12, MİT #62) =================
+function buildS29(){const s=new THREE.Scene();s.environment=ENV.day;s.background=ENV.day;s.backgroundBlurriness=.3;s.environmentIntensity=.9;s.fog=new THREE.Fog(0xc4ccd2,80,300);
+ const sun=new THREE.DirectionalLight(0xfff0dc,2.7);sun.position.set(-30,48,10);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-50,right:50,top:50,bottom:-50,far:220});sun.shadow.bias=-.0004;s.add(sun);s.add(new THREE.HemisphereLight(0xdfe8ff,0x50463c,.6));const sunT=sun.target;s.add(sunT);
+ const ZP=80,ZO=ZP+26;
+ const gnd=new THREE.Mesh(new THREE.PlaneGeometry(300,900),concreteMat([60,180]));gnd.rotation.x=-Math.PI/2;gnd.position.set(0,-.02,100);s.add(gnd);
+ const rd=new THREE.Mesh(new THREE.PlaneGeometry(15.4,900),asphaltMat([4,180]));rd.rotation.x=-Math.PI/2;rd.position.z=100;rd.receiveShadow=true;s.add(rd);
+ for(let z=-300;z<500;z+=9){stripe(s,-3.5,z,.15,4.5);stripe(s,3.5,z,.15,4.5)}stripe(s,-6.9,100,.15,900);stripe(s,6.9,100,.15,900);
+ const cm=concreteMat([1,80]);const med=new THREE.Mesh(new THREE.BoxGeometry(.9,.25,900),cm);med.position.set(0,.12,100);s.add(med);
+ [-1,1].forEach(sx=>{const kb=new THREE.Mesh(new THREE.BoxGeometry(4,.18,900),concreteMat([2,300]));kb.position.set(sx*9.7,.09,100);kb.receiveShadow=true;s.add(kb)});
+ // yaya üst geçidi
+ const ovM=new THREE.MeshStandardMaterial({color:0x5d7da8,roughness:.6,metalness:.3});const ovD=concreteMat([4,1]);
+ const deck=new THREE.Mesh(new THREE.BoxGeometry(26,.5,2.6),ovD);deck.position.set(0,5.6,ZO);deck.castShadow=true;s.add(deck);
+ [-1,1].forEach(sz=>{const rl=new THREE.Mesh(new THREE.BoxGeometry(26,1.1,.08),ovM);rl.position.set(0,6.4,ZO+sz*1.25);s.add(rl)});
+ const roofO=new THREE.Mesh(new THREE.BoxGeometry(26,.12,3.0),ovM);roofO.position.set(0,8.2,ZO);s.add(roofO);
+ [-12,-4,4,12].forEach(x=>{const c=new THREE.Mesh(new THREE.BoxGeometry(.5,5.6,.5),ovM);c.position.set(x,2.8,ZO);s.add(c)});
+ [-1,1].forEach(sx=>{const st=new THREE.Mesh(new THREE.BoxGeometry(2.0,.4,12),ovD);st.position.set(sx*12.4,2.8,ZO+6.2);st.rotation.x=Math.atan(5.6/11);s.add(st);const tw=new THREE.Mesh(new THREE.BoxGeometry(2.4,8.4,2.8),ovM);tw.position.set(sx*12.4,4.2,ZO);s.add(tw)});
+ const pt=canvasTex(512,128,(g,w,h)=>{g.fillStyle='#1d5fb4';g.fillRect(0,0,w,h);g.fillStyle='#fff';g.font='bold 58px sans-serif';g.textAlign='center';g.fillText('YAYA ÜST GEÇİDİ',w/2,84)});
+ const sg=new THREE.Mesh(new THREE.PlaneGeometry(6.4,1.4),new THREE.MeshStandardMaterial({map:pt,roughness:.6}));sg.position.set(-3,6.1,ZO-1.32);sg.rotation.y=Math.PI;s.add(sg);
+ const r=rng(2901);for(let i=0;i<9;i++){building(s,-(20+r()*6),-60+i*42,16,16,12+r()*14,1100+i,false);building(s,20+r()*6,-50+i*42,16,16,12+r()*14,1120+i,false)}
+ for(let z=-80;z<300;z+=16){tree(s,-11.2,z,.9,r);tree(s,11.2,z+8,.9,r)}
+ const C=makeCar(0xf2f2ee),V=makeCar(0x8e2a22);s.add(C,V);V.userData.bl.emissiveIntensity=6;
+ const L=[makeCar(0x2c4a7a),makeCar(0x444a50)];L.forEach(o=>s.add(o));const O=[makeCar(0xc9c9c4),makeCar(0x6a7f5a),makeCar(0x222)];O.forEach(o=>{o.rotation.y=Math.PI;s.add(o)});
+ const P=makePed();s.add(P.m);
+ const M={ti:6.2,v:12,xR:-5.25,ZP,pv:1.4,xP0:-8.0};M.zI=ZP-2.25;M.tw=M.ti-(M.xP0+6.0)/-M.pv; // yaya yürümeye başlama
+ const sh=shards(s,70),du=dust(s,8);
+ function upd(lt){const dt=lt-M.ti;let zc,ry=0;
+  if(dt<0)zc=M.zI+M.v*dt-(dt>-1?.9*(dt+1)**2*0:0);else{const k=3;zc=M.zI+M.v*(1-Math.exp(-dt*k))/k;ry=.05*sm(dt/.5)}
+  C.position.set(M.xR,0,zc);C.rotation.set(0,ry,0);spinWheels(C,zc);C.userData.bl.emissiveIntensity=dt>-.35?6:.5;
+  V.position.set(M.xR,0,ZP+6.5+(dt>.5?.4*sm((dt-.5)/.4):0));
+  L.forEach((o,i)=>{const oz=ZP-60+i*30+11*lt;o.position.set(-1.75,0,oz);spinWheels(o,oz)});
+  O.forEach((o,i)=>{const oz=ZP+140-i*55-13*lt;o.position.set(i%2?5.25:1.75,0,oz);spinWheels(o,oz)});
+  let px,pr=Math.PI/2,ptm;if(lt<M.tw){px=M.xP0;ptm=0}else{px=M.xP0+M.pv*(lt-M.tw);ptm=lt-M.tw}
+  P.m.position.set(px,px<-7.6?.18:0,ZP);P.m.rotation.y=pr;P.mixer.setTime(ptm*1.1+.2);P.m.visible=dt<0;
+  const ip=new THREE.Vector3(M.xR-.4,.9,ZP);sh.upd(ip,dt,new THREE.Vector3(0,.2,1));du.upd(ip.clone().setY(.3),dt);
+  sun.position.set(zc-30,48,zc+10);sunT.position.set(0,0,zc);
+  return {dt,car:C,stop:V,ped:P.m,ov:sg,M}}
+ return {s,upd,M,bright:1.0}}
+S.push(buildS29());window.__S=S;
+
+// ================= SCENE 30 (S[29]): gece, aydınlatmasız/çizgisiz toprak yol akarsu kıyısında aniden biter (bariyer/levha yok), yandaki köprüye bağlanmaz; otomobil düz devam edip akarsuya düşer (11.12, MİT #63) =================
+function buildS30(){const s=new THREE.Scene();s.environment=ENV.night;s.background=new THREE.Color(0x0a0e18);s.environmentIntensity=.32;s.fog=new THREE.FogExp2(0x0d121c,.011);
+ s.add(new THREE.HemisphereLight(0x8a9ab8,0x2a2622,.4));const moon=new THREE.DirectionalLight(0xa9b8d8,1.1);moon.position.set(-25,40,30);s.add(moon);
+ const ZE=120,ZF=ZE+22,WY=-4.2;
+ const dirtT=canvasTex(512,512,(g,w,h)=>{noiseFill(g,w,h,[128,104,78],38,29,0.03);const rr=rng(31);for(let i=0;i<500;i++){g.fillStyle=`rgba(60,45,30,${.2+rr()*.4})`;g.fillRect(rr()*w,rr()*h,2+rr()*4,2+rr()*4)}},[2,60]);dirtT.colorSpace=THREE.SRGBColorSpace;const dirtM=new THREE.MeshStandardMaterial({map:dirtT,roughness:1,bumpMap:bumpMap(21,[2,60]),bumpScale:1.5});
+ const gm=new THREE.MeshStandardMaterial({map:grassPhoto,roughness:1,color:0x4e5844});
+ [[-250,ZE],[ZF,400]].forEach(([a,b])=>{const f=new THREE.Mesh(new THREE.PlaneGeometry(400,b-a),gm);f.rotation.x=-Math.PI/2;f.position.set(0,-.05,(a+b)/2);s.add(f)});
+ const rd=new THREE.Mesh(new THREE.PlaneGeometry(6,ZE+250),dirtM);rd.rotation.x=-Math.PI/2;rd.position.set(0,.0,(ZE-250)/2);rd.receiveShadow=true;s.add(rd);
+ // kıyı şevleri + akarsu
+ const bankM=new THREE.MeshStandardMaterial({map:dirtT,roughness:1,color:0x7a6a58});
+ [[ZE,1],[ZF,-1]].forEach(([z,d])=>{const b=new THREE.Mesh(new THREE.BoxGeometry(400,-WY+.2,1.2),bankM);b.position.set(0,WY/2,z+d*.6);s.add(b)});
+ const water=new THREE.Mesh(new THREE.PlaneGeometry(400,ZF-ZE),new THREE.MeshStandardMaterial({color:0x2a4d6e,emissive:0x0e2236,emissiveIntensity:1,roughness:.1,metalness:.4}));water.rotation.x=-Math.PI/2;water.position.set(0,WY+.8,(ZE+ZF)/2);s.add(water);
+ const bed=new THREE.Mesh(new THREE.PlaneGeometry(400,ZF-ZE),new THREE.MeshStandardMaterial({color:0x1a1612}));bed.rotation.x=-Math.PI/2;bed.position.set(0,WY,(ZE+ZF)/2);s.add(bed);
+ // yan taraftaki eski köprü (yol ona bağlanmıyor)
+ const cm=concreteMat([1,6]);const XB=11;const bd=new THREE.Mesh(new THREE.BoxGeometry(5,.6,ZF-ZE+6),cm);bd.position.set(XB,-.3,(ZE+ZF)/2);s.add(bd);
+ [-1,1].forEach(sx=>{const p=new THREE.Mesh(new THREE.BoxGeometry(.3,.8,ZF-ZE+6),cm);p.position.set(XB+sx*2.35,.4,(ZE+ZF)/2);s.add(p)});
+ const pr=new THREE.Mesh(new THREE.BoxGeometry(4,-WY,1.2),cm);pr.position.set(XB,WY/2,(ZE+ZF)/2);s.add(pr);
+ const r=rng(3001);for(let i=0;i<60;i++){const side=r()<.5?-1:1;tree(s,side*(7+r()*45),-120+r()*(ZE-130),1+r()*.9,r)}for(let i=0;i<30;i++){tree(s,(r()<.5?-1:1)*(6+r()*45),ZF+4+r()*120,1+r()*.9,r)}
+ // kıyıda sazlar
+ const reedM=new THREE.MeshStandardMaterial({color:0x3e4a30,roughness:1});for(let i=0;i<120;i++){const x=(r()-.5)*120;if(Math.abs(x)<4||Math.abs(x-XB)<4)continue;const rd2=new THREE.Mesh(new THREE.ConeGeometry(.08,1.2+r(),4),reedM);rd2.position.set(x,.5,ZE-.5-r()*2);s.add(rd2)}
+ const C=makeCar(0x6e7a86);s.add(C);
+ const sp=new THREE.SpotLight(0xfff1d6,380,70,.42,.5,1.2);sp.position.set(0,1.0,1.8);C.add(sp);const spt=new THREE.Object3D();spt.position.set(0,0,25);C.add(spt);sp.target=spt;C.userData.hl.emissiveIntensity=3;
+ const EDGE=new THREE.Object3D();EDGE.position.set(0,0,ZE);s.add(EDGE);const BR=new THREE.Object3D();BR.position.set(XB,.8,ZE+4);s.add(BR);
+ const M={ti:6.2,v:12,zE:ZE};M.zI=ZE-2.2;
+ const sh=shards(s,50),du=dust(s,10,0x8c8478);
+ function upd(lt){const dt=lt-M.ti;let z,y=0,rx=0;
+  if(dt<0)z=M.zI+M.v*dt;else{z=M.zI+M.v*dt*.9;y=-4.9*dt*dt;rx=Math.min(.9,dt*1.4);if(y<WY+.9){y=WY+.9}}
+  C.position.set(0,y,z);C.rotation.set(rx,0,0);spinWheels(C,z);C.userData.bl.emissiveIntensity=.5;
+  const ip=new THREE.Vector3(0,WY+1,M.zI+5);sh.upd(ip,dt-.6,new THREE.Vector3(0,.5,.4));du.upd(ip.clone(),dt-.6);
+  return {dt,car:C,edge:EDGE,br:BR,M}}
+ return {s,upd,M,bright:1.4}}
+S.push(buildS30());window.__S=S;
+
 
 window.__S=S;window.__THREE=THREE;window.__testCam=function(si,u,lt,P,L,f){const sc=S[si];const st=sc[u](lt);camera.position.set(...P);camera.fov=f||48;camera.updateProjectionMatrix();camera.lookAt(new THREE.Vector3(...L));renderer.toneMappingExposure=sc.bright||1;renderer.render(sc.s,camera);document.querySelectorAll('#ov,#tags,#cap').forEach(e=>e&&(e.innerHTML=''));return st.dt};
 // ---- kamera çekim listesi: CAMSEQ(t,T,st,[[çekim, başlangıç-anahtarı, +sn], ...]) ----
@@ -2628,6 +2750,164 @@ window.renderMit5=function(t){const sc=S[0];const lt=lt5(t);const st=sc.upd(lt);
  if(t>=T5.slow&&t<T5.karar&&d<-.05){tg+=tag3(st.B,1.9,'KEMER?','#ffd60a','#111')}
  tags.innerHTML=tg;return true};
 
+const T64=await (await fetch('tl/mit64_tl.json?'+Date.now())).json();
+function lt64(t){const M=T64.map;if(t<T64.kaza)return 0.5+t*.2;if(t<T64.poll){for(let i=0;i<M.length-1;i++){if(t<=M[i+1][0])return lerp(M[i][1],M[i+1][1],(t-M[i][0])/(M[i+1][0]-M[i][0]))}return M[M.length-1][1]}
+ const lf=M[M.length-1][1];if(t<T64.rew)return lf;if(t<T64.rew+T64.rewDur)return lerp(lf,T64.rwTo,sm((t-T64.rew)/T64.rewDur));if(t<T64.slow)return T64.rwTo;if(t<T64.karar)return T64.rwTo+(t-T64.slow)*T64.slowRate;const l2=T64.rwTo+(T64.karar-T64.slow)*T64.slowRate;return l2+(t-T64.karar)*.15}
+function pbar64(t){const st=[['MİT',0],['KAZA',T64.kaza],['OYLA',T64.poll],['KARAR',T64.karar],['DERS',T64.ders]];let cur=0;st.forEach((s,i)=>{if(t>=s[1])cur=i});
+ return `<div style="position:absolute;left:5%;right:5%;top:10.2%;display:flex;gap:2%">`+st.map((s,i)=>{const nx=st[i+1]?st[i+1][1]:T64.end;const f=i<cur?100:i===cur?Math.min(1,(t-s[1])/(nx-s[1]))*100:0;return `<div style="flex:1;text-align:center;font-size:calc(var(--W)*0.024);font-weight:800;letter-spacing:.06em;opacity:${i<=cur?1:.45}"><div style="height:5px;border-radius:3px;margin-bottom:4px;background:linear-gradient(90deg,#ff7a00 ${f}%,rgba(255,255,255,.25) 0)"></div>${s[0]}</div>`}).join('')+`</div>`}
+function hook64(t){const e=T64.kaza;if(t>e)return '';const o=1-sm((t-e+.4)/.4);const s1=fadeIn(t,.2,.3),s2=fadeIn(t,3.4,.3);const st=clamp((t-4.4)/.25,0,1);
+ return `<div style="position:absolute;left:6%;right:6%;top:22%;opacity:${o};text-align:center;font-family:'Anton';line-height:1.05">
+ <div style="display:inline-block;background:#ff7a00;color:#111;padding:.1em .5em;font-size:calc(var(--W)*0.045);letter-spacing:.1em;opacity:${s1}">MİT #63</div>
+ <div style="font-size:calc(var(--W)*0.09);margin-top:.3em;opacity:${s1};transform:scale(${lerp(1.15,1,sm((t-.2)/.4))});text-shadow:0 4px 20px #000">“YOL BİTTİ,<br>KÖPRÜDEN DÜŞTÜN:<br><span style="color:#ffb15c;font-size:1.25em">SUÇ</span><br>TAMAMEN SENDE”</div>
+ <div style="font-size:calc(var(--W)*0.06);margin-top:.5em;opacity:${s2};text-shadow:0 4px 20px #000;font-family:'Fira Sans';font-weight:900">Peki mahkeme<br><span style="color:#ff453a">ne dedi?</span></div>
+ <div style="display:inline-block;margin-top:.4em;border:5px solid #ffd60a;color:#ffd60a;padding:.05em .4em;font-size:calc(var(--W)*0.09);border-radius:10px;opacity:${st};transform:rotate(-8deg) scale(${lerp(2.2,1,sm(st))})">GERÇEK DAVA</div></div>`}
+function poll64(t){const a=T64.poll,e=T64.rew;if(t<a||t>e)return '';const o=fadeIn(t,a,.3)*(1-sm((t-e+.35)/.35));
+ const opts=[['A', 'Hiçbir şey ödemedi'], ['B', 'Kusuru oranında ödedi'], ['C', 'Zararın tamamını ödedi']];
+ const cd=T64.cd0,left=Math.max(0,Math.ceil(5-(t-cd)));const prog=clamp((t-cd)/5,0,1);const R=34,C=2*Math.PI*R;
+ let h=`<div id="card" style="top:20%;opacity:${o};text-align:left"><div class="hd" style="font-size:calc(var(--W)*0.066)">İDAREYE NE OLDU?</div>`;
+ opts.forEach(([k,txt],i)=>{const oi=fadeIn(t,a+.5+i*.45,.3);const pulse=t>cd?1+.04*Math.sin(t*9+i):1;h+=`<div style="display:flex;align-items:center;gap:4%;margin:.45em 0;padding:.45em .6em;border-radius:12px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);opacity:${oi};transform:translateX(${(1-oi)*40}px) scale(${pulse});font-size:calc(var(--W)*0.047);font-weight:800"><span style="flex:none;width:1.6em;height:1.6em;border-radius:50%;background:#ff7a00;color:#111;display:flex;align-items:center;justify-content:center;font-family:'Anton'">${k}</span>${txt}</div>`});
+ h+=`<div style="display:flex;align-items:center;justify-content:space-between;margin-top:.6em;opacity:${fadeIn(t,cd-.2)}"><div style="font-size:calc(var(--W)*0.045);font-weight:800;color:#ffd60a">💬 Harfini yoruma yaz!</div>
+ <svg width="${W*0.17}" height="${W*0.17}" viewBox="0 0 80 80"><circle cx="40" cy="40" r="${R}" fill="rgba(0,0,0,.5)" stroke="rgba(255,255,255,.2)" stroke-width="7"/><circle cx="40" cy="40" r="${R}" fill="none" stroke="#ff7a00" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*prog}" transform="rotate(-90 40 40)"/><text x="40" y="51" text-anchor="middle" font-family="Anton" font-size="32" fill="#fff">${left}</text></svg></div></div>`;return h}
+function rew64(t){const a=T64.rew,e=a+T64.rewDur;if(t<a||t>e+.2)return '';const o=1-sm((t-e)/.2);
+ return `<div style="position:absolute;inset:0;opacity:${o};background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 2px,transparent 2px 5px)"></div><div style="position:absolute;left:6%;top:24%;font-family:'Anton';font-size:calc(var(--W)*0.11);color:#fff;text-shadow:3px 0 #ff2d55,-3px 0 #0af;opacity:${o*(Math.floor(t*6)%2?1:.75)}">◀◀ GERİ SAR</div>`}
+function verdict64(t){const a=T64.karar,e=T64.ders;if(t<a||t>e)return '';const o=fadeIn(t,a)*(1-sm((t-e+.4)/.4));
+ let h=`<div id="card" style="top:18%;opacity:${o}"><div class="hd">MAHKEMENİN GEREKÇESİ</div>`;
+ T64.reasons.forEach(([b,txt])=>{if(t<b)return;const u=fadeIn(t,b);h+=`<div style="display:flex;gap:3%;align-items:center;font-size:calc(var(--W)*0.04);font-weight:700;padding:.25em 0;opacity:${u};transform:translateX(${(1-u)*30}px)"><span style="color:#34c759;font-weight:900">✓</span>${txt}</div>`});
+ if(t>=T64.hukum){const u=fadeIn(t,T64.hukum);h+=`<div style="display:flex;justify-content:space-between;align-items:center;margin-top:.5em;opacity:${u};font-size:calc(var(--W)*0.042);font-weight:900"><span>SONUÇ: İDARE 13.650 TL ÖDEYECEK</span><span style="background:#34c759;color:#111;border-radius:6px;padding:.05em .45em;font-size:.8em">Doğru şık: B</span></div>`}
+ return h+'</div>'+(t>=T64.onay?stampH(t,T64.onay,'DANIŞTAY<br>ONADI','#34c759',e).replace('class="stamp" style="','class="stamp" style="top:69.5%;right:auto;left:18%;font-size:calc(var(--W)*0.06);'):'')}
+function ders64(t){const a=T64.ders;if(t<a)return '';const o=fadeIn(t,a);const n=fadeIn(t,T64.next);
+ return `<div id="card" style="top:20%;opacity:${o}"><div class="hd">MİT ÇÖKTÜ</div><div style="font-size:calc(var(--W)*0.047);font-weight:700;line-height:1.3">Yolu güvenli tutmayan <b style="color:#ffb15c">idare de öder.</b></div><div style="margin-top:.8em;padding:.6em .7em;border-radius:10px;background:rgba(52,199,89,.15);border:1px solid #34c759;opacity:${n};font-size:calc(var(--W)*0.042);font-weight:800">⚠️ Gece tanımadığın yolda<br><b style="color:#34c759">hızını düşür.</b></div></div>`}
+function cap64(t){for(const [a,b,txt] of T64.caps){if(t>=a&&t<b){const o=fadeIn(t,a,.15)*(1-sm((t-b+.15)/.15));return `<div id="cap" style="opacity:${o};bottom:7%">${txt}</div>`}}return ''}
+
+
+let LAMPS64=null,ARR64=null;
+window.renderMit64=function(t){const sc=S[29];const lt=lt64(t);const st=sc.upd(lt);
+ if(false){LAMPS64=[];ARR64=[];sc.s.traverse(o=>{if(o.isMesh&&o.material&&o.material.emissive&&o.geometry&&o.geometry.type==='CircleGeometry')LAMPS64.push(o.material);if(o.isMesh&&o.material&&o.material.isMeshBasicMaterial&&o.geometry&&o.geometry.type==='PlaneGeometry'&&o.material.transparent&&(o.material.color.getHex()===0xff3b30||o.material.color.getHex()===0x34c759))ARR64.push(o.material)})}
+ 
+ let P,L,f=46;
+ if(t<T64.kaza){{const cz=Math.min(st.car.position.z,st.M.zI);P=new THREE.Vector3(-6,8,cz-11);L=new THREE.Vector3(1.5,-1.5,cz+15);f=55;}}
+ else{{const cz=Math.min(st.car.position.z,st.M.zI);P=new THREE.Vector3(-6,8,cz-11);L=new THREE.Vector3(1.5,-1.5,cz+15);f=55;}if(t>=T64.karar){P=new THREE.Vector3(-9,9,st.M.zE-20);L=new THREE.Vector3(3,-1,st.M.zE+4);f=52;}}
+ camera.position.copy(P);camera.fov=f;camera.updateProjectionMatrix();camera.lookAt(L);renderer.toneMappingExposure=1.0;renderer.render(sc.s,camera);
+ let dim=0;if(t>=T64.poll&&t<T64.rew)dim=.45*fadeIn(t,T64.poll,.4);if(t>=T64.karar)dim=.3;
+ let blk=1-sm(t/.3);const d=st.dt;if(t<T64.poll&&d>=0){blk=Math.max(blk,d<.5?1:1-sm((d-.5)/.4))}
+ if(t>=T64.slow&&t<T64.karar&&d>=0)blk=Math.max(blk,1);
+ flash.style.background='#000';flash.style.opacity=Math.max(dim,blk);
+ let h=`<div id="brand"><div class="dot"></div><div>KARA KUTU<small>MİT Mİ GERÇEK Mİ?</small></div></div>`+pbar64(t)+hook64(t)+poll64(t)+rew64(t)+verdict64(t)+ders64(t)+cap64(t);
+ if(t>=T64.kaza&&t<T64.poll)h+=`<div style="position:absolute;right:6%;top:15%;font-weight:900;font-size:calc(var(--W)*0.03);background:rgba(0,0,0,.6);border:1px solid #fff;padding:.2em .6em;border-radius:6px">TEMSİLİ CANLANDIRMA</div>`;
+ if(t>=T64.poll&&t<T64.rew)h+=`<div style="position:absolute;right:6%;top:15%;font-weight:900;font-size:calc(var(--W)*0.036);background:rgba(255,255,255,.9);color:#111;padding:.2em .6em;border-radius:6px">❚❚ DURDURULDU</div>`;
+ if(t>=T64.slow&&t<T64.karar)h+=`<div style="position:absolute;right:6%;top:15%;opacity:${fadeIn(t,T64.slow)};font-weight:900;font-size:calc(var(--W)*0.036);background:#ff2d55;padding:.2em .6em;border-radius:6px">● YAVAŞ ÇEKİM</div>`;
+ if(t>=T64.slow&&t<T64.karar){T64.clues.forEach(([b,txt],i)=>{if(t<b)return;h+=`<div style="position:absolute;left:6%;right:6%;top:${22+i*6.2}%;opacity:${fadeIn(t,b)};transform:translateX(${(1-fadeIn(t,b))*-30}px);background:rgba(12,12,14,.85);border-left:5px solid #ffd60a;border-radius:8px;padding:.35em .6em;font-weight:800;font-size:calc(var(--W)*0.04)">🔎 ${txt}</div>`})}
+ if(t<T64.poll&&t>=T64._imp+.4){h+=`<div style="position:absolute;z-index:20;left:6%;right:6%;top:40%;text-align:center;font-family:'Anton';font-size:calc(var(--W)*0.085);opacity:${fadeIn(t,T64._imp+.4)};text-shadow:0 3px 14px #000">ARAÇ<br><span style="color:#ff453a">AKARSUYA DÜŞTÜ</span></div>`}
+ h+=`<div class="src" style="bottom:2.6%">Kaynak: Danıştay kararı · Kişi, plaka ve yer bilgisi verilmemiştir.</div>`;ui.innerHTML=h;
+ let tg='';if(t>=T64.kaza&&t<T64.poll&&d<-.05){tg+=tag3(st.car,1.9,'OTOMOBİL','#ffd60a','#111');tg+=tag3(st.edge,.8,'YOL BURADA BİTİYOR','#ff453a')}
+ if(t>=T64.slow&&t<T64.karar&&d<-.05){tg+=tag3(st.edge,.8,'BARİYER · LEVHA YOK','#ff453a');tg+=tag3(st.br,1.5,'KÖPRÜ','#ffd60a','#111')}
+ tags.innerHTML=tg;return true};
+
+const T63=await (await fetch('tl/mit63_tl.json?'+Date.now())).json();
+function lt63(t){const M=T63.map;if(t<T63.kaza)return 0.5+t*.2;if(t<T63.poll){for(let i=0;i<M.length-1;i++){if(t<=M[i+1][0])return lerp(M[i][1],M[i+1][1],(t-M[i][0])/(M[i+1][0]-M[i][0]))}return M[M.length-1][1]}
+ const lf=M[M.length-1][1];if(t<T63.rew)return lf;if(t<T63.rew+T63.rewDur)return lerp(lf,T63.rwTo,sm((t-T63.rew)/T63.rewDur));if(t<T63.slow)return T63.rwTo;if(t<T63.karar)return T63.rwTo+(t-T63.slow)*T63.slowRate;const l2=T63.rwTo+(T63.karar-T63.slow)*T63.slowRate;return l2+(t-T63.karar)*.15}
+function pbar63(t){const st=[['MİT',0],['KAZA',T63.kaza],['OYLA',T63.poll],['KARAR',T63.karar],['DERS',T63.ders]];let cur=0;st.forEach((s,i)=>{if(t>=s[1])cur=i});
+ return `<div style="position:absolute;left:5%;right:5%;top:10.2%;display:flex;gap:2%">`+st.map((s,i)=>{const nx=st[i+1]?st[i+1][1]:T63.end;const f=i<cur?100:i===cur?Math.min(1,(t-s[1])/(nx-s[1]))*100:0;return `<div style="flex:1;text-align:center;font-size:calc(var(--W)*0.024);font-weight:800;letter-spacing:.06em;opacity:${i<=cur?1:.45}"><div style="height:5px;border-radius:3px;margin-bottom:4px;background:linear-gradient(90deg,#ff7a00 ${f}%,rgba(255,255,255,.25) 0)"></div>${s[0]}</div>`}).join('')+`</div>`}
+function hook63(t){const e=T63.kaza;if(t>e)return '';const o=1-sm((t-e+.4)/.4);const s1=fadeIn(t,.2,.3),s2=fadeIn(t,3.4,.3);const st=clamp((t-4.4)/.25,0,1);
+ return `<div style="position:absolute;left:6%;right:6%;top:22%;opacity:${o};text-align:center;font-family:'Anton';line-height:1.05">
+ <div style="display:inline-block;background:#ff7a00;color:#111;padding:.1em .5em;font-size:calc(var(--W)*0.045);letter-spacing:.1em;opacity:${s1}">MİT #62</div>
+ <div style="font-size:calc(var(--W)*0.09);margin-top:.3em;opacity:${s1};transform:scale(${lerp(1.15,1,sm((t-.2)/.4))});text-shadow:0 4px 20px #000">“YAYA ARACA<br>ZARAR VERSE DE<br><span style="color:#ffb15c;font-size:1.0em">HİÇBİR ŞEY</span><br>ÖDEMEZ”</div>
+ <div style="font-size:calc(var(--W)*0.06);margin-top:.5em;opacity:${s2};text-shadow:0 4px 20px #000;font-family:'Fira Sans';font-weight:900">Peki mahkeme<br><span style="color:#ff453a">ne dedi?</span></div>
+ <div style="display:inline-block;margin-top:.4em;border:5px solid #ffd60a;color:#ffd60a;padding:.05em .4em;font-size:calc(var(--W)*0.09);border-radius:10px;opacity:${st};transform:rotate(-8deg) scale(${lerp(2.2,1,sm(st))})">GERÇEK DAVA</div></div>`}
+function poll63(t){const a=T63.poll,e=T63.rew;if(t<a||t>e)return '';const o=fadeIn(t,a,.3)*(1-sm((t-e+.35)/.35));
+ const opts=[['A', 'Hiçbir şey ödemedi'], ['B', 'Zararın yarısını ödedi'], ['C', 'Zararın tamamını ödedi']];
+ const cd=T63.cd0,left=Math.max(0,Math.ceil(5-(t-cd)));const prog=clamp((t-cd)/5,0,1);const R=34,C=2*Math.PI*R;
+ let h=`<div id="card" style="top:20%;opacity:${o};text-align:left"><div class="hd" style="font-size:calc(var(--W)*0.066)">YAYAYA NE OLDU?</div>`;
+ opts.forEach(([k,txt],i)=>{const oi=fadeIn(t,a+.5+i*.45,.3);const pulse=t>cd?1+.04*Math.sin(t*9+i):1;h+=`<div style="display:flex;align-items:center;gap:4%;margin:.45em 0;padding:.45em .6em;border-radius:12px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);opacity:${oi};transform:translateX(${(1-oi)*40}px) scale(${pulse});font-size:calc(var(--W)*0.047);font-weight:800"><span style="flex:none;width:1.6em;height:1.6em;border-radius:50%;background:#ff7a00;color:#111;display:flex;align-items:center;justify-content:center;font-family:'Anton'">${k}</span>${txt}</div>`});
+ h+=`<div style="display:flex;align-items:center;justify-content:space-between;margin-top:.6em;opacity:${fadeIn(t,cd-.2)}"><div style="font-size:calc(var(--W)*0.045);font-weight:800;color:#ffd60a">💬 Harfini yoruma yaz!</div>
+ <svg width="${W*0.17}" height="${W*0.17}" viewBox="0 0 80 80"><circle cx="40" cy="40" r="${R}" fill="rgba(0,0,0,.5)" stroke="rgba(255,255,255,.2)" stroke-width="7"/><circle cx="40" cy="40" r="${R}" fill="none" stroke="#ff7a00" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*prog}" transform="rotate(-90 40 40)"/><text x="40" y="51" text-anchor="middle" font-family="Anton" font-size="32" fill="#fff">${left}</text></svg></div></div>`;return h}
+function rew63(t){const a=T63.rew,e=a+T63.rewDur;if(t<a||t>e+.2)return '';const o=1-sm((t-e)/.2);
+ return `<div style="position:absolute;inset:0;opacity:${o};background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 2px,transparent 2px 5px)"></div><div style="position:absolute;left:6%;top:24%;font-family:'Anton';font-size:calc(var(--W)*0.11);color:#fff;text-shadow:3px 0 #ff2d55,-3px 0 #0af;opacity:${o*(Math.floor(t*6)%2?1:.75)}">◀◀ GERİ SAR</div>`}
+function verdict63(t){const a=T63.karar,e=T63.ders;if(t<a||t>e)return '';const o=fadeIn(t,a)*(1-sm((t-e+.4)/.4));
+ let h=`<div id="card" style="top:18%;opacity:${o}"><div class="hd">MAHKEMENİN GEREKÇESİ</div>`;
+ T63.reasons.forEach(([b,txt])=>{if(t<b)return;const u=fadeIn(t,b);h+=`<div style="display:flex;gap:3%;align-items:center;font-size:calc(var(--W)*0.04);font-weight:700;padding:.25em 0;opacity:${u};transform:translateX(${(1-u)*30}px)"><span style="color:#34c759;font-weight:900">✓</span>${txt}</div>`});
+ if(t>=T63.hukum){const u=fadeIn(t,T63.hukum);h+=`<div style="display:flex;justify-content:space-between;align-items:center;margin-top:.5em;opacity:${u};font-size:calc(var(--W)*0.042);font-weight:900"><span>SONUÇ: YAYA 24.427 TL ÖDEYECEK</span><span style="background:#34c759;color:#111;border-radius:6px;padding:.05em .45em;font-size:.8em">Doğru şık: C</span></div>`}
+ return h+'</div>'+(t>=T63.onay?stampH(t,T63.onay,'YARGITAY<br>ONADI','#34c759',e).replace('class="stamp" style="','class="stamp" style="top:69.5%;right:auto;left:18%;font-size:calc(var(--W)*0.06);'):'')}
+function ders63(t){const a=T63.ders;if(t<a)return '';const o=fadeIn(t,a);const n=fadeIn(t,T63.next);
+ return `<div id="card" style="top:20%;opacity:${o}"><div class="hd">MİT ÇÖKTÜ</div><div style="font-size:calc(var(--W)*0.047);font-weight:700;line-height:1.3">Kusurlu yaya <b style="color:#ffb15c">aracın zararını öder.</b></div><div style="margin-top:.8em;padding:.6em .7em;border-radius:10px;background:rgba(52,199,89,.15);border:1px solid #34c759;opacity:${n};font-size:calc(var(--W)*0.042);font-weight:800">⚠️ Üst geçit ya da yaya geçidi<br><b style="color:#34c759">varsa onu kullan.</b></div></div>`}
+function cap63(t){for(const [a,b,txt] of T63.caps){if(t>=a&&t<b){const o=fadeIn(t,a,.15)*(1-sm((t-b+.15)/.15));return `<div id="cap" style="opacity:${o};bottom:7%">${txt}</div>`}}return ''}
+
+
+let LAMPS63=null,ARR63=null;
+window.renderMit63=function(t){const sc=S[28];const lt=lt63(t);const st=sc.upd(lt);
+ if(false){LAMPS63=[];ARR63=[];sc.s.traverse(o=>{if(o.isMesh&&o.material&&o.material.emissive&&o.geometry&&o.geometry.type==='CircleGeometry')LAMPS63.push(o.material);if(o.isMesh&&o.material&&o.material.isMeshBasicMaterial&&o.geometry&&o.geometry.type==='PlaneGeometry'&&o.material.transparent&&(o.material.color.getHex()===0xff3b30||o.material.color.getHex()===0x34c759))ARR63.push(o.material)})}
+ 
+ let P,L,f=46;
+ if(t<T63.kaza){{const cz=Math.min(st.car.position.z,st.M.zI);P=new THREE.Vector3(5,11,cz-18);L=new THREE.Vector3(-5,0,cz+14);f=52;}}
+ else{{const cz=Math.min(st.car.position.z,st.M.zI);P=new THREE.Vector3(5,11,cz-18);L=new THREE.Vector3(-5,0,cz+14);f=52;}if(t>=T63.karar){P=new THREE.Vector3(6,13,st.M.ZP-26);L=new THREE.Vector3(-5,1,st.M.ZP+10);f=52;}}
+ camera.position.copy(P);camera.fov=f;camera.updateProjectionMatrix();camera.lookAt(L);renderer.toneMappingExposure=1.0;renderer.render(sc.s,camera);
+ let dim=0;if(t>=T63.poll&&t<T63.rew)dim=.45*fadeIn(t,T63.poll,.4);if(t>=T63.karar)dim=.3;
+ let blk=1-sm(t/.3);const d=st.dt;if(t<T63.poll&&d>=0){blk=Math.max(blk,d<.5?1:1-sm((d-.5)/.4))}
+ if(t>=T63.slow&&t<T63.karar&&d>=0)blk=Math.max(blk,1);
+ flash.style.background='#000';flash.style.opacity=Math.max(dim,blk);
+ let h=`<div id="brand"><div class="dot"></div><div>KARA KUTU<small>MİT Mİ GERÇEK Mİ?</small></div></div>`+pbar63(t)+hook63(t)+poll63(t)+rew63(t)+verdict63(t)+ders63(t)+cap63(t);
+ if(t>=T63.kaza&&t<T63.poll)h+=`<div style="position:absolute;right:6%;top:15%;font-weight:900;font-size:calc(var(--W)*0.03);background:rgba(0,0,0,.6);border:1px solid #fff;padding:.2em .6em;border-radius:6px">TEMSİLİ CANLANDIRMA</div>`;
+ if(t>=T63.poll&&t<T63.rew)h+=`<div style="position:absolute;right:6%;top:15%;font-weight:900;font-size:calc(var(--W)*0.036);background:rgba(255,255,255,.9);color:#111;padding:.2em .6em;border-radius:6px">❚❚ DURDURULDU</div>`;
+ if(t>=T63.slow&&t<T63.karar)h+=`<div style="position:absolute;right:6%;top:15%;opacity:${fadeIn(t,T63.slow)};font-weight:900;font-size:calc(var(--W)*0.036);background:#ff2d55;padding:.2em .6em;border-radius:6px">● YAVAŞ ÇEKİM</div>`;
+ if(t>=T63.slow&&t<T63.karar){T63.clues.forEach(([b,txt],i)=>{if(t<b)return;h+=`<div style="position:absolute;left:6%;right:6%;top:${22+i*6.2}%;opacity:${fadeIn(t,b)};transform:translateX(${(1-fadeIn(t,b))*-30}px);background:rgba(12,12,14,.85);border-left:5px solid #ffd60a;border-radius:8px;padding:.35em .6em;font-weight:800;font-size:calc(var(--W)*0.04)">🔎 ${txt}</div>`})}
+ if(t<T63.poll&&t>=T63._imp+.4){h+=`<div style="position:absolute;z-index:20;left:6%;right:6%;top:40%;text-align:center;font-family:'Anton';font-size:calc(var(--W)*0.085);opacity:${fadeIn(t,T63._imp+.4)};text-shadow:0 3px 14px #000">OTOMOBİL<br><span style="color:#ff453a">HASAR GÖRDÜ</span></div>`}
+ h+=`<div class="src" style="bottom:2.6%">Kaynak: Yargıtay kararı · Kişi, plaka ve yer bilgisi verilmemiştir.</div>`;ui.innerHTML=h;
+ let tg='';if(t>=T63.kaza&&t<T63.poll&&d<-.05){tg+=tag3(st.car,1.9,'ŞİRKET ARACI','#ffd60a','#111');tg+=tag3(st.ped,2.1,'YAYA','#ff453a');tg+=tag3(st.ov,1.0,'ÜST GEÇİT','#ffffff','#111')}
+ if(t>=T63.slow&&t<T63.karar&&d<-.05){tg+=tag3(st.ped,2.1,'ÜST GEÇİDİ KULLANMADI','#ff453a');tg+=tag3(st.ov,1.0,'ÜST GEÇİT BURADA','#ffd60a','#111')}
+ tags.innerHTML=tg;return true};
+
+const T62=await (await fetch('tl/mit62_tl.json?'+Date.now())).json();
+function lt62(t){const M=T62.map;if(t<T62.kaza)return 0.5+t*.2;if(t<T62.poll){for(let i=0;i<M.length-1;i++){if(t<=M[i+1][0])return lerp(M[i][1],M[i+1][1],(t-M[i][0])/(M[i+1][0]-M[i][0]))}return M[M.length-1][1]}
+ const lf=M[M.length-1][1];if(t<T62.rew)return lf;if(t<T62.rew+T62.rewDur)return lerp(lf,T62.rwTo,sm((t-T62.rew)/T62.rewDur));if(t<T62.slow)return T62.rwTo;if(t<T62.karar)return T62.rwTo+(t-T62.slow)*T62.slowRate;const l2=T62.rwTo+(T62.karar-T62.slow)*T62.slowRate;return l2+(t-T62.karar)*.15}
+function pbar62(t){const st=[['MİT',0],['KAZA',T62.kaza],['OYLA',T62.poll],['KARAR',T62.karar],['DERS',T62.ders]];let cur=0;st.forEach((s,i)=>{if(t>=s[1])cur=i});
+ return `<div style="position:absolute;left:5%;right:5%;top:10.2%;display:flex;gap:2%">`+st.map((s,i)=>{const nx=st[i+1]?st[i+1][1]:T62.end;const f=i<cur?100:i===cur?Math.min(1,(t-s[1])/(nx-s[1]))*100:0;return `<div style="flex:1;text-align:center;font-size:calc(var(--W)*0.024);font-weight:800;letter-spacing:.06em;opacity:${i<=cur?1:.45}"><div style="height:5px;border-radius:3px;margin-bottom:4px;background:linear-gradient(90deg,#ff7a00 ${f}%,rgba(255,255,255,.25) 0)"></div>${s[0]}</div>`}).join('')+`</div>`}
+function hook62(t){const e=T62.kaza;if(t>e)return '';const o=1-sm((t-e+.4)/.4);const s1=fadeIn(t,.2,.3),s2=fadeIn(t,3.4,.3);const st=clamp((t-4.4)/.25,0,1);
+ return `<div style="position:absolute;left:6%;right:6%;top:22%;opacity:${o};text-align:center;font-family:'Anton';line-height:1.05">
+ <div style="display:inline-block;background:#ff7a00;color:#111;padding:.1em .5em;font-size:calc(var(--W)*0.045);letter-spacing:.1em;opacity:${s1}">MİT #61</div>
+ <div style="font-size:calc(var(--W)*0.09);margin-top:.3em;opacity:${s1};transform:scale(${lerp(1.15,1,sm((t-.2)/.4))});text-shadow:0 4px 20px #000">“GECE ÖNDEKİ<br>ARACA ÇARPAN<br><span style="color:#ffb15c;font-size:1.25em">TEK</span><br>SUÇLUDUR”</div>
+ <div style="font-size:calc(var(--W)*0.06);margin-top:.5em;opacity:${s2};text-shadow:0 4px 20px #000;font-family:'Fira Sans';font-weight:900">Peki mahkeme<br><span style="color:#ff453a">ne dedi?</span></div>
+ <div style="display:inline-block;margin-top:.4em;border:5px solid #ffd60a;color:#ffd60a;padding:.05em .4em;font-size:calc(var(--W)*0.09);border-radius:10px;opacity:${st};transform:rotate(-8deg) scale(${lerp(2.2,1,sm(st))})">GERÇEK DAVA</div></div>`}
+function poll62(t){const a=T62.poll,e=T62.rew;if(t<a||t>e)return '';const o=fadeIn(t,a,.3)*(1-sm((t-e+.35)/.35));
+ const opts=[['A', 'Kusursuz bulundu, beraat etti'], ['B', 'Asli kusurlu, ceza aldı'], ['C', 'Sadece trafik para cezası']];
+ const cd=T62.cd0,left=Math.max(0,Math.ceil(5-(t-cd)));const prog=clamp((t-cd)/5,0,1);const R=34,C=2*Math.PI*R;
+ let h=`<div id="card" style="top:20%;opacity:${o};text-align:left"><div class="hd" style="font-size:calc(var(--W)*0.066)">TRAKTÖR SÜRÜCÜSÜNE NE OLDU?</div>`;
+ opts.forEach(([k,txt],i)=>{const oi=fadeIn(t,a+.5+i*.45,.3);const pulse=t>cd?1+.04*Math.sin(t*9+i):1;h+=`<div style="display:flex;align-items:center;gap:4%;margin:.45em 0;padding:.45em .6em;border-radius:12px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);opacity:${oi};transform:translateX(${(1-oi)*40}px) scale(${pulse});font-size:calc(var(--W)*0.047);font-weight:800"><span style="flex:none;width:1.6em;height:1.6em;border-radius:50%;background:#ff7a00;color:#111;display:flex;align-items:center;justify-content:center;font-family:'Anton'">${k}</span>${txt}</div>`});
+ h+=`<div style="display:flex;align-items:center;justify-content:space-between;margin-top:.6em;opacity:${fadeIn(t,cd-.2)}"><div style="font-size:calc(var(--W)*0.045);font-weight:800;color:#ffd60a">💬 Harfini yoruma yaz!</div>
+ <svg width="${W*0.17}" height="${W*0.17}" viewBox="0 0 80 80"><circle cx="40" cy="40" r="${R}" fill="rgba(0,0,0,.5)" stroke="rgba(255,255,255,.2)" stroke-width="7"/><circle cx="40" cy="40" r="${R}" fill="none" stroke="#ff7a00" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*prog}" transform="rotate(-90 40 40)"/><text x="40" y="51" text-anchor="middle" font-family="Anton" font-size="32" fill="#fff">${left}</text></svg></div></div>`;return h}
+function rew62(t){const a=T62.rew,e=a+T62.rewDur;if(t<a||t>e+.2)return '';const o=1-sm((t-e)/.2);
+ return `<div style="position:absolute;inset:0;opacity:${o};background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 2px,transparent 2px 5px)"></div><div style="position:absolute;left:6%;top:24%;font-family:'Anton';font-size:calc(var(--W)*0.11);color:#fff;text-shadow:3px 0 #ff2d55,-3px 0 #0af;opacity:${o*(Math.floor(t*6)%2?1:.75)}">◀◀ GERİ SAR</div>`}
+function verdict62(t){const a=T62.karar,e=T62.ders;if(t<a||t>e)return '';const o=fadeIn(t,a)*(1-sm((t-e+.4)/.4));
+ let h=`<div id="card" style="top:18%;opacity:${o}"><div class="hd">MAHKEMENİN GEREKÇESİ</div>`;
+ T62.reasons.forEach(([b,txt])=>{if(t<b)return;const u=fadeIn(t,b);h+=`<div style="display:flex;gap:3%;align-items:center;font-size:calc(var(--W)*0.04);font-weight:700;padding:.25em 0;opacity:${u};transform:translateX(${(1-u)*30}px)"><span style="color:#34c759;font-weight:900">✓</span>${txt}</div>`});
+ if(t>=T62.hukum){const u=fadeIn(t,T62.hukum);h+=`<div style="display:flex;justify-content:space-between;align-items:center;margin-top:.5em;opacity:${u};font-size:calc(var(--W)*0.042);font-weight:900"><span>SONUÇ: TRAKTÖR SÜRÜCÜSÜ MAHKÛM OLDU</span><span style="background:#34c759;color:#111;border-radius:6px;padding:.05em .45em;font-size:.8em">Doğru şık: B</span></div>`}
+ return h+'</div>'+(t>=T62.onay?stampH(t,T62.onay,'YARGITAY<br>ONADI','#34c759',e).replace('class="stamp" style="','class="stamp" style="top:69.5%;right:auto;left:18%;font-size:calc(var(--W)*0.06);'):'')}
+function ders62(t){const a=T62.ders;if(t<a)return '';const o=fadeIn(t,a);const n=fadeIn(t,T62.next);
+ return `<div id="card" style="top:20%;opacity:${o}"><div class="hd">MİT ÇÖKTÜ</div><div style="font-size:calc(var(--W)*0.047);font-weight:700;line-height:1.3">Arkadan çarpan <b style="color:#ffb15c">her zaman tek suçlu değil.</b></div><div style="margin-top:.8em;padding:.6em .7em;border-radius:10px;background:rgba(52,199,89,.15);border:1px solid #34c759;opacity:${n};font-size:calc(var(--W)*0.042);font-weight:800">⚠️ Gece yola çıkmadan<br><b style="color:#34c759">ışık ve reflektörü kontrol et.</b></div></div>`}
+function cap62(t){for(const [a,b,txt] of T62.caps){if(t>=a&&t<b){const o=fadeIn(t,a,.15)*(1-sm((t-b+.15)/.15));return `<div id="cap" style="opacity:${o};bottom:7%">${txt}</div>`}}return ''}
+
+
+let LAMPS62=null,ARR62=null;
+window.renderMit62=function(t){const sc=S[27];const lt=lt62(t);const st=sc.upd(lt);
+ if(false){LAMPS62=[];ARR62=[];sc.s.traverse(o=>{if(o.isMesh&&o.material&&o.material.emissive&&o.geometry&&o.geometry.type==='CircleGeometry')LAMPS62.push(o.material);if(o.isMesh&&o.material&&o.material.isMeshBasicMaterial&&o.geometry&&o.geometry.type==='PlaneGeometry'&&o.material.transparent&&(o.material.color.getHex()===0xff3b30||o.material.color.getHex()===0x34c759))ARR62.push(o.material)})}
+ 
+ let P,L,f=46;
+ if(t<T62.kaza){{const cz=st.car.position.z;const y=st.hf(cz);P=new THREE.Vector3(-6,y+9,cz-12);L=new THREE.Vector3(-1.75,y,cz+22);f=50;}}
+ else{{const cz=Math.min(st.car.position.z,st.M.zI);const y=st.hf(cz);P=new THREE.Vector3(-6,y+9,cz-12);L=new THREE.Vector3(-1.75,y,cz+22);f=50;}if(t>=T62.karar){P=new THREE.Vector3(-7,st.hf(st.M.zI)+10,st.M.zI-14);L=new THREE.Vector3(-1.75,st.hf(st.M.zI),st.M.zI+10);f=52;}}
+ camera.position.copy(P);camera.fov=f;camera.updateProjectionMatrix();camera.lookAt(L);renderer.toneMappingExposure=1.0;renderer.render(sc.s,camera);
+ let dim=0;if(t>=T62.poll&&t<T62.rew)dim=.45*fadeIn(t,T62.poll,.4);if(t>=T62.karar)dim=.3;
+ let blk=1-sm(t/.3);const d=st.dt;if(t<T62.poll&&d>=0){blk=Math.max(blk,d<.5?1:1-sm((d-.5)/.4))}
+ if(t>=T62.slow&&t<T62.karar&&d>=0)blk=Math.max(blk,1);
+ flash.style.background='#000';flash.style.opacity=Math.max(dim,blk);
+ let h=`<div id="brand"><div class="dot"></div><div>KARA KUTU<small>MİT Mİ GERÇEK Mİ?</small></div></div>`+pbar62(t)+hook62(t)+poll62(t)+rew62(t)+verdict62(t)+ders62(t)+cap62(t);
+ if(t>=T62.kaza&&t<T62.poll)h+=`<div style="position:absolute;right:6%;top:15%;font-weight:900;font-size:calc(var(--W)*0.03);background:rgba(0,0,0,.6);border:1px solid #fff;padding:.2em .6em;border-radius:6px">TEMSİLİ CANLANDIRMA</div>`;
+ if(t>=T62.poll&&t<T62.rew)h+=`<div style="position:absolute;right:6%;top:15%;font-weight:900;font-size:calc(var(--W)*0.036);background:rgba(255,255,255,.9);color:#111;padding:.2em .6em;border-radius:6px">❚❚ DURDURULDU</div>`;
+ if(t>=T62.slow&&t<T62.karar)h+=`<div style="position:absolute;right:6%;top:15%;opacity:${fadeIn(t,T62.slow)};font-weight:900;font-size:calc(var(--W)*0.036);background:#ff2d55;padding:.2em .6em;border-radius:6px">● YAVAŞ ÇEKİM</div>`;
+ if(t>=T62.slow&&t<T62.karar){T62.clues.forEach(([b,txt],i)=>{if(t<b)return;h+=`<div style="position:absolute;left:6%;right:6%;top:${22+i*6.2}%;opacity:${fadeIn(t,b)};transform:translateX(${(1-fadeIn(t,b))*-30}px);background:rgba(12,12,14,.85);border-left:5px solid #ffd60a;border-radius:8px;padding:.35em .6em;font-weight:800;font-size:calc(var(--W)*0.04)">🔎 ${txt}</div>`})}
+ if(t<T62.poll&&t>=T62._imp+.4){h+=`<div style="position:absolute;z-index:20;left:6%;right:6%;top:40%;text-align:center;font-family:'Anton';font-size:calc(var(--W)*0.085);opacity:${fadeIn(t,T62._imp+.4)};text-shadow:0 3px 14px #000">BİR KİŞİ ÖLDÜ<br><span style="color:#ff453a">ÇOCUK AĞIR YARALANDI</span></div>`}
+ h+=`<div class="src" style="bottom:2.6%">Kaynak: Yargıtay kararı · Kişi, plaka ve yer bilgisi verilmemiştir.</div>`;ui.innerHTML=h;
+ let tg='';if(t>=T62.kaza&&t<T62.poll&&d<-.05){tg+=tag3(st.car,1.9,'OTOMOBİL','#ffd60a','#111');tg+=tag3(st.back,1.6,'RÖMORKLU TRAKTÖR','#ff453a')}
+ if(t>=T62.slow&&t<T62.karar&&d<-.05){tg+=tag3(st.back,1.6,'TEPE LAMBASI · REFLEKTÖR YOK','#ff453a')}
+ tags.innerHTML=tg;return true};
 const T61=await (await fetch('tl/mit61_tl.json?'+Date.now())).json();
 function lt61(t){const M=T61.map;if(t<T61.kaza)return 0.5+t*.2;if(t<T61.poll){for(let i=0;i<M.length-1;i++){if(t<=M[i+1][0])return lerp(M[i][1],M[i+1][1],(t-M[i][0])/(M[i+1][0]-M[i][0]))}return M[M.length-1][1]}
  const lf=M[M.length-1][1];if(t<T61.rew)return lf;if(t<T61.rew+T61.rewDur)return lerp(lf,T61.rwTo,sm((t-T61.rew)/T61.rewDur));if(t<T61.slow)return T61.rwTo;if(t<T61.karar)return T61.rwTo+(t-T61.slow)*T61.slowRate;const l2=T61.rwTo+(T61.karar-T61.slow)*T61.slowRate;return l2+(t-T61.karar)*.15}

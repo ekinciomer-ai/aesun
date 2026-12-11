@@ -1,6 +1,6 @@
 {
- "son_mit_no": 60,
- "son_render_no": 61,
+ "son_mit_no": 63,
+ "son_render_no": 64,
  "not": "Yeni bölüm: mit_no=son_mit_no+1 (ekrandaki MİT #), render_no=son_render_no+1 (renderMit<N>, tl/mit<N>_tl.json), TTS kodu KK_MIT_<mit_no 2 hane> | 24.11.2026: MİT #15-17 için render_no 16-18 kullanıldı (iptal edilen eski #15/#16'nın render 16/17 numaraları sahnede hiç kullanılmamıştı); TTS kodları KK_MIT_15/16/17 (tamam/ içindeki eski KK_MIT_15.json üzerine yazıldı).",
  "bolumler": [
   {
@@ -547,11 +547,41 @@
    "sahne": "S[26].upd (10.12 yeni sahne buildS27: gündüz, bölünmüş yol girişi (refüj burnu + yön levhası); sol şeritte dökülmüş akaryakıt lekesi; beyaz otomobil lekeye girer, kayar, sağ şeritteki kırmızı otomobilin sol arkasına çarpar; çarpma siyah ekran; kazanın biçimi kararda ayrıntılı değil, TEMSİLİ)",
    "ses": "KK_MIT_60__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli); tamamı KK_MIT_60_B (aynı model/ses)",
    "teslim": "2026-12-10 (islem_havuz_kk_gunluk_20261210)"
+  },
+  {
+   "kaynak": "Yargıtay 12. Ceza Dairesi, E. 2022/9026, K. 2025/5176 (T. 11.06.2025) — onama (traktör sürücüsü asli kusurlu, bilinçli taksir, 3 yıl 4 ay hapis → kazanılmış hak gereği 15.200 TL adli para cezası üzerinden infaz, ehliyet 2 yıl) — https://lexara.com.tr/karar/797105",
+   "kod": "KK_MIT_61_TRAKTOR",
+   "mit": "Gece öndeki araca arkadan çarpan tek suçludur (ışıksız traktör)",
+   "mit_no": 61,
+   "render_no": 62,
+   "sahne": "S[27].upd (11.12 yeni sahne buildS28 + makeTractor: gece, yerleşim yeri dışı aydınlatmasız iki yönlü yol, tepe üstü; aynı yönde giden tepe lambasız, römork reflektörü eskimiş/kirli traktöre otomobil arkadan çarpar; çarpma siyah ekran; TEMSİLİ)",
+   "ses": "KK_MIT_61__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; tek işte 7/7)",
+   "teslim": "2026-12-11 (islem_havuz_kk_gunluk_20261211)"
+  },
+  {
+   "kaynak": "Yargıtay 17. Hukuk Dairesi, E. 2017/472, K. 2018/1272 (T. 22.02.2018) — onama (üst geçidi kullanmayan yaya şirket aracının 21.427,49 TL onarım + 3.000 TL değer kaybını ödeyecek; toplam 24.427,49 TL) — https://lexara.com.tr/karar/2530299",
+   "kod": "KK_MIT_62_YAYA_ODER",
+   "mit": "Yaya, kazada araca zarar verse de hiçbir şey ödemez",
+   "mit_no": 62,
+   "render_no": 63,
+   "sahne": "S[28].upd (11.12 yeni sahne buildS29: gündüz şehir içi 2+2 bölünmüş geniş cadde, YAYA ÜST GEÇİDİ; yaya geçidi kullanmadan sağ kaldırımdan yola girer, şirket otomobili yayaya çarpar ve önde duran kırmızı otomobile vurur; çarpma siyah ekran; TEMSİLİ)",
+   "ses": "KK_MIT_62__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; tek işte 7/7)",
+   "teslim": "2026-12-11 (islem_havuz_kk_gunluk_20261211)"
+  },
+  {
+   "kaynak": "Danıştay 15. Daire, E. 2016/4685, K. 2017/2503 (T. 16.05.2017) — onama (toprak yol köprü mevkiinde bitti, işaretleme yok; idare %70, sürücü %30; 22.500 TL talepten 13.650 TL) — https://lexara.com.tr/karar/18748901",
+   "kod": "KK_MIT_63_KOPRU",
+   "mit": "Gece yol bitip köprüden düştüysen suç tamamen sendedir",
+   "mit_no": 63,
+   "render_no": 64,
+   "sahne": "S[29].upd (11.12 yeni sahne buildS30: gece, aydınlatmasız ve şerit çizgisiz toprak yol akarsu kıyısında biter; bariyer/levha yok; yandaki köprüye bağlanmaz; otomobil düz devam edip akarsuya düşer; düşme siyah ekran; TEMSİLİ)",
+   "ses": "KK_MIT_63__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; tek işte 7/7)",
+   "teslim": "2026-12-11 (islem_havuz_kk_gunluk_20261211)"
   }
  ],
  "ertelenen": [],
  "ertelenen_not": "10.12.2026: #55-#57 tamamlandı ve teslim edildi.",
- "son_gun": "2026-12-10: 3 yeni bölüm (#58-#60) + ertelenen #55-#57 teslim edildi.",
+ "son_gun": "2026-12-11: 3 yeni bölüm (#61-#63) teslim edildi.",
  "iptal": [
   {
    "kod": "KK_MIT_15_KACMAK",

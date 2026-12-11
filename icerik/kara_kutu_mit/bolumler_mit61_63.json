@@ -1,0 +1,204 @@
+[
+ {
+  "N": 62,
+  "kod": "KK_MIT_61",
+  "havuz": "KK_MIT_61_TRAKTOR",
+  "hookNo": "MİT #61",
+  "src": "Yargıtay",
+  "sahne": "S[27].upd (11.12 yeni sahne buildS28 + makeTractor: gece, yerleşim yeri dışı aydınlatmasız iki yönlü yol, tepe üstü; aynı yönde giden tepe lambasız, römork reflektörü eskimiş/kirli traktöre otomobil arkadan çarpar; çarpma siyah ekran; TEMSİLİ)",
+  "pollQ": "TRAKTÖR SÜRÜCÜSÜNE NE OLDU?",
+  "opts": [
+   [
+    "A",
+    "Kusursuz bulundu, beraat etti"
+   ],
+   [
+    "B",
+    "Asli kusurlu, ceza aldı"
+   ],
+   [
+    "C",
+    "Sadece trafik para cezası"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: TRAKTÖR SÜRÜCÜSÜ MAHKÛM OLDU",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Traktörün tepe lambası yoktu"
+   ],
+   [
+    "İkinci ipucu",
+    "Römorkta geri yansıtıcı şerit yoktu"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Arka levhalar kirli, ışık yansıtmıyordu"
+   ]
+  ],
+  "reasons": [
+   [
+    "donanımı yetersiz",
+    "Donanımsız traktörle gece yola çıktı"
+   ],
+   [
+    "asli kusurlu",
+    "Traktör sürücüsü asli kusurlu"
+   ],
+   [
+    "ehliyeti de",
+    "Ehliyeti 2 yıl geri alındı"
+   ]
+  ],
+  "hukumKey": "adli para cezası",
+  "ders1": "Arkadan çarpan <b style=\"color:#ffb15c\">her zaman tek suçlu değil.</b>",
+  "ders2": "⚠️ Gece yola çıkmadan<br><b style=\"color:#34c759\">ışık ve reflektörü kontrol et.</b>",
+  "black": "BİR KİŞİ ÖLDÜ<br><span style=\"color:#ff453a\">ÇOCUK AĞIR YARALANDI</span>",
+  "sc": 27,
+  "upd": "upd",
+  "tiL": 6.2,
+  "impKey": "arkadan çarpıyor",
+  "hookMain": "“GECE ÖNDEKİ<br>ARACA ÇARPAN<br><span style=\"color:#ffb15c;font-size:1.25em\">TEK</span><br>SUÇLUDUR”",
+  "camKaza": "{const cz=st.car.position.z;const y=st.hf(cz);P=new THREE.Vector3(-6,y+9,cz-12);L=new THREE.Vector3(-1.75,y,cz+22);f=50;}",
+  "camRest": "{const cz=Math.min(st.car.position.z,st.M.zI);const y=st.hf(cz);P=new THREE.Vector3(-6,y+9,cz-12);L=new THREE.Vector3(-1.75,y,cz+22);f=50;}",
+  "camKarar": "P=new THREE.Vector3(-7,st.hf(st.M.zI)+10,st.M.zI-14);L=new THREE.Vector3(-1.75,st.hf(st.M.zI),st.M.zI+10);f=52;",
+  "tagsK": "tg+=tag3(st.car,1.9,'OTOMOBİL','#ffd60a','#111');tg+=tag3(st.back,1.6,'RÖMORKLU TRAKTÖR','#ff453a')",
+  "tagsS": "tg+=tag3(st.back,1.6,'TEPE LAMBASI · REFLEKTÖR YOK','#ff453a')"
+ },
+ {
+  "N": 63,
+  "kod": "KK_MIT_62",
+  "havuz": "KK_MIT_62_YAYA_ODER",
+  "hookNo": "MİT #62",
+  "src": "Yargıtay",
+  "sahne": "S[28].upd (11.12 yeni sahne buildS29: gündüz şehir içi 2+2 bölünmüş geniş cadde, YAYA ÜST GEÇİDİ; yaya geçidi kullanmadan sağ kaldırımdan yola girer, şirket otomobili yayaya çarpar ve önde duran kırmızı otomobile vurur; çarpma siyah ekran; TEMSİLİ)",
+  "pollQ": "YAYAYA NE OLDU?",
+  "opts": [
+   [
+    "A",
+    "Hiçbir şey ödemedi"
+   ],
+   [
+    "B",
+    "Zararın yarısını ödedi"
+   ],
+   [
+    "C",
+    "Zararın tamamını ödedi"
+   ]
+  ],
+  "dogru": "Doğru şık: C",
+  "sonuc": "SONUÇ: YAYA 24.427 TL ÖDEYECEK",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Kaza yerinde üst geçit vardı"
+   ],
+   [
+    "İkinci ipucu",
+    "Yaya üst geçidi kullanmadı"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Şirket onarım parasını yayadan istedi"
+   ]
+  ],
+  "reasons": [
+   [
+    "bilirkişi raporunu",
+    "Bilirkişi raporu esas alındı"
+   ],
+   [
+    "tamamen kabul",
+    "Dava tamamen kabul edildi"
+   ],
+   [
+    "değer kaybı",
+    "Onarım + değer kaybı yayaya"
+   ]
+  ],
+  "hukumKey": "ödemesine karar",
+  "ders1": "Kusurlu yaya <b style=\"color:#ffb15c\">aracın zararını öder.</b>",
+  "ders2": "⚠️ Üst geçit ya da yaya geçidi<br><b style=\"color:#34c759\">varsa onu kullan.</b>",
+  "black": "OTOMOBİL<br><span style=\"color:#ff453a\">HASAR GÖRDÜ</span>",
+  "sc": 28,
+  "upd": "upd",
+  "tiL": 6.2,
+  "impKey": "yayaya çarpıyor",
+  "hookMain": "“YAYA ARACA<br>ZARAR VERSE DE<br><span style=\"color:#ffb15c;font-size:1.0em\">HİÇBİR ŞEY</span><br>ÖDEMEZ”",
+  "camKaza": "{const cz=Math.min(st.car.position.z,st.M.zI);P=new THREE.Vector3(5,11,cz-18);L=new THREE.Vector3(-5,0,cz+14);f=52;}",
+  "camRest": "{const cz=Math.min(st.car.position.z,st.M.zI);P=new THREE.Vector3(5,11,cz-18);L=new THREE.Vector3(-5,0,cz+14);f=52;}",
+  "camKarar": "P=new THREE.Vector3(6,13,st.M.ZP-26);L=new THREE.Vector3(-5,1,st.M.ZP+10);f=52;",
+  "tagsK": "tg+=tag3(st.car,1.9,'ŞİRKET ARACI','#ffd60a','#111');tg+=tag3(st.ped,2.1,'YAYA','#ff453a');tg+=tag3(st.ov,1.0,'ÜST GEÇİT','#ffffff','#111')",
+  "tagsS": "tg+=tag3(st.ped,2.1,'ÜST GEÇİDİ KULLANMADI','#ff453a');tg+=tag3(st.ov,1.0,'ÜST GEÇİT BURADA','#ffd60a','#111')"
+ },
+ {
+  "N": 64,
+  "kod": "KK_MIT_63",
+  "havuz": "KK_MIT_63_KOPRU",
+  "hookNo": "MİT #63",
+  "src": "Danıştay",
+  "stamp": "'DANIŞTAY<br>ONADI'",
+  "sahne": "S[29].upd (11.12 yeni sahne buildS30: gece, aydınlatmasız ve şerit çizgisiz toprak yol akarsu kıyısında biter; bariyer/levha yok; yandaki köprüye bağlanmaz; otomobil düz devam edip akarsuya düşer; düşme siyah ekran; TEMSİLİ)",
+  "pollQ": "İDAREYE NE OLDU?",
+  "opts": [
+   [
+    "A",
+    "Hiçbir şey ödemedi"
+   ],
+   [
+    "B",
+    "Kusuru oranında ödedi"
+   ],
+   [
+    "C",
+    "Zararın tamamını ödedi"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: İDARE 13.650 TL ÖDEYECEK",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Yolda aydınlatma yoktu"
+   ],
+   [
+    "İkinci ipucu",
+    "Yol sonunda bariyer ya da levha yoktu"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Sürücü hızını yola göre ayarlamadı"
+   ]
+  ],
+  "reasons": [
+   [
+    "işaretleme yapmayan",
+    "İşaretleme yok: idare %70 kusurlu"
+   ],
+   [
+    "hızını ayarlamayan",
+    "Hız ayarlanmadı: sürücü %30"
+   ],
+   [
+    "istemişti",
+    "22.500 TL istendi"
+   ]
+  ],
+  "hukumKey": "kabul edildi",
+  "ders1": "Yolu güvenli tutmayan <b style=\"color:#ffb15c\">idare de öder.</b>",
+  "ders2": "⚠️ Gece tanımadığın yolda<br><b style=\"color:#34c759\">hızını düşür.</b>",
+  "black": "ARAÇ<br><span style=\"color:#ff453a\">AKARSUYA DÜŞTÜ</span>",
+  "sc": 29,
+  "upd": "upd",
+  "tiL": 6.2,
+  "impKey": "akarsuya düşüyor",
+  "hookMain": "“YOL BİTTİ,<br>KÖPRÜDEN DÜŞTÜN:<br><span style=\"color:#ffb15c;font-size:1.25em\">SUÇ</span><br>TAMAMEN SENDE”",
+  "camKaza": "{const cz=Math.min(st.car.position.z,st.M.zI);P=new THREE.Vector3(-6,8,cz-11);L=new THREE.Vector3(1.5,-1.5,cz+15);f=55;}",
+  "camRest": "{const cz=Math.min(st.car.position.z,st.M.zI);P=new THREE.Vector3(-6,8,cz-11);L=new THREE.Vector3(1.5,-1.5,cz+15);f=55;}",
+  "camKarar": "P=new THREE.Vector3(-9,9,st.M.zE-20);L=new THREE.Vector3(3,-1,st.M.zE+4);f=52;",
+  "tagsK": "tg+=tag3(st.car,1.9,'OTOMOBİL','#ffd60a','#111');tg+=tag3(st.edge,.8,'YOL BURADA BİTİYOR','#ff453a')",
+  "tagsS": "tg+=tag3(st.edge,.8,'BARİYER · LEVHA YOK','#ff453a');tg+=tag3(st.br,1.5,'KÖPRÜ','#ffd60a','#111')"
+ }
+]

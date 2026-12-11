@@ -1,0 +1,139 @@
+{
+ "kanal": "NY",
+ "seri": "Türkiye'nin En'leri",
+ "dil": "tr",
+ "kod": "NY_EN_15_GENC",
+ "baslik_bant": "ORTANCA YAŞI EN DÜŞÜK 3 İL",
+ "tip": "dag",
+ "birim": "YAŞ",
+ "ondalik": 1,
+ "abartma": 11,
+ "tema": "illustre",
+ "ogeler": [
+  {
+   "id": "siirt",
+   "ad": "SİİRT",
+   "ll": [
+    41.94,
+    37.93
+   ],
+   "sabit": 1,
+   "deger": 25.0,
+   "sira": 3,
+   "renk": "#2fe0b0",
+   "alt": "Ortanca yaş tam 25",
+   "etiket": []
+  },
+  {
+   "id": "sirnak",
+   "ad": "ŞIRNAK",
+   "ll": [
+    42.46,
+    37.52
+   ],
+   "sabit": 1,
+   "deger": 23.3,
+   "sira": 2,
+   "renk": "#ffd23f",
+   "alt": "En az yaşlı nüfus",
+   "etiket": []
+  },
+  {
+   "id": "sanliurfa",
+   "ad": "ŞANLIURFA",
+   "ll": [
+    38.79,
+    37.16
+   ],
+   "sabit": 1,
+   "deger": 21.8,
+   "sira": 1,
+   "renk": "#ff3b2f",
+   "alt": "Çocuk oranı %40+",
+   "etiket": []
+  }
+ ],
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "22 YAŞ",
+   "ust": "BİR İLİMİZDE NÜFUSUN YARISI",
+   "alt": "BU YAŞTAN GENÇ",
+   "alt_kelime": "yarısı"
+  },
+  {
+   "id": "s02",
+   "sahne": "soru",
+   "buyuk": "?"
+  },
+  {
+   "id": "s03",
+   "sahne": "sira",
+   "oge": "siirt"
+  },
+  {
+   "id": "s04",
+   "sahne": "sira",
+   "oge": "sirnak"
+  },
+  {
+   "id": "s05",
+   "sahne": "bir_giris",
+   "oge": "sanliurfa"
+  },
+  {
+   "id": "s06",
+   "sahne": "sira",
+   "oge": "sanliurfa"
+  },
+  {
+   "id": "s07",
+   "sahne": "ek",
+   "oge": "sanliurfa",
+   "cipler": [
+    "TÜRKİYE: 34,9",
+    "SİNOP: 44"
+   ],
+   "cip_kelime": [
+    "Türkiye'de",
+    "Sinop'ta"
+   ]
+  },
+  {
+   "id": "s08",
+   "sahne": "kapanis",
+   "cta": "SENİN İLİNDE KAÇ?"
+  }
+ ],
+ "kaynaklar": [
+  "İslam ve İhsan / AA (10.02.2026) – TÜİK ADNKS 2025: 'Türkiye'de 2024 yılında 34,4 olan ortanca yaş, 2025 yılında 34,9'a yükseldi'; ortanca yaşın en düşük olduğu iller Şanlıurfa 21,8, Şırnak 23,3, Siirt 25; en yüksek Sinop 44, Giresun 43,5, Kastamonu 43,3 https://www.islamveihsan.com/turkiyenin-nufusu-86-milyon-92-bin-168-oldu.html/amp",
+  "Urfanatik (10.02.2026) – TÜİK ADNKS 2025: Şanlıurfa '21,8' ortanca yaşla Türkiye'de en genç nüfusa sahip il https://www.urfanatik.com/sanliurfa-81-il-arasinda-zirvede-yer-aldi",
+  "Milli Gazete (2026) – TÜİK 2025: yaşlı nüfus oranının en düşük olduğu il yüzde 3,8 ile Şırnak; Türkiye 65+ oranı %11,1 https://www.milligazete.com.tr/turkiye-hizla-yaslaniyor-2025-nufus-verileri-aciklandi-iste-en-yasli-ve-en-genc-illerimiz",
+  "Ensonhaber (09.10.2026) – TÜİK 'İstatistiklerle Çocuk 2025': çocuk nüfus oranının en yüksek olduğu il Şanlıurfa, yüzde 40,1 ve üzeri https://www.ensonhaber.com/cocuk-nufusunun-en-yuksek-oldugu-il-sanliurfa-h1572027",
+  "Hesap: 34,9−21,8 = 13,1 yıl; 44−21,8 = 22,2 yıl",
+  "Not: Haberler yalnız ilk 3 ili sayıyla verdiği için liste 3'le sınırlandı.",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Bu ilde nüfusun yarısı 22 yaşından genç! Hangi il?",
+  "aciklama": "Türkiye'de ortanca yaş 34,9 (TÜİK, 2025). Peki ortanca yaşı en düşük, yani en genç 3 il hangileri? Birinci il Türkiye ortalamasının 13 yıl altında.\n\n💬 Senin ilinde ortanca yaş kaç? Tahminini yorumlara yaz.",
+  "etiketler": [
+   "ortanca yaş",
+   "en genç il",
+   "türkiye nüfusu",
+   "tüik",
+   "şanlıurfa",
+   "şırnak",
+   "siirt",
+   "nüfus",
+   "türkiyenin en'leri",
+   "shorts"
+  ],
+  "tiktok_metin": "Bu ilde nüfusun yarısı 22 yaşından genç 👀 Hangi il? #türkiye #coğrafya #bilgi",
+  "amac": "Türkiye'nin En'leri sıralama serisi (ortanca yaş, EN_14'ün tersi); merak kancası + yorum etkileşimi",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

@@ -91,6 +91,10 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 67. Yaya araca zarar verse de hiçbir şey ödemez — KK_MIT_62 · teslim 11.12 (Yargıtay 17. HD E.2017/472 K.2018/1272, onama: üst geçidi kullanmayan yaya 24.427 TL ödeyecek) https://lexara.com.tr/karar/2530299
 68. Gece yol bitip köprüden düştüysen suç tamamen sendedir — KK_MIT_63 · teslim 11.12 (Danıştay 15. D E.2016/4685 K.2017/2503, onama: işaretlemesiz yol sonu, idare %70, 13.650 TL) https://lexara.com.tr/karar/18748901
 
+69. Durakta duran otobüsü sollarken önüne yaya çıkarsa suç tamamen yayanındır — KK_MIT_64 · teslim 12.12 (Yargıtay 12. CD E.2021/1253 K.2024/7826, onama: sollayan kamyonet sürücüsü tali kusurlu yine de mahkûm, 12.100 TL adli para cezası + ehliyet 3 ay) https://lexara.com.tr/karar/1140750
+70. Önde giden kamyonun yükü yola düşerse kimse ödemez — KK_MIT_65 · teslim 12.12 (Yargıtay 17. HD E.2012/7748 K.2012/11987, onama: kamyondan düşen odun, kasko rücu 3.387 TL kamyon sahibinden) https://lexara.com.tr/karar/14250103
+71. Hemzemin geçitte trenle çarpışırsan suç her zaman tamamen sendedir — KK_MIT_66 · teslim 12.12 (Danıştay 10. D E.2022/5101 K.2022/5782, düzelterek onama: arızalı bariyer kolu kalkık, sürücü asli idare tali kusurlu; ≈469.000 TL maddi + 60.000 TL manevi) https://lexara.com.tr/karar/18918791
+
 ## Bekleyen (öncelik sırası)
 6. Park halindeki araca çarpıp gitmek önemsizdir — park halindeki araca çarpıp kaçma, tazminat/ceza
 7. Ambulansa yol verirken kırmızıda geçen cezalandırılır — geçiş üstünlüğü olan araç, kusur
@@ -107,5 +111,4 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 46. Kaza yerinde üçgen reflektör koymamak önemsizdir — reflektör, ikinci kaza, kusur (08.12 eklendi)
 47. Kırmızıda yaya geçidinde bekleyen araca arkadan çarpan tek suçludur — yaya geçidi, duran araç, zincirleme kaza (09.12 eklendi)
 50. Kavşakta yeşil yanınca bakmadan çıkabilirsin — kavşak içinde kalan araç, yeşil ışık, kusur (10.12 eklendi)
-51. Gece aydınlatma direkleri yanmıyorsa kaza tamamen sürücünün suçudur — yol aydınlatması arızası, rücu, kusur (11.12 eklendi)
-52. Önde giden aracın yükü yola düşerse kimse ödemez — yük düşmesi, arkadaki araç hasarı, tazminat (11.12 eklendi)
+51. Gece aydınlatma direkleri yanmıyorsa kaza tamamen sürücünün suçudur — yol aydınlatması arızası, rücu, kusur (11.12 eklendi; not 12.12: Lexara Danıştay'da aydınlatma arızasına dayalı onanmış trafik tazminatı bulunamadı; Yargıtay hukuk/ceza dairelerinde ara)

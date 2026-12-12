@@ -1,0 +1,204 @@
+[
+ {
+  "N": 65,
+  "kod": "KK_MIT_64",
+  "havuz": "KK_MIT_64_OTOBUS_SOLLAMA",
+  "hookNo": "MİT #64",
+  "src": "Yargıtay",
+  "sahne": "S[30].upd (12.12 yeni sahne buildS31: akşam, yol çalışması nedeniyle iki yönlü kullanılan, aydınlatması yetersiz yol (bir direk sönük); durakta yolcu indiren halk otobüsü; kamyonet otobüsü sollarken soldan sağa geçen yayaya çarpar; çarpma siyah ekran; TEMSİLİ)",
+  "pollQ": "KAMYONET SÜRÜCÜSÜNE NE OLDU?",
+  "opts": [
+   [
+    "A",
+    "Kusursuz sayıldı, beraat etti"
+   ],
+   [
+    "B",
+    "Az kusurlu ama ceza aldı"
+   ],
+   [
+    "C",
+    "Sadece trafik para cezası"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: 12.100 TL ADLİ PARA CEZASI",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Otobüs durakta yolcu indiriyordu"
+   ],
+   [
+    "İkinci ipucu",
+    "Yolun aydınlatması yetersizdi"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Sürücü hızını yola göre ayarlamadı"
+   ]
+  ],
+  "reasons": [
+   [
+    "tali kusurlu",
+    "Sürücü tali (az) kusurlu bulundu"
+   ],
+   [
+    "mahkûmiyet verdi",
+    "Yine de taksirle öldürmeden mahkûm"
+   ],
+   [
+    "ehliyeti de",
+    "Ehliyeti 3 ay geri alındı"
+   ]
+  ],
+  "hukumKey": "adli para cezası",
+  "ders1": "Az kusurlu olmak <b style=\"color:#ffb15c\">cezadan kurtarmaz.</b>",
+  "ders2": "⚠️ Duran otobüsü geçerken<br><b style=\"color:#34c759\">yavaşla, önüne bak.</b>",
+  "black": "BİR YAYA<br><span style=\"color:#ff453a\">HAYATINI KAYBETTİ</span>",
+  "sc": 30,
+  "upd": "upd",
+  "tiL": 6.2,
+  "impKey": "yayaya çarpıyor",
+  "camKaza": "{const cz=Math.min(st.car.position.z,st.M.zI);P=new THREE.Vector3(6,10,cz-16);L=new THREE.Vector3(-3,0,cz+14);f=52;}",
+  "camRest": "{const cz=Math.min(st.car.position.z,st.M.zI);P=new THREE.Vector3(6,10,cz-16);L=new THREE.Vector3(-3,0,cz+14);f=52;}",
+  "camKarar": "P=new THREE.Vector3(7,12,st.M.ZP-26);L=new THREE.Vector3(-3,0,st.M.ZP+6);f=52;",
+  "tagsK": "tg+=tag3(st.car,2.0,'KAMYONET','#ffd60a','#111');tg+=tag3(st.bus,3.6,'DURAKTA OTOBÜS','#ffffff','#111');tg+=tag3(st.ped,2.1,'YAYA','#ff453a')",
+  "tagsS": "tg+=tag3(st.bus,3.6,'YOLCU İNDİRİYOR','#ffd60a','#111');tg+=tag3(st.lamp,.6,'AYDINLATMA YETERSİZ','#ff453a')",
+  "hookMain": "“DURAN OTOBÜSÜ<br>SOLLARKEN YAYA ÇIKTI:<br><span style=\"color:#ffb15c;font-size:1.25em\">SUÇ</span><br>YAYANIN”"
+ },
+ {
+  "N": 66,
+  "kod": "KK_MIT_65",
+  "havuz": "KK_MIT_65_YUK_DUSMESI",
+  "hookNo": "MİT #65",
+  "src": "Yargıtay",
+  "sahne": "S[31].upd (12.12 yeni sahne buildS32 + makeLogTruck/makeLog: gündüz, ormanlık iki yönlü yol; tomruk/odun yüklü kamyon önde, otomobil arkada; kamyondan yola odunlar düşer, otomobil odunlara çarpar; çarpma siyah ekran; düşmenin biçimi kararda ayrıntılı değil, TEMSİLİ)",
+  "pollQ": "KAMYON SAHİBİNE NE OLDU?",
+  "opts": [
+   [
+    "A",
+    "Zarar yarı yarıya bölündü"
+   ],
+   [
+    "B",
+    "Hiçbir şey ödemedi"
+   ],
+   [
+    "C",
+    "İstenen parayı ödeyecek"
+   ]
+  ],
+  "dogru": "Doğru şık: C",
+  "sonuc": "SONUÇ: KAMYON SAHİBİ 3.387 TL ÖDEYECEK",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Odunlar bu kamyondan yola düştü"
+   ],
+   [
+    "İkinci ipucu",
+    "Sahibi: başka araçtan düşmüş olabilir"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Bilirkişi kusur oranını belirledi"
+   ]
+  ],
+  "reasons": [
+   [
+    "bilirkişi raporunu",
+    "Bilirkişi raporu esas alındı"
+   ],
+   [
+    "tamamen kabul",
+    "Dava tamamen kabul edildi"
+   ],
+   [
+    "itirazlarını reddetti",
+    "Kamyon sahibinin itirazları reddedildi"
+   ]
+  ],
+  "hukumKey": "faiziyle",
+  "ders1": "Yükünü bağlamayan <b style=\"color:#ffb15c\">düşen yükün zararını öder.</b>",
+  "ders2": "⚠️ Yükünü bağla, üstünü ört.<br><b style=\"color:#34c759\">Arkadaysan mesafeni koru.</b>",
+  "black": "OTOMOBİL<br><span style=\"color:#ff453a\">HASAR GÖRDÜ</span>",
+  "sc": 31,
+  "upd": "upd",
+  "tiL": 6.2,
+  "impKey": "odunlara çarpıyor",
+  "camKaza": "{const cz=Math.min(st.car.position.z,st.M.zI);P=new THREE.Vector3(0.5,9,cz-14);L=new THREE.Vector3(-1.5,0,cz+16);f=52;}",
+  "camRest": "{const cz=Math.min(st.car.position.z,st.M.zI);P=new THREE.Vector3(0.5,9,cz-14);L=new THREE.Vector3(-1.5,0,cz+16);f=52;}",
+  "camKarar": "P=new THREE.Vector3(6,10,st.M.zL-22);L=new THREE.Vector3(-3,0,st.M.zL+6);f=52;",
+  "tagsK": "tg+=tag3(st.car,1.9,'KASKOLU OTOMOBİL','#ffd60a','#111');tg+=tag3(st.tr,3.4,'YÜKLÜ KAMYON','#ffffff','#111')",
+  "tagsS": "tg+=tag3(st.logs,.8,'ODUNLAR YOLDA','#ff453a');tg+=tag3(st.tr,3.4,'YÜK BU KAMYONDAN','#ffd60a','#111')",
+  "hookMain": "“ÖNDEKİ KAMYONUN<br>YÜKÜ DÜŞERSE<br><span style=\"color:#ffb15c;font-size:1.25em\">KİMSE</span><br>ÖDEMEZ”"
+ },
+ {
+  "N": 67,
+  "kod": "KK_MIT_66",
+  "havuz": "KK_MIT_66_HEMZEMIN",
+  "hookNo": "MİT #66",
+  "src": "Danıştay",
+  "stamp": "'DANIŞTAY<br>ONADI'",
+  "sahne": "S[32].upd (12.12 yeni sahne buildS33 + makeTrain: gündüz, devlet yolunu açılı kesen demiryolu, hemzemin geçit; otomatik bariyer arızalı ve kolu kalkık, Andreas haçı + bariyersiz geçit levhası, küçük silik 'geçit arızalıdır' levhası; otomobil geçide girer, sol arkadan gelen yolcu treni çarpar; çarpma siyah ekran; TEMSİLİ)",
+  "pollQ": "İDAREYE NE OLDU?",
+  "opts": [
+   [
+    "A",
+    "Tali kusurlu, tazminat ödeyecek"
+   ],
+   [
+    "B",
+    "Hiç sorumlu tutulmadı"
+   ],
+   [
+    "C",
+    "Tek suçlu sayıldı"
+   ]
+  ],
+  "dogru": "Doğru şık: A",
+  "sonuc": "SONUÇ: İDARE TAZMİNAT ÖDEYECEK",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Bariyer arızalıydı, kolu kalkıktı"
+   ],
+   [
+    "İkinci ipucu",
+    "“Geçit arızalıdır” levhası silikti"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Geçitte kontrol eden görevli yoktu"
+   ]
+  ],
+  "reasons": [
+   [
+    "sürücü asli",
+    "Sürücü asli, idare tali kusurlu"
+   ],
+   [
+    "hizmet kusuru",
+    "İdarenin hizmet kusuru var"
+   ],
+   [
+    "manevi tazminat",
+    "≈469.000 TL maddi + 60.000 TL manevi"
+   ]
+  ],
+  "hukumKey": "ödenecek",
+  "ders1": "Kalkık bariyer <b style=\"color:#ffb15c\">idareyi sorumluluktan kurtarmaz.</b>",
+  "ders2": "⚠️ Hemzemin geçitte<br><b style=\"color:#34c759\">yavaşla, iki yana bak.</b>",
+  "black": "SÜRÜCÜ<br><span style=\"color:#ff453a\">HAYATINI KAYBETTİ</span>",
+  "sc": 32,
+  "upd": "upd",
+  "tiL": 6.2,
+  "impKey": "otomobile çarpıyor",
+  "camKaza": "{const cz=Math.min(st.car.position.z,st.M.zI);P=new THREE.Vector3(-9,15,cz-19);L=new THREE.Vector3(2.5,0,cz+6);f=66;}",
+  "camRest": "{const cz=Math.min(st.car.position.z,st.M.zI);P=new THREE.Vector3(-9,15,cz-19);L=new THREE.Vector3(2.5,0,cz+6);f=66;}",
+  "camKarar": "P=new THREE.Vector3(-9,15,st.M.zc-21);L=new THREE.Vector3(4,0,st.M.zc+4);f=66;",
+  "tagsK": "tg+=tag3(st.car,1.9,'OTOMOBİL','#ffd60a','#111');tg+=tag3(st.train,4.6,'YOLCU TRENİ','#ff453a');tg+=tag3(st.arm,1.2,'BARİYER KALKIK','#ffffff','#111')",
+  "tagsS": "tg+=tag3(st.arm,1.2,'BARİYER ARIZALI','#ff453a');tg+=tag3(st.asg,.7,'SİLİK LEVHA','#ffd60a','#111')",
+  "hookMain": "“HEMZEMİN GEÇİTTE<br>TRENLE ÇARPIŞTIN:<br><span style=\"color:#ffb15c;font-size:1.25em\">SUÇ</span><br>TAMAMEN SENDE”"
+ }
+]

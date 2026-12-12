@@ -1,6 +1,6 @@
 {
- "son_mit_no": 63,
- "son_render_no": 64,
+ "son_mit_no": 66,
+ "son_render_no": 67,
  "not": "Yeni bölüm: mit_no=son_mit_no+1 (ekrandaki MİT #), render_no=son_render_no+1 (renderMit<N>, tl/mit<N>_tl.json), TTS kodu KK_MIT_<mit_no 2 hane> | 24.11.2026: MİT #15-17 için render_no 16-18 kullanıldı (iptal edilen eski #15/#16'nın render 16/17 numaraları sahnede hiç kullanılmamıştı); TTS kodları KK_MIT_15/16/17 (tamam/ içindeki eski KK_MIT_15.json üzerine yazıldı).",
  "bolumler": [
   {
@@ -577,11 +577,41 @@
    "sahne": "S[29].upd (11.12 yeni sahne buildS30: gece, aydınlatmasız ve şerit çizgisiz toprak yol akarsu kıyısında biter; bariyer/levha yok; yandaki köprüye bağlanmaz; otomobil düz devam edip akarsuya düşer; düşme siyah ekran; TEMSİLİ)",
    "ses": "KK_MIT_63__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; tek işte 7/7)",
    "teslim": "2026-12-11 (islem_havuz_kk_gunluk_20261211)"
+  },
+  {
+   "kaynak": "Yargıtay 12. Ceza Dairesi, E. 2021/1253, K. 2024/7826 (T. 19.12.2024) — onama (durakta yolcu indiren otobüsü sollayan kamyonet sürücüsü tali kusurlu; taksirle öldürme, 12.100 TL adli para cezası, ehliyet 3 ay) — https://lexara.com.tr/karar/1140750",
+   "kod": "KK_MIT_64_OTOBUS_SOLLAMA",
+   "mit": "Durakta duran otobüsü sollarken önüne yaya çıkarsa suç tamamen yayanındır",
+   "mit_no": 64,
+   "render_no": 65,
+   "sahne": "S[30].upd (12.12 yeni sahne buildS31: akşam, yol çalışması nedeniyle iki yönlü kullanılan aydınlatması yetersiz yol, bir direk sönük; durakta yolcu indiren halk otobüsü (makeBus); kamyonet (makePickup) otobüsü sollarken soldan sağa geçen yayaya çarpar; çarpma siyah ekran; TEMSİLİ)",
+   "ses": "KK_MIT_64__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; tek işte 7/7)",
+   "teslim": "2026-12-12 (islem_havuz_kk_gunluk_20261212)"
+  },
+  {
+   "kaynak": "Yargıtay 17. Hukuk Dairesi, E. 2012/7748, K. 2012/11987 (T. 05.11.2012) — onama (kamyondan yola düşen odun; kasko rücu 3.387 TL faiziyle kamyon sahibinden) — https://lexara.com.tr/karar/14250103",
+   "kod": "KK_MIT_65_YUK_DUSMESI",
+   "mit": "Önde giden kamyonun yükü yola düşerse zararı kimse ödemez",
+   "mit_no": 65,
+   "render_no": 66,
+   "sahne": "S[31].upd (12.12 yeni sahne buildS32 + makeLogTruck/makeLog: gündüz ormanlık iki yönlü yol; tomruk yüklü kamyondan arkadan 3 odun düşer, arkadaki otomobil odunlara çarpar; çarpma siyah ekran; TEMSİLİ)",
+   "ses": "KK_MIT_65__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; tek işte 7/7)",
+   "teslim": "2026-12-12 (islem_havuz_kk_gunluk_20261212)"
+  },
+  {
+   "kaynak": "Danıştay 10. Daire, E. 2022/5101, K. 2022/5782 (T. 07.12.2022) — düzelterek onama (arızalı bariyerli hemzemin geçitte tren-otomobil çarpışması; sürücü asli, idare tali kusurlu; ≈468.897 TL destekten yoksun kalma + 60.000 TL manevi) — https://lexara.com.tr/karar/18918791",
+   "kod": "KK_MIT_66_HEMZEMIN",
+   "mit": "Hemzemin geçitte trenle çarpışırsan suç her zaman tamamen sendedir",
+   "mit_no": 66,
+   "render_no": 67,
+   "sahne": "S[32].upd (12.12 yeni sahne buildS33 + makeTrain: gündüz devlet yolunu açılı kesen demiryolu; otomatik bariyer arızalı kolu kalkık, Andreas haçı + bariyersiz geçit levhası + silik 'geçit arızalıdır' levhası; sol arkadan gelen yolcu treni geçide giren otomobile çarpar; çarpma siyah ekran; karar ekranında sahne çarpma öncesinde dondurulur; TEMSİLİ)",
+   "ses": "KK_MIT_66__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; tek işte 7/7)",
+   "teslim": "2026-12-12 (islem_havuz_kk_gunluk_20261212)"
   }
  ],
  "ertelenen": [],
  "ertelenen_not": "10.12.2026: #55-#57 tamamlandı ve teslim edildi.",
- "son_gun": "2026-12-11: 3 yeni bölüm (#61-#63) teslim edildi.",
+ "son_gun": "2026-12-12: 3 yeni bölüm (#64-#66) teslim edildi.",
  "iptal": [
   {
    "kod": "KK_MIT_15_KACMAK",

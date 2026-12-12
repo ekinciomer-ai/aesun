@@ -7,7 +7,7 @@ const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome'
 const page = await browser.newPage({ viewport: { width: +w, height: +h } });
 page.on('console', m => { if (m.type() === 'error') console.log('ERR', m.text()) });
 page.on('pageerror', e => console.log('PAGEERR', e.message));
-await page.goto(`http://127.0.0.1:8765/scene.html?w=${w}&h=${h}`);
+await page.goto(`http://127.0.0.1:8765/${process.env.PG||'scene.html'}?w=${w}&h=${h}`);
 await page.waitForFunction(() => window.READY === true, null, { timeout: 180000 });
 const el = await page.$('#wrap');
 const times = [];

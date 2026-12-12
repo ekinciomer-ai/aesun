@@ -12,6 +12,7 @@ mk_tl.DISP.update({'yirmi bir bin iki yüz lira':'21.200 lira','dört ay':'4 ay'
 mk_tl.DISP.update({'yüz iki bin yedi yüz otuz dokuz lira':'102.739 lira','yirmi bin lira':'20.000 lira','beş bin lira':'5.000 lira','yüzde yetmiş beş':'%75','dokuz bin altı yüz liralık':'9.600 liralık','yedi bin iki yüz lirasını':'7.200 lirasını'})
 mk_tl.DISP.update({'Dokuz bin altı yüz liralık':'9.600 liralık','Sekiz bin altı yüz seksen üç lira':'8.683 lira','sekiz bin altı yüz seksen üç lira':'8.683 lira','bin lira manevi':'1.000 lira manevi','beş bin beş yüz altmış altı lira':'5.566 lira'})
 mk_tl.DISP.update({'iki yıl':'2 yıl','on beş bin iki yüz lira':'15.200 lira','yirmi bir bin dört yüz yirmi yedi lira':'21.427 lira','yirmi dört bin dört yüz yirmi yedi lira':'24.427 lira','üç bin lira':'3.000 lira','yüzde yetmiş':'%70','yüzde otuz':'%30','yirmi iki bin beş yüz lira':'22.500 lira','on üç bin altı yüz elli lira':'13.650 lira'})
+mk_tl.DISP.update({'On iki bin yüz lira':'12.100 lira','on iki bin yüz lira':'12.100 lira','üç bin üç yüz seksen yedi lirayı':'3.387 lirayı','dört yüz altmış dokuz bin lira':'469.000 lira','altmış bin lira':'60.000 lira'})
 mk_tl.DISP=dict(sorted(mk_tl.DISP.items(),key=lambda kv:-len(kv[0])))
 def disp(x):
   for a,b in mk_tl.DISP.items(): x=x.replace(a,b)

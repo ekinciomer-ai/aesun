@@ -1,0 +1,116 @@
+{
+ "kanal": "NY",
+ "seri": "İllere Göre Yemekler",
+ "dil": "tr",
+ "kod": "NY_YM_16_SAAT",
+ "baslik_bant": "BU YÖRE YEMEĞİ HANGİ İLİN?",
+ "tip": "quiz",
+ "abartma": 11,
+ "tema": "illustre",
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "6 SAAT",
+   "ust": "BU ET TAŞ FIRINDA",
+   "alt": "HANGİ İLİN? CEVAP SONDA",
+   "alt_kelime": "saat"
+  },
+  {
+   "id": "s02",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU BÖREK HANGİ İLİN?",
+   "siklar": [
+    "Bilecik",
+    "Kütahya",
+    "Eskişehir",
+    "Afyonkarahisar"
+   ],
+   "dogru": 2,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/ciborek.jpg"
+  },
+  {
+   "id": "s03",
+   "sahne": "q_cevap",
+   "il": "Eskişehir"
+  },
+  {
+   "id": "s04",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU YEMEK HANGİ İLİN?",
+   "siklar": [
+    "Kilis",
+    "Gaziantep",
+    "Adıyaman",
+    "Şanlıurfa"
+   ],
+   "dogru": 1,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/yuvalama.jpg"
+  },
+  {
+   "id": "s05",
+   "sahne": "q_cevap",
+   "il": "Gaziantep"
+  },
+  {
+   "id": "s06",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU ET YEMEĞİ HANGİ İLİN?",
+   "siklar": [
+    "Kırıkkale",
+    "Çankırı",
+    "Kırşehir",
+    "Ankara"
+   ],
+   "dogru": 3,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/ankara_tava.jpg"
+  },
+  {
+   "id": "s07",
+   "sahne": "q_cevap",
+   "il": "Ankara"
+  },
+  {
+   "id": "s08",
+   "sahne": "kapanis",
+   "cta": "KAÇ DOĞRU YAPTIN?",
+   "cta_alt": "PUANINI YORUMA YAZ ↓"
+  }
+ ],
+ "kaynaklar": [
+  "Habertürk – Eskişehir'in tescilli lezzeti çi börek: 2012'de coğrafi işaret; ince hamura kıyma-soğan, yağda kızartılır; Kırım Tatar mutfağından https://www.haberturk.com/eskisehirin-tescilli-lezzeti-ci-borek-kirim-tatarlarindan-gunumuze-3829165",
+  "Küre Ansiklopedi – Eskişehir Çiğböreği (Çibörek): mahreç işareti, tescil no 163 (26.11.2012), Eskişehir Ticaret Odası; kızgın yağda kızartılır https://kureansiklopedi.com/tr/detay/eskisehir-cigboregi-ciborek-12616",
+  "Küre Ansiklopedi – Antep Yuvarlaması/Yuvalaması: Gaziantep, mahreç işareti; küçük köfteler, nohut, yoğurt; özellikle Ramazan Bayramı'nın ilk günü sofrada https://kureansiklopedi.com/tr/detay/antep-yuvarlamasi-antep-yuvalamasi-85d27",
+  "NTV (20.02.2021) – Gaziantep'in coğrafi işaret tescilli lezzetleri listesinde 'Gaziantep Yuvalaması' https://www.ntv.com.tr/galeri/yasam/gaziantepin-cografi-isaret-tescil-belgesi-alan-yoresel-lezzetleri,GZpvcmEzHUCQ7ZeI8qzb4w",
+  "TÜRKPATENT sicil – Ankara Tava: mahreç işareti, tescil no 234 (05.12.2017), Ankara Ticaret Odası; koyun/kuzu eti kalaylı bakır tavada taş fırında 200–250 °C'de 6 saat pişirilir, pilavla sunulur https://ci.turkpatent.gov.tr/Files/GeographicalSigns/234.pdf",
+  "Küre Ansiklopedi – Ankara Tava: taş fırında 6 saat, pilavlı et yemeği https://kureansiklopedi.com/tr/detay/ankara-tava-176ee",
+  "Not: Manisa kebabı için tescil kaydı bulunamadı; Afyon sucuğu (AB 2025) için serbest lisanslı fotoğraf yok — kullanılmadı. Ankara tavanın et parçası (ön kol-kaburga / incik) haberle sicilde farklı, söylenmedi.",
+  "Fotoğraflar: Wikimedia Commons (serbest lisans, yazarlar lisans.json'da) · Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Bu et taş fırında tam 6 saat pişiyor! Hangi ilin biliyor musun?",
+  "aciklama": "3 tescilli yöre yemeği, 3 soru: kızgın yağda kızaran bir börek, yoğurtlu minik köfteler ve taş fırında 6 saat pişen bir et yemeği. Hangisi hangi ilin? Cevaplar videoda.\n\n💬 Kaç doğru yaptın? Puanını yorumlara yaz.",
+  "etiketler": [
+   "bu yemek hangi ilin",
+   "çibörek",
+   "yuvalama",
+   "ankara tava",
+   "coğrafi işaret",
+   "yöresel yemekler",
+   "türk mutfağı",
+   "quiz",
+   "shorts"
+  ],
+  "tiktok_metin": "Bu et taş fırında tam 6 saat pişiyor 🔥 Hangi ilin biliyor musun? #yemek #türkiye #quiz",
+  "amac": "İllere göre yemekler serisi; tahmin + yorum etkileşimi",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

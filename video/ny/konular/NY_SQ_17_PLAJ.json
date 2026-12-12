@@ -1,0 +1,119 @@
+{
+ "kanal": "NY",
+ "seri": "Bilgi Şıklı Soru",
+ "dil": "tr",
+ "kod": "NY_SQ_17_PLAJ",
+ "baslik_bant": "BU PLAJ HANGİ İLDE?",
+ "tip": "quiz",
+ "abartma": 11,
+ "tema": "illustre",
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "GECE YASAK",
+   "ust": "BU KUMSALA",
+   "alt": "HANGİ İLDE? CEVAP SONDA",
+   "alt_kelime": "yasak"
+  },
+  {
+   "id": "s02",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "KAPUTAŞ PLAJI HANGİ İLDE?",
+   "siklar": [
+    "Muğla",
+    "Antalya",
+    "Mersin",
+    "Aydın"
+   ],
+   "dogru": 1,
+   "bekle": 3,
+   "il": "Antalya"
+  },
+  {
+   "id": "s03",
+   "sahne": "q_cevap",
+   "il": "Antalya"
+  },
+  {
+   "id": "s04",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "KIZKALESİ HANGİ İLDE?",
+   "siklar": [
+    "Adana",
+    "Hatay",
+    "Antalya",
+    "Mersin"
+   ],
+   "dogru": 3,
+   "bekle": 3,
+   "il": "Mersin"
+  },
+  {
+   "id": "s05",
+   "sahne": "q_cevap",
+   "il": "Mersin"
+  },
+  {
+   "id": "s06",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "İZTUZU PLAJI HANGİ İLDE?",
+   "siklar": [
+    "Muğla",
+    "Aydın",
+    "Antalya",
+    "Denizli"
+   ],
+   "dogru": 0,
+   "bekle": 3,
+   "il": "Muğla"
+  },
+  {
+   "id": "s07",
+   "sahne": "q_cevap",
+   "il": "Muğla"
+  },
+  {
+   "id": "s08",
+   "sahne": "kapanis",
+   "cta": "KAÇ DOĞRU YAPTIN?",
+   "cta_alt": "PUANINI YORUMA YAZ ↓"
+  }
+ ],
+ "kaynaklar": [
+  "Küre Ansiklopedi – Kaputaş Plajı: Antalya, Kaş; D400 karayolunda Kaş ile Kalkan arasında, Kaputaş Kanyonu'nun ağzında; yoldan merdivenle inilir; yeraltı kaynak suyu nedeniyle deniz serin https://kureansiklopedi.com/tr/detay/kaputas-plaji-93372",
+  "Antalya Tourist Information – Kaputaş: Kaş–Kalkan arası, merdivenle iniş, kaynak suyu nedeniyle serin su https://antalyatouristinformation.com/things-to-do/beach/kaputas",
+  "NTV/DHA (16.09.2019) – Kaputaş Plajı, Kaş https://www.ntv.com.tr/galeri/seyahat/kaputas-plaji-dunyada-en-iyiler-arasinda,pwV1Y_o7Nk-3N9031HCkhg",
+  "CNN Türk (12.07.2019) – Mersin'de su üstündeki tarihi miras Kızkalesi: Erdemli; kale denizde küçük bir adacık üzerinde https://www.cnnturk.com/yasam/mersinde-su-ustundeki-tarihi-miras-kizkalesi-1023594",
+  "Wikipedia – Kızkalesi: Mersin ili Erdemli ilçesi; kasaba adını adadaki kaleden alır https://en.wikipedia.org/wiki/K%C4%B1zkalesi",
+  "KTB – Kızkalesi (Maiden's Castle): denizden gelecek saldırılara karşı yapılmış kale https://www.ktb.gov.tr/EN-113760/kizkalesi-maidens-castle.html",
+  "Wikipedia – İztuzu Beach: Muğla ili Ortaca ilçesi, Dalyan; Caretta caretta yuvalama alanı; yuvalama döneminde 20.00–08.00 arası kumsala giriş yasak; Köyceğiz-Dalyan Özel Çevre Koruma Bölgesi https://en.wikipedia.org/wiki/%C4%B0ztuzu_Beach",
+  "Habertürk (2026) – İztuzu, Patara, Çıralı gibi kumsallara saat 20.00'den 08.00'e kadar giriş yasağı https://www.haberturk.com/eylul-sonuna-kadar-surecek-bu-sahillere-gece-girmenin-cezasi-699-bin-tl-3887967",
+  "DHA (18.05.2024) – İztuzu'nda gece yasağı 20.00–08.00 (DEKAMER, Prof. Dr. Yakup Kaska) https://www.dha.com.tr/foto-galeri/bu-sahillere-gece-girisin-cezasi-387-bin-tl-2444890",
+  "Not: Yasağın bittiği ay (Eylül sonu / 31 Ekim), Kaputaş merdiven sayısı ve Kaş'a uzaklığı (20/28 km), Kızkalesi'nin kıyıya uzaklığı (200/550/800 m) ve yapım dönemi kaynaklarda farklı ya da belirsiz, kullanılmadı.",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Bu kumsala geceleri girmek yasak! Hangi ilde biliyor musun?",
+  "aciklama": "3 ünlü plaj, 3 soru: merdivenle inilen turkuaz bir koy, denizin ortasında bir kale ve deniz kaplumbağaları için geceleri kapanan bir kumsal. Hangisi hangi ilde? Cevaplar videoda.\n\n💬 Kaç doğru yaptın? Puanını yorumlara yaz.",
+  "etiketler": [
+   "bu plaj hangi ilde",
+   "kaputaş",
+   "kızkalesi",
+   "iztuzu",
+   "caretta caretta",
+   "türkiye plajları",
+   "coğrafya",
+   "quiz",
+   "shorts"
+  ],
+  "tiktok_metin": "Bu kumsala geceleri girmek yasak 🐢 Hangi ilde biliyor musun? #türkiye #quiz #coğrafya",
+  "amac": "Bilgi şıklı soru serisi (plajlar); tahmin + yorum etkileşimi",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

@@ -1,0 +1,224 @@
+{
+ "kod": "KZ_MRK_58_NEPTUN",
+ "no": "MERAK #58",
+ "tema": "acik",
+ "ses": "charon",
+ "ses_modu": "uzay",
+ "soru": {
+  "ust": "MERAK LAB",
+  "t": "NEPTÜN'DE RÜZGÂR<br><i>UÇAKTAN HIZLI MI?</i>"
+ },
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "neptun",
+   "p": {
+    "mod": "soru"
+   },
+   "metin": "Güneş'ten en uzak gezegen Neptün'de rüzgâr ne kadar hızlı eser? Bir yolcu uçağından hızlı mı? Tahminini aklında tut.",
+   "ekran": []
+  },
+  {
+   "id": "s02",
+   "sahne": "neptun",
+   "p": {
+    "mod": "mesafe",
+    "kart": 57
+   },
+   "metin": "Neptün, Güneş'e Dünya'dan otuz kat daha uzak: yaklaşık dört buçuk milyar kilometre.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "GÜNEŞ'E UZAKLIK",
+     "say": 4.5,
+     "dec": 1,
+     "on": "≈ ",
+     "ek": " milyar km",
+     "k": "dört"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ 10 milyon kez İstanbul–Ankara 🚗",
+     "k": "milyar"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "sahne": "neptun",
+   "p": {
+    "mod": "isik",
+    "kart": 57
+   },
+   "metin": "Güneş ışığı oraya ancak dört saatte varır. Dünya'ya ise yalnızca sekiz dakikada.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "IŞIĞIN YOLU",
+     "say": 4,
+     "dec": 0,
+     "on": "",
+     "ek": " saat",
+     "k": "dört"
+    },
+    {
+     "tip": "etiket",
+     "y": "Dünya'ya: ≈ 8 dakika ☀️",
+     "k": "Dünya'ya"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "sahne": "neptun",
+   "p": {
+    "mod": "ruzgar",
+    "kart": 57
+   },
+   "metin": "Ama Neptün güneş sisteminin en rüzgârlı gezegeni: rüzgâr saatte iki bin kilometreyi aşıyor.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "RÜZGÂR HIZI",
+     "say": 2000,
+     "dec": 0,
+     "on": "> ",
+     "ek": " km/sa",
+     "k": "iki"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "sahne": "neptun",
+   "p": {
+    "mod": "ucak",
+    "kart": 57
+   },
+   "metin": "Bir yolcu uçağı saatte yaklaşık dokuz yüz kilometre gider. Neptün'ün rüzgârı bunun iki katından hızlı.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "✈️ yolcu uçağı ≈ 900 km/sa",
+     "k": "dokuz"
+    },
+    {
+     "tip": "formul",
+     "y": "2.000 <em>÷</em> 900 ≈ 2,2",
+     "k": "iki"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "sahne": "neptun",
+   "p": {
+    "mod": "dunya",
+    "kart": 57
+   },
+   "metin": "Dünya'daki en sert rüzgârlar saatte yaklaşık dört yüz kilometreye çıkar. Neptün'deki beş kat hızlı.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "🌪️ Dünya'da en sert ≈ 400 km/sa",
+     "k": "dört"
+    },
+    {
+     "tip": "formul",
+     "y": "2.000 <em>÷</em> 400 = 5",
+     "k": "beş"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "sahne": "neptun",
+   "p": {
+    "mod": "ankara",
+    "kart": 57
+   },
+   "metin": "Bu rüzgâra binebilsen, İstanbul'dan Ankara'ya yalnızca on üç buçuk dakikada varırdın.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "450 km <em>÷</em> 2.000 km/sa",
+     "k": "İstanbul'dan"
+    },
+    {
+     "tip": "sayi",
+     "ust": "YOLCULUK",
+     "say": 13.5,
+     "dec": 1,
+     "on": "≈ ",
+     "ek": " dk",
+     "k": "on"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "sahne": "neptun",
+   "p": {
+    "mod": "leke",
+    "kart": 57
+   },
+   "metin": "Bin dokuz yüz seksen dokuzda Voyager iki, orada içine Dünya'nın sığabileceği kadar büyük bir fırtına gördü.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "1989 · Voyager 2 🛰️",
+     "k": "Bin"
+    },
+    {
+     "tip": "etiket",
+     "y": "Büyük Karanlık Leke: 🌍 içine sığar",
+     "k": "fırtına"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "sahne": "neptun",
+   "p": {
+    "mod": "son",
+    "kart": 57
+   },
+   "metin": "Cevap: saatte iki bin kilometreden hızlı, uçağın iki katından fazla. Sence bu rüzgârda ne uçabilirdi? Yorumlara yaz.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "> 2.000 km/sa ≈ 2 × uçak 💨",
+     "k": "Cevap:"
+    },
+    {
+     "tip": "etiket",
+     "y": "Yorumlara yaz 👇",
+     "k": "Yorumlara"
+    }
+   ]
+  }
+ ],
+ "yayin": {
+  "baslik": "Neptün'de rüzgâr uçaktan hızlı mı? 💨 #shorts",
+  "aciklama": "Neptün, Güneş sisteminin en rüzgârlı gezegeni: NASA'ya göre donmuş metan bulutlarını saatte 2.000 km'den (1.200 mil/sa) hızlı rüzgârlar sürükler. Güneş'e ortalama uzaklığı 4,5 milyar km (30 AU); Güneş ışığı oraya 4 saatte ulaşır (Dünya'ya ≈ 8 dakika). Yolcu uçağı ≈ 900 km/sa seyir hızıyla gider → Neptün rüzgârı ≈ 2,2 katı. Dünya'daki en güçlü rüzgârlar yaklaşık 400 km/sa'tir (Caltech/IPAC Cool Cosmos) → 5 kat. 450 km'lik İstanbul–Ankara yolu bu hızla ≈ 13,5 dakika. 1989'da Voyager 2, Neptün'ün güney yarıküresinde Dünya'yı içine alabilecek büyüklükte bir fırtına (Büyük Karanlık Leke) gördü; o fırtına sonradan kayboldu, yenileri oluştu.\n\nSenin tahminin neydi? Yorumlara yaz 👇\n\nAnimasyon şematiktir, ölçekler gerçek değildir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: NASA Science — Neptune Facts (science.nasa.gov/neptune/facts); Caltech/IPAC Cool Cosmos — Which planet has the strongest winds?; NASA — Sun Facts (ışık ≈ 8 dakika); Singapore Airlines A350-900 seyir hızı 0,85 Mach (Merak #11 ile aynı varsayım).\n\n#kozmoslab #neptün #uzay #gezegen #astronomi #bilim #merak #shorts",
+  "etiketler": [
+   "neptün",
+   "neptün rüzgarı",
+   "gezegenler",
+   "güneş sistemi",
+   "uzay",
+   "astronomi",
+   "voyager 2",
+   "merak lab",
+   "kozmos lab",
+   "shorts"
+  ]
+ },
+ "kaynaklar": [
+  "NASA Science, Neptune Facts (science.nasa.gov/neptune/facts, güncelleme 15.10.2026): 'Neptune is our solar system's windiest world'; 'speeds of more than 1,200 miles per hour (2,000 kilometers per hour)'; 'From an average distance of 2.8 billion miles (4.5 billion kilometers)'; 'Neptune is 30 astronomical units away from the Sun'; 'it takes sunlight 4 hours to travel from the Sun to Neptune'; 'In 1989 a large, oval-shaped storm ... dubbed the \"Great Dark Spot\" was large enough to contain the entire Earth'; Voyager 2 Ağustos 1989",
+  "Caltech/IPAC Cool Cosmos, 'Which planet has the strongest winds?': Neptün 'more than 1,200 miles per hour (2,000 kilometers per hour)'; Dünya'da en güçlü rüzgârlar 'only about 250 miles per hour (400 kilometers per hour)'",
+  "NASA Sun Facts: Güneş ışığı Dünya'ya ≈ 8 dakikada ulaşır (Merak #01 ile aynı)",
+  "Yolcu uçağı ≈ 900 km/sa: Singapore Airlines A350-900 seyir hızı 0,85 Mach (Merak #05/#11 ile aynı varsayım)",
+  "Hesap: 2.000 ÷ 900 ≈ 2,2; 2.000 ÷ 400 = 5; 450 km ÷ 2.000 km/sa = 0,225 sa = 13,5 dk; 4,5 milyar km ÷ 450 km = 10 milyon"
+ ]
+}

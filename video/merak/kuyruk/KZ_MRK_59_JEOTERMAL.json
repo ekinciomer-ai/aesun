@@ -1,0 +1,211 @@
+{
+ "kod": "KZ_MRK_59_JEOTERMAL",
+ "no": "MERAK #59",
+ "tema": "acik",
+ "ses": "charon",
+ "ses_modu": "enerji",
+ "soru": {
+  "ust": "MERAK LAB",
+  "t": "1 KM AŞAĞI İNSEN<br><i>KAÇ DERECE?</i>"
+ },
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "jeotermal",
+   "p": {
+    "mod": "soru"
+   },
+   "metin": "Ayağının altındaki toprakta bir kilometre aşağı insen, sıcaklık kaç derece olur? Tahminini aklında tut.",
+   "ekran": []
+  },
+  {
+   "id": "s02",
+   "sahne": "jeotermal",
+   "p": {
+    "mod": "yuzey",
+    "kart": 57
+   },
+   "metin": "Yüzeye yakın toprak yaz kış hemen hemen aynı kalır: on ile yirmi beş derece arası.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "Sığ toprak: 10–25 °C 🌱",
+     "k": "on"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "sahne": "jeotermal",
+   "p": {
+    "mod": "derin",
+    "kart": 57
+   },
+   "metin": "Ama derine indikçe toprak ısınır: ortalama her bir kilometrede yaklaşık yirmi yedi derece.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "HER KİLOMETREDE",
+     "say": 27,
+     "dec": 0,
+     "on": "≈ +",
+     "ek": " °C",
+     "k": "yirmi"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "sahne": "jeotermal",
+   "p": {
+    "mod": "kat",
+    "kart": 57
+   },
+   "metin": "Yani kabaca her otuz yedi metrede bir derece: on iki katlı bir bina boyu.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "1.000 m <em>÷</em> 27 ≈ 37 m",
+     "k": "otuz"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ 12 katlı bina 🏢",
+     "k": "on"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "sahne": "jeotermal",
+   "p": {
+    "mod": "bir",
+    "kart": 57
+   },
+   "metin": "Yani bir kilometre derinlikte sıcaklık kırk dereceyi bulur: vücut sıcaklığından bile fazla.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "1 KM DERİNDE",
+     "say": 40,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": " °C",
+     "k": "kırk"
+    },
+    {
+     "tip": "etiket",
+     "y": "vücut ≈ 37 °C 🧍",
+     "k": "vücut"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "sahne": "jeotermal",
+   "p": {
+    "mod": "uc",
+    "kart": 57
+   },
+   "metin": "Üç kilometrede doksan derece: suyun kaynamasına on derece kala.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "3 KM DERİNDE",
+     "say": 90,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": " °C",
+     "k": "doksan"
+    },
+    {
+     "tip": "etiket",
+     "y": "su kaynar: 100 °C 🫖",
+     "k": "kaynamasına"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "sahne": "jeotermal",
+   "p": {
+    "mod": "bes",
+    "kart": 57
+   },
+   "metin": "Beş kilometrede ise yüz kırk derece; bazı granit kayalarda iki yüz dereceye kadar çıkar.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "5 KM DERİNDE",
+     "say": 140,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": " °C",
+     "k": "yüz"
+    },
+    {
+     "tip": "etiket",
+     "y": "granit: ≈ 200 °C'ye kadar 🪨",
+     "k": "granit"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "sahne": "jeotermal",
+   "p": {
+    "mod": "elektrik",
+    "kart": 57
+   },
+   "metin": "Bu derinlikteki ısı, yerden çıkan sıcak suyla türbin çevirip elektrik üretmeye yeter. Sığdaki ılık toprak bile ısı pompasıyla evleri ısıtabilir.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "⚡ jeotermal elektrik",
+     "k": "elektrik"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "sahne": "jeotermal",
+   "p": {
+    "mod": "son",
+    "kart": 57
+   },
+   "metin": "Cevap: bir kilometrede yaklaşık kırk derece. Sence evleri yerin ısısıyla ısıtmalı mıyız? Yorumlara yaz.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "1 km ≈ 40 °C 🔥",
+     "k": "Cevap:"
+    },
+    {
+     "tip": "etiket",
+     "y": "Yorumlara yaz 👇",
+     "k": "Yorumlara"
+    }
+   ]
+  }
+ ],
+ "yayin": {
+  "baslik": "Yerin 1 km altına insen kaç derece? 🔥 #shorts",
+  "aciklama": "Yerin içi derine indikçe ısınır. İngiltere Jeoloji Araştırmaları'na (BGS) göre jeotermal gradyan İngiltere'de ortalama ≈ 27 °C/km; ortalama yeraltı sıcaklığı 1.000 m'de ≈ 40 °C, 3.000 m'de ≈ 90 °C, 5.000 m'de ≈ 140 °C. 500 m'ye kadar sığ yeraltı yıl boyu 10–25 °C arasında kalır. Bazı granitlerde 5 km'de 200 °C'ye ulaşıldığı tahmin edilir ve ekonomik sondaj derinliğinde (≈ 5 km) sıcaklık elektrik üretimine yeter. 1.000 ÷ 27 ≈ 37 m'de 1 °C ≈ 12 katlı bina (kat ≈ 3 m). Not: gradyan bölgeye göre değişir; Türkiye gibi volkanik/fay bölgelerinde daha yüksek olabilir.\n\nSenin tahminin neydi? Yorumlara yaz 👇\n\nAnimasyon şematiktir, ölçekler gerçek değildir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: British Geological Survey — Geothermal technologies (bgs.ac.uk/geology-projects/geothermal-energy/geothermal-technologies); suyun deniz seviyesinde 100 °C'de kaynaması ve ortalama vücut sıcaklığı ≈ 37 °C genel fizik/fizyoloji değerleridir.\n\n#kozmoslab #jeotermal #enerji #yerbilimi #mühendislik #bilim #merak #shorts",
+  "etiketler": [
+   "jeotermal",
+   "jeotermal enerji",
+   "yer altı sıcaklığı",
+   "enerji",
+   "yenilenebilir enerji",
+   "mühendislik",
+   "merak lab",
+   "kozmos lab",
+   "shorts"
+  ]
+ },
+ "kaynaklar": [
+  "British Geological Survey, Geothermal technologies (bgs.ac.uk/geology-projects/geothermal-energy/geothermal-technologies, güncelleme 17.07.2026): 'Temperatures within the Earth increase with depth in line with the local geothermal gradient, which averages around 27°C/km in the UK'; 'Average UK subsurface temperatures at 1000 m, 3000 m and 5000 m are around 40°C, 90°C and 140°C, respectively'; 'the low-grade heat (10 to 25°C) that is stored in the shallow subsurface at depths of up to 500 m'; 'Temperatures within these rocks are estimated to reach up to 200°C at 5 km depth'; 'temperatures within economic drilling depth (approximately 5 km) are high enough for electricity generation'; 'It requires the use of ground-source heat pumps and can be used in most parts of the UK for the heating of buildings.'",
+  "Karşılaştırmalar: su deniz seviyesinde 100 °C'de kaynar; ortalama vücut sıcaklığı ≈ 37 °C; kat yüksekliği ≈ 3 m (Merak #32 ile aynı varsayım)",
+  "Hesap: 1.000 m ÷ 27 ≈ 37 m; 37 ÷ 3 ≈ 12 kat; 100 − 90 = 10 °C"
+ ]
+}

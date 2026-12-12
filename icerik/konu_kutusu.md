@@ -58,3 +58,7 @@ Yazım: `- [tarih verildi] konu · (varsa not)`
 - [11.12.2026] HGS'de tek işlemle ödeme ↔ Galata Köprüsü geçiş ücreti 1845–1930 · AS_GT_KOPRU1845 · önerilen 12.12 13:00 (gündem, otomatik, 2D)
 - [11.12.2026] İstanbul 2027 Avrupa Oyunları tanıtımı ↔ 1971 İzmir Akdeniz Oyunları · AS_SP_AKDENIZ1971 · önerilen 12.12 16:30 (gündem, otomatik, eskiz)
 - [11.12.2026] MEB'in 283 terimlik yapay zekâ sözlüğü ↔ Dîvânu Lugâti't-Türk 1072–1074, tek nüsha · AS_GT_DIVAN1072 · önerilen 12.12 19:30 (gündem, otomatik, 2D)
+- [12.12.2026] Söğütlüçeşme–Haydarpaşa test sürüşü ↔ Haydarpaşa Garı 1906, ahşap kazıklar, Bağdat Demiryolu · AS_GT_HAYDARPASA · önerilen 13.12 10:00 (gündem, otomatik, eskiz)
+- [12.12.2026] Netflix 2030–2034 Dünya Kupası yayın hakları ↔ Türkiye'nin ilk Dünya Kupası 1954, kura ve Burhan Sargın · AS_SP_DK1954 · önerilen 13.12 13:00 (gündem, otomatik, 2D)
+- [12.12.2026] Fenerbahçe–Trabzonspor (13 Aralık) ↔ ilk resmî maç 13 Şubat 1974, Türkiye Kupası · AS_SP_FBTS1974 · önerilen 13.12 16:30 (gündem, otomatik, eskiz)
+- [12.12.2026] İstanbul Modern 760 bin ziyaretçi ↔ Sanâyi-i Nefîse 1882 → Resim ve Heykel Müzesi 1937 · AS_TB_RESIM1937 · önerilen 13.12 19:30 (gündem, otomatik, 2D)

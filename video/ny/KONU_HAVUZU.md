@@ -189,3 +189,12 @@ Her parti: 3 konu kartı + 3 TTS metni + 3 önizleme isteği tek commit. Ömer �
 - [x] NY_HF_17_RENK · Görsel hafıza "5 saniye bak, 3 soruyu bil": Isparta, Sivas, Erzincan (+Ardahan, Çanakkale) — turuncu/yeşil/mor soruldu; bilgiler Eğirdir Gölü, Divriği Ulu Camii (UNESCO), Erzincan tulum peyniri (AB tescilli)
 - Not: Ortanca yaşta haberler yalnız ilk 3 ili sayıyla veriyor, liste 3'le sınırlandı. Devrim'in yapım süresi (130 gün / 4,5 ay), mühendis sayısı, durmadan önce gittiği mesafe; TOMTAŞ'ın ürettiği uçak sayısı (18/100+/130/200), Vecihi Hürkuş'un ilk uçuş yeri ve İzmir–Aydın demiryolunun başlangıç yılı (1856/1858/1866) çelişkili, kullanılmadı. Eğirdir Gölü'nün büyüklük sırası (2./4.) farklı, verilmedi.
 - Not: Süreler 51/45/59 sn (Gemini Charon/Charon/Puck), sesler ilk denemede tam; havuza teslim, plan 13-15.02 13:00 (onay bekliyor). BL_15 hedefin biraz altında (106 kelime ≈ 45 sn); bilgi videolarında ~115 kelime hedefle.
+
+## Parti 29 — Karışık formatlar (2026-12-12)
+- [x] NY_YM_16_SAAT · Bu yöre yemeği hangi ilin: Çibörek (Eskişehir, mahreç 2012), Yuvalama (Gaziantep), Ankara tava (Ankara, mahreç 2017; taş fırında 6 saat) — kanca: "Bu et taş fırında 6 saat"
+- [x] NY_SQ_17_PLAJ · Bilgi şıklı soru "Bu plaj hangi ilde?": Kaputaş (Antalya, Kaş–Kalkan arası), Kızkalesi (Mersin), İztuzu (Muğla; caretta yuvalama döneminde 20.00–08.00 kapalı) — kanca: "Bu kumsala gece yasak"
+- [x] NY_BL_16_TREN · Hızlı trenin 4 durağı (sondan başa): Sivas 2023, İstanbul 2014 (Pendik; Halkalı 2019), Konya 2011 → Eskişehir 13 Mart 2009 (ilk YHT); ~110 milyon yolcu — kanca: "Ankara'dan çıkan ilk hızlı tren hangi ile gitti?"
+- Not: Manisa kebabı için tescil kaydı bulunamadı; Afyon sucuğu (AB 2025) için serbest lisanslı fotoğraf yok; arabaşı adayları (domates çorbası) yanlış — kullanılmadı. Çibörek ve Ankara tava fotoğrafları `sec` ile değiştirildi (1 / 3). Yeni hazır fotoğraflar: manisa_kebabi, afyon_kaymak, kaburga_dolmasi (kullanılmadı).
+- Not: İztuzu yasağının bittiği ay (Eylül sonu / 31 Ekim), Kaputaş merdiven sayısı, Kızkalesi'nin kıyıya uzaklığı (200/550/800 m), YHT ağ uzunluğu (1.385 / 2.251 km) ve "Avrupa'da 6." sıralaması çelişkili ya da tek kaynaklı, kullanılmadı.
+- Not: İlk okumada Gemini SQ_17 ve BL_16'da s02'yi atladı (0,7/0,8 sn); kanca ve s02 değiştirilip yeniden okutuldu. SQ_17 ikinci denemede 276 sn (gürültü/sessizlik) döndü, üçüncü denemede tam. İptal edilen ara render'lar yüzünden havuzdaki sürüm son render'la değiştirildi.
+- Not: Süreler 62/60/53 sn (Gemini Puck/Puck/Charon); havuza teslim, plan 16-18.02 13:00 (onay bekliyor).

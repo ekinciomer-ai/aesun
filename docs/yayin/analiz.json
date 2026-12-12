@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-12T04:50+03:00",
+ "olusturma": "2026-12-12T05:00+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -951,10 +951,10 @@
    "kanal": "Nasıl Yapıldı",
    "seri": "En İlginç Bilgiler",
    "karar": "DENE",
-   "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
-   "olculen": 1,
-   "erken": 1,
-   "medyan_48sa": 1341,
+   "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
+   "olculen": 2,
+   "erken": 0,
+   "medyan_48sa": 1234,
    "tutma_orani": 100,
    "izlenme_yuzde": 52,
    "en_iyi": {
@@ -1233,15 +1233,15 @@
   }
  ],
  "esikler": {
-  "Antik Stüdyo": 637,
-  "Ömür Dediğin": 165,
-  "Yolu Seç !": 8023,
   "Nasıl Yapıldı": 261,
-  "Kozmos Lab TR": 216,
-  "Estudio Antiguo": 159,
-  "Ancient Studio": 219,
+  "Yolu Seç !": 8023,
   "LVL MAX": 3315,
-  "Kozmos Lab": 95
+  "Kozmos Lab TR": 216,
+  "Ancient Studio": 219,
+  "Ömür Dediğin": 165,
+  "Estudio Antiguo": 159,
+  "Kozmos Lab": 95,
+  "Antik Stüdyo": 637
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1480,8 +1480,8 @@
   },
   "Nasıl Yapıldı": {
    "13:00": {
-    "n": 15,
-    "medyan": 1032
+    "n": 16,
+    "medyan": 1034
    },
    "19:00": {
     "n": 3,
@@ -2013,6 +2013,48 @@
    "neden": "2026-11-05 20:00 planlıydı, hâlâ yayında görünmüyor"
   },
   {
+   "tur": "ERTELE",
+   "kanal": "Antik Stüdyo",
+   "vid": "6fnwQ3o5Tcs",
+   "baslik": "1453'te Şahi Topları Patlamasın Diye Neden Zeytinyağıyla Soğutuluyordu? 🔥⚔️ #shorts",
+   "neden": "'Tarihin Deneyleri' serisi durduruldu; bu slotu Gündem + Tarih (19:00, her gün), Tablo Serisi / Tarihi Magazin (18:00, gün aşırı) kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Antik Stüdyo",
+   "vid": "G1Pq5n1zXcs",
+   "baslik": "Mimar Sinan'ın 500 Yıllık Camileri Büyük Depremlerde Nasıl Ayakta Kaldı? 🏛️⚡ #shorts",
+   "neden": "'Tarihin Deneyleri' serisi durduruldu; bu slotu Gündem + Tarih (19:00, her gün), Tablo Serisi / Tarihi Magazin (18:00, gün aşırı) kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Kozmos Lab",
+   "vid": "TdHu5yAqQTo",
+   "baslik": "Jupiter's Great Red Spot Is Shrinking — Could It Vanish? 🌪️🪐 #shorts",
+   "neden": "'Did you know?' serisi durduruldu; bu slotu Real Footage, How It's Made kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Kozmos Lab",
+   "vid": "T70nfBLa6Ps",
+   "baslik": "The Golden Message Humanity Sent Beyond Our Solar System! 📀🚀 #shorts",
+   "neden": "'Did you know?' serisi durduruldu; bu slotu Real Footage, How It's Made kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "LVL MAX",
+   "vid": "FuZcBNR6RXw",
+   "baslik": "Moonlight Sonata 3rd Mvt at Warp Speed 🌌 | 3D Piano #shorts",
+   "neden": "'Sheet Bounce 3D' serisi durduruldu; bu slotu Tarihin Patileri kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "LVL MAX",
+   "vid": "eCNm0QFlE1w",
+   "baslik": "Midnight City Neon Piano Drive in 3D 🌃 | 3D Piano #shorts",
+   "neden": "'Sheet Bounce 3D' serisi durduruldu; bu slotu Tarihin Patileri kullanır"
+  },
+  {
    "tur": "HAFTALIK_KOTA",
    "kanal": "Ancient Studio",
    "vid": "oIweSV5Qg2c",
@@ -2046,6 +2088,22 @@
   },
   {
    "tur": "HAFTALIK_KOTA",
+   "kanal": "Ancient Studio",
+   "vid": "8N2PHEMklC8",
+   "baslik": "Why Did Van Gogh Paint Sunflowers With a Paint That Slowly Turns Brown? 🌻🎨 #shorts",
+   "tarih": "2026-12-14",
+   "neden": "odak dönemi: Ancient Studio haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
+  },
+  {
+   "tur": "HAFTALIK_KOTA",
+   "kanal": "Ancient Studio",
+   "vid": "zUvvpCn4nTg",
+   "baslik": "Zoom Into Bruegel's 1563 Tower of Babel — It's Built Like the Roman Colosseum! 🏗️🏛️ #shorts",
+   "tarih": "2026-12-14",
+   "neden": "odak dönemi: Ancient Studio haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
+  },
+  {
+   "tur": "HAFTALIK_KOTA",
    "kanal": "Estudio Antiguo",
    "vid": "ck7XeV4VISQ",
    "baslik": "¿Por qué comemos 12 uvas en Nochevieja? La historia real de 1909 en Alicante! 🍇🕛 #shorts",
@@ -2074,6 +2132,22 @@
    "vid": "HDIbfhc3V6M",
    "baslik": "Cuando el chocolate valía literalmente como dinero en México antiguo! 🍫💰 #shorts",
    "tarih": "2026-12-13",
+   "neden": "odak dönemi: Estudio Antiguo haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
+  },
+  {
+   "tur": "HAFTALIK_KOTA",
+   "kanal": "Estudio Antiguo",
+   "vid": "7sL2TjZfo4c",
+   "baslik": "El Dorado NO era una ciudad de oro — era un rey real en Colombia! 👑🇨🇴 #shorts",
+   "tarih": "2026-12-14",
+   "neden": "odak dönemi: Estudio Antiguo haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
+  },
+  {
+   "tur": "HAFTALIK_KOTA",
+   "kanal": "Estudio Antiguo",
+   "vid": "5hnArY0ueE4",
+   "baslik": "¿Cómo resistió Machu Picchu 500 años de terremotos sin una gota de cemento? 🏔️🇵🇪 #shorts",
+   "tarih": "2026-12-14",
    "neden": "odak dönemi: Estudio Antiguo haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
   },
   {
@@ -2127,9 +2201,41 @@
   {
    "tur": "HAFTALIK_KOTA",
    "kanal": "Kozmos Lab TR",
+   "vid": "DNJAoO9EYwo",
+   "baslik": "Güneş paneli prizdeki elektriği üretmez #shorts",
+   "tarih": "2026-12-14",
+   "neden": "odak dönemi: Kozmos Lab TR haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
+  },
+  {
+   "tur": "HAFTALIK_KOTA",
+   "kanal": "Kozmos Lab TR",
    "vid": "mI__OUbnX1E",
    "baslik": "2025'te ormanlarımıza ne oldu? 🔥 #shorts",
    "tarih": "2026-12-14",
+   "neden": "odak dönemi: Kozmos Lab TR haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
+  },
+  {
+   "tur": "HAFTALIK_KOTA",
+   "kanal": "Kozmos Lab TR",
+   "vid": "k0iRdQJGeJU",
+   "baslik": "Dönme dolap aslında dev bir bisiklet tekerleği 🎡 #shorts",
+   "tarih": "2026-12-15",
+   "neden": "odak dönemi: Kozmos Lab TR haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
+  },
+  {
+   "tur": "HAFTALIK_KOTA",
+   "kanal": "Kozmos Lab TR",
+   "vid": "Qnfaqrxk9dU",
+   "baslik": "Barajın gücü suyun miktarından gelmez #shorts",
+   "tarih": "2026-12-15",
+   "neden": "odak dönemi: Kozmos Lab TR haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
+  },
+  {
+   "tur": "HAFTALIK_KOTA",
+   "kanal": "Kozmos Lab TR",
+   "vid": "O7IEbtDhzAs",
+   "baslik": "Hız treninin motoru yok mu? 🎢 #shorts",
+   "tarih": "2026-12-16",
    "neden": "odak dönemi: Kozmos Lab TR haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
   },
   {
@@ -2139,6 +2245,30 @@
    "baslik": "Aynı kitabı ekrandan okuyunca beynin neden daha sığ çalışıyor? 📖📱 #shorts",
    "tarih": "2026-12-16",
    "neden": "odak dönemi: Kozmos Lab TR haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
+  },
+  {
+   "tur": "HAFTALIK_KOTA",
+   "kanal": "Kozmos Lab TR",
+   "vid": "yoLeqYKemY4",
+   "baslik": "Çimento aslında pişirilmiş taştır #shorts",
+   "tarih": "2026-12-16",
+   "neden": "odak dönemi: Kozmos Lab TR haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
+  },
+  {
+   "tur": "HAFTALIK_KOTA",
+   "kanal": "Kozmos Lab TR",
+   "vid": "ekOXaWD-Yb4",
+   "baslik": "Musluğa gelen su önce çamur havuzunda dinlenir #shorts",
+   "tarih": "2026-12-17",
+   "neden": "odak dönemi: Kozmos Lab TR haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
+  },
+  {
+   "tur": "HAFTALIK_KOTA",
+   "kanal": "Kozmos Lab",
+   "vid": "T70nfBLa6Ps",
+   "baslik": "The Golden Message Humanity Sent Beyond Our Solar System! 📀🚀 #shorts",
+   "tarih": "2026-12-14",
+   "neden": "odak dönemi: Kozmos Lab haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
   },
   {
    "tur": "HAFTALIK_KOTA",
@@ -2170,6 +2300,22 @@
    "vid": "-WwGEiMkByo",
    "baslik": "Eski bayram sabahlarının kolonya ve baklava kokusu 🍬💛",
    "tarih": "2026-12-13",
+   "neden": "odak dönemi: Ömür Dediğin haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
+  },
+  {
+   "tur": "HAFTALIK_KOTA",
+   "kanal": "Ömür Dediğin",
+   "vid": "0A5s-HemPrQ",
+   "baslik": "Gece tarla sınır taşını oynatan komşuya dedenin verdiği o ibretlik ders! 🌾⚖️",
+   "tarih": "2026-12-14",
+   "neden": "odak dönemi: Ömür Dediğin haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
+  },
+  {
+   "tur": "HAFTALIK_KOTA",
+   "kanal": "Ömür Dediğin",
+   "vid": "ej1fKZjxuUk",
+   "baslik": "Yangından sadece o eski ceviz sandığı kurtaran ninenin sırrı! 📦😢",
+   "tarih": "2026-12-14",
    "neden": "odak dönemi: Ömür Dediğin haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
   }
  ],

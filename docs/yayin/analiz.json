@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-12T15:51+03:00",
+ "olusturma": "2026-12-12T16:01+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -923,13 +923,16 @@
    "kanal": "LVL MAX",
    "seri": "Tarihin Patileri",
    "karar": "DENE",
-   "neden": "0 ölçülmüş video var, karar için en az 3 gerekli",
-   "olculen": 0,
-   "erken": 2,
-   "medyan_48sa": null,
-   "tutma_orani": null,
+   "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
+   "olculen": 1,
+   "erken": 1,
+   "medyan_48sa": 34,
+   "tutma_orani": 0,
    "izlenme_yuzde": null,
-   "en_iyi": null
+   "en_iyi": {
+    "baslik": "Polisin Durdurduğu Adamın İki Köpeği de Patilerini Duvara Koydu! #shorts",
+    "i48": 34
+   }
   },
   {
    "kanal": "Nasıl Yapıldı",
@@ -954,7 +957,7 @@
    "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 2,
    "erken": 0,
-   "medyan_48sa": 1235,
+   "medyan_48sa": 1234,
    "tutma_orani": 100,
    "izlenme_yuzde": 52,
    "en_iyi": {
@@ -1070,7 +1073,7 @@
    "izlenme_yuzde": 76,
    "en_iyi": {
     "baslik": "Trafikte Araç Kamerası Kaydı Mahkemede Delil Sayılır mı? (2026 Yargıtay) #shorts",
-    "i48": 988
+    "i48": 986
    },
    "kaydirmadan_izleme_yuzde": 30
   },
@@ -1236,15 +1239,15 @@
   }
  ],
  "esikler": {
-  "Ancient Studio": 219,
-  "Kozmos Lab": 95,
+  "Antik Stüdyo": 637,
+  "Nasıl Yapıldı": 261,
+  "Ömür Dediğin": 165,
   "Estudio Antiguo": 159,
-  "LVL MAX": 3315,
+  "Kozmos Lab": 95,
+  "Ancient Studio": 219,
   "Yolu Seç !": 8023,
   "Kozmos Lab TR": 216,
-  "Ömür Dediğin": 165,
-  "Nasıl Yapıldı": 261,
-  "Antik Stüdyo": 637
+  "LVL MAX": 3315
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1432,7 +1435,7 @@
    },
    "19:00": {
     "n": 4,
-    "medyan": 260
+    "medyan": 257
    },
    "22:00": {
     "n": 1,
@@ -1493,8 +1496,8 @@
   },
   "LVL MAX": {
    "00:00": {
-    "n": 5,
-    "medyan": 3
+    "n": 6,
+    "medyan": 4
    },
    "02:00": {
     "n": 1,

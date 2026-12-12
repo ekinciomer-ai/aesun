@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-12T06:22+03:00",
+ "olusturma": "2026-12-12T09:05+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -76,9 +76,9 @@
    "gunluk_short_kotasi": 0,
    "haftalik_short_kotasi": 2,
    "seri_dagilimi": {
-    "Tablo Serisi": 1,
     "Gündem + Tarih": 1,
-    "Spor + Tarih": 1
+    "Spor + Tarih": 1,
+    "Tablo Serisi": 1
    },
    "durdurulan": [
     "Tarihi Magazin",
@@ -227,11 +227,11 @@
    "kanal": "Ancient Studio",
    "seri": "Tablo Serisi",
    "karar": "SÜRDÜR",
-   "neden": "tutma oranı %33",
-   "olculen": 9,
-   "erken": 4,
-   "medyan_48sa": 82,
-   "tutma_orani": 33,
+   "neden": "tutma oranı %30",
+   "olculen": 10,
+   "erken": 3,
+   "medyan_48sa": 56,
+   "tutma_orani": 30,
    "izlenme_yuzde": 55,
    "en_iyi": {
     "baslik": "Someone wrote a song on this man's butt 🎵 #shorts",
@@ -657,7 +657,7 @@
    "karar": "DENE",
    "neden": "0 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 0,
-   "erken": 3,
+   "erken": 4,
    "medyan_48sa": null,
    "tutma_orani": null,
    "izlenme_yuzde": null,
@@ -858,12 +858,12 @@
   {
    "kanal": "Kozmos Lab TR",
    "seri": "Çalınan Dikkat",
-   "karar": "DEĞİŞTİR",
-   "neden": "son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir",
-   "olculen": 4,
-   "erken": 4,
-   "medyan_48sa": 114,
-   "tutma_orani": 25,
+   "karar": "SÜRDÜR",
+   "neden": "tutma oranı %40",
+   "olculen": 5,
+   "erken": 3,
+   "medyan_48sa": 205,
+   "tutma_orani": 40,
    "izlenme_yuzde": 47,
    "en_iyi": {
     "baslik": "Telefonuna 2 saniye bakmanın gerçek bedeli neden 23 dakika? 🧠📱 #shorts",
@@ -1234,14 +1234,14 @@
  ],
  "esikler": {
   "Kozmos Lab": 95,
-  "Ömür Dediğin": 165,
-  "Nasıl Yapıldı": 261,
-  "Antik Stüdyo": 637,
   "Yolu Seç !": 8023,
+  "Kozmos Lab TR": 216,
+  "Nasıl Yapıldı": 261,
+  "Ömür Dediğin": 165,
+  "Ancient Studio": 219,
   "Estudio Antiguo": 159,
   "LVL MAX": 3315,
-  "Kozmos Lab TR": 216,
-  "Ancient Studio": 219
+  "Antik Stüdyo": 637
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1324,8 +1324,8 @@
     "medyan": 16
    },
    "17:00": {
-    "n": 4,
-    "medyan": 1
+    "n": 5,
+    "medyan": 2
    },
    "20:00": {
     "n": 5,
@@ -1380,8 +1380,8 @@
     "medyan": 69
    },
    "17:00": {
-    "n": 4,
-    "medyan": 114
+    "n": 5,
+    "medyan": 205
    },
    "19:00": {
     "n": 23,
@@ -2153,14 +2153,6 @@
   {
    "tur": "HAFTALIK_KOTA",
    "kanal": "Kozmos Lab TR",
-   "vid": "GYfGKO-3BKw",
-   "baslik": "Kumanda TV'ye komutu nasıl gönderir? 📺 #shorts",
-   "tarih": "2026-12-12",
-   "neden": "odak dönemi: Kozmos Lab TR haftada en fazla 2 Short; bu plan kotayı aşıyor (Gizli'ye al ya da ertele)"
-  },
-  {
-   "tur": "HAFTALIK_KOTA",
-   "kanal": "Kozmos Lab TR",
    "vid": "7j4RpPnJO2I",
    "baslik": "Türkiye'nin Ormanları: 23 Milyon Hektarın Hikâyesi 🌲",
    "tarih": "2026-12-12",
@@ -2346,7 +2338,6 @@
   "Kozmos Lab TR · Gezegen Kartları: ARTIR — videoların %80'i tuttu (eşik 216 izlenme / 48 sa).",
   "Kozmos Lab TR · Merak Lab: ARTIR — videoların %57'i tuttu (eşik 216 izlenme / 48 sa).",
   "Kozmos Lab TR · Uzay Akışı: ARTIR — videoların %100'i tuttu (eşik 216 izlenme / 48 sa).",
-  "Kozmos Lab TR · Çalınan Dikkat: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
   "LVL MAX · Gündem + Tarih: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %9.",
   "LVL MAX · Sheet Bounce 3D: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "LVL MAX · Tablo Serisi: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",

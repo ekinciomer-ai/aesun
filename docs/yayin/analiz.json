@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-13T10:52+03:00",
+ "olusturma": "2026-12-13T11:02+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -108,13 +108,14 @@
    "seri_dagilimi": {
     "Yaban Hayatı": 2,
     "Bilim ve Merak": 1,
-    "KARA KUTU": 1
+    "Sevimli Anlar": 1
    },
    "durdurulan": [
     "Yolu Seç · Hayatta Kalma İkilemi",
     "Mühürlü Dosya #01 · Bölüm 2 Destek",
     "Yolu Seç · Isınma Turu",
     "Mühürlü Dosya #01 · Bölüm 3 Destek",
+    "KARA KUTU",
     "Mühürlü Dosya · Bilgi Kartları",
     "Kara Kutu · Hukuk Dosyaları",
     "Kara Kutu · Tarihin Mahkeme Dosyaları",
@@ -633,12 +634,12 @@
   {
    "kanal": "Kozmos Lab TR",
    "seri": "8-Bit Bilim: Hayatımızdaki Sistemler",
-   "karar": "DENE",
-   "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
-   "olculen": 2,
-   "erken": 3,
-   "medyan_48sa": 576,
-   "tutma_orani": 50,
+   "karar": "SÜRDÜR",
+   "neden": "tutma oranı %33",
+   "olculen": 3,
+   "erken": 2,
+   "medyan_48sa": 78,
+   "tutma_orani": 33,
    "izlenme_yuzde": 44,
    "en_iyi": {
     "baslik": "Ay neden her gece farklı görünür? 🌙 #shorts",
@@ -935,9 +936,9 @@
    "seri": "Bilgi Şıklı Soru",
    "karar": "ARTIR",
    "neden": "videoların %100'i tuttu (eşik 261 izlenme / 48 sa)",
-   "olculen": 4,
-   "erken": 3,
-   "medyan_48sa": 1219,
+   "olculen": 5,
+   "erken": 2,
+   "medyan_48sa": 1209,
    "tutma_orani": 100,
    "izlenme_yuzde": 50,
    "en_iyi": {
@@ -1061,11 +1062,11 @@
   {
    "kanal": "Yolu Seç !",
    "seri": "KARA KUTU",
-   "karar": "DENE",
-   "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
-   "olculen": 2,
-   "erken": 2,
-   "medyan_48sa": 628,
+   "karar": "DURDUR",
+   "neden": "son 3 videonun hiçbiri tutmadı, tutma oranı %0",
+   "olculen": 3,
+   "erken": 1,
+   "medyan_48sa": 397,
    "tutma_orani": 0,
    "izlenme_yuzde": 160,
    "en_iyi": {
@@ -1170,7 +1171,7 @@
    "kanal": "Yolu Seç !",
    "seri": "Yaban Hayatı",
    "karar": "ARTIR",
-   "neden": "videoların %50'i tuttu (eşik 8468 izlenme / 48 sa)",
+   "neden": "videoların %50'i tuttu (eşik 8471 izlenme / 48 sa)",
    "olculen": 6,
    "erken": 3,
    "medyan_48sa": 7484,
@@ -1230,11 +1231,11 @@
    "kanal": "Ömür Dediğin",
    "seri": "Eskiden Nasıl Yapılırdı?",
    "karar": "ARTIR",
-   "neden": "videoların %71'i tuttu (eşik 222 izlenme / 48 sa)",
-   "olculen": 7,
+   "neden": "videoların %50'i tuttu (eşik 283 izlenme / 48 sa)",
+   "olculen": 8,
    "erken": 3,
-   "medyan_48sa": 273,
-   "tutma_orani": 71,
+   "medyan_48sa": 280,
+   "tutma_orani": 50,
    "izlenme_yuzde": 46,
    "en_iyi": {
     "baslik": "Postacının getirdiği o mavi zarflı gurbet mektubu ✉️🥺",
@@ -1246,11 +1247,11 @@
    "kanal": "Ömür Dediğin",
    "seri": "Toprak Uğruna",
    "karar": "ARTIR",
-   "neden": "videoların %75'i tuttu (eşik 222 izlenme / 48 sa)",
+   "neden": "videoların %50'i tuttu (eşik 283 izlenme / 48 sa)",
    "olculen": 4,
    "erken": 0,
    "medyan_48sa": 325,
-   "tutma_orani": 75,
+   "tutma_orani": 50,
    "izlenme_yuzde": 44,
    "en_iyi": {
     "baslik": "Bayram sabahı kime ateş etti? 😱",
@@ -1260,15 +1261,15 @@
   }
  ],
  "esikler": {
-  "Kozmos Lab": 103,
-  "LVL MAX": 3315,
-  "Yolu Seç !": 8468,
-  "Antik Stüdyo": 637,
-  "Ancient Studio": 219,
-  "Estudio Antiguo": 159,
-  "Nasıl Yapıldı": 261,
   "Kozmos Lab TR": 221,
-  "Ömür Dediğin": 222
+  "LVL MAX": 3315,
+  "Kozmos Lab": 103,
+  "Antik Stüdyo": 637,
+  "Nasıl Yapıldı": 261,
+  "Yolu Seç !": 8471,
+  "Ömür Dediğin": 283,
+  "Estudio Antiguo": 159,
+  "Ancient Studio": 219
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1419,8 +1420,8 @@
     "medyan": 121
    },
    "19:00": {
-    "n": 23,
-    "medyan": 432
+    "n": 24,
+    "medyan": 430
    },
    "20:00": {
     "n": 2,
@@ -1463,8 +1464,8 @@
     "medyan": 1258
    },
    "19:00": {
-    "n": 4,
-    "medyan": 265
+    "n": 5,
+    "medyan": 286
    },
    "22:00": {
     "n": 1,
@@ -1498,11 +1499,11 @@
    },
    "18:00": {
     "n": 2,
-    "medyan": 6191
+    "medyan": 6215
    },
    "19:00": {
-    "n": 2,
-    "medyan": 628
+    "n": 3,
+    "medyan": 397
    },
    "20:00": {
     "n": 8,
@@ -1519,8 +1520,8 @@
     "medyan": 1037
    },
    "19:00": {
-    "n": 4,
-    "medyan": 1220
+    "n": 5,
+    "medyan": 1209
    }
   },
   "LVL MAX": {
@@ -2172,6 +2173,83 @@
    "vid": "",
    "baslik": "Yüzlerine GLADYATÖR TERİ süren zengin kadınlar?! ⚔️🏺 (Antik Roma Kremi)",
    "neden": "2026-11-05 20:00 planlıydı, hâlâ yayında görünmüyor"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Yolu Seç !",
+   "vid": "SK7h--gTY-0",
+   "baslik": "Eski Komşunun Soyut Sözüyle Boşanmada Kusurlu Sayılır mısın? (2026) #shorts",
+   "neden": "'KARA KUTU' serisi durduruldu; bu slotu Yaban Hayatı, Bilim ve Merak, Sevimli Anlar kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Yolu Seç !",
+   "vid": "wdCI8yj2pEg",
+   "baslik": "Kaskolu Aracı Kiraya Verdin, Kaza Oldu! Sigorta Öder mi? (2026) #shorts",
+   "neden": "'KARA KUTU' serisi durduruldu; bu slotu Yaban Hayatı, Bilim ve Merak, Sevimli Anlar kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Yolu Seç !",
+   "vid": "LfYGz8dnUQY",
+   "baslik": "İzinsiz Tadilat Yapıp Yapı Kayıt Belgesi Aldı! Tahliye Durur mu? #shorts",
+   "neden": "'KARA KUTU' serisi durduruldu; bu slotu Yaban Hayatı, Bilim ve Merak, Sevimli Anlar kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Yolu Seç !",
+   "vid": "32MIOzO32zg",
+   "baslik": "Yeni Kira Sözleşmesi İmzalamak 5 Yılı Sıfırlar mı? (2026 Yargıtay) #shorts",
+   "neden": "'KARA KUTU' serisi durduruldu; bu slotu Yaban Hayatı, Bilim ve Merak, Sevimli Anlar kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Yolu Seç !",
+   "vid": "PgrHxTF0wNg",
+   "baslik": "İş Kazası Tazminatında Yemek ve Servis Parası Hesaba Katılır mı? (2026) #shorts",
+   "neden": "'KARA KUTU' serisi durduruldu; bu slotu Yaban Hayatı, Bilim ve Merak, Sevimli Anlar kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Yolu Seç !",
+   "vid": "Th2trO3onPE",
+   "baslik": "Müteahhit Evi Geç Teslim Etti! Anahtarı Şerhsiz Alınca Tazminat Yanar mı? #shorts",
+   "neden": "'KARA KUTU' serisi durduruldu; bu slotu Yaban Hayatı, Bilim ve Merak, Sevimli Anlar kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Yolu Seç !",
+   "vid": "jvzo6R95Jq0",
+   "baslik": "Ev Sahibi 'Evi Alıcıya Göster' Diye Doğrudan Dava Açabilir mi? (2026) #shorts",
+   "neden": "'KARA KUTU' serisi durduruldu; bu slotu Yaban Hayatı, Bilim ve Merak, Sevimli Anlar kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Yolu Seç !",
+   "vid": "_Q5tff5Gyn8",
+   "baslik": "İşçilerin Kapalı WhatsApp Grubunu Yakalayıp Kovdu! Tazminat Öder mi? (2026 Yargıtay) #shorts",
+   "neden": "'KARA KUTU' serisi durduruldu; bu slotu Yaban Hayatı, Bilim ve Merak, Sevimli Anlar kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Yolu Seç !",
+   "vid": "s9KasMTiBBk",
+   "baslik": "Apartmanda Evcil Hayvan Besleyen Kiracı Sırf Komşu Şikâyetiyle Çıkarılır mı? (2026) #shorts",
+   "neden": "'KARA KUTU' serisi durduruldu; bu slotu Yaban Hayatı, Bilim ve Merak, Sevimli Anlar kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Yolu Seç !",
+   "vid": "Wqnzbqltpdo",
+   "baslik": "Kiracı Evi Boyatmadan Çıkarsa Ev Sahibi Depozitodan Kesebilir mi? (2026 Yargıtay) #shorts",
+   "neden": "'KARA KUTU' serisi durduruldu; bu slotu Yaban Hayatı, Bilim ve Merak, Sevimli Anlar kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Yolu Seç !",
+   "vid": "Vc2S0qCIC-k",
+   "baslik": "Kendi İstifa Eden İşçi Hangi 3 Durumda Kıdem Tazminatı Alabilir? (2026) #shorts",
+   "neden": "'KARA KUTU' serisi durduruldu; bu slotu Yaban Hayatı, Bilim ve Merak, Sevimli Anlar kullanır"
   }
  ],
  "bulgular": [
@@ -2183,8 +2261,8 @@
   "Kozmos Lab TR: son 6 Short'tan 2 tanesi tuttu (eşik 221 izlenme / 48 sa).",
   "LVL MAX: son 6 Short'tan 0 tanesi tuttu (eşik 3315 izlenme / 48 sa).",
   "Nasıl Yapıldı: son 6 Short'tan 6 tanesi tuttu (eşik 261 izlenme / 48 sa).",
-  "Yolu Seç !: son 6 Short'tan 1 tanesi tuttu (eşik 8468 izlenme / 48 sa).",
-  "Ömür Dediğin: son 6 Short'tan 6 tanesi tuttu (eşik 222 izlenme / 48 sa).",
+  "Yolu Seç !: son 6 Short'tan 1 tanesi tuttu (eşik 8471 izlenme / 48 sa).",
+  "Ömür Dediğin: son 6 Short'tan 5 tanesi tuttu (eşik 283 izlenme / 48 sa).",
   "Ancient Studio · Tarihi Magazin: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Ancient Studio · Tarihin Patileri: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Antik Stüdyo · Gece Yasakları: ARTIR — videoların %60'i tuttu (eşik 637 izlenme / 48 sa).",
@@ -2208,24 +2286,25 @@
   "Nasıl Yapıldı · Sistem Nasıl Çalışır?: ARTIR — videoların %83'i tuttu (eşik 261 izlenme / 48 sa).",
   "Nasıl Yapıldı · Türkiye'nin En'leri: ARTIR — videoların %100'i tuttu (eşik 261 izlenme / 48 sa).",
   "Yolu Seç ! · 20 Yıllık Sır: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
+  "Yolu Seç ! · KARA KUTU: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Yolu Seç ! · Kara Kutu · Hukuk Dosyaları: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Yolu Seç ! · Kara Kutu · Tarihin Mahkeme Dosyaları: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Yolu Seç ! · Mühürlü Dosya #01 · Bölüm 2 Destek: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Yolu Seç ! · Mühürlü Dosya #01 · Bölüm 3 Destek: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Yolu Seç ! · Mühürlü Dosya · Bilgi Kartları: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
-  "Yolu Seç ! · Yaban Hayatı: ARTIR — videoların %50'i tuttu (eşik 8468 izlenme / 48 sa).",
+  "Yolu Seç ! · Yaban Hayatı: ARTIR — videoların %50'i tuttu (eşik 8471 izlenme / 48 sa).",
   "Yolu Seç ! · Yolu Seç · Hayatta Kalma İkilemi: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Yolu Seç ! · Yolu Seç · Isınma Turu: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
-  "Ömür Dediğin · Eskiden Nasıl Yapılırdı?: ARTIR — videoların %71'i tuttu (eşik 222 izlenme / 48 sa).",
-  "Ömür Dediğin · Toprak Uğruna: ARTIR — videoların %75'i tuttu (eşik 222 izlenme / 48 sa).",
+  "Ömür Dediğin · Eskiden Nasıl Yapılırdı?: ARTIR — videoların %50'i tuttu (eşik 283 izlenme / 48 sa).",
+  "Ömür Dediğin · Toprak Uğruna: ARTIR — videoların %50'i tuttu (eşik 283 izlenme / 48 sa).",
   "Antik Stüdyo: en iyi yayın saati şimdilik 02:00 (medyan 1060 izlenme, 3 video).",
   "Ancient Studio: en iyi yayın saati şimdilik 23:00 (medyan 213 izlenme, 2 video).",
   "Estudio Antiguo: en iyi yayın saati şimdilik 18:00 (medyan 180 izlenme, 3 video).",
   "Kozmos Lab TR: en iyi yayın saati şimdilik 21:00 (medyan 950 izlenme, 14 video).",
   "Kozmos Lab: en iyi yayın saati şimdilik 02:00 (medyan 37 izlenme, 11 video).",
   "Ömür Dediğin: en iyi yayın saati şimdilik 11:00 (medyan 1258 izlenme, 3 video).",
-  "Yolu Seç !: en iyi yayın saati şimdilik 18:00 (medyan 6191 izlenme, 2 video).",
-  "Nasıl Yapıldı: en iyi yayın saati şimdilik 19:00 (medyan 1220 izlenme, 4 video).",
+  "Yolu Seç !: en iyi yayın saati şimdilik 18:00 (medyan 6215 izlenme, 2 video).",
+  "Nasıl Yapıldı: en iyi yayın saati şimdilik 19:00 (medyan 1209 izlenme, 5 video).",
   "LVL MAX: en iyi yayın saati şimdilik 05:00 (medyan 8 izlenme, 2 video).",
   "Ancient Studio: tutan Short'lar ortalama %65 izleniyor, tutmayanlar %56 → izleyen bitiriyor; sorun dağıtımda (konu/başlık ilgisi), kanca değil.",
   "Ancient Studio: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %43 (hedef ≥%70).",
@@ -2243,7 +2322,7 @@
   "Nasıl Yapıldı: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %44 (hedef ≥%70).",
   "Yolu Seç !: tutan Short'lar ortalama %77 izleniyor, tutmayanlar %68 → izleyen bitiriyor; sorun dağıtımda (konu/başlık ilgisi), kanca değil.",
   "Yolu Seç !: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %36 (hedef ≥%70).",
-  "Ömür Dediğin: tutan Short'lar ortalama %50 izleniyor, tutmayanlar %44 → izleyen bitiriyor; sorun dağıtımda (konu/başlık ilgisi), kanca değil.",
+  "Ömür Dediğin: tutan Short'lar ortalama %54 izleniyor, tutmayanlar %43 → sorun ilk saniyelerde (kanca/kapak); izleyici videoyu bırakıyor.",
   "Ömür Dediğin: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %40 (hedef ≥%70).",
   "Uzun videolar (22 yayında): medyan 14 izlenme → özel kapak (telefon doğrulaması) ve Shorts 'İlgili Video' köprüsü (15 eşleşme hazır) kritik.",
   "TAKViM UYARISI · Antik Stüdyo 19:00 Gündem+Tarih slotu şu günlerde boş: 2026-12-13, 2026-12-14, 2026-12-15."
@@ -2262,7 +2341,7 @@
   {
    "kanal": "Yolu Seç !",
    "baslik": "Dev Timsahı Kendi Dişleriyle Isıran Zebra! Nehirde İnanılmaz An 🐊🦓 #shorts",
-   "i48": 11427
+   "i48": 11475
   },
   {
    "kanal": "Yolu Seç !",

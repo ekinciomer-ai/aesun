@@ -58,10 +58,13 @@ def sayilari_birlestir(kel):
     # ondalık: "46 virgül dört" -> "46,4"
     k = 0
     while k + 2 < len(out):
-        if re.fullmatch(r"[\d.]+", out[k]["w"]) and sayi_kelime(out[k + 1]["w"]) == "virgül":
+        sol = out[k]["w"] if re.fullmatch(r"[\d.]+", out[k]["w"]) else (str(BIR[out[k]["w"].lower()]) if out[k]["w"].lower() in BIR else None)  # "üç virgül ..." de
+        if sol is not None and sayi_kelime(out[k + 1]["w"]) == "virgül":
             m_ = re.match(r"^([^\W\d_]+)(.*)$", out[k + 2]["w"]); v = BIR.get(sayi_kelime(m_.group(1))) if m_ else None
+            if v is None:  # iki basamaklı ondalık: "üç virgül on beş" -> 3,15
+                m_ = re.match(r"^(\d{2})(?!\d)(.*)$", out[k + 2]["w"]); v = m_.group(1) if m_ else None
             if v is not None:
-                out[k:k + 3] = [{"w": out[k]["w"] + "," + str(v) + m_.group(2), "t0": out[k]["t0"], "t1": out[k + 2]["t1"]}]
+                out[k:k + 3] = [{"w": sol + "," + str(v) + m_.group(2), "t0": out[k]["t0"], "t1": out[k + 2]["t1"]}]
         k += 1
     return out
 def kelime_zamanla(metin, t0, t1):

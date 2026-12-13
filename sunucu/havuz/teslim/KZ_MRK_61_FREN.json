@@ -1,0 +1,45 @@
+{
+ "kod": "KZ_MRK_61_FREN",
+ "kanal": "KZ_TR",
+ "platformlar": [
+  "youtube"
+ ],
+ "format": "Short",
+ "seri": "Merak Lab",
+ "dil": "tr",
+ "kategori": "27",
+ "sentetik": true,
+ "ekran_yazisi": "tasarim",
+ "ureten": "Claude",
+ "hedef_kitle": "Türkiye, 16-45, bilim/teknoloji/enerji meraklıları",
+ "konu": "Araba fren yapınca enerji nereye gidiyor? 🚗 #shorts",
+ "grup": "KZ_MRK",
+ "amac": "Merak Lab serisi: soru kancası + 3D mekanizma + adım adım hesap + net cevap (chionglab formatının Kozmos Lab uyarlaması). Ölçüt: izlemeyi seçme ≥%55, ortalama izleme ≥%70, yorum sayısı.",
+ "baslik": "Araba fren yapınca enerji nereye gidiyor? 🚗 #shorts",
+ "aciklama": "Hareket eden bir arabanın hız (kinetik) enerjisi E = ½·m·v². 1.500 kg'lık bir araba 50 km/sa'te (≈ 13,9 m/sn): ½ × 1.500 × 13,9² ≈ 145.000 J ≈ 40 Wh. Tipik telefon pili ≈ 19 Wh (5.000 mAh × 3,85 V) → tek duruş ≈ 2 telefon. Hız 2 katına (100 km/sa) çıkınca enerji 4 katına çıkar: ≈ 161 Wh ≈ 8 telefon. ABD Enerji Bakanlığı'na göre klasik frende bu enerji sürtünmeyle ısı olarak kaybolur; elektrikli arabalarda rejeneratif fren motoru jeneratör gibi çalıştırıp aküyü doldurur. fueleconomy.gov tahminine göre şehir içi sürüşte prizden çekilen enerjinin net ≈ %32'si (karma çevrimde ≈ %22) bu yolla geri kazanılıp yeniden yola harcanır. Not: kütle ve hız örnek değerlerdir; gerçek değerler araca göre değişir.\n\nSenin tahminin neydi? Yorumlara yaz 👇\n\nAnimasyon şematiktir, ölçekler gerçek değildir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: fueleconomy.gov (ABD Enerji Bakanlığı / EPA) — Where the Energy Goes: Electric Cars (fueleconomy.gov/feg/atv-ev.shtml); DOE FOTW #1360 (energy.gov); kinetik enerji formülü E = ½mv² temel fizik.\n\n#kozmoslab #fren #elektrikliaraba #enerji #fizik #mühendislik #bilim #merak #shorts",
+ "etiketler": [
+  "fren",
+  "rejeneratif fren",
+  "elektrikli araba",
+  "kinetik enerji",
+  "enerji",
+  "fizik",
+  "merak lab",
+  "kozmos lab",
+  "shorts"
+ ],
+ "kaynaklar": [
+  "fueleconomy.gov, Where the Energy Goes: Electric Cars (fueleconomy.gov/feg/atv-ev.shtml): 'When you apply the brakes in a conventional vehicle, energy initially used to overcome inertia and propel the vehicle is lost as heat through friction at the brakes'; 'When you apply the brakes, the vehicle's inertia turns an electric motor-generator, producing electricity that is then stored in a battery'; şehir içi: net rejeneratif fren geri dönüşü %32 ('54% to 62% + 32% = 86% to 94%'); karma çevrim: 'Net Regenerative Braking Energy Returned to the Battery and Subsequently to the Road (22%)'",
+  "DOE Vehicle Technologies Office FOTW #1360 (16.09.2024): 'net regenerative braking recovers about 22% on the EPA combined city/highway drive cycle'; 'A typical EV is 87%–91% efficient (after taking regenerative braking into account)'",
+  "Kinetik enerji E = ½·m·v² (temel fizik); 1 Wh = 3.600 J",
+  "Telefon pili 5.000 mAh × 3,85 V ≈ 19 Wh (Merak #24 ve #53 ile aynı varsayım); araç kütlesi 1.500 kg örnek değer",
+  "Hesap: 50 km/sa ÷ 3,6 = 13,89 m/sn; ½ × 1.500 × 13,89² ≈ 144.676 J ≈ 40,2 Wh; 40,2 ÷ 19 ≈ 2,1 telefon; 100 km/sa: 27,78 m/sn → ≈ 578.700 J ≈ 160,8 Wh ≈ 8,5 telefon"
+ ],
+ "lisans": {
+  "muzik": "özgün, kodla sentez (numpy) atmosfer + efektler, telif yok",
+  "gorsel": "kodla üretilmiş özgün 3D animasyon (three.js); gezegen dokuları kodla üretildi (kara maskesi: global-land-mask/GLOBE, kamu malı veri)",
+  "ses": "Google Gemini TTS (onaylı ses kütüphanesi), yapay zekâ sesi"
+ },
+ "kaynak_dosya": "/opt/aesun/video_bekleyen/KZ_MRK_61_FREN.mp4",
+ "kaynak_url": "https://raw.githubusercontent.com/ekinciomer-ai/aesun/video-onizleme/KZ_MRK_61_FREN.mp4"
+}

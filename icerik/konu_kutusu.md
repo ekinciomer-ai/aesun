@@ -62,3 +62,7 @@ Yazım: `- [tarih verildi] konu · (varsa not)`
 - [12.12.2026] Netflix 2030–2034 Dünya Kupası yayın hakları ↔ Türkiye'nin ilk Dünya Kupası 1954, kura ve Burhan Sargın · AS_SP_DK1954 · önerilen 13.12 13:00 (gündem, otomatik, 2D)
 - [12.12.2026] Fenerbahçe–Trabzonspor (13 Aralık) ↔ ilk resmî maç 13 Şubat 1974, Türkiye Kupası · AS_SP_FBTS1974 · önerilen 13.12 16:30 (gündem, otomatik, eskiz)
 - [12.12.2026] İstanbul Modern 760 bin ziyaretçi ↔ Sanâyi-i Nefîse 1882 → Resim ve Heykel Müzesi 1937 · AS_TB_RESIM1937 · önerilen 13.12 19:30 (gündem, otomatik, 2D)
+- [13.12.2026] Geminid meteor yağmuru zirvesi ↔ ilk kayıt 1862, kaynağı IRAS 1983 (3200 Phaethon) · AS_GT_GEMINID1862 · önerilen 14.12 10:00 (gündem, otomatik, eskiz)
+- [13.12.2026] Tofaş–Stellantis iki SUV sözleşmesi ↔ Murat 124, Bursa 12 Şubat 1971 · AS_GT_MURAT1971 · önerilen 14.12 13:00 (gündem, otomatik, 2D)
+- [13.12.2026] 13 Aralık sigara zammı ↔ Reji şirketi 1883–1884, tütün tekeli ve kolcular · AS_GT_REJI1883 · önerilen 14.12 16:30 (gündem, otomatik, eskiz)
+- [13.12.2026] Gaziantep FK–Beşiktaş (14 Aralık) ↔ Antep savunması, Gazi unvanı Şubat 1921 · AS_SP_GAZI1921 · önerilen 14.12 19:30 (gündem, otomatik, 2D)

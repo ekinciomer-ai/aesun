@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-13T06:59+03:00",
+ "olusturma": "2026-12-13T07:10+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -106,9 +106,10 @@
   "Yolu Seç !": {
    "gunluk_short_kotasi": 4,
    "seri_dagilimi": {
-    "Yaban Hayatı": 2,
+    "Yaban Hayatı": 1,
     "Bilim ve Merak": 1,
-    "KARA KUTU": 1
+    "KARA KUTU": 1,
+    "Sevimli Anlar": 1
    },
    "durdurulan": [
     "Yolu Seç · Hayatta Kalma İkilemi",
@@ -1169,12 +1170,12 @@
   {
    "kanal": "Yolu Seç !",
    "seri": "Yaban Hayatı",
-   "karar": "ARTIR",
-   "neden": "videoların %67'i tuttu (eşik 8023 izlenme / 48 sa)",
-   "olculen": 3,
-   "erken": 6,
-   "medyan_48sa": 10217,
-   "tutma_orani": 67,
+   "karar": "SÜRDÜR",
+   "neden": "tutma oranı %40",
+   "olculen": 5,
+   "erken": 4,
+   "medyan_48sa": 4750,
+   "tutma_orani": 40,
    "izlenme_yuzde": 77,
    "en_iyi": {
     "baslik": "Kara Kurt vs Dağ Keçisi: Uçurumda İnanılmaz Final! 🐺🏔️ #shorts",
@@ -1260,15 +1261,15 @@
   }
  ],
  "esikler": {
+  "Ömür Dediğin": 214,
+  "Kozmos Lab TR": 221,
   "Kozmos Lab": 103,
+  "Yolu Seç !": 8023,
   "Nasıl Yapıldı": 261,
+  "Antik Stüdyo": 637,
   "Ancient Studio": 219,
   "LVL MAX": 3315,
-  "Kozmos Lab TR": 221,
-  "Yolu Seç !": 8023,
-  "Antik Stüdyo": 637,
-  "Estudio Antiguo": 159,
-  "Ömür Dediğin": 214
+  "Estudio Antiguo": 159
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1489,8 +1490,8 @@
     "medyan": 103
    },
    "15:00": {
-    "n": 1,
-    "medyan": 49
+    "n": 3,
+    "medyan": 3082
    },
    "17:00": {
     "n": 7,
@@ -1516,7 +1517,7 @@
   "Nasıl Yapıldı": {
    "13:00": {
     "n": 17,
-    "medyan": 1032
+    "medyan": 1037
    },
    "19:00": {
     "n": 4,
@@ -2183,7 +2184,7 @@
   "Kozmos Lab TR: son 6 Short'tan 2 tanesi tuttu (eşik 221 izlenme / 48 sa).",
   "LVL MAX: son 6 Short'tan 0 tanesi tuttu (eşik 3315 izlenme / 48 sa).",
   "Nasıl Yapıldı: son 6 Short'tan 6 tanesi tuttu (eşik 261 izlenme / 48 sa).",
-  "Yolu Seç !: son 6 Short'tan 2 tanesi tuttu (eşik 8023 izlenme / 48 sa).",
+  "Yolu Seç !: son 6 Short'tan 1 tanesi tuttu (eşik 8023 izlenme / 48 sa).",
   "Ömür Dediğin: son 6 Short'tan 6 tanesi tuttu (eşik 214 izlenme / 48 sa).",
   "Ancient Studio · Tablo Serisi: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
   "Ancient Studio · Tarihi Magazin: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
@@ -2214,7 +2215,6 @@
   "Yolu Seç ! · Mühürlü Dosya #01 · Bölüm 2 Destek: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Yolu Seç ! · Mühürlü Dosya #01 · Bölüm 3 Destek: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Yolu Seç ! · Mühürlü Dosya · Bilgi Kartları: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
-  "Yolu Seç ! · Yaban Hayatı: ARTIR — videoların %67'i tuttu (eşik 8023 izlenme / 48 sa).",
   "Yolu Seç ! · Yolu Seç · Hayatta Kalma İkilemi: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Yolu Seç ! · Yolu Seç · Isınma Turu: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Ömür Dediğin · Eskiden Nasıl Yapılırdı?: ARTIR — videoların %71'i tuttu (eşik 214 izlenme / 48 sa).",
@@ -2225,7 +2225,7 @@
   "Kozmos Lab TR: en iyi yayın saati şimdilik 21:00 (medyan 950 izlenme, 14 video).",
   "Kozmos Lab: en iyi yayın saati şimdilik 02:00 (medyan 37 izlenme, 11 video).",
   "Ömür Dediğin: en iyi yayın saati şimdilik 11:00 (medyan 1144 izlenme, 3 video).",
-  "Yolu Seç !: en iyi yayın saati şimdilik 21:00 (medyan 1077 izlenme, 7 video).",
+  "Yolu Seç !: en iyi yayın saati şimdilik 15:00 (medyan 3082 izlenme, 3 video).",
   "Nasıl Yapıldı: en iyi yayın saati şimdilik 19:00 (medyan 1220 izlenme, 4 video).",
   "LVL MAX: en iyi yayın saati şimdilik 05:00 (medyan 8 izlenme, 2 video).",
   "Ancient Studio: tutan Short'lar ortalama %65 izleniyor, tutmayanlar %56 → izleyen bitiriyor; sorun dağıtımda (konu/başlık ilgisi), kanca değil.",

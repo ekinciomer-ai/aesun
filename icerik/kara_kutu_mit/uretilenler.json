@@ -1,6 +1,6 @@
 {
- "son_mit_no": 66,
- "son_render_no": 67,
+ "son_mit_no": 69,
+ "son_render_no": 70,
  "not": "Yeni bölüm: mit_no=son_mit_no+1 (ekrandaki MİT #), render_no=son_render_no+1 (renderMit<N>, tl/mit<N>_tl.json), TTS kodu KK_MIT_<mit_no 2 hane> | 24.11.2026: MİT #15-17 için render_no 16-18 kullanıldı (iptal edilen eski #15/#16'nın render 16/17 numaraları sahnede hiç kullanılmamıştı); TTS kodları KK_MIT_15/16/17 (tamam/ içindeki eski KK_MIT_15.json üzerine yazıldı).",
  "bolumler": [
   {
@@ -607,11 +607,41 @@
    "sahne": "S[32].upd (12.12 yeni sahne buildS33 + makeTrain: gündüz devlet yolunu açılı kesen demiryolu; otomatik bariyer arızalı kolu kalkık, Andreas haçı + bariyersiz geçit levhası + silik 'geçit arızalıdır' levhası; sol arkadan gelen yolcu treni geçide giren otomobile çarpar; çarpma siyah ekran; karar ekranında sahne çarpma öncesinde dondurulur; TEMSİLİ)",
    "ses": "KK_MIT_66__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; tek işte 7/7)",
    "teslim": "2026-12-12 (islem_havuz_kk_gunluk_20261212)"
+  },
+  {
+   "kaynak": "Yargıtay 12. Ceza Dairesi, E. 2021/6026, K. 2025/4766 (T. 22.05.2025) — onama (virajlı yolda devamlı çizgide sollama, karşıdan gelen otomobille çarpışma, iki ölüm; tam kusur, bilinçli taksir; 5 yıl 6 ay 20 gün hapis, ehliyet 1 yıl 6 ay) — https://lexara.com.tr/karar/1084039",
+   "kod": "KK_MIT_67_SOLLAMA_VIRAJ",
+   "mit": "Çizgi devamlı da olsa sollamak sadece trafik cezasıdır",
+   "mit_no": 67,
+   "render_no": 68,
+   "sahne": "S[11].upd4 (13.12 yeni: gündüz kuru zemin, virajlı iki yönlü yol, devamlı orta çizgi (kesikli çizgiler gizli); kırmızı otomobil öndeki beyaz aracı virajda sollar, karşıdan gelen mavi otomobille kafa kafaya çarpışır; çarpma siyah ekran; TEMSİLİ)",
+   "ses": "KK_MIT_67__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; tek işte 7/7)",
+   "teslim": "2026-12-13 (islem_havuz_kk_gunluk_20261213)"
+  },
+  {
+   "kaynak": "Yargıtay 17. Hukuk Dairesi, E. 2017/1997, K. 2019/10177 (T. 05.11.2019) — onama (aydınlatmalar çalışmadı, refüje çarpma; kasko rücu 9.520 TL yasal faiziyle davalıdan) — https://lexara.com.tr/karar/2895345",
+   "kod": "KK_MIT_68_AYDINLATMA",
+   "mit": "Gece yol lambaları yanmıyorsa kaza tamamen sürücünün suçudur",
+   "mit_no": 68,
+   "render_no": 69,
+   "sahne": "S[13].upd5 (13.12 yeni: gece refüjlü bölünmüş yol; refüjde 28 m arayla çift kollu aydınlatma direkleri, lambaların hepsi sönük; gri otomobil karanlıkta sağ şeritten sola kayar, refüje çarpar; çarpma siyah ekran; TEMSİLİ)",
+   "ses": "KK_MIT_68__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; tek işte 7/7)",
+   "teslim": "2026-12-13 (islem_havuz_kk_gunluk_20261213)"
+  },
+  {
+   "kaynak": "Yargıtay 4. Hukuk Dairesi, E. 2022/2666, K. 2024/10111 (T. 23.10.2024) — onama (kreşin okul taşıtı olmayan aracı, tek taraflı kaza, 9 yaşındaki yolcuya kemer nedeniyle kusur izafe edilmedi; 90.315,26 TL + 15.000 TL manevi) — https://lexara.com.tr/karar/656133",
+   "kod": "KK_MIT_69_SERVIS_KEMER",
+   "mit": "Serviste kemeri takılı olmayan çocuk yaralanırsa tazminatı kesilir",
+   "mit_no": 69,
+   "render_no": 70,
+   "sahne": "S[25].upd2 (13.12 yeni: gündüz mahalle caddesi; yol kenarında KREŞ levhası; kreşin kendi otomobili (okul taşıtı değil) sağ şeritte ilerler, sağa kayıp kaldırımdaki ağaca çarpar; tek taraflı kaza; çarpma siyah ekran; kazanın biçimi kararda yok, TEMSİLİ)",
+   "ses": "KK_MIT_69__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; tek işte 7/7)",
+   "teslim": "2026-12-13 (islem_havuz_kk_gunluk_20261213)"
   }
  ],
  "ertelenen": [],
  "ertelenen_not": "10.12.2026: #55-#57 tamamlandı ve teslim edildi.",
- "son_gun": "2026-12-12: 3 yeni bölüm (#64-#66) teslim edildi.",
+ "son_gun": "2026-12-13: 3 yeni bölüm (#67-#69) teslim edildi.",
  "iptal": [
   {
    "kod": "KK_MIT_15_KACMAK",

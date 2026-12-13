@@ -1,0 +1,203 @@
+[
+ {
+  "N": 68,
+  "kod": "KK_MIT_67",
+  "havuz": "KK_MIT_67_SOLLAMA_VIRAJ",
+  "hookNo": "MİT #67",
+  "src": "Yargıtay",
+  "sahne": "S[11].upd4 (13.12 yeni: gündüz kuru zemin, virajlı iki yönlü yol, devamlı orta çizgi (kesikli çizgiler gizli); kırmızı otomobil öndeki beyaz aracı virajda sollar, karşıdan gelen mavi otomobille kafa kafaya çarpışır; çarpma siyah ekran; TEMSİLİ)",
+  "pollQ": "SOLLAYAN SÜRÜCÜYE NE OLDU?",
+  "opts": [
+   [
+    "A",
+    "Sadece trafik para cezası"
+   ],
+   [
+    "B",
+    "Kısa hapis, ertelendi"
+   ],
+   [
+    "C",
+    "5 yılı aşkın hapis"
+   ]
+  ],
+  "dogru": "Doğru şık: C",
+  "sonuc": "SONUÇ: 5 YIL 6 AY 20 GÜN HAPİS",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Yol virajlıydı, ileri görülmüyordu"
+   ],
+   [
+    "İkinci ipucu",
+    "Devamlı çizgi: sollama yasak"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Karşıdaki sürücü kusursuzdu"
+   ]
+  ],
+  "reasons": [
+   [
+    "tam kusurlu",
+    "Sollayan sürücü tam kusurlu"
+   ],
+   [
+    "bilinçli taksir",
+    "Yasağı bile bile: bilinçli taksir"
+   ],
+   [
+    "Ehliyeti de",
+    "Ehliyeti 1 yıl 6 ay geri alındı"
+   ]
+  ],
+  "hukumKey": "hapis cezası verdi",
+  "ders1": "Devamlı çizgi <b style=\"color:#ffb15c\">sadece para cezası değil.</b>",
+  "ders2": "⚠️ Virajda ve devamlı çizgide<br><b style=\"color:#34c759\">asla sollama.</b>",
+  "black": "İKİ KİŞİ<br><span style=\"color:#ff453a\">HAYATINI KAYBETTİ</span>",
+  "sc": 11,
+  "upd": "upd4",
+  "tiL": 7.0,
+  "impKey": "çarpışıyor",
+  "camKaza": "{const c=st.car.position,h=st.hd;P=new THREE.Vector3(c.x-Math.sin(h)*16-Math.cos(h)*4,15,c.z-Math.cos(h)*16+Math.sin(h)*4);L=new THREE.Vector3(c.x+Math.sin(h)*12+Math.cos(h)*4,0,c.z+Math.cos(h)*12-Math.sin(h)*4);f=60;}",
+  "camRest": "{const c=st.car.position,h=st.hd;P=new THREE.Vector3(c.x-Math.sin(h)*16-Math.cos(h)*4,15,c.z-Math.cos(h)*16+Math.sin(h)*4);L=new THREE.Vector3(c.x+Math.sin(h)*12+Math.cos(h)*4,0,c.z+Math.cos(h)*12-Math.sin(h)*4);f=60;}",
+  "camKarar": "const c=st.car.position,h=st.hd;P=new THREE.Vector3(c.x-Math.sin(h)*13-Math.cos(h)*7,12,c.z-Math.cos(h)*13+Math.sin(h)*7);L=new THREE.Vector3(c.x+Math.sin(h)*6,0,c.z+Math.cos(h)*6);f=52;",
+  "tagsK": "tg+=tag3(st.A,1.9,'SOLLAYAN ARAÇ','#ff453a');tg+=tag3(st.O,1.9,'KARŞIDAN GELEN','#ffd60a','#111');tg+=tag3(st.B,1.9,'ÖNDEKİ ARAÇ','#ffffff','#111')",
+  "tagsS": "tg+=tag3(st.line,.3,'DEVAMLI ÇİZGİ · SOLLAMA YASAK','#ff453a');tg+=tag3(st.A,1.9,'SOLLAMA?','#ffd60a','#111')",
+  "hookMain": "“ÇİZGİ DEVAMLI<br>DA OLSA SOLLAMAK<br><span style=\"color:#ffb15c;font-size:1.25em\">SADECE</span><br>TRAFİK CEZASIDIR”"
+ },
+ {
+  "N": 69,
+  "kod": "KK_MIT_68",
+  "havuz": "KK_MIT_68_AYDINLATMA",
+  "hookNo": "MİT #68",
+  "src": "Yargıtay",
+  "sahne": "S[13].upd5 (13.12 yeni: gece refüjlü bölünmüş yol; refüjde 28 m arayla çift kollu aydınlatma direkleri, lambaların hepsi sönük; gri otomobil karanlıkta sağ şeritten sola kayar, refüje çarpar; çarpma siyah ekran; TEMSİLİ)",
+  "pollQ": "BU PARAYI SONUNDA KİM ÖDEDİ?",
+  "opts": [
+   [
+    "A",
+    "Sürücü öder, suç onun"
+   ],
+   [
+    "B",
+    "Aydınlatmadan sorumlu taraf"
+   ],
+   [
+    "C",
+    "Kasko şirketinde kalır"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: 9.520 TL + FAİZ ÖDEYECEK",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Aydınlatmalar çalışmıyordu"
+   ],
+   [
+    "İkinci ipucu",
+    "Karanlık görüşü daralttı"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Kasko parasını geri istedi"
+   ]
+  ],
+  "reasons": [
+   [
+    "dava açtı",
+    "Kasko şirketi dava açtı (rücu)"
+   ],
+   [
+    "savundu",
+    "Savunma: direkleri başka kurum söktü"
+   ],
+   [
+    "sorumlu tuttu",
+    "Mahkeme yine de onu sorumlu tuttu"
+   ]
+  ],
+  "hukumKey": "faiziyle ödeyecek",
+  "ders1": "Sönük lambalar <b style=\"color:#ffb15c\">sorumluyu kurtarmaz.</b>",
+  "ders2": "⚠️ Karanlık yolda<br><b style=\"color:#34c759\">hızını mutlaka düşür.</b>",
+  "black": "ARAÇ<br><span style=\"color:#ff453a\">HASAR GÖRDÜ</span>",
+  "sc": 13,
+  "upd": "upd5",
+  "tiL": 5.2,
+  "impKey": "refüje çarpıyor",
+  "camKaza": "const cz=Math.min(st.car.position.z,sc.M69.zI-1);P=new THREE.Vector3(-1,11,cz-14);L=new THREE.Vector3(-2.5,0,cz+8);f=50;",
+  "camRest": "const cz=Math.min(st.car.position.z,sc.M69.zI-1);P=new THREE.Vector3(-1,11,cz-14);L=new THREE.Vector3(-2.5,0,cz+8);f=50;",
+  "camKarar": "P=new THREE.Vector3(-2,11,sc.M69.zI-15);L=new THREE.Vector3(-1.5,0,sc.M69.zI+6);f=50;",
+  "tagsK": "tg+=tag3(st.car,1.9,'OTOMOBİL','#ffd60a','#111');if(st.dt>-2.2)tg+=tag3(st.pole,.6,'LAMBALAR YANMIYOR','#ff453a')",
+  "tagsS": "if(st.dt>-2.2)tg+=tag3(st.pole,.6,'AYDINLATMA ÇALIŞMIYOR','#ff453a');tg+=tag3(st.car,1.9,'GÖRÜŞ DARALDI','#ffd60a','#111')",
+  "hookMain": "“LAMBALAR<br>YANMIYORSA KAZA<br><span style=\"color:#ffb15c;font-size:1.25em\">TAMAMEN</span><br>SÜRÜCÜNÜN SUÇU”"
+ },
+ {
+  "N": 70,
+  "kod": "KK_MIT_69",
+  "havuz": "KK_MIT_69_SERVIS_KEMER",
+  "hookNo": "MİT #69",
+  "src": "Yargıtay",
+  "sahne": "S[25].upd2 (13.12 yeni: gündüz mahalle caddesi; yol kenarında KREŞ levhası; kreşin kendi otomobili (okul taşıtı değil) sağ şeritte ilerler, sağa kayıp kaldırımdaki ağaca çarpar; tek taraflı kaza; çarpma siyah ekran; kazanın biçimi kararda yok, TEMSİLİ)",
+  "pollQ": "ÇOCUĞUN TAZMİNATINA NE OLDU?",
+  "opts": [
+   [
+    "A",
+    "Kesintisiz ödendi"
+   ],
+   [
+    "B",
+    "Kemer yüzünden kesildi"
+   ],
+   [
+    "C",
+    "Hiç tazminat alamadı"
+   ]
+  ],
+  "dogru": "Doğru şık: A",
+  "sonuc": "SONUÇ: 90.315 TL + 15.000 TL TAZMİNAT",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Araç okul taşıtı değildi"
+   ],
+   [
+    "İkinci ipucu",
+    "Davalı kemer indirimi istedi"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Yolcu 9 yaşında bir çocuktu"
+   ]
+  ],
+  "reasons": [
+   [
+    "kusur yüklenemeyeceğini",
+    "Yolcu çocuğa kusur yüklenemez"
+   ],
+   [
+    "İndirim yapmadı",
+    "Kemer gerekçesiyle indirim yok"
+   ],
+   [
+    "lira maddi",
+    "90.315 TL maddi + 15.000 TL manevi"
+   ]
+  ],
+  "hukumKey": "manevi tazminata",
+  "ders1": "Çocuğun kemeri <b style=\"color:#ffb15c\">yetişkinlerin işidir.</b>",
+  "ders2": "⚠️ Çocuk taşıyorsan<br><b style=\"color:#34c759\">kemeri sen kontrol et.</b>",
+  "black": "ÇOCUK YARALANDI<br><span style=\"color:#ff453a\">KALICI MALUL KALDI</span>",
+  "sc": 25,
+  "upd": "upd2",
+  "tiL": 6.2,
+  "impKey": "tek taraflı kaza",
+  "camKaza": "{const cz=Math.min(st.car.position.z,sc.M70.zI-2);P=new THREE.Vector3(4,10,cz-16);L=new THREE.Vector3(-3,0,cz+10);f=55;}",
+  "camRest": "{const cz=Math.min(st.car.position.z,sc.M70.zI-2);P=new THREE.Vector3(4,10,cz-16);L=new THREE.Vector3(-3,0,cz+10);f=55;}",
+  "camKarar": "P=new THREE.Vector3(3,9,sc.M70.zI-16);L=new THREE.Vector3(-3,0,sc.M70.zI+4);f=52;",
+  "tagsK": "tg+=tag3(st.K,1.9,'KREŞİN OTOMOBİLİ','#ffd60a','#111');if(st.dt<-2.5)tg+=tag3(st.sign,3.2,'KREŞ','#ffffff','#111')",
+  "tagsS": "tg+=tag3(st.K,1.9,'OKUL TAŞITI DEĞİL','#ff453a');tg+=tag3(st.K,2.9,'KEMER?','#ffd60a','#111')",
+  "hookMain": "“SERVİSTE KEMERİ<br>TAKILMAYAN ÇOCUĞUN<br><span style=\"color:#ffb15c;font-size:1.25em\">TAZMİNATI</span><br>KESİLİR”"
+ }
+]

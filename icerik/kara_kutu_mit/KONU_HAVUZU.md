@@ -95,13 +95,16 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 70. Önde giden kamyonun yükü yola düşerse kimse ödemez — KK_MIT_65 · teslim 12.12 (Yargıtay 17. HD E.2012/7748 K.2012/11987, onama: kamyondan düşen odun, kasko rücu 3.387 TL kamyon sahibinden) https://lexara.com.tr/karar/14250103
 71. Hemzemin geçitte trenle çarpışırsan suç her zaman tamamen sendedir — KK_MIT_66 · teslim 12.12 (Danıştay 10. D E.2022/5101 K.2022/5782, düzelterek onama: arızalı bariyer kolu kalkık, sürücü asli idare tali kusurlu; ≈469.000 TL maddi + 60.000 TL manevi) https://lexara.com.tr/karar/18918791
 
+72. Çizgi devamlı da olsa sollamak sadece trafik cezasıdır — KK_MIT_67 · teslim 13.12 (Yargıtay 12. CD E.2021/6026 K.2025/4766, onama: virajda devamlı çizgide sollama, iki ölüm, tam kusur + bilinçli taksir, 5 yıl 6 ay 20 gün hapis, ehliyet 1 yıl 6 ay) https://lexara.com.tr/karar/1084039
+73. Gece aydınlatma direkleri yanmıyorsa kaza tamamen sürücünün suçudur — KK_MIT_68 · teslim 13.12 (Yargıtay 17. HD E.2017/1997 K.2019/10177, onama: aydınlatma çalışmadı, refüje çarpma; kasko rücu 9.520 TL faiziyle davalıdan) https://lexara.com.tr/karar/2895345
+74. Serviste kemeri takılmayan çocuk yaralanırsa tazminatı kesilir — KK_MIT_69 · teslim 13.12 (Yargıtay 4. HD E.2022/2666 K.2024/10111, onama: kreşin okul taşıtı olmayan aracı, 9 yaşındaki yolcuya kusur izafe edilemez, 90.315 TL + 15.000 TL manevi) https://lexara.com.tr/karar/656133
+
 ## Bekleyen (öncelik sırası)
 6. Park halindeki araca çarpıp gitmek önemsizdir — park halindeki araca çarpıp kaçma, tazminat/ceza
 7. Ambulansa yol verirken kırmızıda geçen cezalandırılır — geçiş üstünlüğü olan araç, kusur
 8. Kış lastiği yoksa sadece para cezası yersin — yazlık lastikle karlı yolda kaza, kusur (not 07.12: Yargıtay 12. CD E.2015/152 K.2015/5275 bilinçli taksir onaması uygun ama ceza miktarı metinde yok; miktarı net başka dava ara)
 14. Aracı kazadan sonra kenara çekersen haksız duruma düşersin — maddi hasarlı kaza, aracı kaldırma yükümlülüğü
 15. Sollama yaparken hız sınırını aşmak serbesttir — sollama, hız, kusur
-29. Okul servisinde kemer takılmazsa sorumluluk yalnız veliye aittir — servis aracı, çocuk yolcu, tazminat (30.11 eklendi)
 31. Yolda çalışan işçiye çarpan sürücü tek başına kusurludur — yol çalışması, işaretleme, kusur paylaşımı (01.12 eklendi)
 35. Kasko ödediyse karşı taraftan başka hiçbir şey istenemez — kasko rücu, değer kaybı, tazminat (03.12 eklendi)
 36. Yeşil ışıkta ambulansa yol vermek zorunda değilsin — geçiş üstünlüğü, sirenli ambulans, kavşak, kusur (04.12 eklendi)
@@ -111,4 +114,3 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 46. Kaza yerinde üçgen reflektör koymamak önemsizdir — reflektör, ikinci kaza, kusur (08.12 eklendi)
 47. Kırmızıda yaya geçidinde bekleyen araca arkadan çarpan tek suçludur — yaya geçidi, duran araç, zincirleme kaza (09.12 eklendi)
 50. Kavşakta yeşil yanınca bakmadan çıkabilirsin — kavşak içinde kalan araç, yeşil ışık, kusur (10.12 eklendi)
-51. Gece aydınlatma direkleri yanmıyorsa kaza tamamen sürücünün suçudur — yol aydınlatması arızası, rücu, kusur (11.12 eklendi; not 12.12: Lexara Danıştay'da aydınlatma arızasına dayalı onanmış trafik tazminatı bulunamadı; Yargıtay hukuk/ceza dairelerinde ara)

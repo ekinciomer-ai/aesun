@@ -1,0 +1,206 @@
+[
+ {
+  "N": 71,
+  "kod": "KK_MIT_70",
+  "havuz": "KK_MIT_70_SARI_ISIK",
+  "hookNo": "MİT #70",
+  "src": "Yargıtay",
+  "sahne": "S[0].upd8 (14.12 yeni: gündüz ışıklı kavşak; düz gidenlere kırmızı, orta şeritte 2 araç bekler; beyaz otomobil sağ (dönüş) şeridinden kırmızıda düz girer; sağdan koyu arazi aracı sarıda ~100 km/s girer, fren izi bırakır, otomobilin sağ yanına çarpar; ekranda ışık durumu çipi; çarpma siyah ekran; TEMSİLİ)",
+  "pollQ": "SARIDA GEÇEN SÜRÜCÜYE NE OLDU?",
+  "opts": [
+   [
+    "A",
+    "Kusursuz, beraat etti"
+   ],
+   [
+    "B",
+    "Sadece para cezası"
+   ],
+   [
+    "C",
+    "Yıllarca hapis cezası"
+   ]
+  ],
+  "dogru": "Doğru şık: C",
+  "sonuc": "SONUÇ: 4 YIL 5 AY 10 GÜN HAPİS",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Arazi aracına sarı yanıyordu"
+   ],
+   [
+    "İkinci ipucu",
+    "Yerleşim yeri, hız çok yüksek"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Kırmızıda giren asli kusurlu"
+   ]
+  ],
+  "reasons": [
+   [
+    "dur demekti",
+    "Sarı ışık: durman gerekiyordu"
+   ],
+   [
+    "bilinçli taksirle",
+    "Tali kusur ama bilinçli taksir"
+   ],
+   [
+    "Kırmızıda geçen",
+    "Kırmızıda geçene 7 yıl 9 ay 10 gün"
+   ]
+  ],
+  "hukumKey": "hapis cezası verdi",
+  "ders1": "Sarı ışık <b style=\"color:#ffb15c\">gaz değil, dur demek.</b>",
+  "ders2": "⚠️ Sarıyı görünce<br><b style=\"color:#34c759\">yavaşla, durabiliyorsan dur.</b>",
+  "black": "İKİ KİŞİ<br><span style=\"color:#ff453a\">HAYATINI KAYBETTİ</span>",
+  "sc": 0,
+  "upd": "upd8",
+  "tiL": 6.6,
+  "impKey": "yanına çarpıyor",
+  "camKaza": "{P=new THREE.Vector3(-30,30,10);L=new THREE.Vector3(-4,0,-5);f=55;}",
+  "camRest": "{if(st.dt<-1.8){const c=st.X.position;P=new THREE.Vector3(-1.5,12,c.z-17);L=new THREE.Vector3(-5,0,c.z+12);f=52}else{P=new THREE.Vector3(-30,30,10);L=new THREE.Vector3(-4,0,-5);f=55;}}",
+  "camKarar": "P=new THREE.Vector3(-30,30,10);L=new THREE.Vector3(-4,0,-5);f=55;",
+  "chips": "if(t>=TN.kaza&&t<TN.poll){const lc={g:['#34c759','YEŞİL'],y:['#ffb000','SARI'],r:['#ff2d20','KIRMIZI']}[st.light];h+=`<div style=\"position:absolute;left:5%;top:21%;font-weight:800;font-size:calc(var(--W)*0.032);background:rgba(0,0,0,.72);border-radius:8px;padding:.35em .6em;line-height:1.5\"><div><span style=\"display:inline-block;width:.8em;height:.8em;border-radius:50%;background:#ff2d20;margin-right:.4em\"></span>Beyaz araca (düz): <b style=\"color:#ff2d20\">KIRMIZI</b></div><div><span style=\"display:inline-block;width:.8em;height:.8em;border-radius:50%;background:${lc[0]};margin-right:.4em\"></span>Arazi aracına: <b style=\"color:${lc[0]}\">${lc[1]}</b></div></div>`}",
+  "tagsK": "tg+=tag3(st.X,1.9,'KIRMIZIDA DÜZ GİRDİ','#ff453a');tg+=tag3(st.Y,2.2,'SARIDA ~100 KM/S','#ffd60a','#111')",
+  "tagsS": "tg+=tag3(st.Y,2.2,'SARI: DURMALIYDI','#ffd60a','#111');tg+=tag3(st.X,1.9,'KIRMIZI: ASLİ KUSUR','#ff453a')",
+  "hookMain": "“SARI YANARKEN<br>GAZA BASIP<br><span style=\"color:#ffb15c;font-size:1.25em\">GEÇMEK</span><br>SUÇ DEĞİLDİR”"
+ },
+ {
+  "N": 72,
+  "kod": "KK_MIT_71",
+  "havuz": "KK_MIT_71_ES_YOLCU",
+  "hookNo": "MİT #71",
+  "src": "Yargıtay",
+  "verdHd": "KARARIN GEREKÇESİ",
+  "sahne": "S[11].upd5 (14.12 yeni: kuru gündüz virajlı yol; sürücü + yolcu eşi taşıyan gri sedan virajda yoldan çıkar; tek taraflı kaza; kazanın biçimi kararda yok, TEMSİLİ; çarpma siyah ekran)",
+  "pollQ": "SİGORTA EŞE ÖDEDİ Mİ?",
+  "opts": [
+   [
+    "A",
+    "Hiç ödemedi"
+   ],
+   [
+    "B",
+    "Ödedi ama indirim yaptı"
+   ],
+   [
+    "C",
+    "Tamamını, indirimsiz ödedi"
+   ]
+  ],
+  "dogru": "Doğru şık: C",
+  "sonuc": "SONUÇ: 171.297 TL, İNDİRİMSİZ",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Yaralanan kişi yolcuydu"
+   ],
+   [
+    "İkinci ipucu",
+    "Sigorta 'eş' diye indirim istedi"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Kusur indirimi de istendi"
+   ]
+  ],
+  "reasons": [
+   [
+    "tazminat alabileceğine",
+    "Yolcu eş tazminat alabilir"
+   ],
+   [
+    "hatır taşıması indirimi",
+    "Eş diye hatır indirimi yok"
+   ],
+   [
+    "lira tazminata",
+    "171.297 TL tazminat"
+   ]
+  ],
+  "hukumKey": "tazminata hükmetti",
+  "ders1": "Direksiyonda eşin olsa da <b style=\"color:#ffb15c\">yolcu, yolcudur.</b>",
+  "ders2": "⚠️ Yolcu olarak zarar gördüysen<br><b style=\"color:#34c759\">tazminat hakkın var.</b>",
+  "black": "YOLCU EŞ YARALANDI<br><span style=\"color:#ff453a\">KALICI MALUL KALDI</span>",
+  "sc": 11,
+  "upd": "upd5",
+  "tiL": 8.6,
+  "impKey": "tek taraflı kaza",
+  "camKaza": "{const c=st.car.position;P=new THREE.Vector3(c.x-11,15,c.z-15);L=new THREE.Vector3(c.x+3,0,c.z+4);f=50;}",
+  "camRest": "{const c=st.car.position;P=new THREE.Vector3(c.x-11,15,c.z-15);L=new THREE.Vector3(c.x+3,0,c.z+4);f=50;}",
+  "camKarar": "const c=st.car.position;P=new THREE.Vector3(c.x-11,15,c.z-15);L=new THREE.Vector3(c.x+3,0,c.z+4);f=50;",
+  "tagsK": "tg+=tag3(st.car,1.9,'SÜRÜCÜ + YOLCU EŞİ','#ffd60a','#111')",
+  "tagsS": "tg+=tag3(st.car,1.9,'YOLCU: SÜRÜCÜNÜN EŞİ','#ff453a');tg+=tag3(st.car,2.8,'TRAFİK SİGORTALI','#ffd60a','#111')",
+  "hookMain": "“EŞİNİN KULLANDIĞI<br>ARABADA YARALANIRSAN<br><span style=\"color:#ffb15c;font-size:1.25em\">TAZMİNAT</span><br>ALAMAZSIN”"
+ },
+ {
+  "N": 73,
+  "kod": "KK_MIT_72",
+  "havuz": "KK_MIT_72_KIS_LASTIGI",
+  "hookNo": "MİT #72",
+  "src": "Danıştay",
+  "stamp": "'DANIŞTAY<br>ONADI'",
+  "sahne": "S[33].upd (14.12 yeni sahne buildS34: gece, sisli, karlı-buzlu köy yolu; sağa viraj ve ardından korkuluksuz dere köprüsü; viraj/köprü levhası yok; kış lastiksiz, zincirsiz kamyonet virajda kayar, köprüde yolun solundan dereye düşer; düşme siyah ekran; TEMSİLİ)",
+  "pollQ": "AİLE TAZMİNAT ALDI MI?",
+  "opts": [
+   [
+    "A",
+    "Hayır, kış lastiği yoktu"
+   ],
+   [
+    "B",
+    "Evet, ama kısmen"
+   ],
+   [
+    "C",
+    "Evet, tamamını"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: 11.906 TL + 25.000 TL",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Kış lastiği ve zincir yoktu"
+   ],
+   [
+    "İkinci ipucu",
+    "Hız yola göre ayarlanmadı"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Viraj ve köprü levhası yoktu"
+   ]
+  ],
+  "reasons": [
+   [
+    "yüzde yetmiş beş",
+    "Sürücü %75 kusurlu"
+   ],
+   [
+    "levha koymayan idareyi",
+    "Levha koymayan idare %25 kusurlu"
+   ],
+   [
+    "lira maddi",
+    "11.906 TL maddi + 25.000 TL manevi"
+   ]
+  ],
+  "hukumKey": "tazminata hükmetti",
+  "ders1": "Kış lastiği yoksa da <b style=\"color:#ffb15c\">idarenin payı kadar ödenir.</b>",
+  "ders2": "⚠️ Karda kış lastiği<br><b style=\"color:#34c759\">ve düşük hız hayat kurtarır.</b>",
+  "black": "SÜRÜCÜ<br><span style=\"color:#ff453a\">HAYATINI KAYBETTİ</span>",
+  "sc": 33,
+  "upd": "upd",
+  "tiL": 7.0,
+  "impKey": "dereye düşüyor",
+  "camKaza": "{const c=st.car.position,h=st.hd;P=new THREE.Vector3(c.x-Math.sin(h)*15-Math.cos(h)*3,9,c.z-Math.cos(h)*15+Math.sin(h)*3);L=new THREE.Vector3(c.x+Math.sin(h)*12,0,c.z+Math.cos(h)*12);f=52;}",
+  "camRest": "{const c=st.car.position,h=st.hd;P=new THREE.Vector3(c.x-Math.sin(h)*15-Math.cos(h)*3,9,c.z-Math.cos(h)*15+Math.sin(h)*3);L=new THREE.Vector3(c.x+Math.sin(h)*12,0,c.z+Math.cos(h)*12);f=52;}",
+  "camKarar": "{const a=st.PL(st.M.sI-18,-5).p,b=st.PL(st.M.sI+6,2).p;P=new THREE.Vector3(a.x,11,a.z);L=new THREE.Vector3(b.x,0,b.z);f=52;}",
+  "tagsK": "tg+=tag3(st.car,2.2,'KIŞ LASTİĞİ YOK · ZİNCİR YOK','#ff453a');if(st.dt<-2.6)tg+=tag3(st.sV,1.2,'VİRAJ LEVHASI YOK','#ffd60a','#111');else tg+=tag3(st.sK,1.2,'KÖPRÜ LEVHASI YOK','#ffd60a','#111')",
+  "tagsS": "tg+=tag3(st.car,2.2,'HIZ AZALTILMADI','#ff453a');tg+=tag3(st.car,3.1,'VİRAJ/KÖPRÜ LEVHASI YOK','#ffd60a','#111')",
+  "hookMain": "“KIŞ LASTİĞİN YOKSA<br>İDAREDEN<br><span style=\"color:#ffb15c;font-size:1.25em\">TEK KURUŞ</span><br>ALAMAZSIN”"
+ }
+]

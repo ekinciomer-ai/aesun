@@ -1,6 +1,6 @@
 {
- "son_mit_no": 69,
- "son_render_no": 70,
+ "son_mit_no": 72,
+ "son_render_no": 73,
  "not": "Yeni bölüm: mit_no=son_mit_no+1 (ekrandaki MİT #), render_no=son_render_no+1 (renderMit<N>, tl/mit<N>_tl.json), TTS kodu KK_MIT_<mit_no 2 hane> | 24.11.2026: MİT #15-17 için render_no 16-18 kullanıldı (iptal edilen eski #15/#16'nın render 16/17 numaraları sahnede hiç kullanılmamıştı); TTS kodları KK_MIT_15/16/17 (tamam/ içindeki eski KK_MIT_15.json üzerine yazıldı).",
  "bolumler": [
   {
@@ -637,11 +637,41 @@
    "sahne": "S[25].upd2 (13.12 yeni: gündüz mahalle caddesi; yol kenarında KREŞ levhası; kreşin kendi otomobili (okul taşıtı değil) sağ şeritte ilerler, sağa kayıp kaldırımdaki ağaca çarpar; tek taraflı kaza; çarpma siyah ekran; kazanın biçimi kararda yok, TEMSİLİ)",
    "ses": "KK_MIT_69__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; tek işte 7/7)",
    "teslim": "2026-12-13 (islem_havuz_kk_gunluk_20261213)"
+  },
+  {
+   "kaynak": "Yargıtay 12. Ceza Dairesi, E. 2022/2894, K. 2026/2828 (T. 24.03.2026) — onama (ışıklı kavşak; kırmızıda düz giren sürücü asli, sarıda ~100 km/s ile giren arazi taşıtı sürücüsü tali kusurlu, ikisi de bilinçli taksir; iki ölüm; BAM: 7 yıl 9 ay 10 gün ve 4 yıl 5 ay 10 gün hapis, ehliyet 1 yıl / 6 ay) — https://lexara.com.tr/karar/21312187",
+   "kod": "KK_MIT_70_SARI_ISIK",
+   "mit": "Sarı yanarken gaza basıp geçmek suç değildir",
+   "mit_no": 70,
+   "render_no": 71,
+   "sahne": "S[0].upd8 (14.12 yeni: gündüz ışıklı kavşak; düz gidenlere kırmızı, orta şeritte 2 araç bekler; beyaz otomobil sağ (dönüş) şeridinden kırmızıda düz girer; sağdan koyu arazi aracı sarıda ~100 km/s girer, fren izi bırakır, otomobilin sağ yanına çarpar; ekranda ışık durumu çipi; çarpma siyah ekran; TEMSİLİ)",
+   "ses": "KK_MIT_70__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; tek işte 7/7, kota dolan anahtardan aynı modelle diğer anahtara geçildi)",
+   "teslim": "2026-12-14 (islem_havuz_kk_gunluk_20261214)"
+  },
+  {
+   "kaynak": "Yargıtay 4. Hukuk Dairesi, E. 2023/1108, K. 2025/764 (T. 16.01.2025) — onama (ZMSS'li aracın tek taraflı kazası; sürücünün eşi yolcu, malul; Uyuşmazlık Hakem Heyeti 171.297,90 TL sürekli iş göremezlik; eş olması nedeniyle hatır taşıması indirimi ve müterafik kusur indirimi yapılmadı; İtiraz Hakem Heyeti kararı onandı) — https://lexara.com.tr/karar/456467",
+   "kod": "KK_MIT_71_ES_YOLCU",
+   "mit": "Eşinin kullandığı arabada yaralanırsan sigortadan tazminat alamazsın",
+   "mit_no": 71,
+   "render_no": 72,
+   "sahne": "S[11].upd5 (14.12 yeni: kuru gündüz virajlı yol; sürücü + yolcu eşi taşıyan gri sedan virajda yoldan çıkar; tek taraflı kaza; kazanın biçimi kararda yok, TEMSİLİ; çarpma siyah ekran)",
+   "ses": "KK_MIT_71__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; tek işte 7/7, kota dolan anahtardan aynı modelle diğer anahtara geçildi)",
+   "teslim": "2026-12-14 (islem_havuz_kk_gunluk_20261214)"
+  },
+  {
+   "kaynak": "Danıştay 15. Daire, E. 2016/448, K. 2017/2344 (T. 09.05.2017) — onama (gece, sisli, karlı-buzlu köy yolu; kış lastiği/zinciri olmayan kamyonet virajdan sonra köprüde soldan dereye düştü, ölüm; ATK: sürücü %75, viraj/köprü yaklaşım levhası koymayan idare %25; 11.906,22 TL maddi + 15.000/5.000/5.000 TL manevi) — https://lexara.com.tr/karar/18748858",
+   "kod": "KK_MIT_72_KIS_LASTIGI",
+   "mit": "Arabanda kış lastiği yoksa kazada idareden tek kuruş alamazsın",
+   "mit_no": 72,
+   "render_no": 73,
+   "sahne": "S[33].upd (14.12 yeni sahne buildS34: gece, sisli, karlı-buzlu köy yolu; sağa viraj ve ardından korkuluksuz dere köprüsü; viraj/köprü levhası yok; kış lastiksiz, zincirsiz kamyonet virajda kayar, köprüde yolun solundan dereye düşer; düşme siyah ekran; TEMSİLİ)",
+   "ses": "KK_MIT_72__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; tek işte 7/7, kota dolan anahtardan aynı modelle diğer anahtara geçildi)",
+   "teslim": "2026-12-14 (islem_havuz_kk_gunluk_20261214)"
   }
  ],
  "ertelenen": [],
  "ertelenen_not": "10.12.2026: #55-#57 tamamlandı ve teslim edildi.",
- "son_gun": "2026-12-13: 3 yeni bölüm (#67-#69) teslim edildi.",
+ "son_gun": "2026-12-14: 3 yeni bölüm (#70-#72) teslim edildi.",
  "iptal": [
   {
    "kod": "KK_MIT_15_KACMAK",

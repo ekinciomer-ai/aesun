@@ -99,6 +99,10 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 73. Gece aydınlatma direkleri yanmıyorsa kaza tamamen sürücünün suçudur — KK_MIT_68 · teslim 13.12 (Yargıtay 17. HD E.2017/1997 K.2019/10177, onama: aydınlatma çalışmadı, refüje çarpma; kasko rücu 9.520 TL faiziyle davalıdan) https://lexara.com.tr/karar/2895345
 74. Serviste kemeri takılmayan çocuk yaralanırsa tazminatı kesilir — KK_MIT_69 · teslim 13.12 (Yargıtay 4. HD E.2022/2666 K.2024/10111, onama: kreşin okul taşıtı olmayan aracı, 9 yaşındaki yolcuya kusur izafe edilemez, 90.315 TL + 15.000 TL manevi) https://lexara.com.tr/karar/656133
 
+75. Sarı yanarken gaza basıp geçmek suç değildir — KK_MIT_70 · teslim 14.12 (Yargıtay 12. CD E.2022/2894 K.2026/2828, onama: sarıda ~100 km/s giren tali kusurlu ama bilinçli taksir, 4 yıl 5 ay 10 gün hapis; kırmızıda giren 7 yıl 9 ay 10 gün) https://lexara.com.tr/karar/21312187
+76. Eşinin kullandığı arabada yaralanırsan sigortadan tazminat alamazsın — KK_MIT_71 · teslim 14.12 (Yargıtay 4. HD E.2023/1108 K.2025/764, onama: yolcu eşe hatır taşıması/kusur indirimi yok, 171.297 TL) https://lexara.com.tr/karar/456467
+77. Kış lastiğin yoksa kazada idareden tek kuruş alamazsın — KK_MIT_72 · teslim 14.12 (Danıştay 15. D E.2016/448 K.2017/2344, onama: sürücü %75, levha koymayan idare %25; 11.906 TL maddi + 25.000 TL manevi) https://lexara.com.tr/karar/18748858
+
 ## Bekleyen (öncelik sırası)
 6. Park halindeki araca çarpıp gitmek önemsizdir — park halindeki araca çarpıp kaçma, tazminat/ceza
 7. Ambulansa yol verirken kırmızıda geçen cezalandırılır — geçiş üstünlüğü olan araç, kusur
@@ -106,11 +110,12 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 14. Aracı kazadan sonra kenara çekersen haksız duruma düşersin — maddi hasarlı kaza, aracı kaldırma yükümlülüğü
 15. Sollama yaparken hız sınırını aşmak serbesttir — sollama, hız, kusur
 31. Yolda çalışan işçiye çarpan sürücü tek başına kusurludur — yol çalışması, işaretleme, kusur paylaşımı (01.12 eklendi)
-35. Kasko ödediyse karşı taraftan başka hiçbir şey istenemez — kasko rücu, değer kaybı, tazminat (03.12 eklendi)
+35. Kasko ödediyse karşı taraftan başka hiçbir şey istenemez — kasko rücu, değer kaybı, tazminat (03.12 eklendi; not 14.12: değer kaybı kararları #32 KK_MIT_27 ile aynı sonucu veriyor, farklı açı (ör. kasko muafiyeti/ikame) bul)
 36. Yeşil ışıkta ambulansa yol vermek zorunda değilsin — geçiş üstünlüğü, sirenli ambulans, kavşak, kusur (04.12 eklendi)
 38. Kırmızı ışıkta sağa dönmek serbesttir — kırmızıda sağa dönüş, kavşak, kusur (06.12 eklendi; not 11.12: Yargıtay 12. CD E.2013/9772 K.2014/2367 onama uygun ama ceza miktarı metinde yok, miktarı net başka dava ara)
-41. Trafik ışıkları sararken hızlanmak suç değildir — sarı ışık, kavşak, kusur, ceza (06.12 eklendi)
 43. İşaretsiz hız kesiciye (kasis) hızlı giren tek suçludur — kasis, işaretleme, idare kusuru (07.12 eklendi; not 11.12: Lexara Danıştay'da 'kasis' araması sonuç vermedi)
 46. Kaza yerinde üçgen reflektör koymamak önemsizdir — reflektör, ikinci kaza, kusur (08.12 eklendi)
-47. Kırmızıda yaya geçidinde bekleyen araca arkadan çarpan tek suçludur — yaya geçidi, duran araç, zincirleme kaza (09.12 eklendi)
+47. Kırmızıda yaya geçidinde bekleyen araca arkadan çarpan tek suçludur — yaya geçidi, duran araç, zincirleme kaza (09.12 eklendi; not 14.12: Yargıtay 17. HD E.2016/3728 K.2016/6514 uygun ama #39 KK_MIT_34'e çok benziyor)
 50. Kavşakta yeşil yanınca bakmadan çıkabilirsin — kavşak içinde kalan araç, yeşil ışık, kusur (10.12 eklendi)
+51. Yolda çalışma varsa kazanın faturası hep idareye/müteahhide çıkar — yol çalışması, işaretleme, sürücü kusuru (14.12 eklendi; aday: Danıştay 15. D E.2016/9665 K.2017/2974, onama: sürücü tam kusurlu, idare kusursuz, ret)
+52. Kazadan sonra olay yerinden ayrılan sürücüye sigorta her zaman rücu eder — trafik sigortası rücu, olay yerini terk (14.12 eklendi; aday: Yargıtay 17. HD E.2014/12418 K.2014/11283; mesaj 'kaçmak serbest' gibi anlaşılmamalı, ceza boyutunu da anlat)

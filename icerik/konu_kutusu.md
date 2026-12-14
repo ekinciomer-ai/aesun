@@ -66,3 +66,7 @@ Yazım: `- [tarih verildi] konu · (varsa not)`
 - [13.12.2026] Tofaş–Stellantis iki SUV sözleşmesi ↔ Murat 124, Bursa 12 Şubat 1971 · AS_GT_MURAT1971 · önerilen 14.12 13:00 (gündem, otomatik, 2D)
 - [13.12.2026] 13 Aralık sigara zammı ↔ Reji şirketi 1883–1884, tütün tekeli ve kolcular · AS_GT_REJI1883 · önerilen 14.12 16:30 (gündem, otomatik, eskiz)
 - [13.12.2026] Gaziantep FK–Beşiktaş (14 Aralık) ↔ Antep savunması, Gazi unvanı Şubat 1921 · AS_SP_GAZI1921 · önerilen 14.12 19:30 (gündem, otomatik, 2D)
+- [14.12.2026] 15 Aralık Dünya Türk Dili Ailesi Günü ↔ Thomsen Orhun yazıtlarını çözdü, 15.12.1893 · AS_GT_ORHUN1893 · önerilen 15.12 10:00 (gündem, otomatik, eskiz)
+- [14.12.2026] Instagram/WhatsApp/Facebook küresel kesinti ↔ Carrington olayı 1859, telgraf çöktü · AS_GT_CARRINGTON1859 · önerilen 15.12 13:00 (gündem, otomatik, 2D)
+- [14.12.2026] İstanbul barajları: Darlık %100, 10 yılın aralık rekoru ↔ Mimar Sinan, Mağlova Kemeri 1554–1562 · AS_GT_KIRKCESME · önerilen 15.12 16:30 (gündem, otomatik, eskiz)
+- [14.12.2026] İTÜ: Mars'ta 411 yeni heyelan ↔ Schiaparelli 'canali' 1877, Lowell, Mariner 4 1965 · AS_GT_MARS1877 · önerilen 15.12 19:30 (gündem, otomatik, 2D)

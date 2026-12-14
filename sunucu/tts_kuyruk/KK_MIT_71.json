@@ -1,0 +1,58 @@
+{
+ "kod": "KK_MIT_71",
+ "motor": "gemini",
+ "ses": "charon",
+ "model_tercih": "gemini-3.1-flash-tts-preview",
+ "model_kilit": true,
+ "parcalar": [
+  {
+   "ad": "V1",
+   "ses": "charon",
+   "tek_istek": true,
+   "ton": "gerilim",
+   "metin": "Eşinin kullandığı arabada yaralanırsan, sigortadan tazminat alamazsın. Genelde böyle bilinir. Peki mahkeme ne dedi?"
+  },
+  {
+   "ad": "V2",
+   "ses": "charon",
+   "tek_istek": true,
+   "ton": "normal",
+   "metin": "Bir otomobil yolda ilerliyor. Direksiyonda sürücü var, yanında da yolcu olarak eşi oturuyor. Araç, zorunlu trafik sigortalı."
+  },
+  {
+   "ad": "V3",
+   "ses": "charon",
+   "tek_istek": true,
+   "ton": "gerilim",
+   "metin": "Araç tek taraflı kaza yapıyor. Yolcu koltuğundaki eş yaralanıyor ve kalıcı olarak malul kalıyor."
+  },
+  {
+   "ad": "V4",
+   "ses": "charon",
+   "tek_istek": true,
+   "ton": "soru",
+   "metin": "Sizce sigorta, sürücünün eşine ödeme yaptı mı? A, B, yoksa C? Cevabını yoruma yaz."
+  },
+  {
+   "ad": "V5",
+   "ses": "charon",
+   "tek_istek": true,
+   "ton": "gizem",
+   "metin": "Geri saralım. Birinci ipucu: yaralanan kişi araçta yolcuydu. İkinci ipucu: sigorta, eş olduğu için hatır taşıması indirimi istedi. Üçüncü ipucu: kusur indirimi de talep edildi."
+  },
+  {
+   "ad": "V6",
+   "ses": "charon",
+   "tek_istek": true,
+   "ton": "vurgu",
+   "metin": "Sigorta hakem heyeti, yolcu eşin tazminat alabileceğine karar verdi. Eş olduğu için hatır taşıması indirimi yapılmadı. Yüz yetmiş bir bin iki yüz doksan yedi lira tazminata hükmetti. Yargıtay onadı."
+  },
+  {
+   "ad": "V7",
+   "ses": "charon",
+   "tek_istek": true,
+   "ton": "vurgu",
+   "metin": "Yani direksiyonda eşin olsa da, yolcu olarak zarar gördüysen tazminat hakkın var. Sen hangi şıkkı seçtin?"
+  }
+ ]
+}

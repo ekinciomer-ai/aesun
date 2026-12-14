@@ -84,7 +84,7 @@ function person(x,y,s,o){o=Object.assign({robe:'#3f6b4a',robe2:null,skin:SKIN,he
 
 // ---------- başlık, sayaç, altyazı ----------
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const trU=s=>s.replace(/i/g,'İ').replace(/ı/g,'I').toUpperCase();
+const LATW=['canali','canals','schiaparelli','percival','mariner'];const trU=s=>s.split(' ').map(w=>LATW.some(a=>w.toLowerCase().replace(/[^a-z]/g,'').startsWith(a))?w.toUpperCase():w.replace(/i/g,'İ').replace(/ı/g,'I').toUpperCase()).join(' ');
 function baslik(s,ts,op){const a=ease(ts/0.4)*op;let o='';let y=210;
  if(s.etiket){const w=s.etiket.length*21+50;o+=`<g opacity="${a}"><rect x="${540-w/2}" y="${y-48}" width="${w}" height="56" rx="14" fill="${INK}"/><text x="540" y="${y-10}" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="34" fill="${GOLD}">${esc(s.etiket)}</text></g>`;y+=78}
  const t1=trU(s.b1),t2=trU(s.b2),f1=Math.min(96,1750/Math.max(10,t1.length)),f2=Math.min(84,1650/Math.max(10,t2.length));
@@ -291,7 +291,7 @@ const SAHNE={
  soru(ts,u,t){return uzay()+marsG(540,900,1.1,t)+qmark(820,1250,1.2,t)},
  teleskop(ts,u,t){return gece()+marsG(820,640,0.55,t,{kanal:ease((ts-1.0)/1.4)})+person(260,1400,0.8*pop(ts/0.5),{robe:'#2c2a35',head:'none',hair:null,beard:'#f3efe6',a1:-30,a2:-110,mouth:'smile'})+teleskopM(300,1200,0.8)+calendar(860,1200,0.55*pop((ts-0.5)/0.5),'1877')+(ts>1.6?tabelaS(540,1000,0.7*pop((ts-1.6)/0.5),'canali',''):'')},
  oluk(ts,u,t){return sky()+kurak(1100)+oluk(t)+dagS(820,1100,0.8)+tabelaS(540,760,0.75*pop(ts/0.5),'oluk / kanalcık','')},
- ceviri(ts,u,t){return sky()+ground(1260)+cevir(ts)+person(760,1400,0.7*pop((ts-1.0)/0.5),{robe:'#5b6b4a',head:'cap',mus:true,a1:60,a2:-60,mouth:'o'})+kanalDuz(t).replace('1080','1180').replace(/1110/g,'1210')},
+ ceviri(ts,u,t){return sky()+ground(1260)+cevir(ts)+kanalDuz(t).replace('1080','1180').replace(/1110/g,'1210')},
  lowell(ts,u,t){return gece()+gozlemevi(300,1380,0.9*pop(ts/0.5),t)+marsG(800,700,0.5,t,{kanal:1})+[0,1,2].map(i=>marsli(640+i*140,1380,0.9*pop((ts-0.8-i*0.15)/0.5),t,i)).join('')+calendar(880,1080,0.45*pop((ts-0.4)/0.5),'1894')},
  mariner(ts,u,t){return uzay()+marsG(800,1200,0.9,t)+uzayAraci(320+ts*40,700,0.8*pop(ts/0.5),t)+foto(560,880,0.8*pop((ts-0.8)/0.5),-6)+stamp(560,1080,0.7*pop((ts-1.4)/0.4),'1965')},
  bugun(ts,u,t){return sky()+ground(1260)+desk(540,1260,1.1)+ekranHar(540,880,1.0*pop(ts/0.5),t)+person(240,1400,0.75,{robe:'#3d6d9a',head:'none',hair:'curly',glasses:true,a1:30,a2:-100,mouth:'grin'})+kadin(850,1400,0.75,{robe:'#c46a4a',a1:20,a2:-110,mouth:'smile'})},

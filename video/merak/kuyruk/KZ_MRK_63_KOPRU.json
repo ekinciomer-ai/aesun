@@ -1,0 +1,53 @@
+{
+ "kod": "KZ_MRK_63_KOPRU",
+ "no": "MERAK #63",
+ "tema": "acik",
+ "ses": "charon",
+ "ses_modu": "enerji",
+ "soru": {"ust": "MERAK LAB", "t": "KÖPRÜ YAZIN<br><i>KAÇ SANTİM UZAR?</i>"},
+ "parcalar": [
+  {"id": "s01", "sahne": "kopru", "p": {"mod": "soru"},
+   "metin": "Çelik bir köprü yazın kışa göre uzar mı? Uzarsa kaç santim? Tahminini aklında tut.", "ekran": []},
+  {"id": "s02", "sahne": "kopru", "p": {"mod": "kural", "kart": 57},
+   "metin": "Isınan metalin atomları daha hızlı titreşir ve birbirini iter; metal her yöne biraz uzar.",
+   "ekran": [{"tip": "etiket", "y": "sıcak → atomlar açılır 🔥", "k": "titreşir"}]},
+  {"id": "s03", "sahne": "kopru", "p": {"mod": "katsayi", "kart": 57},
+   "metin": "Çeliğin her metresi, her bir derecede yaklaşık yüzde bir milimetre uzar.",
+   "ekran": [{"tip": "formul", "y": "α = 12 × 10⁻⁶ / °C", "k": "her"},
+             {"tip": "etiket", "y": "1 m · 1 °C → +0,012 mm", "k": "yüzde"}]},
+  {"id": "s04", "sahne": "kopru", "p": {"mod": "uzunluk", "kart": 57},
+   "metin": "San Francisco'daki ünlü Golden Gate Köprüsü'nün ana açıklığı tam bin iki yüz yetmiş beş metre.",
+   "ekran": [{"tip": "sayi", "ust": "ANA AÇIKLIK", "say": 1275, "dec": 0, "ek": " m", "k": "bin"}]},
+  {"id": "s05", "sahne": "kopru", "p": {"mod": "sicaklik", "kart": 57},
+   "metin": "Kışın eksi on beş, yazın kırk derece: arada elli beş derece fark var.",
+   "ekran": [{"tip": "formul", "y": "−15 °C → 40 °C", "k": "Kışın"},
+             {"tip": "sayi", "ust": "FARK", "say": 55, "dec": 0, "ek": " °C", "k": "elli"}]},
+  {"id": "s06", "sahne": "kopru", "p": {"mod": "hesap", "kart": 57},
+   "metin": "Çarpalım: kıştan yaza köprü yaklaşık seksen dört santim uzar. Neredeyse bir metrelik cetvel kadar!",
+   "ekran": [{"tip": "formul", "y": "1.275 <em>×</em> 55 <em>×</em> 0,000012", "k": "Çarpalım"},
+             {"tip": "sayi", "ust": "UZAMA", "say": 84, "dec": 0, "on": "≈ ", "ek": " cm", "k": "seksen"}]},
+  {"id": "s07", "sahne": "kopru", "p": {"mod": "derz", "kart": 57},
+   "metin": "Köprü ve raylar bükülmesin diye bu uzama, genleşme derzlerine paylaştırılır: iç içe geçen dişli boşluklar.",
+   "ekran": [{"tip": "etiket", "y": "genleşme derzi ↔", "k": "genleşme"}]},
+  {"id": "s08", "sahne": "kopru", "p": {"mod": "tel", "kart": 57},
+   "metin": "Alüminyum elektrik teli çelikten iki kat fazla uzar: bir kilometrelik tel, kırk derece ısınınca bir metre uzar ve sarkar.",
+   "ekran": [{"tip": "formul", "y": "1.000 m <em>×</em> 40 <em>×</em> 0,000025", "k": "bir"},
+             {"tip": "etiket", "y": "≈ +1 m → yazın sarkar", "k": "sarkar"}]},
+  {"id": "s09", "sahne": "kopru", "p": {"mod": "son", "kart": 57},
+   "metin": "Cevap: yaklaşık seksen dört santim. Sen köprüde ya da yolda bu boşlukları hiç fark ettin mi? Yorumlara yaz.",
+   "ekran": [{"tip": "etiket", "y": "kıştan yaza ≈ 84 cm 🌉", "k": "Cevap:"},
+             {"tip": "etiket", "y": "Yorumlara yaz 👇", "k": "Yorumlara"}]}
+ ],
+ "yayin": {
+  "baslik": "Çelik köprü yazın kaç santim uzar? 🌉 #shorts",
+  "aciklama": "Isınan katılarda atomlar daha çok titreşir ve aralarındaki ortalama uzaklık artar; malzeme uzar (ısıl genleşme). Doğrusal genleşme ΔL = α·L·ΔT. Çelik için α ≈ 12 × 10⁻⁶ /°C: 1 m çelik 1 °C'de ≈ 0,012 mm uzar. OpenStax University Physics Örnek 1.2: Golden Gate Köprüsü'nün ana açıklığı en soğukta 1.275 m; −15 °C ile 40 °C arasında (ΔT = 55 °C) tamamen çelik kabul edilirse ΔL = 12 × 10⁻⁶ × 1.275 × 55 ≈ 0,84 m. Bu uzama birçok genleşme derzine paylaştırılır; köprü ve raylardaki derzler, malzemenin serbestçe uzayıp kısalmasını sağlar. Alüminyumda α ≈ 25 × 10⁻⁶ /°C (çeliğin ≈ 2 katı): 1 km tel 40 °C ısınınca ≈ 1 m uzar; bu yüzden havai hatlar yazın daha çok sarkar. Not: hesap ders kitabı örneğidir, gerçek köprüde uzama birçok derze dağılır.\n\nSenin tahminin neydi? Yorumlara yaz 👇\n\nAnimasyon şematiktir, ölçekler gerçek değildir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: OpenStax University Physics Volume 2, 1.3 Thermal Expansion (Tablo 1.2, Örnek 1.2); OpenStax College Physics 13.2 Thermal Expansion of Solids and Liquids.\n\n#kozmoslab #köprü #mühendislik #fizik #genleşme #bilim #merak #shorts",
+  "etiketler": ["köprü", "ısıl genleşme", "genleşme derzi", "golden gate", "mühendislik", "fizik", "merak lab", "kozmos lab", "shorts"]
+ },
+ "kaynaklar": [
+  "OpenStax University Physics Volume 2, 1.3 Thermal Expansion (openstax.org/books/university-physics-volume-2/pages/1-3-thermal-expansion), Tablo 1.2: Iron or steel α = 12 × 10⁻⁶ /°C; Aluminum α = 25 × 10⁻⁶ /°C",
+  "Aynı bölüm, Örnek 1.2 Calculating Linear Thermal Expansion: 'The main span of San Francisco's Golden Gate Bridge is 1275 m long at its coldest'; −15 °C ile 40 °C; 'Assume that the bridge is made entirely of steel'; ΔL = αLΔT = (12 × 10⁻⁶/°C)(1275 m)(55 °C) = 0.84 m; 'It is generally spread over many expansion joints so that the expansion at each joint is small'",
+  "Aynı bölüm: 'Railroad tracks and bridges, for example, have expansion joints to allow them to freely expand and contract'; Şekil 1.5: derzler köprülerin bükülmeden uzunluk değiştirmesini sağlar",
+  "OpenStax College Physics 13.2 Thermal Expansion of Solids and Liquids: aynı katsayı tablosu (Aluminum 25, Iron or Steel 12 × 10⁻⁶ /°C); elektrik hatlarının yazın daha çok sarktığı",
+  "Hesap: 12 × 10⁻⁶ × 1.000 mm = 0,012 mm/m·°C ('yaklaşık yüzde bir milimetre'); 25 ÷ 12 ≈ 2,1 ('iki kat'); 25 × 10⁻⁶ × 1.000 m × 40 °C = 1,0 m; 84 cm ≈ 1 m'lik cetvelin %84'ü"
+ ]
+}

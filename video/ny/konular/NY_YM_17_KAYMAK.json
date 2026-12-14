@@ -1,0 +1,118 @@
+{
+ "kanal": "NY",
+ "seri": "İllere Göre Yemekler",
+ "dil": "tr",
+ "kod": "NY_YM_17_KAYMAK",
+ "baslik_bant": "BU YÖRE LEZZETİ HANGİ İLİN?",
+ "tip": "quiz",
+ "abartma": 11,
+ "tema": "illustre",
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "PATATES",
+   "ust": "BU KEBABIN ALTINDA",
+   "alt": "HANGİ İLİN? CEVAP SONDA",
+   "alt_kelime": "patates"
+  },
+  {
+   "id": "s02",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU KAYMAK HANGİ İLİN?",
+   "siklar": [
+    "Kütahya",
+    "Afyonkarahisar",
+    "Uşak",
+    "Isparta"
+   ],
+   "dogru": 1,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/afyon_kaymak.jpg"
+  },
+  {
+   "id": "s03",
+   "sahne": "q_cevap",
+   "il": "Afyonkarahisar"
+  },
+  {
+   "id": "s04",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU KAYISI HANGİ İLİN?",
+   "siklar": [
+    "Elazığ",
+    "Adıyaman",
+    "Kahramanmaraş",
+    "Malatya"
+   ],
+   "dogru": 3,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/malatya_kayisi.jpg"
+  },
+  {
+   "id": "s05",
+   "sahne": "q_cevap",
+   "il": "Malatya"
+  },
+  {
+   "id": "s06",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU KEBAP HANGİ İLİN?",
+   "siklar": [
+    "Aydın",
+    "Denizli",
+    "Muğla",
+    "İzmir"
+   ],
+   "dogru": 2,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/cokertme_kebabi.jpg"
+  },
+  {
+   "id": "s07",
+   "sahne": "q_cevap",
+   "il": "Muğla"
+  },
+  {
+   "id": "s08",
+   "sahne": "kapanis",
+   "cta": "KAÇ DOĞRU YAPTIN?",
+   "cta_alt": "PUANINI YORUMA YAZ ↓"
+  }
+ ],
+ "kaynaklar": [
+  "NTV / AA (19.10.2020) – Afyon kaymağı manda sütünden yapılıyor; kahvaltıda ve ekmek kadayıfı, kabak tatlısı gibi tatlılarla tüketiliyor https://www.ntv.com.tr/yasam/kahvalti-sofralarinin-ve-tatlilarin-vazgecilmez-lezzeti-afyon-kaymagi,Xzfx0-Or8k22NrInlpjrDQ",
+  "NTV / DHA (12.10.2020) – Afyon kaymağı tescil belgesi: 'Afyon kaymağı, manda sütünden elde edilir' https://www.ntv.com.tr/yasam/afyonkarahisar-belediye-baskani-mehmet-zeybekkaymakta-bir-numara-oldugumuzu-iddia-ediyoruz,HR-X_8BM8UG2Gk5zZ4sIXQ",
+  "EUR-Lex C/2025/6665 – 'Afyon Kaymağı' AB menşe adı (PDO) başvurusu yayımı; Afyonkarahisar'da yetiştirilen Anadolu mandası sütü https://eur-lex.europa.eu/eli/C/2025/6665/oj",
+  "TRT Haber (2017) – Malatya kayısısı AB tarafından coğrafi işaret olarak tescil edildi (11 Temmuz 2017) https://www.trthaber.com/haber/ekonomi/malatya-kayisisi-ab-tarafindan-cografi-isaret-olarak-tescil-edildi-323938.html",
+  "Küre Ansiklopedi – Malatya Kayısısı: menşe adı; AB tescili 2017 https://kureansiklopedi.com/tr/detay/malatya-kayisisi-3d1d3",
+  "TGRT Haber – Malatya kayısısına AB'den tescil (Antep baklavası ve Aydın inciri sonrası) https://www.tgrthaber.com/ekonomi/malatya-kayisisina-abden-tescil-186431",
+  "TÜRKPATENT sicil – Bodrum Çökertme Kebabı: mahreç işareti, tescil no 1759 (14.08.2025), Muğla ili Bodrum ilçesi, Bodrum Ticaret Odası; ince kesilip kızartılan patates, sarımsaklı süzme yoğurt ve üstünde dana eti https://ci.turkpatent.gov.tr/Files/GeographicalSigns/9c1c5ecb-1bca-4eea-9eb1-8aa868fadb64.pdf",
+  "Küre Ansiklopedi – Bodrum Çökertme Kebabı (tescil no 1759) https://kureansiklopedi.com/tr/detay/bodrum-cokertme-kebabi-f9eb0",
+  "Not: Afyon kaymağının AB başvurusu (Aralık 2025) henüz tescil olarak doğrulanamadığı için videoda 'AB tescilli' denmedi. Çökertme kebabının dünya listesi sıralaması tek kaynaklı, kullanılmadı.",
+  "Fotoğraflar: Wikimedia Commons (serbest lisans, yazarlar lisans.json'da) · Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Bu kebabın etinin altında çıtır patates var! Hangi ilin?",
+  "aciklama": "3 yöre lezzeti, 3 soru: manda sütünden yapılan bir kaymak, Avrupa Birliği tescilli bir kayısı ve 2025'te tescil alan bir kebap. Hangisi hangi ilin? Cevaplar videoda.\n\n💬 Kaç doğru yaptın? Puanını yorumlara yaz.",
+  "etiketler": [
+   "bu yemek hangi ilin",
+   "afyon kaymağı",
+   "malatya kayısısı",
+   "çökertme kebabı",
+   "coğrafi işaret",
+   "yöresel lezzetler",
+   "türk mutfağı",
+   "quiz",
+   "shorts"
+  ],
+  "tiktok_metin": "Bu kebabın altında çıtır patates var 🍟 Hangi ilin biliyor musun? #yemek #türkiye #quiz",
+  "amac": "İllere göre yemekler serisi; tahmin + yorum etkileşimi",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-14T12:54+03:00",
+ "olusturma": "2026-12-14T13:04+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -66,8 +66,8 @@
    "gunluk_short_kotasi": 3,
    "seri_dagilimi": {
     "Tablo Serisi": 1,
-    "Gündem + Tarih": 1,
-    "Spor + Tarih": 1
+    "Spor + Tarih": 1,
+    "Gündem + Tarih": 1
    },
    "durdurulan": [
     "Tarihi Magazin",
@@ -108,8 +108,8 @@
    "seri_dagilimi": {
     "İnsanlık Dersleri": 1,
     "Yaban Hayatı": 1,
-    "Bilim ve Merak": 1,
-    "Komik Anlar": 1
+    "Sevimli Anlar": 1,
+    "Bilim ve Merak": 1
    },
    "durdurulan": [
     "Yolu Seç · Hayatta Kalma İkilemi",
@@ -156,11 +156,11 @@
    "kanal": "Ancient Studio",
    "seri": "Gündem + Tarih",
    "karar": "SÜRDÜR",
-   "neden": "tutma oranı %46",
-   "olculen": 13,
-   "erken": 1,
-   "medyan_48sa": 70,
-   "tutma_orani": 46,
+   "neden": "tutma oranı %43",
+   "olculen": 14,
+   "erken": 0,
+   "medyan_48sa": 67,
+   "tutma_orani": 43,
    "izlenme_yuzde": 54,
    "en_iyi": {
     "baslik": "How Was the Red Sea Locked 471 Years Ago? ⚓ Ozdemir Pasha (1555) #shorts",
@@ -997,7 +997,7 @@
    "karar": "DENE",
    "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 2,
-   "erken": 0,
+   "erken": 1,
    "medyan_48sa": 1286,
    "tutma_orani": 100,
    "izlenme_yuzde": 43,
@@ -1199,13 +1199,16 @@
    "kanal": "Yolu Seç !",
    "seri": "Sevimli Anlar",
    "karar": "DENE",
-   "neden": "0 ölçülmüş video var, karar için en az 3 gerekli",
-   "olculen": 0,
-   "erken": 1,
-   "medyan_48sa": null,
-   "tutma_orani": null,
+   "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
+   "olculen": 1,
+   "erken": 0,
+   "medyan_48sa": 3023,
+   "tutma_orani": 0,
    "izlenme_yuzde": null,
-   "en_iyi": null
+   "en_iyi": {
+    "baslik": "Aşı Olan Yavru Kediden Oscar Ödüllük Trip! 🐱💉 #shorts",
+    "i48": 3023
+   }
   },
   {
    "kanal": "Yolu Seç !",
@@ -1286,12 +1289,12 @@
    "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 1,
    "erken": 0,
-   "medyan_48sa": 10853,
+   "medyan_48sa": 10871,
    "tutma_orani": 100,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "Yaya Geçidinde İnsanlık Dersi: Arkadaki Araçtan İnenler Her Şeyi Değiştirdi! ❤️ #shorts",
-    "i48": 10853
+    "i48": 10871
    }
   },
   {
@@ -1301,7 +1304,7 @@
    "neden": "videoların %60'i tuttu (eşik 284 izlenme / 48 sa)",
    "olculen": 10,
    "erken": 2,
-   "medyan_48sa": 604,
+   "medyan_48sa": 610,
    "tutma_orani": 60,
    "izlenme_yuzde": 55,
    "en_iyi": {
@@ -1328,15 +1331,15 @@
   }
  ],
  "esikler": {
-  "Yolu Seç !": 9884,
-  "Estudio Antiguo": 173,
-  "Nasıl Yapıldı": 261,
-  "Kozmos Lab": 103,
-  "Antik Stüdyo": 637,
-  "Ömür Dediğin": 284,
-  "Ancient Studio": 219,
   "Kozmos Lab TR": 228,
-  "LVL MAX": 3315
+  "Estudio Antiguo": 173,
+  "Ömür Dediğin": 284,
+  "Antik Stüdyo": 637,
+  "Kozmos Lab": 103,
+  "Nasıl Yapıldı": 261,
+  "LVL MAX": 3315,
+  "Yolu Seç !": 9884,
+  "Ancient Studio": 219
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1427,8 +1430,8 @@
     "medyan": 105
    },
    "21:00": {
-    "n": 12,
-    "medyan": 45
+    "n": 13,
+    "medyan": 42
    },
    "23:00": {
     "n": 2,
@@ -1528,7 +1531,7 @@
    },
    "11:00": {
     "n": 4,
-    "medyan": 1090
+    "medyan": 1096
    },
    "19:00": {
     "n": 6,
@@ -1566,7 +1569,7 @@
    },
    "18:00": {
     "n": 4,
-    "medyan": 6165
+    "medyan": 6174
    },
    "19:00": {
     "n": 4,
@@ -1577,8 +1580,8 @@
     "medyan": 255
    },
    "21:00": {
-    "n": 7,
-    "medyan": 1077
+    "n": 8,
+    "medyan": 2050
    }
   },
   "Nasıl Yapıldı": {
@@ -2260,42 +2263,42 @@
    "kanal": "Yolu Seç !",
    "vid": "LfYGz8dnUQY",
    "baslik": "İzinsiz Tadilat Yapıp Yapı Kayıt Belgesi Aldı! Tahliye Durur mu? #shorts",
-   "neden": "'KARA KUTU' serisi durduruldu; bu slotu İnsanlık Dersleri, Yaban Hayatı, Bilim ve Merak, Komik Anlar kullanır"
+   "neden": "'KARA KUTU' serisi durduruldu; bu slotu İnsanlık Dersleri, Yaban Hayatı, Sevimli Anlar, Bilim ve Merak kullanır"
   },
   {
    "tur": "ERTELE",
    "kanal": "Yolu Seç !",
    "vid": "32MIOzO32zg",
    "baslik": "Yeni Kira Sözleşmesi İmzalamak 5 Yılı Sıfırlar mı? (2026 Yargıtay) #shorts",
-   "neden": "'KARA KUTU' serisi durduruldu; bu slotu İnsanlık Dersleri, Yaban Hayatı, Bilim ve Merak, Komik Anlar kullanır"
+   "neden": "'KARA KUTU' serisi durduruldu; bu slotu İnsanlık Dersleri, Yaban Hayatı, Sevimli Anlar, Bilim ve Merak kullanır"
   },
   {
    "tur": "ERTELE",
    "kanal": "Yolu Seç !",
    "vid": "PgrHxTF0wNg",
    "baslik": "İş Kazası Tazminatında Yemek ve Servis Parası Hesaba Katılır mı? (2026) #shorts",
-   "neden": "'KARA KUTU' serisi durduruldu; bu slotu İnsanlık Dersleri, Yaban Hayatı, Bilim ve Merak, Komik Anlar kullanır"
+   "neden": "'KARA KUTU' serisi durduruldu; bu slotu İnsanlık Dersleri, Yaban Hayatı, Sevimli Anlar, Bilim ve Merak kullanır"
   },
   {
    "tur": "ERTELE",
    "kanal": "Yolu Seç !",
    "vid": "Th2trO3onPE",
    "baslik": "Müteahhit Evi Geç Teslim Etti! Anahtarı Şerhsiz Alınca Tazminat Yanar mı? #shorts",
-   "neden": "'KARA KUTU' serisi durduruldu; bu slotu İnsanlık Dersleri, Yaban Hayatı, Bilim ve Merak, Komik Anlar kullanır"
+   "neden": "'KARA KUTU' serisi durduruldu; bu slotu İnsanlık Dersleri, Yaban Hayatı, Sevimli Anlar, Bilim ve Merak kullanır"
   },
   {
    "tur": "ERTELE",
    "kanal": "Yolu Seç !",
    "vid": "jvzo6R95Jq0",
    "baslik": "Ev Sahibi 'Evi Alıcıya Göster' Diye Doğrudan Dava Açabilir mi? (2026) #shorts",
-   "neden": "'KARA KUTU' serisi durduruldu; bu slotu İnsanlık Dersleri, Yaban Hayatı, Bilim ve Merak, Komik Anlar kullanır"
+   "neden": "'KARA KUTU' serisi durduruldu; bu slotu İnsanlık Dersleri, Yaban Hayatı, Sevimli Anlar, Bilim ve Merak kullanır"
   },
   {
    "tur": "ERTELE",
    "kanal": "Yolu Seç !",
    "vid": "b-_fv4ZM7m0",
    "baslik": "Ev Sahibi Yasal Sınırın Üstünde Zam İsteyip 'Çık' Dedi! Kiracı Ödemek Zorunda mı? (2026) #shorts",
-   "neden": "'KARA KUTU' serisi durduruldu; bu slotu İnsanlık Dersleri, Yaban Hayatı, Bilim ve Merak, Komik Anlar kullanır"
+   "neden": "'KARA KUTU' serisi durduruldu; bu slotu İnsanlık Dersleri, Yaban Hayatı, Sevimli Anlar, Bilim ve Merak kullanır"
   },
   {
    "tur": "ERTELE",
@@ -2364,8 +2367,8 @@
   "Estudio Antiguo: en iyi yayın saati şimdilik 18:00 (medyan 368 izlenme, 4 video).",
   "Kozmos Lab TR: en iyi yayın saati şimdilik 21:00 (medyan 950 izlenme, 14 video).",
   "Kozmos Lab: en iyi yayın saati şimdilik 02:00 (medyan 37 izlenme, 11 video).",
-  "Ömür Dediğin: en iyi yayın saati şimdilik 11:00 (medyan 1090 izlenme, 4 video).",
-  "Yolu Seç !: en iyi yayın saati şimdilik 18:00 (medyan 6165 izlenme, 4 video).",
+  "Ömür Dediğin: en iyi yayın saati şimdilik 11:00 (medyan 1096 izlenme, 4 video).",
+  "Yolu Seç !: en iyi yayın saati şimdilik 18:00 (medyan 6174 izlenme, 4 video).",
   "Nasıl Yapıldı: en iyi yayın saati şimdilik 19:00 (medyan 1220 izlenme, 6 video).",
   "LVL MAX: en iyi yayın saati şimdilik 05:00 (medyan 8 izlenme, 2 video).",
   "Ancient Studio: tutan Short'lar ortalama %62 izleniyor, tutmayanlar %55 → izleyen bitiriyor; sorun dağıtımda (konu/başlık ilgisi), kanca değil.",
@@ -2413,7 +2416,7 @@
   {
    "kanal": "Yolu Seç !",
    "baslik": "Yaya Geçidinde İnsanlık Dersi: Arkadaki Araçtan İnenler Her Şeyi Değiştirdi! ❤️ #shorts",
-   "i48": 10853
+   "i48": 10871
   }
  ],
  "en_zayif": [

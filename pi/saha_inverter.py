@@ -193,6 +193,12 @@ def main():
                 isaret.write_text("-1")
         except Exception as e:
             log("Sungrow keşif HATA:", str(e)[:300])
+    # 16.12.2026: n8n kapandı — inverter geçmişi (gece saatlik) ve Sungrow string analizi (günde bir) artık burada
+    try:
+        import inverter_gecmis
+        inverter_gecmis.calistir(simdi)
+    except Exception as e:
+        log("inverter geçmişi HATA:", str(e)[:300])
 
 
 if __name__ == "__main__":

@@ -80,8 +80,8 @@ Flört uygulamasını yapay zekâya kullandırma (etik), operatörü yapay zekâ
 
 ## Kota notu
 Ücretsiz Gemini ses kotası diğer kanallarla (Kara Kutu, Nasıl Yapıldı, Merak Lab) ortak. Günde 2 bölüm için her bölüm 3 ses parçası (her biri 3 sahne) ile okunur = günde 6 istek; sahne sınırları sessizlikten (ffmpeg silencedetect) bulunur.
-- [ ] 67 · Evde · Çamaşır makinesi arızasını yapay zekâyla birkaç dakikada teşhis etti, servis parası ödemedi (B: digitaltrends.com 'claude diagnosed my washing machine problem in minutes', yazarın kendi deneyimi; doğrula)
-- [ ] 68 · Evde · Ev bakımı/tamirinde yapay zekâyla adım adım ilerleyen ev sahibi (B: blog.overt.org/2026/03/30/adventures-in-llm-based-home-maintenance, bireysel blog)
+- [x] KZ_HAYAT_41_CAMASIR · 67 · Evde · Çamaşır makinesi arızasını yapay zekâyla birkaç dakikada teşhis etti, servis parası ödemedi (B: digitaltrends.com 'claude diagnosed my washing machine problem in minutes', yazarın kendi deneyimi; doğrula)
+- [x] KZ_HAYAT_42_SIFON · 68 · Evde · Ev bakımı/tamirinde yapay zekâyla adım adım ilerleyen ev sahibi (B: blog.overt.org/2026/03/30/adventures-in-llm-based-home-maintenance, bireysel blog)
 - [ ] 69 · Evde · Taşan bulaşık makinesini yapay zekâyla birlikte çözdü (B: thebridgeai.substack.com/p/partnering-with-ai-an-overflowing; bireysel olduğunu doğrula)
 - [ ] 70 · Tarlada · Çiftçi kendi sorununu çözen uygulamayı yaptı (B: farmprogress.com 'got a problem this farmer built an app to solve it'; orijinal bireysel paylaşımı bul)
 - [ ] 71 · Tarlada · Türk çiftçiler için yapay zekâ 'tarla mühendisi' (B: aa.com.tr/en/artificial-intelligence/artificial-intelligence-becomes-farmers-engineer/4017164; bireysel çiftçi örneği varsa kullan, şirket demosu ise atla)
@@ -90,3 +90,7 @@ Flört uygulamasını yapay zekâya kullandırma (etik), operatörü yapay zekâ
 - [ ] 74 · Çocuğumuzla · Çocuğuna uygulama indirmek yerine birlikte yapay zekâyla kendi uygulamasını yapan ebeveyn (B: dev.to/meimakes/stop-downloading-apps-for-your-kids-build-them-instead-1bhn; doğrula)
 - [ ] 75 · Atölyede · Yapay zekâyla atölye aparatı (jig) tasarlayıp yaptı (B: every.to/p/designing-with-ai-make-a-jig; yazarın kendi atölyesi mi, doğrula)
 - [ ] 76 · Arabada · Yolda kalınca yapay zekâyla sorunu adım adım buldu (B: techradar.com 'ChatGPT saved me from a roadside nightmare', yazarın kendi deneyimi; doğrula)
+- [ ] 77 · Arabada · Kamyonetinin arızasını yapay zekâyla teşhis edip para biriktiren yazar (B: consumeraffairs.com/news/i-used-chatgpt-to-help-diagnose-my-truck-repair-and-it-saved-me-money-062426.html; yazarın kendi deneyimi mi, doğrula)
+- [ ] 78 · Atölyede · Yapay zekâyla planlayıp kendi küçük evini inşa eden kişi (B: aol.com/articles/built-tiny-home-using-chatgpt-100901518.html; orijinal bireysel paylaşımı bul)
+- [ ] 79 · Tarlada · Uyarı bölümü: yapay zekâ ilaç önerisine körü körüne güvenen çiftçi 25 dönüm ekinini kaybetti; kontrol etmeden uygulama (B: techradar.com 'farmer ends up killing 25 acres…'; orijinal bireysel paylaşımı bul, kişi adı yazılmaz)
+- [ ] 80 · Evde · Yapay zekâ sayesinde ~2.000 $ tasarruf eden Reddit kullanıcısı (B: reddit r/ChatGPT 'ChatGPT saved me $2000' 1lg79f7; konu ve rakamı doğrula)

@@ -17,6 +17,10 @@ saglik() {
   done; return 1
 }
 if saglik; then
+  # portal verisi eşitlemesini kilitleyen eski git kilit dosyası (10 dk'dan eski) temizlenir; çalışan git işine dokunulmaz
+  docker exec aesun-api sh -c 'for d in /veri/epias-ptf/.git; do find "$d" -maxdepth 1 -name "*.lock" -mmin +10 -print -delete; done' 2>/dev/null | sed 's/^/NOT: eski kilit silindi: /'
+  sleep 35
+  echo "NOT: eşitleme $(curl -s --max-time 10 https://api.aksarayenerji.net/v1/saglik | cut -c1-120)"
   echo "NOT: sağlık 200 · komut yetkisiz: $(curl -s -o /dev/null -w '%{http_code}' --max-time 10 -X POST https://api.aksarayenerji.net/v1/komut -H 'Content-Type: application/json' -d '{"action":"wake","targets":"all"}') (401 beklenir)"
   echo "NOT: ders çalışma yetkisiz: $(curl -s -o /dev/null -w '%{http_code}' --max-time 10 https://api.aksarayenerji.net/v1/calisma/veri) (401 beklenir)"
   echo "NOT: dış adres sağlık: $(curl -s -o /dev/null -w '%{http_code}' --max-time 10 https://api.aksarayenerji.net/v1/saglik)"

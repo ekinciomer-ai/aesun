@@ -70,3 +70,7 @@ Yazım: `- [tarih verildi] konu · (varsa not)`
 - [14.12.2026] Instagram/WhatsApp/Facebook küresel kesinti ↔ Carrington olayı 1859, telgraf çöktü · AS_GT_CARRINGTON1859 · önerilen 15.12 13:00 (gündem, otomatik, 2D)
 - [14.12.2026] İstanbul barajları: Darlık %100, 10 yılın aralık rekoru ↔ Mimar Sinan, Mağlova Kemeri 1554–1562 · AS_GT_KIRKCESME · önerilen 15.12 16:30 (gündem, otomatik, eskiz)
 - [14.12.2026] İTÜ: Mars'ta 411 yeni heyelan ↔ Schiaparelli 'canali' 1877, Lowell, Mariner 4 1965 · AS_GT_MARS1877 · önerilen 15.12 19:30 (gündem, otomatik, 2D)
+- [15.12.2026] Tutum, Yatırım ve Türk Malları Haftası ↔ Millî İktisat ve Tasarruf Cemiyeti 1929, tasarruf yemini · AS_GT_YERLIMALI1929 · önerilen 16.12 10:00 (gündem, otomatik, eskiz)
+- [15.12.2026] Akıllı sayaç dönemi (EPDK, 7 milyon abone) ↔ ilk elektrik Tarsus 15.09.1902, Silahtarağa 11.02.1914 · AS_GT_TARSUS1902 · önerilen 16.12 13:00 (gündem, otomatik, 2D)
+- [15.12.2026] Partizan–Anadolu Efes (16 Aralık, EuroLeague) ↔ Efes Pilsen Koraç Kupası 1996, 146-145 · AS_SP_KORAC1996 · önerilen 16.12 16:30 (gündem, otomatik, eskiz)
+- [15.12.2026] Ankara'da Kabotaj ve Montrö sempozyumu ↔ 815 sayılı Kabotaj Kanunu 1926 · AS_GT_KABOTAJ1926 · önerilen 16.12 19:30 (gündem, otomatik, 2D)

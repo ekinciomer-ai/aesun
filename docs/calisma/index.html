@@ -71,6 +71,7 @@ header a{color:#fff;font-weight:600}
 .an .uyari{background:#fde3dc;border-left:6px solid var(--no);border-radius:0 14px 14px 0;padding:12px 14px;margin:10px 0}
 .an table{border-collapse:collapse;width:100%;font-size:15px}.an th,.an td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}.an th{color:var(--mut);font-weight:600;font-size:14px}
 .an .sc{overflow-x:auto}.an .ek{display:grid;gap:10px}.an .ek div{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--card);border-radius:14px;padding:10px 14px}
+.an table.kar tr.secili td,.an table.prg tr.secili td{background:#eef1fb}.an hr.ayr{border:0;border-top:2px solid #e1e5f2;margin:20px 0}.an table.prg td.is{display:flex;flex-wrap:wrap;gap:8px}.an table.prg .btn{font-size:14px;padding:8px 12px}
 .an .ek b{font-family:Lexend;font-weight:500}.an .ek small{color:var(--mut)}.an .koc li{margin:6px 0}
 .an .trend svg{width:100%;height:auto;max-width:640px}
 </style>
@@ -389,21 +390,22 @@ function kart(q,no,top,onCevap,opts){
 // --- Konu çalış ---
 const dersler=[...new Set(Q.map(q=>q.d))];
 $('fDers').innerHTML='<option value="">Tüm dersler</option>'+dersler.map(d=>'<option>'+esc(d)+'</option>').join('');
-function konuDoldur(){const d=$('fDers').value;const ks=[...new Set(Q.filter(q=>!d||q.d===d).map(q=>q.k))];$('fKonu').innerHTML='<option value="">Tüm konular</option>'+ks.map(k=>'<option>'+esc(k)+'</option>').join('')}
+function konuDoldur(){const d=$('fDers').value;const ks=d==='__ben'?ONC.slice():[...new Set(Q.filter(q=>!d||q.d===d).map(q=>q.k))];$('fKonu').innerHTML='<option value="">Tüm konular</option>'+ks.map(k=>'<option>'+esc(k)+'</option>').join('')}
 let CL=[],CI=0;
-function calisBaslat(){const d=$('fDers').value,k=$('fKonu').value;const sv=$('fSev').value;CL=Q.filter(q=>(!d||q.d===d)&&(!k||q.k===k)&&(sv==='ben'?(q.sv>=SEV&&q.sv<=SEV+1):(!sv||q.sv===+sv))).sort((a,b)=>a.sv-b.sv||a.i-b.i);CI=0;$('konuNot').innerHTML=k&&NOT[k]?'<div class="not"><b>Hatırla:</b> '+esc(NOT[k])+'</div>':'';calisGoster()}
+function calisBaslat(){const d=$('fDers').value,k=$('fKonu').value;const sv=$('fSev').value;CL=Q.filter(q=>(d==='__ben'?ONC.includes(q.k):(!d||q.d===d))&&(!k||q.k===k)&&(sv==='ben'?(q.sv>=SEV&&q.sv<=SEV+1):(!sv||q.sv===+sv))).sort((a,b)=>d==='__ben'&&!k?(ONC.indexOf(a.k)-ONC.indexOf(b.k)||a.sv-b.sv):(a.sv-b.sv||a.i-b.i));CI=0;$('konuNot').innerHTML=k&&NOT[k]?'<div class="not"><b>Hatırla:</b> '+esc(NOT[k])+'</div>':'';calisGoster()}
 function calisGoster(){const kutu=$('calisKutu');kutu.innerHTML='';if(!CL.length){kutu.innerHTML='<div class="bos">Bu seçimde soru yok.</div>';return}
   const q=mix(CL[CI]);kutu.appendChild(kart(q,CI+1,CL.length));
   const n=document.createElement('div');n.className='nav2';n.innerHTML='<button type="button" id="cGeri">← Önceki</button><button type="button" class="btn" id="cIleri">'+(CI<CL.length-1?'Sonraki →':'Başa dön')+'</button>';kutu.appendChild(n);
   $('cGeri').onclick=()=>{CI=Math.max(0,CI-1);calisGoster()};$('cIleri').onclick=()=>{CI=CI<CL.length-1?CI+1:0;calisGoster()}}
 $('fDers').addEventListener('change',()=>{konuDoldur();calisBaslat()});$('fKonu').addEventListener('change',calisBaslat);$('fSev').addEventListener('change',calisBaslat);
-let SEV=1;konuDoldur();calisBaslat();
+let SEV=1,ONC=[],OAD='';konuDoldur();calisBaslat();
 
 // --- Mini deneme: 12 karışık soru, sonuçta çözümler ---
 let DN=null;
 function karistir(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function denemeGiris(){$('denemeKutu').innerHTML='<div class="qc"><h2>Mini deneme</h2><p>Bütün derslerden karışık 12 soru, 18 dakika. Cevaplar sonda gösterilir. Emin değilsen <b>boş bırak</b>: 4 yanlış 1 doğruyu götürür.</p><button type="button" class="btn acc" id="dBas">Başla</button></div>';$('dBas').onclick=denemeBas}
-function denemeBas(){DN={l:karistir(Q.filter(q=>q.sv<=Math.min(3,SEV+1))).slice(0,12).sort((a,b)=>a.sv-b.sv).map(mix),c:{},i:0,son:Date.now()+18*60e3};denemeSoru();DN.t=setInterval(()=>{const k=Math.max(0,DN.son-Date.now());const s=$('dSure');if(s)s.textContent=Math.floor(k/60e3)+':'+String(Math.floor(k%60e3/1e3)).padStart(2,'0');if(!k)denemeBitir()},1000)}
+function denemeGiris(){$('denemeKutu').innerHTML='<div class="qc"><h2>Mini deneme</h2><p>'+(ONC.length?'12 soru, 18 dakika. 8 soru '+esc(S.ka?OAD+'’in':'senin')+' eksik konularından, 4 soru diğer derslerden.':'Bütün derslerden karışık 12 soru, 18 dakika.')+' Cevaplar sonda gösterilir. Emin değilsen <b>boş bırak</b>: 4 yanlış 1 doğruyu götürür.</p><button type="button" class="btn acc" id="dBas">Başla</button></div>';$('dBas').onclick=denemeBas}
+function denemeSec(){const uy=Q.filter(q=>q.sv<=Math.min(3,SEV+1));if(!ONC.length)return karistir(uy).slice(0,12);const a=karistir(uy.filter(q=>ONC.includes(q.k))).slice(0,8);return a.concat(karistir(uy.filter(q=>!a.includes(q))).slice(0,12-a.length))}
+function denemeBas(){DN={l:denemeSec().sort((a,b)=>a.sv-b.sv).map(mix),c:{},i:0,son:Date.now()+18*60e3};denemeSoru();DN.t=setInterval(()=>{const k=Math.max(0,DN.son-Date.now());const s=$('dSure');if(s)s.textContent=Math.floor(k/60e3)+':'+String(Math.floor(k%60e3/1e3)).padStart(2,'0');if(!k)denemeBitir()},1000)}
 function denemeSoru(){const kutu=$('denemeKutu');kutu.innerHTML='<p class="say">Kalan süre: <b id="dSure">18:00</b></p>';const q=DN.l[DN.i];
   const el=kart(q,DN.i+1,DN.l.length,(ok,s)=>{DN.c[DN.i]=s},{gizli:true});if(DN.c[DN.i]!=null)el.querySelectorAll('.op button')[DN.c[DN.i]].classList.add('dogru');kutu.appendChild(el);
   const n=document.createElement('div');n.className='nav2';n.innerHTML='<button type="button" id="dGeri">← Önceki</button><button type="button" id="dBos">Boş bırak →</button><button type="button" class="btn" id="dIleri">'+(DN.i<DN.l.length-1?'Sonraki →':'Bitir')+'</button>';kutu.appendChild(n);
@@ -435,7 +437,7 @@ const te=new TextEncoder(),td=new TextDecoder(),ub=s=>Uint8Array.from(atob(s),c=
 const hamA=r=>crypto.subtle.importKey('raw',ub(r),'AES-GCM',false,['decrypt']);
 const coz=async(key,k)=>JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(k.iv)},key,ub(k.ct))));
 let AN=null,ANSEC=null;
-async function veriAl(){for(const u of['https://api.aksarayenerji.net/v1/acik/portal/veri.json','https://raw.githubusercontent.com/ekinciomer-ai/epias-ptf/main/portal/veri.json']){try{const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(r.ok)return await r.json()}catch(e){}}throw new Error('Portal verisine ulaşılamadı')}
+async function veriAl(){let en=null;for(const u of['https://api.aksarayenerji.net/v1/acik/portal/veri.json','https://raw.githubusercontent.com/ekinciomer-ai/epias-ptf/main/portal/veri.json']){try{const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)continue;const V=await r.json();if(!en||((V.calisma2||{}).z||0)>((en.calisma2||{}).z||0))en=V;if(en.calisma2&&u.includes('api.'))continue}catch(e){}}if(!en)throw new Error('Portal verisine ulaşılamadı');return en}
 async function analizYukle(){if(AN)return AN;const V=await veriAl();if(!V.calisma2)return AN={yok:1};let k=(S.anahtarlar||{}).oz_calisma;if(!k&&S.ka&&V.rehber){const Rh=await coz(await hamA(S.ka),V.rehber);k=(Rh.anahtarlar||{}).oz_calisma}if(!k)return AN={yetki:1};AN=await coz(await hamA(k),V.calisma2);return AN}
 const trK=s=>String(s||'').toLocaleLowerCase('tr');
 function ogrSec(A){const ad=trK(S.ad)+' '+trK(S.kul);const ks=Object.keys(A.ogr||{});return ks.find(n=>ad.includes(trK(n)))||null}
@@ -448,17 +450,20 @@ function trend(d){const W=640,H=230,x0=44,y0=190,iw=W-70,ih=150;const ps=d.map(r
  s+='<text x="'+x0+'" y="16" font-size="13" fill="#e4572e" font-weight="700">— Puanın</text><text x="'+(x0+90)+'" y="16" font-size="13" fill="#5a6488">- - Sınıf ortalaması</text>';
  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Deneme puanı grafiği">'+s+'</svg>'}
 const V2=v=>String(v).replace('.',',');
+function kisiyeGore(o,ad){OAD=ad;SEV=o.seviye||1;ONC=[];(o.eksik||[]).forEach(r=>{if(r[3]&&!ONC.includes(r[3])&&Q.some(q=>q.k===r[3]))ONC.push(r[3])});
+ const fd=$('fDers');let op=fd.querySelector('option[value="__ben"]');if(ONC.length){if(!op){op=document.createElement('option');op.value='__ben';fd.insertBefore(op,fd.firstChild)}op.textContent='⭐ '+(S.ka?ad+' · eksik konular':'Benim eksik konularım');fd.value='__ben'}else if(op)op.remove();
+ konuDoldur();calisBaslat();if(!DN||!DN.t)denemeGiris()}
 function konuyaGit(ders,konu){$('fDers').value=ders;konuDoldur();$('fKonu').value=konu;$('fSev').value='ben';calisBaslat();document.querySelector('.tabs button[data-v=calis]').click()}
 window.konuyaGit=konuyaGit;
 async function analizCiz(){const kutu=$('analizKutu');let A;try{A=await analizYukle()}catch(e){kutu.innerHTML='<div class="bos">Analiz alınamadı: '+esc(e.message||e)+'</div>';return}
  if(A.yok||A.yetki){kutu.innerHTML='<div class="bos">'+(A.yok?'Koçun analizi henüz yüklenmedi.':'Analizi görme yetkin yok.')+' Şimdilik "Konu çalış" ve "Mini deneme" ile çalışabilirsin.</div>';return}
  let ad=ANSEC||ogrSec(A);const ks=Object.keys(A.ogr||{});
- if(!ad&&S.ka)ad=ks[0];if(!ad){kutu.innerHTML='<div class="bos">Bu hesap için analiz bulunamadı.</div>';return}
- const o=A.ogr[ad];SEV=o.seviye||1;calisBaslat();
- const sec=S.ka&&ks.length>1?'<div class="filt"><select id="anSec" aria-label="Öğrenci">'+ks.map(n=>'<option'+(n===ad?' selected':'')+'>'+esc(n)+'</option>').join('')+'</select></div>':'';
+ if(!ad&&S.ka)ad=ks[0];if(!ad){kutu.innerHTML='<div class="bos">Bu hesaba ait analiz bulunamadı: hesap adında öğrencinin adı geçmeli. Yöneticiye haber ver. Bu arada "Konu çalış" ile çalışabilirsin.</div>';return}
+ const o=A.ogr[ad];kisiyeGore(o,ad);
+ const sec=S.ka&&ks.length>1?karsilastir(A,ad):'';
  const sonD=o.denemeler[o.denemeler.length-1];
  const mx=Math.max(...o.dersHata.map(r=>r[1]));
- kutu.innerHTML=sec+'<h2>'+esc(ad)+', durumun ('+esc(A.guncel||'')+')</h2>'+
+ kutu.innerHTML=sec+'<h2>'+esc(ad)+(S.ka?'’in durumu (':', durumun (')+esc(A.guncel||'')+')</h2>'+
  (o.uyari||[]).map(u=>'<div class="uyari">'+esc(u)+'</div>').join('')+
  '<div class="ozet"><div><strong>'+esc(o.ozet[0])+'</strong>deneme ortalaman</div><div><strong>'+esc(o.ozet[1])+'</strong>sınıf ortalaması</div><div><strong>'+esc(o.ozet[2])+'</strong>son yüzdelik dilim</div><div><strong>'+['','Temel','Orta','İleri'][SEV]+'</strong>çalışma seviyen</div></div>'+
  '<h3>Deneme puanların</h3><div class="trend">'+trend(o.denemeler)+'</div>'+
@@ -468,8 +473,23 @@ async function analizCiz(){const kutu=$('analizKutu');let A;try{A=await analizYu
  '<h3>Hataların hangi derste?</h3>'+o.dersHata.map(r=>'<div class="bar"><span>'+esc(r[0])+' <small class="say">('+r[2]+' yanlış, '+r[3]+' boş)</small></span><i><s style="width:'+Math.round(r[1]/mx*100)+'%;background:var(--acc)"></s></i><em>'+r[1]+'</em></div>').join('')+
  '<h3>Eksik konuların (önce bunlar)</h3><div class="ek">'+o.eksik.map(r=>'<div><span><b>'+esc(r[0])+' · '+esc(r[1])+'</b><br><small>'+esc(r[2])+'</small></span>'+(r[3]?'<button type="button" class="btn" onclick="konuyaGit(\''+esc(r[0])+'\',\''+esc(r[3]).replace(/&#39;/g,"\\'")+'\')">Çalış →</button>':'')+'</div>').join('')+'</div>'+
  '<h3>Koçunun notu</h3><ul class="koc">'+o.koc.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+
- '<h3>Bu haftaki hedeflerin</h3><ul class="koc">'+o.hedef.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
- const as=$('anSec');if(as)as.onchange=()=>{ANSEC=as.value;analizCiz()}}
+ '<h3>Bu haftaki hedeflerin</h3><ul class="koc">'+o.hedef.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+haftalik(o);
+ kutu.querySelectorAll('[data-ogr]').forEach(b=>b.onclick=()=>{ANSEC=b.dataset.ogr;analizCiz();window.scrollTo(0,0)});
+ kutu.querySelectorAll('[data-git]').forEach(b=>b.onclick=()=>{const g=b.dataset.git;if(g==='deneme'||g==='yanlis'){document.querySelector('.tabs button[data-v='+g+']').click();return}const q=Q.find(x=>x.k===g);if(q)konuyaGit(q.d,g)})}
+// Yönetici: iki öğrenci yan yana
+function karsilastir(A,acik){const ks=Object.keys(A.ogr);
+ return '<h2>Öğrencilerim</h2><div class="sc"><table class="kar"><thead><tr><th>Öğrenci</th><th>Deneme ort.</th><th>Sınıf ort.</th><th>Son dilim</th><th>Son puan</th><th>Seviye</th><th>En çok hata</th><th>İlk çalışılacak</th><th></th></tr></thead><tbody>'+
+ ks.map(n=>{const o=A.ogr[n],s=o.denemeler[o.denemeler.length-1]||[],e=(o.eksik||[])[0]||[];return '<tr'+(n===acik?' class="secili"':'')+'><td><b>'+esc(n)+'</b>'+((o.uyari||[]).length?' <span title="Uyarı var">⚠️</span>':'')+'</td><td>'+esc(o.ozet[0])+'</td><td>'+esc(o.ozet[1])+'</td><td>'+esc(o.ozet[2])+'</td><td>'+(s[2]!=null?String(s[2].toFixed(1)).replace('.',','):'-')+'</td><td>'+['','Temel','Orta','İleri'][o.seviye||1]+'</td><td>'+esc((o.dersHata[0]||[])[0]||'')+'</td><td>'+esc(e[0]?e[0]+' · '+e[1]:'')+'</td><td><button type="button" class="btn'+(n===acik?' acc':'')+'" data-ogr="'+esc(n)+'">'+(n===acik?'Açık':'Aç')+'</button></td></tr>'}).join('')+
+ '</tbody></table></div><p class="say">Aşağıda <b>'+esc(acik)+'</b> görünüyor. Konu çalış ve Mini deneme de şu an '+esc(acik)+'’in eksiklerine göre.</p><hr class="ayr">'}
+// Kişiye özel haftalık program: eksik konular sırayla, seviyeye göre soru sayısı
+function haftalik(o){if(!ONC.length)return '';const ss=k=>{const m=Q.filter(q=>q.k===k&&q.sv>=SEV&&q.sv<=SEV+1).length;return Math.min(n,m||Q.filter(q=>q.k===k).length)};const gun=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'],n=[0,8,10,12][o.seviye||1];
+ const bas=new Date();let ki=0,sat='';
+ for(let g=0;g<7;g++){const t=new Date(bas.getTime()+g*864e5),w=t.getDay(),tarih=t.getDate()+'.'+(t.getMonth()+1);let is=[];
+  if(w===0)is=['<button type="button" class="btn" data-git="yanlis">Yanlışlarımı tekrar et</button> <small class="say">+ dinlen</small>'];
+  else if(w===3||w===6)is=['<button type="button" class="btn acc" data-git="deneme">Mini deneme (18 dk)</button>','<button type="button" class="btn" data-git="'+esc(ONC[ki%ONC.length])+'">'+esc(ONC[ki%ONC.length])+' · '+ss(ONC[ki++%ONC.length])+' soru</button>'];
+  else for(let j=0;j<2;j++){const k=ONC[ki++%ONC.length];is.push('<button type="button" class="btn" data-git="'+esc(k)+'">'+esc(k)+' · '+ss(k)+' soru</button>')}
+  sat+='<tr'+(g===0?' class="secili"':'')+'><td><b>'+gun[w]+'</b><br><small class="say">'+tarih+(g===0?' · bugün':'')+'</small></td><td class="is">'+is.join(' ')+'</td></tr>'}
+ return '<h3>'+(S.ka?esc(OAD)+'’in bu haftaki programı':'Senin bu haftaki programın')+'</h3><p class="say">Her blok ~40 dakika: önce konu notunu oku, sonra soruları çöz, yanlışları işaretle. Sıra eksik konularına göre; '+['','temel','orta','ileri'][o.seviye||1]+' seviyeden başlayıp bir üst seviyeye çıkar.</p><div class="sc"><table class="prg"><tbody>'+sat+'</tbody></table></div>'}
 analizCiz();
 
 // --- sekmeler ---

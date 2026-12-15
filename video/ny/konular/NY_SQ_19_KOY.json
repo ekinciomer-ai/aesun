@@ -1,0 +1,117 @@
+{
+ "kanal": "NY",
+ "seri": "Bilgi Şıklı Soru",
+ "dil": "tr",
+ "kod": "NY_SQ_19_KOY",
+ "baslik_bant": "BU KÖY HANGİ İLDE?",
+ "tip": "quiz",
+ "abartma": 11,
+ "tema": "illustre",
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "KİMSE",
+   "ust": "BU KÖYDE",
+   "alt": "YAŞAMIYOR",
+   "alt_kelime": "kimse"
+  },
+  {
+   "id": "s02",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "ŞİRİNCE HANGİ İLDE?",
+   "siklar": [
+    "Aydın",
+    "Manisa",
+    "İzmir",
+    "Muğla"
+   ],
+   "dogru": 2,
+   "bekle": 3,
+   "il": "İzmir"
+  },
+  {
+   "id": "s03",
+   "sahne": "q_cevap",
+   "il": "İzmir"
+  },
+  {
+   "id": "s04",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "CUMALIKIZIK HANGİ İLDE?",
+   "siklar": [
+    "Bursa",
+    "Bilecik",
+    "Kütahya",
+    "Sakarya"
+   ],
+   "dogru": 0,
+   "bekle": 3,
+   "il": "Bursa"
+  },
+  {
+   "id": "s05",
+   "sahne": "q_cevap",
+   "il": "Bursa"
+  },
+  {
+   "id": "s06",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "KAYAKÖY HANGİ İLDE?",
+   "siklar": [
+    "Antalya",
+    "Muğla",
+    "Denizli",
+    "Aydın"
+   ],
+   "dogru": 1,
+   "bekle": 3,
+   "il": "Muğla"
+  },
+  {
+   "id": "s07",
+   "sahne": "q_cevap",
+   "il": "Muğla"
+  },
+  {
+   "id": "s08",
+   "sahne": "kapanis",
+   "cta": "KAÇ DOĞRU YAPTIN?",
+   "cta_alt": "PUANINI YORUMA YAZ ↓"
+  }
+ ],
+ "kaynaklar": [
+  "NTV (19.10.2023) – 'İzmir'in Selçuk ilçesindeki Şirince', BM Turizm 2023 'En İyi Turizm Köyü' https://www.ntv.com.tr/n-life/gezi/sirince-en-iyi-turizm-koyu-secildi,SwbzxGXzhEuCef7f2spG8Q",
+  "GoTürkiye – Şirince 2023 World's Best Tourism Villages listesinde https://goturkiye.com/branding/press-releases/sirince-the-green-oasis-in-turkiyes-aegean-coasts-is-now-on-the-2023-worlds-best-tourism-villages-list",
+  "DHA (19.08.2024) – 'Yıldırım ilçesindeki Cumalıkızık'ın tarihi 700 yıl öncesine dayanmaktadır', UNESCO 2014 https://www.dha.com.tr/foto-galeri/700-yillik-cumalikizik-her-gun-binlerce-kisiyi-agirliyor-2492038",
+  "Bianet (23.06.2014) – 'Bursa Cumalıkızık ve İzmir Bergama UNESCO Dünya Miras Listesi'ne kabul edildi' https://bianet.org/haber/cumalikizik-ve-bergama-unesco-miras-listesinde-156660",
+  "NTV – 'Muğla'nın Fethiye ilçesinde bulunan hayalet köy', 1923 mübadelesiyle terk edildi https://www.ntv.com.tr/seyahat/galeri-muglanin-hayalet-koyu-kayakoy,TJwvHrHj9k-3QF18a2hJpg",
+  "Ekonomist (22.01.2023) – Kayaköy, 1923 mübadelesiyle terk edildi https://www.ekonomist.com.tr/haberler/turkiye-de-bir-hayalet-koy-100-yil-once-terk-edildi--38081",
+  "Not: Kayaköy'deki ev sayısı (yaklaşık 400 ev / 500 hane) kaynaklarda farklı, kullanılmadı.",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Bu köyde kimse yaşamıyor! Hangi ilde olduğunu bilir misin?",
+  "aciklama": "3 köy, 3 soru: Şirince, Cumalıkızık ve Kayaköy hangi illerde? Birinde bugün kimse yaşamıyor; cevabı sonda.\n\n💬 Kaç doğru yaptın? Puanını yorumlara yaz.",
+  "etiketler": [
+   "köy",
+   "şirince",
+   "cumalıkızık",
+   "kayaköy",
+   "hayalet köy",
+   "türkiye",
+   "coğrafya",
+   "quiz",
+   "bilgi yarışması",
+   "shorts"
+  ],
+  "tiktok_metin": "Bu köyde kimse yaşamıyor 🏚️ Hangi ilde? #türkiye #quiz #coğrafya",
+  "amac": "Bilgi şıklı soru serisi (köy); merak kancası + puan yorumu",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

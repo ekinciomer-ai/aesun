@@ -214,3 +214,9 @@ Her parti: 3 konu kartı + 3 TTS metni + 3 önizleme isteği tek commit. Ömer �
 - Not: İllerin 2025 yıllık toplam ihracat tutarları haberlerde yok (yalnız artış ve Aralık ayı), sıralama artışa göre yapıldı. Amasya Genelgesi günü (21/22 Haziran) farklı geçtiği için gün sayısı verilmedi. Afyon kaymağının AB başvurusu (Aralık 2025) tescil olarak doğrulanamadı, "AB tescilli" denmedi; çökertmenin TasteAtlas sıralaması tek kaynaklı, kullanılmadı.
 - Not: Yeni fotoğraflar: cokertme_kebabi (sec 2), malatya_kayisi (arama "Dried apricot, Malatya 01" — Commons arama sırası her çalışmada değişebiliyor, sec yerine dosya adıyla ara).
 - Not: Süreler 52/47/53 sn (Gemini Charon/Charon/Puck), sesler ilk denemede tam; havuza teslim, plan 22-24.02 13:00 (onay bekliyor).
+
+## Parti 32 — Karışık formatlar (2026-12-15)
+- [~] NY_SQ_19_KOY · Bilgi şıklı soru "Bu köy hangi ilde?": Şirince (İzmir, BM Turizm en iyi turizm köyü 2023), Cumalıkızık (Bursa, 700 yıllık, UNESCO 2014), Kayaköy (Muğla, mübadeleyle boşalan "hayalet köy") — kanca: "Bu köyde kimse yaşamıyor"
+- [~] NY_HF_19_UC · Görsel hafıza "5 saniye, 3 renk": Konya, Mersin, Ardahan (+Çankırı, Denizli) — sarı/mavi/mor soruldu; bilgiler Çatalhöyük (UNESCO 2012), Akkuyu (ilk nükleer santral, kuruluyor), Çıldır Gölü atlı kızak
+- [~] NY_BL_18_ILSAYI · İl sayısı 67'den 81'e: 1957'de 67 il (32 yıl değişmedi), 1989 Kırıkkale/Aksaray/Karaman/Bayburt, 1990 Batman/Şırnak, 1995 Karabük (78.), 1999 Düzce (81., en genç il) — kanca: "En genç ilimiz 27 yaşında"
+- Not: Ardahan/Iğdır (1992/1994), Yalova (1994/1995), Kilis (6/10 Haziran 1995), Osmaniye (1996/1997) kuruluş tarihleri ve Kayaköy ev sayısı (400 ev / 500 hane) kaynaklarda çelişkili, kullanılmadı.

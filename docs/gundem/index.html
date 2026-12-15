@@ -640,7 +640,21 @@
 
 <script>
 (function(){
-  var API_HABER = "https://xbay.app.n8n.cloud/webhook/aegundem/portal?token=aeg-2026-x7k9q";
+  /* 16.12.2026: n8n kapandı. Portal haberleri (analizli, gizli olanlar dahil) merkez API'den yetkiyle okunur
+     (epias-ptf/gundem/yayin/portal.json); erişilemezse yalnız herkese açık haberler (veri/public.json) gösterilir. */
+  var API_PORTAL = "https://api.aksarayenerji.net/v1/dosya/gundem/yayin/portal.json";
+  var API_PUBLIC = "veri/public.json";
+  function haberCek(){
+    var S = window.AE_PORTAL || {};
+    var tohum = S.ka ? ("aesun-api|yonetici|" + S.ka) : (S.parasal && S.parasal.d) ? ("aesun-api|parasal|" + S.parasal.d)
+              : (S.anahtarlar && S.anahtarlar.monitoring) ? ("aesun-api|monitoring|" + S.anahtarlar.monitoring) : null;
+    var acik = function(){ return fetch(API_PUBLIC + "?t=" + Date.now(), {cache:"no-store"}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }); };
+    if(!tohum || !window.crypto || !crypto.subtle) return acik();
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(tohum)).then(function(b){
+      var h = Array.prototype.map.call(new Uint8Array(b), function(x){ return ("0" + x.toString(16)).slice(-2); }).join("");
+      return fetch(API_PORTAL, {headers:{"X-AE-Anahtar": h}, cache:"no-store"}).then(function(r){ return r.ok ? r.json() : acik(); });
+    }).catch(acik);
+  }
   var API_MEV = "lisanssiz_mevzuat.json";
   var el = function(id){ return document.getElementById(id); };
   function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
@@ -1182,7 +1196,7 @@
   /* Her iki kaynağı paralel çekip birleştir */
   Promise.all([
     fetch(API_MEV, {cache:"no-store"}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }),
-    fetch(API_HABER, {cache:"no-store"}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })
+    haberCek()
   ]).then(function(res){
     mevVeri = res[0];
     var habVeri = res[1];

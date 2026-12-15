@@ -216,7 +216,8 @@ Her parti: 3 konu kartı + 3 TTS metni + 3 önizleme isteği tek commit. Ömer �
 - Not: Süreler 52/47/53 sn (Gemini Charon/Charon/Puck), sesler ilk denemede tam; havuza teslim, plan 22-24.02 13:00 (onay bekliyor).
 
 ## Parti 32 — Karışık formatlar (2026-12-15)
-- [~] NY_SQ_19_KOY · Bilgi şıklı soru "Bu köy hangi ilde?": Şirince (İzmir, BM Turizm en iyi turizm köyü 2023), Cumalıkızık (Bursa, 700 yıllık, UNESCO 2014), Kayaköy (Muğla, mübadeleyle boşalan "hayalet köy") — kanca: "Bu köyde kimse yaşamıyor"
-- [~] NY_HF_19_UC · Görsel hafıza "5 saniye, 3 renk": Konya, Mersin, Ardahan (+Çankırı, Denizli) — sarı/mavi/mor soruldu; bilgiler Çatalhöyük (UNESCO 2012), Akkuyu (ilk nükleer santral, kuruluyor), Çıldır Gölü atlı kızak
-- [~] NY_BL_18_ILSAYI · İl sayısı 67'den 81'e: 1957'de 67 il (32 yıl değişmedi), 1989 Kırıkkale/Aksaray/Karaman/Bayburt, 1990 Batman/Şırnak, 1995 Karabük (78.), 1999 Düzce (81., en genç il) — kanca: "En genç ilimiz 27 yaşında"
+- [x] NY_SQ_19_KOY · Bilgi şıklı soru "Bu köy hangi ilde?": Şirince (İzmir, BM Turizm en iyi turizm köyü 2023), Cumalıkızık (Bursa, 700 yıllık, UNESCO 2014), Kayaköy (Muğla, mübadeleyle boşalan "hayalet köy") — kanca: "Bu köyde kimse yaşamıyor"
+- [x] NY_HF_19_UC · Görsel hafıza "5 saniye, 3 renk": Konya, Mersin, Ardahan (+Çankırı, Denizli) — sarı/mavi/mor soruldu; bilgiler Çatalhöyük (UNESCO 2012), Akkuyu (ilk nükleer santral, kuruluyor), Çıldır Gölü atlı kızak
+- [x] NY_BL_18_ILSAYI · İl sayısı 67'den 81'e: 1957'de 67 il (32 yıl değişmedi), 1989 Kırıkkale/Aksaray/Karaman/Bayburt, 1990 Batman/Şırnak, 1995 Karabük (78.), 1999 Düzce (81., en genç il) — kanca: "En genç ilimiz 27 yaşında"
 - Not: Ardahan/Iğdır (1992/1994), Yalova (1994/1995), Kilis (6/10 Haziran 1995), Osmaniye (1996/1997) kuruluş tarihleri ve Kayaköy ev sayısı (400 ev / 500 hane) kaynaklarda çelişkili, kullanılmadı.
+- Not: Süreler 67/64/43 sn (Gemini Puck/Puck/Charon), sesler ilk denemede tam; havuza teslim, plan 25-27.02 13:00 (onay bekliyor). SQ_19 (97 kelime) ve HF_19 hedefin üstünde, BL_18 (112 kelime) biraz altında.

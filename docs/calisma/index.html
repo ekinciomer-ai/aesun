@@ -464,14 +464,15 @@ const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(
 const shaH=async t=>hex(await crypto.subtle.digest('SHA-256',te.encode(t)));
 const b64=u=>{let s='';u.forEach(x=>s+=String.fromCharCode(x));return btoa(s)};
 const KULN=(String(KUL).toLocaleLowerCase('tr').replace(/[çğıöşü]/g,c=>({ç:'c',ğ:'g',ı:'i',ö:'o',ş:'s',ü:'u'}[c])).replace(/[^a-z0-9._-]/g,'_').slice(0,40))||'misafir';
-let TOK=null,CK=(S.anahtarlar||{}).oz_calisma||null,SVR=null,IL={};
+let TOK=null,CK=(S.anahtarlar||{}).oz_calisma||null,SVR=null,IL={},EY={};
 async function belirtec(){if(TOK!=null)return TOK;TOK=S.ka?await shaH('aesun-api|yonetici|'+S.ka):CK?await shaH('aesun-api|oz_calisma|'+CK):'';return TOK}
 async function sunucuAl(){const t=await belirtec();if(!t)return null;try{const r=await fetch(API+'/v1/calisma/veri?'+(S.ka?'':'kul='+encodeURIComponent(KULN)+'&')+'t='+Date.now(),{headers:{'X-AE-Anahtar':t},cache:'no-store'});if(r.ok)return await r.json()}catch(e){}return null}
 async function sifreleK(k,o){const iv=crypto.getRandomValues(new Uint8Array(12));const key=await crypto.subtle.importKey('raw',ub(k),'AES-GCM',false,['encrypt']);return{iv:b64(iv),ct:b64(new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,te.encode(JSON.stringify(o)))))}}
 async function analizYukle(){if(AN)return AN;SVR=await sunucuAl();let a=SVR&&SVR.calisma2,V=null;
  if(!a||(!CK&&S.ka)){try{V=await veriAl()}catch(e){if(!a)throw e}if(!a)a=V&&V.calisma2}
  if(!CK&&S.ka&&V&&V.rehber){const Rh=await coz(await hamA(S.ka),V.rehber);CK=(Rh.anahtarlar||{}).oz_calisma||null}
- IL={};if(CK)for(const [k,v] of Object.entries((SVR&&SVR.ilerleme)||{})){try{IL[k]=await coz(await hamA(CK),v)}catch(e){}}
+ IL={};EY={};if(CK){for(const [k,v] of Object.entries((SVR&&SVR.ilerleme)||{})){try{IL[k]=await coz(await hamA(CK),v)}catch(e){}}
+  for(const [k,v] of Object.entries((SVR&&SVR.eyotek)||{})){try{EY[k]=await coz(await hamA(CK),v)}catch(e){}}}
  if(!S.ka){if(IL[KULN])birlestir(IL[KULN]);else if(D.e.length||D.m.length||D.dn.length)gonderSirala()}
  if(!a)return AN={yok:1};if(!CK)return AN={yetki:1};AN=await coz(await hamA(CK),a);return AN}
 // --- çalışma raporu (yönetici: her öğrenci; öğrenci: kendisi) ---
@@ -494,6 +495,31 @@ function raporHTML(P,ad,yon){const s=istat(P||{});const sh=s.haf.d+s.haf.y?Math.
  (s.dn.length?'<h3>Mini denemeler</h3><div class="sc"><table><thead><tr><th>Tarih</th><th>Net</th><th>Doğru</th><th>Yanlış</th><th>Boş</th><th>Hata yapılan konular</th></tr></thead><tbody>'+s.dn.slice(-10).reverse().map(x=>'<tr><td>'+tarihS(x.t)+' '+saatS(x.t)+'</td><td><b>'+String(x.net).replace('.',',')+'</b></td><td>'+x.d+'</td><td>'+x.y+'</td><td>'+x.b+'</td><td>'+esc((x.k||[]).join(', '))+'</td></tr>').join('')+'</tbody></table></div>':'')+
  (Object.keys(s.kt).length?'<h3>Konu konu sonuçlar</h3>'+Object.entries(s.kt).sort((a,b)=>b[1].n-a[1].n).slice(0,14).map(([k,v])=>{const pc=Math.round(v.d/v.n*100);return '<div class="bar"><span>'+esc(k)+' <small class="say">('+v.n+' soru)</small></span><i><s style="width:'+pc+'%;background:'+(pc<50?'var(--no)':pc<75?'#e0a100':'var(--ok)')+'"></s></i><em>%'+pc+'</em></div>'}).join(''):'')+
  (s.m.length?'<h3>Kendi girdiği çalışmalar</h3><div class="sc"><table><thead><tr><th>Tarih</th><th>Ders</th><th>Konu / kaynak</th><th>Soru</th><th>D</th><th>Y</th><th>Süre</th><th>Not</th></tr></thead><tbody>'+s.m.slice(-15).reverse().map(x=>'<tr><td>'+tarihS(x.t)+'</td><td>'+esc(x.ders)+'</td><td>'+esc(x.konu||'')+'</td><td>'+(+x.soru||0)+'</td><td>'+(x.d===''||x.d==null?'-':x.d)+'</td><td>'+(x.y===''||x.y==null?'-':x.y)+'</td><td>'+(x.sure?x.sure+' dk':'-')+'</td><td>'+esc(x.not||'')+'</td></tr>').join('')+'</tbody></table></div>':'')}
+// --- Okuldan (Eyotek) gelen son durum ---
+const slug=s=>trK(s).replace(/[çğıöşü]/g,c=>({ç:'c',ğ:'g',ı:'i',ö:'o',ş:'s',ü:'u'}[c])).replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,40);
+function eyBul(ad){return EY[slug(ad)]||null}
+function eyHTML(E,ad){if(!E)return '';const dv=E.devamsizlik||{},od=(E.odevler||[]),et=(E.etut||[]),dn=(E.denemeler||[]);
+ const gun=(+dv.toplamGun||0),oz=(+dv.ozursuzGun||0);const odB=od.filter(x=>!/yapıldı|tamam|kontrol edildi/i.test(x.durum||''));const etG=et.filter(x=>/gelmedi/i.test(x.durum||''));
+ const uy=[];if(oz>=8||gun>=25)uy.push('Devamsızlık sınıra yaklaşıyor: özürsüz '+oz+' gün (sınır 10), toplam '+gun+' gün (sınır 30).');if(etG.length)uy.push(etG.length+' etüde gelinmedi.');
+ const son=dn[dn.length-1];
+ return '<h3>Okuldan son durum <small class="say">(Eyotek · '+(E.z?tarihS(E.z)+' '+saatS(E.z):'')+')</small></h3>'+uy.map(u=>'<div class="uyari">'+esc(u)+'</div>').join('')+
+ '<div class="ozet"><div><strong>'+(gun||0)+'</strong>devamsızlık (gün)'+(dv.ozursuzGun!=null?' · özürsüz '+oz:'')+'</div><div><strong>'+odB.length+'</strong>bekleyen / kontrol edilmemiş ödev</div><div><strong>'+etG.length+' / '+et.length+'</strong>gelinmeyen etüt</div><div><strong>'+dn.length+'</strong>deneme kaydı'+(son?' · son '+esc(son.tarih||''):'')+'</div></div>'+
+ (son&&(son.yanlisKonular||[]).length?'<h3>Son denemede ('+esc(son.ad||'')+') yanlış/boş konular</h3><ul class="koc">'+son.yanlisKonular.slice(0,20).map(x=>'<li><b>'+esc(x.ders)+'</b> · '+esc(x.konu)+(x.adet>1?' ('+x.adet+')':'')+'</li>').join('')+'</ul>':'')+
+ (odB.length?'<h3>Ödevler</h3><div class="sc"><table><thead><tr><th>Ders</th><th>Konu</th><th>Tarih</th><th>Durum</th></tr></thead><tbody>'+odB.slice(0,15).map(x=>'<tr><td>'+esc(x.ders||'')+'</td><td>'+esc(x.konu||'')+'</td><td>'+esc(x.tarih||'')+'</td><td>'+esc(x.durum||'')+'</td></tr>').join('')+'</tbody></table></div>':'')}
+// Eyotek sayfasındaki düğmeden gelen veriyi al (yalnız viafen.eyotek.com'dan), şifrele, sunucuya kaydet
+async function eyotekAlici(){if(location.hash!=='#eyotek-al'||!window.opener)return;const kutu=$('analizKutu');
+ const yaz=s=>{kutu.insertAdjacentHTML('afterbegin','<div class="uyari" style="background:#e6f4ea;border-color:var(--ok)">'+s+'</div>')};
+ const KAYNAK='https://viafen.eyotek.com';
+ window.addEventListener('message',async ev=>{if(ev.origin!==KAYNAK||!ev.data||ev.data.tip!=='eyotek-veri')return;const E=ev.data.veri;
+  try{await analizYukle();const t=await belirtec();if(!CK||!t)throw new Error('Ders Çalışma yetkisi yok');
+   const adlar=Object.keys((AN&&AN.ogr)||{});const ad=adlar.find(n=>trK(E.ogrAd||'').includes(trK(n)))||String(E.ogrAd||'').trim().split(/\s+/)[0];if(!ad)throw new Error('öğrenci adı okunamadı');
+   E.z=Date.now();const body=JSON.stringify({...await sifreleK(CK,E),z:E.z});
+   const r=await fetch(API+'/v1/calisma/eyotek?ogr='+encodeURIComponent(slug(ad)),{method:'POST',headers:{'X-AE-Anahtar':t,'Content-Type':'application/json'},body});
+   if(!r.ok)throw new Error('sunucu '+r.status);
+   ev.source.postMessage({tip:'eyotek-tamam',ad,ozet:(E.denemeler||[]).length+' deneme, '+(E.odevler||[]).length+' ödev'},KAYNAK);
+   yaz('✓ '+esc(ad)+' için Eyotek verileri güncellendi.');AN=null;analizCiz()}
+  catch(e){ev.source.postMessage({tip:'eyotek-hata',hata:String(e.message||e)},KAYNAK);yaz('Eyotek verisi kaydedilemedi: '+esc(e.message||e))}});
+ window.opener.postMessage({tip:'portal-hazir'},KAYNAK)}
 function kaydiBul(ad){if(!S.ka)return D;const n=trK(ad);return Object.values(IL).find(P=>trK((P.ad||'')+' '+(P.kul||'')).includes(n))||null}
 // iki cihazdan gelen kayıtları birleştir (hiçbir çözüm kaybolmaz)
 function birlestir(R){if(!R||!R.e)return;const k=new Set(D.e.map(x=>x[0]+'|'+x[1]+'|'+x[3]));R.e.forEach(x=>{if(!k.has(x[0]+'|'+x[1]+'|'+x[3]))D.e.push(x)});
@@ -538,7 +564,7 @@ async function analizCiz(){const kutu=$('analizKutu');let A;try{A=await analizYu
  kutu.innerHTML=sec+'<h2>'+esc(ad)+(S.ka?'’in durumu (':', durumun (')+esc(A.guncel||'')+')</h2>'+
  (o.uyari||[]).map(u=>'<div class="uyari">'+esc(u)+'</div>').join('')+
  '<div class="ozet"><div><strong>'+esc(o.ozet[0])+'</strong>'+(S.ka?'deneme ortalaması':'deneme ortalaman')+'</div><div><strong>'+esc(o.ozet[1])+'</strong>sınıf ortalaması</div><div><strong>'+esc(o.ozet[2])+'</strong>son yüzdelik dilim</div><div><strong>'+['','Temel','Orta','İleri'][SEV]+'</strong>'+(S.ka?'çalışma seviyesi':'çalışma seviyen')+'</div></div>'+
- raporHTML(kaydiBul(ad),ad,!!S.ka)+(S.ka?'<p><button type="button" class="btn" id="anYen">↻ Raporu yenile</button></p>':'')+'<h3>Deneme puanların</h3><div class="trend">'+trend(o.denemeler)+'</div>'+
+ eyHTML(eyBul(ad),ad)+raporHTML(kaydiBul(ad),ad,!!S.ka)+(S.ka?'<p><button type="button" class="btn" id="anYen">↻ Raporu yenile</button></p>':'')+'<h3>Deneme puanların</h3><div class="trend">'+trend(o.denemeler)+'</div>'+
  '<h3>Sınav sınav ne yaptın?</h3><div class="sc"><table><thead><tr><th>Sınav</th><th>Tarih</th><th>Puan</th><th>Sınıf sırası</th><th>Türkçe</th><th>Sosyal</th><th>Mat</th><th>Fen</th><th>Net</th><th>Yanlış</th><th>Boş</th></tr></thead><tbody>'+
  o.denemeler.map(r=>'<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td>'+r[2].toFixed(1).replace('.',',')+(r[2]>=r[3]?' ▲':' ▼')+'</td><td>'+esc(r[4])+'</td><td>'+V2(r[5])+'</td><td>'+V2(r[6])+'</td><td>'+V2(r[7])+'</td><td>'+V2(r[8])+'</td><td><b>'+V2(r[9])+'</b></td><td>'+r[10]+'</td><td>'+r[11]+'</td></tr>').join('')+'</tbody></table></div>'+
  '<h3>Branş sınavları</h3><div class="sc"><table><thead><tr><th>Sınav</th><th>Tarih</th><th>Netin</th><th>Sınıf ort.</th><th>Durum</th></tr></thead><tbody>'+o.brans.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td><b>'+esc(r[2])+'</b></td><td>'+esc(r[3])+'</td><td>'+esc(r[4])+'</td></tr>').join('')+'</tbody></table></div>'+
@@ -563,7 +589,7 @@ function haftalik(o){if(!ONC.length)return '';const ss=k=>{const m=Q.filter(q=>q
   else for(let j=0;j<2;j++){const k=ONC[ki++%ONC.length];is.push('<button type="button" class="btn" data-git="'+esc(k)+'">'+esc(k)+' · '+ss(k)+' soru</button>')}
   sat+='<tr'+(g===0?' class="secili"':'')+'><td><b>'+gun[w]+'</b><br><small class="say">'+tarih+(g===0?' · bugün':'')+'</small></td><td class="is">'+is.join(' ')+'</td></tr>'}
  return '<h3>'+(S.ka?esc(OAD)+'’in bu haftaki programı':'Senin bu haftaki programın')+'</h3><p class="say">Her blok ~40 dakika: önce konu notunu oku, sonra soruları çöz, yanlışları işaretle. Sıra eksik konularına göre; '+['','temel','orta','ileri'][o.seviye||1]+' seviyeden başlayıp bir üst seviyeye çıkar.</p><div class="sc"><table class="prg"><tbody>'+sat+'</tbody></table></div>'}
-analizCiz();
+analizCiz();eyotekAlici();
 
 // --- sekmeler ---
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.v').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));if(b.dataset.v==='yanlis')yanlisGoster();if(b.dataset.v==='durum')durumGoster();if(b.dataset.v==='analiz')analizCiz();window.scrollTo(0,0)}));

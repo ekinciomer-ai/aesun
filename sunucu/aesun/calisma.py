@@ -69,7 +69,43 @@ def calisma_veri(request: Request, kul: str = ""):
             k = _joku(p)
             if k:
                 il[p.stem] = k
-    return JSONResponse({"calisma2": analiz, "ilerleme": il}, headers=BAS)
+    ey = {}
+    for p in sorted((KOK / "eyotek").glob("*.json")):
+        k = _joku(p)
+        if k:
+            ey[p.stem] = k
+    return JSONResponse({"calisma2": analiz, "ilerleme": il, "eyotek": ey}, headers=BAS)
+
+
+@router.post("/v1/calisma/eyotek")
+async def eyotek_yaz(request: Request, ogr: str):
+    """Okul sisteminden (Eyotek) tarayıcıda toplanan veriler; portal sayfası uygulama anahtarıyla şifreler."""
+    _yetki(request)
+    if not KUL.match(ogr or ""):
+        raise HTTPException(400, "geçersiz öğrenci")
+    g = await request.body()
+    if len(g) > 4 * 1024 * 1024:
+        raise HTTPException(413, "çok büyük")
+    try:
+        b = json.loads(g)
+        assert isinstance(b.get("iv"), str) and isinstance(b.get("ct"), str) and len(b["iv"]) < 64
+        yeni = {"iv": b["iv"], "ct": b["ct"], "z": float(b.get("z") or time.time() * 1000)}
+    except Exception:
+        raise HTTPException(400, "geçersiz kayıt")
+    d = KOK / "eyotek"
+    d.mkdir(parents=True, exist_ok=True)
+    hedef = d / (ogr + ".json")
+    eski = _joku(hedef)
+    if eski:
+        gd = KOK / "gecmis" / ("eyotek_" + ogr)
+        gd.mkdir(parents=True, exist_ok=True)
+        (gd / f"{int(time.time() * 1000)}.json").write_text(json.dumps(eski), encoding="utf-8")
+        for p in sorted(gd.glob("*.json"))[:-40]:
+            p.unlink(missing_ok=True)
+    t = hedef.with_suffix(".tmp")
+    t.write_text(json.dumps(yeni), encoding="utf-8")
+    os.replace(t, hedef)
+    return JSONResponse({"tamam": True, "z": yeni["z"]}, headers=BAS)
 
 
 @router.post("/v1/calisma/ilerleme")

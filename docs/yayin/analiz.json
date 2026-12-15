@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-15T21:22+03:00",
+ "olusturma": "2026-12-15T21:33+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -337,12 +337,12 @@
    "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 1,
    "erken": 0,
-   "medyan_48sa": 1698,
+   "medyan_48sa": 1697,
    "tutma_orani": 100,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "Ninelerimiz lohusayı neden 40 gün yalnız bırakmazdı? 🩸 Albastı",
-    "i48": 1698
+    "i48": 1697
    }
   },
   {
@@ -677,7 +677,7 @@
    "izlenme_yuzde": 42,
    "en_iyi": {
     "baslik": "Sivilce nasıl oluşur? Siyah nokta kir değil! #shorts",
-    "i48": 1311
+    "i48": 1309
    },
    "kaydirmadan_izleme_yuzde": 53
   },
@@ -1172,12 +1172,12 @@
    "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 2,
    "erken": 1,
-   "medyan_48sa": 102952,
+   "medyan_48sa": 105180,
    "tutma_orani": 50,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "Balyoz Sallamanın 3 Farklı Yolu: Sondaki Çırağa Gülmekten Duramayacaksın! 😂 #shorts",
-    "i48": 204578
+    "i48": 209032
    }
   },
   {
@@ -1266,7 +1266,7 @@
    "neden": "son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir",
    "olculen": 10,
    "erken": 1,
-   "medyan_48sa": 7924,
+   "medyan_48sa": 7938,
    "tutma_orani": 20,
    "izlenme_yuzde": 82,
    "en_iyi": {
@@ -1314,12 +1314,12 @@
    "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 1,
    "erken": 0,
-   "medyan_48sa": 66757,
+   "medyan_48sa": 66991,
    "tutma_orani": 100,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "Duvarın İçine Yılan Saldılar, Fareler Kovaya Birer Birer Atladı! 🐍 #shorts",
-    "i48": 66757
+    "i48": 66991
    }
   },
   {
@@ -1372,15 +1372,15 @@
   }
  ],
  "esikler": {
-  "Estudio Antiguo": 190,
-  "Yolu Seç !": 25114,
   "Nasıl Yapıldı": 261,
-  "Ömür Dediğin": 285,
-  "Antik Stüdyo": 637,
   "LVL MAX": 3315,
+  "Antik Stüdyo": 637,
+  "Estudio Antiguo": 190,
+  "Yolu Seç !": 25427,
+  "Ömür Dediğin": 285,
+  "Kozmos Lab": 103,
   "Kozmos Lab TR": 244,
-  "Ancient Studio": 219,
-  "Kozmos Lab": 103
+  "Ancient Studio": 219
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1738,18 +1738,18 @@
   {
    "kanal": "Estudio Antiguo",
    "tarih": "2026-12-16",
-   "planli_short": 2,
+   "planli_short": 0,
    "hedef_kota": 3,
-   "eksik": 1,
-   "uyari": "1 Short slotu boş"
+   "eksik": 3,
+   "uyari": "3 Short slotu boş"
   },
   {
    "kanal": "Estudio Antiguo",
    "tarih": "2026-12-17",
-   "planli_short": 2,
+   "planli_short": 0,
    "hedef_kota": 3,
-   "eksik": 1,
-   "uyari": "1 Short slotu boş"
+   "eksik": 3,
+   "uyari": "3 Short slotu boş"
   },
   {
    "kanal": "Kozmos Lab",
@@ -1768,28 +1768,36 @@
    "uyari": "2 Short slotu boş"
   },
   {
-   "kanal": "Yolu Seç !",
-   "tarih": "2026-12-15",
-   "planli_short": 0,
-   "hedef_kota": 4,
-   "eksik": 4,
-   "uyari": "4 Short slotu boş"
-  },
-  {
-   "kanal": "Yolu Seç !",
-   "tarih": "2026-12-16",
-   "planli_short": 0,
-   "hedef_kota": 4,
-   "eksik": 4,
-   "uyari": "4 Short slotu boş"
-  },
-  {
-   "kanal": "Yolu Seç !",
+   "kanal": "Kozmos Lab",
    "tarih": "2026-12-17",
+   "planli_short": 0,
+   "hedef_kota": 2,
+   "eksik": 2,
+   "uyari": "2 Short slotu boş"
+  },
+  {
+   "kanal": "Yolu Seç !",
+   "tarih": "2026-12-15",
+   "planli_short": 2,
+   "hedef_kota": 4,
+   "eksik": 2,
+   "uyari": "2 Short slotu boş"
+  },
+  {
+   "kanal": "Yolu Seç !",
+   "tarih": "2026-12-16",
    "planli_short": 1,
    "hedef_kota": 4,
    "eksik": 3,
    "uyari": "3 Short slotu boş"
+  },
+  {
+   "kanal": "Yolu Seç !",
+   "tarih": "2026-12-17",
+   "planli_short": 0,
+   "hedef_kota": 4,
+   "eksik": 4,
+   "uyari": "4 Short slotu boş"
   },
   {
    "kanal": "LVL MAX",
@@ -1802,6 +1810,14 @@
   {
    "kanal": "LVL MAX",
    "tarih": "2026-12-16",
+   "planli_short": 0,
+   "hedef_kota": 1,
+   "eksik": 1,
+   "uyari": "1 Short slotu boş"
+  },
+  {
+   "kanal": "LVL MAX",
+   "tarih": "2026-12-17",
    "planli_short": 0,
    "hedef_kota": 1,
    "eksik": 1,
@@ -1814,7 +1830,7 @@
    "uzun_vid": "sMHq7klzw2Q",
    "uzun_baslik": "7 famous paintings and the details almost everyone misses",
    "uzun_durum": "Yayında",
-   "uzun_izlenme": 13,
+   "uzun_izlenme": 14,
    "baglanacak_shortlar": [
     {
      "vid": "xl6JbbkKKks",
@@ -1837,13 +1853,13 @@
     {
      "vid": "8N2PHEMklC8",
      "baslik": "Why Did Van Gogh Paint Sunflowers With a Paint That Slowly Turns Brown? 🌻🎨 #shorts",
-     "izlenme": 307,
+     "izlenme": 319,
      "durum": "Yayında"
     },
     {
      "vid": "_k0xyQq34XU",
      "baslik": "Why Is This Man's Face Hidden in One of History's Most Famous Paintings? ⛰️🌫️ #shorts",
-     "izlenme": 202,
+     "izlenme": 227,
      "durum": "Yayında"
     }
    ],
@@ -1950,12 +1966,12 @@
    "uzun_vid": "2Ks6oA8xFyk",
    "uzun_baslik": "Doğduğu Yerde Kaybolan Nehir: Tuna'nın 2.850 km'lik Yolculuğu",
    "uzun_durum": "Yayında",
-   "uzun_izlenme": 421,
+   "uzun_izlenme": 424,
    "baglanacak_shortlar": [
     {
      "vid": "68_OnlgGztU",
      "baslik": "Tuna Nehri Akmam Diyor: Gazi Osman Paşa ve Plevne'nin 5 Ayı",
-     "izlenme": 37,
+     "izlenme": 38,
      "durum": "Yayında"
     }
    ],
@@ -2034,18 +2050,18 @@
    "uzun_vid": "hDR8xjW4HAc",
    "uzun_baslik": "7 ünlü tablonun kimsenin fark etmediği ayrıntısı",
    "uzun_durum": "Yayında",
-   "uzun_izlenme": 17,
+   "uzun_izlenme": 18,
    "baglanacak_shortlar": [
     {
      "vid": "wjPmU9N2eAQ",
      "baslik": "Çığlık'taki adam aslında çığlık atmıyor 😱 #shorts",
-     "izlenme": 3079,
+     "izlenme": 3081,
      "durum": "Yayında"
     },
     {
      "vid": "0Yhof30_bfg",
      "baslik": "Son Akşam Yemeği neden yok oluyor? 🍞 #shorts",
-     "izlenme": 2913,
+     "izlenme": 2914,
      "durum": "Yayında"
     },
     {
@@ -2057,7 +2073,7 @@
     {
      "vid": "TkHPfx33Jqg",
      "baslik": "Mona Lisa'ya kaş çizdik 🖌️ #shorts",
-     "izlenme": 2626,
+     "izlenme": 2627,
      "durum": "Yayında"
     },
     {
@@ -2093,12 +2109,6 @@
      "baslik": "¿Por qué hay una mujer sin cara en este cuadro del Prado? 🤔 #shorts",
      "izlenme": 14,
      "durum": "Yayında"
-    },
-    {
-     "vid": "blPKu_Wq0kI",
-     "baslik": "El Greco escondió a su propio hijo de 8 años señalando un secreto en este cuadro! 🎨👦 #shorts",
-     "izlenme": 0,
-     "durum": "Planlı"
     }
    ],
    "etki": "YouTube Studio → Shorts → 'İlgili Video (Related Video)' alanından bu uzun videoya bağlayın"
@@ -2167,7 +2177,7 @@
     {
      "vid": "MSOsi_wK55Q",
      "baslik": "Bir avuç kum güneş paneline nasıl dönüşür? ☀️ #shorts",
-     "izlenme": 979,
+     "izlenme": 980,
      "durum": "Yayında"
     },
     {
@@ -2185,13 +2195,13 @@
     {
      "vid": "GYfGKO-3BKw",
      "baslik": "Kumanda TV'ye komutu nasıl gönderir? 📺 #shorts",
-     "izlenme": 188,
+     "izlenme": 189,
      "durum": "Yayında"
     },
     {
      "vid": "DNJAoO9EYwo",
      "baslik": "Güneş paneli prizdeki elektriği üretmez #shorts",
-     "izlenme": 91,
+     "izlenme": 143,
      "durum": "Yayında"
     }
    ],
@@ -2207,13 +2217,13 @@
     {
      "vid": "ej1fKZjxuUk",
      "baslik": "Yangından sadece o eski ceviz sandığı kurtaran ninenin sırrı! 📦😢",
-     "izlenme": 444,
+     "izlenme": 609,
      "durum": "Yayında"
     },
     {
      "vid": "0eKZHk3Sq40",
      "baslik": "Okumadan attığı o tek imza iki kardeşi 40 yıl nasıl küstürdü? 📜😢",
-     "izlenme": 428,
+     "izlenme": 429,
      "durum": "Yayında"
     },
     {
@@ -2237,48 +2247,6 @@
   },
   {
    "tur": "ERTELE",
-   "kanal": "Estudio Antiguo",
-   "vid": "M0sDaLu7iFU",
-   "baslik": "¿Por qué El Greco cambió de lugar los edificios reales en su Vista de Toledo? 🌩️🇪🇸 #shorts",
-   "neden": "'Tablo Serisi' serisi durduruldu; bu slotu Gündem + Tarih, İnanç & Kültür Tarihi, Frase del Día kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "Estudio Antiguo",
-   "vid": "blPKu_Wq0kI",
-   "baslik": "El Greco escondió a su propio hijo de 8 años señalando un secreto en este cuadro! 🎨👦 #shorts",
-   "neden": "'Tablo Serisi' serisi durduruldu; bu slotu Gündem + Tarih, İnanç & Kültür Tarihi, Frase del Día kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "Estudio Antiguo",
-   "vid": "nxJgrCULJTY",
-   "baslik": "Por qué los niños callejeros de Murillo en Sevilla conmovieron a toda Europa! 🍇🇪🇸 #shorts",
-   "neden": "'Tablo Serisi' serisi durduruldu; bu slotu Gündem + Tarih, İnanç & Kültür Tarihi, Frase del Día kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "Estudio Antiguo",
-   "vid": "q3vR9qOe6Bc",
-   "baslik": "¿Cómo logró Joaquín Sorolla pintar la luz del Mediterráneo como nadie en la historia? ☀️🌊 #shorts",
-   "neden": "'Tablo Serisi' serisi durduruldu; bu slotu Gündem + Tarih, İnanç & Kültür Tarihi, Frase del Día kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "Kozmos Lab",
-   "vid": "aWNbeZ8yZbc",
-   "baslik": "How Can There Be Water Ice on Mercury Right Next to the Blazing Sun? ❄️☀️ #shorts",
-   "neden": "'Did you know?' serisi durduruldu; bu slotu Space Journeys, Real Footage kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "Kozmos Lab",
-   "vid": "IDdjj5hFWXA",
-   "baslik": "Olympus Mons on Mars Is Nearly 3 Times Taller Than Mount Everest! ⛰️🔴 #shorts",
-   "neden": "'Did you know?' serisi durduruldu; bu slotu Space Journeys, Real Footage kullanır"
-  },
-  {
-   "tur": "ERTELE",
    "kanal": "Yolu Seç !",
    "vid": "PgrHxTF0wNg",
    "baslik": "İş Kazası Tazminatında Yemek ve Servis Parası Hesaba Katılır mı? (2026) #shorts",
@@ -2297,67 +2265,6 @@
    "vid": "jvzo6R95Jq0",
    "baslik": "Ev Sahibi 'Evi Alıcıya Göster' Diye Doğrudan Dava Açabilir mi? (2026) #shorts",
    "neden": "'KARA KUTU' serisi durduruldu; bu slotu Komik Anlar, İlginç Anlar, İnsanlık Dersleri, Yaban Hayatı kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "Yolu Seç !",
-   "vid": "bhqe1c_DiIU",
-   "baslik": "Kiralık Evde Kombi Bozuldu! Tamir Parasını Kiracı mı Öder, Ev Sahibi mi? (2026) #shorts",
-   "neden": "'KARA KUTU' serisi durduruldu; bu slotu Komik Anlar, İlginç Anlar, İnsanlık Dersleri, Yaban Hayatı kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "LVL MAX",
-   "vid": "sP0UMANA_yc",
-   "baslik": "Mozart Turkish March on Solar Flare Keys ☀️ | 3D Piano #shorts",
-   "neden": "'Sheet Bounce 3D' serisi durduruldu; bu slotu Tarihin Patileri kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "LVL MAX",
-   "vid": "MK08v4N-crs",
-   "baslik": "Bach Toccata in D Minor in Deep Sapphire 3D 🔷 | 3D Piano #shorts",
-   "neden": "'Sheet Bounce 3D' serisi durduruldu; bu slotu Tarihin Patileri kullanır"
-  },
-  {
-   "tur": "SAAT_KAYDIR",
-   "kanal": "Kozmos Lab TR",
-   "vid": "boONI-piQ90",
-   "baslik": "Türkiye'nin ne kadarı orman? 🌲 #shorts",
-   "yeni_publishAt": "2026-12-26T19:00:00+03:00",
-   "neden": "13:00 slotu (medyan 68) → 19:00 prime-time slotuna (medyan 903) taşındı"
-  },
-  {
-   "tur": "SAAT_KAYDIR",
-   "kanal": "Kozmos Lab TR",
-   "vid": "UeNVdbvsjCk",
-   "baslik": "Bir yılda kaç hektar orman diktik? 🌱 #shorts",
-   "yeni_publishAt": "2026-12-29T19:00:00+03:00",
-   "neden": "13:00 slotu (medyan 68) → 19:00 prime-time slotuna (medyan 903) taşındı"
-  },
-  {
-   "tur": "SAAT_KAYDIR",
-   "kanal": "Kozmos Lab TR",
-   "vid": "UUxxm2UUBWA",
-   "baslik": "Türkiye'de kaç farklı orman var? 🌲 #shorts",
-   "yeni_publishAt": "2026-12-23T19:00:00+03:00",
-   "neden": "13:00 slotu (medyan 68) → 19:00 prime-time slotuna (medyan 903) taşındı"
-  },
-  {
-   "tur": "SAAT_KAYDIR",
-   "kanal": "Kozmos Lab TR",
-   "vid": "UzeBP9Iyt_k",
-   "baslik": "Türkiye'de en çok hangi ağaç var? 🌲 #shorts",
-   "yeni_publishAt": "2026-12-20T19:00:00+03:00",
-   "neden": "13:00 slotu (medyan 68) → 19:00 prime-time slotuna (medyan 903) taşındı"
-  },
-  {
-   "tur": "SAAT_KAYDIR",
-   "kanal": "Kozmos Lab TR",
-   "vid": "Fy6ikPZ4XNw",
-   "baslik": "Yangından sonra kendini yeniden eken ağaç 🔥🌱 #shorts",
-   "yeni_publishAt": "2026-12-17T19:00:00+03:00",
-   "neden": "13:00 slotu (medyan 68) → 19:00 prime-time slotuna (medyan 903) taşındı"
   }
  ],
  "bulgular": [
@@ -2369,7 +2276,7 @@
   "Kozmos Lab TR: son 6 Short'tan 3 tanesi tuttu (eşik 244 izlenme / 48 sa).",
   "LVL MAX: son 6 Short'tan 0 tanesi tuttu (eşik 3315 izlenme / 48 sa).",
   "Nasıl Yapıldı: son 6 Short'tan 6 tanesi tuttu (eşik 261 izlenme / 48 sa).",
-  "Yolu Seç !: son 6 Short'tan 2 tanesi tuttu (eşik 25114 izlenme / 48 sa).",
+  "Yolu Seç !: son 6 Short'tan 2 tanesi tuttu (eşik 25427 izlenme / 48 sa).",
   "Ömür Dediğin: son 6 Short'tan 6 tanesi tuttu (eşik 285 izlenme / 48 sa).",
   "Ancient Studio · Tarihi Magazin: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Ancient Studio · Tarihin Patileri: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
@@ -2437,14 +2344,14 @@
   "Yolu Seç !: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %37 (hedef ≥%70).",
   "Ömür Dediğin: tutan Short'lar ortalama %56 izleniyor, tutmayanlar %45 → sorun ilk saniyelerde (kanca/kapak); izleyici videoyu bırakıyor.",
   "Ömür Dediğin: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %39 (hedef ≥%70).",
-  "Uzun videolar (21 yayında): medyan 17 izlenme → özel kapak (telefon doğrulaması) ve Shorts 'İlgili Video' köprüsü (14 eşleşme hazır) kritik.",
+  "Uzun videolar (20 yayında): medyan 21 izlenme → özel kapak (telefon doğrulaması) ve Shorts 'İlgili Video' köprüsü (14 eşleşme hazır) kritik.",
   "TAKViM UYARISI · Antik Stüdyo 19:00 Gündem+Tarih slotu şu günlerde boş: 2026-12-15, 2026-12-16, 2026-12-17."
  ],
  "en_iyi": [
   {
    "kanal": "Yolu Seç !",
    "baslik": "Balyoz Sallamanın 3 Farklı Yolu: Sondaki Çırağa Gülmekten Duramayacaksın! 😂 #shorts",
-   "i48": 204578
+   "i48": 209032
   },
   {
    "kanal": "Yolu Seç !",
@@ -2454,7 +2361,7 @@
   {
    "kanal": "Yolu Seç !",
    "baslik": "Duvarın İçine Yılan Saldılar, Fareler Kovaya Birer Birer Atladı! 🐍 #shorts",
-   "i48": 66757
+   "i48": 66991
   },
   {
    "kanal": "LVL MAX",

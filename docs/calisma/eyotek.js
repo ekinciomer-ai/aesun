@@ -12,10 +12,17 @@
   kutu.setAttribute('style', 'position:fixed;z-index:2147483647;right:16px;bottom:16px;width:340px;max-width:calc(100vw - 32px);background:#1b2a6b;color:#fff;font:15px/1.45 system-ui,sans-serif;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.35);padding:16px');
   kutu.innerHTML = '<b style="font-size:17px">📚 Ders Çalışma · Eyotek aktarımı</b><div id="aeDurum" style="margin:10px 0;max-height:220px;overflow:auto"></div>' +
     '<button id="aeGonder" type="button" disabled style="width:100%;padding:12px;border:0;border-radius:12px;background:#e4572e;color:#fff;font:600 16px system-ui;cursor:pointer;opacity:.5">Toplanıyor…</button>' +
+    '<div id="aeCanli" style="margin-top:8px;font-size:13px;opacity:.85">● Oturum açık tutuluyor. Bu sekmeyi kapatma.</div>' +
     '<button id="aeKapat" type="button" style="margin-top:8px;width:100%;padding:8px;border:0;border-radius:10px;background:#ffffff22;color:#fff;cursor:pointer">Kapat</button>';
   document.body.appendChild(kutu);
   var durum = kutu.querySelector('#aeDurum'), btn = kutu.querySelector('#aeGonder');
-  kutu.querySelector('#aeKapat').onclick = function () { kutu.remove(); window.__aeEyotek = null; };
+  // Oturumu açık tut: bu sekme açık kaldıkça okulun kendi sayfası 8 dakikada bir yenilenir, Eyotek oturumu kapanmaz
+  var canli = setInterval(function () {
+    fetch(B + 'parent', { credentials: 'same-origin', cache: 'no-store' }).then(function (r) { return r.text(); })
+      .then(function (t) { var s = kutu.querySelector('#aeCanli'); if (s) s.textContent = /TxtPassword/.test(t) ? '⚠ Eyotek oturumu kapandı; yeniden giriş gerekli.' : '● Oturum açık tutuluyor (son kontrol ' + new Date().toLocaleTimeString('tr', { hour: '2-digit', minute: '2-digit' }) + '). Bu sekmeyi kapatma.'; })
+      .catch(function () { });
+  }, 8 * 60 * 1000);
+  kutu.querySelector('#aeKapat').onclick = function () { clearInterval(canli); kutu.remove(); window.__aeEyotek = null; };
   window.__aeEyotek = { goster: function () { document.body.appendChild(kutu); } };
   function yaz(s) { var p = document.createElement('div'); p.textContent = s; durum.appendChild(p); durum.scrollTop = 1e6; }
 

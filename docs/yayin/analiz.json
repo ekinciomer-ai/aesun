@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-15T05:54+03:00",
+ "olusturma": "2026-12-15T06:04+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -86,7 +86,7 @@
   "Kozmos Lab TR": {
    "gunluk_short_kotasi": 2,
    "seri_dagilimi": {
-    "Ay'ın Halleri": 2
+    "8-Bit Bilim: Vücudumuzda Ne Oluyor?": 2
    },
    "durdurulan": [
     "Biliyor muydun?"
@@ -666,16 +666,16 @@
   {
    "kanal": "Kozmos Lab TR",
    "seri": "8-Bit Bilim: Vücudumuzda Ne Oluyor?",
-   "karar": "DENE",
-   "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
-   "olculen": 2,
-   "erken": 1,
-   "medyan_48sa": 1096,
+   "karar": "ARTIR",
+   "neden": "videoların %100'i tuttu (eşik 243 izlenme / 48 sa)",
+   "olculen": 3,
+   "erken": 0,
+   "medyan_48sa": 1126,
    "tutma_orani": 100,
    "izlenme_yuzde": 42,
    "en_iyi": {
-    "baslik": "Arı sokunca cildin neden şişer? 🐝 #shorts",
-    "i48": 1126
+    "baslik": "Sivilce nasıl oluşur? Siyah nokta kir değil! #shorts",
+    "i48": 1301
    },
    "kaydirmadan_izleme_yuzde": 53
   },
@@ -683,7 +683,7 @@
    "kanal": "Kozmos Lab TR",
    "seri": "Ay'ın Halleri",
    "karar": "ARTIR",
-   "neden": "videoların %67'i tuttu (eşik 228 izlenme / 48 sa)",
+   "neden": "videoların %67'i tuttu (eşik 243 izlenme / 48 sa)",
    "olculen": 3,
    "erken": 0,
    "medyan_48sa": 973,
@@ -715,7 +715,7 @@
    "kanal": "Kozmos Lab TR",
    "seri": "Bu Matematik Hayatında Nerede?",
    "karar": "ARTIR",
-   "neden": "videoların %73'i tuttu (eşik 228 izlenme / 48 sa)",
+   "neden": "videoların %73'i tuttu (eşik 243 izlenme / 48 sa)",
    "olculen": 11,
    "erken": 0,
    "medyan_48sa": 390,
@@ -747,7 +747,7 @@
    "kanal": "Kozmos Lab TR",
    "seri": "Drone Nerede Çalışır?",
    "karar": "ARTIR",
-   "neden": "videoların %67'i tuttu (eşik 228 izlenme / 48 sa)",
+   "neden": "videoların %67'i tuttu (eşik 243 izlenme / 48 sa)",
    "olculen": 3,
    "erken": 0,
    "medyan_48sa": 690,
@@ -795,11 +795,11 @@
    "kanal": "Kozmos Lab TR",
    "seri": "Gezegen Kartları",
    "karar": "ARTIR",
-   "neden": "videoların %80'i tuttu (eşik 228 izlenme / 48 sa)",
+   "neden": "videoların %60'i tuttu (eşik 243 izlenme / 48 sa)",
    "olculen": 5,
    "erken": 0,
    "medyan_48sa": 929,
-   "tutma_orani": 80,
+   "tutma_orani": 60,
    "izlenme_yuzde": 65,
    "en_iyi": {
     "baslik": "Venüs'te bir gün, bir yıldan uzun ☀️ #shorts",
@@ -827,11 +827,11 @@
    "kanal": "Kozmos Lab TR",
    "seri": "Merak Lab",
    "karar": "ARTIR",
-   "neden": "videoların %57'i tuttu (eşik 228 izlenme / 48 sa)",
+   "neden": "videoların %50'i tuttu (eşik 243 izlenme / 48 sa)",
    "olculen": 14,
    "erken": 0,
    "medyan_48sa": 250,
-   "tutma_orani": 57,
+   "tutma_orani": 50,
    "izlenme_yuzde": 65,
    "en_iyi": {
     "baslik": "Güneş'e uçakla gitsek kaç yıl sürer? ✈️☀️ #shorts",
@@ -871,7 +871,7 @@
    "kanal": "Kozmos Lab TR",
    "seri": "Uzay Akışı",
    "karar": "ARTIR",
-   "neden": "videoların %100'i tuttu (eşik 228 izlenme / 48 sa)",
+   "neden": "videoların %100'i tuttu (eşik 243 izlenme / 48 sa)",
    "olculen": 4,
    "erken": 0,
    "medyan_48sa": 867,
@@ -1243,11 +1243,11 @@
    "kanal": "Yolu Seç !",
    "seri": "Yaban Hayatı",
    "karar": "SÜRDÜR",
-   "neden": "tutma oranı %44",
-   "olculen": 9,
-   "erken": 2,
-   "medyan_48sa": 6912,
-   "tutma_orani": 44,
+   "neden": "tutma oranı %40",
+   "olculen": 10,
+   "erken": 1,
+   "medyan_48sa": 7470,
+   "tutma_orani": 40,
    "izlenme_yuzde": 82,
    "en_iyi": {
     "baslik": "Kara Kurt vs Dağ Keçisi: Uçurumda İnanılmaz Final! 🐺🏔️ #shorts",
@@ -1349,15 +1349,15 @@
   }
  ],
  "esikler": {
-  "Ancient Studio": 219,
-  "Kozmos Lab TR": 228,
+  "Nasıl Yapıldı": 261,
   "Yolu Seç !": 10184,
   "Kozmos Lab": 103,
-  "Ömür Dediğin": 285,
-  "Antik Stüdyo": 637,
+  "Ancient Studio": 219,
+  "Kozmos Lab TR": 243,
   "Estudio Antiguo": 173,
+  "Antik Stüdyo": 637,
   "LVL MAX": 3315,
-  "Nasıl Yapıldı": 261
+  "Ömür Dediğin": 285
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1500,8 +1500,8 @@
     "medyan": 69
    },
    "14:00": {
-    "n": 2,
-    "medyan": 570
+    "n": 3,
+    "medyan": 1075
    },
    "17:00": {
     "n": 6,
@@ -1574,8 +1574,8 @@
     "medyan": 104
    },
    "14:00": {
-    "n": 3,
-    "medyan": 103
+    "n": 4,
+    "medyan": 128
    },
    "15:00": {
     "n": 4,
@@ -2217,35 +2217,35 @@
    "kanal": "Kozmos Lab TR",
    "vid": "o8BAbk2izv4",
    "baslik": "Erteleme Hastalığını Kıran En Basit Beyin Hilesi: 2 Dakika Kuralı! ⏱️🚀 #shorts",
-   "neden": "'Biliyor muydun?' serisi durduruldu; bu slotu Ay'ın Halleri kullanır"
+   "neden": "'Biliyor muydun?' serisi durduruldu; bu slotu 8-Bit Bilim: Vücudumuzda Ne Oluyor? kullanır"
   },
   {
    "tur": "ERTELE",
    "kanal": "Kozmos Lab TR",
    "vid": "kMAZZKOBSf8",
    "baslik": "Kahve Sana Enerji Vermiyor — Sadece Beynindeki Yorgunluk Alarmını Kapatıyor! ☕🧠 #shorts",
-   "neden": "'Biliyor muydun?' serisi durduruldu; bu slotu Ay'ın Halleri kullanır"
+   "neden": "'Biliyor muydun?' serisi durduruldu; bu slotu 8-Bit Bilim: Vücudumuzda Ne Oluyor? kullanır"
   },
   {
    "tur": "ERTELE",
    "kanal": "Kozmos Lab TR",
    "vid": "LNLBp1ZGwtI",
    "baslik": "Yarım Bıraktığın İşler Neden Gece Kafanda Dönüp Duruyor? Zeigarnik Etkisi! 🧠⚡ #shorts",
-   "neden": "'Biliyor muydun?' serisi durduruldu; bu slotu Ay'ın Halleri kullanır"
+   "neden": "'Biliyor muydun?' serisi durduruldu; bu slotu 8-Bit Bilim: Vücudumuzda Ne Oluyor? kullanır"
   },
   {
    "tur": "ERTELE",
    "kanal": "Kozmos Lab TR",
    "vid": "boONI-piQ90",
    "baslik": "Türkiye'nin ne kadarı orman? 🌲 #shorts",
-   "neden": "'Biliyor muydun?' serisi durduruldu; bu slotu Ay'ın Halleri kullanır"
+   "neden": "'Biliyor muydun?' serisi durduruldu; bu slotu 8-Bit Bilim: Vücudumuzda Ne Oluyor? kullanır"
   },
   {
    "tur": "ERTELE",
    "kanal": "Kozmos Lab TR",
    "vid": "UeNVdbvsjCk",
    "baslik": "Bir yılda kaç hektar orman diktik? 🌱 #shorts",
-   "neden": "'Biliyor muydun?' serisi durduruldu; bu slotu Ay'ın Halleri kullanır"
+   "neden": "'Biliyor muydun?' serisi durduruldu; bu slotu 8-Bit Bilim: Vücudumuzda Ne Oluyor? kullanır"
   },
   {
    "tur": "ERTELE",
@@ -2343,7 +2343,7 @@
   "Antik Stüdyo: son 6 Short'tan 3 tanesi tuttu (eşik 637 izlenme / 48 sa).",
   "Estudio Antiguo: son 6 Short'tan 2 tanesi tuttu (eşik 173 izlenme / 48 sa).",
   "Kozmos Lab: son 6 Short'tan 1 tanesi tuttu (eşik 103 izlenme / 48 sa).",
-  "Kozmos Lab TR: son 6 Short'tan 2 tanesi tuttu (eşik 228 izlenme / 48 sa).",
+  "Kozmos Lab TR: son 6 Short'tan 3 tanesi tuttu (eşik 243 izlenme / 48 sa).",
   "LVL MAX: son 6 Short'tan 0 tanesi tuttu (eşik 3315 izlenme / 48 sa).",
   "Nasıl Yapıldı: son 6 Short'tan 6 tanesi tuttu (eşik 261 izlenme / 48 sa).",
   "Yolu Seç !: son 6 Short'tan 2 tanesi tuttu (eşik 10184 izlenme / 48 sa).",
@@ -2359,13 +2359,14 @@
   "Kozmos Lab · Did you know?: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %8.",
   "Kozmos Lab · Energy Sources: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Kozmos Lab TR · 8-Bit Bilim: Hayatımızdaki Sistemler: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
-  "Kozmos Lab TR · Ay'ın Halleri: ARTIR — videoların %67'i tuttu (eşik 228 izlenme / 48 sa).",
+  "Kozmos Lab TR · 8-Bit Bilim: Vücudumuzda Ne Oluyor?: ARTIR — videoların %100'i tuttu (eşik 243 izlenme / 48 sa).",
+  "Kozmos Lab TR · Ay'ın Halleri: ARTIR — videoların %67'i tuttu (eşik 243 izlenme / 48 sa).",
   "Kozmos Lab TR · Biliyor muydun?: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
-  "Kozmos Lab TR · Bu Matematik Hayatında Nerede?: ARTIR — videoların %73'i tuttu (eşik 228 izlenme / 48 sa).",
-  "Kozmos Lab TR · Drone Nerede Çalışır?: ARTIR — videoların %67'i tuttu (eşik 228 izlenme / 48 sa).",
-  "Kozmos Lab TR · Gezegen Kartları: ARTIR — videoların %80'i tuttu (eşik 228 izlenme / 48 sa).",
-  "Kozmos Lab TR · Merak Lab: ARTIR — videoların %57'i tuttu (eşik 228 izlenme / 48 sa).",
-  "Kozmos Lab TR · Uzay Akışı: ARTIR — videoların %100'i tuttu (eşik 228 izlenme / 48 sa).",
+  "Kozmos Lab TR · Bu Matematik Hayatında Nerede?: ARTIR — videoların %73'i tuttu (eşik 243 izlenme / 48 sa).",
+  "Kozmos Lab TR · Drone Nerede Çalışır?: ARTIR — videoların %67'i tuttu (eşik 243 izlenme / 48 sa).",
+  "Kozmos Lab TR · Gezegen Kartları: ARTIR — videoların %60'i tuttu (eşik 243 izlenme / 48 sa).",
+  "Kozmos Lab TR · Merak Lab: ARTIR — videoların %50'i tuttu (eşik 243 izlenme / 48 sa).",
+  "Kozmos Lab TR · Uzay Akışı: ARTIR — videoların %100'i tuttu (eşik 243 izlenme / 48 sa).",
   "Kozmos Lab TR · Çalınan Dikkat: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
   "LVL MAX · Gündem + Tarih: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %9.",
   "LVL MAX · Sheet Bounce 3D: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
@@ -2388,7 +2389,7 @@
   "Antik Stüdyo: en iyi yayın saati şimdilik 02:00 (medyan 1060 izlenme, 3 video).",
   "Ancient Studio: en iyi yayın saati şimdilik 23:00 (medyan 213 izlenme, 2 video).",
   "Estudio Antiguo: en iyi yayın saati şimdilik 18:00 (medyan 368 izlenme, 4 video).",
-  "Kozmos Lab TR: en iyi yayın saati şimdilik 21:00 (medyan 950 izlenme, 14 video).",
+  "Kozmos Lab TR: en iyi yayın saati şimdilik 14:00 (medyan 1075 izlenme, 3 video).",
   "Kozmos Lab: en iyi yayın saati şimdilik 02:00 (medyan 37 izlenme, 11 video).",
   "Ömür Dediğin: en iyi yayın saati şimdilik 11:00 (medyan 962 izlenme, 5 video).",
   "Yolu Seç !: en iyi yayın saati şimdilik 18:00 (medyan 8780 izlenme, 4 video).",
@@ -2402,7 +2403,7 @@
   "Estudio Antiguo: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %32 (hedef ≥%70).",
   "Kozmos Lab: tutan Short'lar ortalama %62 izleniyor, tutmayanlar %49 → sorun ilk saniyelerde (kanca/kapak); izleyici videoyu bırakıyor.",
   "Kozmos Lab: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %28 (hedef ≥%70).",
-  "Kozmos Lab TR: tutan Short'lar ortalama %64 izleniyor, tutmayanlar %49 → sorun ilk saniyelerde (kanca/kapak); izleyici videoyu bırakıyor.",
+  "Kozmos Lab TR: tutan Short'lar ortalama %64 izleniyor, tutmayanlar %50 → sorun ilk saniyelerde (kanca/kapak); izleyici videoyu bırakıyor.",
   "Kozmos Lab TR: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %41 (hedef ≥%70).",
   "LVL MAX: tutan Short'lar ortalama %74 izleniyor, tutmayanlar %64 → izleyen bitiriyor; sorun dağıtımda (konu/başlık ilgisi), kanca değil.",
   "LVL MAX: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %41 (hedef ≥%70).",

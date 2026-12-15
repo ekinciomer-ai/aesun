@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-15T06:55+03:00",
+ "olusturma": "2026-12-15T07:05+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -106,10 +106,10 @@
   "Yolu Seç !": {
    "gunluk_short_kotasi": 4,
    "seri_dagilimi": {
+    "İlginç Anlar": 1,
     "İnsanlık Dersleri": 1,
     "Yaban Hayatı": 1,
-    "Sevimli Anlar": 1,
-    "Bilim ve Merak": 1
+    "Sevimli Anlar": 1
    },
    "durdurulan": [
     "Yolu Seç · Hayatta Kalma İkilemi",
@@ -1242,12 +1242,12 @@
   {
    "kanal": "Yolu Seç !",
    "seri": "Yaban Hayatı",
-   "karar": "SÜRDÜR",
-   "neden": "tutma oranı %40",
+   "karar": "DEĞİŞTİR",
+   "neden": "son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir",
    "olculen": 10,
    "erken": 1,
    "medyan_48sa": 7491,
-   "tutma_orani": 40,
+   "tutma_orani": 20,
    "izlenme_yuzde": 82,
    "en_iyi": {
     "baslik": "Kara Kurt vs Dağ Keçisi: Uçurumda İnanılmaz Final! 🐺🏔️ #shorts",
@@ -1291,13 +1291,16 @@
    "kanal": "Yolu Seç !",
    "seri": "İlginç Anlar",
    "karar": "DENE",
-   "neden": "0 ölçülmüş video var, karar için en az 3 gerekli",
-   "olculen": 0,
-   "erken": 1,
-   "medyan_48sa": null,
-   "tutma_orani": null,
+   "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
+   "olculen": 1,
+   "erken": 0,
+   "medyan_48sa": 57785,
+   "tutma_orani": 100,
    "izlenme_yuzde": null,
-   "en_iyi": null
+   "en_iyi": {
+    "baslik": "Duvarın İçine Yılan Saldılar, Fareler Kovaya Birer Birer Atladı! 🐍 #shorts",
+    "i48": 57785
+   }
   },
   {
    "kanal": "Yolu Seç !",
@@ -1349,15 +1352,15 @@
   }
  ],
  "esikler": {
-  "Ancient Studio": 219,
-  "Ömür Dediğin": 285,
-  "Yolu Seç !": 10184,
-  "Antik Stüdyo": 637,
   "Kozmos Lab": 103,
+  "Ömür Dediğin": 285,
+  "Estudio Antiguo": 173,
+  "Antik Stüdyo": 637,
   "Nasıl Yapıldı": 261,
+  "Ancient Studio": 219,
   "LVL MAX": 3315,
   "Kozmos Lab TR": 243,
-  "Estudio Antiguo": 173
+  "Yolu Seç !": 12976
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1578,8 +1581,8 @@
     "medyan": 128
    },
    "15:00": {
-    "n": 4,
-    "medyan": 4478
+    "n": 5,
+    "medyan": 4856
    },
    "17:00": {
     "n": 7,
@@ -2266,21 +2269,21 @@
    "kanal": "Yolu Seç !",
    "vid": "PgrHxTF0wNg",
    "baslik": "İş Kazası Tazminatında Yemek ve Servis Parası Hesaba Katılır mı? (2026) #shorts",
-   "neden": "'KARA KUTU' serisi durduruldu; bu slotu İnsanlık Dersleri, Yaban Hayatı, Sevimli Anlar, Bilim ve Merak kullanır"
+   "neden": "'KARA KUTU' serisi durduruldu; bu slotu İlginç Anlar, İnsanlık Dersleri, Yaban Hayatı, Sevimli Anlar kullanır"
   },
   {
    "tur": "ERTELE",
    "kanal": "Yolu Seç !",
    "vid": "Th2trO3onPE",
    "baslik": "Müteahhit Evi Geç Teslim Etti! Anahtarı Şerhsiz Alınca Tazminat Yanar mı? #shorts",
-   "neden": "'KARA KUTU' serisi durduruldu; bu slotu İnsanlık Dersleri, Yaban Hayatı, Sevimli Anlar, Bilim ve Merak kullanır"
+   "neden": "'KARA KUTU' serisi durduruldu; bu slotu İlginç Anlar, İnsanlık Dersleri, Yaban Hayatı, Sevimli Anlar kullanır"
   },
   {
    "tur": "ERTELE",
    "kanal": "Yolu Seç !",
    "vid": "jvzo6R95Jq0",
    "baslik": "Ev Sahibi 'Evi Alıcıya Göster' Diye Doğrudan Dava Açabilir mi? (2026) #shorts",
-   "neden": "'KARA KUTU' serisi durduruldu; bu slotu İnsanlık Dersleri, Yaban Hayatı, Sevimli Anlar, Bilim ve Merak kullanır"
+   "neden": "'KARA KUTU' serisi durduruldu; bu slotu İlginç Anlar, İnsanlık Dersleri, Yaban Hayatı, Sevimli Anlar kullanır"
   },
   {
    "tur": "ERTELE",
@@ -2346,7 +2349,7 @@
   "Kozmos Lab TR: son 6 Short'tan 3 tanesi tuttu (eşik 243 izlenme / 48 sa).",
   "LVL MAX: son 6 Short'tan 0 tanesi tuttu (eşik 3315 izlenme / 48 sa).",
   "Nasıl Yapıldı: son 6 Short'tan 6 tanesi tuttu (eşik 261 izlenme / 48 sa).",
-  "Yolu Seç !: son 6 Short'tan 2 tanesi tuttu (eşik 10184 izlenme / 48 sa).",
+  "Yolu Seç !: son 6 Short'tan 2 tanesi tuttu (eşik 12976 izlenme / 48 sa).",
   "Ömür Dediğin: son 6 Short'tan 6 tanesi tuttu (eşik 285 izlenme / 48 sa).",
   "Ancient Studio · Tarihi Magazin: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Ancient Studio · Tarihin Patileri: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
@@ -2382,6 +2385,7 @@
   "Yolu Seç ! · Mühürlü Dosya #01 · Bölüm 2 Destek: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Yolu Seç ! · Mühürlü Dosya #01 · Bölüm 3 Destek: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Yolu Seç ! · Mühürlü Dosya · Bilgi Kartları: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
+  "Yolu Seç ! · Yaban Hayatı: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
   "Yolu Seç ! · Yolu Seç · Hayatta Kalma İkilemi: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Yolu Seç ! · Yolu Seç · Isınma Turu: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Ömür Dediğin · Eskiden Nasıl Yapılırdı?: ARTIR — videoların %64'i tuttu (eşik 285 izlenme / 48 sa).",
@@ -2409,7 +2413,7 @@
   "LVL MAX: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %41 (hedef ≥%70).",
   "Nasıl Yapıldı: tutan Short'lar ortalama %52 izleniyor, tutmayanlar %70 → izleyen bitiriyor; sorun dağıtımda (konu/başlık ilgisi), kanca değil.",
   "Nasıl Yapıldı: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %44 (hedef ≥%70).",
-  "Yolu Seç !: tutan Short'lar ortalama %83 izleniyor, tutmayanlar %66 → sorun ilk saniyelerde (kanca/kapak); izleyici videoyu bırakıyor.",
+  "Yolu Seç !: tutan Short'lar ortalama %76 izleniyor, tutmayanlar %67 → izleyen bitiriyor; sorun dağıtımda (konu/başlık ilgisi), kanca değil.",
   "Yolu Seç !: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %37 (hedef ≥%70).",
   "Ömür Dediğin: tutan Short'lar ortalama %56 izleniyor, tutmayanlar %45 → sorun ilk saniyelerde (kanca/kapak); izleyici videoyu bırakıyor.",
   "Ömür Dediğin: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %39 (hedef ≥%70).",
@@ -2421,6 +2425,11 @@
    "kanal": "Yolu Seç !",
    "baslik": "Kara Kurt vs Dağ Keçisi: Uçurumda İnanılmaz Final! 🐺🏔️ #shorts",
    "i48": 105377
+  },
+  {
+   "kanal": "Yolu Seç !",
+   "baslik": "Duvarın İçine Yılan Saldılar, Fareler Kovaya Birer Birer Atladı! 🐍 #shorts",
+   "i48": 57785
   },
   {
    "kanal": "LVL MAX",
@@ -2436,11 +2445,6 @@
    "kanal": "Yolu Seç !",
    "baslik": "Yaya Geçidinde İnsanlık Dersi: Arkadaki Araçtan İnenler Her Şeyi Değiştirdi! ❤️ #shorts",
    "i48": 15905
-  },
-  {
-   "kanal": "Yolu Seç !",
-   "baslik": "Yolda Adeta Uçan İmpalalar! Arkadan Geleni Görünce Şaşıracaksın 🐆 #shorts",
-   "i48": 11441
   }
  ],
  "en_zayif": [

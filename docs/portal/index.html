@@ -543,6 +543,7 @@ function acOzel(sek) {
     const u = x.url();
     return '<a style="' + ortakStil + '" onmouseover="this.style.borderColor=\'' + x.renk + '\'" onmouseout="this.style.borderColor=\'#E2E5EA\'" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer" onclick="setTimeout(()=>$(\'dlg\').close(),50)">' + ic + '</a>';
   }).join('');
+  const kartlarCk = S && S.ka ? '<button type="button" style="display:flex;align-items:center;gap:11px;padding:12px 13px;border-radius:12px;border:1px dashed #1B2A6B;background:#fff;color:#2B2F35;font:inherit;width:100%;cursor:pointer;text-align:left" onclick="ckYukleDlg()"><span style="width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:19px;background:#1B2A6B18">📤</span><span><b style="display:block;font-size:14px">Ders Çalışma · Analiz yükle</b><span style="font-size:11.5px;color:#5B6470">Öğrenci analiz dosyasını şifreli kaydet</span></span></button>' : '';
 
   d.innerHTML = '<div style="padding:24px 26px;position:relative;background:#F8F9FA">'
     + '<button class="kapat" onclick="$(\'dlg\').close()" aria-label="Kapat">×</button>'
@@ -550,7 +551,7 @@ function acOzel(sek) {
     + '<div>' + MARKA + '<div style="font-size:18px;font-weight:700;margin-top:4px">Özel Alan · Yönetim & Komut Merkezi</div></div>'
     + (ozVar('asistan') ? '<a class="btn kc" href="' + esc(yerelUrl('https://portal.aksarayenerji.net/asistan/')) + '" target="_blank" rel="noopener noreferrer">🎬 Tam Ekran YouTube & Asistan Paneli ↗</a>' : '')
     + '</div>'
-    + '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:9px;margin-bottom:16px">' + kartlar + '</div>'
+    + '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:9px;margin-bottom:16px">' + kartlar + kartlarCk + '</div>'
     + (!ozVar('asistan') ? '</div>' : '<div style="background:#fff;border:1px solid #E2E5EA;border-radius:14px;padding:14px">'
     + '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">'
     + '<b style="font-size:14px">🤖 Doğrudan Sunucu Asistanı (Antigravity — Serbest Komut & Sohbet)</b>'
@@ -569,6 +570,31 @@ function acOzel(sek) {
     + '</div></div>');
   if (!d.open) d.showModal();
   asYukleOzel();
+}
+// ---- Ders Çalışma analizi (Özel Alan · yalnız yönetici yükler): oz_calisma anahtarıyla şifreli V.calisma2 ----
+function ckYukleDlg() {
+  if (!S || !S.ka) return;
+  const d = dlg();
+  d.innerHTML = '<div style="padding:24px 26px;position:relative;max-width:560px"><button class="kapat" onclick="$(\'dlg\').close()" aria-label="Kapat">×</button>'
+    + '<b style="font-size:17px">Ders Çalışma · Analiz yükle</b><p class="ince">Claude\'un hazırladığı analiz dosyasını (.json) seç. Dosya portal verisine <b>Ders Çalışma anahtarıyla şifreli</b> kaydedilir; yalnız bu uygulamaya yetkili kullanıcılar görür.</p>'
+    + '<input type="file" id="ckDosya" accept=".json,application/json" style="margin:10px 0">'
+    + '<div id="ckMsj" class="ince"></div><button type="button" class="btn tam" id="ckBtn" onclick="ckKaydet()">Şifrele ve kaydet</button></div>';
+  if (!d.open) d.showModal();
+}
+async function ckKaydet() {
+  const m = $('ckMsj'), b = $('ckBtn'), f = $('ckDosya').files[0];
+  if (!f) { m.textContent = 'Önce dosyayı seç.'; return; }
+  b.disabled = true; m.textContent = 'Kaydediliyor…';
+  try {
+    const veri = JSON.parse(await f.text());
+    if (!veri || !veri.ogr) throw new Error('Dosya biçimi tanınmadı (ogr alanı yok).');
+    await rehber();
+    if (!R.anahtarlar.oz_calisma) { R.anahtarlar.oz_calisma = b64(rnd(32)); V.rehber = await sifrele(await hamAnahtar(S.ka), R); }
+    V.calisma2 = { ...(await sifrele(await hamAnahtar(R.anahtarlar.oz_calisma), veri)), z: Date.now() };
+    await veriKaydet('ders çalışma analizi');
+    m.textContent = 'Kaydedildi: ' + Object.keys(veri.ogr).join(', ') + '. Öğrencilere Yönetim → kullanıcı → Özel Alan → Ders Çalışma yetkisini vermeyi unutma.';
+  } catch (e) { m.textContent = 'Kaydedilemedi: ' + (e.message || e); }
+  b.disabled = false;
 }
 // ---- Teklifler (Özel Alan): kendi anahtarıyla (oz_teklif) şifreli saklanır (V.teklif2); eski kayıt V.teklif yönetici anahtarıyla ----
 // Yönetici portal verisini bütün olarak yazar; yetkili kullanıcı yalnız teklif alanını merkez sunucuya yazar (/v1/portal/teklif).

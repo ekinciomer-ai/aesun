@@ -35,7 +35,8 @@ header a{color:#fff;font-weight:600}
 <a href="../portal/">← Portal</a>
 </div></header>
 <nav class="tabs" aria-label="Bölümler">
-<button data-v="calis" aria-pressed="true">Konu çalış</button>
+<button data-v="analiz" aria-pressed="true">Analizim</button>
+<button data-v="calis" aria-pressed="false">Konu çalış</button>
 <button data-v="deneme" aria-pressed="false">Mini deneme</button>
 <button data-v="yanlis" aria-pressed="false">Yanlışlarım</button>
 <button data-v="durum" aria-pressed="false">İlerlemem</button>
@@ -57,13 +58,26 @@ header a{color:#fff;font-weight:600}
 .ac{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--card);display:none}
 .ac.on{display:block}.ac h3{font-size:16px;margin:0 0 4px}
 .nav2{display:flex;gap:10px;justify-content:space-between;margin-top:16px;flex-wrap:wrap}
+.fig{margin:4px 0 12px;display:flex;justify-content:center}.fig svg{width:100%;max-width:460px;height:auto;background:#fbfcff;border:1px solid var(--line);border-radius:14px}
+.sv1{background:#e3f4ea!important;color:#1f6b3a}.sv2{background:#fff1d6!important;color:#8a5a00}.sv3{background:#fde3dc!important;color:#a3361b}
 .not{border-left:5px solid var(--acc);background:var(--card);border-radius:0 12px 12px 0;padding:10px 14px;margin:0 0 14px;font-size:15.5px}
 .bos{padding:30px;text-align:center;color:var(--mut);background:var(--card);border-radius:16px}
 .say{font-family:Lexend;font-size:15px;color:var(--mut)}
 </style>
 <main class="w">
-<section class="v on" id="v-calis">
-<div class="filt"><select id="fDers" aria-label="Ders"></select><select id="fKonu" aria-label="Konu"></select></div>
+<style>
+.an h2{margin-top:6px}.an .ozet{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:8px 0 18px}
+.an .ozet div{background:var(--card);border-radius:14px;padding:12px 14px}.an .ozet strong{display:block;font-family:Lexend;font-size:26px}
+.an .uyari{background:#fde3dc;border-left:6px solid var(--no);border-radius:0 14px 14px 0;padding:12px 14px;margin:10px 0}
+.an table{border-collapse:collapse;width:100%;font-size:15px}.an th,.an td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}.an th{color:var(--mut);font-weight:600;font-size:14px}
+.an .sc{overflow-x:auto}.an .ek{display:grid;gap:10px}.an .ek div{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--card);border-radius:14px;padding:10px 14px}
+.an .ek b{font-family:Lexend;font-weight:500}.an .ek small{color:var(--mut)}.an .koc li{margin:6px 0}
+.an .trend svg{width:100%;height:auto;max-width:640px}
+</style>
+<section class="v on an" id="v-analiz"><div id="analizKutu"><div class="bos">Analiz yükleniyor…</div></div></section>
+
+<section class="v" id="v-calis">
+<div class="filt"><select id="fDers" aria-label="Ders"></select><select id="fKonu" aria-label="Konu"></select><select id="fSev" aria-label="Seviye"><option value="ben">Benim seviyem + bir üst</option><option value="1">Kolay</option><option value="2">Orta</option><option value="3">Zor</option><option value="">Tüm seviyeler</option></select></div>
 <div id="konuNot"></div>
 <div id="calisKutu"></div>
 </section>
@@ -116,7 +130,15 @@ const NOT={
 'Türkistan\'dan Türkiye\'ye':'1040 Dandanakan · 1048 Pasinler · 1071 Malazgirt · 1075 Türkiye Selçuklu · 1096 I. Haçlı · 1176 Miryokefalon · 1243 Kösedağ · İkta, Divan-ı Saltanat, Nizamiye medreseleri.',
 'Yer\'in iç yapısı ve levhalar':'Kabuk → manto (konveksiyon akımları) → sıvı dış çekirdek → katı iç çekirdek · Litosfer = kabuk + üst mantonun katı kısmı · Uzaklaşan / yaklaşan / yanal levha sınırları.',
 'Şiir, halk edebiyatı, tamlama':'Redif: aynı görevdeki ek/sözcük; kafiye redif çıkarılınca kalan ses benzerliği · Mani 7\'li hece, aaxa · Koşma 11\'li · Belirtili: kapının kolu; belirtisiz: kapı kolu; takısız: taş köprü.',
-'Paragraf':'Önce soru kökünü oku · Ana düşünce çoğu kez ilk ya da son cümlede · Olumsuz köke (değinilmemiştir) dikkat.'
+'Paragraf':'Önce soru kökünü oku · Ana düşünce çoğu kez ilk ya da son cümlede · Olumsuz köke (değinilmemiştir) dikkat.',
+'Sayılar ve bölünebilme':'Asal çarpan: 72 = 2³·3² · Pozitif bölen sayısı = üslerin birer fazlasının çarpımı: (3+1)(2+1) = 12 · EBOB: ortak asal çarpanların küçük üslüleri · 3 ve 9 ile bölünebilme: rakamlar toplamı.',
+'İstatistiksel araştırma':'Araştırma sorusu açık, ölçülebilir olmalı · Kategorik veri (renk, tercih) / sayısal veri (boy, süre) · Gönüllü ve temsil etmeyen örneklemden genelleme yapılmaz.',
+'İş, güç, enerji':'İş W = F·x · Kuvvet-yol grafiğinin altındaki alan = iş · Güç P = W/t · Ek = ½mv² · Net iş = kinetik enerji değişimi.',
+'Kimyasal hesaplama ve redoks':'Sınırlayıcı bileşen önce tükenen maddedir, ürün miktarını o belirler · Redoks: elektron alışverişi (metal + asit, yanma, paslanma) · Kimyasal değişimde yeni madde oluşur.',
+'Dış kuvvetler (rüzgâr, karst)':'Karstik şekiller (polye, dolin, uvala, traverten, mağara) yer altı suyunun eritmesiyle oluşur · Rüzgâr şekilleri (barkan, şahit tepe) kurak, bitki örtüsü seyrek, ince malzemeli alanlarda · Kırgıbayır akarsu, sirk buzul.',
+'Felsefe: varlık ve bilgi':'Ontoloji: varlık felsefesi · Epistemoloji: bilgi felsefesi · Etik: ahlak felsefesi · Estetik: sanat ve güzellik felsefesi.',
+'Türkiye Selçuklu yönetimi':'"Ülke hanedanın ortak malıdır" anlayışı → taht kavgaları · Keykubad, Keyhüsrev gibi Farsça unvanlar → İran kültür etkisi · Sultan, Melik, Atabey, Divan-ı Saltanat.',
+'Anlatım teknikleri':'Göstermeci anlatım: duyguyu adıyla söylemek yerine davranış, jest ve ayrıntıyla sezdirmek · Anlatıcı yorumunu azaltmak okurun çıkarım yapmasını sağlar.'
 };
 const Q=[
 // Matematik · açıortay-kenarortay
@@ -183,13 +205,166 @@ const Q=[
 {d:'Türkçe',k:'Şiir, halk edebiyatı, tamlama',q:'Aşağıdakilerden hangisi belirtisiz ad tamlamasıdır?',o:['Okulun bahçesi','Taş köprü','Çay bardağı','Evin bahçe kapısı','Annemin sesi'],a:2,c:'Belirtisiz ad tamlamasında tamlayan ek almaz, tamlanan iyelik eki alır: çay bardağ-ı. "Taş köprü" takısız, "evin bahçe kapısı" zincirleme tamlamadır.'},
 {d:'Türkçe',k:'Şiir, halk edebiyatı, tamlama',q:'Âşık edebiyatında şairin kendi adını ya da mahlasını şiirin genellikle neresinde söylediği görülür?',o:['İlk dizede','Başlıkta','İlk dörtlükte','Son dörtlükte','Kavuştakta'],a:3,c:'Âşıklar mahlaslarını (tapşırma) genellikle son dörtlükte kullanır.'},
 {d:'Türkçe',k:'Paragraf',q:'"Kitap okumak yalnızca bilgi edinmenin yolu değildir. Okuyan insan başkalarının hayatına girer, farklı bakış açılarını tanır. Bu da onu daha anlayışlı yapar. Kısacası okumak, insanın kendini ve çevresini anlamasına yardım eden bir yolculuktur."\nBu paragrafın ana düşüncesi nedir?',o:['Kitaplar pahalıdır','Okumak yalnızca bilgi kazandırır','Okumak, insanın kendini ve başkalarını anlamasına katkı sağlar','İnsanlar az kitap okumaktadır','Roman, en faydalı türdür'],a:2,c:'"Kısacası" ile başlayan son cümle ana düşünceyi verir: okumak insanın kendini ve çevresini anlamasına yardım eder.'},
-{d:'Türkçe',k:'Paragraf',q:'"Kitap okumak yalnızca bilgi edinmenin yolu değildir. Okuyan insan başkalarının hayatına girer, farklı bakış açılarını tanır. Bu da onu daha anlayışlı yapar. Kısacası okumak, insanın kendini ve çevresini anlamasına yardım eden bir yolculuktur."\nBu paragrafta aşağıdakilerden hangisine değinilmemiştir?',o:['Okumanın bilgi kazandırdığına','Okuyanın farklı bakış açılarını tanıdığına','Okumanın anlayışı artırdığına','Okumanın kendini tanımaya katkısına','Hangi kitapların okunması gerektiğine'],a:4,c:'Olumsuz soru kökü: metinde kitap türü ya da kitap önerisi yoktur.'}
+{d:'Türkçe',k:'Paragraf',q:'"Kitap okumak yalnızca bilgi edinmenin yolu değildir. Okuyan insan başkalarının hayatına girer, farklı bakış açılarını tanır. Bu da onu daha anlayışlı yapar. Kısacası okumak, insanın kendini ve çevresini anlamasına yardım eden bir yolculuktur."\nBu paragrafta aşağıdakilerden hangisine değinilmemiştir?',o:['Okumanın bilgi kazandırdığına','Okuyanın farklı bakış açılarını tanıdığına','Okumanın anlayışı artırdığına','Okumanın kendini tanımaya katkısına','Hangi kitapların okunması gerektiğine'],a:4,c:'Olumsuz soru kökü: metinde kitap türü ya da kitap önerisi yoktur.'},
+// 15 Aralık 4K denemesinde hata çıkan konular
+{d:'Matematik',k:'Sayılar ve bölünebilme',q:'360 mavi ve 504 beyaz boncuk, her pakette aynı sayıda boncuk olacak ve hiç boncuk artmayacak şekilde tek renkli paketlere ayrılacak. Bir pakette en çok kaç boncuk olabilir?',o:['36','48','60','72','84'],a:3,c:'360 = 2³·3²·5 ve 504 = 2³·3²·7. EBOB = 2³·3² = 72.'},
+{d:'Matematik',k:'Sayılar ve bölünebilme',q:'72 sayısının kaç tane pozitif tam sayı böleni vardır?',o:['8','10','12','14','16'],a:2,c:'72 = 2³·3². Pozitif bölen sayısı = (3+1)·(2+1) = 12.'},
+{d:'Matematik',k:'Sayılar ve bölünebilme',q:'48 sayısının asal olmayan pozitif bölenlerinin sayısı kaçtır?',o:['6','7','9','8','10'],a:3,c:'48 = 2⁴·3 → bölen sayısı (4+1)(1+1) = 10. Asal bölenler 2 ve 3 → 10 − 2 = 8.'},
+{d:'Matematik',k:'Sayılar ve bölünebilme',q:'Dört basamaklı 5A37 sayısı 9 ile kalansız bölünebildiğine göre A rakamı kaçtır?',o:['1','3','5','6','9'],a:1,c:'9 ile bölünebilme: rakamlar toplamı 9\'un katı olmalı. 5 + A + 3 + 7 = 15 + A → A = 3 (toplam 18).'},
+{d:'Matematik',k:'İstatistiksel araştırma',q:'"Okulumuzdaki öğrenciler en çok hangi sporu seviyor?" sorusuyla toplanan veriler hangi türdendir?',o:['Sayısal sürekli','Sayısal kesikli','Kategorik','Oran','Zaman serisi'],a:2,c:'Spor dalı (futbol, voleybol…) bir sayı değil, bir kategoridir: kategorik veri.'},
+{d:'Matematik',k:'İstatistiksel araştırma',q:'Bir belediyenin sitesindeki ankete yalnızca gönüllü 200 kişi katılmış, %80\'i spor alanlarının aydınlatmasını yeterli bulmuştur. Bu sonuçla ilgili hangisi doğrudur?',o:['İlçe halkının %80\'i aydınlatmayı yeterli buluyor','Ankete katılmayanların hepsi yetersiz buluyor','Örneklem gönüllü ve internet kullanıcılarıyla sınırlı olduğundan sonuç tüm ilçeye genellenemez','200 kişi yeterince büyük olduğu için genelleme yapılabilir','Ankete katılanların %20\'si aydınlatmayı yeterli buluyor'],a:2,c:'Gönüllü katılımla oluşan örneklem ilçe halkını temsil etmez; sonuç yalnız katılanlar için geçerlidir.'},
+{d:'Fizik',k:'İş, güç, enerji',q:'Sürtünmesiz yatay düzlemde bir cisme uygulanan yatay kuvvet 0–4 m arasında 10 N sabit, 4–6 m arasında düzgün şekilde 10 N\'den 0\'a azalıyor. 0–6 m arasında yapılan iş kaç joule\'dür?',o:['40','45','50','60','30'],a:2,c:'Kuvvet-yol grafiğinin altındaki alan işi verir: 10·4 = 40 J (dikdörtgen) + ½·2·10 = 10 J (üçgen) → 50 J.'},
+{d:'Fizik',k:'İş, güç, enerji',q:'Bir vinç 600 J\'lük işi 20 s\'de yapıyor. Vincin gücü kaç watt\'tır?',o:['12','30','60','120','300'],a:1,c:'Güç = iş / zaman = 600 / 20 = 30 W.'},
+{d:'Fizik',k:'İş, güç, enerji',q:'Durgun hâldeki 2 kg kütleli bir cisim üzerinde yapılan net iş 36 J\'dür. Cismin son hızı kaç m/s olur?',o:['3','4','6','9','18'],a:2,c:'Net iş = kinetik enerji değişimi: 36 = ½·2·v² → v² = 36 → v = 6 m/s.'},
+{d:'Kimya',k:'Kimyasal hesaplama ve redoks',q:'N₂ + 3H₂ → 2NH₃ tepkimesi için 2 mol N₂ ve 3 mol H₂ alınıyor. Tepkime tam verimle gerçekleşirse kaç mol NH₃ oluşur?',o:['1','2','3','4','6'],a:1,c:'3 mol H₂ için 1 mol N₂ gerekir; H₂ önce tükenir (sınırlayıcı). 3 mol H₂ → 2 mol NH₃. 1 mol N₂ artar.'},
+{d:'Kimya',k:'Kimyasal hesaplama ve redoks',q:'Aşağıdaki olaylardan hangisinde elektron alışverişi (redoks) gerçekleşir?',o:['Sofra tuzunun suda çözünmesi','Çinko metalinin hidroklorik asit çözeltisine atılması','Buzun erimesi','Asit ile bazın nötralleşmesi','İki çözelti karışınca çökelek oluşması'],a:1,c:'Zn + 2HCl → ZnCl₂ + H₂ tepkimesinde çinko elektron verir, H⁺ elektron alır: redoks. Nötralleşme ve çökelme elektron alışverişi içermez.'},
+{d:'Kimya',k:'Kimyasal hesaplama ve redoks',q:'Aşağıdakilerden hangisi kimyasal bir değişimdir?',o:['Şekerin çayda çözünmesi','Camın kırılması','Demirin paslanması','Suyun buharlaşması','Gökkuşağı oluşumu'],a:2,c:'Paslanmada demir oksijenle tepkimeye girer ve yeni bir madde (demir oksit) oluşur. Diğerleri fiziksel değişimdir.'},
+{d:'Coğrafya',k:'Dış kuvvetler (rüzgâr, karst)',q:'Kalkerli arazide oluşan geniş, tabanı düz çukur alanlar olan polyeler hangi dış kuvvetin etkisiyle oluşur?',o:['Akarsu','Rüzgâr','Buzul','Dalga','Yer altı suyu'],a:4,c:'Polye, dolin, uvala ve traverten karstik şekillerdir; kireç taşının yer altı suyuyla erimesi sonucu oluşur.'},
+{d:'Coğrafya',k:'Dış kuvvetler (rüzgâr, karst)',q:'Rüzgâr aşındırması ve biriktirmesi en çok hangi özellikteki alanlarda etkilidir?',o:['Yağışın bol, ormanın gür olduğu alanlarda','Yağışın az, bitki örtüsünün seyrek, ince gevşek malzemenin bol olduğu alanlarda','Yüksek ve buzullarla kaplı dağlarda','Kalkerli ve nemli alanlarda','Akarsuların denize döküldüğü deltalarda'],a:1,c:'Kuraklık, seyrek bitki örtüsü ve gevşek ince malzeme rüzgârın taşıma ve biriktirmesini kolaylaştırır (barkan, şahit tepe).'},
+{d:'Felsefe',k:'Felsefe: varlık ve bilgi',q:'"Var olanı, var olması bakımından inceler; varlığın ilk nedenlerini ve özünü araştırır." Bu açıklama hangi felsefe alanına aittir?',o:['Epistemoloji','Etik','Ontoloji','Estetik','Bilim felsefesi'],a:2,c:'Varlığı varlık olarak inceleyen alan ontolojidir (varlık felsefesi). Epistemoloji bilgiyi, etik ahlakı inceler.'},
+{d:'Tarih',k:'Türkiye Selçuklu yönetimi',q:'Türkiye Selçuklu hükümdarlarının Keykubad, Keyhüsrev gibi Farsça unvanlar kullanması en çok neyi gösterir?',o:['Merkezî otoritenin zayıfladığını','İran kültürünün etkisini','Gayrimüslimlerin çoğunlukta olduğunu','Bizans\'a bağlı olduklarını','Moğol egemenliğini'],a:1,c:'Fars kökenli unvanlar, Türkiye Selçuklularında İran kültür ve geleneğinin etkili olduğunu gösterir.'},
+{d:'Tarih',k:'Türkiye Selçuklu yönetimi',q:'Türk-İslam devletlerinde "ülke hükümdar ailesinin ortak malıdır" anlayışının en önemli sonucu hangisidir?',o:['Taht kavgalarının yaşanması ve devletin bölünebilmesi','Ordunun tamamen paralı askerden oluşması','Vergilerin kaldırılması','Halkın hükümdarı seçmesi','Halifeliğin Türklere geçmesi'],a:0,c:'Belirli bir veraset kuralı olmayınca hanedanın her erkek üyesi tahtta hak iddia edebildi; taht kavgaları devleti zayıflattı ve böldü.'},
+{d:'Türkçe',k:'Anlatım teknikleri',q:'Bir yazar "Ali o gün çok üzgündü." cümlesini, duyguyu adıyla söylemeden davranışla sezdirecek şekilde değiştirmek istiyor. Hangisi bu isteğe en uygundur?',o:['Ali o gün gerçekten çok ama çok üzgündü.','Ali\'nin içi kederle doluydu.','Ali tabağındaki yemeği çatalıyla bir o yana bir bu yana itti, tek lokma almadı.','Ali\'nin üzüntüsü yüzünden okunuyordu.','Herkes Ali\'nin üzgün olduğunu biliyordu.'],a:2,c:'Doğru seçenekte "üzgün" sözcüğü yok; duygu, iştahsız davranışla okura sezdiriliyor (göstermeci anlatım). Diğerlerinde duygu adıyla söyleniyor.'},
+{d:'Türkçe',k:'Anlatım teknikleri',q:'Öykü yazımında "anlatıcının yorumlarını azaltıp olayları ve davranışları göstermek" okura ne kazandırır?',o:['Metni kısaltır','Okurun karakter hakkında kendi çıkarımını yapmasını sağlar','Yazım yanlışlarını önler','Olay örgüsünü ortadan kaldırır','Metni bilimsel hâle getirir'],a:1,c:'Göstermeci anlatımda okur, davranışlardan duyguyu kendisi çıkarır; metin daha canlı ve etkileyici olur.'},
+{d:'Matematik',k:'Dik üçgende trigonometri',q:'Şekildeki A açısı dik olan ABC üçgeninde [AH] yüksekliktir. |BH| = 4 cm ve |HC| = 9 cm olduğuna göre |AH| kaç cm\'dir?',o:['5','6','6,5','7','8'],a:1,c:'Öklid bağıntısı: |AH|² = |BH|·|HC| = 4·9 = 36 → |AH| = 6 cm.'},
+{d:'Matematik',k:'Dik üçgende trigonometri',q:'Aynı şekilde (|BH| = 4, |HC| = 9) |AB| kaç cm\'dir?',o:['6','2√13','3√13','8','√65'],a:1,c:'Öklid: |AB|² = |BH|·|BC| = 4·13 = 52 → |AB| = √52 = 2√13 cm.'},
+{d:'Matematik',k:'Açıortay ve kenarortay',q:'Dik kenarları 6 cm ve 8 cm olan dik üçgenin iç teğet çemberinin merkezi I\'dır. Dik açılı A köşesi ile I arasındaki uzaklık kaç cm\'dir?',o:['2','2√2','3','4','√5'],a:1,c:'Hipotenüs 10. Dik üçgende iç teğet yarıçapı r = (6 + 8 − 10)/2 = 2. I, A\'nın açıortayı üzerindedir ve iki dik kenara r uzaklıktadır: |AI| = r√2 = 2√2 cm.'},
+{d:'Biyoloji',k:'Sindirim sistemi',q:'Şekildeki tabloya göre S canlı türü için hangisi söylenebilir?',o:['Geviş getiren bir otçuldur','Selülozu hiç sindiremez, yalnız et yer','Geviş getirmeyen, selülozu bağırsaktaki mikroorganizmalarla sindiren bir otçul olabilir','Midesi dört bölmeli olmalıdır','Bağırsağı kısa olmalıdır'],a:2,c:'S\'nin midesi tek bölmeli ama selüloz sindiren mikroorganizması var. At ve tavşan gibi geviş getirmeyen otçullarda bu mikroorganizmalar kör bağırsakta yaşar.'},
+{d:'Biyoloji',k:'Sindirim sistemi',q:'İnsan selülozu sindiremez. Buna rağmen sebze ve tahıllardaki lifli besinler neden önemlidir?',o:['Enerjinin çoğunu sağladıkları için','Bağırsak hareketlerini kolaylaştırıp kabızlığı önledikleri için','Proteine dönüştükleri için','Kana doğrudan geçtikleri için','Mideyi asitten korudukları için'],a:1,c:'Lif (selüloz) sindirilmez ama bağırsak hareketlerini uyarır ve dışkının ilerlemesini kolaylaştırır.'},
+{d:'Biyoloji',k:'Sindirim sistemi',q:'Geviş getiren hayvanlarda selülozun sindirilmesini sağlayan nedir?',o:['Tükürük amilazı','Mide asidi','Safra','Midedeki mikroorganizmalar (bakteri ve tek hücreliler)','Pankreas lipazı'],a:3,c:'Hayvanın kendi enzimleri selülozu sindiremez; işkembe gibi bölmelerde yaşayan mikroorganizmalar selülozu parçalar.'}
 ];
 
 // --- durum (kullanıcıya özel, bu cihazda) ---
 let D={c:{},y:[]};try{D=Object.assign(D,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const kaydet=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
-Q.forEach((q,i)=>q.i=i);
+Q.forEach((q,i)=>q.i=i);window.__Q=Q;
+// ---- Soru şekilleri (SVG). Şekiller ölçekli değildir. ----
+const INK='#18224f',ACC='#e4572e',FIL='#eef2fd',BLU='#2f6fd6',GRN='#1f8a4c';
+let MK=0;const sv=(i,w=360,h=240)=>{const id='okm'+(++MK);i=i.split('url(#ok)').join('url(#'+id+')').split('id="ok"').join('id="'+id+'"');return '<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Soru şekli" font-family="Source Sans 3, system-ui, sans-serif">'+i+'</svg>'};
+const T=(x,y,s,o)=>{o=o||{};return '<text x="'+x+'" y="'+y+'" text-anchor="'+(o.a||'middle')+'" dominant-baseline="middle" font-size="'+(o.fs||16)+'" fill="'+(o.c||(String(s).indexOf('?')>-1?ACC:INK))+'"'+(o.b||String(s).indexOf('?')>-1?' font-weight="700"':'')+'>'+s+'</text>'};
+const Ln=(a,b,o)=>{o=o||{};return '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+(o.c||INK)+'" stroke-width="'+(o.w||2.5)+'" stroke-linecap="round"'+(o.d?' stroke-dasharray="6 5"':'')+(o.m?' marker-end="url(#ok)"':'')+'/>'};
+const OK='<defs><marker id="ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="'+INK+'"/></marker></defs>';
+const U=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return [dx/l,dy/l]};
+const R1=v=>Math.round(v*10)/10;
+function geo(P,o){
+  o=o||{};const ks=Object.keys(P);const c=o.cen||[ks.reduce((s,k)=>s+P[k][0],0)/ks.length,ks.reduce((s,k)=>s+P[k][1],0)/ks.length];let s=OK;
+  (o.poly||[]).forEach(p=>s+='<polygon points="'+p.split('').map(n=>P[n].join(',')).join(' ')+'" fill="'+(o.fill||FIL)+'" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/>');
+  (o.ex0||'')&&(s+=o.ex0);
+  (o.seg||[]).forEach(g=>{const a=P[g[0]],b=P[g[1]];s+=Ln(a,b,{d:g[3]==='d',c:g[3]==='r'?ACC:null});if(g[2]!=null&&g[2]!==''){const m=[(a[0]+b[0])/2,(a[1]+b[1])/2];const u=U(a,b);let n=[-u[1],u[0]];if((m[0]-c[0])*n[0]+(m[1]-c[1])*n[1]<0)n=[-n[0],-n[1]];const off=g[4]||15;s+=T(R1(m[0]+n[0]*off),R1(m[1]+n[1]*off),g[2])}});
+  (o.tick||[]).forEach(g=>{const a=P[g[0]],b=P[g[1]],m=[(a[0]+b[0])/2,(a[1]+b[1])/2],u=U(a,b),n=[-u[1],u[0]];for(let i=0;i<(g[2]||1);i++){const k=(i-((g[2]||1)-1)/2)*5;const p=[m[0]+u[0]*k,m[1]+u[1]*k];s+=Ln([p[0]-n[0]*7,p[1]-n[1]*7],[p[0]+n[0]*7,p[1]+n[1]*7],{w:2})}});
+  (o.right||[]).forEach(g=>{const v=P[g[0]],a=U(v,P[g[1]]),b=U(v,P[g[2]]),k=14;s+='<path d="M'+(v[0]+a[0]*k)+' '+(v[1]+a[1]*k)+'L'+(v[0]+a[0]*k+b[0]*k)+' '+(v[1]+a[1]*k+b[1]*k)+'L'+(v[0]+b[0]*k)+' '+(v[1]+b[1]*k)+'" fill="none" stroke="'+INK+'" stroke-width="2"/>'});
+  (o.ang||[]).forEach(g=>{const v=P[g[0]],a=U(v,P[g[1]]),b=U(v,P[g[2]]),r=g[4]||26;const p1=[v[0]+a[0]*r,v[1]+a[1]*r],p2=[v[0]+b[0]*r,v[1]+b[1]*r];const cr=a[0]*b[1]-a[1]*b[0];
+    for(let i=0;i<(g[5]||1);i++){const rr=r+i*5;s+='<path d="M'+R1(v[0]+a[0]*rr)+' '+R1(v[1]+a[1]*rr)+'A'+rr+' '+rr+' 0 0 '+(cr>0?1:0)+' '+R1(v[0]+b[0]*rr)+' '+R1(v[1]+b[1]*rr)+'" fill="none" stroke="'+(g[6]||ACC)+'" stroke-width="2"/>'}
+    if(g[3]){const bi=U([0,0],[a[0]+b[0],a[1]+b[1]]);s+=T(R1(v[0]+bi[0]*(r+17)),R1(v[1]+bi[1]*(r+17)),g[3],{fs:14})}});
+  (o.ex||'')&&(s+=o.ex);
+  (o.pt||ks).forEach(k=>{const p=P[k];let u=U(c,p);if(o.po&&o.po[k])u=o.po[k];s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="'+INK+'"/>'+T(R1(p[0]+u[0]*15),R1(p[1]+u[1]*15),k,{b:1})});
+  return sv(s,o.w,o.h);
+}
+function gr(o){
+  const x0=52,y0=o.ymin<0?140:200,W=270,H=o.ymin<0?120:165,ymin=o.ymin||0;
+  const X=x=>R1(x0+x/o.xm*W),Y=y=>R1(y0-y/(o.ym)*H);let s=OK;
+  if(o.fill)o.fill.forEach(f=>s+='<polygon points="'+f.map(p=>X(p[0])+','+Y(p[1])).join(' ')+'" fill="'+(f.c||'#ffe0d4')+'" stroke="none"/>');
+  s+=Ln([x0,y0],[x0+W+18,y0],{w:2,m:1})+Ln([x0,ymin<0?y0+ (-ymin/o.ym)*H+10:y0+4],[x0,y0-H-18],{w:2,m:1});
+  s+=T(x0+W+20,y0+18,o.xl,{a:'end',fs:14})+T(x0+6,y0-H-18,o.yl,{a:'start',fs:14});
+  (o.xs||[]).forEach(v=>s+=Ln([X(v),y0-4],[X(v),y0+4],{w:1.5})+T(X(v),y0+15,v,{fs:13}));
+  (o.ys||[]).forEach(v=>s+=Ln([x0-4,Y(v)],[x0+4,Y(v)],{w:1.5})+T(x0-9,Y(v),v,{a:'end',fs:13}));
+  (o.guide||[]).forEach(p=>s+=Ln([X(p[0]),Y(p[1])],[X(p[0]),y0],{w:1.3,d:1,c:'#8a93b8'})+Ln([X(p[0]),Y(p[1])],[x0,Y(p[1])],{w:1.3,d:1,c:'#8a93b8'}));
+  (o.line||[]).forEach(L=>s+='<polyline points="'+L.map(p=>X(p[0])+','+Y(p[1])).join(' ')+'" fill="none" stroke="'+(L.c||ACC)+'" stroke-width="3" stroke-linejoin="round"/>');
+  (o.lab||[]).forEach(l=>s+=T(X(l[0]),Y(l[1]),l[2],{fs:l[3]||15}));
+  s+=T(x0-10,y0+15,'0',{fs:13});return sv(s);
+}
+function zaman(ev,hl){
+  const x0=52,x1=308,y=120,mn=ev[0][0],mx=ev[ev.length-1][0];const X=v=>R1(x0+(v-mn)/(mx-mn)*(x1-x0));let s=Ln([x0-8,y],[x1+8,y],{w:3});
+  ev.forEach((e,i)=>{const up=i%2===0;const on=e[0]===hl;s+='<circle cx="'+X(e[0])+'" cy="'+y+'" r="'+(on?8:6)+'" fill="'+(on?ACC:INK)+'"/>'+Ln([X(e[0]),y],[X(e[0]),up?y-38:y+38],{w:1.5})+T(X(e[0]),up?y-52:y+52,e[1],{b:1,fs:15,c:on?ACC:INK})+T(X(e[0]),up?y-72:y+72,e[2],{fs:12})});
+  return sv(s);
+}
+const KAT=(lab,lit)=>{let s='';const r=[[170,'#c9a27a'],[140,'#e0b24f'],[95,'#f08a3c'],[48,'#e4572e']];r.forEach((q,i)=>s+='<path d="M'+(180-q[0])+' 225A'+q[0]+' '+q[0]+' 0 0 1 '+(180+q[0])+' 225Z" fill="'+q[1]+'" stroke="#fff" stroke-width="1.5"/>');
+  s+='<path d="M'+(180-170)+' 225A170 170 0 0 1 '+(180+170)+' 225" fill="none" stroke="#7a5a3a" stroke-width="6"/>';
+  const L=lab||['Yer kabuğu','Manto','Dış çekirdek','İç çekirdek'];[[72,'#4a3a2a'],[108,'#4a3a2a'],[155,'#fff'],[208,'#fff']].forEach((p,i)=>s+=T(180,p[0],L[i],{fs:14,b:1,c:p[1]}));
+  if(lit)s+=lit;return sv(s);};
+const ARABA=(x,y,c)=>'<rect x="'+x+'" y="'+(y-26)+'" width="70" height="22" rx="6" fill="'+(c||BLU)+'"/><rect x="'+(x+14)+'" y="'+(y-40)+'" width="38" height="16" rx="5" fill="'+(c||BLU)+'"/><circle cx="'+(x+16)+'" cy="'+(y-3)+'" r="8" fill="'+INK+'"/><circle cx="'+(x+54)+'" cy="'+(y-3)+'" r="8" fill="'+INK+'"/>';
+const BEHER=(x,y,sv1,c,lab)=>'<path d="M'+x+' '+y+'v80a8 8 0 0 0 8 8h64a8 8 0 0 0 8-8v-80" fill="none" stroke="'+INK+'" stroke-width="2.5"/><rect x="'+(x+3)+'" y="'+(y+sv1)+'" width="74" height="'+(85-sv1)+'" rx="5" fill="'+(c||'#cfe3ff')+'"/>'+(lab?T(x+40,y+102,lab,{fs:13.5}):'');
+const KABAR=(n)=>{let s='';for(let i=0;i<n;i++){const a=i*2.4,r=6+i%3*2;s+='<circle cx="'+R1(40+((i*37)%70))+'" cy="'+R1(20+((i*53)%60))+'" r="'+r+'" fill="#fff" stroke="#c9a46a" stroke-width="1.5"/>'}return s};
+const MOL=(x,y,a,b,n)=>{let s='';for(let i=0;i<n;i++){const cx=x+(i%3)*30,cy=y+Math.floor(i/3)*30;s+='<circle cx="'+cx+'" cy="'+cy+'" r="9" fill="'+a+'" stroke="'+INK+'" stroke-width="1"/><circle cx="'+(cx+13)+'" cy="'+cy+'" r="9" fill="'+b+'" stroke="'+INK+'" stroke-width="1"/>'}return s};
+const AGAC=(k,ch)=>{ // çarpan ağacı: k = [[sayı, asal], ...]
+  let s='',y=30,x=110;s+=T(x,y,k[0][0],{b:1,fs:18});
+  for(let i=0;i<k.length;i++){const [n,p]=k[i];const yy=y+40;s+=Ln([x-6,y+10],[x-34,yy-10],{w:1.8})+Ln([x+6,y+10],[x+34,yy-10],{w:1.8});s+='<circle cx="'+(x-40)+'" cy="'+yy+'" r="14" fill="#ffe0d4"/>'+T(x-40,yy,p,{b:1});const nx=x+40;s+=T(nx,yy,i===k.length-1?(k[i][2]||'?'):k[i+1][0],{b:1,fs:17,c:(i===k.length-1&&!k[i][2])?ACC:INK});x=nx;y=yy;}
+  return sv(s,360,Math.max(240,y+30));
+};
+const G={
+0:geo({A:[150,32],B:[30,205],C:[330,205],D:[150,205]},{poly:['ABC'],seg:[['A','B','6'],['A','C','9'],['A','D','','r'],['B','D','?',null,16],['D','C','',null]],ang:[['A','B','D','',28,1],['A','D','C','',34,1]],ex:T(240,228,'|BC| = 10',{fs:14})}),
+1:geo({A:[150,32],B:[30,205],C:[330,205],D:[150,205]},{poly:['ABC'],seg:[['A','B','6'],['A','C','9'],['A','D','?','r',16],['B','D','4'],['D','C','6']],ang:[['A','B','D','',28,1],['A','D','C','',34,1]]}),
+2:geo({A:[130,32],B:[30,205],C:[330,205],D:[180,205]},{poly:['ABC'],seg:[['A','B','5'],['A','C','7'],['A','D','?','r',14]],tick:[['B','D',1],['D','C',1]],ex:T(300,228,'|BC| = 8',{fs:14})}),
+3:geo({A:[170,30],B:[35,210],C:[320,210],D:[177.5,210],G:[175,150]},{poly:['ABC'],seg:[['A','D','','d'],['B','G','','d'],['C','G','','d']],tick:[['B','D',1],['D','C',1]],ex:'<circle cx="175" cy="150" r="9" fill="'+BLU+'"/>'+T(214,148,'çeşme',{fs:13})+T(130,98,'|AD| = 12 m',{fs:14})+T(200,92,'|AG| = ?',{fs:14}),pt:['A','B','C','D']}),
+4:geo({A:[60,205],B:[60,40],C:[330,205],D:[195,122.5]},{poly:['ABC'],po:{D:[0.55,0.83]},seg:[['B','C','14',null,22],['A','D','?','r',14]],right:[['A','B','C']],tick:[['B','D',1],['D','C',1]]}),
+5:geo({A:[130,40],B:[30,200],C:[200,200],E:[335,200]},{poly:['ABC'],seg:[['A','B','6'],['A','C','4'],['B','C','5',null,16],['C','E','?','d',16],['A','E','','r']],pt:['A','B','C','E']}),
+6:geo({A:[60,200],B:[300,200],C:[300,50]},{poly:['ABC'],seg:[['A','C','5'],['B','C','3'],['A','B','?']],right:[['B','A','C']],ang:[['A','B','C','x',40]]}),
+7:geo({A:[40,200],B:[320,200],C:[320,60]},{poly:['ABC'],fill:'#f3e2c4',seg:[['A','C','8 m'],['B','C','h = ?']],right:[['B','A','C']],ang:[['A','B','C','30°',46]],pt:[]}),
+8:geo({A:[50,200],B:[310,200],C:[310,90]},{poly:['ABC'],right:[['B','A','C']],ang:[['A','B','C','20°',50],['C','A','B','70°',30]],pt:[]}),
+9:geo({A:[50,200],B:[300,200],C:[300,95]},{poly:['ABC'],seg:[['A','B','12'],['B','C','5'],['A','C','']],right:[['B','A','C']],ang:[['A','B','C','?',48]],pt:[]}),
+10:geo({A:[110,205],B:[110,45],S:[250,205]},{poly:['ABS'],fill:'#ffe9a8',seg:[['A','B','30 m'],['A','S','gölge = ?']],right:[['A','B','S']],ang:[['S','A','B','60°',34]],pt:[],ex0:'<rect x="110" y="45" width="22" height="160" fill="#9aa6c8"/><circle cx="330" cy="40" r="18" fill="#ffc93c"/>'}),
+11:geo({A:[60,200],B:[300,200],C:[180,80]},{poly:['ABC'],seg:[['A','B','8√2'],['A','C','?'],['B','C','']],right:[['C','A','B']],tick:[['A','C',1],['C','B',1]],pt:[]}),
+12:geo({A:[180,40],B:[85,175],C:[275,175]},{poly:['ABC'],seg:[['B','C','5']],ang:[['A','B','C','30°',30]],ex0:'<circle cx="180" cy="135" r="96" fill="none" stroke="'+BLU+'" stroke-width="2" stroke-dasharray="5 4"/>',ex:Ln([180,135],[275,150],{w:1.6,c:BLU})+T(240,128,'R = ?',{fs:14})}),
+13:geo({O:[40,200],K:[200,200],L:[160,40]},{seg:[['O','K','5 km'],['O','L','8 km'],['K','L','?','r']],ang:[['O','K','L','60°',36]],pt:['O','K','L']}),
+14:geo({A:[60,195],B:[320,195],C:[150,80]},{poly:['ABC'],fill:'#dff3e4',seg:[['A','B','10 m'],['A','C','6 m']],ang:[['A','B','C','30°',40]],pt:[],ex:T(200,160,'Alan = ?',{fs:15})}),
+15:geo({A:[150,60],B:[40,200],C:[330,200]},{poly:['ABC'],seg:[['B','C','7'],['A','B','3'],['A','C','5']],ang:[['A','B','C','?',24]]}),
+16:sv('<rect x="40" y="50" width="280" height="140" rx="70" fill="#c8e6c0" stroke="'+ACC+'" stroke-width="10"/><rect x="95" y="95" width="170" height="50" rx="25" fill="#fff"/>'+T(180,120,'400 m pist',{fs:15})+'<circle cx="180" cy="190" r="8" fill="'+INK+'"/>'+T(180,215,'Başlangıç = Bitiş',{fs:14,b:1})),
+17:gr({xm:6,ym:25,xs:[5],ys:[20],xl:'t (s)',yl:'x (m)',line:[[[0,0],[5,20]]],guide:[[5,20]],lab:[[2.6,16,'v = ?']]}),
+18:gr({xm:6,ym:16,xs:[5],ys:[4],xl:'t (s)',yl:'v (m/s)',line:[[[0,4],[5,14]]],guide:[[5,14]],lab:[[1.8,12,'a = 2 m/s²',14],[5.4,14,'?']]}),
+19:gr({xm:4,ym:15,xs:[3],ys:[12],xl:'t (s)',yl:'v (m/s)',fill:[[[0,0],[3,12],[3,0]]],line:[[[0,0],[3,12]]],guide:[[3,12]],lab:[[2.1,3,'x = ?']]}),
+20:gr({xm:7,ym:13,xs:[4,6],ys:[10],xl:'t (s)',yl:'v (m/s)',fill:[[[0,0],[0,10],[4,10],[6,0]]],line:[[[0,10],[4,10],[6,0]]],lab:[[2.5,5,'x = ?']]}),
+21:sv(OK+ARABA(140,170)+Ln([150,110],[260,110],{c:BLU,w:3,m:1})+T(205,92,'hız (v)',{fs:14,c:BLU})+Ln([250,215],[140,215],{c:ACC,w:3,m:1})+T(195,232,'ivme (a)',{fs:14,c:ACC})+T(330,190,'Doğu',{a:'end',fs:13})+T(30,190,'Batı',{a:'start',fs:13})+Ln([20,170],[340,170],{w:1.5})),
+22:sv(OK+ARABA(40,150)+Ln([45,95],[125,95],{c:BLU,w:3,m:1})+T(85,78,'v = 20 m/s',{fs:14,c:BLU})+Ln([125,120],[60,120],{c:ACC,w:3,m:1})+T(150,122,'a = 5 m/s²',{fs:14,c:ACC,a:'start'})+Ln([10,150],[350,150],{w:1.5})+'<rect x="300" y="110" width="14" height="40" fill="'+ACC+'"/>'+Ln([75,180],[300,180],{w:1.5,m:1})+T(190,198,'fren mesafesi = ?',{fs:14})),
+23:sv('<g>'+(()=>{let s='';[[80,100],[200,100]].forEach(p=>s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="16" fill="#555"/><circle cx="'+(p[0]-26)+'" cy="'+p[1]+'" r="13" fill="'+ACC+'"/><circle cx="'+(p[0]+26)+'" cy="'+p[1]+'" r="13" fill="'+ACC+'"/>');return s})()+'</g>'+T(140,160,'2 mol CO₂',{b:1,fs:18})+T(140,190,'m = ? g',{fs:16})+T(300,90,'C = 12',{fs:14})+T(300,115,'O = 16',{fs:14})),
+24:sv('<path d="M180 30c-55 0-75 50-75 85 0 40 45 70 75 80 30-10 75-40 75-80 0-35-20-85-75-85z" fill="#bfe1ff" stroke="'+INK+'" stroke-width="2.5"/>'+Ln([180,195],[180,232],{w:1.5})+T(180,95,'0,5 mol gaz',{b:1})+T(180,125,'Normal şartlar',{fs:13})+T(180,155,'V = ? L',{fs:16})),
+25:sv(BEHER(30,60,30,'#ffd7d0','HCl')+T(140,110,'+',{fs:28})+BEHER(160,60,30,'#d6e9ff','NaOH')+T(268,110,'→',{fs:28})+BEHER(285,60,30,'#e9f5e9','?').replace('width="74"','width="60"').replace('h64','h50').replace('v-80" fill','v-80" fill')),
+26:sv('<rect x="30" y="80" width="70" height="60" rx="8" fill="#ffd7d0"/>'+T(65,110,'A: 10 g',{fs:14,b:1})+T(118,110,'+',{fs:24})+'<rect x="135" y="80" width="70" height="60" rx="8" fill="#d6e9ff"/>'+T(170,110,'B: 6 g',{fs:14,b:1})+T(225,110,'→',{fs:24})+'<rect x="245" y="80" width="90" height="60" rx="8" fill="#e9f5e9"/>'+T(290,110,'C: ? g',{fs:15,b:1})+T(180,180,'artansız tepkime',{fs:14})),
+27:sv('<path d="M120 30v140a10 10 0 0 0 10 10h100a10 10 0 0 0 10-10v-140" fill="none" stroke="'+INK+'" stroke-width="2.5"/><rect x="123" y="60" width="114" height="40" fill="#f2d24b"/><rect x="123" y="100" width="114" height="77" rx="6" fill="#bfe1ff"/>'+T(260,80,'zeytinyağı',{a:'start',fs:14})+T(260,140,'su',{a:'start',fs:14})+T(180,215,'Nasıl ayrılır?',{fs:15,b:1})),
+28:sv((()=>{let s='';[[60,70],[130,90],[95,150],[190,70],[250,120],[200,170],[290,60]].forEach(p=>s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="15" fill="'+ACC+'" stroke="'+INK+'" stroke-width="1"/><circle cx="'+(p[0]-15)+'" cy="'+(p[1]+11)+'" r="9" fill="#fff" stroke="'+INK+'" stroke-width="1"/><circle cx="'+(p[0]+15)+'" cy="'+(p[1]+11)+'" r="9" fill="#fff" stroke="'+INK+'" stroke-width="1"/>');return s})()+T(180,220,'Tanecik modeli: hep aynı tür molekül, sabit oran',{fs:13.5})),
+29:sv(BEHER(30,50,25,'#f4f4f4','I. çözelti')+T(135,100,'+',{fs:26})+BEHER(150,50,25,'#f4f4f4','II. çözelti')+T(250,100,'→',{fs:26})+BEHER(265,50,25,'#f4f4f4','').replace('width="74"','width="74"')+'<ellipse cx="305" cy="128" rx="32" height="8" ry="8" fill="#fff" stroke="#999"/>'+T(305,170,'beyaz katı',{fs:13})),
+30:sv(OK+'<path d="M180 40C260 40 320 110 320 130 320 150 260 210 180 210 100 210 40 150 40 130 40 110 100 40 180 40z" fill="#7fc97f" stroke="#2f7a3a" stroke-width="3"/>'+Ln([180,40],[180,210],{c:'#2f7a3a',w:2})+T(180,125,'Yaprak',{b:1,c:'#fff'})+Ln([10,60],[80,90],{c:BLU,m:1})+T(18,48,'CO₂',{a:'start',fs:14})+Ln([10,200],[80,170],{c:BLU,m:1})+T(16,218,'H₂O',{a:'start',fs:14})+Ln([290,90],[350,55],{c:ACC,m:1})+T(345,40,'O₂ ?',{a:'end',fs:14})+Ln([290,170],[350,200],{c:INK,m:1})+T(350,220,'glikoz',{a:'end',fs:14})+'<circle cx="250" cy="45" r="14" fill="#ffc93c"/>'+T(285,22,'ışık',{fs:13})),
+31:sv('<ellipse cx="180" cy="120" rx="160" ry="90" fill="#cfeccc" stroke="#2f7a3a" stroke-width="3"/>'+(()=>{let s='';[[90,90],[150,140],[230,85],[270,140]].forEach(p=>{for(let i=0;i<4;i++)s+='<rect x="'+(p[0]-22)+'" y="'+(p[1]-16+i*9)+'" width="44" height="7" rx="3.5" fill="#3d9a4a"/>'});return s})()+T(90,150,'K',{b:1,fs:18})+Ln([92,138],[92,120],{w:1.5})+T(200,195,'L',{b:1,fs:18})+T(180,20,'Kloroplast · K: tilakoit (grana), L: stroma',{fs:13.5})),
+32:sv(OK+'<rect x="20" y="90" width="90" height="50" rx="10" fill="#ffe0d4"/>'+T(65,115,'Glikoz',{b:1})+Ln([115,115],[205,115],{m:1})+T(160,98,'O₂ yok',{fs:13})+T(160,132,'kas hücresi',{fs:12.5})+'<rect x="215" y="90" width="125" height="50" rx="10" fill="#d6e9ff"/>'+T(277,115,'Laktik asit',{b:1})+T(180,190,'ATP ? · CO₂ ?',{fs:16})),
+33:sv('<path d="M60 220h240l-20-90H80z" fill="#d9b382"/><path d="M80 130c0-80 200-80 200 0z" fill="#f3d9a8" stroke="#c9a46a" stroke-width="2"/><g transform="translate(110 60)">'+KABAR(9)+'</g>'+T(180,30,'Mayalı hamur kabarıyor: gaz ?',{fs:14.5,b:1})),
+34:sv('<rect x="40" y="40" width="280" height="160" rx="16" fill="#3b3b44"/>'+T(180,70,'Karanlık okyanus tabanı',{fs:14,c:'#fff'})+'<path d="M150 200l30-70 30 70z" fill="#6b5b4b"/>'+T(180,115,'H₂S',{fs:14,c:'#ffd166',b:1})+(()=>{let s='';[[110,150],[250,160],[230,120],[120,110]].forEach(p=>s+='<rect x="'+p[0]+'" y="'+p[1]+'" width="22" height="10" rx="5" fill="#a8e6a3"/>');return s})()+T(180,182,'bakteriler',{fs:13,c:'#fff'})),
+35:gr({xm:10,ym:10,xl:'Işık şiddeti',yl:'Fotosentez hızı',line:[[[0,0],[2,3.5],[4,6.5],[6,8],[7.5,8.3],[10,8.3]]],lab:[[8.7,9.3,'?',18]]}),
+36:zaman([[1040,'1040','?'],[1048,'1048','Pasinler'],[1071,'1071','Malazgirt'],[1096,'1096','I. Haçlı'],[1176,'1176','Miryokefalon']],1040),
+37:sv(OK+'<rect x="20" y="80" width="120" height="70" rx="10" fill="#ffe0d4"/>'+T(80,115,'Selçuklu',{b:1})+'<rect x="220" y="80" width="120" height="70" rx="10" fill="#d6e9ff"/>'+T(280,115,'Bizans',{b:1})+T(180,115,'⚔',{fs:30})+T(180,190,'İlk büyük savaş: ?',{fs:16,b:1})),
+38:zaman([[1040,'1040','Dandanakan'],[1048,'1048','Pasinler'],[1071,'1071','?'],[1176,'1176','Miryokefalon'],[1243,'1243','Kösedağ']],1071),
+39:zaman([[1071,'1071','Malazgirt'],[1096,'1096','I. Haçlı'],[1141,'1141','Katvan'],[1176,'1176','Miryokefalon'],[1243,'1243','Kösedağ']],1176),
+40:sv(OK+'<rect x="125" y="20" width="110" height="44" rx="10" fill="'+INK+'"/>'+T(180,42,'Devlet',{c:'#fff',b:1})+Ln([180,64],[180,100],{m:1})+T(240,82,'toprağın vergi geliri',{fs:12.5,a:'start'})+'<rect x="115" y="104" width="130" height="44" rx="10" fill="#ffe0d4"/>'+T(180,126,'İkta sahibi',{b:1})+Ln([180,148],[180,184],{m:1})+T(240,166,'asker yetiştirir',{fs:12.5,a:'start'})+'<rect x="125" y="188" width="110" height="40" rx="10" fill="#d6e9ff"/>'+T(180,208,'Ordu',{b:1})+Ln([110,126],[50,126],{m:1})+T(45,108,'Köylü',{fs:13,a:'end'})+T(45,142,'vergi',{fs:12,a:'end'})),
+41:null,
+42:zaman([[1071,'1071','Malazgirt'],[1176,'1176','Miryokefalon'],[1243,'1243','?'],[1299,'1299','Osmanlı']],1243),
+43:KAT(null,OK+'<path d="M120 150c-20-40 20-70 60-60" fill="none" stroke="#fff" stroke-width="3" marker-end="url(#ok)"/><path d="M240 150c20-40-20-70-60-60" fill="none" stroke="#fff" stroke-width="3" marker-end="url(#ok)"/>'+T(180,22,'Oklar: levhaları ne hareket ettirir?',{fs:13.5})),
+44:KAT(['1','2','3','4']),
+45:sv(OK+'<rect x="30" y="60" width="145" height="120" fill="#e0c39a" stroke="'+INK+'" stroke-width="2"/><rect x="185" y="60" width="145" height="120" fill="#cfb08a" stroke="'+INK+'" stroke-width="2"/>'+Ln([180,40],[180,200],{c:ACC,w:3,d:1})+Ln([100,90],[100,150],{w:3,m:1,c:INK})+Ln([260,150],[260,90],{w:3,m:1,c:INK})+T(180,222,'Kuzey Anadolu Fayı · üstten görünüm',{fs:13.5})),
+46:sv(OK+'<rect x="10" y="150" width="340" height="60" fill="#2f6fd6" opacity=".35"/><path d="M10 150h150l20-25 20 25h150v60H10z" fill="#8a6a4a"/><path d="M180 210v-60" stroke="'+ACC+'" stroke-width="6"/>'+Ln([140,180],[60,180],{m:1,c:'#fff',w:3})+Ln([220,180],[300,180],{m:1,c:'#fff',w:3})+T(180,100,'Magma yükseliyor, levhalar ↔',{fs:14})+T(180,40,'Okyanus ortası sırt: hangi sınır?',{fs:14,b:1})),
+47:KAT(null,'<path d="M5 225A175 175 0 0 1 355 225" fill="none" stroke="'+ACC+'" stroke-width="12" opacity=".55"/>'+T(180,22,'Turuncu bant: ?',{fs:14,b:1})),
+48:sv(OK+'<rect x="20" y="90" width="110" height="60" rx="10" fill="#e8e1d3"/>'+T(75,120,'Kireçtaşı',{b:1})+Ln([135,120],[225,120],{m:1,c:ACC,w:3})+T(180,98,'ısı + basınç',{fs:13,c:ACC})+'<rect x="230" y="90" width="110" height="60" rx="10" fill="#f6f6f9" stroke="#bbb"/>'+T(285,120,'Mermer',{b:1})+T(180,190,'Kayaç grubu: ?',{fs:16,b:1})),
+56:sv('<rect x="40" y="50" width="110" height="140" rx="20" fill="#d6e9ff" stroke="'+INK+'" stroke-width="2"/>'+T(95,120,'360 mavi',{b:1})+'<rect x="210" y="50" width="110" height="140" rx="20" fill="#f6f6f9" stroke="'+INK+'" stroke-width="2"/>'+T(265,120,'504 beyaz',{b:1})+T(180,220,'Eşit, en büyük paket: ?',{fs:15,b:1})),
+57:AGAC([[72,2],[36,2],[18,2],[9,3]],null),
+58:AGAC([[48,2],[24,2],[12,2],[6,2]],null),
+59:sv((()=>{let s='';['5','A','3','7'].forEach((d,i)=>s+='<rect x="'+(70+i*58)+'" y="70" width="50" height="70" rx="10" fill="'+(d==='A'?'#ffe0d4':FIL)+'" stroke="'+INK+'" stroke-width="2"/>'+T(95+i*58,105,d,{fs:30,b:1,c:d==='A'?ACC:INK}));return s})()+T(180,180,'9 ile kalansız bölünüyor',{fs:15})),
+60:sv((()=>{let s='';[['Futbol',140],['Voleybol',95],['Basketbol',80],['Yüzme',50]].forEach((b,i)=>s+=T(95,55+i*42,b[0],{a:'end',fs:14})+'<rect x="105" y="'+(42+i*42)+'" width="'+b[1]+'" height="26" rx="5" fill="'+BLU+'"/>');return s})()+T(180,225,'Toplanan veri türü: ?',{fs:15,b:1})),
+61:sv('<rect x="60" y="30" width="240" height="170" rx="14" fill="'+FIL+'" stroke="'+INK+'" stroke-width="2"/>'+T(180,55,'Belediye sitesi anketi',{b:1,fs:15})+T(180,85,'Katılım: yalnız gönüllü',{fs:14})+T(180,110,'Katılan: 200 kişi',{fs:14})+'<rect x="90" y="130" width="144" height="26" fill="'+GRN+'"/><rect x="234" y="130" width="36" height="26" fill="'+ACC+'"/>'+T(162,143,'%80 yeterli',{fs:13,c:'#fff',b:1})+T(180,180,'Genellenebilir mi?',{fs:14})),
+62:gr({xm:7,ym:13,xs:[4,6],ys:[10],xl:'x (m)',yl:'F (N)',fill:[[[0,0],[0,10],[4,10],[6,0]]],line:[[[0,10],[4,10],[6,0]]],lab:[[2.5,5,'W = ?']]}),
+63:sv(OK+'<path d="M60 210V40h200" fill="none" stroke="#e0a030" stroke-width="8"/><path d="M60 70l40-30" stroke="#e0a030" stroke-width="5"/>'+Ln([240,40],[240,120],{w:2})+'<rect x="220" y="120" width="40" height="40" fill="#8a93b8"/>'+T(272,100,'W = 600 J',{a:'start',fs:14})+T(272,130,'t = 20 s',{a:'start',fs:14})+T(272,160,'P = ?',{a:'start',fs:15})),
+64:sv(OK+'<rect x="60" y="140" width="60" height="40" rx="6" fill="'+BLU+'"/>'+T(90,160,'2 kg',{c:'#fff',b:1,fs:14})+Ln([125,160],[200,160],{m:1,c:ACC,w:3})+T(165,142,'W net = 36 J',{fs:14})+Ln([20,180],[340,180],{w:1.5})+T(90,205,'v₀ = 0',{fs:14})+T(280,140,'v = ?',{fs:16})),
+65:sv((()=>{let s='';for(let i=0;i<2;i++)s+='<circle cx="'+(60+i*50)+'" cy="70" r="13" fill="#7b8ad6"/><circle cx="'+(78+i*50)+'" cy="70" r="13" fill="#7b8ad6"/>';for(let i=0;i<3;i++)s+='<circle cx="'+(60+i*45)+'" cy="140" r="10" fill="#f6f6f9" stroke="'+INK+'"/><circle cx="'+(74+i*45)+'" cy="140" r="10" fill="#f6f6f9" stroke="'+INK+'"/>';return s})()+T(250,70,'2 mol N₂',{a:'start',b:1})+T(250,140,'3 mol H₂',{a:'start',b:1})+T(180,200,'N₂ + 3H₂ → 2NH₃ · NH₃ = ? mol',{fs:14.5})),
+66:sv(BEHER(140,70,25,'#e6f0ff','HCl(suda)')+'<rect x="170" y="130" width="20" height="16" fill="#9aa0a8" stroke="'+INK+'"/>'+T(230,138,'Zn',{a:'start',b:1})+(()=>{let s='';[[165,110],[180,100],[195,115]].forEach(p=>s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="#fff" stroke="#999"/>');return s})()+T(180,40,'Hangisinde elektron alışverişi var?',{fs:14,b:1})),
+67:sv('<rect x="110" y="60" width="140" height="90" rx="6" fill="#b46a3a"/>'+(()=>{let s='';[[130,80],[200,90],[170,120],[225,130],[150,135]].forEach(p=>s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(6+p[0]%5)+'" fill="#7a3a1a"/>');return s})()+T(180,180,'Demir + oksijen + nem',{fs:14})+T(180,210,'Fiziksel mi, kimyasal mı?',{fs:14,b:1})),
+68:sv('<path d="M10 90h80c20 0 30 60 60 60h60c30 0 40-60 60-60h80v140H10z" fill="#d9d2c2" stroke="#8a7a5a" stroke-width="2"/><path d="M150 150h60" stroke="#6bb06b" stroke-width="6"/>'+(()=>{let s='';for(let i=0;i<5;i++)s+='<path d="M'+(40+i*70)+' 190q10-12 20 0t20 0" fill="none" stroke="'+BLU+'" stroke-width="2"/>';return s})()+T(180,170,'düz taban',{fs:13})+T(180,40,'Kalker arazide geniş çukur: dış kuvvet ?',{fs:14,b:1})+T(180,215,'yer altında su dolaşımı',{fs:12.5,c:BLU})),
+69:sv('<rect x="0" y="0" width="360" height="240" fill="#fbeec9"/><path d="M40 190c40-60 90-60 120 0z" fill="#e6c27a"/><path d="M200 190c40-60 90-60 120 0z" fill="#e6c27a"/>'+(()=>{let s=OK;for(let i=0;i<3;i++)s+=Ln([20,60+i*25],[110,60+i*25],{m:1,c:'#b08a3a',w:2});return s})()+T(250,60,'Barkan (kumul)',{fs:14,b:1})+T(180,220,'Bu şekiller nerede yaygın?',{fs:14,b:1})),
+71:sv('<rect x="60" y="40" width="240" height="140" rx="16" fill="'+FIL+'" stroke="'+INK+'" stroke-width="2"/>'+T(180,70,'Unvanlar',{b:1})+T(180,100,'Keykubad · Keyhüsrev · Keykavus',{fs:15})+T(180,130,'(Farsça kökenli)',{fs:13})+T(180,160,'Ne gösterir?',{fs:14,b:1})),
+72:sv(OK+'<rect x="130" y="25" width="100" height="40" rx="10" fill="'+INK+'"/>'+T(180,45,'Hükümdar',{c:'#fff',b:1})+[60,140,220,300].map(x=>Ln([180,65],[x,120],{w:1.5})+'<rect x="'+(x-34)+'" y="122" width="68" height="34" rx="8" fill="#ffe0d4"/>'+T(x,139,'şehzade',{fs:13})).join('')+T(180,200,'"Ülke hanedanın ortak malı" → sonuç ?',{fs:14,b:1}))
+};
+G[75]=geo({A:[90,50],B:[90,205],C:[330,205],H:[143,170]},{poly:['ABC'],seg:[['A','H','?','r',14],['B','H','4'],['H','C','9']],right:[['A','B','C'],['H','A','C']],pt:['A','B','C','H']});
+G[76]=geo({A:[90,50],B:[90,205],C:[330,205],H:[143,170]},{poly:['ABC'],seg:[['A','B','?',null,16],['B','H','4'],['H','C','9'],['A','H','','d']],right:[['A','B','C'],['H','A','C']],pt:['A','B','C','H']});
+G[77]=geo({A:[70,205],B:[70,45],C:[283,205],I:[123,152]},{poly:['ABC'],seg:[['A','B','6'],['A','C','8'],['A','I','?','r',12]],right:[['A','B','C']],ex0:'<circle cx="123" cy="152" r="53" fill="none" stroke="'+BLU+'" stroke-width="2"/>',pt:['A','B','C','I']});
+G[78]=sv((()=>{const r=[['Canlı','Mide','Selüloz sindiren canlı'],['P','Dört bölmeli','Var'],['R','Tek bölmeli','Yok'],['S','Tek bölmeli','Var']];let s='';r.forEach((row,i)=>{const y=30+i*48;s+='<rect x="12" y="'+(y-20)+'" width="336" height="44" fill="'+(i?(i===3?'#fff1d6':'#fff'):FIL)+'" stroke="#c9cfe6"/>';s+=T(45,y+2,row[0],{b:i===0||i===3,fs:14})+T(140,y+2,row[1],{fs:14,b:!i})+T(265,y+2,row[2],{fs:i?14:13,b:!i})});return s})());
+const SV=[1,2,2,1,1,3,1,1,2,1,2,1,2,2,1,3,1,1,1,2,2,2,3,1,1,1,1,1,1,2,1,2,2,1,2,3,1,1,1,2,3,2,2,1,1,2,2,2,2,3,1,1,2,1,2,2,2,1,2,1,1,3,2,1,3,3,2,1,2,2,1,2,2,2,3,2,3,3,3,1,2];
+Q.forEach((q,i)=>{if(G[i])q.g=G[i];q.sv=SV[i]||2});
+
 const id=q=>q.i;
 const mix=q=>{const p=karistir(q.o.map((x,i)=>i));return Object.assign({},q,{o:p.map(i=>q.o[i]),a:p.indexOf(q.a)})};
 const $=s=>document.getElementById(s);
@@ -201,7 +376,7 @@ function isaret(q,sec){const i=id(q);const ok=sec===q.a;D.c[i]=D.c[i]||{d:0,y:0}
 function kart(q,no,top,onCevap,opts){
   opts=opts||{};
   const el=document.createElement('div');el.className='qc';
-  el.innerHTML='<div class="meta"><span>'+esc(q.d)+'</span><span>'+esc(q.k)+'</span><span>'+no+' / '+top+'</span></div><div class="qt">'+esc(q.q)+'</div><div class="op">'+q.o.map((x,i)=>'<button type="button" data-i="'+i+'"><b>'+L[i]+')</b><span>'+esc(x)+'</span></button>').join('')+'</div><div class="ac"><h3></h3><div>'+esc(q.c)+'</div></div>';
+  el.innerHTML='<div class="meta"><span>'+esc(q.d)+'</span><span>'+esc(q.k)+'</span><span class="sv'+q.sv+'">'+['','Kolay','Orta','Zor'][q.sv]+'</span><span>'+no+' / '+top+'</span></div>'+(q.g?'<div class="fig">'+q.g+'</div>':'')+'<div class="qt">'+esc(q.q)+'</div><div class="op">'+q.o.map((x,i)=>'<button type="button" data-i="'+i+'"><b>'+L[i]+')</b><span>'+esc(x)+'</span></button>').join('')+'</div><div class="ac"><h3></h3><div>'+esc(q.c)+'</div></div>';
   const bs=el.querySelectorAll('.op button');let bitti=false;
   bs.forEach(b=>b.addEventListener('click',()=>{if(bitti)return;bitti=true;const s=+b.dataset.i;const ok=isaret(q,s);
     if(!opts.gizli){bs[q.a].classList.add('dogru');if(!ok)b.classList.add('yanlis');const ac=el.querySelector('.ac');ac.classList.add('on');ac.querySelector('h3').textContent=ok?'Doğru!':'Doğru cevap '+L[q.a]+')';}
@@ -215,26 +390,26 @@ const dersler=[...new Set(Q.map(q=>q.d))];
 $('fDers').innerHTML='<option value="">Tüm dersler</option>'+dersler.map(d=>'<option>'+esc(d)+'</option>').join('');
 function konuDoldur(){const d=$('fDers').value;const ks=[...new Set(Q.filter(q=>!d||q.d===d).map(q=>q.k))];$('fKonu').innerHTML='<option value="">Tüm konular</option>'+ks.map(k=>'<option>'+esc(k)+'</option>').join('')}
 let CL=[],CI=0;
-function calisBaslat(){const d=$('fDers').value,k=$('fKonu').value;CL=Q.filter(q=>(!d||q.d===d)&&(!k||q.k===k));CI=0;$('konuNot').innerHTML=k&&NOT[k]?'<div class="not"><b>Hatırla:</b> '+esc(NOT[k])+'</div>':'';calisGoster()}
+function calisBaslat(){const d=$('fDers').value,k=$('fKonu').value;const sv=$('fSev').value;CL=Q.filter(q=>(!d||q.d===d)&&(!k||q.k===k)&&(sv==='ben'?(q.sv>=SEV&&q.sv<=SEV+1):(!sv||q.sv===+sv))).sort((a,b)=>a.sv-b.sv||a.i-b.i);CI=0;$('konuNot').innerHTML=k&&NOT[k]?'<div class="not"><b>Hatırla:</b> '+esc(NOT[k])+'</div>':'';calisGoster()}
 function calisGoster(){const kutu=$('calisKutu');kutu.innerHTML='';if(!CL.length){kutu.innerHTML='<div class="bos">Bu seçimde soru yok.</div>';return}
   const q=mix(CL[CI]);kutu.appendChild(kart(q,CI+1,CL.length));
   const n=document.createElement('div');n.className='nav2';n.innerHTML='<button type="button" id="cGeri">← Önceki</button><button type="button" class="btn" id="cIleri">'+(CI<CL.length-1?'Sonraki →':'Başa dön')+'</button>';kutu.appendChild(n);
   $('cGeri').onclick=()=>{CI=Math.max(0,CI-1);calisGoster()};$('cIleri').onclick=()=>{CI=CI<CL.length-1?CI+1:0;calisGoster()}}
-$('fDers').addEventListener('change',()=>{konuDoldur();calisBaslat()});$('fKonu').addEventListener('change',calisBaslat);
-konuDoldur();calisBaslat();
+$('fDers').addEventListener('change',()=>{konuDoldur();calisBaslat()});$('fKonu').addEventListener('change',calisBaslat);$('fSev').addEventListener('change',calisBaslat);
+let SEV=1;konuDoldur();calisBaslat();
 
 // --- Mini deneme: 12 karışık soru, sonuçta çözümler ---
 let DN=null;
 function karistir(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function denemeGiris(){$('denemeKutu').innerHTML='<div class="qc"><h2>Mini deneme</h2><p>Bütün derslerden karışık 12 soru, 18 dakika. Cevaplar sonda gösterilir. Emin değilsen <b>boş bırak</b>: 4 yanlış 1 doğruyu götürür.</p><button type="button" class="btn acc" id="dBas">Başla</button></div>';$('dBas').onclick=denemeBas}
-function denemeBas(){DN={l:karistir(Q).slice(0,12).map(mix),c:{},i:0,son:Date.now()+18*60e3};denemeSoru();DN.t=setInterval(()=>{const k=Math.max(0,DN.son-Date.now());const s=$('dSure');if(s)s.textContent=Math.floor(k/60e3)+':'+String(Math.floor(k%60e3/1e3)).padStart(2,'0');if(!k)denemeBitir()},1000)}
+function denemeBas(){DN={l:karistir(Q.filter(q=>q.sv<=Math.min(3,SEV+1))).slice(0,12).sort((a,b)=>a.sv-b.sv).map(mix),c:{},i:0,son:Date.now()+18*60e3};denemeSoru();DN.t=setInterval(()=>{const k=Math.max(0,DN.son-Date.now());const s=$('dSure');if(s)s.textContent=Math.floor(k/60e3)+':'+String(Math.floor(k%60e3/1e3)).padStart(2,'0');if(!k)denemeBitir()},1000)}
 function denemeSoru(){const kutu=$('denemeKutu');kutu.innerHTML='<p class="say">Kalan süre: <b id="dSure">18:00</b></p>';const q=DN.l[DN.i];
   const el=kart(q,DN.i+1,DN.l.length,(ok,s)=>{DN.c[DN.i]=s},{gizli:true});if(DN.c[DN.i]!=null)el.querySelectorAll('.op button')[DN.c[DN.i]].classList.add('dogru');kutu.appendChild(el);
   const n=document.createElement('div');n.className='nav2';n.innerHTML='<button type="button" id="dGeri">← Önceki</button><button type="button" id="dBos">Boş bırak →</button><button type="button" class="btn" id="dIleri">'+(DN.i<DN.l.length-1?'Sonraki →':'Bitir')+'</button>';kutu.appendChild(n);
   $('dGeri').onclick=()=>{DN.i=Math.max(0,DN.i-1);denemeSoru()};
   const ileri=()=>{if(DN.i<DN.l.length-1){DN.i++;denemeSoru()}else denemeBitir()};$('dIleri').onclick=ileri;$('dBos').onclick=()=>{delete DN.c[DN.i];ileri()}}
 function denemeBitir(){if(!DN)return;clearInterval(DN.t);let d=0,y=0,b=0;DN.l.forEach((q,i)=>{const s=DN.c[i];if(s==null)b++;else if(s===q.a)d++;else y++});const net=d-y/4;
-  const kutu=$('denemeKutu');kutu.innerHTML='<div class="qc"><h2>Sonuç: '+net.toFixed(2).replace('.',',')+' net</h2><div class="kpi"><div><strong>'+d+'</strong>doğru</div><div><strong>'+y+'</strong>yanlış</div><div><strong>'+b+'</strong>boş</div></div><button type="button" class="btn acc" id="dYeni">Yeni deneme</button></div>'+DN.l.map((q,i)=>{const s=DN.c[i];const dur=s==null?'Boş':s===q.a?'Doğru':'Yanlış ('+L[s]+')';return '<div class="qc" style="margin-top:12px"><div class="meta"><span>'+esc(q.d)+'</span><span>'+dur+'</span></div><div class="qt">'+esc(q.q)+'</div><div class="not"><b>Doğru cevap '+L[q.a]+') '+esc(q.o[q.a])+'</b><br>'+esc(q.c)+'</div></div>'}).join('');
+  const kutu=$('denemeKutu');kutu.innerHTML='<div class="qc"><h2>Sonuç: '+net.toFixed(2).replace('.',',')+' net</h2><div class="kpi"><div><strong>'+d+'</strong>doğru</div><div><strong>'+y+'</strong>yanlış</div><div><strong>'+b+'</strong>boş</div></div><button type="button" class="btn acc" id="dYeni">Yeni deneme</button></div>'+DN.l.map((q,i)=>{const s=DN.c[i];const dur=s==null?'Boş':s===q.a?'Doğru':'Yanlış ('+L[s]+')';return '<div class="qc" style="margin-top:12px"><div class="meta"><span>'+esc(q.d)+'</span><span>'+dur+'</span></div>'+(q.g?'<div class="fig">'+q.g+'</div>':'')+'<div class="qt">'+esc(q.q)+'</div><div class="not"><b>Doğru cevap '+L[q.a]+') '+esc(q.o[q.a])+'</b><br>'+esc(q.c)+'</div></div>'}).join('');
   DN.l.forEach((q,i)=>{if(DN.c[i]==null){const k=id(q);if(!D.y.includes(k))D.y.push(k)}});kaydet();DN=null;$('dYeni').onclick=denemeGiris}
 denemeGiris();
 
@@ -253,8 +428,51 @@ function durumGoster(){const t={};Q.forEach((q,i)=>{const k=q.d+' · '+q.k;t[k]=
   '<p class="say" style="margin-top:18px">Kayıtlar bu cihazda, '+esc(S.ad||KUL)+' adına tutulur.</p><button type="button" id="sifir">İlerlemeyi sıfırla</button> <span id="sifMsg" class="say"></span>';
   let arm=false;$('sifir').onclick=()=>{if(!arm){arm=true;$('sifMsg').textContent='Emin misin? Tekrar bas.';setTimeout(()=>{arm=false;const m=$('sifMsg');if(m)m.textContent=''},4000);return}D={c:{},y:[]};kaydet();durumGoster()}}
 
+
+// --- Analizim: koçun analizi portal verisinde (V.calisma2) uygulama anahtarıyla şifreli durur ---
+const te=new TextEncoder(),td=new TextDecoder(),ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const hamA=r=>crypto.subtle.importKey('raw',ub(r),'AES-GCM',false,['decrypt']);
+const coz=async(key,k)=>JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(k.iv)},key,ub(k.ct))));
+let AN=null,ANSEC=null;
+async function veriAl(){for(const u of['https://api.aksarayenerji.net/v1/acik/portal/veri.json','https://raw.githubusercontent.com/ekinciomer-ai/epias-ptf/main/portal/veri.json']){try{const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(r.ok)return await r.json()}catch(e){}}throw new Error('Portal verisine ulaşılamadı')}
+async function analizYukle(){if(AN)return AN;const V=await veriAl();if(!V.calisma2)return AN={yok:1};let k=(S.anahtarlar||{}).oz_calisma;if(!k&&S.ka&&V.rehber){const Rh=await coz(await hamA(S.ka),V.rehber);k=(Rh.anahtarlar||{}).oz_calisma}if(!k)return AN={yetki:1};AN=await coz(await hamA(k),V.calisma2);return AN}
+const trK=s=>String(s||'').toLocaleLowerCase('tr');
+function ogrSec(A){const ad=trK(S.ad)+' '+trK(S.kul);const ks=Object.keys(A.ogr||{});return ks.find(n=>ad.includes(trK(n)))||null}
+function trend(d){const W=640,H=230,x0=44,y0=190,iw=W-70,ih=150;const ps=d.map(r=>r[2]),cs=d.map(r=>r[3]);const mn=Math.floor((Math.min(...ps,...cs)-20)/50)*50,mx=Math.ceil((Math.max(...ps,...cs)+10)/50)*50;
+ const X=i=>Math.round(x0+(d.length<2?iw/2:i*iw/(d.length-1))),Y=v=>Math.round(y0-(v-mn)/(mx-mn)*ih);let s='';
+ for(let v=mn;v<=mx;v+=50)s+='<line x1="'+x0+'" x2="'+(x0+iw)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#e1e5f2"/><text x="'+(x0-6)+'" y="'+Y(v)+'" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#5a6488">'+v+'</text>';
+ s+='<polyline points="'+cs.map((v,i)=>X(i)+','+Y(v)).join(' ')+'" fill="none" stroke="#8a93b8" stroke-width="2.5" stroke-dasharray="6 5"/>';
+ s+='<polyline points="'+ps.map((v,i)=>X(i)+','+Y(v)).join(' ')+'" fill="none" stroke="#e4572e" stroke-width="3.5"/>';
+ d.forEach((r,i)=>{s+='<circle cx="'+X(i)+'" cy="'+Y(r[2])+'" r="5" fill="#e4572e"/><text x="'+X(i)+'" y="'+(Y(r[2])-12)+'" font-size="12.5" text-anchor="middle" font-weight="700" fill="#18224f">'+Math.round(r[2])+'</text><text x="'+X(i)+'" y="'+(y0+18)+'" font-size="12" text-anchor="middle" fill="#5a6488">'+esc(String(r[0]).replace(/\s.*$/,''))+'</text>'});
+ s+='<text x="'+x0+'" y="16" font-size="13" fill="#e4572e" font-weight="700">— Puanın</text><text x="'+(x0+90)+'" y="16" font-size="13" fill="#5a6488">- - Sınıf ortalaması</text>';
+ return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Deneme puanı grafiği">'+s+'</svg>'}
+const V2=v=>String(v).replace('.',',');
+function konuyaGit(ders,konu){$('fDers').value=ders;konuDoldur();$('fKonu').value=konu;$('fSev').value='ben';calisBaslat();document.querySelector('.tabs button[data-v=calis]').click()}
+window.konuyaGit=konuyaGit;
+async function analizCiz(){const kutu=$('analizKutu');let A;try{A=await analizYukle()}catch(e){kutu.innerHTML='<div class="bos">Analiz alınamadı: '+esc(e.message||e)+'</div>';return}
+ if(A.yok||A.yetki){kutu.innerHTML='<div class="bos">'+(A.yok?'Koçun analizi henüz yüklenmedi.':'Analizi görme yetkin yok.')+' Şimdilik "Konu çalış" ve "Mini deneme" ile çalışabilirsin.</div>';return}
+ let ad=ANSEC||ogrSec(A);const ks=Object.keys(A.ogr||{});
+ if(!ad&&S.ka)ad=ks[0];if(!ad){kutu.innerHTML='<div class="bos">Bu hesap için analiz bulunamadı.</div>';return}
+ const o=A.ogr[ad];SEV=o.seviye||1;calisBaslat();
+ const sec=S.ka&&ks.length>1?'<div class="filt"><select id="anSec" aria-label="Öğrenci">'+ks.map(n=>'<option'+(n===ad?' selected':'')+'>'+esc(n)+'</option>').join('')+'</select></div>':'';
+ const sonD=o.denemeler[o.denemeler.length-1];
+ const mx=Math.max(...o.dersHata.map(r=>r[1]));
+ kutu.innerHTML=sec+'<h2>'+esc(ad)+', durumun ('+esc(A.guncel||'')+')</h2>'+
+ (o.uyari||[]).map(u=>'<div class="uyari">'+esc(u)+'</div>').join('')+
+ '<div class="ozet"><div><strong>'+esc(o.ozet[0])+'</strong>deneme ortalaman</div><div><strong>'+esc(o.ozet[1])+'</strong>sınıf ortalaması</div><div><strong>'+esc(o.ozet[2])+'</strong>son yüzdelik dilim</div><div><strong>'+['','Temel','Orta','İleri'][SEV]+'</strong>çalışma seviyen</div></div>'+
+ '<h3>Deneme puanların</h3><div class="trend">'+trend(o.denemeler)+'</div>'+
+ '<h3>Sınav sınav ne yaptın?</h3><div class="sc"><table><thead><tr><th>Sınav</th><th>Tarih</th><th>Puan</th><th>Sınıf sırası</th><th>Türkçe</th><th>Sosyal</th><th>Mat</th><th>Fen</th><th>Net</th><th>Yanlış</th><th>Boş</th></tr></thead><tbody>'+
+ o.denemeler.map(r=>'<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td>'+r[2].toFixed(1).replace('.',',')+(r[2]>=r[3]?' ▲':' ▼')+'</td><td>'+esc(r[4])+'</td><td>'+V2(r[5])+'</td><td>'+V2(r[6])+'</td><td>'+V2(r[7])+'</td><td>'+V2(r[8])+'</td><td><b>'+V2(r[9])+'</b></td><td>'+r[10]+'</td><td>'+r[11]+'</td></tr>').join('')+'</tbody></table></div>'+
+ '<h3>Branş sınavları</h3><div class="sc"><table><thead><tr><th>Sınav</th><th>Tarih</th><th>Netin</th><th>Sınıf ort.</th><th>Durum</th></tr></thead><tbody>'+o.brans.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td><b>'+esc(r[2])+'</b></td><td>'+esc(r[3])+'</td><td>'+esc(r[4])+'</td></tr>').join('')+'</tbody></table></div>'+
+ '<h3>Hataların hangi derste?</h3>'+o.dersHata.map(r=>'<div class="bar"><span>'+esc(r[0])+' <small class="say">('+r[2]+' yanlış, '+r[3]+' boş)</small></span><i><s style="width:'+Math.round(r[1]/mx*100)+'%;background:var(--acc)"></s></i><em>'+r[1]+'</em></div>').join('')+
+ '<h3>Eksik konuların (önce bunlar)</h3><div class="ek">'+o.eksik.map(r=>'<div><span><b>'+esc(r[0])+' · '+esc(r[1])+'</b><br><small>'+esc(r[2])+'</small></span>'+(r[3]?'<button type="button" class="btn" onclick="konuyaGit(\''+esc(r[0])+'\',\''+esc(r[3]).replace(/&#39;/g,"\\'")+'\')">Çalış →</button>':'')+'</div>').join('')+'</div>'+
+ '<h3>Koçunun notu</h3><ul class="koc">'+o.koc.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+
+ '<h3>Bu haftaki hedeflerin</h3><ul class="koc">'+o.hedef.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+ const as=$('anSec');if(as)as.onchange=()=>{ANSEC=as.value;analizCiz()}}
+analizCiz();
+
 // --- sekmeler ---
-document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.v').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));if(b.dataset.v==='yanlis')yanlisGoster();if(b.dataset.v==='durum')durumGoster();window.scrollTo(0,0)}));
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.v').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));if(b.dataset.v==='yanlis')yanlisGoster();if(b.dataset.v==='durum')durumGoster();if(b.dataset.v==='analiz')analizCiz();window.scrollTo(0,0)}));
 }
 </script>
 </body>

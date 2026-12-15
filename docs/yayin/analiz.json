@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-15T10:55+03:00",
+ "olusturma": "2026-12-15T11:05+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -982,9 +982,9 @@
    "seri": "Bilgi Şıklı Soru",
    "karar": "ARTIR",
    "neden": "videoların %100'i tuttu (eşik 261 izlenme / 48 sa)",
-   "olculen": 7,
-   "erken": 2,
-   "medyan_48sa": 1209,
+   "olculen": 8,
+   "erken": 1,
+   "medyan_48sa": 1110,
    "tutma_orani": 100,
    "izlenme_yuzde": 49,
    "en_iyi": {
@@ -1110,9 +1110,9 @@
    "seri": "KARA KUTU",
    "karar": "DURDUR",
    "neden": "son 3 videonun hiçbiri tutmadı, tutma oranı %0",
-   "olculen": 4,
-   "erken": 1,
-   "medyan_48sa": 340,
+   "olculen": 5,
+   "erken": 0,
+   "medyan_48sa": 286,
    "tutma_orani": 0,
    "izlenme_yuzde": 64,
    "en_iyi": {
@@ -1160,12 +1160,12 @@
    "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 1,
    "erken": 2,
-   "medyan_48sa": 90997,
+   "medyan_48sa": 91473,
    "tutma_orani": 100,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "Balyoz Sallamanın 3 Farklı Yolu: Sondaki Çırağa Gülmekten Duramayacaksın! 😂 #shorts",
-    "i48": 90997
+    "i48": 91473
    }
   },
   {
@@ -1299,12 +1299,12 @@
    "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 1,
    "erken": 0,
-   "medyan_48sa": 59113,
+   "medyan_48sa": 59185,
    "tutma_orani": 100,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "Duvarın İçine Yılan Saldılar, Fareler Kovaya Birer Birer Atladı! 🐍 #shorts",
-    "i48": 59113
+    "i48": 59185
    }
   },
   {
@@ -1327,11 +1327,11 @@
    "kanal": "Ömür Dediğin",
    "seri": "Eskiden Nasıl Yapılırdı?",
    "karar": "ARTIR",
-   "neden": "videoların %64'i tuttu (eşik 285 izlenme / 48 sa)",
-   "olculen": 11,
+   "neden": "videoların %67'i tuttu (eşik 285 izlenme / 48 sa)",
+   "olculen": 12,
    "erken": 1,
-   "medyan_48sa": 938,
-   "tutma_orani": 64,
+   "medyan_48sa": 950,
+   "tutma_orani": 67,
    "izlenme_yuzde": 52,
    "en_iyi": {
     "baslik": "Ninemin sac üstünde pişen köy yufkası 🥖🔥 Eskiden ekmek nasıl yapılırdı?",
@@ -1357,15 +1357,15 @@
   }
  ],
  "esikler": {
-  "Ömür Dediğin": 285,
-  "Nasıl Yapıldı": 261,
-  "Estudio Antiguo": 184,
-  "Yolu Seç !": 17032,
-  "LVL MAX": 3315,
-  "Antik Stüdyo": 637,
   "Ancient Studio": 219,
-  "Kozmos Lab": 103,
-  "Kozmos Lab TR": 244
+  "Estudio Antiguo": 184,
+  "Kozmos Lab TR": 244,
+  "LVL MAX": 3315,
+  "Yolu Seç !": 17069,
+  "Ömür Dediğin": 285,
+  "Antik Stüdyo": 637,
+  "Nasıl Yapıldı": 261,
+  "Kozmos Lab": 103
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1560,8 +1560,8 @@
     "medyan": 962
    },
    "19:00": {
-    "n": 6,
-    "medyan": 346
+    "n": 7,
+    "medyan": 406
    },
    "22:00": {
     "n": 1,
@@ -1598,8 +1598,8 @@
     "medyan": 15905
    },
    "19:00": {
-    "n": 4,
-    "medyan": 340
+    "n": 5,
+    "medyan": 286
    },
    "20:00": {
     "n": 8,
@@ -1616,8 +1616,8 @@
     "medyan": 1032
    },
    "19:00": {
-    "n": 6,
-    "medyan": 1220
+    "n": 7,
+    "medyan": 1209
    }
   },
   "LVL MAX": {
@@ -2375,7 +2375,7 @@
   "Kozmos Lab TR: son 6 Short'tan 3 tanesi tuttu (eşik 244 izlenme / 48 sa).",
   "LVL MAX: son 6 Short'tan 0 tanesi tuttu (eşik 3315 izlenme / 48 sa).",
   "Nasıl Yapıldı: son 6 Short'tan 6 tanesi tuttu (eşik 261 izlenme / 48 sa).",
-  "Yolu Seç !: son 6 Short'tan 2 tanesi tuttu (eşik 17032 izlenme / 48 sa).",
+  "Yolu Seç !: son 6 Short'tan 2 tanesi tuttu (eşik 17069 izlenme / 48 sa).",
   "Ömür Dediğin: son 6 Short'tan 6 tanesi tuttu (eşik 285 izlenme / 48 sa).",
   "Ancient Studio · Tarihi Magazin: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Ancient Studio · Tarihin Patileri: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
@@ -2414,7 +2414,7 @@
   "Yolu Seç ! · Yaban Hayatı: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
   "Yolu Seç ! · Yolu Seç · Hayatta Kalma İkilemi: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Yolu Seç ! · Yolu Seç · Isınma Turu: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
-  "Ömür Dediğin · Eskiden Nasıl Yapılırdı?: ARTIR — videoların %64'i tuttu (eşik 285 izlenme / 48 sa).",
+  "Ömür Dediğin · Eskiden Nasıl Yapılırdı?: ARTIR — videoların %67'i tuttu (eşik 285 izlenme / 48 sa).",
   "Ömür Dediğin · Toprak Uğruna: ARTIR — videoların %50'i tuttu (eşik 285 izlenme / 48 sa).",
   "Antik Stüdyo: en iyi yayın saati şimdilik 02:00 (medyan 1060 izlenme, 3 video).",
   "Ancient Studio: en iyi yayın saati şimdilik 23:00 (medyan 213 izlenme, 2 video).",
@@ -2423,7 +2423,7 @@
   "Kozmos Lab: en iyi yayın saati şimdilik 02:00 (medyan 37 izlenme, 11 video).",
   "Ömür Dediğin: en iyi yayın saati şimdilik 11:00 (medyan 962 izlenme, 5 video).",
   "Yolu Seç !: en iyi yayın saati şimdilik 18:00 (medyan 15905 izlenme, 5 video).",
-  "Nasıl Yapıldı: en iyi yayın saati şimdilik 19:00 (medyan 1220 izlenme, 6 video).",
+  "Nasıl Yapıldı: en iyi yayın saati şimdilik 19:00 (medyan 1209 izlenme, 7 video).",
   "LVL MAX: en iyi yayın saati şimdilik 05:00 (medyan 8 izlenme, 2 video).",
   "Ancient Studio: tutan Short'lar ortalama %63 izleniyor, tutmayanlar %55 → izleyen bitiriyor; sorun dağıtımda (konu/başlık ilgisi), kanca değil.",
   "Ancient Studio: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %42 (hedef ≥%70).",
@@ -2455,12 +2455,12 @@
   {
    "kanal": "Yolu Seç !",
    "baslik": "Balyoz Sallamanın 3 Farklı Yolu: Sondaki Çırağa Gülmekten Duramayacaksın! 😂 #shorts",
-   "i48": 90997
+   "i48": 91473
   },
   {
    "kanal": "Yolu Seç !",
    "baslik": "Duvarın İçine Yılan Saldılar, Fareler Kovaya Birer Birer Atladı! 🐍 #shorts",
-   "i48": 59113
+   "i48": 59185
   },
   {
    "kanal": "LVL MAX",

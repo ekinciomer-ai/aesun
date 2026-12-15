@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-15T15:38+03:00",
+ "olusturma": "2026-12-15T15:48+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -108,8 +108,8 @@
   "Yolu Seç !": {
    "gunluk_short_kotasi": 4,
    "seri_dagilimi": {
-    "İlginç Anlar": 1,
     "Komik Anlar": 1,
+    "İlginç Anlar": 1,
     "İnsanlık Dersleri": 1,
     "Yaban Hayatı": 1
    },
@@ -1172,12 +1172,12 @@
    "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 2,
    "erken": 1,
-   "medyan_48sa": 61522,
+   "medyan_48sa": 62116,
    "tutma_orani": 50,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "Balyoz Sallamanın 3 Farklı Yolu: Sondaki Çırağa Gülmekten Duramayacaksın! 😂 #shorts",
-    "i48": 121740
+    "i48": 122936
    }
   },
   {
@@ -1266,7 +1266,7 @@
    "neden": "son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir",
    "olculen": 10,
    "erken": 1,
-   "medyan_48sa": 7720,
+   "medyan_48sa": 7724,
    "tutma_orani": 20,
    "izlenme_yuzde": 82,
    "en_iyi": {
@@ -1314,12 +1314,12 @@
    "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 1,
    "erken": 0,
-   "medyan_48sa": 61951,
+   "medyan_48sa": 62100,
    "tutma_orani": 100,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "Duvarın İçine Yılan Saldılar, Fareler Kovaya Birer Birer Atladı! 🐍 #shorts",
-    "i48": 61951
+    "i48": 62100
    }
   },
   {
@@ -1373,14 +1373,14 @@
  ],
  "esikler": {
   "Kozmos Lab": 103,
-  "Ömür Dediğin": 285,
-  "Yolu Seç !": 19271,
-  "Kozmos Lab TR": 244,
-  "Nasıl Yapıldı": 261,
-  "Estudio Antiguo": 188,
-  "LVL MAX": 3315,
   "Ancient Studio": 219,
-  "Antik Stüdyo": 637
+  "Ömür Dediğin": 285,
+  "Estudio Antiguo": 188,
+  "Nasıl Yapıldı": 261,
+  "Antik Stüdyo": 637,
+  "Kozmos Lab TR": 244,
+  "LVL MAX": 3315,
+  "Yolu Seç !": 19361
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1622,7 +1622,7 @@
    },
    "21:00": {
     "n": 10,
-    "medyan": 2270
+    "medyan": 2266
    }
   },
   "Nasıl Yapıldı": {
@@ -2310,21 +2310,21 @@
    "kanal": "Yolu Seç !",
    "vid": "PgrHxTF0wNg",
    "baslik": "İş Kazası Tazminatında Yemek ve Servis Parası Hesaba Katılır mı? (2026) #shorts",
-   "neden": "'KARA KUTU' serisi durduruldu; bu slotu İlginç Anlar, Komik Anlar, İnsanlık Dersleri, Yaban Hayatı kullanır"
+   "neden": "'KARA KUTU' serisi durduruldu; bu slotu Komik Anlar, İlginç Anlar, İnsanlık Dersleri, Yaban Hayatı kullanır"
   },
   {
    "tur": "ERTELE",
    "kanal": "Yolu Seç !",
    "vid": "Th2trO3onPE",
    "baslik": "Müteahhit Evi Geç Teslim Etti! Anahtarı Şerhsiz Alınca Tazminat Yanar mı? #shorts",
-   "neden": "'KARA KUTU' serisi durduruldu; bu slotu İlginç Anlar, Komik Anlar, İnsanlık Dersleri, Yaban Hayatı kullanır"
+   "neden": "'KARA KUTU' serisi durduruldu; bu slotu Komik Anlar, İlginç Anlar, İnsanlık Dersleri, Yaban Hayatı kullanır"
   },
   {
    "tur": "ERTELE",
    "kanal": "Yolu Seç !",
    "vid": "jvzo6R95Jq0",
    "baslik": "Ev Sahibi 'Evi Alıcıya Göster' Diye Doğrudan Dava Açabilir mi? (2026) #shorts",
-   "neden": "'KARA KUTU' serisi durduruldu; bu slotu İlginç Anlar, Komik Anlar, İnsanlık Dersleri, Yaban Hayatı kullanır"
+   "neden": "'KARA KUTU' serisi durduruldu; bu slotu Komik Anlar, İlginç Anlar, İnsanlık Dersleri, Yaban Hayatı kullanır"
   },
   {
    "tur": "ERTELE",
@@ -2390,7 +2390,7 @@
   "Kozmos Lab TR: son 6 Short'tan 3 tanesi tuttu (eşik 244 izlenme / 48 sa).",
   "LVL MAX: son 6 Short'tan 0 tanesi tuttu (eşik 3315 izlenme / 48 sa).",
   "Nasıl Yapıldı: son 6 Short'tan 6 tanesi tuttu (eşik 261 izlenme / 48 sa).",
-  "Yolu Seç !: son 6 Short'tan 2 tanesi tuttu (eşik 19271 izlenme / 48 sa).",
+  "Yolu Seç !: son 6 Short'tan 2 tanesi tuttu (eşik 19361 izlenme / 48 sa).",
   "Ömür Dediğin: son 6 Short'tan 6 tanesi tuttu (eşik 285 izlenme / 48 sa).",
   "Ancient Studio · Tarihi Magazin: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Ancient Studio · Tarihin Patileri: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
@@ -2465,7 +2465,7 @@
   {
    "kanal": "Yolu Seç !",
    "baslik": "Balyoz Sallamanın 3 Farklı Yolu: Sondaki Çırağa Gülmekten Duramayacaksın! 😂 #shorts",
-   "i48": 121740
+   "i48": 122936
   },
   {
    "kanal": "Yolu Seç !",
@@ -2475,7 +2475,7 @@
   {
    "kanal": "Yolu Seç !",
    "baslik": "Duvarın İçine Yılan Saldılar, Fareler Kovaya Birer Birer Atladı! 🐍 #shorts",
-   "i48": 61951
+   "i48": 62100
   },
   {
    "kanal": "LVL MAX",

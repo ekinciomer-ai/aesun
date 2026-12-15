@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-15T16:29+03:00",
+ "olusturma": "2026-12-15T16:39+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -337,12 +337,12 @@
    "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 1,
    "erken": 0,
-   "medyan_48sa": 1697,
+   "medyan_48sa": 1696,
    "tutma_orani": 100,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "Ninelerimiz lohusayı neden 40 gün yalnız bırakmazdı? 🩸 Albastı",
-    "i48": 1697
+    "i48": 1696
    }
   },
   {
@@ -1172,12 +1172,12 @@
    "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 2,
    "erken": 1,
-   "medyan_48sa": 66272,
+   "medyan_48sa": 67014,
    "tutma_orani": 50,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "Balyoz Sallamanın 3 Farklı Yolu: Sondaki Çırağa Gülmekten Duramayacaksın! 😂 #shorts",
-    "i48": 131240
+    "i48": 132717
    }
   },
   {
@@ -1251,12 +1251,12 @@
    "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 1,
    "erken": 0,
-   "medyan_48sa": 3815,
+   "medyan_48sa": 3825,
    "tutma_orani": 0,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "Füze Yağmurundan Kaçan Jet: Son Saniyeye Kadar İnanılmaz Manevralar! ✈️🔥 #shorts",
-    "i48": 3815
+    "i48": 3825
    }
   },
   {
@@ -1266,7 +1266,7 @@
    "neden": "son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir",
    "olculen": 10,
    "erken": 1,
-   "medyan_48sa": 7735,
+   "medyan_48sa": 7738,
    "tutma_orani": 20,
    "izlenme_yuzde": 82,
    "en_iyi": {
@@ -1314,12 +1314,12 @@
    "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 1,
    "erken": 0,
-   "medyan_48sa": 62626,
+   "medyan_48sa": 62772,
    "tutma_orani": 100,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "Duvarın İçine Yılan Saldılar, Fareler Kovaya Birer Birer Atladı! 🐍 #shorts",
-    "i48": 62626
+    "i48": 62772
    }
   },
   {
@@ -1372,15 +1372,15 @@
   }
  ],
  "esikler": {
-  "Nasıl Yapıldı": 261,
-  "Estudio Antiguo": 188,
-  "Antik Stüdyo": 637,
   "Ancient Studio": 219,
-  "Ömür Dediğin": 285,
-  "Yolu Seç !": 19950,
-  "LVL MAX": 3315,
+  "Kozmos Lab TR": 244,
   "Kozmos Lab": 103,
-  "Kozmos Lab TR": 244
+  "Yolu Seç !": 20058,
+  "LVL MAX": 3315,
+  "Nasıl Yapıldı": 261,
+  "Antik Stüdyo": 637,
+  "Estudio Antiguo": 188,
+  "Ömür Dediğin": 285
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1622,7 +1622,7 @@
    },
    "21:00": {
     "n": 10,
-    "medyan": 2270
+    "medyan": 2274
    }
   },
   "Nasıl Yapıldı": {
@@ -2390,7 +2390,7 @@
   "Kozmos Lab TR: son 6 Short'tan 3 tanesi tuttu (eşik 244 izlenme / 48 sa).",
   "LVL MAX: son 6 Short'tan 0 tanesi tuttu (eşik 3315 izlenme / 48 sa).",
   "Nasıl Yapıldı: son 6 Short'tan 6 tanesi tuttu (eşik 261 izlenme / 48 sa).",
-  "Yolu Seç !: son 6 Short'tan 2 tanesi tuttu (eşik 19950 izlenme / 48 sa).",
+  "Yolu Seç !: son 6 Short'tan 2 tanesi tuttu (eşik 20058 izlenme / 48 sa).",
   "Ömür Dediğin: son 6 Short'tan 6 tanesi tuttu (eşik 285 izlenme / 48 sa).",
   "Ancient Studio · Tarihi Magazin: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Ancient Studio · Tarihin Patileri: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
@@ -2465,7 +2465,7 @@
   {
    "kanal": "Yolu Seç !",
    "baslik": "Balyoz Sallamanın 3 Farklı Yolu: Sondaki Çırağa Gülmekten Duramayacaksın! 😂 #shorts",
-   "i48": 131240
+   "i48": 132717
   },
   {
    "kanal": "Yolu Seç !",
@@ -2475,7 +2475,7 @@
   {
    "kanal": "Yolu Seç !",
    "baslik": "Duvarın İçine Yılan Saldılar, Fareler Kovaya Birer Birer Atladı! 🐍 #shorts",
-   "i48": 62626
+   "i48": 62772
   },
   {
    "kanal": "LVL MAX",

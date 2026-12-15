@@ -246,6 +246,9 @@ _davalar.bagla(roller)
 import ses as _ses   # Ses Üretim Atölyesi (Özel Alan · VoxCPM2)
 app.include_router(_ses.router)
 _ses.bagla(roller)
+import calisma as _calisma   # Ders Çalışma (Özel Alan): öğrenci kayıtları, şifreli, yalnız sunucuda
+app.include_router(_calisma.router)
+_calisma.bagla(roller, esitle, DURUM, VERI)
 
 # ---- Müşteri Monitoring (AEMonitoring'den ayrı veri: /musteri, aesun-musteri kapsayıcısı yazar) ----
 MUSTERI = Path(os.environ.get("MUSTERI_VERI", "/musteri"))

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ders Çalışma · 10. Sınıf</title>
+<script>(function(){var S=null;try{var o=JSON.parse(localStorage.getItem('ae_portal')||'null');if(o&&o.S&&Date.now()<(o.son||0))S=o.S;}catch(e){}if(!S||!(S.ka||(S.anahtarlar||{}).oz_calisma)){location.replace('../portal/?git=calisma');return;}window._AE_S=S;})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#18224f;--mut:#5a6488;--line:#e1e5f2;--card:#f4f6fc;--band:#1b2a6b;--acc:#e4572e;--ok:#1f8a4c;--no:#c62f2f;--hl:#ffe773}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;line-height:1.15;margin:0 0 .4em}
+.w{max-width:980px;margin:0 auto;padding:0 16px}
+button,select{font:inherit;font-weight:600;border:0;border-radius:12px;min-height:48px;padding:10px 16px;cursor:pointer;background:var(--card);color:var(--ink)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{background:var(--band);color:#fff}.btn.acc{background:var(--acc)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff;padding:18px 0 22px}
+header .w{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header h1{font-size:clamp(24px,4vw,34px);color:#fff;margin:0}
+header p{margin:2px 0 0;color:#cfd6f3}
+header a{color:#fff;font-weight:600}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;max-width:980px;margin:0 auto}
+.tabs button{flex:none}.tabs button[aria-pressed=true]{background:var(--acc);color:#fff}
+</style>
+<header><div class="w">
+<div><h1>Ders Çalışma</h1><p id="hos">10. sınıf · eksik konulardan çözümlü sorular</p></div>
+<a href="../portal/">← Portal</a>
+</div></header>
+<nav class="tabs" aria-label="Bölümler">
+<button data-v="calis" aria-pressed="true">Konu çalış</button>
+<button data-v="deneme" aria-pressed="false">Mini deneme</button>
+<button data-v="yanlis" aria-pressed="false">Yanlışlarım</button>
+<button data-v="durum" aria-pressed="false">İlerlemem</button>
+<button data-v="kaynak" aria-pressed="false">Kaynaklar</button>
+</nav>
+
+<style>
+.v{display:none;padding:10px 0 40px}.v.on{display:block}
+.filt{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 16px}
+.filt select{flex:1 1 220px;border:1px solid var(--line);background:#fff}
+.qc{border:1px solid var(--line);border-radius:18px;padding:20px;background:#fff;box-shadow:0 2px 10px rgba(27,42,107,.06)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--mut);margin-bottom:8px}
+.meta span{background:var(--card);border-radius:999px;padding:2px 10px}
+.qt{font-size:18.5px;margin:4px 0 14px;white-space:pre-line}
+.op{display:grid;gap:9px}
+.op button{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fff;border:2px solid var(--line);font-weight:400}
+.op button b{font-family:Lexend;flex:none;width:1.6em;color:var(--mut)}
+.op button.dogru{border-color:var(--ok);background:#e9f7ef}.op button.yanlis{border-color:var(--no);background:#fdecec}
+.ac{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--card);display:none}
+.ac.on{display:block}.ac h3{font-size:16px;margin:0 0 4px}
+.nav2{display:flex;gap:10px;justify-content:space-between;margin-top:16px;flex-wrap:wrap}
+.not{border-left:5px solid var(--acc);background:var(--card);border-radius:0 12px 12px 0;padding:10px 14px;margin:0 0 14px;font-size:15.5px}
+.bos{padding:30px;text-align:center;color:var(--mut);background:var(--card);border-radius:16px}
+.say{font-family:Lexend;font-size:15px;color:var(--mut)}
+</style>
+<main class="w">
+<section class="v on" id="v-calis">
+<div class="filt"><select id="fDers" aria-label="Ders"></select><select id="fKonu" aria-label="Konu"></select></div>
+<div id="konuNot"></div>
+<div id="calisKutu"></div>
+</section>
+
+<section class="v" id="v-deneme">
+<div id="denemeKutu"></div>
+</section>
+
+<section class="v" id="v-yanlis">
+<div id="yanlisKutu"></div>
+</section>
+
+<style>
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--line);overflow:hidden}.bar i s{display:block;height:100%;background:var(--ok)}
+.bar em{font-style:normal;text-align:right;color:var(--mut)}
+@media(max-width:560px){.bar{grid-template-columns:minmax(0,1fr) 4em}.bar i{grid-column:1/-1;order:3}}
+.kpi{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 18px}.kpi div{flex:1 1 140px;background:var(--card);border-radius:14px;padding:12px 14px}.kpi strong{display:block;font-family:Lexend;font-size:28px}
+</style>
+<section class="v" id="v-durum"><div id="durumKutu"></div></section>
+
+<style>
+.kay{display:grid;gap:12px}.kay a{display:block;padding:14px 16px;border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none}
+.kay a b{display:block;font-family:Lexend;font-weight:500}.kay a span{color:var(--mut);font-size:15px}
+</style>
+<section class="v" id="v-kaynak">
+<h2>Ücretsiz ve resmî kaynaklar</h2>
+<p>Yayınevi denemeleri (4K, Eğitim Vadisi, Esen, Limit…) kuruma satılan kitapçıklar; internette dolaşan PDF'leri izinsiz kopyadır. Okulun dağıttığı kitapçıkları sakla, çözümlerini yayınevlerinin YouTube video çözümlerinden izle. Aşağıdakiler MEB'in ücretsiz kaynakları:</p>
+<div class="kay">
+<a href="https://apps.apple.com/app/id1550749140" target="_blank" rel="noopener"><b>OGM Materyal Soru Bankası (iPad uygulaması)</b><span>MEB'in resmî uygulaması; 9–12. sınıf tüm dersler, ünite ünite binlerce soru. Ücretsiz.</span></a>
+<a href="https://ogmmateryal.eba.gov.tr/" target="_blank" rel="noopener"><b>OGM Materyal web sitesi</b><span>Çalışma defterleri, konu özetleri, tarama testleri, ders kitaplarının etkileşimli hâli.</span></a>
+<a href="https://tymm.meb.gov.tr/kitap/120/matematik-dersi-10sinif-destekleme-etkinlikleri" target="_blank" rel="noopener"><b>Maarif Modeli 10. sınıf destekleme etkinlikleri</b><span>Matematik, fizik, tarih, edebiyat… eksik kapatmaya yönelik resmî etkinlik kitapları (PDF).</span></a>
+<a href="https://tymm.meb.gov.tr/kitap/76/matematik-10.sinif-ders-kitabi" target="_blank" rel="noopener"><b>10. sınıf Maarif ders kitapları (PDF)</b><span>Okulda okutulan MEB kitabının tamamı; sayfa ödevleri için de.</span></a>
+<a href="https://tymm.meb.gov.tr/tarih-dersi/unite/36" target="_blank" rel="noopener"><b>Tarih 1. ünite öğrenme çıktıları</b><span>Türkistan'dan Türkiye'ye (1040–1299): neyin sorulacağını gösterir.</span></a>
+</div>
+</section>
+</main>
+
+<script>
+{
+const S=window._AE_S||{};const KUL=(S.kul||'misafir');const KEY='calisma:'+KUL;
+const L='ABCDE';
+const NOT={
+'Açıortay ve kenarortay':'İç açıortay: |AB|/|AC| = |BD|/|DC| · Açıortay uzunluğu: n² = b·c − x·y · Kenarortay: Va² = (2b²+2c²−a²)/4 · Ağırlık merkezi kenarortayı köşeden 2k, kenardan k böler · Dik üçgende hipotenüse ait kenarortay = hipotenüs/2.',
+'Dik üçgende trigonometri':'sin = karşı/hipotenüs · cos = komşu/hipotenüs · tan = karşı/komşu · sin²x+cos²x = 1 · sin(90°−x) = cos x · 30-60-90 → 1 : √3 : 2 · 45-45-90 → 1 : 1 : √2.',
+'Sinüs-kosinüs teoremi ve alan':'a/sinA = 2R · a² = b² + c² − 2bc·cosA · Alan = ½·b·c·sinA.',
+'Bir boyutta hareket':'Konum-zaman eğimi = hız · Hız-zaman eğimi = ivme, alanı = yer değiştirme · v = v₀+at · x = v₀t+½at² · v² = v₀²+2ax.',
+'Tepkimeler, mol, karışımlar':'n = m/MA · 1 mol = 6,02·10²³ tanecik · NŞA 1 mol gaz = 22,4 L · Kütle korunur · Asit+baz → tuz+su · Çözünme-çökelme: çökelek oluşur.',
+'Fotosentez ve solunum':'Fotosentez: 6CO₂+6H₂O → C₆H₁₂O₆+6O₂; O₂ sudan gelir; Calvin stromada · Oksijenli solunum mitokondride son evreler · Fermantasyon: oksijensiz, net 2 ATP; etil alkolde CO₂ çıkar, laktik asitte çıkmaz.',
+'Türkistan\'dan Türkiye\'ye':'1040 Dandanakan · 1048 Pasinler · 1071 Malazgirt · 1075 Türkiye Selçuklu · 1096 I. Haçlı · 1176 Miryokefalon · 1243 Kösedağ · İkta, Divan-ı Saltanat, Nizamiye medreseleri.',
+'Yer\'in iç yapısı ve levhalar':'Kabuk → manto (konveksiyon akımları) → sıvı dış çekirdek → katı iç çekirdek · Litosfer = kabuk + üst mantonun katı kısmı · Uzaklaşan / yaklaşan / yanal levha sınırları.',
+'Şiir, halk edebiyatı, tamlama':'Redif: aynı görevdeki ek/sözcük; kafiye redif çıkarılınca kalan ses benzerliği · Mani 7\'li hece, aaxa · Koşma 11\'li · Belirtili: kapının kolu; belirtisiz: kapı kolu; takısız: taş köprü.',
+'Paragraf':'Önce soru kökünü oku · Ana düşünce çoğu kez ilk ya da son cümlede · Olumsuz köke (değinilmemiştir) dikkat.'
+};
+const Q=[
+// Matematik · açıortay-kenarortay
+{d:'Matematik',k:'Açıortay ve kenarortay',q:'ABC üçgeninde [AD], A açısının iç açıortayıdır ve D noktası [BC] üzerindedir.\n|AB| = 6 cm, |AC| = 9 cm, |BC| = 10 cm olduğuna göre |BD| kaç cm\'dir?',o:['3','4','5','6','8'],a:1,c:'|BD|/|DC| = |AB|/|AC| = 6/9 = 2/3. BC = 10 cm, 2+3 = 5 parçaya bölünür, bir parça 2 cm. |BD| = 2·2 = 4 cm.'},
+{d:'Matematik',k:'Açıortay ve kenarortay',q:'ABC üçgeninde [AD], A açısının iç açıortayıdır. |AB| = 6 cm, |AC| = 9 cm, |BD| = 4 cm ve |DC| = 6 cm olduğuna göre açıortay uzunluğu |AD| kaç cm\'dir?',o:['√26','5','√34','√30','6'],a:3,c:'Açıortay uzunluğu: n² = b·c − x·y = 6·9 − 4·6 = 54 − 24 = 30. |AD| = √30 cm.'},
+{d:'Matematik',k:'Açıortay ve kenarortay',q:'Kenar uzunlukları |AB| = 5, |AC| = 7 ve |BC| = 8 birim olan ABC üçgeninde, A köşesinden çizilen kenarortayın uzunluğu kaç birimdir?',o:['√19','2√6','√21','5','√23'],a:2,c:'Va² = (2b² + 2c² − a²)/4 = (2·49 + 2·25 − 64)/4 = (98 + 50 − 64)/4 = 84/4 = 21. Va = √21.'},
+{d:'Matematik',k:'Açıortay ve kenarortay',q:'Üçgen biçimindeki bir parkın tam ortasına (ağırlık merkezine) çeşme yapılacak. A köşesinden karşı kenarın orta noktasına giden yol 12 m\'dir.\nÇeşme A köşesine kaç m uzaklıktadır?',o:['4','6','9','8','10'],a:3,c:'Ağırlık merkezi kenarortayı köşeden 2k, kenardan k olacak şekilde böler: 3k = 12 → k = 4. Köşeye uzaklık 2k = 8 m.'},
+{d:'Matematik',k:'Açıortay ve kenarortay',q:'A açısı 90° olan ABC dik üçgeninde |BC| = 14 cm\'dir. D noktası [BC]\'nin orta noktası olduğuna göre |AD| kaç cm\'dir?',o:['7','6','8','10','14'],a:0,c:'Dik üçgende hipotenüse ait kenarortay hipotenüsün yarısıdır: 14/2 = 7 cm.'},
+{d:'Matematik',k:'Açıortay ve kenarortay',q:'ABC üçgeninde |AB| = 6, |AC| = 4 ve |BC| = 5 birimdir. A köşesindeki dış açıortay BC doğrusunu C tarafında E noktasında kesiyor.\n|CE| kaç birimdir?',o:['6','8','12','15','10'],a:4,c:'Dış açıortay: |BE|/|CE| = |AB|/|AC| = 6/4 = 3/2. |BE| = 5 + |CE| → 2(5 + CE) = 3·CE → 10 = CE. |CE| = 10.'},
+// Matematik · trigonometri
+{d:'Matematik',k:'Dik üçgende trigonometri',q:'x dar açı ve sin x = 3/5 olduğuna göre tan x kaçtır?',o:['4/3','3/4','4/5','3/5','5/4'],a:1,c:'Karşı 3, hipotenüs 5 → komşu 4 (3-4-5 üçgeni). tan x = karşı/komşu = 3/4.'},
+{d:'Matematik',k:'Dik üçgende trigonometri',q:'Yerle 30° açı yapan 8 m uzunluğundaki bir rampanın en üst noktası yerden kaç m yüksektedir?',o:['2','4√3','4','6','8'],a:2,c:'Yükseklik = rampa · sin30° = 8 · 1/2 = 4 m. (Rampa hipotenüs, yükseklik 30°\'nin karşısındaki kenar.)'},
+{d:'Matematik',k:'Dik üçgende trigonometri',q:'cos²20° + cos²70° ifadesinin değeri kaçtır?',o:['0','1/2','√2','1','2'],a:3,c:'cos70° = sin20° (tümler açılar). cos²20° + sin²20° = 1.'},
+{d:'Matematik',k:'Dik üçgende trigonometri',q:'Dik kenarları 5 cm ve 12 cm olan bir dik üçgende, en küçük açının sinüsü kaçtır?',o:['5/12','12/13','5/13','13/12','12/5'],a:2,c:'Hipotenüs = 13 (5-12-13). En küçük açı en kısa kenarın (5) karşısındadır: sin = 5/13.'},
+{d:'Matematik',k:'Dik üçgende trigonometri',q:'Güneş ışınları yerle 60° açı yaparken 30 m yüksekliğindeki bir binanın gölgesi kaç m olur?',o:['10√3','10','15','15√3','30'],a:0,c:'tan60° = yükseklik/gölge → √3 = 30/gölge → gölge = 30/√3 = 10√3 m.'},
+{d:'Matematik',k:'Dik üçgende trigonometri',q:'İkizkenar dik üçgenin hipotenüsü 8√2 cm ise dik kenarlarından biri kaç cm\'dir?',o:['4','4√2','8','8√2','16'],a:2,c:'45-45-90 üçgeninde kenarlar 1 : 1 : √2 oranındadır. Hipotenüs 8√2 → dik kenar 8 cm.'},
+// Matematik · sinüs-kosinüs
+{d:'Matematik',k:'Sinüs-kosinüs teoremi ve alan',q:'ABC üçgeninde A açısı 30° ve |BC| = 5 cm\'dir. Üçgenin çevrel çemberinin yarıçapı kaç cm\'dir?',o:['2,5','5','5√3','10','5√2'],a:1,c:'Sinüs teoremi: a/sinA = 2R → 5/(1/2) = 10 = 2R → R = 5 cm.'},
+{d:'Matematik',k:'Sinüs-kosinüs teoremi ve alan',q:'İki yolun kesiştiği noktadan çıkan yollar arasındaki açı 60°\'dir. Bir yolda 5 km, diğerinde 8 km gidilen noktalar arasındaki kuş uçuşu uzaklık kaç km\'dir?',o:['6','√89','8','7','√39'],a:3,c:'Kosinüs teoremi: d² = 5² + 8² − 2·5·8·cos60° = 25 + 64 − 40 = 49 → d = 7 km.'},
+{d:'Matematik',k:'Sinüs-kosinüs teoremi ve alan',q:'İki kenarı 6 m ve 10 m, bu kenarlar arasındaki açısı 30° olan üçgen biçimli bir bahçenin alanı kaç m²\'dir?',o:['30','15√3','15','60','20'],a:2,c:'Alan = ½·6·10·sin30° = ½·60·½ = 15 m².'},
+{d:'Matematik',k:'Sinüs-kosinüs teoremi ve alan',q:'Kenarları a = 7, b = 5 ve c = 3 birim olan üçgende, en uzun kenarın karşısındaki açı kaç derecedir?',o:['60','90','135','150','120'],a:4,c:'cosA = (b² + c² − a²)/(2bc) = (25 + 9 − 49)/30 = −15/30 = −1/2 → A = 120°.'},
+// Fizik
+{d:'Fizik',k:'Bir boyutta hareket',q:'Bir koşucu 400 m\'lik pistte bir tam tur atıp başladığı noktaya dönüyor.\nKoşucunun aldığı yol ve yer değiştirmesi için ne söylenebilir?',o:['Yol 0, yer değiştirme 400 m','Yol 400 m, yer değiştirme 400 m','Yol 400 m, yer değiştirme 0','Yol 200 m, yer değiştirme 0','İkisi de 0'],a:2,c:'Yol alınan toplam mesafedir (400 m). Yer değiştirme ilk ve son konum farkıdır; aynı noktaya dönüldüğü için 0.'},
+{d:'Fizik',k:'Bir boyutta hareket',q:'Konum-zaman grafiği başlangıç noktasından geçen düz bir doğru olan bir araç, 5 s\'de 20 m konumuna geliyor.\nAracın hızı kaç m/s\'dir?',o:['2','5','10','4','100'],a:3,c:'Konum-zaman grafiğinin eğimi hızı verir: 20 m / 5 s = 4 m/s.'},
+{d:'Fizik',k:'Bir boyutta hareket',q:'4 m/s hızla giden bir bisikletli 2 m/s² sabit ivmeyle hızlanıyor. 5 s sonra hızı kaç m/s olur?',o:['14','10','9','12','20'],a:0,c:'v = v₀ + a·t = 4 + 2·5 = 14 m/s.'},
+{d:'Fizik',k:'Bir boyutta hareket',q:'Durgun hâlden 4 m/s² sabit ivmeyle harekete başlayan bir araç 3 s\'de kaç m yol alır?',o:['12','36','24','18','6'],a:3,c:'x = v₀t + ½at² = 0 + ½·4·3² = 2·9 = 18 m.'},
+{d:'Fizik',k:'Bir boyutta hareket',q:'Hız-zaman grafiğinde bir araç 0–4 s arasında 10 m/s sabit hızla gidiyor, 4–6 s arasında hızı düzgün şekilde 0\'a iniyor.\n0–6 s arasındaki yer değiştirme kaç m\'dir?',o:['40','50','60','45','30'],a:1,c:'Hız-zaman grafiğinin altındaki alan yer değiştirmedir: dikdörtgen 10·4 = 40 m + üçgen ½·2·10 = 10 m → 50 m.'},
+{d:'Fizik',k:'Bir boyutta hareket',q:'Doğrusal yolda giden bir aracın hızı doğu yönünde, ivmesi batı yönündedir. Araç için hangisi kesinlikle doğrudur?',o:['Hızlanıyordur','Sabit hızla gidiyordur','Batıya gidiyordur','Yavaşlıyordur','Duruyordur'],a:3,c:'Hız ve ivme zıt yönlüyse cisim yavaşlar. (Aynı yönlüyse hızlanır.)'},
+{d:'Fizik',k:'Bir boyutta hareket',q:'20 m/s hızla giden bir otomobil fren yapınca 5 m/s² büyüklüğünde sabit ivmeyle yavaşlayıp duruyor.\nFren mesafesi kaç m\'dir?',o:['20','80','40','100','50'],a:2,c:'v² = v₀² + 2ax → 0 = 400 − 2·5·x → x = 400/10 = 40 m.'},
+// Kimya
+{d:'Kimya',k:'Tepkimeler, mol, karışımlar',q:'2 mol CO₂ gazının kütlesi kaç gramdır? (C: 12, O: 16)',o:['44','56','88','22','132'],a:2,c:'CO₂ mol kütlesi = 12 + 2·16 = 44 g/mol. 2 mol · 44 = 88 g.'},
+{d:'Kimya',k:'Tepkimeler, mol, karışımlar',q:'Normal şartlarda 0,5 mol gaz kaç litre hacim kaplar?',o:['22,4','5,6','44,8','11,2','2,24'],a:3,c:'NŞA\'da 1 mol gaz 22,4 L. 0,5 mol → 11,2 L.'},
+{d:'Kimya',k:'Tepkimeler, mol, karışımlar',q:'HCl + NaOH → NaCl + H₂O tepkimesi hangi türdendir?',o:['Yanma','Asit-baz (nötralleşme)','Analiz','Çözünme-çökelme','Sentez'],a:1,c:'Asit (HCl) ile baz (NaOH) tepkimeye girip tuz (NaCl) ve su oluşturuyor: nötralleşme.'},
+{d:'Kimya',k:'Tepkimeler, mol, karışımlar',q:'A + B → C tepkimesinde 10 g A ile 6 g B artansız tepkimeye giriyor. Kaç gram C oluşur?',o:['4','10','6','60','16'],a:4,c:'Kütlenin korunumu: girenlerin toplam kütlesi = ürünlerin kütlesi. 10 + 6 = 16 g.'},
+{d:'Kimya',k:'Tepkimeler, mol, karışımlar',q:'Mutfakta karışan zeytinyağı ve suyu birbirinden ayırmak için en uygun yöntem hangisidir?',o:['Süzme','Mıknatısla ayırma','Ayırma hunisi','Kristallendirme','Eleme'],a:2,c:'Birbiri içinde çözünmeyen ve yoğunlukları farklı iki sıvı ayırma hunisiyle ayrılır.'},
+{d:'Kimya',k:'Tepkimeler, mol, karışımlar',q:'Aşağıdakilerden hangisi bir bileşiktir?',o:['Hava','Tuzlu su','Bronz','Su','Çelik'],a:3,c:'Su (H₂O) sabit oranlı bir bileşiktir. Hava, tuzlu su, bronz ve çelik karışımdır (oranları değişebilir).'},
+{d:'Kimya',k:'Tepkimeler, mol, karışımlar',q:'İki renksiz çözelti karıştırıldığında kabın dibinde beyaz bir katı birikiyor. Bu olay en çok hangi tepkime türüne örnektir?',o:['Yanma','Nötralleşme','Çözünme-çökelme','Analiz','Hâl değişimi'],a:2,c:'Çözeltilerdeki iyonlar suda az çözünen bir katı (çökelek) oluşturuyor: çözünme-çökelme tepkimesi.'},
+// Biyoloji
+{d:'Biyoloji',k:'Fotosentez ve solunum',q:'Fotosentezde atmosfere verilen oksijen gazı hangi maddenin parçalanmasından gelir?',o:['Glikoz','Karbondioksit','Klorofil','Su','ATP'],a:3,c:'Işığa bağlı tepkimelerde su parçalanır (fotoliz); O₂ buradan açığa çıkar.'},
+{d:'Biyoloji',k:'Fotosentez ve solunum',q:'Fotosentezde CO₂\'nin bağlanıp glikoz üretildiği ışıktan bağımsız tepkimeler kloroplastın neresinde gerçekleşir?',o:['Tilakoit zarı','Dış zar','Stroma','Mitokondri','Sitoplazma'],a:2,c:'Işığa bağlı tepkimeler tilakoitte, ışıktan bağımsız tepkimeler (Calvin döngüsü) stromada olur.'},
+{d:'Biyoloji',k:'Fotosentez ve solunum',q:'Ağır egzersiz sonrası kaslarda yorgunluk yapan laktik asit fermantasyonu için hangisi doğrudur?',o:['CO₂ açığa çıkar','Oksijen kullanılır','Mitokondride gerçekleşir','Net 2 ATP üretilir','Etil alkol oluşur'],a:3,c:'Laktik asit fermantasyonu oksijensiz, sitoplazmada gerçekleşir; net 2 ATP üretilir, CO₂ çıkmaz.'},
+{d:'Biyoloji',k:'Fotosentez ve solunum',q:'Mayalı hamurun kabarmasına neden olan gaz hangisidir ve hangi olayla oluşur?',o:['O₂ · fotosentez','CO₂ · etil alkol fermantasyonu','CO₂ · laktik asit fermantasyonu','H₂ · solunum','N₂ · kemosentez'],a:1,c:'Maya etil alkol fermantasyonu yapar; açığa çıkan CO₂ hamuru kabartır.'},
+{d:'Biyoloji',k:'Fotosentez ve solunum',q:'Kemosentez için hangisi yanlıştır?',o:['Bazı bakteriler yapar','İnorganik maddelerin yükseltgenmesinden enerji elde edilir','Organik besin üretilir','Işık enerjisi kullanılır','Karanlık ortamda da gerçekleşebilir'],a:3,c:'Kemosentezde ışık değil, kimyasal enerji (inorganik maddelerin yükseltgenmesi) kullanılır.'},
+{d:'Biyoloji',k:'Fotosentez ve solunum',q:'Bir deneyde ışık şiddeti artırıldıkça fotosentez hızı önce artıyor, sonra sabit kalıyor.\nHızın sabit kalmasının en olası nedeni nedir?',o:['Bitkinin ölmesi','Işığın zararlı olması','Başka bir faktörün (ör. CO₂) sınırlayıcı olması','Klorofilin artması','Suyun fazla olması'],a:2,c:'En az bulunan faktör hızı sınırlar. Işık yeterli hâle gelince CO₂ miktarı ya da sıcaklık sınırlayıcı olur.'},
+// Tarih
+{d:'Tarih',k:'Türkistan\'dan Türkiye\'ye',q:'1040 Dandanakan Savaşı\'nın en önemli sonucu hangisidir?',o:['Anadolu\'nun kapılarının açılması','Büyük Selçuklu Devleti\'nin kurulması','Haçlı Seferleri\'nin başlaması','Türkiye Selçuklu Devleti\'nin kurulması','Bizans\'ın Anadolu\'yu geri alma ümidini yitirmesi'],a:1,c:'Selçuklular Gaznelileri yenerek Büyük Selçuklu Devleti\'ni kurdu. Anadolu\'nun kapılarının açılması 1071 Malazgirt\'in sonucudur.'},
+{d:'Tarih',k:'Türkistan\'dan Türkiye\'ye',q:'Selçuklular ile Bizans arasındaki ilk büyük savaş hangisidir?',o:['Malazgirt','Miryokefalon','Pasinler','Dandanakan','Kösedağ'],a:2,c:'1048 Pasinler Savaşı Selçuklu-Bizans arasındaki ilk büyük savaştır.'},
+{d:'Tarih',k:'Türkistan\'dan Türkiye\'ye',q:'"Bu savaştan sonra Türkler Anadolu\'ya akın akın gelmeye başladı ve ilk Türk beylikleri kuruldu."\nSözü edilen savaş hangisidir?',o:['Malazgirt (1071)','Pasinler (1048)','Katvan (1141)','Kösedağ (1243)','Miryokefalon (1176)'],a:0,c:'1071 Malazgirt Zaferi Anadolu\'nun kapılarını Türklere açtı; Saltuklu, Mengücekli, Danişmentli, Artuklu gibi beylikler kuruldu.'},
+{d:'Tarih',k:'Türkistan\'dan Türkiye\'ye',q:'Miryokefalon Savaşı\'nın (1176) Türk tarihi açısından önemi nedir?',o:['Büyük Selçuklu yıkıldı','İlk Haçlı Seferi başladı','Bizans, Anadolu\'yu Türklerden geri alma ümidini kaybetti','Moğollar Anadolu\'ya girdi','Başkent İznik\'e taşındı'],a:2,c:'Miryokefalon\'dan sonra Bizans savunmaya çekildi; Anadolu\'nun Türk yurdu olduğu kesinleşti.'},
+{d:'Tarih',k:'Türkistan\'dan Türkiye\'ye',q:'Selçuklularda ikta sisteminin amaçları arasında hangisi yoktur?',o:['Hazineye yük olmadan asker beslemek','Üretimin sürekliliğini sağlamak','Vergilerin düzenli toplanması','Merkezi otoriteyi güçlendirmek','Toprağın özel mülk olarak satılmasını sağlamak'],a:4,c:'İkta toprağı devletindir; ikta sahibi yalnız vergi gelirini alır, toprağı satamaz.'},
+{d:'Tarih',k:'Türkistan\'dan Türkiye\'ye',q:'Aşağıdaki eser-yazar eşleştirmelerinden hangisi yanlıştır?',o:['Kutadgu Bilig – Yusuf Has Hacib','Divanü Lügati\'t-Türk – Kaşgarlı Mahmud','Siyasetname – Nizamülmülk','Divan-ı Hikmet – Ahmet Yesevi','Divanü Lügati\'t-Türk – Yusuf Has Hacib'],a:4,c:'Divanü Lügati\'t-Türk Kaşgarlı Mahmud\'undur; Yusuf Has Hacib Kutadgu Bilig\'i yazmıştır.'},
+{d:'Tarih',k:'Türkistan\'dan Türkiye\'ye',q:'1243 Kösedağ Savaşı\'nın sonucu hangisidir?',o:['Türkiye Selçuklu Devleti Moğollara yenildi ve zayıfladı','Bizans Anadolu\'dan çekildi','Büyük Selçuklu kuruldu','Haçlılar Kudüs\'ü aldı','Gazneliler yıkıldı'],a:0,c:'Kösedağ\'da Moğollara yenilen Türkiye Selçuklu Devleti zayıfladı; Anadolu\'da beylikler dönemine giden süreç başladı.'},
+// Coğrafya
+{d:'Coğrafya',k:'Yer\'in iç yapısı ve levhalar',q:'Levhaların hareket etmesine yol açan temel etken hangisidir?',o:['Rüzgârlar','Okyanus akıntıları','Mantodaki konveksiyon akımları','Ay\'ın çekimi','Akarsu aşındırması'],a:2,c:'Astenosferdeki (manto) sıcak-soğuk madde dolaşımı, yani konveksiyon akımları, levhaları hareket ettirir.'},
+{d:'Coğrafya',k:'Yer\'in iç yapısı ve levhalar',q:'Yer\'in katmanlarından hangisi sıvı hâldedir?',o:['Yer kabuğu','İç çekirdek','Litosfer','Dış çekirdek','Okyanus kabuğu'],a:3,c:'Dış çekirdek sıvı, iç çekirdek yüksek basınç nedeniyle katıdır.'},
+{d:'Coğrafya',k:'Yer\'in iç yapısı ve levhalar',q:'Kuzey Anadolu Fayı, levhaların birbirine göre yatay olarak kaydığı bir sınırdır. Bu sınır türü hangisidir?',o:['Uzaklaşan sınır','Yanal (transform) sınır','Dalma-batma sınırı','Çarpışma sınırı','Okyanus ortası sırt'],a:1,c:'Levhalar yan yana kayıyorsa yanal (transform) sınırdır; KAF bunun Türkiye\'deki örneğidir.'},
+{d:'Coğrafya',k:'Yer\'in iç yapısı ve levhalar',q:'Okyanus ortası sırtlar hangi levha sınırında oluşur?',o:['Yaklaşan','Yanal','Uzaklaşan','Çarpışan','Dalma-batma'],a:2,c:'Levhalar birbirinden uzaklaşınca magma yükselir ve yeni okyanus kabuğu oluşur: okyanus ortası sırtları.'},
+{d:'Coğrafya',k:'Yer\'in iç yapısı ve levhalar',q:'Litosfer nedir?',o:['Yalnız yer kabuğu','Yer kabuğu ve üst mantonun katı kısmı','Manto ve dış çekirdek','Atmosferin alt katmanı','Yalnız okyanus tabanı'],a:1,c:'Litosfer = yer kabuğu + üst mantonun katı kısmı. Levhalar litosferin parçalarıdır.'},
+{d:'Coğrafya',k:'Yer\'in iç yapısı ve levhalar',q:'Kireçtaşının yüksek sıcaklık ve basınç altında değişmesiyle oluşan mermer hangi kayaç grubundandır?',o:['Derinlik püskürük','Yüzey püskürük','Tortul','Organik tortul','Başkalaşım (metamorfik)'],a:4,c:'Bir kayacın ısı ve basınçla yapısının değişmesiyle başkalaşım kayaçları oluşur; mermer bunun örneğidir.'},
+// Türkçe
+{d:'Türkçe',k:'Şiir, halk edebiyatı, tamlama',q:'"Bahar geldi bağlara\nSel indi yine dağlara"\nBu dizelerdeki redif hangisidir?',o:['-ağ','-lara','bağ','geldi','-a'],a:1,c:'Redif aynı görevdeki ek/sözcük tekrarıdır: "-lar" (çoğul) + "-a" (yönelme) = "-lara". Kalan "ağ" sesi kafiyedir.'},
+{d:'Türkçe',k:'Şiir, halk edebiyatı, tamlama',q:'Anonim halk edebiyatında genellikle 7\'li hece ölçüsüyle söylenen, kafiye düzeni aaxa olan, ilk iki dizesi çoğu zaman doldurma olan tür hangisidir?',o:['Koşma','Türkü','Mani','Semai','Destan'],a:2,c:'Mani: tek dörtlük, 7\'li hece, aaxa; asıl duygu son iki dizededir.'},
+{d:'Türkçe',k:'Şiir, halk edebiyatı, tamlama',q:'Âşık edebiyatında 11\'li hece ölçüsüyle yazılan, aşk ve doğa konularını işleyen, en güzel örneklerini Karacaoğlan\'ın verdiği tür hangisidir?',o:['Mani','Varsağı','Semai','Koşma','Ninni'],a:3,c:'Koşma 11\'li hece ölçüsüyle yazılır; aşk ve doğa en sık işlenen konulardır.'},
+{d:'Türkçe',k:'Şiir, halk edebiyatı, tamlama',q:'Aşağıdakilerden hangisi belirtisiz ad tamlamasıdır?',o:['Okulun bahçesi','Taş köprü','Çay bardağı','Evin bahçe kapısı','Annemin sesi'],a:2,c:'Belirtisiz ad tamlamasında tamlayan ek almaz, tamlanan iyelik eki alır: çay bardağ-ı. "Taş köprü" takısız, "evin bahçe kapısı" zincirleme tamlamadır.'},
+{d:'Türkçe',k:'Şiir, halk edebiyatı, tamlama',q:'Âşık edebiyatında şairin kendi adını ya da mahlasını şiirin genellikle neresinde söylediği görülür?',o:['İlk dizede','Başlıkta','İlk dörtlükte','Son dörtlükte','Kavuştakta'],a:3,c:'Âşıklar mahlaslarını (tapşırma) genellikle son dörtlükte kullanır.'},
+{d:'Türkçe',k:'Paragraf',q:'"Kitap okumak yalnızca bilgi edinmenin yolu değildir. Okuyan insan başkalarının hayatına girer, farklı bakış açılarını tanır. Bu da onu daha anlayışlı yapar. Kısacası okumak, insanın kendini ve çevresini anlamasına yardım eden bir yolculuktur."\nBu paragrafın ana düşüncesi nedir?',o:['Kitaplar pahalıdır','Okumak yalnızca bilgi kazandırır','Okumak, insanın kendini ve başkalarını anlamasına katkı sağlar','İnsanlar az kitap okumaktadır','Roman, en faydalı türdür'],a:2,c:'"Kısacası" ile başlayan son cümle ana düşünceyi verir: okumak insanın kendini ve çevresini anlamasına yardım eder.'},
+{d:'Türkçe',k:'Paragraf',q:'"Kitap okumak yalnızca bilgi edinmenin yolu değildir. Okuyan insan başkalarının hayatına girer, farklı bakış açılarını tanır. Bu da onu daha anlayışlı yapar. Kısacası okumak, insanın kendini ve çevresini anlamasına yardım eden bir yolculuktur."\nBu paragrafta aşağıdakilerden hangisine değinilmemiştir?',o:['Okumanın bilgi kazandırdığına','Okuyanın farklı bakış açılarını tanıdığına','Okumanın anlayışı artırdığına','Okumanın kendini tanımaya katkısına','Hangi kitapların okunması gerektiğine'],a:4,c:'Olumsuz soru kökü: metinde kitap türü ya da kitap önerisi yoktur.'}
+];
+
+// --- durum (kullanıcıya özel, bu cihazda) ---
+let D={c:{},y:[]};try{D=Object.assign(D,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const kaydet=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+Q.forEach((q,i)=>q.i=i);
+const id=q=>q.i;
+const mix=q=>{const p=karistir(q.o.map((x,i)=>i));return Object.assign({},q,{o:p.map(i=>q.o[i]),a:p.indexOf(q.a)})};
+const $=s=>document.getElementById(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+if(S.ad)$('hos').textContent='Merhaba '+S.ad+' · 10. sınıf eksik konulardan çözümlü sorular';
+
+function isaret(q,sec){const i=id(q);const ok=sec===q.a;D.c[i]=D.c[i]||{d:0,y:0};ok?D.c[i].d++:D.c[i].y++;if(!ok){if(!D.y.includes(i))D.y.push(i)}else{D.y=D.y.filter(x=>x!==i)}kaydet();return ok}
+
+function kart(q,no,top,onCevap,opts){
+  opts=opts||{};
+  const el=document.createElement('div');el.className='qc';
+  el.innerHTML='<div class="meta"><span>'+esc(q.d)+'</span><span>'+esc(q.k)+'</span><span>'+no+' / '+top+'</span></div><div class="qt">'+esc(q.q)+'</div><div class="op">'+q.o.map((x,i)=>'<button type="button" data-i="'+i+'"><b>'+L[i]+')</b><span>'+esc(x)+'</span></button>').join('')+'</div><div class="ac"><h3></h3><div>'+esc(q.c)+'</div></div>';
+  const bs=el.querySelectorAll('.op button');let bitti=false;
+  bs.forEach(b=>b.addEventListener('click',()=>{if(bitti)return;bitti=true;const s=+b.dataset.i;const ok=isaret(q,s);
+    if(!opts.gizli){bs[q.a].classList.add('dogru');if(!ok)b.classList.add('yanlis');const ac=el.querySelector('.ac');ac.classList.add('on');ac.querySelector('h3').textContent=ok?'Doğru!':'Doğru cevap '+L[q.a]+')';}
+    else b.classList.add('dogru');
+    onCevap&&onCevap(ok,s)}));
+  return el;
+}
+
+// --- Konu çalış ---
+const dersler=[...new Set(Q.map(q=>q.d))];
+$('fDers').innerHTML='<option value="">Tüm dersler</option>'+dersler.map(d=>'<option>'+esc(d)+'</option>').join('');
+function konuDoldur(){const d=$('fDers').value;const ks=[...new Set(Q.filter(q=>!d||q.d===d).map(q=>q.k))];$('fKonu').innerHTML='<option value="">Tüm konular</option>'+ks.map(k=>'<option>'+esc(k)+'</option>').join('')}
+let CL=[],CI=0;
+function calisBaslat(){const d=$('fDers').value,k=$('fKonu').value;CL=Q.filter(q=>(!d||q.d===d)&&(!k||q.k===k));CI=0;$('konuNot').innerHTML=k&&NOT[k]?'<div class="not"><b>Hatırla:</b> '+esc(NOT[k])+'</div>':'';calisGoster()}
+function calisGoster(){const kutu=$('calisKutu');kutu.innerHTML='';if(!CL.length){kutu.innerHTML='<div class="bos">Bu seçimde soru yok.</div>';return}
+  const q=mix(CL[CI]);kutu.appendChild(kart(q,CI+1,CL.length));
+  const n=document.createElement('div');n.className='nav2';n.innerHTML='<button type="button" id="cGeri">← Önceki</button><button type="button" class="btn" id="cIleri">'+(CI<CL.length-1?'Sonraki →':'Başa dön')+'</button>';kutu.appendChild(n);
+  $('cGeri').onclick=()=>{CI=Math.max(0,CI-1);calisGoster()};$('cIleri').onclick=()=>{CI=CI<CL.length-1?CI+1:0;calisGoster()}}
+$('fDers').addEventListener('change',()=>{konuDoldur();calisBaslat()});$('fKonu').addEventListener('change',calisBaslat);
+konuDoldur();calisBaslat();
+
+// --- Mini deneme: 12 karışık soru, sonuçta çözümler ---
+let DN=null;
+function karistir(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function denemeGiris(){$('denemeKutu').innerHTML='<div class="qc"><h2>Mini deneme</h2><p>Bütün derslerden karışık 12 soru, 18 dakika. Cevaplar sonda gösterilir. Emin değilsen <b>boş bırak</b>: 4 yanlış 1 doğruyu götürür.</p><button type="button" class="btn acc" id="dBas">Başla</button></div>';$('dBas').onclick=denemeBas}
+function denemeBas(){DN={l:karistir(Q).slice(0,12).map(mix),c:{},i:0,son:Date.now()+18*60e3};denemeSoru();DN.t=setInterval(()=>{const k=Math.max(0,DN.son-Date.now());const s=$('dSure');if(s)s.textContent=Math.floor(k/60e3)+':'+String(Math.floor(k%60e3/1e3)).padStart(2,'0');if(!k)denemeBitir()},1000)}
+function denemeSoru(){const kutu=$('denemeKutu');kutu.innerHTML='<p class="say">Kalan süre: <b id="dSure">18:00</b></p>';const q=DN.l[DN.i];
+  const el=kart(q,DN.i+1,DN.l.length,(ok,s)=>{DN.c[DN.i]=s},{gizli:true});if(DN.c[DN.i]!=null)el.querySelectorAll('.op button')[DN.c[DN.i]].classList.add('dogru');kutu.appendChild(el);
+  const n=document.createElement('div');n.className='nav2';n.innerHTML='<button type="button" id="dGeri">← Önceki</button><button type="button" id="dBos">Boş bırak →</button><button type="button" class="btn" id="dIleri">'+(DN.i<DN.l.length-1?'Sonraki →':'Bitir')+'</button>';kutu.appendChild(n);
+  $('dGeri').onclick=()=>{DN.i=Math.max(0,DN.i-1);denemeSoru()};
+  const ileri=()=>{if(DN.i<DN.l.length-1){DN.i++;denemeSoru()}else denemeBitir()};$('dIleri').onclick=ileri;$('dBos').onclick=()=>{delete DN.c[DN.i];ileri()}}
+function denemeBitir(){if(!DN)return;clearInterval(DN.t);let d=0,y=0,b=0;DN.l.forEach((q,i)=>{const s=DN.c[i];if(s==null)b++;else if(s===q.a)d++;else y++});const net=d-y/4;
+  const kutu=$('denemeKutu');kutu.innerHTML='<div class="qc"><h2>Sonuç: '+net.toFixed(2).replace('.',',')+' net</h2><div class="kpi"><div><strong>'+d+'</strong>doğru</div><div><strong>'+y+'</strong>yanlış</div><div><strong>'+b+'</strong>boş</div></div><button type="button" class="btn acc" id="dYeni">Yeni deneme</button></div>'+DN.l.map((q,i)=>{const s=DN.c[i];const dur=s==null?'Boş':s===q.a?'Doğru':'Yanlış ('+L[s]+')';return '<div class="qc" style="margin-top:12px"><div class="meta"><span>'+esc(q.d)+'</span><span>'+dur+'</span></div><div class="qt">'+esc(q.q)+'</div><div class="not"><b>Doğru cevap '+L[q.a]+') '+esc(q.o[q.a])+'</b><br>'+esc(q.c)+'</div></div>'}).join('');
+  DN.l.forEach((q,i)=>{if(DN.c[i]==null){const k=id(q);if(!D.y.includes(k))D.y.push(k)}});kaydet();DN=null;$('dYeni').onclick=denemeGiris}
+denemeGiris();
+
+// --- Yanlışlarım ---
+let YI=0;
+function yanlisGoster(){const kutu=$('yanlisKutu');kutu.innerHTML='';const l=D.y.map(i=>Q[i]).filter(Boolean);
+  if(!l.length){kutu.innerHTML='<div class="bos">Yanlış ya da boş bıraktığın soru yok. Bir soruyu doğru çözünce buradan çıkar.</div>';return}
+  if(YI>=l.length)YI=0;kutu.insertAdjacentHTML('beforeend','<p class="say">'+l.length+' soru tekrar bekliyor. Doğru çözdüğün soru listeden çıkar.</p>');
+  kutu.appendChild(kart(mix(l[YI]),YI+1,l.length));const n=document.createElement('div');n.className='nav2';n.innerHTML='<span></span><button type="button" class="btn" id="yIleri">Sonraki →</button>';kutu.appendChild(n);$('yIleri').onclick=()=>{YI++;yanlisGoster()}}
+
+// --- İlerleme ---
+function durumGoster(){const t={};Q.forEach((q,i)=>{const k=q.d+' · '+q.k;t[k]=t[k]||{top:0,c:0,d:0,y:0};t[k].top++;const c=D.c[i];if(c){t[k].c++;t[k].d+=c.d;t[k].y+=c.y}});
+  const cozulen=Object.keys(D.c).length;let dd=0,yy=0;Object.values(D.c).forEach(c=>{dd+=c.d;yy+=c.y});
+  $('durumKutu').innerHTML='<h2>İlerlemem</h2><div class="kpi"><div><strong>'+cozulen+' / '+Q.length+'</strong>soru en az bir kez çözüldü</div><div><strong>'+(dd+yy?Math.round(dd/(dd+yy)*100):0)+'%</strong>doğruluk</div><div><strong>'+D.y.length+'</strong>tekrar bekleyen</div></div>'+
+  Object.entries(t).map(([k,v])=>{const p=v.d+v.y?Math.round(v.d/(v.d+v.y)*100):0;return '<div class="bar"><span>'+esc(k)+'</span><i><s style="width:'+p+'%"></s></i><em>'+p+'%</em></div>'}).join('')+
+  '<p class="say" style="margin-top:18px">Kayıtlar bu cihazda, '+esc(S.ad||KUL)+' adına tutulur.</p><button type="button" id="sifir">İlerlemeyi sıfırla</button> <span id="sifMsg" class="say"></span>';
+  let arm=false;$('sifir').onclick=()=>{if(!arm){arm=true;$('sifMsg').textContent='Emin misin? Tekrar bas.';setTimeout(()=>{arm=false;const m=$('sifMsg');if(m)m.textContent=''},4000);return}D={c:{},y:[]};kaydet();durumGoster()}}
+
+// --- sekmeler ---
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.v').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));if(b.dataset.v==='yanlis')yanlisGoster();if(b.dataset.v==='durum')durumGoster();window.scrollTo(0,0)}));
+}
+</script>
+</body>
+</html>

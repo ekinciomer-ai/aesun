@@ -78,6 +78,7 @@ yaz(os.path.join(P, "asistan", "index.html"), oku(os.path.join(DOCS, "asistan", 
 yaz(os.path.join(P, "tartisma", "index.html"), oku(os.path.join(DOCS, "tartisma", "index.html")).replace("../portal/", "../"))   # Özel Alan · Üç Vuruş senaryo tartışması (veri: n8n tartisma-portal)
 yaz(os.path.join(P, "avy", "index.html"), oku(os.path.join(DOCS, "avy", "index.html")).replace("../portal/", "../"))   # Özel Alan · AVY (Arazi Veri Yönetimi)
 yaz(os.path.join(P, "ses-atolyesi", "index.html"), oku(os.path.join(DOCS, "ses-atolyesi", "index.html")).replace("../portal/", "../"))   # Özel Alan · Ses Üretim Atölyesi (VoxCPM2)
+yaz(os.path.join(P, "calisma", "index.html"), oku(os.path.join(DOCS, "calisma", "index.html")).replace("../portal/", "../"))   # Özel Alan · Ders Çalışma (10. sınıf soru bankası; ilerleme öğrencinin cihazında)
 yaz(os.path.join(P, "kesif", "index.html"), oku(os.path.join(DOCS, "kesif", "index.html")).replace("../portal/", "../"))
 shutil.copy(os.path.join(DOCS, "favicon.svg"), P)
 # Teklif sayfaları (çatı GES yerleşimi vb.): docs/teklif/ → portal.aksarayenerji.net/teklif/

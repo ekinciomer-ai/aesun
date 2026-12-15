@@ -103,8 +103,12 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 76. Eşinin kullandığı arabada yaralanırsan sigortadan tazminat alamazsın — KK_MIT_71 · teslim 14.12 (Yargıtay 4. HD E.2023/1108 K.2025/764, onama: yolcu eşe hatır taşıması/kusur indirimi yok, 171.297 TL) https://lexara.com.tr/karar/456467
 77. Kış lastiğin yoksa kazada idareden tek kuruş alamazsın — KK_MIT_72 · teslim 14.12 (Danıştay 15. D E.2016/448 K.2017/2344, onama: sürücü %75, levha koymayan idare %25; 11.906 TL maddi + 25.000 TL manevi) https://lexara.com.tr/karar/18748858
 
+78. Kavşakta yeşil yanınca bakmadan çıkabilirsin — KK_MIT_73 · teslim 15.12 (Yargıtay 12. CD E.2022/9374 K.2023/1562, onama: sarıda giren motorcu asli, yeşil yeni yanmışken yavaşlamayan sürücü tali kusurlu; hapis + ehliyet 3 ay) https://lexara.com.tr/karar/765256
+79. Kaza yerinden ayrılana sigorta her zaman rücu eder — KK_MIT_74 · teslim 15.12 (Yargıtay 17. HD E.2014/12418 K.2014/11283, onama: ayrılma tek başına teminat dışı değil, 17.663 TL rücu reddi; KTK 81/3: 46.000 TL idari para cezası, yaralanmalı/ölümlü kazada 1–3 yıl hapis) https://lexara.com.tr/karar/4606213
+80. Yeni yapılan yolda kaza olursa faturası hep idareye çıkar — KK_MIT_75 · teslim 15.12 (Danıştay 15. D E.2016/88 K.2017/2094, onama: 4 uyarı levhası, yol fen kurallarına uygun, sürücü %100, 27.845 TL ret) https://lexara.com.tr/karar/18748640
+
 ## Bekleyen (öncelik sırası)
-6. Park halindeki araca çarpıp gitmek önemsizdir — park halindeki araca çarpıp kaçma, tazminat/ceza
+6. Park halindeki araca çarpıp gitmek önemsizdir — park halindeki araca çarpıp kaçma, tazminat/ceza (not 15.12: #79 KK_MIT_74 rücu açısını yaptı; bu konu yalnız ceza/KTK 81-e not bırakma açısıyla yapılmalı)
 7. Ambulansa yol verirken kırmızıda geçen cezalandırılır — geçiş üstünlüğü olan araç, kusur
 8. Kış lastiği yoksa sadece para cezası yersin — yazlık lastikle karlı yolda kaza, kusur (not 07.12: Yargıtay 12. CD E.2015/152 K.2015/5275 bilinçli taksir onaması uygun ama ceza miktarı metinde yok; miktarı net başka dava ara)
 14. Aracı kazadan sonra kenara çekersen haksız duruma düşersin — maddi hasarlı kaza, aracı kaldırma yükümlülüğü
@@ -116,6 +120,3 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 43. İşaretsiz hız kesiciye (kasis) hızlı giren tek suçludur — kasis, işaretleme, idare kusuru (07.12 eklendi; not 11.12: Lexara Danıştay'da 'kasis' araması sonuç vermedi)
 46. Kaza yerinde üçgen reflektör koymamak önemsizdir — reflektör, ikinci kaza, kusur (08.12 eklendi)
 47. Kırmızıda yaya geçidinde bekleyen araca arkadan çarpan tek suçludur — yaya geçidi, duran araç, zincirleme kaza (09.12 eklendi; not 14.12: Yargıtay 17. HD E.2016/3728 K.2016/6514 uygun ama #39 KK_MIT_34'e çok benziyor)
-50. Kavşakta yeşil yanınca bakmadan çıkabilirsin — kavşak içinde kalan araç, yeşil ışık, kusur (10.12 eklendi)
-51. Yolda çalışma varsa kazanın faturası hep idareye/müteahhide çıkar — yol çalışması, işaretleme, sürücü kusuru (14.12 eklendi; aday: Danıştay 15. D E.2016/9665 K.2017/2974, onama: sürücü tam kusurlu, idare kusursuz, ret)
-52. Kazadan sonra olay yerinden ayrılan sürücüye sigorta her zaman rücu eder — trafik sigortası rücu, olay yerini terk (14.12 eklendi; aday: Yargıtay 17. HD E.2014/12418 K.2014/11283; mesaj 'kaçmak serbest' gibi anlaşılmamalı, ceza boyutunu da anlat)

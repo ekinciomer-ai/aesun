@@ -1,0 +1,197 @@
+[
+ {
+  "N": 74,
+  "kod": "KK_MIT_73",
+  "havuz": "KK_MIT_73_YESIL_ISIK",
+  "hookNo": "MİT #73",
+  "src": "Yargıtay",
+  "sahne": "S[0].upd9 (15.12 yeni: gündüz ışıklı kavşak; X yönünde motosiklet SARIDA girer; −Z yönünden gelen gri otomobile yeşil yeni yanar, hızını azaltmadan girer, motosikletin sağ yanına çarpar; ışık çipi; çarpma siyah ekran; yolcu gösterilmedi, TEMSİLİ)",
+  "pollQ": "YEŞİLDE GEÇEN SÜRÜCÜYE NE OLDU?",
+  "opts": [
+   [
+    "A",
+    "Kusursuz, beraat etti"
+   ],
+   [
+    "B",
+    "Tali kusurlu, hapis aldı"
+   ],
+   [
+    "C",
+    "Tek suçlu o, motorcu kusursuz"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: HAPİS + EHLİYET 3 AY",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Motosiklet sarıda girdi"
+   ],
+   [
+    "İkinci ipucu",
+    "Otomobile yeşil yeni yanmıştı"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Sürücü hızını azaltmadı"
+   ]
+  ],
+  "reasons": [
+   [
+    "asli kusurlu",
+    "Sarıda giren motorcu: asli kusur"
+   ],
+   [
+    "dikkat etmeliydin",
+    "Yeşil yeni yandıysa kavşağa bak"
+   ],
+   [
+    "tali kusurlu",
+    "Sürücü tali kusurlu"
+   ]
+  ],
+  "hukumKey": "hapis cezası aldı",
+  "ders1": "Yeşil ışık <b style=\"color:#ffb15c\">bakmadan geç demek değil.</b>",
+  "ders2": "⚠️ Işık yeni yandıysa<br><b style=\"color:#34c759\">önce kavşağı kontrol et.</b>",
+  "black": "İKİ KİŞİ<br><span style=\"color:#ff453a\">YARALANDI</span>",
+  "sc": 0,
+  "upd": "upd9",
+  "tiL": 6.0,
+  "impKey": "yandan çarpıyor",
+  "camKaza": "{P=new THREE.Vector3(-4,26,-26);L=new THREE.Vector3(1.5,0,5);f=50;}",
+  "camRest": "{P=new THREE.Vector3(-4,26,-26);L=new THREE.Vector3(1.5,0,5);f=50;}",
+  "camKarar": "P=new THREE.Vector3(-4,24,-22);L=new THREE.Vector3(1.5,0,4);f=48;",
+  "chips": "if(t>=TN.kaza&&t<TN.poll){const lc={g:['#34c759','YEŞİL'],y:['#ffb000','SARI'],r:['#ff2d20','KIRMIZI']};const a=lc[st.lightM],b=lc[st.lightC];h+=`<div style=\"position:absolute;left:5%;top:21%;font-weight:800;font-size:calc(var(--W)*0.032);background:rgba(0,0,0,.72);border-radius:8px;padding:.35em .6em;line-height:1.5\"><div><span style=\"display:inline-block;width:.8em;height:.8em;border-radius:50%;background:${a[0]};margin-right:.4em\"></span>Motosiklete: <b style=\"color:${a[0]}\">${a[1]}</b></div><div><span style=\"display:inline-block;width:.8em;height:.8em;border-radius:50%;background:${b[0]};margin-right:.4em\"></span>Otomobile: <b style=\"color:${b[0]}\">${b[1]}</b></div></div>`}",
+  "tagsK": "tg+=tag3(st.M,1.9,'SARIDA GİRDİ','#ffd60a','#111');if(st.C.position.z<28)tg+=tag3(st.C,1.9,'YEŞİL YENİ YANDI','#34c759','#111')",
+  "tagsS": "tg+=tag3(st.M,1.9,'ASLİ KUSUR','#ff453a');if(st.C.position.z<22)tg+=tag3(st.C,1.9,'TALİ KUSUR','#ffd60a','#111')",
+  "hookMain": "“IŞIK YEŞİLE<br>DÖNDÜYSE<br><span style=\"color:#ffb15c;font-size:1.25em\">BAKMADAN</span><br>GAZLA”"
+ },
+ {
+  "N": 75,
+  "kod": "KK_MIT_74",
+  "havuz": "KK_MIT_74_KAZA_YERI_RUCU",
+  "hookNo": "MİT #74",
+  "src": "Yargıtay",
+  "sahne": "S[5].upd6 (15.12 yeni: gündüz şehir caddesi; sağda park halinde 3 araç; trafik sigortalı otomobil sağa kayar, üçüne sırayla sürtüp çarpar, durmadan olay yerinden ayrılır; saldırı iddiası gösterilmedi; 3. çarpma siyah ekran; TEMSİLİ)",
+  "pollQ": "SİGORTA PARAYI GERİ ALDI MI?",
+  "opts": [
+   [
+    "A",
+    "Araç sahibi hepsini öder"
+   ],
+   [
+    "B",
+    "Yarısını öder"
+   ],
+   [
+    "C",
+    "Sigorta geri alamaz"
+   ]
+  ],
+  "dogru": "Doğru şık: C",
+  "sonuc": "SONUÇ: 17.663 TL RÜCU RET",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Sürücü olay yerinden ayrıldı"
+   ],
+   [
+    "İkinci ipucu",
+    "Saldırıya uğradığını söyledi"
+   ],
+   [
+    "Üçüncü ipucu",
+    "İspat yükü sigortadaydı"
+   ]
+  ],
+  "reasons": [
+   [
+    "tek başına",
+    "Ayrılmak tek başına teminat dışı değil"
+   ],
+   [
+    "ispat edemedi",
+    "Sigorta şartı delille ispat edemedi"
+   ]
+  ],
+  "hukumKey": "dava reddedildi",
+  "ders1": "Ayrılmak tek başına <b style=\"color:#ffb15c\">rücu sebebi değil.</b>",
+  "ders2": "⚠️ Kaçmak serbest değil:<br><b style=\"color:#34c759\">46.000 TL ceza, yaralıda hapis.</b>",
+  "black": "PARK HALİNDEKİ<br><span style=\"color:#ff453a\">3 ARACA ÇARPTI</span>",
+  "sc": 5,
+  "upd": "upd6",
+  "tiL": 6.0,
+  "impKey": "üç araca çarpıyor",
+  "camKaza": "{const cz=Math.min(st.car.position.z,sc.M74.zP-6);P=new THREE.Vector3(5,11,cz-15);L=new THREE.Vector3(-2.6,0,cz+4);f=50;}",
+  "camRest": "{const cz=Math.min(st.car.position.z,sc.M74.zP+2);P=new THREE.Vector3(5,11,cz-15);L=new THREE.Vector3(-2.6,0,cz+4);f=50;}",
+  "camKarar": "P=new THREE.Vector3(5,12,sc.M74.zP-20);L=new THREE.Vector3(-3,0,sc.M74.zP-4);f=50;",
+  "tagsK": "if(st.dt<0)tg+=tag3(st.car,1.9,'SİGORTALI ARAÇ','#ffd60a','#111');else tg+=tag3(st.car,1.9,'OLAY YERİNDEN AYRILDI','#ff453a');if(st.dt<-1.7)tg+=tag3(st.P2,1.9,'PARK HALİNDE 3 ARAÇ','#ffd60a','#111')",
+  "tagsS": "tg+=tag3(st.car,1.9,'AYRILDI: SİGORTA GERİ ALIR MI?','#ff453a')",
+  "hookMain": "“KAZA YERİNDEN<br>AYRILDIYSAN<br><span style=\"color:#ffb15c;font-size:1.25em\">SİGORTA</span><br>PARAYI SENDEN ALIR”"
+ },
+ {
+  "N": 76,
+  "kod": "KK_MIT_75",
+  "havuz": "KK_MIT_75_YENI_YOL",
+  "hookNo": "MİT #75",
+  "src": "Danıştay",
+  "stamp": "'DANIŞTAY<br>ONADI'",
+  "sahne": "S[11].upd6 (15.12 yeni: yeni asfaltlanmış kuru köy yolu, yol başından viraja kadar 4 uyarı/işaret levhası (2 viraj uyarısı + 2 hız sınırı, TEMSİLİ tür); beyaz kamyonet sola virajda hızını azaltmaz, takla atıp yoldan çıkar; siyah ekran)",
+  "pollQ": "İDARE ÖDEDİ Mİ?",
+  "opts": [
+   [
+    "A",
+    "İdare hepsini öder"
+   ],
+   [
+    "B",
+    "Kusur yarı yarıya"
+   ],
+   [
+    "C",
+    "İdare hiçbir şey ödemez"
+   ]
+  ],
+  "dogru": "Doğru şık: C",
+  "sonuc": "SONUÇ: 27.845 TL DAVA RET",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Yol kurallara uygun yapılmıştı"
+   ],
+   [
+    "İkinci ipucu",
+    "4 ayrı uyarı levhası vardı"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Virajda hız azaltılmadı"
+   ]
+  ],
+  "reasons": [
+   [
+    "yüzde yüz kusurlu",
+    "Sürücü virajda yavaşlamadı: %100"
+   ],
+   [
+    "hizmet kusuru yoktu",
+    "Yol uygun, 4 levha: idare kusursuz"
+   ]
+  ],
+  "hukumKey": "davası reddedildi",
+  "ders1": "Yol yeni diye <b style=\"color:#ffb15c\">fatura idareye çıkmaz.</b>",
+  "ders2": "⚠️ Levhaya uy,<br><b style=\"color:#34c759\">virajda yavaşla.</b>",
+  "black": "KAMYONET TAKLA ATTI<br><span style=\"color:#ff453a\">YARALANANLAR VAR</span>",
+  "sc": 11,
+  "upd": "upd6",
+  "tiL": 8.6,
+  "impKey": "takla atıyor",
+  "camKaza": "{const c=st.car.position,h=st.hd;P=new THREE.Vector3(c.x-Math.sin(h)*14-Math.cos(h)*3.5,9,c.z-Math.cos(h)*14+Math.sin(h)*3.5);L=new THREE.Vector3(c.x+Math.sin(h)*9,0,c.z+Math.cos(h)*9);f=52;}",
+  "camRest": "{const c=st.car.position,h=st.hd;P=new THREE.Vector3(c.x-Math.sin(h)*14-Math.cos(h)*3.5,9,c.z-Math.cos(h)*14+Math.sin(h)*3.5);L=new THREE.Vector3(c.x+Math.sin(h)*9,0,c.z+Math.cos(h)*9);f=52;}",
+  "camKarar": "const c=st.car.position;P=new THREE.Vector3(c.x-11,15,c.z-15);L=new THREE.Vector3(c.x+3,0,c.z+4);f=50;",
+  "tagsK": "tg+=tag3(st.car,2.3,'KAMYONET','#ffd60a','#111');tg+=tag3(st.sg,3.9,'UYARI LEVHASI','#34c759','#111')",
+  "tagsS": "tg+=tag3(st.car,2.3,'VİRAJDA HIZ AZALMADI','#ff453a')",
+  "hookMain": "“YENİ YOLDA<br>KAZA OLURSA<br><span style=\"color:#ffb15c;font-size:1.25em\">FATURA</span><br>İDAREYE ÇIKAR”"
+ }
+]

@@ -74,3 +74,7 @@ Yazım: `- [tarih verildi] konu · (varsa not)`
 - [15.12.2026] Akıllı sayaç dönemi (EPDK, 7 milyon abone) ↔ ilk elektrik Tarsus 15.09.1902, Silahtarağa 11.02.1914 · AS_GT_TARSUS1902 · önerilen 16.12 13:00 (gündem, otomatik, 2D)
 - [15.12.2026] Partizan–Anadolu Efes (16 Aralık, EuroLeague) ↔ Efes Pilsen Koraç Kupası 1996, 146-145 · AS_SP_KORAC1996 · önerilen 16.12 16:30 (gündem, otomatik, eskiz)
 - [15.12.2026] Ankara'da Kabotaj ve Montrö sempozyumu ↔ 815 sayılı Kabotaj Kanunu 1926 · AS_GT_KABOTAJ1926 · önerilen 16.12 19:30 (gündem, otomatik, 2D)
+- [16.12.2026] AB "Made in EU" taslağı / Gümrük Birliği'ne aykırılık ↔ Ankara Anlaşması 12.09.1963, Gümrük Birliği 01.01.1996 · AS_GT_ANKARA1963 · önerilen 17.12 10:00 (gündem, otomatik, eskiz)
+- [16.12.2026] Avengers: Doomsday 18 Aralık vizyon, 318 bin ön satış ↔ Domesday Book 1086 · AS_GT_DOMESDAY1086 · önerilen 17.12 13:00 (gündem, otomatik, 2D)
+- [16.12.2026] Süper Lig ilk yarının son haftası ↔ Millî Lig 21.02.1959, ilk şampiyon Fenerbahçe · AS_SP_MILLILIG1959 · önerilen 17.12 16:30 (gündem, otomatik, eskiz)
+- [16.12.2026] TCMB Kasım konut fiyatları %19,5 ↔ Emlak ve Eytam Bankası 1926, Bahçelievler · AS_GT_EMLAK1926 · önerilen 17.12 19:30 (gündem, otomatik, 2D)

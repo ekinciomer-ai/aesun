@@ -122,6 +122,6 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 43. İşaretsiz hız kesiciye (kasis) hızlı giren tek suçludur — kasis, işaretleme, idare kusuru (07.12 eklendi; not 11.12: Lexara Danıştay'da 'kasis' araması sonuç vermedi)
 46. Kaza yerinde üçgen reflektör koymamak önemsizdir — reflektör, ikinci kaza, kusur (08.12 eklendi; not 16.12: #82 KK_MIT_77 'reflektörsüz = otomatik suçlu' tersini yaptı; bu konu reflektör koymayanın kusurlu bulunduğu bir davayla yapılmalı)
 47. Kırmızıda yaya geçidinde bekleyen araca arkadan çarpan tek suçludur — yaya geçidi, duran araç, zincirleme kaza (09.12 eklendi; not 14.12: Yargıtay 17. HD E.2016/3728 K.2016/6514 uygun ama #39 KK_MIT_34'e çok benziyor)
-48. Otoparkta çarpılan araç için kimse sorumlu tutulamaz — otopark, park halindeki araca hasar, işleten sorumluluğu (16.12 eklendi)
+48. Römork koparak kaza yaparsa çeken aracın sürücüsü sorumlu değildir — römork, çeki bağlantısı, kusur (16.12 eklendi)
 49. Yol çalışmasına girip kaza yaptıysan suç tamamen senindir — yol yapım çalışması, uyarı işareti yok, idare/yüklenici kusuru (16.12 eklendi; aday: Danıştay 15. D E.2013/1078 K.2016/1681 idare %100, 11.698 TL https://lexara.com.tr/karar/18746701 — #6 çukur bölümüne benzememesine dikkat)
-50. Yaya geçidinde değilse yayaya çarpan hiç ceza almaz — geçit dışı yaya, gece, hız (16.12 eklendi; #18 KK3_YAYA'dan farklı sonuçlu dava ara)
+50. Yorgunluktan direksiyonda uyuyakalmak 'kaza'dır, ceza gerektirmez — uyuklama, şerit dışına çıkma, taksir (16.12 eklendi)

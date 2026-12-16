@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-16T03:36+03:00",
+ "olusturma": "2026-12-16T04:07+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -1265,16 +1265,16 @@
   {
    "kanal": "Yolu Seç !",
    "seri": "Yaban Hayatı",
-   "karar": "DEĞİŞTİR",
-   "neden": "son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir",
-   "olculen": 10,
-   "erken": 3,
-   "medyan_48sa": 8064,
-   "tutma_orani": 20,
+   "karar": "SÜRDÜR",
+   "neden": "tutma oranı %18",
+   "olculen": 11,
+   "erken": 2,
+   "medyan_48sa": 9215,
+   "tutma_orani": 18,
    "izlenme_yuzde": 82,
    "en_iyi": {
-    "baslik": "Kara Kurt vs Dağ Keçisi: Uçurumda İnanılmaz Final! 🐺🏔️ #shorts",
-    "i48": 105377
+    "baslik": "Boynuz Savunmasıyla Gelen İnanılmaz Final! Vahşi Doğa 🏔️ #shorts",
+    "i48": 574599
    },
    "kaydirmadan_izleme_yuzde": 46
   },
@@ -1375,15 +1375,15 @@
   }
  ],
  "esikler": {
-  "Estudio Antiguo": 190,
-  "Yolu Seç !": 27776,
-  "Nasıl Yapıldı": 261,
-  "Ömür Dediğin": 285,
-  "Kozmos Lab": 103,
   "Antik Stüdyo": 637,
+  "Yolu Seç !": 61496,
+  "Kozmos Lab": 103,
   "Kozmos Lab TR": 244,
   "Ancient Studio": 219,
-  "LVL MAX": 3315
+  "LVL MAX": 3315,
+  "Nasıl Yapıldı": 261,
+  "Ömür Dediğin": 285,
+  "Estudio Antiguo": 190
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1592,8 +1592,8 @@
     "medyan": 1236
    },
    "12:00": {
-    "n": 2,
-    "medyan": 3484
+    "n": 3,
+    "medyan": 6912
    },
    "13:00": {
     "n": 15,
@@ -2322,7 +2322,7 @@
   "Kozmos Lab TR: son 6 Short'tan 4 tanesi tuttu (eşik 244 izlenme / 48 sa).",
   "LVL MAX: son 6 Short'tan 0 tanesi tuttu (eşik 3315 izlenme / 48 sa).",
   "Nasıl Yapıldı: son 6 Short'tan 6 tanesi tuttu (eşik 261 izlenme / 48 sa).",
-  "Yolu Seç !: son 6 Short'tan 2 tanesi tuttu (eşik 27776 izlenme / 48 sa).",
+  "Yolu Seç !: son 6 Short'tan 3 tanesi tuttu (eşik 61496 izlenme / 48 sa).",
   "Ömür Dediğin: son 6 Short'tan 6 tanesi tuttu (eşik 285 izlenme / 48 sa).",
   "Ancient Studio · Tarihi Magazin: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Ancient Studio · Tarihin Patileri: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
@@ -2358,7 +2358,6 @@
   "Yolu Seç ! · Mühürlü Dosya #01 · Bölüm 2 Destek: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Yolu Seç ! · Mühürlü Dosya #01 · Bölüm 3 Destek: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Yolu Seç ! · Mühürlü Dosya · Bilgi Kartları: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
-  "Yolu Seç ! · Yaban Hayatı: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
   "Yolu Seç ! · Yolu Seç · Hayatta Kalma İkilemi: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Yolu Seç ! · Yolu Seç · Isınma Turu: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Ömür Dediğin · Eskiden Nasıl Yapılırdı?: ARTIR — videoların %67'i tuttu (eşik 285 izlenme / 48 sa).",
@@ -2386,7 +2385,7 @@
   "LVL MAX: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %41 (hedef ≥%70).",
   "Nasıl Yapıldı: tutan Short'lar ortalama %52 izleniyor, tutmayanlar %70 → izleyen bitiriyor; sorun dağıtımda (konu/başlık ilgisi), kanca değil.",
   "Nasıl Yapıldı: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %44 (hedef ≥%70).",
-  "Yolu Seç !: tutan Short'lar ortalama %80 izleniyor, tutmayanlar %67 → sorun ilk saniyelerde (kanca/kapak); izleyici videoyu bırakıyor.",
+  "Yolu Seç !: tutan Short'lar ortalama %78 izleniyor, tutmayanlar %67 → sorun ilk saniyelerde (kanca/kapak); izleyici videoyu bırakıyor.",
   "Yolu Seç !: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %37 (hedef ≥%70).",
   "Ömür Dediğin: tutan Short'lar ortalama %56 izleniyor, tutmayanlar %45 → sorun ilk saniyelerde (kanca/kapak); izleyici videoyu bırakıyor.",
   "Ömür Dediğin: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %39 (hedef ≥%70).",
@@ -2394,6 +2393,11 @@
   "TAKViM UYARISI · Antik Stüdyo 19:00 Gündem+Tarih slotu şu günlerde boş: 2026-12-16, 2026-12-17, 2026-12-18."
  ],
  "en_iyi": [
+  {
+   "kanal": "Yolu Seç !",
+   "baslik": "Boynuz Savunmasıyla Gelen İnanılmaz Final! Vahşi Doğa 🏔️ #shorts",
+   "i48": 574599
+  },
   {
    "kanal": "Yolu Seç !",
    "baslik": "Balyoz Sallamanın 3 Farklı Yolu: Sondaki Çırağa Gülmekten Duramayacaksın! 😂 #shorts",
@@ -2413,11 +2417,6 @@
    "kanal": "LVL MAX",
    "baslik": "Polise Çalım Atıp BMX Bisikletini Geri Aldı ve Kaçtı! #shorts",
    "i48": 41704
-  },
-  {
-   "kanal": "Yolu Seç !",
-   "baslik": "Dev Timsahı Kendi Dişleriyle Isıran Zebra! Nehirde İnanılmaz An 🐊🦓 #shorts",
-   "i48": 31471
   }
  ],
  "en_zayif": [

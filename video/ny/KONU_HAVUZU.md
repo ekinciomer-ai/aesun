@@ -221,3 +221,11 @@ Her parti: 3 konu kartı + 3 TTS metni + 3 önizleme isteği tek commit. Ömer �
 - [x] NY_BL_18_ILSAYI · İl sayısı 67'den 81'e: 1957'de 67 il (32 yıl değişmedi), 1989 Kırıkkale/Aksaray/Karaman/Bayburt, 1990 Batman/Şırnak, 1995 Karabük (78.), 1999 Düzce (81., en genç il) — kanca: "En genç ilimiz 27 yaşında"
 - Not: Ardahan/Iğdır (1992/1994), Yalova (1994/1995), Kilis (6/10 Haziran 1995), Osmaniye (1996/1997) kuruluş tarihleri ve Kayaköy ev sayısı (400 ev / 500 hane) kaynaklarda çelişkili, kullanılmadı.
 - Not: Süreler 67/64/43 sn (Gemini Puck/Puck/Charon), sesler ilk denemede tam; havuza teslim, plan 25-27.02 13:00 (onay bekliyor). SQ_19 (97 kelime) ve HF_19 hedefin üstünde, BL_18 (112 kelime) biraz altında.
+
+## Parti 33 — Karışık formatlar (2026-12-16)
+- [x] NY_EN_18_HANE · Hanehalkı en kalabalık 3 il (TÜİK İstatistiklerle Aile 2025): Batman 4,43, Şanlıurfa 4,63, Şırnak 4,84 (Türkiye 3,08; 2008'de 4; Tunceli 2,49) — kanca: "Bir ilde evler Tunceli'nin neredeyse 2 katı kalabalık"
+- [x] NY_YM_18_HAVUC · Bu lezzet hangi ilden: Bafra pidesi (Samsun, TasteAtlas en iyi ekmekler 2024), Manisa kebabı (Manisa, kızgın tereyağı), Cezerye (Mersin, mahreç no 44, ana bileşeni havuç) — kanca: "Bu tatlının ana malzemesi havuç"
+- [x] NY_HF_20_GOZ · Görsel hafıza "5 saniyelik göz testi": İstanbul, Bayburt, Osmaniye (+Muğla, Şırnak) — mavi/yeşil/mor soruldu; bilgiler Boğaz'da 3 köprü, Baksı Müzesi (Avrupa Konseyi Müze Ödülü 2014), Karatepe yazıtları (hiyeroglifin çözülmesi)
+- Not: Hazır (kullanılmamış) fotoğraflar kullanıldı; yeni fotoğraf çekilmedi. Manisa kebabının yaşı (100/300 yıl), cezeryenin tescil yılı (2003/2008), Bafra pidesi tescil belgesi ve Karatepe yazıtlarının UNESCO Dünya Belleği yılı (2022/2025) çelişkili/bulunamadı, kullanılmadı. Hanehalkında haberler yalnız ilk 3 ili veriyor, liste 3'le sınırlandı.
+- Not: HF_20 ilk okumada Gemini 655 sn bozuk ses döndürdü (sınır 7 bulunamadı); kanca, s04 ve s08 sadeleştirilip yeniden okutuldu. Render'da bir EN parçası düştü, başarısız iş yeniden çalıştırıldı.
+- Not: Süreler 49/53/60 sn (Gemini Charon/Puck/Puck); havuza teslim, plan 22.01 19:30 · 23.01 13:00 · 23.01 19:30 (onay bekliyor). Yönetici planı artık günde 2 slot (13:00/19:30) kullanıyor.

@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-16T12:55+03:00",
+ "olusturma": "2026-12-16T13:05+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -206,11 +206,11 @@
    "kanal": "Ancient Studio",
    "seri": "Tablo Serisi",
    "karar": "SÜRDÜR",
-   "neden": "tutma oranı %47",
-   "olculen": 17,
-   "erken": 2,
-   "medyan_48sa": 119,
-   "tutma_orani": 47,
+   "neden": "tutma oranı %44",
+   "olculen": 18,
+   "erken": 1,
+   "medyan_48sa": 109,
+   "tutma_orani": 44,
    "izlenme_yuzde": 55,
    "en_iyi": {
     "baslik": "Someone wrote a song on this man's butt 🎵 #shorts",
@@ -561,7 +561,7 @@
    "neden": "tutma oranı %42",
    "olculen": 12,
    "erken": 2,
-   "medyan_48sa": 132,
+   "medyan_48sa": 134,
    "tutma_orani": 42,
    "izlenme_yuzde": 54,
    "en_iyi": {
@@ -1083,7 +1083,7 @@
    "karar": "DENE",
    "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 2,
-   "erken": 1,
+   "erken": 2,
    "medyan_48sa": 1090,
    "tutma_orani": 100,
    "izlenme_yuzde": 73,
@@ -1180,7 +1180,7 @@
    "neden": "tutma oranı %33",
    "olculen": 3,
    "erken": 0,
-   "medyan_48sa": 28739,
+   "medyan_48sa": 28752,
    "tutma_orani": 33,
    "izlenme_yuzde": 61,
    "en_iyi": {
@@ -1281,7 +1281,7 @@
    "izlenme_yuzde": 80,
    "en_iyi": {
     "baslik": "Boynuz Savunmasıyla Gelen İnanılmaz Final! Vahşi Doğa 🏔️ #shorts",
-    "i48": 630842
+    "i48": 632098
    },
    "kaydirmadan_izleme_yuzde": 46
   },
@@ -1377,21 +1377,21 @@
    "izlenme_yuzde": 44,
    "en_iyi": {
     "baslik": "Gece tarla sınır taşını oynatan komşuya dedenin verdiği o ibretlik ders! 🌾⚖️",
-    "i48": 1036
+    "i48": 1035
    },
    "kaydirmadan_izleme_yuzde": 34
   }
  ],
  "esikler": {
-  "Antik Stüdyo": 637,
-  "Kozmos Lab": 103,
-  "Yolu Seç !": 65245,
-  "Nasıl Yapıldı": 261,
-  "Ömür Dediğin": 285,
+  "Yolu Seç !": 65329,
   "LVL MAX": 3315,
+  "Ömür Dediğin": 285,
+  "Kozmos Lab": 103,
+  "Kozmos Lab TR": 244,
   "Estudio Antiguo": 190,
   "Ancient Studio": 219,
-  "Kozmos Lab TR": 244
+  "Nasıl Yapıldı": 261,
+  "Antik Stüdyo": 637
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1482,8 +1482,8 @@
     "medyan": 105
    },
    "21:00": {
-    "n": 14,
-    "medyan": 36
+    "n": 15,
+    "medyan": 29
    },
    "23:00": {
     "n": 2,
@@ -2263,14 +2263,14 @@
  ],
  "bulgular": [
   "Dün (2026-12-15) 669159 izlenme geldi; bir önceki gün 348642.",
-  "Ancient Studio: son 6 Short'tan 4 tanesi tuttu (eşik 219 izlenme / 48 sa).",
+  "Ancient Studio: son 6 Short'tan 3 tanesi tuttu (eşik 219 izlenme / 48 sa).",
   "Antik Stüdyo: son 6 Short'tan 3 tanesi tuttu (eşik 637 izlenme / 48 sa).",
   "Estudio Antiguo: son 6 Short'tan 3 tanesi tuttu (eşik 190 izlenme / 48 sa).",
   "Kozmos Lab: son 6 Short'tan 1 tanesi tuttu (eşik 103 izlenme / 48 sa).",
   "Kozmos Lab TR: son 6 Short'tan 4 tanesi tuttu (eşik 244 izlenme / 48 sa).",
   "LVL MAX: son 6 Short'tan 0 tanesi tuttu (eşik 3315 izlenme / 48 sa).",
   "Nasıl Yapıldı: son 6 Short'tan 6 tanesi tuttu (eşik 261 izlenme / 48 sa).",
-  "Yolu Seç !: son 6 Short'tan 2 tanesi tuttu (eşik 65245 izlenme / 48 sa).",
+  "Yolu Seç !: son 6 Short'tan 2 tanesi tuttu (eşik 65329 izlenme / 48 sa).",
   "Ömür Dediğin: son 6 Short'tan 6 tanesi tuttu (eşik 285 izlenme / 48 sa).",
   "Ancient Studio · Tarihi Magazin: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Ancient Studio · Tarihin Patileri: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
@@ -2345,7 +2345,7 @@
   {
    "kanal": "Yolu Seç !",
    "baslik": "Boynuz Savunmasıyla Gelen İnanılmaz Final! Vahşi Doğa 🏔️ #shorts",
-   "i48": 630842
+   "i48": 632098
   },
   {
    "kanal": "Yolu Seç !",

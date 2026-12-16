@@ -5,6 +5,8 @@ on:
     inputs:
       genislik: {description: "render genişliği", required: false, default: "720"}
       ornek: {description: "örnek sayısı", required: false, default: "24"}
+      tip: {description: "baraj tipi: kil | karma", required: false, default: "kil"}
+      dur: {description: "süre dosyası (depo yolu)", required: false, default: "icerik/baraj/bl/dur.json"}
       parcalar: {description: "JSON parça listesi", required: false, default: "[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]"}
 jobs:
   render:
@@ -15,7 +17,7 @@ jobs:
       matrix: {parca: "${{ fromJSON(inputs.parcalar) }}"}
     steps:
       - uses: actions/checkout@v4
-        with: {sparse-checkout: icerik/baraj/bl}
+        with: {sparse-checkout: icerik/baraj}
       - uses: actions/setup-python@v5
         with: {python-version: '3.13'}
       - name: Kur
@@ -25,10 +27,10 @@ jobs:
       - name: Render
         run: |
           cd icerik/baraj/bl
-          NF=$(python3 -c "import json;D=json.load(open('dur.json'));print(int(round((sum(D)+1.2)*24)))")
+          DJ=$GITHUB_WORKSPACE/${{ inputs.dur }}; NF=$(python3 -c "import json,sys;D=json.load(open(sys.argv[1]));print(int(round((sum(D)+1.2)*24)))" $DJ)
           P=${{ matrix.parca }}; N=$(( (NF + 19) / 20 )); A=$(( P * N + 1 )); B=$(( (P + 1) * N )); [ $B -gt $NF ] && B=$NF
           echo "kareler $A-$B / $NF"
-          python3 sahne.py dur.json $A $B /tmp/k ${{ inputs.genislik }} ${{ inputs.ornek }} 2>&1 | grep -E '^NOT:|Error|Traceback' 
+          BARAJ_TIP=${{ inputs.tip }} python3 sahne.py $DJ $A $B /tmp/k ${{ inputs.genislik }} ${{ inputs.ornek }} 2>&1 | grep -E '^NOT:|Error|Traceback' 
           ffmpeg -loglevel error -y -framerate 24 -start_number $A -i /tmp/k/f_%05d.png -c:v libx264 -preset slow -crf 14 -pix_fmt yuv420p /tmp/parca_$(printf %02d $P).mp4
           ls -la /tmp/parca_*.mp4
       - uses: actions/upload-artifact@v4

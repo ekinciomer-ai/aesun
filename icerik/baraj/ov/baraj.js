@@ -14,7 +14,8 @@ const TOTAL_SEC = SEG[SEG.length - 1][1] + 1.2;
 window.TOTAL = Math.round(TOTAL_SEC * FPS);
 
 // ekran metinleri (seslendirmeyle aynı sırada; sayılar rakamla)
-const CAP = [
+const CFG = window.CFG || {};
+const CAP = CFG.cap || [
   "Fırat'ı durdurmak için sıfırdan bir dağ inşa ettiler. Atatürk Barajı nasıl yapıldı?",
   "4 Kasım 1983. Şanlıurfa ile Adıyaman arasında, Fırat'ın aktığı derin bir vadi.",
   "İlk iş, nehri yolundan çekmek. Dağın içine dev tüneller açıldı ve Fırat bu tünellere çevrildi.",
@@ -27,7 +28,7 @@ const CAP = [
   "Bugün 2.400 MW gücüyle, yılda yaklaşık 8,9 milyar kWh elektrik üretiyor.",
   "Sence bu baraj olmasaydı bölge bugün nasıl olurdu? Yorumlara yaz!"
 ];
-const CHIP = [null, null, ["DERİVASYON", "Fırat tünellere"], ["KİL ÇEKİRDEK", "su geçirmez"], ["84,5 MİLYON m³", "kaya + toprak dolgu"],
+const CHIP = CFG.chip || [null, null, ["DERİVASYON", "Fırat tünellere"], ["KİL ÇEKİRDEK", "su geçirmez"], ["84,5 MİLYON m³", "kaya + toprak dolgu"],
   ["169 m", "gövde yüksekliği"], ["8 × 640 TON", "türbin-jeneratör"], ["13.01.1990", "su tutma başladı"], ["817 km²", "baraj gölü"],
   ["2.400 MW", "kurulu güç"], null];
 
@@ -358,19 +359,20 @@ function setText(st, t) {
   const k = Math.floor(p * n);
   const lo = Math.floor(k / 7) * 7, chunk = words.slice(lo, lo + 7);
   $('cap').firstChild.innerHTML = chunk.map((w, j) => (lo + j === Math.min(k, n - 1)) ? `<b>${w}</b>` : w).join(' ');
-  $('title').innerHTML = i === 0 ? 'ATATÜRK BARAJI' : '';
+  $('title').innerHTML = i === 0 ? (CFG.ad || 'ATATÜRK BARAJI') : '';
   $('title').style.opacity = i === 0 ? sm(0, .4, t) : 0;
   const showYear = i >= 1 && i <= 8;
+  if (CFG.yil && CFG.yil[i]) { const y = CFG.yil[i]; st.year = Math.round(lerp(y[0], y[1], st.u)); }
   $('year').textContent = showYear ? st.year : '';
   $('bar').style.opacity = showYear && i >= 3 ? 1 : 0;
   $('bar').firstChild.style.width = (st.bar * 100).toFixed(1) + '%';
-  $('barl').textContent = showYear && i >= 3 ? `GÖVDE ${Math.round(clamp((st.hs + 2) / (HD + 2)) * 169)} m` : '';
+  $('barl').textContent = showYear && i >= 3 ? `GÖVDE ${Math.round(clamp((st.hs + 2) / (HD + 2)) * (CFG.yukseklik || 169))} m` : '';
   const ch = CHIP[i], u = st.u;
   if (ch && u > .12) {
     const o = sm(.12, .25, u) * (1 - sm(.9, 1, u));
     let big = ch[0];
-    if (i === 5) big = Math.round(clamp((st.hs + 2) / (HD + 2)) * 169) + ' m';
-    if (i === 9) big = Math.round(2400 * sm(.15, .7, u)).toLocaleString('tr-TR') + ' MW';
+    if (i === 5) big = Math.round(clamp((st.hs + 2) / (HD + 2)) * (CFG.yukseklik || 169)) + ' m';
+    if (i === 9 && !CFG.chip) big = Math.round(2400 * sm(.15, .7, u)).toLocaleString('tr-TR') + ' MW';
     $('chip').innerHTML = `<span style="transform:scale(${.85 + .15 * o})">${big}<small>${ch[1]}</small></span>`;
     $('chip').style.opacity = o;
   } else $('chip').style.opacity = 0;

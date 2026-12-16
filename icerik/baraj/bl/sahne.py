@@ -53,6 +53,8 @@ def h1(x, z): return float(height(np.array([x], float), np.array([z], float))[0]
 
 # ---------------- durum ----------------
 HD = 17.; CW, SU, SD = 1.6, 2.2, 1.9
+TIP = os.environ.get('BARAJ_TIP', 'kil')   # kil: kil çekirdekli kaya dolgu (Atatürk) · karma: kaya dolgu + beton ağırlık (Keban)
+KX0, KX1 = -12., 46.                          # karma: beton bölüm x aralığı
 def state(t):
     t = min(t, SEG[-1][1] - 1e-4)
     i = next((k for k, (a, b) in enumerate(SEG) if t < b), len(SEG) - 1)
@@ -278,7 +280,7 @@ def plain(name, c, r=.7, met=0., em=None, es=0.):
     m, nt, bs = mat(name); bs.inputs['Base Color'].default_value = hexc(c); bs.inputs['Roughness'].default_value = r; bs.inputs['Metallic'].default_value = met
     if em: bs.inputs['Emission Color'].default_value = hexc(em); bs.inputs['Emission Strength'].default_value = es
     return m
-M_CONC = rock_mat('Beton', '#b9b4aa', '#d8d3c9', 8., .08)
+M_CONC = rock_mat('Beton', '#8e8a83', '#aaa59c', 8., .08)
 M_ASPH = plain('Asfalt', '#2f2f31', .85)
 M_STEEL = plain('Celik', '#59606a', .35, .9)
 M_YEL = plain('Sari', '#e0a100', .45, .1)
@@ -339,23 +341,42 @@ def linear_all():
 
 # ---------------- baraj gövdesi (katman katman) ----------------
 LEN = 150.; NL = 38
+RLEN, RX = (LEN, 0.) if TIP != 'karma' else (80 + KX0, (-80 + KX0) / 2)   # kaya dolgu uzunluğu / merkezi
 lay = [(-2 + k * (HD + 2) / NL, -2 + (k + 1) * (HD + 2) / NL) for k in range(NL)]
 for k, (y0, y1) in enumerate(lay):
-    o = trap_slab(f'Govde{k:02d}', y0, y1, CW / 2, SU, SD, HD, LEN, M_ROCK if k < NL - 1 else M_ROCK)
+    o = trap_slab(f'Govde{k:02d}', y0, y1, CW / 2, SU, SD, HD, RLEN, M_ROCK, RX)
     vis = [s['hs'] >= y1 - 1e-3 for s in S]; key_vis(o, vis)
-    # yeni serilen katman bir süre açık renkli (taze dolgu)
     fresh = next((f for f in range(2, NF + 1) if vis[f - 1] and not vis[f - 2] and S[f - 1]['i'] in (3, 4, 5)), None)
     if fresh:
-        o2 = trap_slab(f'Taze{k:02d}', y1 - .02, y1 + .03, CW / 2, SU, SD, HD, LEN - 2, M_FRESH)
+        o2 = trap_slab(f'Taze{k:02d}', y1 - .02, y1 + .03, CW / 2, SU, SD, HD, RLEN - 2, M_FRESH, RX)
         key_vis(o2, [fresh <= f < fresh + 30 and S[f - 1]['hs'] < y1 + .6 for f in range(1, NF + 1)])
 CL = 30
 for k in range(CL):
     y0 = -2 + k * (HD + 2.05) / CL; y1 = y0 + (HD + 2.05) / CL
-    o = trap_slab(f'Cekirdek{k:02d}', y0, y1 + .01, .5, .33, .33, HD + .05, LEN - .5, M_CLAY)
+    o = trap_slab(f'Cekirdek{k:02d}', y0, y1 + .01, .5, .33, .33, HD + .05, RLEN - .5, M_CLAY, RX)
     key_vis(o, [s['hc'] >= y1 - 1e-3 for s in S])
-crest = box('Kret', (LEN, CW * .8, .3), (0, 0, HD + .15), M_ASPH); key_vis(crest, [s['hs'] >= HD - .01 for s in S])
+crest = box('Kret', (RLEN, CW * .8, .3), (RX, 0, HD + .15), M_ASPH); key_vis(crest, [s['hs'] >= HD - .01 for s in S])
 for sgn in (-1, 1):
-    r = box('Korkuluk', (LEN, .12, .5), (0, sgn * CW * .45, HD + .5), M_CONC); key_vis(r, [s['hs'] >= HD - .01 for s in S])
+    r = box('Korkuluk', (RLEN, .12, .5), (RX, sgn * CW * .45, HD + .5), M_CONC); key_vis(r, [s['hs'] >= HD - .01 for s in S])
+if TIP == 'karma':
+    # beton ağırlık bölümü: bloklar (monolit) kademeli yükselir
+    def conc_slab(name, y0, y1, x0, x1):
+        dn = lambda y: -(1 + .78 * (HD - y))
+        prof = [(1., y0), (dn(y0), y0), (dn(y1), y1), (1., y1)]; v = []
+        for X in (x0, x1):
+            for (Y, Z) in prof: v.append((X, Y, Z))
+        f = [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)]
+        me = bpy.data.meshes.new(name); me.from_pydata(v, [], f); me.update()
+        o = bpy.data.objects.new(name, me); sc.collection.objects.link(o); o.data.materials.append(M_CONC); return o
+    NBk = 11; bw = (KX1 - KX0) / NBk
+    for j in range(NBk):
+        off = 1.7 * math.sin(j * 1.9 + .7)
+        hb = [HD if s['hs'] >= HD - .01 else clamp(s['hs'] * 1.05 + off - .3, -2, HD) for s in S]
+        for k in range(19):
+            y0, y1 = -2 + k, -1 + k
+            o = conc_slab(f'Blok{j:02d}_{k:02d}', y0, y1 - .02, KX0 + j * bw + .08, KX0 + (j + 1) * bw - .08)
+            key_vis(o, [h >= y1 - 1e-3 for h in hb])
+    cc = box('BetonKret', (KX1 - KX0, 2., .3), ((KX0 + KX1) / 2, 0, HD + .15), M_ASPH); key_vis(cc, [s['hs'] >= HD - .01 for s in S])
 # memba yüzü: beton/taş kaplama şeridi (su tarafı)
 # batardolar
 cofU = trap_slab('BatardoMemba', -1, 3.2, .8, 1.6, 1.6, 3.2, 75, M_FRESH); cofU.location.y = 50
@@ -398,7 +419,7 @@ for zz in (-78, 78):
     key_vis(po, [s['tun'] > .02 or (s['i'] >= 3 and s['i'] <= 7) for s in S])
 
 # ---------------- santral + cebri borular + türbinler ----------------
-PX, PZ = 4., 44.
+PX, PZ = (4., 44.) if TIP != 'karma' else (17., 22.)
 phc = bpy.data.collections.new('Santral'); sc.collection.children.link(phc)
 def link(o, c=phc):
     for cc in o.users_collection: cc.objects.unlink(o)
@@ -426,7 +447,10 @@ pens = []
 for i in range(8):
     x = PX - 14.5 + i * 4.15; pts = []
     for j in range(21):
-        z = lerp(-1.5, PZ - 5.5, j / 20); yy = HD - .2 - (z - CW / 2) / SD if z > CW / 2 else HD - .2
+        if TIP == 'karma':
+            z = lerp(1 + .78 * 5, PZ - 5.5, j / 20); yy = HD - (z - 1) / .78
+        else:
+            z = lerp(-1.5, PZ - 5.5, j / 20); yy = HD - .2 - (z - CW / 2) / SD if z > CW / 2 else HD - .2
         yy = max(yy, 1.4) + .6
         pts.append(B(x, yy, z))
     pens.append(tube(f'CebriBoru{i}', pts, .6, M_STEEL))
@@ -443,16 +467,27 @@ for k, (gen, run) in enumerate(turbs):
 
 # ---------------- dolusavak (sağ yamaç) ----------------
 spl = []
-pts = []
-for j in range(26):
-    z = lerp(-16, 80, j / 25); pts.append([62, max(h1(62, z), 0) + .5, z])
-for j in range(1, len(pts)): pts[j][1] = min(pts[j][1], pts[j - 1][1])
-for j in range(len(pts) - 1):
-    a, b = np.array(B(*pts[j])), np.array(B(*pts[j + 1])); c = (a + b) / 2; d = b - a; ln = np.linalg.norm(d)
-    ang = math.atan2(d[2], -d[1])
-    o = box(f'Dolusavak{j}', (14, ln + .2, .5), tuple(c), M_CONC, rot=(ang, 0, 0)); spl.append(o)
-    for sx in (-7.2, 7.2): spl.append(box(f'DsDuvar{j}{sx}', (.5, ln + .2, 2.2), (c[0] + sx, c[1], c[2] + .9), M_CONC, rot=(ang, 0, 0)))
-for g in range(6): spl.append(box(f'Kapak{g}', (2., .6, 4.), B(56.2 + g * 2.3, pts[0][1] + 2.2, -16), M_STEEL))
+if TIP != 'karma':
+    pts = []
+    for j in range(26):
+        z = lerp(-16, 80, j / 25); pts.append([62, max(h1(62, z), 0) + .5, z])
+    for j in range(1, len(pts)): pts[j][1] = min(pts[j][1], pts[j - 1][1])
+    for j in range(len(pts) - 1):
+        a, b = np.array(B(*pts[j])), np.array(B(*pts[j + 1])); c = (a + b) / 2; d = b - a; ln = np.linalg.norm(d)
+        ang = math.atan2(d[2], -d[1])
+        o = box(f'Dolusavak{j}', (14, ln + .2, .5), tuple(c), M_CONC, rot=(ang, 0, 0)); spl.append(o)
+        for sx in (-7.2, 7.2): spl.append(box(f'DsDuvar{j}{sx}', (.5, ln + .2, 2.2), (c[0] + sx, c[1], c[2] + .9), M_CONC, rot=(ang, 0, 0)))
+    for g in range(6): spl.append(box(f'Kapak{g}', (2., .6, 4.), B(56.2 + g * 2.3, pts[0][1] + 2.2, -16), M_STEEL))
+else:
+    # beton gövde üstünde kapaklı dolusavak + mansap yüzünde oluk
+    sx0, sx1 = 34., 45.; ang = math.atan2(1, .78)
+    L_ = math.hypot(.78 * (HD + 1), HD + 1); cz = 1 + .78 * (HD + 1) / 2; cy = HD - (HD + 1) / 2
+    spl.append(box('Oluk', (sx1 - sx0, L_, .5), ((sx0 + sx1) / 2, -cz, cy + .3), M_CONC, rot=(ang, 0, 0)))
+    for xx in (sx0, sx1): spl.append(box('OlukDuvar', (.5, L_, 2.2), (xx, -cz, cy + 1.2), M_CONC, rot=(ang, 0, 0)))
+    for g in range(5):
+        x = sx0 + .9 + g * 2.2; spl.append(box(f'Kapak{g}', (1.7, .5, 3.), (x, .2, HD + 1.6), M_STEEL))
+        spl.append(box(f'Ayak{g}', (.5, 2.4, 4.4), (x + 1.1, 0, HD + 2.2), M_CONC))
+    spl.append(box('Sicrama', (sx1 - sx0, 3, 1.2), ((sx0 + sx1) / 2, -(1 + .78 * (HD + 2)) - 1, -.6), M_CONC))
 for o in spl: key_vis(o, [s['spill'] > .5 for s in S])
 
 # ---------------- kamyonlar ----------------
@@ -473,17 +508,19 @@ for k in range(NT):
         if s['trucks'] < .02 and not (f > 1 and S[f - 2]['trucks'] > .02): continue
         t = f / FPS; hs = max(s['hs'], -1.5); wS = CW + (SU + SD) * (HD - hs)
         lane = (k % 4) / 3 - .5; dr = 1 if k % 2 else -1
-        x = ((hashp(k, 3) * 120 + dr * t * 7) % 120) - 60
+        x = ((hashp(k, 3) * 120 + dr * t * 7) % 120) - 60 if TIP != 'karma' else ((hashp(k, 3) * 60 + dr * t * 6) % 60) - 78
         zc = ((SD - SU) * (HD - hs)) / 2 + lane * wS * .7
         e.location = B(x, hs + .05, zc); e.rotation_euler[2] = 0 if dr > 0 else math.pi
         e.keyframe_insert('location', frame=f); e.keyframe_insert('rotation_euler', index=2, frame=f)
 # ekskavatörler (kret üstünde sabit, kol oynar)
 # ---------------- vinçler ----------------
-for (x, z, r) in ((PX - 6, 36, .6), (PX + 16, 37, -.9)):
+CR = ((PX - 6, 36, .6, 18), (PX + 16, 37, -.9, 18)) if TIP != 'karma' else ((2, -9, .6, 28), (22, -9, -.9, 28), (40, -9, 1.4, 28))
+for (x, z, r, hh) in CR:
     bpy.ops.object.empty_add(location=B(x, max(0, h1(x, z)), z)); c = bpy.context.active_object
-    ps_ = [box('VincD', (.7, .7, 18), (0, 0, 9), M_YEL), box('VincK', (20, .6, .6), (5, 0, 18), M_YEL), box('VincC', (1.3, 1.3, 1.1), (0, 0, 17.2), M_STEEL),
-           box('VincA', (2.5, 1.5, 1.5), (-5, 0, 17.8), M_CONC)]
-    for p in ps_: p.parent = c; key_vis(p, [s['cranes'] > .5 for s in S])
+    ps_ = [box('VincD', (.7, .7, hh), (0, 0, hh / 2), M_YEL), box('VincK', (22, .6, .6), (6, 0, hh), M_YEL), box('VincC', (1.3, 1.3, 1.1), (0, 0, hh - .8), M_STEEL),
+           box('VincA', (2.5, 1.5, 1.5), (-5, 0, hh - .2), M_CONC)]
+    cv = [s['cranes'] > .5 or (TIP == 'karma' and 3 <= s['i'] <= 6) for s in S]
+    for p in ps_: p.parent = c; key_vis(p, cv)
     for f in range(1, NF + 1, 8): c.rotation_euler[2] = r + math.sin(f / FPS * .4) * .6; c.keyframe_insert('rotation_euler', index=2, frame=f)
 
 # ---------------- iletim hattı ----------------
@@ -545,6 +582,10 @@ CAM = [
   [V(50, 40, 172), V(4, 7, 60), V(30, 92, 300), V(10, 10, 80)],
   [V(60, 86, 232), V(0, 10, -90), V(40, 76, 192), V(0, 10, -90)],
 ]
+if TIP == 'karma':
+    CAM[6] = [V(36, 30, 88), V(17, 3, 22), V(6, 38, 76), V(17, 3, 22)]
+    CAM[9][1] = V(17, 7, 40)
+    CAM[4] = [V(40, 40, 80), V(10, 7, 0), V(-30, 42, 72), V(-10, 9, 0)]
 for f in range(1, NF + 1):
     s = S[f - 1]; c = CAM[s['i']]; k = ease(s['u']); t = f / FPS
     p = [lerp(c[0][q], c[2][q], k) for q in range(3)]; p[1] += math.sin(t * .7) * .4

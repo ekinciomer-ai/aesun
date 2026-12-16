@@ -6,6 +6,9 @@ on:
       run_id: {description: "baraj_blender çalışma kimliği", required: true}
       ad: {description: "çıktı adı", required: false, default: "NY_ATATURK_BARAJI"}
       run_id2: {description: "düzeltme render kimliği (parçaları üzerine yazar)", required: false, default: ""}
+      dur: {description: "süre dosyası", required: false, default: "icerik/baraj/bl/dur.json"}
+      veri: {description: "yazı katmanı veri.js", required: false, default: "icerik/baraj/ov/veri.js"}
+      ses: {description: "ses dosyası", required: false, default: "icerik/baraj/ov/ses.m4a"}
       run_id3: {description: "ikinci düzeltme render kimliği", required: false, default: ""}
 permissions: {contents: write, actions: read}
 jobs:
@@ -38,13 +41,13 @@ jobs:
           cd icerik/baraj/ov && npm i --silent
       - name: Yazı katmanı
         run: |
-          cd icerik/baraj/ov && DUR="$(cat ../bl/dur.json)" python ov.py /tmp/ov.mov | tail -3
+          if [ "${{ inputs.veri }}" != "icerik/baraj/ov/veri.js" ]; then cp "$GITHUB_WORKSPACE/${{ inputs.veri }}" icerik/baraj/ov/veri.js; fi; cd icerik/baraj/ov && DUR="$(cat $GITHUB_WORKSPACE/${{ inputs.dur }})" python ov.py /tmp/ov.mov | tail -3
       - name: Birleştir
         run: |
           ls /tmp/p; cd /tmp/p && for f in $(ls parca_*.mp4 | sort); do echo "file '$PWD/$f'"; done > liste.txt
           ffmpeg -loglevel error -y -f concat -safe 0 -i liste.txt -c copy /tmp/blender.mp4
           ffprobe -v error -show_entries format=duration -of csv=p=0 /tmp/blender.mp4
-          ffmpeg -loglevel error -y -i /tmp/blender.mp4 -i /tmp/ov.mov -i $GITHUB_WORKSPACE/icerik/baraj/ov/ses.m4a \
+          ffmpeg -loglevel error -y -i /tmp/blender.mp4 -i /tmp/ov.mov -i $GITHUB_WORKSPACE/${{ inputs.ses }} \
             -filter_complex "[0:v]scale=1080:1920:flags=lanczos,unsharp=5:5:0.6,eq=saturation=1.08[b];[b][1:v]overlay=0:0:format=auto,format=yuv420p[v]" \
             -map "[v]" -map 2:a -r 24 -c:v libx264 -preset slow -crf 18 -c:a aac -b:a 192k -shortest -movflags +faststart /tmp/${{ inputs.ad }}.mp4
           ffmpeg -loglevel error -y -i /tmp/${{ inputs.ad }}.mp4 -vf scale=540:-2 -c:v libx264 -preset veryfast -crf 26 -c:a aac -b:a 128k -movflags +faststart /tmp/onizleme_${{ inputs.ad }}.mp4

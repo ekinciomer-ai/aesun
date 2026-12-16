@@ -377,7 +377,7 @@ function setText(st, t) {
     $('chip').style.opacity = o;
   } else $('chip').style.opacity = 0;
   $('xray').textContent = (i === 2 || i === 6) ? '◉ KESİT GÖRÜNÜM' : (i === 3 ? '◉ GÖVDE KESİTİ' : '');
-  $('fade').style.opacity = Math.max(1 - sm(0, .35, t), sm(TOTAL_SEC - .9, TOTAL_SEC, t));
+  $('fade').style.opacity = sm(TOTAL_SEC - .9, TOTAL_SEC, t);   // başta karartma yok (Shorts ilk karesi parlak olmalı)
   // sahne geçişlerinde kısa beyaz flaş
   let f = 0; for (let j = 1; j < SEG.length; j++) f = Math.max(f, 1 - clamp(Math.abs(t - SEG[j][0]) / .12));
   $('flash').style.opacity = f * .35;

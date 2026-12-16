@@ -1,0 +1,44 @@
+{
+ "kod": "KZ_MRK_67_CAMASIR",
+ "kanal": "KZ_TR",
+ "platformlar": [
+  "youtube"
+ ],
+ "format": "Short",
+ "seri": "Merak Lab",
+ "dil": "tr",
+ "kategori": "27",
+ "sentetik": true,
+ "ekran_yazisi": "tasarim",
+ "ureten": "Claude",
+ "hedef_kitle": "Türkiye, 16-45, bilim/teknoloji/enerji meraklıları",
+ "konu": "Çamaşır makinesinin elektriği nereye gidiyor? 🌀🔥 #shorts",
+ "grup": "KZ_MRK",
+ "amac": "Merak Lab serisi: soru kancası + 3D mekanizma + adım adım hesap + net cevap (chionglab formatının Kozmos Lab uyarlaması). Ölçüt: izlemeyi seçme ≥%55, ortalama izleme ≥%70, yorum sayısı.",
+ "baslik": "Çamaşır makinesinin elektriği nereye gidiyor? 🌀🔥 #shorts",
+ "aciklama": "ENERGY STAR'a (ABD Çevre Koruma Ajansı ve Enerji Bakanlığı programı) göre çamaşır makinesini çalıştırmak için gereken enerjinin yaklaşık %90'ı suyu ısıtmaya gider; sıcaktan ılık programa geçmek enerji kullanımını yarıya indirebilir, soğuk program daha da az harcar. Fizik hesabı: musluk suyu 15 °C kabul edilirse 30 °C için 15 °C, 60 °C için 45 °C ısıtmak gerekir → aynı su miktarında 3 kat enerji. 1 litre su ≈ 1 kg; 1 kg × 4.184 J/kg·°C × 45 °C ≈ 188.300 J ≈ 52 Wh ≈ 2,7 telefon şarjı (telefon pili 5.000 mAh × 3,85 V ≈ 19 Wh).\n\nNot: %90 ENERGY STAR'ın genel değeridir; BC Hydro bu payı yaklaşık %80 verir. Gerçek oran makineye, programa ve musluk suyu sıcaklığına göre değişir. Kirli ve yağlı lekelerde yüksek sıcaklık gerekebilir; etiketteki yıkama talimatına uyun.\n\nSen kaç derecede yıkıyorsun? Yorumlara yaz 👇\n\nAnimasyon şematiktir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: ENERGY STAR — Clothes Washers (energystar.gov/products/clothes_washers); BC Hydro — Clothes washers; USGS — Specific Heat Capacity and Water.\n\n#kozmoslab #enerji #çamaşırmakinesi #tasarruf #elektrik #bilim #merak #shorts",
+ "etiketler": [
+  "çamaşır makinesi",
+  "enerji tasarrufu",
+  "elektrik",
+  "30 derece",
+  "enerji",
+  "fizik",
+  "merak lab",
+  "kozmos lab",
+  "shorts"
+ ],
+ "kaynaklar": [
+  "ENERGY STAR, Clothes Washers (energystar.gov/products/clothes_washers): 'Water heating consumes about 90% of the energy it takes to operate a clothes washer.'; 'Switching your temperature setting from hot to warm can cut energy use in half.'; 'Using the cold cycle reduces energy use even more.'",
+  "BC Hydro, Clothes washers (bchydro.com): 'Around 80% of a clothes washer's energy use goes towards heating the water.' (karşılaştırma; açıklamada not edildi)",
+  "USGS Water Science School, Specific Heat Capacity and Water: 1 kg suyu 1 °C ısıtmak ≈ 4.184 J",
+  "Hesap: (60 − 15) ÷ (30 − 15) = 3; 1 kg × 4.184 × 45 = 188.280 J ÷ 3.600 ≈ 52,3 Wh; telefon 5.000 mAh × 3,85 V = 19,25 Wh (#02, #24, #55 ile aynı varsayım) → 52,3 ÷ 19,25 ≈ 2,7; musluk suyu 15 °C varsayım"
+ ],
+ "lisans": {
+  "muzik": "özgün, kodla sentez (numpy) atmosfer + efektler, telif yok",
+  "gorsel": "kodla üretilmiş özgün 3D animasyon (three.js); gezegen dokuları kodla üretildi (kara maskesi: global-land-mask/GLOBE, kamu malı veri)",
+  "ses": "Google Gemini TTS (onaylı ses kütüphanesi), yapay zekâ sesi"
+ },
+ "kaynak_dosya": "/opt/aesun/video_bekleyen/KZ_MRK_67_CAMASIR.mp4",
+ "kaynak_url": "https://raw.githubusercontent.com/ekinciomer-ai/aesun/video-onizleme/KZ_MRK_67_CAMASIR.mp4"
+}

@@ -1,0 +1,199 @@
+[
+ {
+  "N": 77,
+  "kod": "KK_MIT_76",
+  "havuz": "KK_MIT_76_AMBULANS_YESIL",
+  "hookNo": "MİT #76",
+  "src": "Yargıtay",
+  "sahne": "S[0].upd10 (16.12 yeni: gündüz ışıklı kavşak; X yönüne kırmızı, Z yönüne yeşil; hasta taşıyan ambulans tepe lambası açık X yönünden girer; −Z yönünden gelen gri otomobil yeşile güvenip girer, ambulansın sağ yanına çarpar; çarpma siyah ekran; TEMSİLİ)",
+  "pollQ": "YEŞİLDE GİREN SÜRÜCÜ KUSURLU MU?",
+  "opts": [
+   [
+    "A",
+    "Kusursuz, ışık yeşildi"
+   ],
+   [
+    "B",
+    "%75 kusurlu, ambulans %25"
+   ],
+   [
+    "C",
+    "Ambulans %100 kusurlu"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: 6.700 TL TAZMİNAT",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Ambulans hasta taşıyordu"
+   ],
+   [
+    "İkinci ipucu",
+    "Kanun: yer aç, gerekirse dur"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Ambulans da kontrolsüz girdi"
+   ]
+  ],
+  "reasons": [
+   [
+    "yüzde yetmiş beş",
+    "Yeşilde giren sürücü: %75 kusur"
+   ],
+   [
+    "yüzde yirmi beş",
+    "Ambulans: %25 kusur"
+   ]
+  ],
+  "hukumKey": "tazminat",
+  "ders1": "Yeşil ışık <b style=\"color:#ffb15c\">ambulansa yol vermeme izni değil.</b>",
+  "ders2": "⚠️ Bugün cezası:<br><b style=\"color:#34c759\">46.000 TL + ehliyet 30 gün.</b>",
+  "black": "AMBULANS İLE<br><span style=\"color:#ff453a\">OTOMOBİL ÇARPIŞTI</span>",
+  "sc": 0,
+  "upd": "upd10",
+  "tiL": 6.0,
+  "impKey": "çarpışıyor",
+  "camKaza": "{P=new THREE.Vector3(-4,26,-26);L=new THREE.Vector3(1.5,0,5);f=50;}",
+  "camRest": "{P=new THREE.Vector3(-4,26,-26);L=new THREE.Vector3(1.5,0,5);f=50;}",
+  "camKarar": "P=new THREE.Vector3(-4,24,-22);L=new THREE.Vector3(1.5,0,4);f=48;",
+  "chips": "if(t>=TN.kaza&&t<TN.poll){h+=`<div style=\"position:absolute;left:5%;top:21%;font-weight:800;font-size:calc(var(--W)*0.032);background:rgba(0,0,0,.72);border-radius:8px;padding:.35em .6em;line-height:1.5\"><div><span style=\"display:inline-block;width:.8em;height:.8em;border-radius:50%;background:#ff2d20;margin-right:.4em\"></span>Ambulansa: <b style=\"color:#ff2d20\">KIRMIZI</b></div><div><span style=\"display:inline-block;width:.8em;height:.8em;border-radius:50%;background:#34c759;margin-right:.4em\"></span>Otomobile: <b style=\"color:#34c759\">YEŞİL</b></div></div>`}",
+  "tagsK": "tg+=tag3(st.amb,3.2,'AMBULANS · GEÇİŞ ÜSTÜNLÜĞÜ','#ffd60a','#111');if(st.C.position.z<30)tg+=tag3(st.C,1.9,'YEŞİL IŞIK','#34c759','#111')",
+  "tagsS": "tg+=tag3(st.amb,3.2,'KONTROLSÜZ GİRİŞ?','#ffd60a','#111')",
+  "hookMain": "“YEŞİL YANIYORSA<br>AMBULANSA<br><span style=\"color:#ffb15c;font-size:1.25em\">YOL VERMEK</span><br>ZORUNDA DEĞİLSİN”"
+ },
+ {
+  "N": 78,
+  "kod": "KK_MIT_77",
+  "havuz": "KK_MIT_77_REFLEKTOR",
+  "hookNo": "MİT #77",
+  "src": "Yargıtay",
+  "sahne": "S[3].upd7 (16.12 yeni: gece bölünmüş yol; arızalı otomobil emniyet şeridinde, dörtlüler + park lambaları, reflektör yok; bariyer arkasında 3 kişi telefon ışığıyla uyarır; motosiklet emniyet şeridinden hızla gelip sol arkaya çarpar; çarpma siyah ekran, sürücü sonrası gösterilmez; TEMSİLİ)",
+  "pollQ": "ÜST MAHKEME NE DEDİ?",
+  "opts": [
+   [
+    "A",
+    "Ceza aynen kesinleşti"
+   ],
+   [
+    "B",
+    "Sürücü beraat etti"
+   ],
+   [
+    "C",
+    "Ceza hapse çevrildi"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: BERAAT",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Motorcu 0,90 promil alkollü"
+   ],
+   [
+    "İkinci ipucu",
+    "Sınır 110, gösterge 130"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Emniyet şeridinde gidiyordu"
+   ]
+  ],
+  "reasons": [
+   [
+    "asli kusurlu",
+    "Motosikletli: asli kusur"
+   ],
+   [
+    "kusursuzdu",
+    "Otomobil sürücüsü: kusursuz"
+   ],
+   [
+    "dörtlüler yanıyordu",
+    "Dörtlüler + telefon ışığı uyarısı"
+   ]
+  ],
+  "hukumKey": "beraat verdi",
+  "ders1": "Reflektör yok diye <b style=\"color:#ffb15c\">otomatik suçlu olmazsın.</b>",
+  "ders2": "⚠️ Yine de reflektör bulundur,<br><b style=\"color:#34c759\">arızada dörtlüleri yak.</b>",
+  "black": "MOTOSİKLET SÜRÜCÜSÜ<br><span style=\"color:#ff453a\">HAYATINI KAYBETTİ</span>",
+  "sc": 3,
+  "upd": "upd7",
+  "tiL": 6.0,
+  "impKey": "arkadan çarpıyor",
+  "camKaza": "{const cz=Math.min(st.M.position.z,sc.M78.zP-9);P=new THREE.Vector3(3,8,cz-14);L=new THREE.Vector3(-6,0,cz+8);f=50;}",
+  "camRest": "{const cz=Math.min(st.M.position.z,sc.M78.zP-9);P=new THREE.Vector3(3,8,cz-14);L=new THREE.Vector3(-6,0,cz+8);f=50;}",
+  "camKarar": "P=new THREE.Vector3(3,9,sc.M78.zP-20);L=new THREE.Vector3(-6,0,sc.M78.zP-2);f=50;",
+  "chips": "",
+  "tagsK": "if(st.M.position.z>sc.M78.zP-38)tg+=tag3(st.P,1.9,'ARIZALI · DÖRTLÜLER AÇIK','#ffd60a','#111');if(st.dt<0&&st.M.position.z>sc.M78.zP-45)tg+=tag3(st.M,1.7,'EMNİYET ŞERİDİNDE','#ff453a')",
+  "tagsS": "if(st.M.position.z>sc.M78.zP-12)tg+=tag3(st.M,1.7,'KUSUR KİMDE?','#ff453a')",
+  "hookMain": "“REFLEKTÖR<br>KOYMADIYSAN<br><span style=\"color:#ffb15c;font-size:1.25em\">SUÇLU</span><br>OTOMATİK SENSİN”"
+ },
+ {
+  "N": 79,
+  "kod": "KK_MIT_78",
+  "havuz": "KK_MIT_78_PLASTIK_BARIYER",
+  "hookNo": "MİT #78",
+  "src": "Danıştay",
+  "stamp": "'DANIŞTAY<br>ONADI'",
+  "sahne": "S[3].upd8 (16.12 yeni: gündüz otoyol; orta beton bariyerler arasındaki boşlukta 3 içi boş plastik bariyer, sabitlenmemiş; biri sol şeride savrulur, beyaz otomobil çarpar; çarpma siyah ekran; savrulma biçimi TEMSİLİ)",
+  "pollQ": "SİGORTA PARAYI İDAREDEN ALDI MI?",
+  "opts": [
+   [
+    "A",
+    "Kaza kaderdir, dava ret"
+   ],
+   [
+    "B",
+    "Sürücü kusurlu, idare ödemez"
+   ],
+   [
+    "C",
+    "İdare %100 kusurlu, öder"
+   ]
+  ],
+  "dogru": "Doğru şık: C",
+  "sonuc": "SONUÇ: 10.532 TL İDAREDEN",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Bariyerler plastik, içi boş"
+   ],
+   [
+    "İkinci ipucu",
+    "Hiçbiri sabitlenmemişti"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Savrulan bariyer: büyük tehlike"
+   ]
+  ],
+  "reasons": [
+   [
+    "sabitlemeden",
+    "Bariyerler sabitlenmemiş"
+   ],
+   [
+    "yüzde yüz kusurluydu",
+    "İdare: %100 kusur"
+   ]
+  ],
+  "hukumKey": "tazminata hükmetti",
+  "ders1": "Tehlike idarenin ihmaliyse <b style=\"color:#ffb15c\">zararı idare öder.</b>",
+  "ders2": "⚠️ Tutanak tuttur, fotoğraf çek,<br><b style=\"color:#34c759\">idareye başvur.</b>",
+  "black": "OTOMOBİL<br><span style=\"color:#ff453a\">HASAR GÖRDÜ</span>",
+  "sc": 3,
+  "upd": "upd8",
+  "tiL": 6.0,
+  "impKey": "hasar görüyor",
+  "camKaza": "{const cz=Math.min(st.car.position.z,sc.M79.zB-8);P=new THREE.Vector3(-3,10,cz-14);L=new THREE.Vector3(5,0,cz+10);f=50;}",
+  "camRest": "{const cz=Math.min(st.car.position.z,sc.M79.zB-8);P=new THREE.Vector3(-3,10,cz-14);L=new THREE.Vector3(5,0,cz+10);f=50;}",
+  "camKarar": "P=new THREE.Vector3(-3,11,sc.M79.zB-24);L=new THREE.Vector3(5,0,sc.M79.zB);f=50;",
+  "chips": "",
+  "tagsK": "if(st.car.position.z>sc.M79.zB-45)tg+=tag3(st.B,1.6,'SABİTLENMEMİŞ PLASTİK BARİYER','#ffd60a','#111');if(st.car.position.z>sc.M79.zB-60)tg+=tag3(st.car,1.9,'KASKOLU ARAÇ','#34c759','#111')",
+  "tagsS": "if(st.car.position.z>sc.M79.zB-30)tg+=tag3(st.car,1.9,'KİMİN SORUMLULUĞU?','#ff453a')",
+  "hookMain": "“OTOYOLDA<br>BARİYER YÜZÜNDEN<br><span style=\"color:#ffb15c;font-size:1.25em\">HASAR</span><br>KADERDİR”"
+ }
+]

@@ -16,6 +16,7 @@ mk_tl.DISP.update({'On iki bin yüz lira':'12.100 lira','on iki bin yüz lira':'
 mk_tl.DISP.update({'Ehliyeti de bir yıl altı ay':'Ehliyeti de 1 yıl 6 ay','Beş yıl altı ay yirmi gün':'5 yıl 6 ay 20 gün','Dokuz bin beş yüz yirmi lirayı':'9.520 lirayı','Doksan bin üç yüz on beş lira':'90.315 lira','on beş bin lira':'15.000 lira','dokuz yaşında':'9 yaşında','on beş bin lira manevi':'15.000 lira manevi'})
 mk_tl.DISP.update({'Yüz yetmiş bir bin iki yüz doksan yedi lira':'171.297 lira','On bir bin dokuz yüz altı lira':'11.906 lira','yüz kilometreyle':"100 km'yle",'yüz kilometre':'100 km','Dört yıl beş ay on gün':'4 yıl 5 ay 10 gün','yedi yıl dokuz ay on gün':'7 yıl 9 ay 10 gün','yüz yetmiş bir bin iki yüz doksan yedi lira':'171.297 lira','on bir bin dokuz yüz altı lira':'11.906 lira','yirmi beş bin lira':'25.000 lira','yüzde yetmiş beş':'%75'})
 mk_tl.DISP.update({'ehliyeti üç ay':'ehliyeti 3 ay','İki kişi':'2 kişi','üç araç':'3 araç','On yedi bin altı yüz altmış üç liralık':'17.663 liralık','kırk altı bin lira':'46.000 lira','bir yıldan üç yıla':'1 yıldan 3 yıla','yirmi yedi bin sekiz yüz kırk beş liralık':'27.845 liralık','dört ayrı':'4 ayrı','yüzde yüz kusurlu':'%100 kusurlu'})
+mk_tl.DISP.update({'altı bin yedi yüz lira':'6.700 lira','otuz gün':'30 gün','sıfır virgül doksan promil':'0,90 promil','yüz on iken':'110 iken','yüz otuzda':"130'da",'on bin beş yüz otuz iki lira':'10.532 lira','iki kişi':'2 kişi'})
 mk_tl.DISP=dict(sorted(mk_tl.DISP.items(),key=lambda kv:-len(kv[0])))
 def disp(x):
   for a,b in mk_tl.DISP.items(): x=x.replace(a,b)

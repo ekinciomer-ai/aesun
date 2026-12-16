@@ -106,6 +106,9 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 78. Kavşakta yeşil yanınca bakmadan çıkabilirsin — KK_MIT_73 · teslim 15.12 (Yargıtay 12. CD E.2022/9374 K.2023/1562, onama: sarıda giren motorcu asli, yeşil yeni yanmışken yavaşlamayan sürücü tali kusurlu; hapis + ehliyet 3 ay) https://lexara.com.tr/karar/765256
 79. Kaza yerinden ayrılana sigorta her zaman rücu eder — KK_MIT_74 · teslim 15.12 (Yargıtay 17. HD E.2014/12418 K.2014/11283, onama: ayrılma tek başına teminat dışı değil, 17.663 TL rücu reddi; KTK 81/3: 46.000 TL idari para cezası, yaralanmalı/ölümlü kazada 1–3 yıl hapis) https://lexara.com.tr/karar/4606213
 80. Yeni yapılan yolda kaza olursa faturası hep idareye çıkar — KK_MIT_75 · teslim 15.12 (Danıştay 15. D E.2016/88 K.2017/2094, onama: 4 uyarı levhası, yol fen kurallarına uygun, sürücü %100, 27.845 TL ret) https://lexara.com.tr/karar/18748640
+81. Yeşil ışık yanıyorsa ambulansa yol vermek zorunda değilsin — KK_MIT_76 · teslim 16.12 (Yargıtay 17. HD E.2013/6824 K.2013/8329, onama: yeşilde giren %75, ambulans %25 kusurlu, 6.700 TL; KTK 55: bugün 46.000 TL + 30 gün ehliyet) https://lexara.com.tr/karar/3965439
+82. Reflektör koymadıysan arkadan çarpılan kazada suçlu otomatik sensin — KK_MIT_77 · teslim 16.12 (Yargıtay 12. CD E.2022/9943 K.2026/2437, onama: dörtlüler açık + telefon uyarısı, 0,90 promil 130 km/s emniyet şeridindeki motosikletli asli, otomobil sürücüsü kusursuz, istinaf beraati) https://lexara.com.tr/karar/21312544
+83. Otoyolda bariyer yüzünden hasar kaderdir, kimse ödemez — KK_MIT_78 · teslim 16.12 (Danıştay 15. D E.2014/534 K.2017/780, onama: sabitlenmemiş içi boş plastik bariyerler, idare %100, 10.532 TL) https://lexara.com.tr/karar/18748141
 
 ## Bekleyen (öncelik sırası)
 6. Park halindeki araca çarpıp gitmek önemsizdir — park halindeki araca çarpıp kaçma, tazminat/ceza (not 15.12: #79 KK_MIT_74 rücu açısını yaptı; bu konu yalnız ceza/KTK 81-e not bırakma açısıyla yapılmalı)
@@ -115,8 +118,10 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 15. Sollama yaparken hız sınırını aşmak serbesttir — sollama, hız, kusur
 31. Yolda çalışan işçiye çarpan sürücü tek başına kusurludur — yol çalışması, işaretleme, kusur paylaşımı (01.12 eklendi)
 35. Kasko ödediyse karşı taraftan başka hiçbir şey istenemez — kasko rücu, değer kaybı, tazminat (03.12 eklendi; not 14.12: değer kaybı kararları #32 KK_MIT_27 ile aynı sonucu veriyor, farklı açı (ör. kasko muafiyeti/ikame) bul)
-36. Yeşil ışıkta ambulansa yol vermek zorunda değilsin — geçiş üstünlüğü, sirenli ambulans, kavşak, kusur (04.12 eklendi)
 38. Kırmızı ışıkta sağa dönmek serbesttir — kırmızıda sağa dönüş, kavşak, kusur (06.12 eklendi; not 11.12: Yargıtay 12. CD E.2013/9772 K.2014/2367 onama uygun ama ceza miktarı metinde yok, miktarı net başka dava ara)
 43. İşaretsiz hız kesiciye (kasis) hızlı giren tek suçludur — kasis, işaretleme, idare kusuru (07.12 eklendi; not 11.12: Lexara Danıştay'da 'kasis' araması sonuç vermedi)
-46. Kaza yerinde üçgen reflektör koymamak önemsizdir — reflektör, ikinci kaza, kusur (08.12 eklendi)
+46. Kaza yerinde üçgen reflektör koymamak önemsizdir — reflektör, ikinci kaza, kusur (08.12 eklendi; not 16.12: #82 KK_MIT_77 'reflektörsüz = otomatik suçlu' tersini yaptı; bu konu reflektör koymayanın kusurlu bulunduğu bir davayla yapılmalı)
 47. Kırmızıda yaya geçidinde bekleyen araca arkadan çarpan tek suçludur — yaya geçidi, duran araç, zincirleme kaza (09.12 eklendi; not 14.12: Yargıtay 17. HD E.2016/3728 K.2016/6514 uygun ama #39 KK_MIT_34'e çok benziyor)
+48. Otoparkta çarpılan araç için kimse sorumlu tutulamaz — otopark, park halindeki araca hasar, işleten sorumluluğu (16.12 eklendi)
+49. Yol çalışmasına girip kaza yaptıysan suç tamamen senindir — yol yapım çalışması, uyarı işareti yok, idare/yüklenici kusuru (16.12 eklendi; aday: Danıştay 15. D E.2013/1078 K.2016/1681 idare %100, 11.698 TL https://lexara.com.tr/karar/18746701 — #6 çukur bölümüne benzememesine dikkat)
+50. Yaya geçidinde değilse yayaya çarpan hiç ceza almaz — geçit dışı yaya, gece, hız (16.12 eklendi; #18 KK3_YAYA'dan farklı sonuçlu dava ara)

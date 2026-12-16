@@ -1,6 +1,6 @@
 {
- "son_mit_no": 75,
- "son_render_no": 76,
+ "son_mit_no": 78,
+ "son_render_no": 79,
  "not": "Yeni bölüm: mit_no=son_mit_no+1 (ekrandaki MİT #), render_no=son_render_no+1 (renderMit<N>, tl/mit<N>_tl.json), TTS kodu KK_MIT_<mit_no 2 hane> | 24.11.2026: MİT #15-17 için render_no 16-18 kullanıldı (iptal edilen eski #15/#16'nın render 16/17 numaraları sahnede hiç kullanılmamıştı); TTS kodları KK_MIT_15/16/17 (tamam/ içindeki eski KK_MIT_15.json üzerine yazıldı).",
  "bolumler": [
   {
@@ -697,11 +697,41 @@
    "sahne": "S[11].upd6 (15.12 yeni: yeni asfaltlanmış kuru köy yolu, 4 levha (2 viraj uyarısı + 2 hız sınırı, tür TEMSİLİ); beyaz kamyonet sola virajda hızını azaltmaz, takla atıp yoldan çıkar; siyah ekran)",
    "ses": "KK_MIT_75__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; tek işte 7/7)",
    "teslim": "2026-12-15 (islem_havuz_kk_gunluk_20261215)"
+  },
+  {
+   "kaynak": "Yargıtay 17. Hukuk Dairesi, E. 2013/6824, K. 2013/8329 (T. 04.06.2013) — onama (hasta sevkindeki ambulans ile yeşilde kavşağa giren otomobil çarpıştı; otomobil %75, ambulans %25 kusurlu; 6.700 TL değer kaybı) — https://lexara.com.tr/karar/3965439",
+   "kod": "KK_MIT_76_AMBULANS_YESIL",
+   "mit": "Yeşil ışık yanıyorsa ambulansa yol vermek zorunda değilsin",
+   "mit_no": 76,
+   "render_no": 77,
+   "sahne": "S[0].upd10 (16.12 yeni: gündüz ışıklı kavşak; ambulans X yönünden kırmızıda, tepe lambası açık; gri otomobil −Z yönünden yeşilde girer, ambulansın sağ yanına çarpar; siyah ekran; TEMSİLİ)",
+   "ses": "KK_MIT_76__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; tek işte 7/7)",
+   "teslim": "2026-12-16 (islem_havuz_kk_gunluk_20261216)"
+  },
+  {
+   "kaynak": "Yargıtay 12. Ceza Dairesi, E. 2022/9943, K. 2026/2437 (T. 10.03.2026) — onama (reflektörsüz arızalı otomobil dörtlülerle emniyet şeridinde; 0,90 promil 130 km/s motosiklet emniyet şeridinden arkadan çarptı, öldü; ilk derece 18.200 TL APC → istinaf beraat, Yargıtay onadı) — https://lexara.com.tr/karar/21312544",
+   "kod": "KK_MIT_77_REFLEKTOR",
+   "mit": "Arızalı aracına arkadan çarpılırsa, reflektör koymadıysan suçlu otomatik sensin",
+   "mit_no": 77,
+   "render_no": 78,
+   "sahne": "S[3].upd7 (16.12 yeni: gece bölünmüş yol; arızalı otomobil emniyet şeridinde dörtlüler açık, reflektör yok; bariyer arkasında 3 manken telefon ışığıyla uyarır; motosiklet emniyet şeridinden gelir; çarpmadan oylamaya kadar tam siyah ekran; karar bölümünde sahne çarpma öncesinde dondurulur (patch_kk76.py))",
+   "ses": "KK_MIT_77__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; tek işte 7/7)",
+   "teslim": "2026-12-16 (islem_havuz_kk_gunluk_20261216)"
+  },
+  {
+   "kaynak": "Danıştay 15. Daire, E. 2014/534, K. 2017/780 (T. 16.02.2017) — onama (otoyolda orta bariyerler arası boşluğa konan içi boş plastik bariyerler sabitlenmemiş; ATK idare %100 kusurlu; 10.532 TL tazminat) — https://lexara.com.tr/karar/18748141",
+   "kod": "KK_MIT_78_PLASTIK_BARIYER",
+   "mit": "Otoyolda bariyer yüzünden aracın hasar gördüyse bu kaderdir, kimse ödemez",
+   "mit_no": 78,
+   "render_no": 79,
+   "sahne": "S[3].upd8 (16.12 yeni: gündüz otoyol; orta beton bariyerde boşluk, 3 kırmızı-beyaz plastik bariyer; ortadaki sol şeride savrulur, beyaz otomobil çarpar; siyah ekran; savrulma biçimi TEMSİLİ)",
+   "ses": "KK_MIT_78__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; tek işte 7/7)",
+   "teslim": "2026-12-16 (islem_havuz_kk_gunluk_20261216)"
   }
  ],
  "ertelenen": [],
  "ertelenen_not": "10.12.2026: #55-#57 tamamlandı ve teslim edildi.",
- "son_gun": "2026-12-15: 3 yeni bölüm (#73-#75) teslim edildi.",
+ "son_gun": "2026-12-16: 3 yeni bölüm (#76-#78) teslim edildi.",
  "iptal": [
   {
    "kod": "KK_MIT_15_KACMAK",

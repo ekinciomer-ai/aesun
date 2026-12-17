@@ -41,9 +41,33 @@ if x.soz and "lyrics" in params: sec["lyrics"] = open(x.soz, encoding="utf-8").r
 for k in ("duration_sec", "duration", "audio_length", "seconds"):
     if k in params: sec[k] = x.sure; break
 bas = time.time()
+akis = giris.get("mode") == "streaming"
 try:
-    r = istek("/v1/tasks/run", {"model": "output", "request": {"text": x.aciklama, "options": sec}})
-    open(x.cikis, "wb").write(base64.b64decode(r["audio"]))
-    print(f"NOT: üretildi · {time.time()-bas:.0f} sn", flush=True)
+    import io, numpy as np, soundfile as sf
+    govde = {"model": "output", "request": {"text": x.aciklama, "options": sec}}
+    parcalar = []
+    if not akis:
+        r = istek("/v1/tasks/run", govde)
+        parcalar.append(r["audio"])
+    else:
+        govde["stream_format"] = "sse"
+        req = urllib.request.Request(URL + "/v1/tasks/stream", data=json.dumps(govde).encode(), headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=7200) as r:
+            for satir in r:
+                if not satir.startswith(b"data: "): continue
+                m = json.loads(satir[6:])
+                if m.get("type") == "task.stream.done": break
+                if m.get("type") != "task.stream.event": sys.exit(f"NOT: akış hatası {str(m)[:300]}")
+                ses = (m.get("event") or {}).get("audio")
+                if ses:
+                    parcalar.append(ses)
+                    if len(parcalar) % 5 == 1: print(f"NOT: {len(parcalar)}. parça · {time.time()-bas:.0f} sn", flush=True)
+    pcm = []
+    for b in parcalar:
+        with sf.SoundFile(io.BytesIO(base64.b64decode(b))) as a:
+            sr = a.samplerate; pcm.append(a.read(dtype="float32", always_2d=True))
+    tum = np.concatenate(pcm)
+    sf.write(x.cikis, tum, sr)
+    print(f"NOT: üretildi · {len(tum)/sr:.1f} sn ses · {time.time()-bas:.0f} sn sürdü (hız oranı {(time.time()-bas)/(len(tum)/sr):.1f})", flush=True)
 finally:
     p.kill()

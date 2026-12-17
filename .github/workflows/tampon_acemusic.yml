@@ -16,14 +16,16 @@ jobs:
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
           sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
-          df -h / | tail -1; nproc; free -g | head -2
+          sudo fallocate -l 20G /swapfile2 && sudo chmod 600 /swapfile2 && sudo mkswap /swapfile2 >/dev/null && sudo swapon /swapfile2
+          pip install -q soundfile numpy
+          df -h / | tail -1; nproc; free -g | head -3
       - name: Kur (resmi CLI + işlemci için audio.cpp derlemesi, Q4 model)
         run: |
           mkdir -p docs/tampon/acemusic
           sudo apt-get -qq install -y cmake ninja-build build-essential >/dev/null
           git clone -q --depth 1 https://github.com/ACE-Music/ACE-Music-V1-Flash.git /tmp/acem
           bas=$(date +%s)
-          python3 /tmp/acem/src/tools/audiocpp/install.py --backend cpu --jobs 4 --models /tmp/modeller --add flash-q4 --add moss-sfx 2>&1 | tail -25 | tee docs/tampon/acemusic/kurulum.txt
+          python3 /tmp/acem/src/tools/audiocpp/install.py --backend cpu --jobs 4 --families ace_music,moss_soundeffect --models /tmp/modeller --add flash-q4 --add moss-sfx 2>&1 | tail -25 | tee docs/tampon/acemusic/kurulum.txt
           echo "NOT: derleme + indirme $(( $(date +%s)-bas )) sn" | tee -a docs/tampon/acemusic/kurulum.txt
           ls -la /tmp/modeller /tmp/modeller/audio.cpp 2>&1 | tee -a docs/tampon/acemusic/kurulum.txt; df -h / | tail -1
       - name: Üret
@@ -31,6 +33,7 @@ jobs:
         run: |
           G=docs/tampon/acemusic; : > $G/gunluk.txt
           T=/tmp/modeller/audio.cpp; ls $T
+          (while sleep 30; do echo "bellek: $(free -m | awk '/Mem/{print $3"MB kullanılan"}') takas: $(free -m | awk '/Swap/{print $3"MB"}')"; done >> $G/bellek.txt &)
           uret() { ad=$1; tarif=$2; shift 2; bas=$(date +%s)
             if timeout 7200 python3 sunucu/tampon_acemusic/uret.py $T/$tarif.json /tmp/$ad.wav "$@" --sure $SURE >> $G/gunluk.txt 2>&1 && [ -s /tmp/$ad.wav ]; then
               ffmpeg -loglevel error -y -i /tmp/$ad.wav -b:a 192k $G/$ad.mp3; echo "NOT: $ad hazır · $(( $(date +%s)-bas )) sn" | tee -a $G/gunluk.txt
@@ -41,7 +44,7 @@ jobs:
           SURE=3 uret sfx_kalabalik moss-sfx "Stadium crowd cheering after a goal"
           tail -40 $G/gunluk.txt
       - name: Sonuçları depoya yaz
-        if: always()
+        if: ${{ always() }}
         run: |
           git config user.name "aesun-tampon"; git config user.email "tampon@users.noreply.github.com"
           git add docs/tampon/acemusic && git commit -qm "Tampon: ACE Music denemesi sonuçları" || exit 0

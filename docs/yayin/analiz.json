@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-17T21:19+03:00",
+ "olusturma": "2026-12-17T21:30+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -1401,15 +1401,15 @@
   }
  ],
  "esikler": {
-  "Yolu Seç !": 75573,
+  "Kozmos Lab TR": 244,
   "Ömür Dediğin": 285,
+  "Estudio Antiguo": 211,
+  "Antik Stüdyo": 637,
+  "Nasıl Yapıldı": 261,
+  "Ancient Studio": 219,
   "Kozmos Lab": 103,
   "LVL MAX": 3315,
-  "Antik Stüdyo": 637,
-  "Ancient Studio": 219,
-  "Nasıl Yapıldı": 261,
-  "Kozmos Lab TR": 244,
-  "Estudio Antiguo": 211
+  "Yolu Seç !": 75573
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1617,7 +1617,7 @@
    },
    "11:00": {
     "n": 7,
-    "medyan": 1021
+    "medyan": 1028
    },
    "19:00": {
     "n": 9,
@@ -1751,9 +1751,9 @@
   {
    "kanal": "Antik Stüdyo",
    "tarih": "2026-12-19",
-   "planli_short": 1,
+   "planli_short": 0,
    "hedef_kota": 4,
-   "eksik": 3,
+   "eksik": 4,
    "uyari": "19:00 Gündem+Tarih slotu BOŞ"
   },
   {
@@ -1906,7 +1906,7 @@
     {
      "vid": "8N2PHEMklC8",
      "baslik": "Why Did Van Gogh Paint Sunflowers With a Paint That Slowly Turns Brown? 🌻🎨 #shorts",
-     "izlenme": 328,
+     "izlenme": 329,
      "durum": "Yayında"
     },
     {
@@ -2019,7 +2019,7 @@
    "uzun_vid": "2Ks6oA8xFyk",
    "uzun_baslik": "Doğduğu Yerde Kaybolan Nehir: Tuna'nın 2.850 km'lik Yolculuğu",
    "uzun_durum": "Yayında",
-   "uzun_izlenme": 472,
+   "uzun_izlenme": 479,
    "baglanacak_shortlar": [
     {
      "vid": "68_OnlgGztU",
@@ -2108,7 +2108,7 @@
     {
      "vid": "wjPmU9N2eAQ",
      "baslik": "Çığlık'taki adam aslında çığlık atmıyor 😱 #shorts",
-     "izlenme": 3091,
+     "izlenme": 3092,
      "durum": "Yayında"
     },
     {
@@ -2132,7 +2132,7 @@
     {
      "vid": "FvZCiJBoMyg",
      "baslik": "Bu Rembrandt 36 yıldır kayıp 🕵️ #shorts",
-     "izlenme": 2197,
+     "izlenme": 2199,
      "durum": "Yayında"
     }
    ],
@@ -2280,15 +2280,15 @@
      "durum": "Yayında"
     },
     {
-     "vid": "j2lpy8oWgVw",
-     "baslik": "Güneş panelinde bozuk hücreyi drone nasıl bulur? 🔥 #shorts",
+     "vid": "GYfGKO-3BKw",
+     "baslik": "Kumanda TV'ye komutu nasıl gönderir? 📺 #shorts",
      "izlenme": 193,
      "durum": "Yayında"
     },
     {
-     "vid": "GYfGKO-3BKw",
-     "baslik": "Kumanda TV'ye komutu nasıl gönderir? 📺 #shorts",
-     "izlenme": 191,
+     "vid": "j2lpy8oWgVw",
+     "baslik": "Güneş panelinde bozuk hücreyi drone nasıl bulur? 🔥 #shorts",
+     "izlenme": 193,
      "durum": "Yayında"
     },
     {
@@ -2310,7 +2310,7 @@
     {
      "vid": "ej1fKZjxuUk",
      "baslik": "Yangından sadece o eski ceviz sandığı kurtaran ninenin sırrı! 📦😢",
-     "izlenme": 962,
+     "izlenme": 964,
      "durum": "Yayında"
     },
     {
@@ -2340,13 +2340,6 @@
   },
   {
    "tur": "ERTELE",
-   "kanal": "Antik Stüdyo",
-   "vid": "5ugXVpImkhU",
-   "baslik": "Osmanlı Sokaklarındaki Oyuk Mermer Sütunlar: Sadaka Taşları Nasıl Çalışıyordu? 🪨💛 #shorts",
-   "neden": "'Tarihin Deneyleri' serisi durduruldu; bu slotu Tablo Serisi, Gece Yasakları kullanır"
-  },
-  {
-   "tur": "ERTELE",
    "kanal": "Kozmos Lab TR",
    "vid": "G6yyALwI1sQ",
    "baslik": "Telefonunu kilitleyip 3 ay kaçtı: Beyni kaçıncı haftada geri döndü? 🔒🌊 #shorts",
@@ -2355,43 +2348,8 @@
   {
    "tur": "ERTELE",
    "kanal": "Kozmos Lab TR",
-   "vid": "b29pnSN7seU",
-   "baslik": "Bir gündeme neden artık 12 saat bile odaklanamıyoruz? ⏳🌍 #shorts",
-   "neden": "'Çalınan Dikkat' serisi durduruldu; bu slotu 8-Bit Bilim: Vücudumuzda Ne Oluyor? kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "Kozmos Lab TR",
-   "vid": "fO6oBvfoX4Y",
-   "baslik": "Gecede 5 saat uyuyunca beynin neden sarhoş gibi çalışıyor? 🌙🧠 #shorts",
-   "neden": "'Çalınan Dikkat' serisi durduruldu; bu slotu 8-Bit Bilim: Vücudumuzda Ne Oluyor? kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "Kozmos Lab TR",
-   "vid": "jvLsjuWk-pA",
-   "baslik": "En parlak fikirler neden duşta ya da yürürken aklına gelir? 💡🧠 #shorts",
-   "neden": "'Çalınan Dikkat' serisi durduruldu; bu slotu 8-Bit Bilim: Vücudumuzda Ne Oluyor? kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "Kozmos Lab TR",
-   "vid": "JmY3cuwulSg",
-   "baslik": "Seni en çok kızdıran paylaşımlar neden hep önüne düşüyor? 🔥📱 #shorts",
-   "neden": "'Çalınan Dikkat' serisi durduruldu; bu slotu 8-Bit Bilim: Vücudumuzda Ne Oluyor? kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "Kozmos Lab TR",
    "vid": null,
    "baslik": "Beslenme değişince çocukların %64'ünde dikkat nasıl geri döndü? 🥗🧠 #shorts",
-   "neden": "'Çalınan Dikkat' serisi durduruldu; bu slotu 8-Bit Bilim: Vücudumuzda Ne Oluyor? kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "Kozmos Lab TR",
-   "vid": "3Z0Ba8Dn0iU",
-   "baslik": "Çoklu görev yaparken beynin aslında neden 23 dakika kaybediyor? ⏱️🧠 #shorts",
    "neden": "'Çalınan Dikkat' serisi durduruldu; bu slotu 8-Bit Bilim: Vücudumuzda Ne Oluyor? kullanır"
   },
   {
@@ -2501,7 +2459,7 @@
   "Estudio Antiguo: en iyi yayın saati şimdilik 18:00 (medyan 180 izlenme, 7 video).",
   "Kozmos Lab TR: en iyi yayın saati şimdilik 14:00 (medyan 1075 izlenme, 3 video).",
   "Kozmos Lab: en iyi yayın saati şimdilik 02:00 (medyan 37 izlenme, 11 video).",
-  "Ömür Dediğin: en iyi yayın saati şimdilik 11:00 (medyan 1021 izlenme, 7 video).",
+  "Ömür Dediğin: en iyi yayın saati şimdilik 11:00 (medyan 1028 izlenme, 7 video).",
   "Yolu Seç !: en iyi yayın saati şimdilik 18:00 (medyan 15905 izlenme, 5 video).",
   "Nasıl Yapıldı: en iyi yayın saati şimdilik 13:00 (medyan 1020 izlenme, 21 video).",
   "LVL MAX: en iyi yayın saati şimdilik 05:00 (medyan 8 izlenme, 2 video).",
@@ -2523,7 +2481,7 @@
   "Yolu Seç !: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %38 (hedef ≥%70).",
   "Ömür Dediğin: tutan Short'lar ortalama %55 izleniyor, tutmayanlar %45 → izleyen bitiriyor; sorun dağıtımda (konu/başlık ilgisi), kanca değil.",
   "Ömür Dediğin: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %39 (hedef ≥%70).",
-  "Uzun videolar (23 yayında): medyan 18 izlenme → özel kapak (telefon doğrulaması) ve Shorts 'İlgili Video' köprüsü (15 eşleşme hazır) kritik.",
+  "Uzun videolar (24 yayında): medyan 16 izlenme → özel kapak (telefon doğrulaması) ve Shorts 'İlgili Video' köprüsü (15 eşleşme hazır) kritik.",
   "TAKViM UYARISI · Antik Stüdyo 19:00 Gündem+Tarih slotu şu günlerde boş: 2026-12-17, 2026-12-18, 2026-12-19."
  ],
  "en_iyi": [

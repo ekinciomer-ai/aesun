@@ -1,0 +1,60 @@
+name: Müzik Üret (ACE Music V1 Flash, işlemci)
+# sunucu/muzik_kuyruk/<ad>.json eklenince çalışır; GitHub'ın ayrı makinesinde üretir, sunucuya dokunmaz.
+on:
+  push:
+    branches: [main]
+    paths: ['sunucu/muzik_kuyruk/*.json']
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: muzik-uret, cancel-in-progress: false }
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - name: İş var mı
+        id: k
+        run: echo "n=$(ls sunucu/muzik_kuyruk/*.json 2>/dev/null | wc -l)" >> $GITHUB_OUTPUT
+      - name: Hazırlık (takas alanı)
+        if: steps.k.outputs.n != '0'
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+          sudo fallocate -l 12G /swapfile2 && sudo chmod 600 /swapfile2 && sudo mkswap /swapfile2 >/dev/null && sudo swapon /swapfile2
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg cmake ninja-build build-essential >/dev/null
+          pip install -q soundfile numpy
+      - name: Motor + model önbelleği
+        if: steps.k.outputs.n != '0'
+        id: on
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.local/share/acemusic/audiocpp
+            /tmp/modeller
+          key: acemusic-q4-97ec89001d49-v1
+      - name: Motoru derle, modeli indir (yalnız ilk sefer)
+        if: steps.k.outputs.n != '0' && steps.on.outputs.cache-hit != 'true'
+        run: |
+          git clone -q --depth 1 https://github.com/ACE-Music/ACE-Music-V1-Flash.git /tmp/acem
+          python3 /tmp/acem/src/tools/audiocpp/install.py --backend cpu --jobs 4 --families ace_music --models /tmp/modeller --add flash-q4 2>&1 | tail -5
+      - name: Üret
+        if: steps.k.outputs.n != '0'
+        run: |
+          K=sunucu/muzik_kuyruk
+          for f in $K/*.json; do
+            read -r ad sure seed <<< "$(python3 -c "import json,re;j=json.load(open('$f'));a=re.sub(r'[^A-Za-z0-9_-]','_',j.get('ad') or '$(basename $f .json)');print(a, min(180,max(5,float(j.get('sure',30)))), int(j.get('seed',42)))")"
+            python3 -c "import json;j=json.load(open('$f'));open('/tmp/aciklama.txt','w').write(j['aciklama']);open('/tmp/soz.txt','w').write(j.get('soz',''))"
+            SOZ=""; [ -s /tmp/soz.txt ] && SOZ="--soz /tmp/soz.txt"
+            bas=$(date +%s)
+            if python3 $K/uret.py /tmp/modeller/audio.cpp/flash-q4.json /tmp/$ad.wav "$(cat /tmp/aciklama.txt)" $SOZ --sure $sure --seed $seed 2>&1 | grep '^NOT:' | sed 's/^NOT: *//' | while IFS= read -r l; do echo "::notice::$l"; done; [ -s /tmp/$ad.wav ]; then
+              ffmpeg -loglevel error -y -i /tmp/$ad.wav -af loudnorm=I=-16:TP=-1.5 -b:a 192k $K/cikti/$ad.mp3
+              echo "::notice::$ad hazır · $(( $(date +%s)-bas )) sn"
+            else echo "::warning::$ad üretilemedi"; fi
+            git mv "$f" $K/tamam/ 2>/dev/null || mv "$f" $K/tamam/
+          done
+      - name: Sonuçları depoya yaz
+        if: ${{ always() && steps.k.outputs.n != '0' }}
+        run: |
+          git config user.name "aesun-muzik"; git config user.email "muzik@users.noreply.github.com"
+          git add -A sunucu/muzik_kuyruk && git commit -qm "Müzik Üret: çıktılar" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done

@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-17T19:06+03:00",
+ "olusturma": "2026-12-17T19:37+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -92,6 +92,7 @@
     "8-Bit Bilim: Vücudumuzda Ne Oluyor?": 2
    },
    "durdurulan": [
+    "Çalınan Dikkat",
     "Biliyor muydun?"
    ]
   },
@@ -909,12 +910,12 @@
   {
    "kanal": "Kozmos Lab TR",
    "seri": "Çalınan Dikkat",
-   "karar": "DEĞİŞTİR",
-   "neden": "son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir",
-   "olculen": 9,
-   "erken": 8,
-   "medyan_48sa": 75,
-   "tutma_orani": 22,
+   "karar": "DURDUR",
+   "neden": "son 3 videonun hiçbiri tutmadı, tutma oranı %17",
+   "olculen": 12,
+   "erken": 5,
+   "medyan_48sa": 64,
+   "tutma_orani": 17,
    "izlenme_yuzde": 53,
    "en_iyi": {
     "baslik": "Telefonuna 2 saniye bakmanın gerçek bedeli neden 23 dakika? 🧠📱 #shorts",
@@ -1400,15 +1401,15 @@
   }
  ],
  "esikler": {
-  "LVL MAX": 3315,
-  "Antik Stüdyo": 637,
-  "Kozmos Lab": 103,
-  "Nasıl Yapıldı": 261,
-  "Estudio Antiguo": 211,
   "Kozmos Lab TR": 244,
+  "Estudio Antiguo": 211,
   "Ancient Studio": 219,
-  "Ömür Dediğin": 285,
-  "Yolu Seç !": 75573
+  "Yolu Seç !": 75573,
+  "Antik Stüdyo": 637,
+  "Nasıl Yapıldı": 261,
+  "Kozmos Lab": 103,
+  "LVL MAX": 3315,
+  "Ömür Dediğin": 285
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1541,6 +1542,10 @@
    "02:00": {
     "n": 1,
     "medyan": 200
+   },
+   "03:00": {
+    "n": 3,
+    "medyan": 24
    },
    "09:00": {
     "n": 4,
@@ -2339,6 +2344,111 @@
    "vid": "5ugXVpImkhU",
    "baslik": "Osmanlı Sokaklarındaki Oyuk Mermer Sütunlar: Sadaka Taşları Nasıl Çalışıyordu? 🪨💛 #shorts",
    "neden": "'Tarihin Deneyleri' serisi durduruldu; bu slotu Tablo Serisi, Gece Yasakları kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Kozmos Lab TR",
+   "vid": "G6yyALwI1sQ",
+   "baslik": "Telefonunu kilitleyip 3 ay kaçtı: Beyni kaçıncı haftada geri döndü? 🔒🌊 #shorts",
+   "neden": "'Çalınan Dikkat' serisi durduruldu; bu slotu 8-Bit Bilim: Vücudumuzda Ne Oluyor? kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Kozmos Lab TR",
+   "vid": "b29pnSN7seU",
+   "baslik": "Bir gündeme neden artık 12 saat bile odaklanamıyoruz? ⏳🌍 #shorts",
+   "neden": "'Çalınan Dikkat' serisi durduruldu; bu slotu 8-Bit Bilim: Vücudumuzda Ne Oluyor? kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Kozmos Lab TR",
+   "vid": "fO6oBvfoX4Y",
+   "baslik": "Gecede 5 saat uyuyunca beynin neden sarhoş gibi çalışıyor? 🌙🧠 #shorts",
+   "neden": "'Çalınan Dikkat' serisi durduruldu; bu slotu 8-Bit Bilim: Vücudumuzda Ne Oluyor? kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Kozmos Lab TR",
+   "vid": "jvLsjuWk-pA",
+   "baslik": "En parlak fikirler neden duşta ya da yürürken aklına gelir? 💡🧠 #shorts",
+   "neden": "'Çalınan Dikkat' serisi durduruldu; bu slotu 8-Bit Bilim: Vücudumuzda Ne Oluyor? kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Kozmos Lab TR",
+   "vid": "JmY3cuwulSg",
+   "baslik": "Seni en çok kızdıran paylaşımlar neden hep önüne düşüyor? 🔥📱 #shorts",
+   "neden": "'Çalınan Dikkat' serisi durduruldu; bu slotu 8-Bit Bilim: Vücudumuzda Ne Oluyor? kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Kozmos Lab TR",
+   "vid": null,
+   "baslik": "Beslenme değişince çocukların %64'ünde dikkat nasıl geri döndü? 🥗🧠 #shorts",
+   "neden": "'Çalınan Dikkat' serisi durduruldu; bu slotu 8-Bit Bilim: Vücudumuzda Ne Oluyor? kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Kozmos Lab TR",
+   "vid": "3Z0Ba8Dn0iU",
+   "baslik": "Çoklu görev yaparken beynin aslında neden 23 dakika kaybediyor? ⏱️🧠 #shorts",
+   "neden": "'Çalınan Dikkat' serisi durduruldu; bu slotu 8-Bit Bilim: Vücudumuzda Ne Oluyor? kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Kozmos Lab TR",
+   "vid": "vD5ADk4dxms",
+   "baslik": "Sonsuz kaydırma tuzağını icat eden adam neden pişman oldu? 📱🌀 #shorts",
+   "neden": "'Çalınan Dikkat' serisi durduruldu; bu slotu 8-Bit Bilim: Vücudumuzda Ne Oluyor? kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Kozmos Lab TR",
+   "vid": "o8BAbk2izv4",
+   "baslik": "Erteleme Hastalığını Kıran En Basit Beyin Hilesi: 2 Dakika Kuralı! ⏱️🚀 #shorts",
+   "neden": "'Çalınan Dikkat' serisi durduruldu; bu slotu 8-Bit Bilim: Vücudumuzda Ne Oluyor? kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Kozmos Lab TR",
+   "vid": "W-C37nW_yd0",
+   "baslik": "Bir İşe 1 Hafta Verirsen 1 Hafta, 2 Saat Verirsen 2 Saat Sürer! Parkinson Yasası ⏳📈 #shorts",
+   "neden": "'Çalınan Dikkat' serisi durduruldu; bu slotu 8-Bit Bilim: Vücudumuzda Ne Oluyor? kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Kozmos Lab TR",
+   "vid": "0h_k8__WwPQ",
+   "baslik": "Kâğıda Elle Not Almak Klavyeyle Yazmaktan Neden Daha İyi Öğretiyor? ✍️🧠 #shorts",
+   "neden": "'Çalınan Dikkat' serisi durduruldu; bu slotu 8-Bit Bilim: Vücudumuzda Ne Oluyor? kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Kozmos Lab TR",
+   "vid": "BQAc2WmJzlY",
+   "baslik": "Sadece 20 Saniye Derin Nefes Almak Stres Merkezini Nasıl Anında Frenliyor? 🌬️🧠 #shorts",
+   "neden": "'Çalınan Dikkat' serisi durduruldu; bu slotu 8-Bit Bilim: Vücudumuzda Ne Oluyor? kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Kozmos Lab TR",
+   "vid": "yZ9Ik_3_MwI",
+   "baslik": "Telefonu Elinden Bırakamamanın Gizli Sebebi: Beynindeki FOMO Devresi! 📱👀 #shorts",
+   "neden": "'Çalınan Dikkat' serisi durduruldu; bu slotu 8-Bit Bilim: Vücudumuzda Ne Oluyor? kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Kozmos Lab TR",
+   "vid": "-Rd_aTCo9dw",
+   "baslik": "Günde ortalama 80 bildirim almak stres hormonunu nasıl yükseltiyor? 🔔📈 #shorts",
+   "neden": "'Çalınan Dikkat' serisi durduruldu; bu slotu 8-Bit Bilim: Vücudumuzda Ne Oluyor? kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Kozmos Lab TR",
+   "vid": "BWdtc_oLO5c",
+   "baslik": "Kısa videoları peş peşe izlemek uzun kitap okuma sabrını nasıl değiştiriyor? 📱📚 #shorts",
+   "neden": "'Çalınan Dikkat' serisi durduruldu; bu slotu 8-Bit Bilim: Vücudumuzda Ne Oluyor? kullanır"
   }
  ],
  "bulgular": [
@@ -2347,7 +2457,7 @@
   "Antik Stüdyo: son 6 Short'tan 1 tanesi tuttu (eşik 637 izlenme / 48 sa).",
   "Estudio Antiguo: son 6 Short'tan 3 tanesi tuttu (eşik 211 izlenme / 48 sa).",
   "Kozmos Lab: son 6 Short'tan 1 tanesi tuttu (eşik 103 izlenme / 48 sa).",
-  "Kozmos Lab TR: son 6 Short'tan 1 tanesi tuttu (eşik 244 izlenme / 48 sa).",
+  "Kozmos Lab TR: son 6 Short'tan 0 tanesi tuttu (eşik 244 izlenme / 48 sa).",
   "LVL MAX: son 6 Short'tan 0 tanesi tuttu (eşik 3315 izlenme / 48 sa).",
   "Nasıl Yapıldı: son 6 Short'tan 6 tanesi tuttu (eşik 261 izlenme / 48 sa).",
   "Yolu Seç !: son 6 Short'tan 1 tanesi tuttu (eşik 75573 izlenme / 48 sa).",
@@ -2372,7 +2482,7 @@
   "Kozmos Lab TR · Gezegen Kartları: ARTIR — videoların %60'i tuttu (eşik 244 izlenme / 48 sa).",
   "Kozmos Lab TR · Merak Lab: ARTIR — videoların %50'i tuttu (eşik 244 izlenme / 48 sa).",
   "Kozmos Lab TR · Uzay Akışı: ARTIR — videoların %100'i tuttu (eşik 244 izlenme / 48 sa).",
-  "Kozmos Lab TR · Çalınan Dikkat: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
+  "Kozmos Lab TR · Çalınan Dikkat: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %17.",
   "LVL MAX · Gündem + Tarih: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %9.",
   "LVL MAX · Sheet Bounce 3D: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "LVL MAX · Tablo Serisi: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",

@@ -1,4 +1,4 @@
-name: Tampon · ACE Music V1 Flash denemesi (işlemciyle)
+name: Tampon · ACE Music V1 Flash denemesi (işlemciyle, audio.cpp Q4)
 # GitHub'ın ayrı makinesinde çalışır; sunucuya dokunmaz. Kod Apache-2.0, ağırlıklar ACE Music v1 Flash Community License.
 on:
   workflow_dispatch:
@@ -17,29 +17,29 @@ jobs:
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
           sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
           df -h / | tail -1; nproc; free -g | head -2
-      - name: Kur (resmi install.sh, sağlama toplamı kontrollü)
+      - name: Kur (resmi CLI + işlemci için audio.cpp derlemesi, Q4 model)
         run: |
           mkdir -p docs/tampon/acemusic
-          ( curl -fsSL https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/latest/download/install.sh | sh ) 2>&1 | tail -40 | tee docs/tampon/acemusic/kurulum.txt
-          echo "$HOME/.local/bin" >> $GITHUB_PATH
-      - name: Donanım seçimi
-        run: |
-          (acemusic --version; acemusic hardware) 2>&1 | tail -30 | tee docs/tampon/acemusic/donanim.txt || true
-          df -h / | tail -1
+          sudo apt-get -qq install -y cmake ninja-build build-essential >/dev/null
+          git clone -q --depth 1 https://github.com/ACE-Music/ACE-Music-V1-Flash.git /tmp/acem
+          bas=$(date +%s)
+          python3 /tmp/acem/src/tools/audiocpp/install.py --backend cpu --jobs 4 --models /tmp/modeller --add flash-q4 --add moss-sfx 2>&1 | tail -25 | tee docs/tampon/acemusic/kurulum.txt
+          echo "NOT: derleme + indirme $(( $(date +%s)-bas )) sn" | tee -a docs/tampon/acemusic/kurulum.txt
+          ls -la /tmp/modeller /tmp/modeller/audio.cpp 2>&1 | tee -a docs/tampon/acemusic/kurulum.txt; df -h / | tail -1
       - name: Üret
         env: { SURE: "${{ inputs.sure }}" }
         run: |
           G=docs/tampon/acemusic; : > $G/gunluk.txt
-          uret() { ad=$1; shift; bas=$(date +%s)
-            if timeout 7200 acemusic run "$@" --duration $SURE --seed 42 -o /tmp/$ad.wav >> $G/gunluk.txt 2>&1 && [ -s /tmp/$ad.wav ]; then
+          T=/tmp/modeller/audio.cpp; ls $T
+          uret() { ad=$1; tarif=$2; shift 2; bas=$(date +%s)
+            if timeout 7200 python3 sunucu/tampon_acemusic/uret.py $T/$tarif.json /tmp/$ad.wav "$@" --sure $SURE >> $G/gunluk.txt 2>&1 && [ -s /tmp/$ad.wav ]; then
               ffmpeg -loglevel error -y -i /tmp/$ad.wav -b:a 192k $G/$ad.mp3; echo "NOT: $ad hazır · $(( $(date +%s)-bas )) sn" | tee -a $G/gunluk.txt
-            else echo "NOT: $ad HATA · $(( $(date +%s)-bas )) sn" | tee -a $G/gunluk.txt; return 1; fi; }
-          uret fon_belgesel "Cinematic documentary background music, soft piano and warm strings, calm and hopeful, instrumental" \
-            || { echo "--- yeniden: transformers + işlemci" >> $G/gunluk.txt; export ACEMUSIC_AUTO_CONFIG=0
-                 acemusic service stop >/dev/null 2>&1 || true
-                 uret fon_belgesel "Cinematic documentary background music, soft piano and warm strings, calm and hopeful, instrumental" --lm-backend transformers --lm-device cpu || true; }
-          uret sarki_tr "Turkish folk pop song, warm acoustic guitar and baglama, female vocal, emotional, sung in Turkish" --lyrics-file sunucu/tampon_acemusic/sozler_tr.txt || true
-          tail -60 $G/gunluk.txt
+            else echo "NOT: $ad HATA · $(( $(date +%s)-bas )) sn" | tee -a $G/gunluk.txt; tail -20 /tmp/motor_$ad.wav.log >> $G/gunluk.txt; fi; }
+          uret fon_belgesel flash-q4 "Cinematic documentary background music, soft piano and warm strings, calm and hopeful, instrumental"
+          uret sarki_tr flash-q4 "Turkish folk pop song, warm acoustic guitar and baglama, female vocal, emotional, sung in Turkish" --soz sunucu/tampon_acemusic/sozler_tr.txt
+          SURE=4 uret sfx_tren moss-sfx "Old steam train passing by a station, whistle"
+          SURE=3 uret sfx_kalabalik moss-sfx "Stadium crowd cheering after a goal"
+          tail -40 $G/gunluk.txt
       - name: Sonuçları depoya yaz
         if: always()
         run: |

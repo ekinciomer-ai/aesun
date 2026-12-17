@@ -57,6 +57,7 @@ tr.bugun td{color:var(--k)}
 .etk div{flex:1;min-width:0;text-align:center;font-size:10.5px;color:var(--s);line-height:1.25;overflow:hidden}
 .etk div em{display:block;font-style:normal;color:var(--a);font-weight:600}
 .yb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center;font-size:13px}
+.yb[hidden]{display:none}
 .yb .ad{min-width:0}
 .yb .ad a{color:inherit;text-decoration:none;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .yb .ad a:hover{text-decoration:underline}
@@ -269,9 +270,11 @@ function grafCiz(){
  // 3) Video bazında
  const vl=l.filter(x=>x.izlenme!=null).sort((a,b)=>(b.izlenme||0)-(a.izlenme||0));const top=vl.reduce((s,x)=>s+(x.izlenme||0),0),mx=Math.max(1,...vl.map(x=>x.izlenme||0));
  const h3='<div class="gk"><h3>Video bazında izlenme</h3><div class="ince">'+vl.length+' video · toplam '+sayi(top)+' izlenme (filtreler uygulanır)</div><div class="yb">'
-  +vl.map(x=>'<div class="ad"><a href="'+esc(x.link||'#')+'" target="_blank" rel="noopener noreferrer" title="'+esc(x.baslik)+'">'+esc(x.baslik)+'</a><div class="ince" style="margin:0">'+esc(x.platform)+' · '+esc(x.kanal)+' · '+esc(x.tarih||'')+'</div><div class="cz" style="width:'+((x.izlenme||0)/mx*100).toFixed(1)+'%"></div></div><div class="n">'+sayi(x.izlenme)+'</div><div class="r"></div>').join('')+'</div></div>';
+  +vl.map((x,i)=>(i===10?'</div><div class="yb" id="vbK"'+(window._vbAcik?'':' hidden')+'>':'')+'<div class="ad"><a href="'+esc(x.link||'#')+'" target="_blank" rel="noopener noreferrer" title="'+esc(x.baslik)+'">'+esc(x.baslik)+'</a><div class="ince" style="margin:0">'+esc(x.platform)+' · '+esc(x.kanal)+' · '+esc(x.tarih||'')+'</div><div class="cz" style="width:'+((x.izlenme||0)/mx*100).toFixed(1)+'%"></div></div><div class="n">'+sayi(x.izlenme)+'</div><div class="r"></div>').join('')+'</div>'
+  +(vl.length>10?'<button type="button" id="vbB" onclick="vbAc()" style="margin-top:8px;padding:6px 14px;border:1px solid #C9CED6;border-radius:8px;background:#fff;cursor:pointer;font:inherit">'+(window._vbAcik?'▴ Kalan videoları gizle':'▾ Kalan '+(vl.length-10)+' videoyu göster')+'</button>':'')+'</div>';
  el.innerHTML=h1+h2+h3;
 }
+function vbAc(){window._vbAcik=!window._vbAcik;const k=document.getElementById('vbK'),b=document.getElementById('vbB');if(k)k.hidden=!window._vbAcik;if(b)b.textContent=window._vbAcik?'▴ Kalan videoları gizle':'▾ Kalan '+k.children.length/3+' videoyu göster'}
 async function gecmisYukle(){try{G=await (await fetch('gecmis.json?'+Date.now())).json()}catch(e){G=null}}
 function kancaCiz(K){const b=document.getElementById('kb');if(!K||!K.videolar){b.hidden=true;return}b.hidden=false;b.open=(K.ozet||[]).length>0;
  const ren={'İYİ':'ARTIR','GÜÇLÜ BAŞLANGIÇ':'ARTIR','ORTA':'SÜRDÜR','NORMAL':'SÜRDÜR','ZAYIF KANCA':'DURDUR','ZAYIF BAŞLANGIÇ':'DURDUR','ZAYIF':'DURDUR','ÖLÇÜLÜYOR':'DENE'};

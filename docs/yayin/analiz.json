@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-17T14:01+03:00",
+ "olusturma": "2026-12-17T14:22+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -1290,11 +1290,11 @@
    "kanal": "Yolu Seç !",
    "seri": "Yaban Hayatı",
    "karar": "SÜRDÜR",
-   "neden": "tutma oranı %18",
-   "olculen": 11,
-   "erken": 5,
-   "medyan_48sa": 9215,
-   "tutma_orani": 18,
+   "neden": "tutma oranı %17",
+   "olculen": 12,
+   "erken": 4,
+   "medyan_48sa": 8064,
+   "tutma_orani": 17,
    "izlenme_yuzde": 81,
    "en_iyi": {
     "baslik": "Boynuz Savunmasıyla Gelen İnanılmaz Final! Vahşi Doğa 🏔️ #shorts",
@@ -1400,15 +1400,15 @@
   }
  ],
  "esikler": {
-  "Nasıl Yapıldı": 261,
-  "Estudio Antiguo": 211,
-  "Antik Stüdyo": 637,
-  "Ancient Studio": 219,
-  "Kozmos Lab": 103,
-  "Kozmos Lab TR": 244,
-  "Yolu Seç !": 75573,
   "Ömür Dediğin": 285,
-  "LVL MAX": 3315
+  "Kozmos Lab TR": 244,
+  "Antik Stüdyo": 637,
+  "LVL MAX": 3315,
+  "Yolu Seç !": 75573,
+  "Estudio Antiguo": 211,
+  "Nasıl Yapıldı": 261,
+  "Ancient Studio": 219,
+  "Kozmos Lab": 103
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1454,7 +1454,7 @@
    },
    "18:00": {
     "n": 16,
-    "medyan": 526
+    "medyan": 527
    },
    "19:00": {
     "n": 20,
@@ -1663,6 +1663,10 @@
    "21:00": {
     "n": 10,
     "medyan": 2295
+   },
+   "22:00": {
+    "n": 1,
+    "medyan": 330
    }
   },
   "Nasıl Yapıldı": {
@@ -2377,7 +2381,7 @@
   "Kozmos Lab TR: son 6 Short'tan 1 tanesi tuttu (eşik 244 izlenme / 48 sa).",
   "LVL MAX: son 6 Short'tan 0 tanesi tuttu (eşik 3315 izlenme / 48 sa).",
   "Nasıl Yapıldı: son 6 Short'tan 6 tanesi tuttu (eşik 261 izlenme / 48 sa).",
-  "Yolu Seç !: son 6 Short'tan 2 tanesi tuttu (eşik 75573 izlenme / 48 sa).",
+  "Yolu Seç !: son 6 Short'tan 1 tanesi tuttu (eşik 75573 izlenme / 48 sa).",
   "Ömür Dediğin: son 6 Short'tan 5 tanesi tuttu (eşik 285 izlenme / 48 sa).",
   "Ancient Studio · Gündem + Tarih: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
   "Ancient Studio · Tarihi Magazin: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",

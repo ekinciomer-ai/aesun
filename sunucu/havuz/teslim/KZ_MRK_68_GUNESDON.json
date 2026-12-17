@@ -1,0 +1,44 @@
+{
+ "kod": "KZ_MRK_68_GUNESDON",
+ "kanal": "KZ_TR",
+ "platformlar": [
+  "youtube"
+ ],
+ "format": "Short",
+ "seri": "Merak Lab",
+ "dil": "tr",
+ "kategori": "27",
+ "sentetik": true,
+ "ekran_yazisi": "tasarim",
+ "ureten": "Claude",
+ "hedef_kitle": "Türkiye, 16-45, bilim/teknoloji/enerji meraklıları",
+ "konu": "Güneş kendi etrafında kaç günde döner? ☀️🔄 #shorts",
+ "grup": "KZ_MRK",
+ "amac": "Merak Lab serisi: soru kancası + 3D mekanizma + adım adım hesap + net cevap (chionglab formatının Kozmos Lab uyarlaması). Ölçüt: izlemeyi seçme ≥%55, ortalama izleme ≥%70, yorum sayısı.",
+ "baslik": "Güneş kendi etrafında kaç günde döner? ☀️🔄 #shorts",
+ "aciklama": "Güneş katı değil, gaz (plazma) küresidir; bu yüzden enlemine göre farklı hızda döner. NASA NSSDC Güneş Bilgi Sayfası dönüş hızını enleme (L) göre (14,37 − 2,33 sin²L − 1,56 sin⁴L) derece/gün verir: ekvatorda 360 ÷ 14,37 ≈ 25 gün, kutupta 360 ÷ 10,48 ≈ 34 gün. NASA Marshall: ekvator bölgeleri kutuplardan hızlı döner, ortalama dönüş ≈ 27 gün; dönüş ilk kez Güneş lekelerinin hareketiyle fark edildi. Hesap: ortalama yarıçap 695.700 km → ekvator çevresi 2π × 695.700 ≈ 4,37 milyon km ≈ 109 × Dünya çevresi (40.075 km); 25,05 gün = 601 saat → ≈ 7.270 km/sa ≈ 8 × yolcu uçağı (≈ 900 km/sa); İstanbul–Ankara (≈ 450 km) ≈ 3 dk 43 sn.\n\nNot: Ekvator süresi kaynağa ve ölçüm yöntemine göre 24–25 gün arasında verilir (NASA Marshall 'yaklaşık 24 gün' der); videoda NSSDC formülü kullanıldı.\n\nSen kaç gün demiştin? Yorumlara yaz 👇\n\nAnimasyon şematiktir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: NASA NSSDC — Sun Fact Sheet (nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html); NASA Marshall Space Flight Center — Solar Rotation (solarscience.msfc.nasa.gov/sunturn.shtml); NASA — Solar Rotation Varies by Latitude (nasa.gov); NASA NSSDC — Earth Fact Sheet.\n\n#kozmoslab #güneş #uzay #astronomi #bilim #merak #shorts",
+ "etiketler": [
+  "güneş",
+  "güneşin dönüşü",
+  "uzay",
+  "astronomi",
+  "nasa",
+  "bilim",
+  "merak lab",
+  "kozmos lab",
+  "shorts"
+ ],
+ "kaynaklar": [
+  "NASA NSSDC Sun Fact Sheet (nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html): 'Sidereal rotation period (hrs) 609.12' ('adopted period at 16 deg. latitude'); 'the actual rotation rate varies with latitude L as: (14.37 - 2.33 sin2 L - 1.56 sin4 L) deg/day'; 'Volumetric mean radius (km) 695,700'",
+  "NASA Marshall Space Flight Center, Solar Rotation (solarscience.msfc.nasa.gov/sunturn.shtml) ve NASA 'Solar Rotation Varies by Latitude' (2013): 'rotates on its axis once in about 27 days'; 'equatorial regions rotate faster (taking only about 24 days) than the polar regions (which rotate once in more than 30 days)'; 'first detected by observing the motion of sunspots'",
+  "NASA NSSDC Earth Fact Sheet: ekvator yarıçapı 6.378,137 km → çevre ≈ 40.075 km",
+  "Hesap: ekvator 360 ÷ 14,37 = 25,05 gün = 601,2 sa; kutup (L = 90°) 14,37 − 2,33 − 1,56 = 10,48 °/gün → 34,4 gün; fark ≈ 9 gün; çevre 2π × 695.700 = 4.371.200 km; ÷ 40.075 ≈ 109; 4.371.200 ÷ 601,2 ≈ 7.270 km/sa (≈ 7.300); ÷ 900 ≈ 8,1; 450 ÷ 7.270 × 60 ≈ 3,7 dk; uçak 900 km/sa ve İstanbul–Ankara 450 km önceki bölümlerle aynı varsayım; çay demleme ≈ 8–15 dk (OKU.md örneği)"
+ ],
+ "lisans": {
+  "muzik": "özgün, kodla sentez (numpy) atmosfer + efektler, telif yok",
+  "gorsel": "kodla üretilmiş özgün 3D animasyon (three.js); gezegen dokuları kodla üretildi (kara maskesi: global-land-mask/GLOBE, kamu malı veri)",
+  "ses": "Google Gemini TTS (onaylı ses kütüphanesi), yapay zekâ sesi"
+ },
+ "kaynak_dosya": "/opt/aesun/video_bekleyen/KZ_MRK_68_GUNESDON.mp4",
+ "kaynak_url": "https://raw.githubusercontent.com/ekinciomer-ai/aesun/video-onizleme/KZ_MRK_68_GUNESDON.mp4"
+}

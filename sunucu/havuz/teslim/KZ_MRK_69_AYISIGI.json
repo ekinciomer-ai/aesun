@@ -1,0 +1,45 @@
+{
+ "kod": "KZ_MRK_69_AYISIGI",
+ "kanal": "KZ_TR",
+ "platformlar": [
+  "youtube"
+ ],
+ "format": "Short",
+ "seri": "Merak Lab",
+ "dil": "tr",
+ "kategori": "27",
+ "sentetik": true,
+ "ekran_yazisi": "tasarim",
+ "ureten": "Claude",
+ "hedef_kitle": "Türkiye, 16-45, bilim/teknoloji/enerji meraklıları",
+ "konu": "Güneş paneli dolunayda kaç vat üretir? 🌕🔋 #shorts",
+ "grup": "KZ_MRK",
+ "amac": "Merak Lab serisi: soru kancası + 3D mekanizma + adım adım hesap + net cevap (chionglab formatının Kozmos Lab uyarlaması). Ölçüt: izlemeyi seçme ≥%55, ortalama izleme ≥%70, yorum sayısı.",
+ "baslik": "Güneş paneli dolunayda kaç vat üretir? 🌕🔋 #shorts",
+ "aciklama": "Panel gücü standart test koşullarında ölçülür: 1.000 W/m² ışınım, 25 °C hücre sıcaklığı (ABD Enerji Bakanlığı / NREL). Parlaklık: NASA NSSDC'ye göre Güneş −26,74 kadir, dolunay (karşı konumda ortalama) −12,74 kadir. Fark 14 kadir; her kadir ≈ 2,512 kat parlaklık → 2,512¹⁴ ≈ 398.000 ≈ 400.000 kat (gökbilimci Phil Plait'in Discover hesabıyla aynı). Hesap: 400 W ÷ 400.000 ≈ 0,001 W = 1 mW; telefon pili 5.000 mAh × 3,85 V ≈ 19 Wh → 19 Wh ÷ 0,001 W = 19.000 saat ≈ 2,2 yıl; 400.000 sn ≈ 4,6 gün.\n\nNot: Kaba bir üst sınır hesabıdır. Kadir görünür ışıkta ölçülür; panel gerçekte çok düşük ışıkta verimini kaybeder, ay her gece dolunay değildir ve gökyüzünde saatlerce alçakta kalır. Gerçek üretim bundan da azdır.\n\nSen kaç tahmin ettin? Yorumlara yaz 👇\n\nAnimasyon şematiktir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: NASA NSSDC — Sun Fact Sheet ve Moon Fact Sheet (nssdc.gsfc.nasa.gov); U.S. DOE / NREL — Understanding Solar Photovoltaic System Performance (2021); Discover — The Sun is 400,000 times brighter than the full Moon (Phil Plait, 2012).\n\n#kozmoslab #enerji #güneşpaneli #dolunay #elektrik #bilim #merak #shorts",
+ "etiketler": [
+  "güneş paneli",
+  "dolunay",
+  "ay ışığı",
+  "güneş enerjisi",
+  "elektrik",
+  "bilim",
+  "merak lab",
+  "kozmos lab",
+  "shorts"
+ ],
+ "kaynaklar": [
+  "U.S. DOE / NREL, Understanding Solar Photovoltaic System Performance (Aralık 2021), s. v ve s. 3: 'STC Standard test conditions, reference values of in-plane irradiance (1,000 W/m2), photovoltaic cell junction temperature (25°C)'",
+  "NASA NSSDC Sun Fact Sheet: 'Visual magnitude V(1,0) -26.74'",
+  "NASA NSSDC Moon Fact Sheet, 'Mean values at opposition from Earth': 'Apparent visual magnitude -12.74'",
+  "Phil Plait, Discover (27.08.2012), 'BAFact Math: The Sun is 400,000 times brighter than the full Moon': Ay ≈ −12,7, Güneş ≈ −26,7, 2,512^14 ≈ 400.000",
+  "Hesap: −12,74 − (−26,74) = 14; 10^(0,4 × 14) = 398.107 ≈ 400.000; 400 W ÷ 400.000 = 0,001 W; 400.000 sn ÷ 86.400 ≈ 4,6 gün; telefon 5.000 mAh × 3,85 V = 19,25 Wh (#02, #24, #67 ile aynı varsayım) → 19.000–19.250 saat ÷ 8.760 ≈ 2,2 yıl; 400 W panel yaygın konut paneli varsayımı"
+ ],
+ "lisans": {
+  "muzik": "özgün, kodla sentez (numpy) atmosfer + efektler, telif yok",
+  "gorsel": "kodla üretilmiş özgün 3D animasyon (three.js); gezegen dokuları kodla üretildi (kara maskesi: global-land-mask/GLOBE, kamu malı veri)",
+  "ses": "Google Gemini TTS (onaylı ses kütüphanesi), yapay zekâ sesi"
+ },
+ "kaynak_dosya": "/opt/aesun/video_bekleyen/KZ_MRK_69_AYISIGI.mp4",
+ "kaynak_url": "https://raw.githubusercontent.com/ekinciomer-ai/aesun/video-onizleme/KZ_MRK_69_AYISIGI.mp4"
+}

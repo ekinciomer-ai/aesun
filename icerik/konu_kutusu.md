@@ -78,3 +78,7 @@ Yazım: `- [tarih verildi] konu · (varsa not)`
 - [16.12.2026] Avengers: Doomsday 18 Aralık vizyon, 318 bin ön satış ↔ Domesday Book 1086 · AS_GT_DOMESDAY1086 · önerilen 17.12 13:00 (gündem, otomatik, 2D)
 - [16.12.2026] Süper Lig ilk yarının son haftası ↔ Millî Lig 21.02.1959, ilk şampiyon Fenerbahçe · AS_SP_MILLILIG1959 · önerilen 17.12 16:30 (gündem, otomatik, eskiz)
 - [16.12.2026] TCMB Kasım konut fiyatları %19,5 ↔ Emlak ve Eytam Bankası 1926, Bahçelievler · AS_GT_EMLAK1926 · önerilen 17.12 19:30 (gündem, otomatik, 2D)
+- [17.12.2026] Ankara–Niğde Otoyolu 6 yaşında ↔ Sultanhanı Kervansarayı 1229 (Konya–Aksaray yolu) · AS_GT_SULTANHANI1229 · önerilen 18.12 10:00 (gündem, otomatik, eskiz)
+- [17.12.2026] M12 Göztepe–Ümraniye metrosu 19 Aralık'ta açılıyor ↔ Tünel 17.01.1875 · AS_GT_TUNEL1875 · önerilen 18.12 13:00 (gündem, otomatik, 2D)
+- [17.12.2026] 2027 tatil takvimi (5 gün izinle 35 gün) ↔ Hafta tatili Cumadan Pazara, 2739 sayılı kanun 27.05.1935 · AS_GT_PAZAR1935 · önerilen 18.12 16:30 (gündem, otomatik, eskiz)
+- [17.12.2026] TRT Uluslararası Çocuk Medyası Zirvesi ↔ ilk Türkçe çocuk dergisi Mümeyyiz 1869 · AS_GT_MUMEYYIZ1869 · önerilen 18.12 19:30 (gündem, otomatik, 2D)

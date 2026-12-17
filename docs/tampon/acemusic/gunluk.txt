@@ -1,15 +1,11 @@
-Preparing the flash environment…
-Error: Automatic setup installs the NVIDIA CUDA environment, but no GPU was found: nvidia-smi did not answer and no AMD card is in /sys/class/drm. With an AMD GPU the language model runs on the captured-graph runtime (--lm-backend nanovllm) and the audio models on the ROCm build of PyTorch: set ACEMUSIC_PYTHON to the interpreter that has PyTorch, then pass --lm-backend nanovllm. Other devices use the C++ backend from a source checkout.
-NOT: fon_belgesel HATA · 0 sn
---- yeniden: transformers + işlemci
-error: unexpected argument '--lm-backend' found
-
-  tip: to pass '--lm-backend' as a value, use '-- --lm-backend'
-
-Usage: acemusic run <description>
-
-For more information, try '--help'.
-NOT: fon_belgesel HATA · 0 sn
-Preparing the flash environment…
-Error: Automatic setup installs the NVIDIA CUDA environment, but no GPU was found: nvidia-smi did not answer and no AMD card is in /sys/class/drm. With an AMD GPU the language model runs on the captured-graph runtime (--lm-backend nanovllm) and the audio models on the ROCm build of PyTorch: set ACEMUSIC_PYTHON to the interpreter that has PyTorch, then pass --lm-backend nanovllm. Other devices use the C++ backend from a source checkout.
-NOT: sarki_tr HATA · 0 sn
+NOT: motor hazır (2 sn) · ayarlar: duration_sec, generate_score, language, loop_depth, lyrics, natural_duration, num_inference_steps, sampler_mode, seed, stream_chunk_policy, stream_frames_per_event
+NOT: 1. parça · 563 sn
+NOT: 6. parça · 927 sn
+NOT: üretildi · 30.0 sn ses · 1072 sn sürdü (hız oranı 35.7)
+NOT: fon_belgesel hazır · 1076 sn
+NOT: motor hazır (2 sn) · ayarlar: duration_sec, generate_score, language, loop_depth, lyrics, natural_duration, num_inference_steps, sampler_mode, seed, stream_chunk_policy, stream_frames_per_event
+NOT: 1. parça · 691 sn
+NOT: 6. parça · 1061 sn
+NOT: üretildi · 30.0 sn ses · 1207 sn sürdü (hız oranı 40.2)
+NOT: sarki_tr hazır · 1211 sn
+NOT: motor hazır (2 sn) · ayarlar: append_duration_suffix, duration_sec, guidance_scale, negative_prompt, num_steps, seed, sigma_shift

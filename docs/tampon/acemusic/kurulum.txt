@@ -1,5 +1,40 @@
-Downloading acemusic-linux-x86_64.tar.gz
-acemusic 0.3.1 (ACE Music V1 Flash)
-Installed /home/runner/.local/bin/acemusic
-Preparing the Python environment
-Error: Automatic setup installs the NVIDIA CUDA environment, but no GPU was found: nvidia-smi did not answer and no AMD card is in /sys/class/drm. With an AMD GPU the language model runs on the captured-graph runtime (--lm-backend nanovllm) and the audio models on the ROCm build of PyTorch: set ACEMUSIC_PYTHON to the interpreter that has PyTorch, then pass --lm-backend nanovllm. Other devices use the C++ backend from a source checkout.
+[366/386] Building CXX object CMakeFiles/audiocpp_server.dir/app/server/multipart.cpp.o
+[367/386] Building CXX object CMakeFiles/audiocpp_server.dir/app/server/model_memory.cpp.o
+[368/386] Building CXX object CMakeFiles/audiocpp_server.dir/app/server/parallel_http.cpp.o
+[369/386] Building CXX object CMakeFiles/engine_model_ace_music.dir/src/models/ace_music/session.cpp.o
+[370/386] Building CXX object CMakeFiles/audiocpp_server.dir/app/server/server_ui.cpp.o
+[371/386] Linking CXX static library libengine_runtime.a
+[372/386] Building CXX object CMakeFiles/audiocpp_server.dir/app/server/ui_assets.cpp.o
+[373/386] Building CXX object CMakeFiles/audiocpp_server.dir/app/server/server_protocol.cpp.o
+[374/386] Building CXX object CMakeFiles/audiocpp_server.dir/app/cli/args.cpp.o
+[375/386] Building CXX object CMakeFiles/audiocpp_server.dir/app/streaming/pcm_source.cpp.o
+[376/386] Building CXX object CMakeFiles/audiocpp_server.dir/app/cli/request.cpp.o
+[377/386] Building CXX object CMakeFiles/audiocpp_server.dir/app/recipe/streaming_tempo.cpp.o
+[378/386] Building CXX object CMakeFiles/audiocpp_server.dir/app/streaming/streaming.cpp.o
+[379/386] Building CXX object CMakeFiles/audiocpp_server.dir/app/recipe/recipe.cpp.o
+[380/386] Building CXX object CMakeFiles/audiocpp_server.dir/app/recipe/plugins/any_tts.cpp.o
+[381/386] Building CXX object CMakeFiles/audiocpp_server.dir/app/server/runtime.cpp.o
+[382/386] Building CXX object CMakeFiles/audiocpp_server.dir/app/recipe/plugins/cross_language_dubbing.cpp.o
+[383/386] Building CXX object CMakeFiles/audiocpp_server.dir/app/server/parallel_runtime.cpp.o
+[384/386] Building CXX object CMakeFiles/audiocpp_server.dir/app/recipe/plugins/speaking_avatar.cpp.o
+[385/386] Linking CXX executable bin/audiocpp_server
+Installed audio.cpp build 97ec89001d49
+Fetching flash-q4 (4.89 GB)
+Verified flash-q4
+Fetching moss-sfx (4.00 GB)
+Verified moss-sfx
+NOT: derleme + indirme 344 sn
+/tmp/modeller:
+total 12
+drwxr-xr-x  3 runner runner 4096 Dec 17 10:07 .
+drwxrwxrwt 13 root   root   4096 Dec 17 10:07 ..
+drwxr-xr-x  2 runner runner 4096 Dec 17 10:08 audio.cpp
+
+/tmp/modeller/audio.cpp:
+total 8682504
+drwxr-xr-x 2 runner runner       4096 Dec 17 10:08 .
+drwxr-xr-x 3 runner runner       4096 Dec 17 10:07 ..
+-rw-r--r-- 1 runner runner 4889678528 Dec 17 10:07 ace-music-v1-flash-q4_0.gguf
+-rw-r--r-- 1 runner runner        131 Dec 17 10:08 flash-q4.json
+-rw-r--r-- 1 runner runner        114 Dec 17 10:08 moss-sfx.json
+-rw-r--r-- 1 runner runner 4001175520 Dec 17 10:08 moss-soundeffect-v2-q8_0.gguf

@@ -336,7 +336,46 @@ function books() {
   }
   return g;
 }
-const PROPS = { box: box(), bohca: bohca(), books: books(), logs: bundle('logs'), mat: bundle('mat'), sail: bundle('sail'), stake: stakeScene(), fence: fenceScene(), mooring: mooringScene(), bollard: bollard(), trunk: trunk(), ring: ring(), pulley: pulley(), plate: plate(), fairlead: fairlead() };
+function weave(base, line, n = 90) {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 512; const x = c.getContext('2d');
+  x.fillStyle = base; x.fillRect(0, 0, 512, 512);
+  const s = 512 / n;
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+    x.fillStyle = `rgba(${line},${0.18 + Math.random() * 0.25})`;
+    if ((i + j) % 2) x.fillRect(i * s, j * s + 1, s - 1, s * 0.5); else x.fillRect(i * s + 1, j * s, s * 0.5, s - 1);
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 2); return t;
+}
+function sackLike(kind) {
+  const prof = [[0.0, 0], [1.55, 0.02], [1.75, 0.25], [1.7, 0.75], [1.25, 1.0], [0.6, 1.12], [0.44, 1.25], [0.42, 1.8], [0.44, 2.35],
+                [0.62, 2.55], [0.78, 2.8], [0.7, 3.0], [0.4, 3.05]].map(p => new THREE.Vector2(p[0], p[1]));
+  const geo = new THREE.LatheGeometry(prof, 64), pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {  // kırışıklık
+    const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i), a = Math.atan2(z, x);
+    const w = (y > 2.3 ? 0.09 * Math.sin(a * 14) : y < 1.15 ? 0.04 * Math.sin(a * 7 + y * 3) : 0.02 * Math.sin(a * 18));
+    const r = Math.hypot(x, z); if (r > 0.01) { pos.setX(i, x * (1 + w / r * r)); pos.setZ(i, z * (1 + w / r * r)); }
+  }
+  geo.computeVertexNormals();
+  const tex = kind === 'sack' ? weave('#a8835a', '70,48,25') : weave('#e8dfcc', '150,130,100', 140);
+  const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: tex, bumpMap: tex, bumpScale: 2, roughness: 0.95, side: THREE.DoubleSide }));
+  m.rotation.x = Math.PI / 2; m.castShadow = m.receiveShadow = true;
+  const g = new THREE.Group(); g.add(m);
+  if (kind === 'clothbag') { g.scale.set(0.9, 0.9, 1); m.material.color = new THREE.Color(0xf2ece0); }
+  return g;
+}
+function hose() {
+  const g = new THREE.Group();
+  const steel = new THREE.MeshStandardMaterial({ color: 0xb9bdc4, roughness: 0.3, metalness: 1 });
+  const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 1.4, 32), steel); pipe.rotation.x = Math.PI / 2; pipe.position.z = 0.7;
+  const tap = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.9, 0.5), steel); tap.position.z = 0.25;
+  const hm = new THREE.MeshStandardMaterial({ color: 0x2f8f3a, roughness: 0.45 });
+  const h = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 2.6, 40), hm); h.rotation.x = Math.PI / 2; h.position.z = 2.25;
+  const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0, 3.5), new THREE.Vector3(0, 0.4, 4.6), new THREE.Vector3(0, 2.5, 5.0), new THREE.Vector3(0, 6, 4.4)]);
+  const h2 = new THREE.Mesh(new THREE.TubeGeometry(curve, 40, 0.42, 24), hm);
+  [pipe, tap, h, h2].forEach(o => { o.castShadow = o.receiveShadow = true; g.add(o); });
+  return g;
+}
+const PROPS = { sack: sackLike('sack'), clothbag: sackLike('clothbag'), hose: hose(), box: box(), bohca: bohca(), books: books(), logs: bundle('logs'), mat: bundle('mat'), sail: bundle('sail'), stake: stakeScene(), fence: fenceScene(), mooring: mooringScene(), bollard: bollard(), trunk: trunk(), ring: ring(), pulley: pulley(), plate: plate(), fairlead: fairlead() };
 Object.values(PROPS).forEach(p => { p.visible = false; props.add(p); });
 
 // ---------- zaman çizelgesi ----------
@@ -443,14 +482,14 @@ function postFrame(F, f) {
   let pr = PROPS[KN.post];
   if (F.k === 'usage') {
     pr = PROPS[USAGE[F.j][0]]; TINT = 0.0;
-    ground.material.map = ['mooring', 'sail', 'box', 'bohca', 'books'].includes(USAGE[F.j][0]) ? WOOD_T : GRASS_T;
+    ground.material.map = ['mooring', 'sail', 'box', 'bohca', 'books', 'sack', 'clothbag'].includes(USAGE[F.j][0]) ? WOOD_T : GRASS_T;
     setRope(sampleCurve(PT), 1e9);
     const a = -0.7 + F.u * 0.8;
     { const C = KN.cam || { d: 7.8, h: 3.6, tz: 1.6 }; camera.up.set(0, 0, 1); camera.position.set(Math.sin(a) * C.d, -Math.cos(a) * C.d, C.h); camera.lookAt(0, 0, C.tz); }
     setText('NEREDE KULLANILIR?', KN.usageSub, USAGE[F.j][1], false, [F.j, NU], false);
     if (F.u < 0.12) $('fade').style.opacity = 1 - F.u / 0.12;
   } else {
-    ground.material.map = KN.post === 'box' ? WOOD_T : GRASS_T;
+    ground.material.map = ['box', 'sack'].includes(KN.post) ? WOOD_T : GRASS_T;
     let zoom = 0;
     if (F.k === 'title') { TINT = 0.0; setRope(sampleCurve(PT), 1e9); setText(KN.title, KN.sub, '', false, null, false); }
     else if (F.k === 'step') { setRope(LOOSE, F.smax); setText(KN.title, '', STEPS[F.j][2], false, [F.j, NS], true); }

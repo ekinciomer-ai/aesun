@@ -63,9 +63,6 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 46. Kazadan sonra ikame araç (kiralık araç) parası istenemez — KK_MIT_41 · teslim 04.12 (Yargıtay 17. HD E.2016/1883 K.2016/5963, onama: 35 gün/4.500 TL talepten makul 5 gün için 650 TL) https://lexara.com.tr/karar/3263334
 47. Dağdan düşen kaya aracına çarptıysa kaderdir, kimse ödemez — KK_MIT_42 · teslim 04.12 (Danıştay 15. D E.2014/530 K.2017/927, onama: idare %100, 77.722 TL) https://lexara.com.tr/karar/18748138
 
-48. Bisikletli aniden yola çıktıysa sürücü hiç kusurlu olmaz — KK_MIT_43 · teslim 06.12 (Yargıtay 12. CD E.2020/8663 K.2023/1801, düzelterek onama: bisikletli asli, sollayan sürücü tali kusurlu, 1 yıl 8 ay hapis ertelendi) https://lexara.com.tr/karar/1801697
-49. Kazayı polis tutmadıysa sigorta ödemez — KK_MIT_44 · teslim 06.12 (Yargıtay 4. HD E.2024/6058 K.2024/8349, düzelterek onama: anlaşmalı tutanak geçerli, kasko 320.629 TL) https://lexara.com.tr/karar/130244
-50. Yol ağacının dalı düşerse kimse ödemez — KK_MIT_45 · teslim 06.12 (Danıştay 8. D E.2018/3569 K.2021/5267, onama: özensiz budama, belediye 371.494 TL maddi + 30.000 TL manevi) https://lexara.com.tr/karar/18829824
 
 51. Yasak yerden U dönüşü sadece trafik cezasıdır — KK_MIT_46 · teslim 07.12 (Yargıtay 12. CD E.2022/8686 K.2023/2162, düzelterek onama: bilinçli taksir, 1 yıl 4 ay hapis ertelenmedi) https://lexara.com.tr/karar/790395
 52. Aracın çekicide hasar gördüyse kimse ödemez — KK_MIT_47 · teslim 07.12 (Yargıtay 17. HD E.2011/9897 K.2012/3816, onama: kurtarıcı firması 10.681 TL) https://lexara.com.tr/karar/19962039
@@ -109,6 +106,9 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 81. Yeşil ışık yanıyorsa ambulansa yol vermek zorunda değilsin — KK_MIT_76 · teslim 16.12 (Yargıtay 17. HD E.2013/6824 K.2013/8329, onama: yeşilde giren %75, ambulans %25 kusurlu, 6.700 TL; KTK 55: bugün 46.000 TL + 30 gün ehliyet) https://lexara.com.tr/karar/3965439
 82. Reflektör koymadıysan arkadan çarpılan kazada suçlu otomatik sensin — KK_MIT_77 · teslim 16.12 (Yargıtay 12. CD E.2022/9943 K.2026/2437, onama: dörtlüler açık + telefon uyarısı, 0,90 promil 130 km/s emniyet şeridindeki motosikletli asli, otomobil sürücüsü kusursuz, istinaf beraati) https://lexara.com.tr/karar/21312544
 83. Otoyolda bariyer yüzünden hasar kaderdir, kimse ödemez — KK_MIT_78 · teslim 16.12 (Danıştay 15. D E.2014/534 K.2017/780, onama: sabitlenmemiş içi boş plastik bariyerler, idare %100, 10.532 TL) https://lexara.com.tr/karar/18748141
+84. Direksiyonda uyuyakalmak kazadır, ceza gerekmez — KK_MIT_79 · teslim 17.12 (Yargıtay 12. CD E.2026/365 K.2026/2457, onama: yorgun/uykusuz sürücü fren yapmadan kamyona arkadan çarptı, yolcu öldü; bilinçli taksir, asli kusur; 28.300 TL adli para cezası + ehliyet 1 yıl) https://lexara.com.tr/karar/21316188
+85. Römork yerinden çıkarsa çeken aracın sahibi sorumlu olmaz — KK_MIT_80 · teslim 17.12 (Yargıtay 17. HD E.2011/11318 K.2012/4484, onama: amaç dışı bağlanan römork park halindeki iki araca çarptı; sigorta 10.738 TL'yi araç sahibinden geri aldı) https://lexara.com.tr/karar/19978780
+86. Yol çalışmasında kayıp kaza yaptıysan suç tamamen sendedir — KK_MIT_81 · teslim 17.12 (Danıştay 15. D E.2013/1078 K.2016/1681, onama: uyarı işaretsiz yol çalışması, gevşek asfalt; idare %100, 11.698 TL faiziyle) https://lexara.com.tr/karar/18746701
 
 ## Bekleyen (öncelik sırası)
 6. Park halindeki araca çarpıp gitmek önemsizdir — park halindeki araca çarpıp kaçma, tazminat/ceza (not 15.12: #79 KK_MIT_74 rücu açısını yaptı; bu konu yalnız ceza/KTK 81-e not bırakma açısıyla yapılmalı)
@@ -122,6 +122,6 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 43. İşaretsiz hız kesiciye (kasis) hızlı giren tek suçludur — kasis, işaretleme, idare kusuru (07.12 eklendi; not 11.12: Lexara Danıştay'da 'kasis' araması sonuç vermedi)
 46. Kaza yerinde üçgen reflektör koymamak önemsizdir — reflektör, ikinci kaza, kusur (08.12 eklendi; not 16.12: #82 KK_MIT_77 'reflektörsüz = otomatik suçlu' tersini yaptı; bu konu reflektör koymayanın kusurlu bulunduğu bir davayla yapılmalı)
 47. Kırmızıda yaya geçidinde bekleyen araca arkadan çarpan tek suçludur — yaya geçidi, duran araç, zincirleme kaza (09.12 eklendi; not 14.12: Yargıtay 17. HD E.2016/3728 K.2016/6514 uygun ama #39 KK_MIT_34'e çok benziyor)
-48. Römork koparak kaza yaparsa çeken aracın sürücüsü sorumlu değildir — römork, çeki bağlantısı, kusur (16.12 eklendi)
-49. Yol çalışmasına girip kaza yaptıysan suç tamamen senindir — yol yapım çalışması, uyarı işareti yok, idare/yüklenici kusuru (16.12 eklendi; aday: Danıştay 15. D E.2013/1078 K.2016/1681 idare %100, 11.698 TL https://lexara.com.tr/karar/18746701 — #6 çukur bölümüne benzememesine dikkat)
-50. Yorgunluktan direksiyonda uyuyakalmak 'kaza'dır, ceza gerektirmez — uyuklama, şerit dışına çıkma, taksir (16.12 eklendi)
+51. Lastik patladıysa kaza mücbir sebeptir, kimse sorumlu olmaz — lastik patlaması, bakım, kusur/tazminat (17.12 eklendi)
+52. Kamyonun kör noktasındaki bisikletliye çarpan şoför kusursuzdur — sağa dönüş, kör nokta, kusur (17.12 eklendi)
+53. Okul önünde hız sınırına uyduysan çocuğa çarpınca kusurlu olmazsın — okul geçidi, çocuk yaya, kusur (17.12 eklendi)

@@ -1,0 +1,195 @@
+[
+ {
+  "N": 80,
+  "kod": "KK_MIT_79",
+  "havuz": "KK_MIT_79_UYUKLAMA",
+  "hookNo": "MİT #79",
+  "src": "Yargıtay",
+  "sahne": "S[3].upd9 (17.12 yeni: gece bölünmüş yol; kamyon sağ şeritte; arkadan gelen beyaz otomobil (uykulu sürücü) yalpalar, fren yapmadan kamyonun sol arka köşesine çarpar; siyah ekran; yolcu gösterilmez; TEMSİLİ)",
+  "pollQ": "UYUYAKALAN SÜRÜCÜ CEZA ALDI MI?",
+  "opts": [
+   [
+    "A",
+    "Uyku kazadır, ceza yok"
+   ],
+   [
+    "B",
+    "Kusur kamyoncuda"
+   ],
+   [
+    "C",
+    "Bilinçli taksir, mahkûmiyet"
+   ]
+  ],
+  "dogru": "Doğru şık: C",
+  "sonuc": "SONUÇ: 28.300 TL CEZA + EHLİYET 1 YIL",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Görüş ve yol sorunu yok"
+   ],
+   [
+    "İkinci ipucu",
+    "Çarpmadan önce fren yok"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Uykusu geldi, devam etti"
+   ]
+  ],
+  "reasons": [
+   [
+    "şansına güvendi",
+    "Öngördü, şansına güvendi"
+   ],
+   [
+    "bilinçli taksirdi",
+    "Bilinçli taksir · asli kusur"
+   ]
+  ],
+  "hukumKey": "adli para cezası",
+  "ders1": "Uykulu araç kullanmak <b style=\"color:#ffb15c\">kader değil, suç.</b>",
+  "ders2": "⚠️ Uykun geldiyse<br><b style=\"color:#34c759\">güvenli yerde dur, dinlen.</b>",
+  "black": "YOLCU<br><span style=\"color:#ff453a\">HAYATINI KAYBETTİ</span>",
+  "sc": 3,
+  "upd": "upd9",
+  "tiL": 6.0,
+  "impKey": "kamyona arkadan çarpıyor",
+  "camKaza": "{const cz=Math.min(st.car.position.z,sc.M80.zT0+sc.M80.vT*sc.M80.ti-12);P=new THREE.Vector3(5,9,cz-16);L=new THREE.Vector3(-4.5,0,cz+14);f=50;}",
+  "camRest": "{const cz=Math.min(st.car.position.z,sc.M80.zT0+sc.M80.vT*sc.M80.ti-12);P=new THREE.Vector3(5,9,cz-16);L=new THREE.Vector3(-4.5,0,cz+14);f=50;}",
+  "camKarar": "{const cz=Math.min(st.car.position.z,sc.M80.zT0+sc.M80.vT*sc.M80.ti-12);P=new THREE.Vector3(5,9,cz-16);L=new THREE.Vector3(-4.5,0,cz+14);f=50;}",
+  "chips": "",
+  "tagsK": "tg+=tag3(st.T,4.4,'KAMYON','#ff7a00','#111');tg+=tag3(st.car,1.9,'UYKULU SÜRÜCÜ','#ffd60a','#111')",
+  "tagsS": "tg+=tag3(st.car,1.9,'FREN YOK','#ff453a')",
+  "hookMain": "“DİREKSİYONDA<br>UYUYAKALMAK<br><span style=\"color:#ffb15c;font-size:1.25em\">KAZADIR</span><br>CEZA GEREKMEZ”"
+ },
+ {
+  "N": 81,
+  "kod": "KK_MIT_80",
+  "havuz": "KK_MIT_80_ROMORK",
+  "hookNo": "MİT #80",
+  "src": "Yargıtay",
+  "sahne": "S[5].upd7 (17.12 yeni: gündüz şehir caddesi; araca bağlı yüklü römork bağlantıdan çıkar, sağa savrulup park halindeki mavi otomobile arkadan çarpar, onu öndeki beyaz otomobile iter; siyah ekran; TEMSİLİ)",
+  "pollQ": "SİGORTA PARAYI GERİ ALDI MI?",
+  "opts": [
+   [
+    "A",
+    "Römork kazası, kimse ödemez"
+   ],
+   [
+    "B",
+    "Sigorta öder, geri isteyemez"
+   ],
+   [
+    "C",
+    "Araç sahibi sigortaya öder"
+   ]
+  ],
+  "dogru": "Doğru şık: C",
+  "sonuc": "SONUÇ: 10.738 TL ARAÇ SAHİBİNDEN",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Römork amaç dışı bağlanmış"
+   ],
+   [
+    "İkinci ipucu",
+    "Sigorta 10.738 TL ödedi"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Sigortaya göre: ağır kusur"
+   ]
+  ],
+  "reasons": [
+   [
+    "sigortayı haklı buldu",
+    "Sigorta haklı bulundu"
+   ],
+   [
+    "kurtarmadı",
+    "Römork çıktı, sorumluluk sürdü"
+   ]
+  ],
+  "hukumKey": "geri ödeyecek",
+  "ders1": "Römork senin aracına bağlıysa <b style=\"color:#ffb15c\">zararı da sana döner.</b>",
+  "ders2": "⚠️ Uygun araca bağla,<br><b style=\"color:#34c759\">bağlantıyı yola çıkmadan kontrol et.</b>",
+  "black": "İKİ ARAÇ<br><span style=\"color:#ff453a\">HASAR GÖRDÜ</span>",
+  "sc": 5,
+  "upd": "upd7",
+  "tiL": 6.0,
+  "impKey": "park halindeki iki araca",
+  "camKaza": "{const cz=Math.min(st.R.position.z,sc.M81.zA-4);P=new THREE.Vector3(5,11,cz-15);L=new THREE.Vector3(-2.6,0,cz+4);f=50;}",
+  "camRest": "{const cz=Math.min(st.R.position.z,sc.M81.zA-4);P=new THREE.Vector3(5,11,cz-15);L=new THREE.Vector3(-2.6,0,cz+4);f=50;}",
+  "camKarar": "P=new THREE.Vector3(5,12,sc.M81.zA-20);L=new THREE.Vector3(-3,0,sc.M81.zA-3);f=50;",
+  "chips": "",
+  "tagsK": "tg+=tag3(st.R,1.6,'RÖMORK','#ffd60a','#111');if(st.dt<-1.6)tg+=tag3(st.TW,1.9,'ÇEKEN ARAÇ','#ff7a00','#111');if(st.dt>-1.6)tg+=tag3(st.P1,1.9,'PARK HALİNDE','#34c759','#111')",
+  "tagsS": "tg+=tag3(st.R,1.6,'KİM ÖDER?','#ff453a')",
+  "hookMain": "“RÖMORK<br>YERİNDEN ÇIKARSA<br><span style=\"color:#ffb15c;font-size:1.25em\">SAHİBİ</span><br>SORUMLU OLMAZ”"
+ },
+ {
+  "N": 82,
+  "kod": "KK_MIT_81",
+  "havuz": "KK_MIT_81_YOL_CALISMASI",
+  "hookNo": "MİT #81",
+  "src": "Danıştay",
+  "stamp": "'DANIŞTAY<br>ONADI'",
+  "sahne": "S[6].upd7 (17.12 yeni: gündüz karayolu; yol yapım çalışması, iki şeritte gevşek yeni asfalt, kenarda silindir + malzeme yığını; HİÇ uyarı levhası yok; otomobil gevşek asfalta kapılıp savrulur, sağdan yoldan çıkar; siyah ekran; TEMSİLİ)",
+  "pollQ": "SİGORTA PARAYI İDAREDEN ALDI MI?",
+  "opts": [
+   [
+    "A",
+    "Sürücü kusurlu, dava ret"
+   ],
+   [
+    "B",
+    "Kusur yarı yarıya"
+   ],
+   [
+    "C",
+    "İdare %100 kusurlu, öder"
+   ]
+  ],
+  "dogru": "Doğru şık: C",
+  "sonuc": "SONUÇ: 11.698 TL İDAREDEN",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Yolda yapım çalışması"
+   ],
+   [
+    "İkinci ipucu",
+    "Hiçbir uyarı işareti yok"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Tutanak: kusur idarede"
+   ]
+  ],
+  "reasons": [
+   [
+    "hizmet kusuru",
+    "İşaretleme yok: hizmet kusuru"
+   ],
+   [
+    "yüzde yüz kusurluydu",
+    "İdare: %100 kusur"
+   ]
+  ],
+  "hukumKey": "faiziyle ödenmesine",
+  "ders1": "Uyarısız yol çalışmasında <b style=\"color:#ffb15c\">zararı idare öder.</b>",
+  "ders2": "⚠️ Tutanağa işaret eksikliğini<br><b style=\"color:#34c759\">yazdır, fotoğraf çek.</b>",
+  "black": "OTOMOBİL<br><span style=\"color:#ff453a\">YOLDAN ÇIKTI</span>",
+  "sc": 6,
+  "upd": "upd7",
+  "tiL": 6.0,
+  "impKey": "hasar görüyor",
+  "camKaza": "{const cz=Math.min(st.car.position.z,sc.M82.Zw+16);P=new THREE.Vector3(6,13,cz-18);L=new THREE.Vector3(-3,0,cz+10);f=48;}",
+  "camRest": "{const cz=Math.min(st.car.position.z,sc.M82.Zw+16);P=new THREE.Vector3(6,13,cz-18);L=new THREE.Vector3(-3,0,cz+10);f=48;}",
+  "camKarar": "P=new THREE.Vector3(4,11,sc.M82.Zw+8);L=new THREE.Vector3(-4,0,sc.M82.Zw+28);f=48;",
+  "chips": "",
+  "tagsK": "tg+=tag3(st.car,1.9,'SİGORTALI ARAÇ','#ffd60a','#111');if(st.d1<.3)tg+=tag3(st.RO,3.2,'YOL ÇALIŞMASI · LEVHA YOK','#ff7a00','#111')",
+  "tagsS": "tg+=tag3(st.car,1.9,'KUSUR KİMDE?','#ffd60a','#111')",
+  "hookMain": "“YOL ÇALIŞMASINDA<br>KAYDIYSAN<br><span style=\"color:#ffb15c;font-size:1.25em\">SUÇ</span><br>TAMAMEN SENDE”"
+ }
+]

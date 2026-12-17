@@ -1,6 +1,6 @@
 {
- "son_mit_no": 78,
- "son_render_no": 79,
+ "son_mit_no": 81,
+ "son_render_no": 82,
  "not": "Yeni bölüm: mit_no=son_mit_no+1 (ekrandaki MİT #), render_no=son_render_no+1 (renderMit<N>, tl/mit<N>_tl.json), TTS kodu KK_MIT_<mit_no 2 hane> | 24.11.2026: MİT #15-17 için render_no 16-18 kullanıldı (iptal edilen eski #15/#16'nın render 16/17 numaraları sahnede hiç kullanılmamıştı); TTS kodları KK_MIT_15/16/17 (tamam/ içindeki eski KK_MIT_15.json üzerine yazıldı).",
  "bolumler": [
   {
@@ -727,11 +727,41 @@
    "sahne": "S[3].upd8 (16.12 yeni: gündüz otoyol; orta beton bariyerde boşluk, 3 kırmızı-beyaz plastik bariyer; ortadaki sol şeride savrulur, beyaz otomobil çarpar; siyah ekran; savrulma biçimi TEMSİLİ)",
    "ses": "KK_MIT_78__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; tek işte 7/7)",
    "teslim": "2026-12-16 (islem_havuz_kk_gunluk_20261216)"
+  },
+  {
+   "kaynak": "Yargıtay 12. Ceza Dairesi, E. 2026/365, K. 2026/2457 (T. 10.03.2026) — onama (bozma üzerine; gece bölünmüş yolda yorgun/uykusuz sürücü fren yapmadan kamyona arkadan çarptı, yolcu öldü; bilinçli taksir, asli kusur; 28.300 TL adli para cezası + ehliyet 1 yıl; Yargıtay: bilinçli taksirde paraya çevirme hukuka aykırı, aleyhe temyiz yok) — https://lexara.com.tr/karar/21316188",
+   "kod": "KK_MIT_79_UYUKLAMA",
+   "mit": "Direksiyonda uyuyakalıp kaza yaptıysan bu sadece kazadır, ceza gerekmez",
+   "mit_no": 79,
+   "render_no": 80,
+   "sahne": "S[3].upd9 (17.12 yeni: gece bölünmüş yol; kamyon sağ şeritte; uykulu sürücünün beyaz otomobili yalpalar, fren yapmadan kamyonun sol arka köşesine çarpar; siyah ekran; yolcu gösterilmez; karar bölümünde sahne çarpma öncesinde dondurulur (patch_kk79.py); TEMSİLİ)",
+   "ses": "KK_MIT_79__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; tek işte 7/7)",
+   "teslim": "2026-12-17 (islem_havuz_kk_gunluk_20261217)"
+  },
+  {
+   "kaynak": "Yargıtay 17. Hukuk Dairesi, E. 2011/11318, K. 2012/4484 (T. 11.04.2012) — onama (kullanım amacı dışında bağlanan römork yerinden çıkıp park halindeki iki araca çarptı; trafik sigortası 10.738 TL ödedi, araç sahibine rücu kabul) — https://lexara.com.tr/karar/19978780",
+   "kod": "KK_MIT_80_ROMORK",
+   "mit": "Römork yerinden çıkıp zarar verirse çeken aracın sahibi sorumlu olmaz",
+   "mit_no": 80,
+   "render_no": 81,
+   "sahne": "S[5].upd7 (17.12 yeni: gündüz şehir caddesi; koyu otomobile bağlı yüklü römork bağlantıdan çıkar, sağa savrulup park halindeki mavi otomobile arkadan çarpar, onu öndeki beyaz otomobile iter; siyah ekran; TEMSİLİ)",
+   "ses": "KK_MIT_80__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; tek işte 7/7)",
+   "teslim": "2026-12-17 (islem_havuz_kk_gunluk_20261217)"
+  },
+  {
+   "kaynak": "Danıştay 15. Daire, E. 2013/1078, K. 2016/1681 (T. 14.03.2016) — onama (yol yapım çalışması var, uyarıcı işaretleme yok; sürücü gevşek asfalta kaptırdı; tutanakta idare %100; 11.698 TL faiziyle idareden) — https://lexara.com.tr/karar/18746701",
+   "kod": "KK_MIT_81_YOL_CALISMASI",
+   "mit": "Yol çalışmasında kayıp kaza yaptıysan suç tamamen sendedir",
+   "mit_no": 81,
+   "render_no": 82,
+   "sahne": "S[6].upd7 (17.12 yeni: gündüz karayolu; iki şeritte gevşek yeni asfalt, kenarda silindir + malzeme yığını, HİÇ levha yok; otomobil gevşek asfalta kapılıp savrulur, sağdan yoldan çıkar; siyah ekran; TEMSİLİ)",
+   "ses": "KK_MIT_81__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; tek işte 7/7)",
+   "teslim": "2026-12-17 (islem_havuz_kk_gunluk_20261217)"
   }
  ],
  "ertelenen": [],
  "ertelenen_not": "10.12.2026: #55-#57 tamamlandı ve teslim edildi.",
- "son_gun": "2026-12-16: 3 yeni bölüm (#76-#78) teslim edildi.",
+ "son_gun": "2026-12-17: 3 yeni bölüm (#79-#81) teslim edildi.",
  "iptal": [
   {
    "kod": "KK_MIT_15_KACMAK",

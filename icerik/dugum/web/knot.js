@@ -375,7 +375,19 @@ function hose() {
   [pipe, tap, h, h2].forEach(o => { o.castShadow = o.receiveShadow = true; g.add(o); });
   return g;
 }
-const PROPS = { sack: sackLike('sack'), clothbag: sackLike('clothbag'), hose: hose(), box: box(), bohca: bohca(), books: books(), logs: bundle('logs'), mat: bundle('mat'), sail: bundle('sail'), stake: stakeScene(), fence: fenceScene(), mooring: mooringScene(), bollard: bollard(), trunk: trunk(), ring: ring(), pulley: pulley(), plate: plate(), fairlead: fairlead() };
+function treeScene() {
+  const g = new THREE.Group(); const p = woodPost(7.5); p.scale.set(1.0, 1.0, 1); g.add(p);
+  for (const [dx, dy, dz, r] of [[0, 0.3, 7.6, 2.4], [-1.4, 0.8, 7.0, 1.7], [1.5, 0.5, 6.9, 1.8]]) {
+    const c = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 16), new THREE.MeshStandardMaterial({ color: 0x3f7a35, roughness: 0.9 }));
+    c.position.set(dx, dy, dz); c.castShadow = true; g.add(c);
+  }
+  // hamak: soldan gelen halatın ucunda kumaş
+  const cloth = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 5.5, 32, 1, true, Math.PI * 0.15, Math.PI * 0.7),
+    new THREE.MeshStandardMaterial({ color: 0xd9643a, roughness: 0.85, side: THREE.DoubleSide }));
+  cloth.rotation.z = Math.PI / 2; cloth.position.set(-11.5, -0.95, 1.9); cloth.castShadow = true; g.add(cloth);
+  return g;
+}
+const PROPS = { tree: treeScene(), sack: sackLike('sack'), clothbag: sackLike('clothbag'), hose: hose(), box: box(), bohca: bohca(), books: books(), logs: bundle('logs'), mat: bundle('mat'), sail: bundle('sail'), stake: stakeScene(), fence: fenceScene(), mooring: mooringScene(), bollard: bollard(), trunk: trunk(), ring: ring(), pulley: pulley(), plate: plate(), fairlead: fairlead() };
 Object.values(PROPS).forEach(p => { p.visible = false; props.add(p); });
 
 // ---------- zaman çizelgesi ----------
@@ -485,7 +497,7 @@ function postFrame(F, f) {
     ground.material.map = ['mooring', 'sail', 'box', 'bohca', 'books', 'sack', 'clothbag'].includes(USAGE[F.j][0]) ? WOOD_T : GRASS_T;
     setRope(sampleCurve(PT), 1e9);
     const a = -0.7 + F.u * 0.8;
-    { const C = KN.cam || { d: 7.8, h: 3.6, tz: 1.6 }; camera.up.set(0, 0, 1); camera.position.set(Math.sin(a) * C.d, -Math.cos(a) * C.d, C.h); camera.lookAt(0, 0, C.tz); }
+    { const C = KN.cam || { d: 7.8, h: 3.6, tz: 1.6 }; const TX = C.tx || 0; camera.up.set(0, 0, 1); camera.position.set(TX + Math.sin(a) * C.d, -Math.cos(a) * C.d, C.h); camera.lookAt(TX, 0, C.tz); }
     setText('NEREDE KULLANILIR?', KN.usageSub, USAGE[F.j][1], false, [F.j, NU], false);
     if (F.u < 0.12) $('fade').style.opacity = 1 - F.u / 0.12;
   } else {
@@ -498,7 +510,7 @@ function postFrame(F, f) {
       setText(KN.title, '', F.k === 'tight' ? KN.tightCap : KN.endCap, F.k === 'end', null, true); }
     const C = KN.cam || { d: 8.6, h: 3.5, tz: 1.65 };
     const d = C.d - zoom * C.d * 0.28, a = F.k === 'title' ? -0.5 + t * 0.12 : Math.sin(t * 0.25) * 0.12;
-    camera.up.set(0, 0, 1); camera.position.set(Math.sin(a) * d, -Math.cos(a) * d, C.h - zoom * 0.6); camera.lookAt(0, 0, C.tz);
+    const TX = C.tx || 0; camera.up.set(0, 0, 1); camera.position.set(TX + Math.sin(a) * d, -Math.cos(a) * d, C.h - zoom * 0.6); camera.lookAt(TX, 0, C.tz);
   }
   ground.material.needsUpdate = true; pr.visible = true;
   renderer.render(scene, camera); return true;

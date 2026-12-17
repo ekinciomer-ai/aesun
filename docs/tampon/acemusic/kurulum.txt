@@ -1,0 +1,5 @@
+Downloading acemusic-linux-x86_64.tar.gz
+acemusic 0.3.1 (ACE Music V1 Flash)
+Installed /home/runner/.local/bin/acemusic
+Preparing the Python environment
+Error: Automatic setup installs the NVIDIA CUDA environment, but no GPU was found: nvidia-smi did not answer and no AMD card is in /sys/class/drm. With an AMD GPU the language model runs on the captured-graph runtime (--lm-backend nanovllm) and the audio models on the ROCm build of PyTorch: set ACEMUSIC_PYTHON to the interpreter that has PyTorch, then pass --lm-backend nanovllm. Other devices use the C++ backend from a source checkout.

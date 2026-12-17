@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: "icerik/dugum\n.github" }
+        with: { sparse-checkout: "icerik/dugum\n.github", fetch-depth: 1 }
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
       - name: Kur
@@ -37,4 +37,4 @@ jobs:
           git add -A icerik/dugum/ses_cikti icerik/dugum/ses_kuyruk
           git diff --cached --quiet && exit 0
           git commit -qm "Düğüm serisi: Chatterbox sesleri hazır $(TZ=Europe/Istanbul date +'%d.%m %H:%M')"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          for i in $(seq 1 12); do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && echo itildi && exit 0; sleep $((5 + RANDOM % 20)); done; echo 'NOT: itme başarısız'; exit 1

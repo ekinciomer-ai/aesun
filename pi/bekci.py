@@ -108,6 +108,13 @@ def calis(sonuc, mad, kim):
                      and (c.get("targets") == "all" or sfx in (c.get("targets") or []))
                      and simdi - zaman(c["issued_at"]) < timedelta(minutes=60))
         uyku_takili = bool(o.get("uyku")) and istenen == "calis" and n_wake >= 3
+        # güneş takibi istenen "çalış" iken cihazı bilerek uyutur; uykuya geçişte birkaç dk hash 0 ve uyku bayrağı
+        # henüz yok → yanlış "takılı" + bir sonraki turda "düzeldi" (18 Ara: 6 olay, her biri uyut komutundan 7 dk sonra)
+        son_sleep = any(c.get("action") == "sleep" and (c.get("targets") == "all" or sfx in (c.get("targets") or []))
+                        and simdi - zaman(c["issued_at"]) < timedelta(minutes=20)
+                        for c in (kom or {}).get("commands") or [])
+        if son_sleep:
+            takili = False
         sorun = "ayar_bozuk" if ayar_bozuk else "takili" if takili else "uyku_takili" if uyku_takili else None
         if not sorun:
             if d.get("sorun"):

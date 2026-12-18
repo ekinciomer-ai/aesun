@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-18T06:57+03:00",
+ "olusturma": "2026-12-18T07:07+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -112,9 +112,10 @@
     "İlginç Anlar": 1,
     "Komik Anlar": 1,
     "İnsanlık Dersleri": 1,
-    "Yaban Hayatı": 1
+    "Simülasyon ve Teknoloji": 1
    },
    "durdurulan": [
+    "Yaban Hayatı",
     "Yolu Seç · Hayatta Kalma İkilemi",
     "Mühürlü Dosya #01 · Bölüm 2 Destek",
     "Yolu Seç · Isınma Turu",
@@ -687,10 +688,10 @@
    "kanal": "Kozmos Lab TR",
    "seri": "ASCII Sistem Turu",
    "karar": "DENE",
-   "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
-   "olculen": 1,
-   "erken": 1,
-   "medyan_48sa": 114,
+   "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
+   "olculen": 2,
+   "erken": 0,
+   "medyan_48sa": 66,
    "tutma_orani": 0,
    "izlenme_yuzde": 20,
    "en_iyi": {
@@ -1302,12 +1303,12 @@
   {
    "kanal": "Yolu Seç !",
    "seri": "Yaban Hayatı",
-   "karar": "SÜRDÜR",
-   "neden": "tutma oranı %15",
-   "olculen": 13,
-   "erken": 5,
-   "medyan_48sa": 6912,
-   "tutma_orani": 15,
+   "karar": "DURDUR",
+   "neden": "son 3 videonun hiçbiri tutmadı, tutma oranı %14",
+   "olculen": 14,
+   "erken": 4,
+   "medyan_48sa": 5884,
+   "tutma_orani": 14,
    "izlenme_yuzde": 80,
    "en_iyi": {
     "baslik": "Boynuz Savunmasıyla Gelen İnanılmaz Final! Vahşi Doğa 🏔️ #shorts",
@@ -1413,15 +1414,15 @@
   }
  ],
  "esikler": {
-  "Nasıl Yapıldı": 261,
+  "Ancient Studio": 219,
+  "Kozmos Lab": 103,
   "Estudio Antiguo": 211,
+  "Nasıl Yapıldı": 261,
   "Yolu Seç !": 75573,
   "Ömür Dediğin": 285,
   "Antik Stüdyo": 637,
-  "Ancient Studio": 219,
-  "Kozmos Lab": 103,
-  "LVL MAX": 3315,
-  "Kozmos Lab TR": 244
+  "Kozmos Lab TR": 244,
+  "LVL MAX": 3315
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1576,8 +1577,8 @@
     "medyan": 1075
    },
    "15:00": {
-    "n": 1,
-    "medyan": 114
+    "n": 2,
+    "medyan": 66
    },
    "17:00": {
     "n": 6,
@@ -1658,8 +1659,8 @@
     "medyan": 128
    },
    "15:00": {
-    "n": 6,
-    "medyan": 8148
+    "n": 7,
+    "medyan": 4856
    },
    "17:00": {
     "n": 7,
@@ -2363,6 +2364,90 @@
    "vid": "",
    "baslik": "Yüzlerine GLADYATÖR TERİ süren zengin kadınlar?! ⚔️🏺 (Antik Roma Kremi)",
    "neden": "2026-11-05 20:00 planlıydı, hâlâ yayında görünmüyor"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Yolu Seç !",
+   "vid": "FlPlkgxftNM",
+   "baslik": "Sırtında Yavrusuyla 3 Aç Fossa'dan Kaçan Anne Sifaka Lemuru | Türkçe Belgesel",
+   "neden": "'Yaban Hayatı' serisi durduruldu; bu slotu İlginç Anlar, Komik Anlar, İnsanlık Dersleri, Simülasyon ve Teknoloji kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Yolu Seç !",
+   "vid": "6-xLiI0OKvo",
+   "baslik": "Sırtında Yavrusuyla 3 Aç Yırtıcıdan Kumda Zıplayarak Kaçan Anne! 🐒🔥 #shorts",
+   "neden": "'Yaban Hayatı' serisi durduruldu; bu slotu İlginç Anlar, Komik Anlar, İnsanlık Dersleri, Simülasyon ve Teknoloji kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Yolu Seç !",
+   "vid": null,
+   "baslik": "Kurt Sürüsünden Kaçarken Doğrudan Boz Ayının Üstüne Koşan Anne Geyik! 🦌🐻 #shorts",
+   "neden": "'Yaban Hayatı' serisi durduruldu; bu slotu İlginç Anlar, Komik Anlar, İnsanlık Dersleri, Simülasyon ve Teknoloji kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Yolu Seç !",
+   "vid": null,
+   "baslik": "Kurt Sürüsü ve Boz Ayı Arasında Yavrusunu Kurtaran Cesur Anne Geyik | Türkçe Belgesel",
+   "neden": "'Yaban Hayatı' serisi durduruldu; bu slotu İlginç Anlar, Komik Anlar, İnsanlık Dersleri, Simülasyon ve Teknoloji kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Yolu Seç !",
+   "vid": null,
+   "baslik": "Leopar Yavruya Pusu Kurdu: Herkes Çekilirken Dev Goril Üstüne Koştu! 🦍🐆 #shorts",
+   "neden": "'Yaban Hayatı' serisi durduruldu; bu slotu İlginç Anlar, Komik Anlar, İnsanlık Dersleri, Simülasyon ve Teknoloji kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Yolu Seç !",
+   "vid": null,
+   "baslik": "Leoparın 3 Pususuna Karşı Ailesini Savunan Dev Gümüş Sırtlı Goril | Türkçe Belgesel",
+   "neden": "'Yaban Hayatı' serisi durduruldu; bu slotu İlginç Anlar, Komik Anlar, İnsanlık Dersleri, Simülasyon ve Teknoloji kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Yolu Seç !",
+   "vid": "c-aYZCvGJTo",
+   "baslik": "Sığındığı Kuru Ağaç Saniyeler İçinde Tuzağa Döndü: Pençelerden Kıl Payı! 🌳⚡ #shorts",
+   "neden": "'Yaban Hayatı' serisi durduruldu; bu slotu İlginç Anlar, Komik Anlar, İnsanlık Dersleri, Simülasyon ve Teknoloji kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Yolu Seç !",
+   "vid": null,
+   "baslik": "Kayaların Arasında Gizlenen Yavruya Boz Ayı 1 Metreye Kadar Yaklaştı! 🐻⚡ #shorts",
+   "neden": "'Yaban Hayatı' serisi durduruldu; bu slotu İlginç Anlar, Komik Anlar, İnsanlık Dersleri, Simülasyon ve Teknoloji kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Yolu Seç !",
+   "vid": null,
+   "baslik": "Babasından Uzak Dalda Uyuyan Genç Gorilin Yuvasına Gece Leopar İndi! 🌙🐆 #shorts",
+   "neden": "'Yaban Hayatı' serisi durduruldu; bu slotu İlginç Anlar, Komik Anlar, İnsanlık Dersleri, Simülasyon ve Teknoloji kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Yolu Seç !",
+   "vid": null,
+   "baslik": "Pençelerin İşlemediği Dev Baobab Kalesi: 3 Avcı Böyle Pes Etti! 🏆🌳 #shorts",
+   "neden": "'Yaban Hayatı' serisi durduruldu; bu slotu İlginç Anlar, Komik Anlar, İnsanlık Dersleri, Simülasyon ve Teknoloji kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Yolu Seç !",
+   "vid": null,
+   "baslik": "Kurtlar ve Boz Ayı Sıkıştırınca Yavrusuyla Azgın Nehre Atlayan Anne Geyik! 🌊🦌 #shorts",
+   "neden": "'Yaban Hayatı' serisi durduruldu; bu slotu İlginç Anlar, Komik Anlar, İnsanlık Dersleri, Simülasyon ve Teknoloji kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Yolu Seç !",
+   "vid": null,
+   "baslik": "Nehirde Bebeğiyle Sıkışan Anne Gorilin Önüne Dev Lider Duvar Gibi Dikildi! 🦍🔥 #shorts",
+   "neden": "'Yaban Hayatı' serisi durduruldu; bu slotu İlginç Anlar, Komik Anlar, İnsanlık Dersleri, Simülasyon ve Teknoloji kullanır"
   }
  ],
  "bulgular": [
@@ -2412,6 +2497,7 @@
   "Yolu Seç ! · Mühürlü Dosya #01 · Bölüm 2 Destek: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Yolu Seç ! · Mühürlü Dosya #01 · Bölüm 3 Destek: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Yolu Seç ! · Mühürlü Dosya · Bilgi Kartları: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
+  "Yolu Seç ! · Yaban Hayatı: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %14.",
   "Yolu Seç ! · Yolu Seç · Hayatta Kalma İkilemi: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Yolu Seç ! · Yolu Seç · Isınma Turu: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Ömür Dediğin · Eskiden Nasıl Yapılırdı?: ARTIR — videoların %67'i tuttu (eşik 285 izlenme / 48 sa).",

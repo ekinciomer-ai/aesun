@@ -488,6 +488,15 @@ window.setFrame = function (f) {
   renderer.render(scene, camera);
   return true;
 };
+// Adıma özel kamera (KN.camSteps[j], KN.camEnd): adım başında yumuşak geçiş
+function camFor(F) {
+  const B = KN.cam || { d: 8.6, h: 3.5, tz: 1.65 }, S = KN.camSteps || [];
+  const at = j => (j >= 0 && S[j]) || B;
+  const mix = (a, b, u) => { const e = ease(Math.min(1, Math.max(0, u))); const o = {}; for (const k of ['d', 'h', 'tz', 'tx']) o[k] = (a[k] || 0) + ((b[k] || 0) - (a[k] || 0)) * e; return o; };
+  if (F.k === 'step') return mix(at(F.j - 1), at(F.j), (F.u || 0) / 0.3);
+  if (F.k === 'tight' || F.k === 'end') return KN.camEnd ? mix(at(NS - 1), KN.camEnd, F.k === 'end' ? 1 : F.u / 0.5) : B;
+  return B;
+}
 function postFrame(F, f) {
   table.visible = false; ground.visible = true; scene.background = SKY; scene.fog = new THREE.Fog(FOGC, 18, 45);
   const t = f / FPS;
@@ -508,7 +517,7 @@ function postFrame(F, f) {
     else { const u = F.k === 'tight' ? F.u : 1; setRope(sampleCurve(lerpCP(P, PT, u)), 1e9);
       zoom = F.k === 'end' ? ease(Math.min(1, F.u / 0.5)) : 0;
       setText(KN.title, '', F.k === 'tight' ? KN.tightCap : KN.endCap, F.k === 'end', null, true); }
-    const C = KN.cam || { d: 8.6, h: 3.5, tz: 1.65 };
+    const C = camFor(F);
     const d = C.d - zoom * C.d * 0.28, a = F.k === 'title' ? -0.5 + t * 0.12 : Math.sin(t * 0.25) * 0.12;
     const TX = C.tx || 0; camera.up.set(0, 0, 1); camera.position.set(TX + Math.sin(a) * d, -Math.cos(a) * d, C.h - zoom * 0.6); camera.lookAt(TX, 0, C.tz);
   }

@@ -82,3 +82,7 @@ Yazım: `- [tarih verildi] konu · (varsa not)`
 - [17.12.2026] M12 Göztepe–Ümraniye metrosu 19 Aralık'ta açılıyor ↔ Tünel 17.01.1875 · AS_GT_TUNEL1875 · önerilen 18.12 13:00 (gündem, otomatik, 2D)
 - [17.12.2026] 2027 tatil takvimi (5 gün izinle 35 gün) ↔ Hafta tatili Cumadan Pazara, 2739 sayılı kanun 27.05.1935 · AS_GT_PAZAR1935 · önerilen 18.12 16:30 (gündem, otomatik, eskiz)
 - [17.12.2026] TRT Uluslararası Çocuk Medyası Zirvesi ↔ ilk Türkçe çocuk dergisi Mümeyyiz 1869 · AS_GT_MUMEYYIZ1869 · önerilen 18.12 19:30 (gündem, otomatik, 2D)
+- [18.12.2026] Plastik poşet 1 Ocak 2027'de 1,30 TL ↔ tek parça poşetin patenti, Thulin / Celloplast 27.04.1965 · AS_GT_POSET1965 · önerilen 19.12 10:00 (gündem, otomatik, eskiz)
+- [18.12.2026] Kredi kartı dönem borcu dilimleri 40 bin / 200 bin TL ↔ Diners Club 8 Şubat 1950, karton kart · AS_GT_DINERS1950 · önerilen 19.12 13:00 (gündem, otomatik, 2D)
+- [18.12.2026] 10 bin öğretmen adayı açığı olan illere ↔ Darülmuallimîn 16 Mart 1848, ilk öğretmen okulu · AS_GT_MUALLIM1848 · önerilen 19.12 16:30 (gündem, otomatik, eskiz)
+- [18.12.2026] Beşiktaş–Çaykur Rizespor (20 Aralık) ↔ Rize'de çay: 407 sayılı kanun 1924, Zihni Derin, ilk fabrika 1947 · AS_SP_CAY1924 · önerilen 19.12 19:30 (gündem, otomatik, 2D)

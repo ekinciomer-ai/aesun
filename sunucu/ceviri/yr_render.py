@@ -19,32 +19,43 @@ v = ("[0:v]split=2[a][b];[a]crop=1080:940:0:412[m];"
 v += "," + dt(tf(L["baslik"], "b"), 50, "white", 222)
 v += "," + dt(tf(L["alt"], "a"), 27, "0xF2C14E", 292)
 ps = L["parcalar"]
+# zamanlama: her cümle planlanan anda ya da öncekinin bitiminden sonra başlar (üst üste binmez)
+zam = []; bitis = 0.0
 for i, p in enumerate(ps):
-    son = ps[i+1]["bas"] if i+1 < len(ps) else d["sure"]
-    son = max(p["son"], min(son, p["son"] + 1.2))
+    mp = os.path.join(ttsd, f"S{i+1:02d}.mp3")
+    du = dur(mp) if os.path.exists(mp) else (p["son"] - p["bas"])
+    hedef = (ps[i+1]["bas"] if i+1 < len(ps) else d["sure"]) - p["bas"]
+    tempo = min(1.12, max(1.0, du / max(hedef, 0.5)))
+    bas = max(p["bas"], bitis + 0.15 if i else p["bas"])
+    son = bas + du / tempo
+    zam.append((bas, son, tempo, mp)); bitis = son
+SURE = max(d["sure"], bitis + 0.6)
+EK = SURE - d["sure"]
+for i, p in enumerate(ps):
+    bas, son = zam[i][0], zam[i][1]
+    ileri = zam[i+1][0] if i+1 < len(ps) else SURE
+    son = min(ileri, son + 0.5)
     txt = "\n".join(textwrap.wrap(p["metin"], 34))
-    v += "," + dt(tf(txt, f"s{i}"), 44, "white", "1530-text_h/2", f":enable='between(t,{p['bas']:.2f},{son:.2f})'")
+    v += "," + dt(tf(txt, f"s{i}"), 44, "white", "1530-text_h/2", f":enable='between(t,{bas:.2f},{son:.2f})'")
+v = v.replace("[0:v]split=2", f"[0:v]tpad=stop_mode=clone:stop_duration={EK:.2f},split=2", 1)
 v += "[vo]"
 # ses
 ins = ["-i", src]; a_parts = []; idx = 1
 if bg != "-":
-    ins += ["-i", bg]; a_parts.append(f"[{idx}:a]volume=0.9[bga]"); mix = ["[bga]"]; idx += 1
+    ins += ["-i", bg]; a_parts.append(f"[{idx}:a]aresample=48000,apad=pad_dur={EK+1:.2f},volume=0.9[bga]"); mix = ["[bga]"]; idx += 1
 else:
     mix = []
-for i, p in enumerate(ps):
-    mp = os.path.join(ttsd, f"S{i+1:02d}.mp3")
+for i, (bas, son, tempo, mp) in enumerate(zam):
     if not os.path.exists(mp): continue
-    sl = (ps[i+1]["bas"] if i+1 < len(ps) else d["sure"]) - p["bas"] + 0.15
-    du = dur(mp); tempo = min(1.25, max(1.0, du / max(sl, 0.5)))
-    ins += ["-i", mp]
-    a_parts.append(f"[{idx}:a]aresample=48000,atempo={tempo:.3f},adelay={int(p['bas']*1000)}|{int(p['bas']*1000)},volume=1.6[n{i}]"); mix.append(f"[n{i}]"); idx += 1
+    ins += ["-i", mp]; ms = int(bas*1000)
+    a_parts.append(f"[{idx}:a]aresample=48000,atempo={tempo:.3f},adelay={ms}|{ms},volume=1.6[n{i}]"); mix.append(f"[n{i}]"); idx += 1
 if mix:
     a = ";".join(a_parts) + ";" + "".join(mix) + f"amix=inputs={len(mix)}:normalize=0:duration=first,alimiter=limit=0.95[ao]"
     amap = ["-map", "[ao]"]
 else:
     a = None; amap = ["-map", "0:a?"]
 fc = v + (";" + a if a else "")
-cmd = ["ffmpeg","-v","error","-y",*ins,"-filter_complex",fc,"-map","[vo]",*amap,"-t",str(d["sure"]),
-       "-c:v","libx264","-preset","medium","-crf","20","-pix_fmt","yuv420p","-c:a","aac","-b:a","192k","-ar","48000","-movflags","+faststart",out]
+cmd = ["ffmpeg","-v","error","-y",*ins,"-filter_complex",fc,"-map","[vo]",*amap,"-t",f"{SURE:.2f}",
+       "-c:v","libx264","-preset","veryfast","-crf","20","-pix_fmt","yuv420p","-c:a","aac","-b:a","192k","-ar","48000","-movflags","+faststart",out]
 subprocess.run(cmd, check=True)
 print("NOT:", os.path.basename(out), "hazır")

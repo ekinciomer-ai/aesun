@@ -1,6 +1,6 @@
 {
- "son_mit_no": 81,
- "son_render_no": 82,
+ "son_mit_no": 84,
+ "son_render_no": 85,
  "not": "Yeni bölüm: mit_no=son_mit_no+1 (ekrandaki MİT #), render_no=son_render_no+1 (renderMit<N>, tl/mit<N>_tl.json), TTS kodu KK_MIT_<mit_no 2 hane> | 24.11.2026: MİT #15-17 için render_no 16-18 kullanıldı (iptal edilen eski #15/#16'nın render 16/17 numaraları sahnede hiç kullanılmamıştı); TTS kodları KK_MIT_15/16/17 (tamam/ içindeki eski KK_MIT_15.json üzerine yazıldı).",
  "bolumler": [
   {
@@ -757,11 +757,41 @@
    "sahne": "S[6].upd7 (17.12 yeni: gündüz karayolu; iki şeritte gevşek yeni asfalt, kenarda silindir + malzeme yığını, HİÇ levha yok; otomobil gevşek asfalta kapılıp savrulur, sağdan yoldan çıkar; siyah ekran; TEMSİLİ)",
    "ses": "KK_MIT_81__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; tek işte 7/7)",
    "teslim": "2026-12-17 (islem_havuz_kk_gunluk_20261217)"
+  },
+  {
+   "kaynak": "Yargıtay 12. Ceza Dairesi, E. 2020/11047, K. 2024/3668 (T. 04.07.2024) — onama (yeşilde sağa dönen kamyon aynı yöndeki bisikletliye çarptı, bisikletli öldü; şoför tali kusurlu, 12.100 TL adli para cezası) — https://lexara.com.tr/karar/1342818",
+   "kod": "KK_MIT_82_SAGA_DONUS_BISIKLET",
+   "mit": "Yeşil ışıkta sağa dönen kamyon şoförü bisikletliye çarparsa suçsuzdur",
+   "mit_no": 82,
+   "render_no": 83,
+   "sahne": "S[34].upd (18.12 yeni buildS35: gündüz ışıklı kavşak 2+2; kutu kasalı kamyon (makeBoxTruck) yeşilde sağa döner, ön aks yolu + arka aks izleme; sağındaki bisikletliye çarpar; siyah ekran; TEMSİLİ)",
+   "ses": "KK_MIT_82__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; tek işte 7/7)",
+   "teslim": "2026-12-18 (islem_havuz_kk_gunluk_20261218)"
+  },
+  {
+   "kaynak": "Yargıtay 11. Hukuk Dairesi, E. 2020/2329, K. 2021/3973 (T. 22.04.2021) — onama (minibüsün sol arka lastiği patladı, yolcu yaralandı; sürücü kusursuz; mücbir sebep değil, işleten KTK 86 kusursuz sorumlu; 4.925 TL + 6.000 TL manevi) — https://lexara.com.tr/karar/1468237",
+   "kod": "KK_MIT_83_LASTIK_PATLAMASI",
+   "mit": "Lastik patladıysa kaza mücbir sebeptir, kimse ödemez",
+   "mit_no": 83,
+   "render_no": 84,
+   "sahne": "S[35].upd (18.12 yeni buildS36: gündüz iki yönlü karayolu; ölçekli makeBus minibüs, sol arka lastik patlar, yalpalar, sağdan yoldan çıkar; siyah ekran; TEMSİLİ)",
+   "ses": "KK_MIT_83__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; tek işte 7/7)",
+   "teslim": "2026-12-18 (islem_havuz_kk_gunluk_20261218)"
+  },
+  {
+   "kaynak": "Danıştay 15. Daire, E. 2014/3663, K. 2017/1375 (T. 23.03.2017) — onama (yola devrilen trafik levhası aracın sol önünden içeri girdi; sürücü kusursuz, idare %100; 1.895 TL maddi + 5.000 TL manevi) — https://lexara.com.tr/karar/18748337",
+   "kod": "KK_MIT_84_DEVRILEN_LEVHA",
+   "mit": "Yola devrilen trafik levhası aracına çarparsa kimse ödemez",
+   "mit_no": 84,
+   "render_no": 85,
+   "sahne": "S[36].upd (18.12 yeni buildS37: gündüz karayolu; çakılı olduğu yerden yola devrilmiş üçgen uyarı levhası şeride uzanır; otomobil üzerinden geçer; siyah ekran; TEMSİLİ)",
+   "ses": "KK_MIT_84__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; tek işte 7/7)",
+   "teslim": "2026-12-18 (islem_havuz_kk_gunluk_20261218)"
   }
  ],
  "ertelenen": [],
  "ertelenen_not": "10.12.2026: #55-#57 tamamlandı ve teslim edildi.",
- "son_gun": "2026-12-17: 3 yeni bölüm (#79-#81) teslim edildi.",
+ "son_gun": "2026-12-18: 3 yeni bölüm (#82-#84) teslim edildi.",
  "iptal": [
   {
    "kod": "KK_MIT_15_KACMAK",

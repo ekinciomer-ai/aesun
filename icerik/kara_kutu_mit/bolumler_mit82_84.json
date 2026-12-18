@@ -1,0 +1,195 @@
+[
+ {
+  "N": 83,
+  "kod": "KK_MIT_82",
+  "havuz": "KK_MIT_82_SAGA_DONUS_BISIKLET",
+  "hookNo": "MİT #82",
+  "src": "Yargıtay",
+  "sahne": "S[34].upd (18.12 yeni: gündüz şehir içi ışıklı kavşak; kamyon yeşilde sağa döner, sağında aynı yönde giden bisikletliye çarpar; siyah ekran; TEMSİLİ)",
+  "pollQ": "KAMYON ŞOFÖRÜ CEZA ALDI MI?",
+  "opts": [
+   [
+    "A",
+    "Tali kusurlu, yine de mahkûm"
+   ],
+   [
+    "B",
+    "Yeşilde döndü, beraat"
+   ],
+   [
+    "C",
+    "Kusur tamamen bisikletlide"
+   ]
+  ],
+  "dogru": "Doğru şık: A",
+  "sonuc": "SONUÇ: 12.100 TL ADLİ PARA CEZASI",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Bisikletli aynı yöne gidiyordu"
+   ],
+   [
+    "İkinci ipucu",
+    "Kamyon sağa dönerken çarptı"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Şoför: tali kusurlu"
+   ]
+  ],
+  "reasons": [
+   [
+    "dikkat yükümlülüğünden",
+    "Yeşil ışık dikkati kaldırmaz"
+   ],
+   [
+    "Tali kusur da olsa",
+    "Tali kusur da sorumluluktur"
+   ]
+  ],
+  "hukumKey": "adli para cezası",
+  "ders1": "Yeşil ışık, sağa dönerken <b style=\"color:#ffb15c\">bakmama hakkı vermez.</b>",
+  "ders2": "⚠️ Dönmeden önce aynaya ve sağına bak,<br><b style=\"color:#34c759\">bisikletliye yol ver.</b>",
+  "black": "BİSİKLETLİ<br><span style=\"color:#ff453a\">HAYATINI KAYBETTİ</span>",
+  "sc": 34,
+  "upd": "upd",
+  "tiL": 6.0,
+  "impKey": "bisikletliye çarpıyor",
+  "camKaza": "{P=new THREE.Vector3(-17,15,-34);L=new THREE.Vector3(-4,0,-12);f=46;}",
+  "camRest": "{P=new THREE.Vector3(-17,15,-34);L=new THREE.Vector3(-4,0,-12);f=46;}",
+  "camKarar": "P=new THREE.Vector3(-12,13,-20);L=new THREE.Vector3(-5,0,-3);f=46;",
+  "chips": "",
+  "tagsK": "tg+=tag3(st.T,4.2,'KAMYON · SAĞA DÖNÜŞ','#ff7a00','#111');if(st.dt<-.1)tg+=tag3(st.B,1.9,'BİSİKLETLİ','#ffd60a','#111')",
+  "tagsS": "tg+=tag3(st.T,4.2,'KUSUR?','#ff453a')",
+  "hookMain": "“YEŞİLDE<br>SAĞA DÖNEN<br><span style=\"color:#ffb15c;font-size:1.25em\">KAMYONCU</span><br>SUÇSUZDUR”"
+ },
+ {
+  "N": 84,
+  "kod": "KK_MIT_83",
+  "havuz": "KK_MIT_83_LASTIK_PATLAMASI",
+  "hookNo": "MİT #83",
+  "src": "Yargıtay",
+  "sahne": "S[35].upd (18.12 yeni: gündüz iki yönlü karayolu; yolcu minibüsünün sol arka lastiği patlar, minibüs savrulup sağdan yoldan çıkar; tek taraflı kaza; siyah ekran; TEMSİLİ)",
+  "pollQ": "YARALI YOLCU TAZMİNAT ALDI MI?",
+  "opts": [
+   [
+    "A",
+    "Mücbir sebep, kimse ödemez"
+   ],
+   [
+    "B",
+    "Sadece lastik üreticisi öder"
+   ],
+   [
+    "C",
+    "İşleten ve sigorta öder"
+   ]
+  ],
+  "dogru": "Doğru şık: C",
+  "sonuc": "SONUÇ: 4.925 TL + 6.000 TL MANEVİ",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Sürücüye kusur verilmedi"
+   ],
+   [
+    "İkinci ipucu",
+    "Tek sebep: lastik patlaması"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Bakım işletenin işi"
+   ]
+  ],
+  "reasons": [
+   [
+    "mücbir sebep değildi",
+    "Lastik patlaması mücbir sebep değil"
+   ],
+   [
+    "kusuru olmasa da",
+    "İşleten kusursuz da sorumlu"
+   ]
+  ],
+  "hukumKey": "Yolcuya",
+  "ders1": "Lastik patlaması <b style=\"color:#ffb15c\">işleteni sorumluluktan kurtarmaz.</b>",
+  "ders2": "⚠️ Lastiklerin durumunu ve havasını<br><b style=\"color:#34c759\">düzenli kontrol et.</b>",
+  "black": "MİNİBÜS<br><span style=\"color:#ff453a\">YOLDAN ÇIKTI</span>",
+  "sc": 35,
+  "upd": "upd",
+  "tiL": 6.0,
+  "impKey": "tek taraflı",
+  "camKaza": "{const c=st.car.position,cz=Math.min(c.z,sc.M.zc),cx=Math.max(c.x,-5);P=new THREE.Vector3(cx+6.5,9,cz-20);L=new THREE.Vector3(cx-.5,0,cz+6);f=46;}",
+  "camRest": "{const c=st.car.position,cz=Math.min(c.z,sc.M.zc),cx=Math.max(c.x,-5);P=new THREE.Vector3(cx+6.5,9,cz-20);L=new THREE.Vector3(cx-.5,0,cz+6);f=46;}",
+  "camKarar": "P=new THREE.Vector3(4,10,sc.M.zc-12);L=new THREE.Vector3(-4,0,sc.M.zc+8);f=46;",
+  "chips": "",
+  "tagsK": "tg+=tag3(st.car,2.5,'YOLCU MİNİBÜSÜ','#ffd60a','#111');if(st.dt>-2.7)tg+=tag3(st.LW,1.3,'LASTİK PATLADI','#ff453a')",
+  "tagsS": "tg+=tag3(st.car,2.5,'KİM ÖDER?','#ff453a')",
+  "hookMain": "“LASTİK<br>PATLADIYSA<br><span style=\"color:#ffb15c;font-size:1.25em\">KİMSE</span><br>ÖDEMEZ”"
+ },
+ {
+  "N": 85,
+  "kod": "KK_MIT_84",
+  "havuz": "KK_MIT_84_DEVRILEN_LEVHA",
+  "hookNo": "MİT #84",
+  "src": "Danıştay",
+  "stamp": "'DANIŞTAY<br>ONADI'",
+  "sahne": "S[36].upd (18.12 yeni: gündüz iki yönlü karayolu; trafik levhası çakılı olduğu yerden yola devrilmiş; otomobil üzerinden geçer, levha sol önden araca girer; siyah ekran; TEMSİLİ)",
+  "pollQ": "İDARE TAZMİNAT ÖDEDİ Mİ?",
+  "opts": [
+   [
+    "A",
+    "Kaza, kimse ödemez"
+   ],
+   [
+    "B",
+    "İdare %100 kusurlu, öder"
+   ],
+   [
+    "C",
+    "Sürücü dikkat etmeliydi, ret"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: İDARE %100 · 1.895 + 5.000 TL",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Levha yerinden yola devrildi"
+   ],
+   [
+    "İkinci ipucu",
+    "Tutanak: sürücü kusursuz"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Levha idarenin sorumluluğunda"
+   ]
+  ],
+  "reasons": [
+   [
+    "güvenliğini sağlamadı",
+    "Levhanın güvenliği sağlanmadı"
+   ],
+   [
+    "yüzde yüz kusurluydu",
+    "İdare: %100 kusur"
+   ]
+  ],
+  "hukumKey": "Sürücüye",
+  "ders1": "Yola devrilen levhanın zararını <b style=\"color:#ffb15c\">idare öder.</b>",
+  "ders2": "⚠️ Fotoğraf çek,<br><b style=\"color:#34c759\">tutanağa levhayı yazdır.</b>",
+  "black": "LEVHA<br><span style=\"color:#ff453a\">ARACA GİRDİ</span>",
+  "sc": 36,
+  "upd": "upd",
+  "tiL": 6.0,
+  "impKey": "sol önünden",
+  "camKaza": "{const cz=Math.min(st.car.position.z,-3);P=new THREE.Vector3(4,7,cz-12);L=new THREE.Vector3(-2,0,cz+10);f=46;}",
+  "camRest": "{const cz=Math.min(st.car.position.z,-3);P=new THREE.Vector3(4,7,cz-12);L=new THREE.Vector3(-2,0,cz+10);f=46;}",
+  "camKarar": "P=new THREE.Vector3(4,8,-12);L=new THREE.Vector3(-2,0,8);f=46;",
+  "chips": "",
+  "tagsK": "if(st.dt<-.3)tg+=tag3(st.FS,1.0,'YOLA DEVRİLEN LEVHA','#ff7a00','#111');tg+=tag3(st.car,1.9,'SÜRÜCÜ','#ffd60a','#111')",
+  "tagsS": "tg+=tag3(st.FS,1.0,'KİMİN SORUMLULUĞU?','#ff453a')",
+  "hookMain": "“YOLA DEVRİLEN<br>LEVHA ÇARPARSA<br><span style=\"color:#ffb15c;font-size:1.25em\">KİMSE</span><br>ÖDEMEZ”"
+ }
+]

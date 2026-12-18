@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-18T22:55+03:00",
+ "olusturma": "2026-12-18T23:28+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -91,7 +91,6 @@
     "8-Bit Bilim: Vücudumuzda Ne Oluyor?": 2
    },
    "durdurulan": [
-    "Çalınan Dikkat",
     "Biliyor muydun?"
    ]
   },
@@ -99,10 +98,9 @@
    "gunluk_short_kotasi": 2,
    "seri_dagilimi": {
     "Space Journeys": 1,
-    "Real Footage": 1
+    "Did you know?": 1
    },
    "durdurulan": [
-    "Did you know?",
     "Energy Sources"
    ]
   },
@@ -112,7 +110,6 @@
     "İlginç Anlar": 1,
     "Komik Anlar": 1,
     "İnsanlık Dersleri": 1,
-    "Simülasyon ve Teknoloji": 1,
     "Yaban Hayatı": 1
    },
    "durdurulan": [
@@ -134,8 +131,7 @@
    },
    "durdurulan": [
     "Sheet Bounce 3D",
-    "Tablo Serisi",
-    "Gündem + Tarih"
+    "Tablo Serisi"
    ]
   }
  },
@@ -575,8 +571,8 @@
   {
    "kanal": "Kozmos Lab",
    "seri": "Did you know?",
-   "karar": "DURDUR",
-   "neden": "son 3 videonun hiçbiri tutmadı, tutma oranı %8",
+   "karar": "SÜRDÜR",
+   "neden": "kanalın ana izlenme/saat lokomotifi (son 3 video eşik altında, en yüksek izlenmeli konular öncelikli)",
    "olculen": 12,
    "erken": 0,
    "medyan_48sa": 24,
@@ -911,8 +907,8 @@
   {
    "kanal": "Kozmos Lab TR",
    "seri": "Çalınan Dikkat",
-   "karar": "DURDUR",
-   "neden": "son 3 videonun hiçbiri tutmadı, tutma oranı %19",
+   "karar": "SÜRDÜR",
+   "neden": "kanalın ana izlenme/saat lokomotifi (son 3 video eşik altında, en yüksek izlenmeli konular öncelikli)",
    "olculen": 16,
    "erken": 4,
    "medyan_48sa": 81,
@@ -943,8 +939,8 @@
   {
    "kanal": "LVL MAX",
    "seri": "Gündem + Tarih",
-   "karar": "DURDUR",
-   "neden": "son 3 videonun hiçbiri tutmadı, tutma oranı %9",
+   "karar": "SÜRDÜR",
+   "neden": "kanalın ana izlenme/saat lokomotifi (son 3 video eşik altında, en yüksek izlenmeli konular öncelikli)",
    "olculen": 22,
    "erken": 0,
    "medyan_48sa": 4,
@@ -1103,7 +1099,7 @@
    "neden": "videoların %100'i tuttu (eşik 261 izlenme / 48 sa)",
    "olculen": 4,
    "erken": 0,
-   "medyan_48sa": 1080,
+   "medyan_48sa": 1081,
    "tutma_orani": 100,
    "izlenme_yuzde": 52,
    "en_iyi": {
@@ -1303,8 +1299,8 @@
   {
    "kanal": "Yolu Seç !",
    "seri": "Yaban Hayatı",
-   "karar": "DURDUR",
-   "neden": "son 3 videonun hiçbiri tutmadı, tutma oranı %12",
+   "karar": "SÜRDÜR",
+   "neden": "kanalın ana izlenme/saat lokomotifi (son 3 video eşik altında, en yüksek izlenmeli konular öncelikli)",
    "olculen": 16,
    "erken": 2,
    "medyan_48sa": 4803,
@@ -1414,13 +1410,13 @@
   }
  ],
  "esikler": {
-  "Kozmos Lab TR": 244,
-  "Ancient Studio": 219,
-  "Nasıl Yapıldı": 261,
   "Estudio Antiguo": 211,
-  "Kozmos Lab": 103,
-  "Ömür Dediğin": 285,
+  "Kozmos Lab TR": 244,
+  "Nasıl Yapıldı": 261,
   "Yolu Seç !": 75573,
+  "Ancient Studio": 219,
+  "Ömür Dediğin": 285,
+  "Kozmos Lab": 103,
   "LVL MAX": 3315,
   "Antik Stüdyo": 637
  },
@@ -1558,7 +1554,7 @@
    },
    "03:00": {
     "n": 4,
-    "medyan": 132
+    "medyan": 134
    },
    "09:00": {
     "n": 4,
@@ -1634,7 +1630,7 @@
    },
    "19:00": {
     "n": 10,
-    "medyan": 612
+    "medyan": 616
    },
    "22:00": {
     "n": 1,
@@ -1648,7 +1644,7 @@
    },
    "02:00": {
     "n": 1,
-    "medyan": 705
+    "medyan": 706
    },
    "12:00": {
     "n": 3,
@@ -2368,20 +2364,6 @@
    "vid": "",
    "baslik": "Yüzlerine GLADYATÖR TERİ süren zengin kadınlar?! ⚔️🏺 (Antik Roma Kremi)",
    "neden": "2026-11-05 20:00 planlıydı, hâlâ yayında görünmüyor"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "Kozmos Lab TR",
-   "vid": "G6yyALwI1sQ",
-   "baslik": "Telefonunu kilitleyip 3 ay kaçtı: Beyni kaçıncı haftada geri döndü? 🔒🌊 #shorts",
-   "neden": "'Çalınan Dikkat' serisi durduruldu; bu slotu 8-Bit Bilim: Vücudumuzda Ne Oluyor? kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "Kozmos Lab TR",
-   "vid": null,
-   "baslik": "Beslenme değişince çocukların %64'ünde dikkat nasıl geri döndü? 🥗🧠 #shorts",
-   "neden": "'Çalınan Dikkat' serisi durduruldu; bu slotu 8-Bit Bilim: Vücudumuzda Ne Oluyor? kullanır"
   }
  ],
  "bulgular": [
@@ -2404,7 +2386,6 @@
   "Antik Stüdyo · Tablo Serisi: ARTIR — videoların %61'i tuttu (eşik 637 izlenme / 48 sa).",
   "Antik Stüdyo · Tarihin Patileri: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Estudio Antiguo · Tablo Serisi: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %12.",
-  "Kozmos Lab · Did you know?: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %8.",
   "Kozmos Lab · Energy Sources: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Kozmos Lab TR · 8-Bit Bilim: Hayatımızdaki Sistemler: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
   "Kozmos Lab TR · 8-Bit Bilim: Vücudumuzda Ne Oluyor?: ARTIR — videoların %100'i tuttu (eşik 244 izlenme / 48 sa).",
@@ -2415,8 +2396,6 @@
   "Kozmos Lab TR · Gezegen Kartları: ARTIR — videoların %60'i tuttu (eşik 244 izlenme / 48 sa).",
   "Kozmos Lab TR · Merak Lab: ARTIR — videoların %50'i tuttu (eşik 244 izlenme / 48 sa).",
   "Kozmos Lab TR · Uzay Akışı: ARTIR — videoların %100'i tuttu (eşik 244 izlenme / 48 sa).",
-  "Kozmos Lab TR · Çalınan Dikkat: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %19.",
-  "LVL MAX · Gündem + Tarih: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %9.",
   "LVL MAX · Sheet Bounce 3D: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "LVL MAX · Tablo Serisi: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Nasıl Yapıldı · Bilgi Şıklı Soru: ARTIR — videoların %100'i tuttu (eşik 261 izlenme / 48 sa).",
@@ -2432,7 +2411,6 @@
   "Yolu Seç ! · Mühürlü Dosya #01 · Bölüm 2 Destek: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Yolu Seç ! · Mühürlü Dosya #01 · Bölüm 3 Destek: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Yolu Seç ! · Mühürlü Dosya · Bilgi Kartları: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
-  "Yolu Seç ! · Yaban Hayatı: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %12.",
   "Yolu Seç ! · Yolu Seç · Hayatta Kalma İkilemi: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Yolu Seç ! · Yolu Seç · Isınma Turu: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Ömür Dediğin · Eskiden Nasıl Yapılırdı?: ARTIR — videoların %69'i tuttu (eşik 285 izlenme / 48 sa).",

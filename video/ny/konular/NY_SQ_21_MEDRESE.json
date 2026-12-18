@@ -1,0 +1,119 @@
+{
+ "kanal": "NY",
+ "seri": "Bilgi Şıklı Soru",
+ "dil": "tr",
+ "kod": "NY_SQ_21_MEDRESE",
+ "baslik_bant": "BU MEDRESE HANGİ İLDE?",
+ "tip": "quiz",
+ "abartma": 11,
+ "tema": "illustre",
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "YILDIRIM",
+   "ust": "BU MİNAREYİ",
+   "alt": "YIKTI · CEVAP SONDA",
+   "alt_kelime": "yıktı"
+  },
+  {
+   "id": "s02",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "GÖK MEDRESE HANGİ İLDE?",
+   "siklar": [
+    "Yozgat",
+    "Malatya",
+    "Sivas",
+    "Kırşehir"
+   ],
+   "dogru": 2,
+   "bekle": 3,
+   "il": "Sivas"
+  },
+  {
+   "id": "s03",
+   "sahne": "q_cevap",
+   "il": "Sivas"
+  },
+  {
+   "id": "s04",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "YAKUTİYE MEDRESESİ HANGİ İLDE?",
+   "siklar": [
+    "Kars",
+    "Erzurum",
+    "Erzincan",
+    "Ağrı"
+   ],
+   "dogru": 1,
+   "bekle": 3,
+   "il": "Erzurum"
+  },
+  {
+   "id": "s05",
+   "sahne": "q_cevap",
+   "il": "Erzurum"
+  },
+  {
+   "id": "s06",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "İNCE MİNARELİ MEDRESE HANGİ İLDE?",
+   "siklar": [
+    "Kayseri",
+    "Aksaray",
+    "Konya",
+    "Karaman"
+   ],
+   "dogru": 2,
+   "bekle": 3,
+   "il": "Konya"
+  },
+  {
+   "id": "s07",
+   "sahne": "q_cevap",
+   "il": "Konya"
+  },
+  {
+   "id": "s08",
+   "sahne": "kapanis",
+   "cta": "KAÇ DOĞRU YAPTIN?",
+   "cta_alt": "PUANINI YORUMA YAZ ↓"
+  }
+ ],
+ "kaynaklar": [
+  "TDV İslâm Ansiklopedisi – Gökmedrese (Sivas): 1271'de Sâhib Ata Fahreddin Ali yaptırdı; adını firuze/mavi çinilerinden alır https://islamansiklopedisi.org.tr/gokmedrese--sivas",
+  "Wikipedia – Gök Medrese, Sivas (1271, 'Mavi Medrese') https://en.wikipedia.org/wiki/G%C3%B6k_Medrese,_Sivas",
+  "NTV/AA (30.01.2019) – 'Mavi Medrese' açılışa hazır (Sivas Gök Medrese, 1271) https://www.ntv.com.tr/sanat/mavi-medrese-acilisa-hazir,bQa3CE7s3UOlianhqg9alQ",
+  "TDV İslâm Ansiklopedisi – Yâkutiye Medresesi ve Kümbeti (Erzurum): kitabe 710/1310-11, İlhanlı emiri Cemaleddin Hoca Yâkut; firuze ve mor çinili geometrik bezemeli minare https://islamansiklopedisi.org.tr/yakutiye-medresesi-ve-kumbeti",
+  "Wikipedia – Yakutiye Madrasa (1310, Erzurum; geometrik bezemeli minare) https://en.wikipedia.org/wiki/Yakutiye_Madrasa",
+  "TDV İslâm Ansiklopedisi – İnce Minareli Medrese (Konya): Sâhib Ata; minare 1901'de yıldırım düşmesiyle yıkıldı https://islamansiklopedisi.org.tr/ince-minareli-medrese",
+  "Wikipedia – Ince Minaret Madrasa: minare 1901'de yıldırımla kısmen yıkıldı; bugün Taş ve Ahşap Eserler Müzesi https://en.wikipedia.org/wiki/Ince_Minaret_Madrasa",
+  "TDV İslâm Ansiklopedisi – Konya İnce Minareli Medrese Taş ve Ahşap Eserler Müzesi https://islamansiklopedisi.org.tr/konya-ince-minareli-medrese-tas-ve-ahsap-eserler-muzesi",
+  "Not: İnce Minareli Medrese'nin yapım yılı (1264/1265–1279), Gök Medrese'nin bugünkü kullanımı ve onarım tarihleri kaynaklarda farklı; kullanılmadı. Tokat ve Amasya'da da Gök Medrese bulunduğu için bu iller şıklara konmadı.",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Bu minareyi yıldırım yıktı! Hangi ilde olduğunu bilir misin?",
+  "aciklama": "3 Selçuklu-İlhanlı medresesi, 3 soru: Gök Medrese, Yakutiye ve minaresini yıldırımın yıktığı İnce Minareli. Hangisi hangi ilde? Cevaplar videoda.\n\n💬 Kaç doğru yaptın? Puanını yorumlara yaz.",
+  "etiketler": [
+   "medrese",
+   "gök medrese",
+   "yakutiye medresesi",
+   "ince minareli medrese",
+   "selçuklu",
+   "tarihi yapılar",
+   "türkiye",
+   "quiz",
+   "bilgi yarışması",
+   "shorts"
+  ],
+  "tiktok_metin": "Bu minareyi yıldırım yıktı ⚡ Hangi ilde? #türkiye #quiz #tarih",
+  "amac": "Bilgi şıklı soru serisi (tarihi medreseler); merak kancası + puan yorumu",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

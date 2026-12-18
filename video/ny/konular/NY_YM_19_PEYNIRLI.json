@@ -1,0 +1,117 @@
+{
+ "kanal": "NY",
+ "seri": "İllere Göre Yemekler",
+ "dil": "tr",
+ "kod": "NY_YM_19_PEYNIRLI",
+ "baslik_bant": "HANGİ İLİN MEŞHURU?",
+ "tip": "quiz",
+ "abartma": 11,
+ "tema": "illustre",
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "PEYNİR",
+   "ust": "BU TATLININ İÇİNDE",
+   "alt": "HANGİ İLİN? CEVAP SONDA",
+   "alt_kelime": "peynirden"
+  },
+  {
+   "id": "s02",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU YEMEK HANGİ İLİN?",
+   "siklar": [
+    "Mardin",
+    "Diyarbakır",
+    "Batman",
+    "Siirt"
+   ],
+   "dogru": 1,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/kaburga_dolmasi.jpg"
+  },
+  {
+   "id": "s03",
+   "sahne": "q_cevap",
+   "il": "Diyarbakır"
+  },
+  {
+   "id": "s04",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU TATLI HANGİ İLİN?",
+   "siklar": [
+    "Çanakkale",
+    "Manisa",
+    "Balıkesir",
+    "Bursa"
+   ],
+   "dogru": 2,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/hosmerim_b.jpg"
+  },
+  {
+   "id": "s05",
+   "sahne": "q_cevap",
+   "il": "Balıkesir"
+  },
+  {
+   "id": "s06",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU ŞEKERLEME HANGİ İLİN?",
+   "siklar": [
+    "Bilecik",
+    "Sakarya",
+    "Kocaeli",
+    "Bursa"
+   ],
+   "dogru": 3,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/kestane_sekeri.jpg"
+  },
+  {
+   "id": "s07",
+   "sahne": "q_cevap",
+   "il": "Bursa"
+  },
+  {
+   "id": "s08",
+   "sahne": "kapanis",
+   "cta": "KAÇ DOĞRU YAPTIN?",
+   "cta_alt": "PUANINI YORUMA YAZ ↓"
+  }
+ ],
+ "kaynaklar": [
+  "KÜRE Ansiklopedi – Diyarbakır Kaburga Dolması: mahreç işareti, tescil no 974 (20.12.2021), Diyarbakır TSO; kuzu kaburgası, iç harcı pirinç https://kureansiklopedi.com/tr/detay/diyarbakir-kaburga-dolmasi-62cc8",
+  "Diyarbakır Yenigün (26.03.2024) – Diyarbakır'da tescilli kaburga dolması: kuzu kaburgasına haşlanmış (Karacadağ) pirinç doldurulur https://diyarbakiryenigun.com/amp/diyarbakir/guneydogunun-tescilli-lezzetleri-iftar-sofralari-icin-hazirlaniyor-177491h",
+  "TÜRKPATENT sicil – Balıkesir Höşmerim Tatlısı: mahreç işareti, tescil no 187, kaynaklandığı alan Balıkesir, tuzsuz peynir esaslı tatlı https://ci.turkpatent.gov.tr/Files/GeographicalSigns/f6d2fe30-36a3-425a-b5ff-a2b45aefe23f.pdf",
+  "KÜRE Ansiklopedi – Balıkesir Höşmerim Tatlısı: tuzsuz taze peynir, irmik, şeker https://kureansiklopedi.com/tr/detay/balikesir-hosmerim-tatlisi-8e167",
+  "Bloomberg HT (17.11.2025) – Bursa Kestane Şekeri ve İpsala Pirinci AB'den coğrafi işaret tescili aldı https://www.bloomberght.com/bursa-kestane-sekeri-ve-ipsala-pirinci-ab-den-cografi-isaret-tescili-aldi-3761636",
+  "Ekonomi Gazetesi (20.11.2025) – Bursa kestane şekeri AB'den coğrafi işaret tescili aldı; Bursa'nın AB tescilli 4. ürünü https://www.ekonomigazetesi.com/sehirler/bursa-kestane-sekeri-abden-cografi-isaret-tescili-aldi-65075",
+  "BTSO – Bursa Kestane Şekeri AB'den coğrafi işaret tescili aldı https://www.btso.org.tr/guncel/haberler-ve-duyurular/haber-duyuru-detay/60336",
+  "Not: Kaburga dolması iç harcında badem olup olmadığı ve tescil tarihi kaynaklarda farklı/tek kaynaklı; videoda yalnız 'pirinçle dolduruluyor' denildi. Höşmerim fotoğrafındaki ambalaj yazısı cevabı vermesin diye bulanıklaştırıldı.",
+  "Fotoğraflar: Wikimedia Commons (serbest lisans, yazarlar lisans.json'da) · Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Bu tatlı peynirden yapılıyor! Hangi ilin biliyor musun?",
+  "aciklama": "3 yöre lezzeti, 3 soru: pirinç dolgulu bir kaburga, peynirden yapılan bir tatlı ve Avrupa'dan tescil alan bir şekerleme. Hangisi hangi ilin? Cevaplar videoda.\n\n💬 Kaç doğru yaptın? Puanını yorumlara yaz.",
+  "etiketler": [
+   "bu yemek hangi ilin",
+   "kaburga dolması",
+   "höşmerim",
+   "kestane şekeri",
+   "coğrafi işaret",
+   "yöresel lezzetler",
+   "türk mutfağı",
+   "quiz",
+   "shorts"
+  ],
+  "tiktok_metin": "Bu tatlı peynirden yapılıyor 🧀 Hangi ilin biliyor musun? #yemek #türkiye #quiz",
+  "amac": "İllere göre yemekler serisi; tahmin + yorum etkileşimi",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

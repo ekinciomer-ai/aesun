@@ -47,6 +47,7 @@ sonuc, toklar, mevcut = [], {}, {}
 # publishAt aynı saatle ilk boş güne kaydırılır. Sayaç: /opt/aesun/youtube/hesap_sayac.json (anahtar "YYYY-MM-DD|KANAL")
 from datetime import datetime as _dt, timezone as _tz, timedelta as _td
 HESAP_GUNLUK = 6  # Ömer 10.12.2026: kanal başına günde 6 (önce 4)
+KANAL_GUNLUK = {"YR": 3}  # Ömer 18.12.2026: Yolu Seç günde 3 yayın (13:00/17:00/20:00 düzeni)
 # Tek seferlik istisna (Ömer, 15 Kas 2026 02:04): "15.11'e özel 6 video olsun" — yalnız listedeki maç günü videoları ek hakkı kullanır.
 HESAP_ISTISNA = {"2026-12-09": {"limit": 10, "kodlar": {"YS_D01_BOLUM_4A", "YS_D01_BOLUM_4B", "YS_D01_BOLUM_4C", "YS_D01_FINAL_5A", "YS_D01_FINAL_5B", "YS_D01_FINAL_5C"}}, "2026-11-15": {"limit": 6, "kodlar": {"SPT_FRA_TUR_KALMA_TR", "SPT_FRA_TUR_KALMA_FR"}}, "2026-11-27": {"limit": 8, "kodlar": {"YS_VIRAL_01", "YS_VIRAL_02", "YS_VIRAL_03", "YS_VIRAL_04"}}, "2026-11-28": {"limit": 11, "kodlar": {"YS_B2_DESTEK_01", "YS_B2_DESTEK_02", "YS_B2_DESTEK_03", "YS_B3_DESTEK_01", "YS_B3_DESTEK_02", "YS_B3_DESTEK_03"}}}
 _IST = _tz(_td(hours=3))
@@ -192,7 +193,7 @@ for jf in sorted(glob.glob(os.path.join(KQ, "*.json"))):
                 print(f"NOT: {kod} kalite uyarısı: {'; '.join(kq['uyari'])}")
         _bugun = _dt.now(_IST).strftime("%Y-%m-%d")
         _ist = HESAP_ISTISNA.get(_bugun, {})
-        _lim = _ist["limit"] if kod in _ist.get("kodlar", ()) else HESAP_GUNLUK
+        _lim = _ist["limit"] if kod in _ist.get("kodlar", ()) else KANAL_GUNLUK.get(dil, HESAP_GUNLUK)
         if not it.get("yerine") and _sayac.get(f"{_bugun}|{dil}", 0) >= _lim:
             print(f"NOT: {kod} KANAL SINIRI ({dil}): bugün bu kanala {_lim} yükleme yapıldı; sırada kaldı, sonraki günde yüklenecek")
             sonuc.append({"kod": kod, "durum": "hesap sınırı: sırada", **{k: it.get(k) for k in ("kanal", "baslik", "publishAt", "seri", "ureten", "tur")}}); continue
@@ -204,7 +205,7 @@ for jf in sorted(glob.glob(os.path.join(KQ, "*.json"))):
         # Tarihe bağlı içerik ("bu gece", maç günü, gök olayı) kuyruk json'unda "tarih_sabit": true taşır; günü kaydırılmaz.
         for _k in (range(0, 1) if (it.get("tarih_sabit") or it.get("yerine")) else range(0, 120)):
             _g = (_t + _td(days=_k)).strftime("%Y-%m-%d")
-            if it.get("tarih_sabit") or it.get("yerine") or _pl.get((_g, dil), 0) < HESAP_GUNLUK:
+            if it.get("tarih_sabit") or it.get("yerine") or _pl.get((_g, dil), 0) < KANAL_GUNLUK.get(dil, HESAP_GUNLUK):
                 _t = _t + _td(days=_k); break
         it["publishAt"] = _t.isoformat(timespec="seconds")
         if it["publishAt"][:10] != _eski_pa[:10]:

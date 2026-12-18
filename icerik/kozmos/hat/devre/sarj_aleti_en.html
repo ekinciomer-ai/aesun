@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Kozmos Lab · Devre Atölyesi · Şarj aleti</title>
+<link rel="stylesheet" href="stil.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head><body>
+<canvas id="c"></canvas><svg id="leaders"></svg><div id="ov"></div>
+<div class="hdr"><div class="logo"><svg width="56" height="56" viewBox="0 0 40 40"><circle cx="20" cy="20" r="7" fill="#e8842a"/><ellipse cx="20" cy="20" rx="17" ry="7" fill="none" stroke="#18213d" stroke-width="3" transform="rotate(-25 20 20)"/></svg></div>
+ <div><h1 id="bas">DEVRE ATÖLYESİ</h1><small id="alt">KUR · DENE · ÖĞREN</small></div></div>
+<div class="prog"><b id="konu">Şarj aleti</b><div class="row"><div class="tr"><i id="pbar"></i></div><span id="pnum">0/4</span></div></div>
+<div class="hook" id="hook"><h2 id="hk"></h2><p id="hp"></p></div>
+<div class="card" id="card"><div class="step" id="step"></div><h3 id="h3"></h3><p id="p"></p><div class="sema" id="sema"></div></div>
+<div class="outro" id="outro"><div class="r" id="o1"></div><div class="r" id="o2"></div><p id="o3"></p><div class="nx" id="o4"></div></div>
+<div class="chips" id="chips"></div>
+<script type="module">
+import {THREE, kur, mat, RENK, E, seg, tahta, yuvarlakKutu, kablo, parilti, integral, etiketKatmani, altyazi} from './motor.js';
+// Dil: dosya adı *_en.html ise İngilizce (kareler.mjs ?t= ekler, bu yüzden ayrı dosya)
+const EN = /_en\.html$/.test(location.pathname), KONU = EN ? 'sarj_aleti_en' : 'sarj_aleti';
+const M = EN ? {
+  konu:'Phone charger', bas:'CIRCUIT WORKSHOP', alt:'BUILD · TEST · LEARN',
+  hk:'Why is a charger<br>so <em>tiny</em>?', hp:'The little circuit inside your phone charger',
+  beats:[['STEP 1 · AC IN','230 V in, 5 V out','The wall gives <b>230 volts AC</b>. The phone wants <b>5 volts DC</b>.'],
+         ['STEP 2 · RECTIFY','Diodes + capacitor','Four <b>diodes</b> make the current flow one way. The <b>capacitor</b> smooths it to over <b>300 V DC</b>.'],
+         ['STEP 3 · SWITCH','Fast switching','A <b>transistor</b> switches tens of thousands of times a second. High frequency means a <b>tiny transformer</b>.'],
+         ['STEP 4 · 5 VOLTS','Light carries the message','The transformer steps down to <b>5 V</b>. A chip reports back with <b>light</b>: no wire crosses the gap.']],
+  chips:['AC','Rectify','Switch','5 V'],
+  o1:'<i>DIODE</i> one way', o2:'<i>FAST</i> tiny transformer', o3:'Switching <b>fast</b> is why your charger fits in your pocket.', o4:'NEXT › EXTENSION CORD',
+  tg:{priz:'Wall outlet',diyot:'4 diodes',kond:'Capacitor',trans:'Transistor',trafo:'Transformer',eski:'Old 50 Hz transformer',usb:'USB 5 V',opto:'Optocoupler',ac:'230 V AC',dc:'≈ 320 V DC',sw:'switching',out:'5 V DC',gap:'no wire'}
+} : {
+  konu:'Şarj aleti', bas:'DEVRE ATÖLYESİ', alt:'KUR · DENE · ÖĞREN',
+  hk:'Şarj aleti neden<br>bu kadar <em>küçük</em>?', hp:'Telefon şarj aletinin içindeki küçük devre',
+  beats:[['ADIM 1 · PRİZ','230 V girer, 5 V çıkar','Prizden <b>230 volt alternatif</b> akım gelir. Telefon <b>5 volt doğru</b> akım ister.'],
+         ['ADIM 2 · DOĞRULTMA','Diyot + kondansatör','Dört <b>diyot</b> akımı tek yöne çevirir. <b>Kondansatör</b> onu düzleştirir: <b>300 voltun üstünde</b> doğru gerilim.'],
+         ['ADIM 3 · ANAHTARLAMA','Hızlı aç-kapa','<b>Transistör</b> saniyede on binlerce kez açıp kapatır. Frekans yükselince <b>trafo küçülür</b>.'],
+         ['ADIM 4 · 5 VOLT','Haberi ışık taşır','Trafo <b>5 volta</b> düşürür. Bir çip çıkışı ölçüp <b>ışıkla</b> geri bildirir: aradan tel geçmez.']],
+  chips:['Priz','Doğrult','Anahtarla','5 volt'],
+  o1:'<i>DİYOT</i> tek yön', o2:'<i>HIZLI</i> küçük trafo', o3:'Saniyede on binlerce kez <b>aç-kapa</b>: şarj aleti bu yüzden cebe sığar.', o4:'SIRADAKİ › UZATMA KABLOSU',
+  tg:{priz:'Priz',diyot:'4 diyot',kond:'Kondansatör',trans:'Transistör',trafo:'Trafo',eski:'Eski 50 Hz trafo',usb:'USB 5 V',opto:'Optokuplör',ac:'230 V AC',dc:'≈ 320 V DC',sw:'anahtarlama',out:'5 V DC',gap:'tel yok'}
+};
+if (EN) document.documentElement.lang='en';
+for (const k of ['konu','bas','alt','hk','hp','o1','o2','o3','o4']) document.getElementById(k).innerHTML=M[k];
+
+await Promise.all(['700 64px SofiaCond','600 20px SofiaCond','400 20px SofiaSans','600 20px SofiaSans','500 20px JBM','700 20px JBM'].map(f=>document.fonts.load(f,'ğüşİıöç')));
+const K = kur({cy:760, zoom:10.6, az:30, el:40, target:[0,4,2]});
+const S = K.scene;
+const gol = g=>{ g.traverse(m=>{ if(m.isMesh){ m.castShadow=true; m.receiveShadow=true; }}); return g; };
+
+// ---------- parçalar (soldan sağa: priz → diyot köprüsü → kondansatör → transistör → trafo → çıkış → USB)
+const X = {priz:-44, kopru:-26, kond:-12, trans:2, trafo:16, cikis:30, usb:44};
+const grp = {};
+function taban(x, w=12, d=14){ const g=new THREE.Group(); g.add(tahta(w,d,3)); g.position.x=x; S.add(g); return g; }
+// priz (duvar plakası + iki delik)
+grp.priz = taban(X.priz, 12, 14);
+{ const p=yuvarlakKutu(9,9,2.4,1.4, mat(RENK.ceramic,.45)); p.position.set(0,7.5,-3); p.rotation.x=-Math.PI/2+.0; grp.priz.add(p);
+  for (const s of [-1.6,1.6]) { const h=new THREE.Mesh(new THREE.CylinderGeometry(.6,.6,.4,16), mat(RENK.navy,.5)); h.rotation.x=Math.PI/2; h.position.set(s,7.5,-1.6); grp.priz.add(h); } }
+// diyot köprüsü: dört siyah silindir, gümüş bant
+grp.kopru = taban(X.kopru, 12, 14);
+for (let i=0;i<4;i++){ const d=new THREE.Group(); const b=new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,4,20), mat('#22252c',.4)); b.rotation.z=Math.PI/2; d.add(b);
+  const band=new THREE.Mesh(new THREE.CylinderGeometry(.95,.95,.6,20), mat('#c9ced6',.3,.7)); band.rotation.z=Math.PI/2; band.position.x=1.3; d.add(band);
+  d.position.set((i%2?2.6:-2.6), 3.6, (i<2?-2.6:2.6)); d.rotation.y=i<2?0:Math.PI; grp.kopru.add(d); }
+// kondansatör (büyük, mavi kılıf)
+grp.kond = taban(X.kond, 12, 14);
+{ const c=new THREE.Mesh(new THREE.CylinderGeometry(3.2,3.2,10,36), mat('#2f5fb3',.45)); c.position.y=8; grp.kond.add(c);
+  const top=new THREE.Mesh(new THREE.CylinderGeometry(3.25,3.25,.4,36), mat(RENK.metal,.3,.7)); top.position.y=13.1; grp.kond.add(top);
+  const st=new THREE.Mesh(new THREE.CylinderGeometry(3.25,3.25,1.2,36,1,true), mat('#dfe6f2',.6)); st.position.y=6; grp.kond.add(st); }
+// transistör (TO-220: siyah gövde + metal sırt)
+grp.trans = taban(X.trans, 12, 14);
+{ const b=yuvarlakKutu(5,6,2,.4, mat('#1f232b',.4)); b.position.set(0,8,0); grp.trans.add(b);
+  const tab=yuvarlakKutu(5,8,.6,.2, mat(RENK.metal,.25,.8)); tab.position.set(0,9,-1.2); grp.trans.add(tab);
+  const hole=new THREE.Mesh(new THREE.CylinderGeometry(.8,.8,.8,16), mat(RENK.navy,.5)); hole.rotation.x=Math.PI/2; hole.position.set(0,11.6,-1.2); grp.trans.add(hole);
+  for (const s of [-1.4,0,1.4]) { const l=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,4,8), mat(RENK.metal,.3,.7)); l.position.set(s,3.8,0); grp.trans.add(l); } }
+// trafo: küçük ferrit çekirdek + bakır sargı
+grp.trafo = taban(X.trafo, 12, 14);
+const sarg = mat('#c27a3a',.35,.6);
+{ const core=yuvarlakKutu(6,6,4,.3, mat('#3a3f49',.6)); core.position.y=6.8; grp.trafo.add(core);
+  const coil=new THREE.Mesh(new THREE.CylinderGeometry(2.1,2.1,3.4,28), sarg); coil.rotation.x=Math.PI/2; coil.position.y=6.8; grp.trafo.add(coil);
+  const bob=yuvarlakKutu(7,1,5,.3, mat('#f2e2c4',.6)); bob.position.y=4; grp.trafo.add(bob); }
+// eski 50 Hz trafo (hayalet karşılaştırma, adım 3'te görünür)
+const eski = new THREE.Group(); S.add(eski); eski.position.set(X.trafo, 0, -26);
+{ const ghostM = mat('#9aa3b2',.6,.2,{transparent:true,opacity:.35,depthWrite:false});
+  const c=yuvarlakKutu(24,20,16,1, ghostM); c.position.y=10; eski.add(c);
+  const w=new THREE.Mesh(new THREE.CylinderGeometry(7,7,14,28), mat('#c27a3a',.4,.5,{transparent:true,opacity:.35,depthWrite:false})); w.rotation.x=Math.PI/2; w.position.y=10; eski.add(w); }
+// çıkış: küçük diyot + kondansatör + optokuplör
+grp.cikis = taban(X.cikis, 12, 14);
+{ const d=new THREE.Mesh(new THREE.CylinderGeometry(.7,.7,3,16), mat('#22252c',.4)); d.rotation.z=Math.PI/2; d.position.set(-2,3.4,-3); grp.cikis.add(d);
+  const c=new THREE.Mesh(new THREE.CylinderGeometry(1.6,1.6,4.6,24), mat('#3b3f8f',.45)); c.position.set(2,5.3,-3); grp.cikis.add(c);
+  const op=yuvarlakKutu(3,1.6,2.2,.3, mat('#f4f3ef',.5)); op.position.set(0,3.8,3.4); grp.cikis.add(op); }
+const optoGlow = parilti(S,'#ff5a4a',14);
+// USB soket + kablo ucu
+grp.usb = taban(X.usb, 12, 14);
+{ const u=yuvarlakKutu(6,3,4,.4, mat(RENK.metal,.25,.8)); u.position.set(0,4.5,0); grp.usb.add(u);
+  const i=yuvarlakKutu(4.4,1,2.8,.2, mat('#2a6fd1',.5)); i.position.set(0,4.6,1.2); grp.usb.add(i); }
+Object.values(grp).forEach(gol); gol(eski);
+
+// ---------- kablolar (canlı=turuncu, dönüş=mavi)
+const Y=1.2, PW=RENK.live, NW=RENK.neutral;
+const W1=[kablo(S,[[X.priz+3,Y,0],[X.kopru-4,Y,0]],PW), kablo(S,[[X.priz+3,Y,4],[X.kopru-4,Y,4]],NW)];
+const W2=[kablo(S,[[X.kopru+4,Y,0],[X.kond-3.4,Y,0]],PW), kablo(S,[[X.kond+3.4,Y,0],[X.trans-4,Y,0]],PW)];
+const W3=[kablo(S,[[X.trans+4,Y,0],[X.trafo-4,Y,0]],PW)];
+const W4=[kablo(S,[[X.trafo+4,Y,0],[X.cikis-4,Y,0]],RENK.teal), kablo(S,[[X.cikis+4,Y,0],[X.usb-4,Y,0]],RENK.teal),
+          kablo(S,[[X.cikis,Y,5.4],[X.cikis,Y,8],[X.trans,Y,8],[X.trans,Y,5]],'#c0392b',{r:.5})];
+
+// ---------- etiketler
+const T=etiketKatmani();
+for (const k of Object.keys(M.tg)) T.tag(k, M.tg[k], ['ac','dc','sw','out','gap'].includes(k)?'val':'');
+
+// ---------- zaman çizelgesi (ses gelince zaman_<konu>.json ile bölüm bölüm esner)
+const OLD=[0,4.5,13,21,31,40], END=44;
+const Z = await fetch(`zaman_${KONU}.json`).then(r=>r.ok?r.json():null).catch(()=>null);
+const ENDR = Z? Z.end : END;
+function warp(tr){
+  if(!Z) return tr;
+  const a=[...Z.seg, Z.end], o=[...OLD, END];
+  for (let k=0;k<a.length-1;k++) if (tr<a[k+1] || k===a.length-2) return o[k]+(Math.min(tr,a[k+1])-a[k])*(o[k+1]-o[k])/(a[k+1]-a[k]);
+}
+document.getElementById('chips').innerHTML=M.chips.map((c,i)=>`<div class="chip" id="ch${i}"><i>${i+1}</i>${c}</div>`).join('');
+// dalga şeması: her adımda o noktadaki gerilim biçimi
+function sema(k, t){
+  const P=[]; for (let i=0;i<=120;i++){ const x=i/120, ph=x*Math.PI*6 - t*3; let y=0;
+    if(k===0) y=Math.sin(ph); if(k===1) y=.92+.05*Math.sin(ph*2); if(k===2) y=(Math.sin(ph*6)>0?.9:-.1); if(k===3) y=.35;
+    P.push(`${40+x*700},${70-y*48}`); }
+  const c = ['#e8842a','#e8842a','#d0412f','#1aa3a1'][k];
+  return `<svg width="800" height="140" viewBox="0 0 800 140"><line x1="40" y1="70" x2="740" y2="70" stroke="#cec0ad" stroke-width="2" stroke-dasharray="6 6"/><polyline points="${P.join(' ')}" fill="none" stroke="${c}" stroke-width="6" stroke-linejoin="round"/></svg>`;
+}
+const pop=(t,a,b)=>{ const x=seg(t,a,b); return x<=0?0:E.outBack(x); };
+let lastBeat=-2;
+const ALT = await altyazi(KONU);
+window.kare = async (tr)=>{
+  ALT(tr);
+  const t = warp(tr);
+  K.view.az=(30+8*tr/ENDR)*Math.PI/180;
+  K.view.zoom=10.6*(t<4.5? .9+.1*E.inOutCubic(seg(t,0,4.5)) : 1)*(t>40? 1-.06*E.inOutCubic(seg(t,40,43)):1);
+  // parçalar sırayla gelir
+  const sc=(g,a,b)=>{ const s=Math.max(.001,pop(t,a,b)); g.scale.setScalar(s); g.visible=s>.01; };
+  sc(grp.priz,.3,1.1); sc(grp.usb,.6,1.4); sc(grp.kopru,13,13.8); sc(grp.kond,14,14.8); sc(grp.trans,21,21.8); sc(grp.trafo,22,22.8); sc(grp.cikis,31,31.8);
+  const eg = pop(t,25,26)*(1-seg(t,29.5,30.5)); eski.visible=eg>.01; eski.scale.setScalar(Math.max(.001,eg));
+  // kablolar
+  W1.forEach(w=>w.ciz(seg(t,5,6.5))); W2.forEach(w=>w.ciz(seg(t,14.5,16))); W3.forEach(w=>w.ciz(seg(t,22.5,23.5))); W4.forEach(w=>w.ciz(seg(t,32,33.5)));
+  const off=integral(x=>{ const q=warp(x); return q>6?40:0; }, tr, 1/30);
+  const sw = t>23.5 ? (Math.sin(t*40)>0?1:.25) : 0;
+  W1.forEach(w=>w.akis(off*Math.sign(Math.sin(t*6))||off, t>6.5?1:0)); W2.forEach(w=>w.akis(off, t>16?1:0)); W3.forEach(w=>w.akis(off, sw));
+  W4.forEach((w,i)=>w.akis(i===2? -off*.5 : off, t>33.5?1:0));
+  sarg.emissive = new THREE.Color('#ff7a1a'); sarg.emissiveIntensity = t>23.5? .25+.25*sw : 0;
+  const op = t>34.5 ? .5+.5*Math.sin(t*12) : 0; optoGlow.material.opacity=op; optoGlow.position.set(X.cikis,4.6,3.4); optoGlow.scale.setScalar(10+6*op);
+  K.render();
+  // etiketler
+  const P=(x,y,z)=>K.ekran(new THREE.Vector3(x,y,z));
+  const end = t>39.5? 1-seg(t,39.5,40): 1;
+  T.yer('priz', P(X.priz,12,-3), [-40,-150], pop(t,1.2,1.8)*end);
+  T.yer('usb', P(X.usb,7,0), [40,-160], pop(t,1.6,2.2)*end);
+  T.yer('ac', P(X.priz+6,Y+1,2), [-60,140], pop(t,6.5,7)*end);
+  T.yer('diyot', P(X.kopru,6,0), [-80,-160], pop(t,14,14.6)*end);
+  T.yer('kond', P(X.kond,14,0), [20,-170], pop(t,15,15.6)*end);
+  T.yer('dc', P(X.kond+6,Y+1,0), [10,150], pop(t,16.5,17)*end);
+  T.yer('trans', P(X.trans,12,-1.2), [-60,-170], pop(t,22,22.6)*end);
+  T.yer('trafo', P(X.trafo,10,0), [60,-180], pop(t,23,23.6)*end);
+  T.yer('sw', P(X.trans+6,Y+1,0), [0,150], pop(t,24,24.5)*end);
+  T.yer('eski', P(X.trafo,21,-26), [-170,-110], eg*end);
+  T.yer('opto', P(X.cikis,5,3.4), [-40,170], pop(t,34.5,35)*end);
+  T.yer('out', P(X.cikis+6,Y+1,0), [-60,-210], pop(t,33.5,34)*end);
+  T.yer('gap', P((X.cikis+X.trans)/2,Y+1,8), [0,120], pop(t,36,36.5)*end);
+  // kart + çipler
+  let bi=-1; for (let i=0;i<4;i++) if (t>=OLD[i+1]) bi=i; if (t>=OLD[5]) bi=-1;
+  if (bi!==lastBeat){ lastBeat=bi; if(bi>=0){ const b=M.beats[bi]; step.textContent=b[0]; h3.textContent=b[1]; p.innerHTML=b[2]; } }
+  if (bi>=0) document.getElementById('sema').innerHTML=sema(bi,t);
+  const bt = bi>=0? OLD[bi+1]:0, nx = bi>=0? OLD[bi+2]:0;
+  const ca = bi<0?0: Math.min(seg(t,bt,bt+.45), 1-seg(t,nx-.35,nx));
+  card.style.opacity=ca; card.style.transform=`translateY(${(1-E.outCubic(Math.min(1,seg(t,bt,bt+.5))))*40}px)`;
+  hook.style.opacity=seg(t,0,.35)*(1-seg(t,4,4.5)); hook.style.transform=`translateY(${(1-E.outCubic(seg(t,0,.6)))*30}px)`;
+  for (let i=0;i<4;i++) document.getElementById('ch'+i).className='chip'+(i===bi?' on':(i<bi||t>=OLD[5]?' ok':''));
+  const n = t>=OLD[5]?4:Math.max(0,bi+1);
+  pnum.textContent=`${n}/4`; pbar.style.transform=`scaleX(${n/4})`;
+  const oa=seg(t,40.2,40.8); outro.style.opacity=oa; outro.style.transform=`translateY(${(1-E.outCubic(oa))*40}px)`;
+  return true;
+};
+await document.fonts.ready;
+const q=new URLSearchParams(location.search);
+await window.kare(parseFloat(q.get('t')||'25'));
+document.body.dataset.ready='1';
+</script>
+</body></html>

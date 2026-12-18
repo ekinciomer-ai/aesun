@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Kozmos Lab · Çizim Seti · Şeker Fabrikası</title>
+<link rel="stylesheet" href="lib/pafta.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head><body>
+<script type="module">
+import {pafta} from './lib/pafta.js';
+const P = pafta({ad:'Şeker Fabrikası', no:'KZ-SK-001', kart:'GIDA · PANCARDAN KRİSTALE', golge:46,
+  fazlar:[['YIKAMA','--ex'],['DİFÜZYON','--in'],['ARITMA · BUHAR','--pw'],['KRİSTAL','--co']], ticks:['pancar','kıyım','şerbet','şurup','şeker']}, {
+  kapak:{on:[0,1,2,3], ortho:54, cam:[62,40,22], look:[5,2,-4], sheet:'1 / 3', scale:'1:500',
+    h1:'Şeker pancarda <em>çözünmüş</em> hâlde saklıdır.',
+    lede:'Fabrika pancarı yıkar, ince kıyımlara doğrar, şekeri sıcak suyla çeker. Şerbet kireçle temizlenir, buharla koyulaşır, vakumda kristale döner.',
+    figtag:'FIG. 01', figtxt:'Pancar şeker fabrikası · izometrik hat', figshow:'İZOMETRİK · AKIŞ', pn:'01–08', pt:'Tüm hat', pq:'"doğra, çek, temizle, kristalle"'},
+  difuzor:{on:[1], cam:[14,8,15], look:[0,2.4,0], fov:38, sheet:'2 / 3', scale:'1:50',
+    h1:'Su ve pancar <em>ters yönde</em> akar.',
+    lede:'Difüzörde kıyımlar bir uçtan, yaklaşık 70 °C su öbür uçtan girer. Taze su en tükenmiş kıyımı, en tatlı şerbet en taze kıyımı görür. Böylece şekerin neredeyse tamamı çekilir.',
+    figtag:'FIG. 02', figtxt:'Karşı akımlı difüzör · yarım kesit', figshow:'KESİT · AKIŞ', pn:'03', pt:'Difüzyon', pq:'"ters akım, tam çekim"'},
+  vakum:{on:[3], dark:true, cam:[15,8,18], look:[0,4.4,0], fov:44, sheet:'3 / 3', scale:'1:50',
+    h1:'Şurup <em>vakumda</em> düşük ısıda kaynar.',
+    lede:'Vakum kazanında basınç düşüktür, şurup karamelleşmeden kaynar. İçine çok ince toz şeker serpilir, kristaller büyür. Santrifüj kristali şuruptan ayırır.',
+    figtag:'FIG. 03', figtxt:'Vakum pişirme kazanı + santrifüj · gece paftası', figshow:'KESİT · ETİKET', pn:'06–07', pt:'Kristal', pq:'"aşıla, büyüt, savur"'},
+});
+const {THREE, KARE, M, box, cyl, rod, pipe, ghost, arrow, heat, mat, add} = P;
+let LBL=[], NOTES=[];
+const beet = new THREE.MeshStandardMaterial({color:0xe9dcc4, roughness:.8});
+const juice = new THREE.MeshStandardMaterial({color:0xd97706, metalness:.2, roughness:.4});
+const syrup = new THREE.MeshStandardMaterial({color:0xb45309, emissive:0x7c2d12, emissiveIntensity:.25, roughness:.3});
+
+if (KARE==='kapak'){
+  box(64,.4,30,M.slab,[0,-.2,-3],{edge:.3});
+  // 1 pancar yığını + yıkama kanalı
+  P.instances(new THREE.SphereGeometry(.7,10,8), beet, 90, (o,r)=>{ const a=r()*Math.PI*2, d=r()*5; o.position.set(-26+Math.cos(a)*d, .5+(5-d)*.5*r(), -6+Math.sin(a)*d*.7); o.scale.set(1,1.3,1); });
+  box(9,1.6,2.4,M.water,[-20,.8,1],{edge:.5});
+  // 2 dilimleyici
+  cyl(1.8,1.8,2.4,M.steel,[-13,3.6,1]); box(2.8,2.4,2.8,M.frame,[-13,1.2,1]);
+  pipe([[-24,1.6,1],[-17,4.6,1],[-14.4,4.6,1]],.35,mat(0x94a3b8),20);
+  // 3 difüzör (eğik tambur)
+  add(new THREE.CylinderGeometry(2.2,2.2,12,36), M.body, [-4,3,1], {rot:[0,0,Math.PI/2-.12], thr:40});
+  pipe([[-12,3.8,1],[-10.4,3.8,1]],.35,mat(0x94a3b8),10);
+  // 4 kireç fırını + arıtma tankları
+  cyl(1.4,1.8,9,M.concrete,[6,4.5,-8]); cyl(.4,.4,2,M.frame,[6,10,-8]);
+  for (const x of [5,8.6]) cyl(1.5,1.5,4.4,M.body,[x,2.2,1]);
+  pipe([[2,3,1],[3.5,3.6,1]],.3,juice,10); pipe([[6,1.4,-6.2],[5.6,1.6,-.6]],.2,M.dark,20);
+  // 5 evaporatör dizisi
+  for (let i=0;i<4;i++){ cyl(1.2,1.2,6-i*.4,M.steel,[13+i*3,3-i*.2,1]); cyl(1.25,1.25,.3,M.frame,[13+i*3,6-i*.4,1]); }
+  pipe([[9.8,2.2,1],[11.8,2.2,1]],.3,juice,10);
+  // 6 vakum kazanları + 7 santrifüjler
+  for (const z of [-5,-9]) { cyl(1.8,1.8,4,mat(0x475569,{metalness:.6}),[24,4,z]); cyl(1,1.8,1.2,mat(0x475569,{metalness:.6}),[24,1.4,z]); }
+  pipe([[22,2.4,1],[24,3,-2],[24,4,-3.2]],.28,syrup,20);
+  for (const z of [-4,-8]) { cyl(1,1,1.6,M.steel,[28.5,.8,z]); }
+  // 8 silo
+  cyl(2.6,2.6,12,M.concrete,[29,6,-17]); cyl(2.6,1.1,1.6,M.concrete,[29,12.8,-17]);
+  pipe([[28.5,1.6,-8],[27,8,-12],[28.6,13,-16.6]],.3,mat(0xf8fafc),30);
+  // akış okları
+  arrow([-20,2.2,2.6],[1,0,0],'ex',1); arrow([-4,5.6,1],[1,0,0],'in',1); arrow([8,4.8,1],[1,0,0],'pw',1);
+  arrow([17,5.2,1],[1,0,0],'pw',1); arrow([25,8,0],[.5,1,1],'co',1);
+  LBL=[
+    {n:1,t:'Pancar + yıkama',a:[-22,1.6,1]},
+    {n:2,t:'Dilimleyici',a:[-13,4.8,1]},
+    {n:3,t:'Difüzör',a:[-4,4.4,2]},
+    {n:4,t:'Kireç fırını + arıtma',a:[6,8,-8]},
+    {n:5,t:'Evaporatörler',a:[16,5.6,1]},
+    {n:6,t:'Vakum kazanı',a:[24,5.6,-5]},
+    {n:7,t:'Santrifüj',a:[28.5,1.6,-4]},
+    {n:8,t:'Şeker silosu',a:[29,10,-15]},
+  ];
+}
+
+if (KARE==='difuzor'){
+  const L=11, R=2.4;
+  // gövde yarım kesit (ön yarısı hayalet), hafif eğik
+  const tilt=-.12;
+  add(new THREE.CylinderGeometry(R,R,L,48,1,true,Math.PI,Math.PI), new THREE.MeshStandardMaterial({color:0x94a3b8,metalness:.5,roughness:.4,side:THREE.DoubleSide}), [0,2.4,0], {rot:[0,0,Math.PI/2+tilt], thr:40});
+  ghost(new THREE.CylinderGeometry(R,R,L,48,1,true),[0,2.4,0],[0,0,Math.PI/2+tilt]);
+  // içte helezon
+  const pts=[]; for (let i=0;i<=200;i++){ const t=i/200, a=t*Math.PI*2*7; pts.push([-L/2+t*L, 2.4+Math.sin(a)*(R-.35)-(-L/2+t*L)*Math.sin(tilt), Math.cos(a)*(R-.35)]); }
+  pipe(pts,.09,M.steel,400);
+  rod([-L/2-.4,2.4+(L/2)*Math.sin(tilt),0],[L/2+.4,2.4-(L/2)*Math.sin(tilt),0],.25,M.steel);
+  // kıyımlar (açık renk) ve su (mavi→amber) parçacıkları
+  P.instances(new THREE.BoxGeometry(.5,.08,.08), beet, 160, (o,r)=>{ const x=-L/2+r()*L; o.position.set(x, 2.4-x*Math.sin(tilt)-(R-.6)*r(), -1.6+r()*3.2*.8); o.rotation.set(r()*3,r()*3,r()*3); });
+  P.instances(new THREE.SphereGeometry(.07,8,6), new THREE.MeshStandardMaterial({color:0x0ea5e9}), 80, (o,r)=>{ const x=L/2-r()*L*.5; o.position.set(x, 2.4-x*Math.sin(tilt)-(R-.7)*r(), -1.4+r()*2.8); });
+  P.instances(new THREE.SphereGeometry(.07,8,6), new THREE.MeshStandardMaterial({color:0xf59e0b}), 80, (o,r)=>{ const x=-L/2+r()*L*.5; o.position.set(x, 2.4-x*Math.sin(tilt)-(R-.7)*r(), -1.4+r()*2.8); });
+  // girişler/çıkışlar
+  pipe([[-L/2-2.6,6,0],[-L/2-.6,4.4,0]],.45,mat(0x94a3b8),10);
+  pipe([[L/2+2.4,4.6,-1.2],[L/2-.2,2.4,-1.2]],.3,new THREE.MeshStandardMaterial({color:0x0ea5e9}),10);
+  pipe([[-L/2+.4,1.2,1],[-L/2-1.6,.2,1.6],[-L/2-3,.2,1.6]],.3,juice,20);
+  pipe([[L/2+.2,1.2,.6],[L/2+2.6,.4,1.6]],.45,mat(0xcbd5e1),10);
+  box(L,.4,3,M.frame,[0,-.2,0]);
+  arrow([-L/2-1.6,5.2,0],[1,-.8,0],'ex',.6); arrow([L/2+1.4,3.6,-1.2],[-1,-.8,0],'in',.6);
+  arrow([-L/2-2.4,.2,1.6],[-1,0,0],'co',.55); arrow([L/2+2,.6,1.4],[1,-.3,.3],'ex',.5);
+  P.lines([[-L/2+1,5.6,0],[L/2-1,5.6,0]],0xd97706,3); arrow([-L/2+1,5.6,0],[-1,0,0],'co',.4);
+  P.lines([[-L/2+1,6.3,0],[L/2-1,6.3,0]],0x2563eb,3); arrow([L/2-1,6.3,0],[1,0,0],'bl',.4);
+  NOTES=[{a:[0,6.3,0],t:'kıyım →',c:'--blue',dy:-14},{a:[0,5.6,0],t:'← su / şerbet',c:'--co',dy:34}];
+  LBL=[
+    {n:1,t:'Kıyım girişi',a:[-L/2-1.6,5.2,0]},
+    {n:2,t:'Sıcak su girişi',a:[L/2+1.4,3.6,-1.2]},
+    {n:3,t:'Helezon',a:[1,4.2,.8]},
+    {n:4,t:'Pancar kıyımları',a:[-2,1.6,.6]},
+    {n:5,t:'Ham şerbet çıkışı',a:[-L/2-2.4,.2,1.6]},
+    {n:6,t:'Posa (yem)',a:[L/2+2,.6,1.4]},
+  ];
+}
+
+if (KARE==='vakum'){
+  // vakum kazanı: yarım kesit
+  add(new THREE.CylinderGeometry(2.4,2.4,5,48,1,true,Math.PI,Math.PI), mat(0x64748b,{metalness:.6,roughness:.35,side:THREE.DoubleSide}), [-2.6,5,0], {thr:40});
+  ghost(new THREE.CylinderGeometry(2.4,2.4,5,48,1,true),[-2.6,5,0]);
+  ghost(new THREE.CylinderGeometry(1.2,2.4,1.6,48,1,true),[-2.6,1.7,0]);
+  ghost(new THREE.SphereGeometry(2.4,32,12,0,Math.PI*2,0,Math.PI/2),[-2.6,7.5,0]);
+  // ısıtma boruları (kalandriya) + şurup seviyesi
+  for (let i=0;i<9;i++) for (let j=0;j<3;j++){ const x=-2.6-1.4+i*.35, z=-.6+j*.6; rod([x,3.2,z],[x,4.8,z],.08,M.copper,{edge:0}); }
+  cyl(2.3,2.3,3.6,new THREE.MeshStandardMaterial({color:0xd97706,transparent:true,opacity:.35,depthWrite:false}),[-2.6,4.2,0],{edge:0,shadow:false});
+  P.instances(new THREE.OctahedronGeometry(.08), new THREE.MeshStandardMaterial({color:0xfef3c7, emissive:0xfbbf24, emissiveIntensity:.5}), 260, (o,r)=>{ const a=r()*Math.PI*2, d=Math.sqrt(r())*2.1; o.position.set(-2.6+Math.cos(a)*d, 2.6+r()*3.4, Math.sin(a)*d); });
+  // buhar çıkışı → vakum hattı
+  pipe([[-2.6,9.9,0],[-2.6,10.8,0],[1,10.8,0],[2,10,0]],.35,M.steel,30);
+  cyl(.6,.6,1.6,M.motor,[2.6,9.4,0]);
+  // santrifüj: sepet yarım kesit
+  add(new THREE.CylinderGeometry(1.5,1.5,2,40,1,true,Math.PI,Math.PI), M.steel, [3.6,2,1.4], {thr:40});
+  ghost(new THREE.CylinderGeometry(1.7,1.7,2.4,40,1,true),[3.6,2,1.4]);
+  P.instances(new THREE.OctahedronGeometry(.07), new THREE.MeshStandardMaterial({color:0xffffff, emissive:0xfef3c7, emissiveIntensity:.5}), 160, (o,r)=>{ const a=Math.PI+r()*Math.PI; o.position.set(3.6+Math.cos(a)*1.4, 1.1+r()*1.8, 1.4+Math.sin(a)*1.4); });
+  rod([3.6,3.4,1.4],[3.6,5,1.4],.12,M.steel); cyl(.5,.5,.9,M.motor,[3.6,5.4,1.4]);
+  pipe([[-2.6,.9,0],[-2.6,.2,0],[1,.2,1],[3.6,3.3,1.4]],.22,syrup,40);
+  pipe([[3.6,.8,1.4],[3.6,0,1.4],[6,0,2]],.18,mat(0x7c2d12),20);
+  // vakum ölçer notu
+  P.lines(Array.from({length:41},(_,i)=>{const a=i/40*Math.PI*1.4; return [3.6+Math.cos(a)*2.2,3.3,1.4+Math.sin(a)*2.2];}),0xd97706,3);
+  arrow([-2.6,10.8,.5],[1,0,0],'ex',.45); arrow([5.6,0,1.9],[1,0,.2],'co',.4);
+  NOTES=[{a:[-2.6,9,0],t:'düşük basınç',c:'--blue',dy:-10,dx:-10}];
+  LBL=[
+    {n:1,t:'Isıtma boruları',a:[-3.4,4,.6]},
+    {n:2,t:'Büyüyen kristaller',a:[-2,5.6,-.6]},
+    {n:3,t:'Vakum hattı',a:[.5,10.8,0]},
+    {n:4,t:'Boşaltma',a:[-2.6,1,0]},
+    {n:5,t:'Santrifüj sepeti',a:[3.6,2.6,1.4]},
+    {n:6,t:'Beyaz şeker',a:[2.4,1.6,1]},
+    {n:7,t:'Melas',a:[5.6,0,1.9]},
+  ];
+}
+P.bitir(LBL, NOTES);
+</script>
+</body></html>

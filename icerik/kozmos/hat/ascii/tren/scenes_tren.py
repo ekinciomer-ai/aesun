@@ -1,5 +1,5 @@
 import sys as _sy, os as _oo; _sy.path.insert(0, _oo.path.join(_oo.path.dirname(_oo.path.abspath(__file__)), '..', 'ortak'))
-from dil import t, yukle; yukle(_oo.path.join(_oo.path.dirname(_oo.path.abspath(__file__)), 'ceviri_en.json'))
+from dil import t as _t, yukle; t = _t; yukle(_oo.path.join(_oo.path.dirname(_oo.path.abspath(__file__)), 'ceviri_en.json'))
 # Kozmos Lab ASCII (açık tema): "Hız treni nasıl çalışır?"
 import numpy as np, math
 from engine import *
@@ -185,7 +185,7 @@ class S2(Scene):     # zincirli yokuş
     def particles(self, t): return track_particles(self._cam, t, chain=True)
     def labels(self, t):
         p, T, S, U_ = at(self.head(t) - 4.0)
-        return [((p[0], p[1], p[2] + 0.45), t("ZİNCİR")), ((-28.0, 2.6, 2.0), t("İSTASYON"))]
+        return [((p[0], p[1], p[2] + 0.45), _t("ZİNCİR")), ((-28.0, 2.6, 2.0), _t("İSTASYON"))]
 
 class S3(Scene):     # iniş + döngü
     dur = 8.0; kind = 'drop'
@@ -238,7 +238,7 @@ class S4(Scene):
         P = np.stack([4 - u * 8, rng.uniform(-2.6, 3.4, n), rng.uniform(-1, 3, n)], 1)
         return [(P, np.full(n, ord('-')), np.tile([0.6, 0.66, 0.78], (n, 1)))]
     def labels(self, t):
-        return [((1.1, 1.45, 0.2), t("ÜST TEKER")), ((1.1, 0.0, 1.2), t("YAN TEKER")), ((1.1, -1.3, 0.2), t("ALT TEKER"))]
+        return [((1.1, 1.45, 0.2), _t("ÜST TEKER")), ((1.1, 0.0, 1.2), _t("YAN TEKER")), ((1.1, -1.3, 0.2), _t("ALT TEKER"))]
     def extra(self, t, ch, col, dist): pass
 
 # ---- mıknatıslı fren ----
@@ -278,7 +278,7 @@ class S5(Scene):
     def particles(self, t): return []
     def labels(self, t):
         xc = self.xcar(t)
-        return [((xc + 1.4, -0.5, 0.05), t("METAL KANAT")), ((xc + 3.2, -0.75, 0.32), t("MIKNATIS"))]
+        return [((xc + 1.4, -0.5, 0.05), _t("METAL KANAT")), ((xc + 3.2, -0.75, 0.32), _t("MIKNATIS"))]
     def extra(self, t, ch, col, dist): pass
 
 class S6(Scene):     # kapanış: döngü + logo

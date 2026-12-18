@@ -1,5 +1,5 @@
 import sys as _sy, os as _oo; _sy.path.insert(0, _oo.path.join(_oo.path.dirname(_oo.path.abspath(__file__)), '..', 'ortak'))
-from dil import t, yukle; yukle(_oo.path.join(_oo.path.dirname(_oo.path.abspath(__file__)), 'ceviri_en.json'))
+from dil import t as _t, yukle; t = _t; yukle(_oo.path.join(_oo.path.dirname(_oo.path.abspath(__file__)), 'ceviri_en.json'))
 # Kozmos Lab ASCII (açık tema): "Atlıkarıncadaki atlar nasıl iner kalkar?"
 import numpy as np, math
 from engine import *
@@ -188,8 +188,8 @@ class S2(Scene):  # dişliler (kesit: platform açık)
         return camera((PX*0.5 + 4.2*math.cos(a), 2.6, 4.2*math.sin(a)), (PX*0.5, -0.4, 0.0), 1.7)
     def labels(self, t):
         w = wang(t)
-        return [((PX, -0.35, 0.5), t("KÜÇÜK DİŞLİ")), ((PX + 0.3, -0.1, 0.0), t("MOTOR")),
-                ((GR*math.cos(w + 2.2), -0.35, GR*math.sin(w + 2.2)), t("BÜYÜK DİŞLİ"))]
+        return [((PX, -0.35, 0.5), _t("KÜÇÜK DİŞLİ")), ((PX + 0.3, -0.1, 0.0), _t("MOTOR")),
+                ((GR*math.cos(w + 2.2), -0.35, GR*math.sin(w + 2.2)), _t("BÜYÜK DİŞLİ"))]
     def particles(self, t):
         # temas noktasında küçük kıvılcımlar
         rng = np.random.default_rng(int(abs(t)*10) + 3)
@@ -211,8 +211,8 @@ class S3(Scene):  # krank mili (kesit: tente açık)
         tx, tz = -sa, ca
         pin = (ROUT*ca + THR*math.cos(ph)*tx, YC + THR*math.sin(ph), ROUT*sa + THR*math.cos(ph)*tz)
         rm = (ROUT + RIN) / 2 - 0.4
-        return [((rm*ca, YC, rm*sa), t("KRANK MİLİ")), (pin, t("DİRSEK")),
-                ((ROUT*ca, float(horse_h(0, False, t)) + 1.3, ROUT*sa), t("DİREK"))]
+        return [((rm*ca, YC, rm*sa), _t("KRANK MİLİ")), (pin, _t("DİRSEK")),
+                ((ROUT*ca, float(horse_h(0, False, t)) + 1.3, ROUT*sa), _t("DİREK"))]
     def particles(self, t):
         base = Scene.particles(self, t)
         # dirseğin çizdiği daire
@@ -256,7 +256,7 @@ class S5(Scene):  # dış at daha hızlı + kapanış
         return out
     def labels(self, t):
         if t > self.dur - 3.6: return []
-        return [(horse_world(0, True, t, 0.5), t("İÇ AT")), (horse_world(0, False, t, 0.5), t("DIŞ AT"))]
+        return [(horse_world(0, True, t, 0.5), _t("İÇ AT")), (horse_world(0, False, t, 0.5), _t("DIŞ AT"))]
     def extra(self, t, ch, col, dist):
         clouds(t, ch, col, dist)
         tl = t - (self.dur - 3.4)

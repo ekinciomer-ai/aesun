@@ -48,23 +48,25 @@ Her çalışmada:
 - Metin: TR `hat/cizim/video/<konu>.json`, EN `hat/cizim/video/en/<konu>.json` (alanlar: `onek, cikti, son, bloklar[kare,sure,z,isaret,yazi,ses], kareler_dir, cikti_dir, marka`). EN `marka`: "Kozmos Lab · Drawing Set", imza "And that's how.".
 - Kurgu: `python3 kurgu.py <json> --parcalar <blok mp3 klasörü>` (b00.mp3…b99.mp3 + kelime json'ları).
 - Örnek: 12 tesis (GES…doğalgaz) TR+EN hazır; EN ses işleri `kozmos_cizimen_NN_<konu>_bKK_en`.
+- 19.12: 13 jeotermal santral, 14 şeker fabrikası (sayfa + kareler + TR/EN metin). Sıradaki: rafineri, biyogaz, tuğla, lastik, amonyak/gübre.
 
 ### ASCII Sistem Turu (TR + EN)
 - `hat/ascii/<seri>/{engine,scenes_*,render_*,audio_*}.py`, ortak `hat/ascii/ortak/{dil,altyazi,duzelt}.py`.
 - EN: `DIL=en` ortam değişkeni + `<seri>/ceviri_en.json` (başlıklar, HUD, etiketler). Yeni bölümde ekrana yazılan her metni `t("...")` ile sar.
 - Ses → ASR → `ortak/duzelt.py vox.json ham.mp3 asr.json çıkış` → `SURELER`, `ALTYAZI` env ile render.
-- Yapılan: dönme dolap, hız treni, atlıkarınca (EN ses işleri `kozmos_ascii_0N_*_en`). Sıradaki önerilen: salıncaklı dönme kule, çarpışan otolar, gondol, vinç, asansör…
+- Yapılan: dönme dolap, hız treni, atlıkarınca (EN ses işleri `kozmos_ascii_0N_*_en`), 19.12 salıncaklı kule (`salincak/`). Sıradaki önerilen: çarpışan otolar, gondol, vinç, asansör…
+- Tuzak: `labels(self, t)` içinde `t("...")` çeviri fonksiyonunu gölgeler (EN'de çöker). Sahnelerde `_t("...")` kullan (19.12'de dolap/tren/karusel düzeltildi).
 
 ### Devre Atölyesi (TR + EN)
 - `hat/devre/<konu>.html` + `motor.js` + `stil.css`; kareler `kareler.mjs`; ses `ses_v3.py`; karışım `mix.py`.
 - EN: sayfanın `<konu>_en.html` kopyası (metinler çevrilmiş), `altyazi_<konu>_en.json`, `zaman_<konu>_en.json`.
-- Yapılan: el feneri, saç kurutma (EN'leri henüz yok: boş günde tamamla). Sıradaki: telefon şarj aleti, uzatma kablosu/sigorta, kaçak akım rölesi, merdiven otomatiği…
+- Yapılan: el feneri, saç kurutma (EN'leri henüz yok: boş günde tamamla), 19.12 telefon şarj aleti (metin + ses işi). Sıradaki: uzatma kablosu/sigorta, kaçak akım rölesi, merdiven otomatiği…
 
 ### Aslında Nasıl Çalışır? (TR + EN)
 - Blender: `hat/nasil/<konu>/sahne.py` (bpy, Cycles CPU). Görüntüde yazı yok → **render bir kez**, iki dile aynı kareler.
 - Yazı/altyazı kurguda eklenir (ASS). EN: aynı kurgu, EN ses + EN altyazı. İmza TR "İşte böyle." / EN "So that's how."
 - Render yavaş (~3 sa): önce ses, sonra render (çekim süreleri cümlelere göre). Konteyner yeniden başlarsa `cek.py` kaldığı yerden devam eder.
-- Yapılan: düdüklü tencere, yoğuşmalı kombi, termosifon (EN'leri henüz yok). Sıradaki: `hat/nasil/icerik_fikirleri.md` (4: doğalgaz kokusu …).
+- Yapılan: düdüklü tencere, yoğuşmalı kombi, termosifon (EN'leri henüz yok), 19.12 termos (metin + ses işi). Sıradaki: `hat/nasil/icerik_fikirleri.md` (4: doğalgaz kokusu …).
 
 ## Yayın
 1. Video ≥ 95 MB ise `split -b 95M` → `<KOD>.mp4.parcaNN` + `sha256.txt`, `tam/` klasöründe ayrı bir dala (ör. `kozmos-gunluk-YYYYMMDD`) push.

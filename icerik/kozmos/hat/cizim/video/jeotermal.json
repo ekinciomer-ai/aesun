@@ -1,0 +1,101 @@
+{
+ "onek": "KZ_JEOTERMAL",
+ "cikti": "KozmosLab_CizimSeti_13_Jeotermal",
+ "son": [
+  "Yerin ısısından şebekeye.",
+  "İşte böyle."
+ ],
+ "bloklar": [
+  {
+   "kare": "kapak",
+   "sure": 4,
+   "z": 1.0,
+   "yazi": "Bu santral <hiç yakıt> yakmaz. Isıyı yerin altından alır.",
+   "ses": "Bu santral hiç yakıt yakmaz. Isıyı yerin altından alır."
+  },
+  {
+   "kare": "kapak",
+   "sure": 4.6,
+   "z": 2.0,
+   "isaret": [
+    1,
+    8
+   ],
+   "yazi": "Ege'de kuyular <130 °C'yi aşan> basınçlı sıcak su çeker.",
+   "ses": "Ege'de kuyular yüz otuz dereceyi aşan basınçlı sıcak su çeker."
+  },
+  {
+   "kare": "kapak",
+   "sure": 4.4,
+   "z": 2.0,
+   "isaret": [
+    2,
+    3
+   ],
+   "yazi": "Bu su türbine girmez. Isısını bir <eşanjöre> bırakır.",
+   "ses": "Bu su türbine girmez. Isısını bir eşanjöre bırakır."
+  },
+  {
+   "kare": "kapak",
+   "sure": 4.4,
+   "z": 2.0,
+   "isaret": [
+    7,
+    8
+   ],
+   "yazi": "Soğuyan su ikinci bir kuyudan <yeraltına geri> basılır.",
+   "ses": "Soğuyan su ikinci bir kuyudan yeraltına geri basılır."
+  },
+  {
+   "kare": "esanjor",
+   "sure": 3.6,
+   "z": 1.0,
+   "yazi": "Türbini döndüren başka bir sıvı: <pentan>.",
+   "ses": "Türbini döndüren başka bir sıvı: pentan."
+  },
+  {
+   "kare": "esanjor",
+   "sure": 4.8,
+   "z": 1.9,
+   "isaret": [
+    2,
+    3
+   ],
+   "yazi": "Pentan <36 °C'de> kaynar. Sıcak boruların etrafında hemen buharlaşır.",
+   "ses": "Pentan otuz altı derecede kaynar. Sıcak boruların etrafında hemen buharlaşır."
+  },
+  {
+   "kare": "esanjor",
+   "sure": 4.4,
+   "z": 1.9,
+   "isaret": [
+    4,
+    5
+   ],
+   "yazi": "Buhar türbini döndürür, jeneratör <elektrik> üretir.",
+   "ses": "Buhar türbini döndürür, jeneratör elektrik üretir."
+  },
+  {
+   "kare": "kondenser",
+   "sure": 4.4,
+   "z": 1.2,
+   "isaret": [
+    1,
+    2
+   ],
+   "yazi": "Türbinden çıkan buhar <dev fanların> altında soğur.",
+   "ses": "Türbinden çıkan buhar dev fanların altında soğur."
+  },
+  {
+   "kare": "kondenser",
+   "sure": 4.6,
+   "z": 1.6,
+   "isaret": [
+    3,
+    4
+   ],
+   "yazi": "Yeniden sıvı olur ve geri döner. Döngü <kapalıdır>.",
+   "ses": "Yeniden sıvı olur ve geri döner. Döngü kapalıdır."
+  }
+ ]
+}

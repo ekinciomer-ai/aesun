@@ -1,0 +1,117 @@
+{
+ "ascii_04_salincak": {
+  "tip": "tek",
+  "hiz": 1.05,
+  "tr": "[soru] Salıncaklı kule dönünce koltuklar neden dışarı açılır? [dur 0.3] [gizem] Kimse onları itmiyor. [dur 1.2] [anlatici] Kulenin tepesinde bir motor var. Motor, taç denen geniş diski döndürür. [dur 0.2] Koltuklar bu tacın kenarına zincirle asılı. [dur 1.2] [anlatici] Taç dönerken koltuk hep dümdüz gitmek ister. [dur 0.2] Zincir ise onu merkeze doğru çeker. [vurgu] Bu iki kuvvetin dengesi koltuğu dışarı ve yukarı kaldırır. [dur 1.2] [gizem] İşin garip tarafı şu: boş koltukla dolu koltuk aynı açıda açılır. [anlatici] Açı ağırlığa değil, yalnızca hıza bağlıdır. [dur 1.2] [anlatici] Taç iki kat hızlı dönse, açı otuz üç dereceden altmış dereceye çıkar. [dur 0.4] [mutlu] Salıncaklı kule böyle çalışır.",
+  "en": "[soru] Why do the seats on a swing ride fly outward? [dur 0.3] [gizem] Nobody is pushing them. [dur 1.2] [anlatici] There's a motor at the top of the tower. It spins a wide disc called the crown. [dur 0.2] The seats hang from its edge on chains. [dur 1.2] [anlatici] As the crown turns, each seat wants to keep going straight. [dur 0.2] The chain pulls it back toward the center. [vurgu] The balance between those two forces lifts the seat out and up. [dur 1.2] [gizem] Here's the strange part: an empty seat and a full seat swing out to the same angle. [anlatici] The angle depends only on speed, not on weight. [dur 1.2] [anlatici] Spin the crown twice as fast, and the angle jumps from thirty three degrees to sixty. [dur 0.4] [mutlu] And that's how a swing ride works."
+ },
+ "devre_sarj_aleti": {
+  "tip": "tek",
+  "hiz": 1.0,
+  "tr": "[soru] Telefon şarj aletin neden bu kadar küçük? [dur 0.3] [gizem] Eskiden aynı işi yapan adaptörler tuğla gibi ağırdı. [dur 1.0] [anlatici] Prizden iki yüz otuz volt alternatif akım gelir. Telefon ise beş volt doğru akım ister. [dur 1.0] [anlatici] Önce dört diyot akımı tek yöne çevirir. [dur 0.2] Bir kondansatör onu düzleştirir ve üç yüz voltun üstünde bir doğru gerilim biriktirir. [dur 1.0] [heyecan] Şimdi işin sırrı geliyor. [anlatici] Bir transistör bu gerilimi saniyede on binlerce kez açıp kapatır. [dur 0.2] [vurgu] Frekans yükseldikçe trafo küçülür. [dur 0.2] Bu yüzden içindeki trafo bir şeker küpü kadardır. [dur 1.0] [anlatici] Trafo gerilimi düşürür, bir diyot daha doğrultur, çıkışta beş volt kalır. [dur 0.2] [sakin] Küçük bir çip çıkışı ölçer ve ışıkla trafonun öbür tarafına haber yollar. [vurgu] Prizle telefon arasında hiç tel bağlantısı yoktur. [dur 1.0] [mutlu] Hızlı açıp kapatmak, küçük trafo demek. Sıradaki derste uzatma kablosunu açıyoruz.",
+  "en": "[soru] Why is your phone charger so small? [dur 0.3] [gizem] Old adapters doing the same job were as heavy as a brick. [dur 1.0] [anlatici] The wall outlet gives two hundred thirty volts of alternating current. Your phone wants five volts of direct current. [dur 1.0] [anlatici] First, four diodes turn the current into one direction. [dur 0.2] A capacitor smooths it, storing more than three hundred volts of direct voltage. [dur 1.0] [heyecan] Now comes the secret. [anlatici] A transistor switches that voltage on and off tens of thousands of times a second. [dur 0.2] [vurgu] The higher the frequency, the smaller the transformer. [dur 0.2] That's why the transformer inside is the size of a sugar cube. [dur 1.0] [anlatici] It steps the voltage down, another diode rectifies it, and five volts come out. [dur 0.2] [sakin] A tiny chip measures the output and sends a message back across the transformer with light. [vurgu] There is no wire connecting the outlet to your phone. [dur 1.0] [mutlu] Fast switching means a tiny transformer. Next lesson, we open up an extension cord."
+ },
+ "termos": {
+  "tip": "cumle_iki",
+  "tr": [
+   [
+    "[gizem]",
+    "Termos çayını ısıtmaz. Isının kaçacağı yolları kapatır."
+   ],
+   [
+    "[heyecan]",
+    "İşte nasıl."
+   ],
+   [
+    "[anlatici]",
+    "Isı üç yoldan kaçar: dokunarak, havayla taşınarak ve ışık gibi yayılarak."
+   ],
+   [
+    "[anlatici]",
+    "Termosun iki duvarı var. Aradaki hava pompayla çekilmiştir."
+   ],
+   [
+    "[vurgu]",
+    "Arada hava yoksa ısıyı taşıyacak hiçbir şey de yoktur."
+   ],
+   [
+    "[anlatici]",
+    "Duvarlar ayna gibi parlatılır. Çayın yaydığı ısı ışınları geri döner."
+   ],
+   [
+    "[gizem]",
+    "İşin garip tarafı şu: termos soğuğu da aynı şekilde korur."
+   ],
+   [
+    "[anlatici]",
+    "Isı hangi yöne gitmek isterse istesin, yolu kapalıdır."
+   ],
+   [
+    "[gizem]",
+    "En tuhafı, ısının en çok kaçtığı yer duvar değil, ağız ve kapaktır."
+   ],
+   [
+    "[anlatici]",
+    "İki duvar ağızda birleşir. Isı oradan ve kapaktan sızar."
+   ],
+   [
+    "[sakin]",
+    "O yüzden termosu iyice doldur, kapağını sıkı kapat. Önce kaynar suyla çalkalarsan çay daha uzun sıcak kalır."
+   ],
+   [
+    "[mutlu]",
+    "Isıtmak değil, kaçırmamak. İşte böyle."
+   ]
+  ],
+  "en": [
+   [
+    "[gizem]",
+    "A thermos doesn't heat your tea. It closes the paths heat escapes through."
+   ],
+   [
+    "[heyecan]",
+    "Here's how."
+   ],
+   [
+    "[anlatici]",
+    "Heat escapes three ways: by touch, carried by air, and radiated like light."
+   ],
+   [
+    "[anlatici]",
+    "A thermos has two walls. The air between them has been pumped out."
+   ],
+   [
+    "[vurgu]",
+    "With no air in the gap, there's nothing to carry the heat across."
+   ],
+   [
+    "[anlatici]",
+    "The walls are polished like mirrors. Heat rays from the tea bounce right back."
+   ],
+   [
+    "[gizem]",
+    "Here's the strange part: a thermos protects cold drinks the exact same way."
+   ],
+   [
+    "[anlatici]",
+    "Whichever way heat wants to go, the road is closed."
+   ],
+   [
+    "[gizem]",
+    "The weirdest part: most heat doesn't leak through the walls, but through the neck and the lid."
+   ],
+   [
+    "[anlatici]",
+    "The two walls meet at the neck. Heat sneaks out there and through the cap."
+   ],
+   [
+    "[sakin]",
+    "So fill your thermos up and close the lid tight. Rinse it with boiling water first, and your tea stays hot longer."
+   ],
+   [
+    "[mutlu]",
+    "Not heating, just not letting go. So that's how."
+   ]
+  ]
+ }
+}

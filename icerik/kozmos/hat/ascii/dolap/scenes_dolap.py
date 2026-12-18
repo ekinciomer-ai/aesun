@@ -1,5 +1,5 @@
 import sys as _sy, os as _oo; _sy.path.insert(0, _oo.path.join(_oo.path.dirname(_oo.path.abspath(__file__)), '..', 'ortak'))
-from dil import t, yukle; yukle(_oo.path.join(_oo.path.dirname(_oo.path.abspath(__file__)), 'ceviri_en.json'))
+from dil import t as _t, yukle; t = _t; yukle(_oo.path.join(_oo.path.dirname(_oo.path.abspath(__file__)), 'ceviri_en.json'))
 # Kozmos Lab ASCII (açık tema): "Dönme dolap nasıl döner?"
 import numpy as np, math
 from engine import *
@@ -149,7 +149,7 @@ class S2(Scene):  # tahrik
     def labels(self, t):
         ang = -np.pi/2 + 0.17
         cx, cy = (R + 0.55)*math.cos(ang), (R + 0.55)*math.sin(ang)
-        return [((cx, cy, ZR + 0.2), t("LASTİK TEKER")), ((0.0, -R - 1.35, 1.0), t("MOTOR")), ((-2.0, -math.sqrt(R*R - 4), ZR), t("ÇEMBER"))]
+        return [((cx, cy, ZR + 0.2), _t("LASTİK TEKER")), ((0.0, -R - 1.35, 1.0), _t("MOTOR")), ((-2.0, -math.sqrt(R*R - 4), ZR), _t("ÇEMBER"))]
     def particles(self, t):
         base = Scene.particles(self, t)
         # sürtünme kıvılcımları (temas noktası)
@@ -177,7 +177,7 @@ class S3(Scene):  # teller
         ch[idx[s][g > 0.5]] = ord('=')
     def labels(self, t):
         a = math.pi*0.25 + wang(t)
-        return [((0, 0, 0.8), t("GÖBEK + MİL")), ((3.0*math.cos(a + 0.2), 3.0*math.sin(a + 0.2), ZR), t("GERGİN TEL"))]
+        return [((0, 0, 0.8), _t("GÖBEK + MİL")), ((3.0*math.cos(a + 0.2), 3.0*math.sin(a + 0.2), ZR), _t("GERGİN TEL"))]
 
 class S4(Scene):  # kabin
     dur = 7.5
@@ -197,7 +197,7 @@ class S4(Scene):  # kabin
         return base + [(P, c, k)]
     def labels(self, t):
         gx, gy, _ = gondola_pos(self.K, t)
-        return [((gx, gy, 0.3), t("MENTEŞE")), ((gx, gy - 2.0, 0.6), t("YERÇEKİMİ"))]
+        return [((gx, gy, 0.3), _t("MENTEŞE")), ((gx, gy - 2.0, 0.6), _t("YERÇEKİMİ"))]
 
 class S5(Scene):  # kapanış
     dur = 6.0

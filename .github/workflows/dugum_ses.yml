@@ -1,5 +1,5 @@
 name: Düğüm serisi – Chatterbox seslendirme
-# icerik/dugum/ses_kuyruk/*.json eklenince GitHub'ın ayrı makinesinde Chatterbox (MIT) ile Türkçe seslendirir; sunucuya yük yok.
+# icerik/dugum/ses_kuyruk/*.json eklenince GitHub'ın paralel makinelerinde Chatterbox (MIT) ile Türkçe seslendirir; sunucuya yük yok.
 # Çıktı: icerik/dugum/ses_cikti/<kod>__<ad>.mp3
 on:
   push:
@@ -10,31 +10,86 @@ permissions:
   contents: write
 concurrency: { group: dugum-ses, cancel-in-progress: false }
 jobs:
-  ses:
+  plan:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    outputs:
+      dosyalar: ${{ steps.p.outputs.dosyalar }}
+      var: ${{ steps.p.outputs.var }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "icerik/dugum/ses_kuyruk", fetch-depth: 1 }
+      - id: p
+        run: |
+          python3 - <<'PY' >> $GITHUB_OUTPUT
+          import glob, json, os
+          fs = sorted(os.path.basename(p) for p in glob.glob("icerik/dugum/ses_kuyruk/*.json"))
+          print("var=" + ("1" if fs else "0"))
+          print("dosyalar=" + json.dumps(fs))
+          PY
+  ses:
+    needs: plan
+    if: needs.plan.outputs.var == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        dosya: ${{ fromJSON(needs.plan.outputs.dosyalar) }}
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: "icerik/dugum\n.github", fetch-depth: 1 }
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: chatterbox-whisper-small-v1
       - name: Kur
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -q chatterbox-tts faster-whisper
-      - name: Seslendir
+      - name: Seslendir (${{ matrix.dosya }})
         env: { HF_HUB_DISABLE_TELEMETRY: '1', OMP_NUM_THREADS: '4' }
         run: |
-          python icerik/dugum/cb_seslendir.py icerik/dugum/ses_kuyruk /tmp/cb 2>&1 | tee /tmp/c.txt
-          mkdir -p icerik/dugum/ses_cikti
-          for f in /tmp/cb/*.wav; do [ -f "$f" ] && ffmpeg -loglevel error -y -i "$f" -b:a 160k "icerik/dugum/ses_cikti/$(basename "${f%.wav}").mp3"; done
-          grep '^NOT:' /tmp/c.txt | sed 's/^NOT: *//' > icerik/dugum/ses_cikti/gunluk.txt || true
-      - name: Kaydet
-        if: always()
+          mkdir -p /tmp/tek /tmp/cb /tmp/out
+          cp "icerik/dugum/ses_kuyruk/${{ matrix.dosya }}" /tmp/tek/
+          python icerik/dugum/cb_seslendir.py /tmp/tek /tmp/cb 2>&1 | tee /tmp/c.txt
+          for f in /tmp/cb/*.wav; do
+            [ -f "$f" ] && ffmpeg -loglevel error -y -i "$f" -af "loudnorm=I=-16:TP=-1.5:LRA=11" -ar 48000 -b:a 192k "/tmp/out/$(basename "${f%.wav}").mp3"
+          done
+          for f in /tmp/cb/*.json; do [ -f "$f" ] && cp "$f" /tmp/out/; done
+          grep '^NOT:' /tmp/c.txt | sed 's/^NOT: *//' > "/tmp/out/gunluk_${{ matrix.dosya }}.txt" || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cb-${{ matrix.dosya }}
+          path: /tmp/out/*
+          retention-days: 2
+  kaydet:
+    needs: [plan, ses]
+    if: always() && needs.plan.outputs.var == '1'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "icerik/dugum", fetch-depth: 1 }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "cb-*", path: /tmp/all, merge-multiple: true }
+      - name: Birleştir ve kaydet
         run: |
+          mkdir -p icerik/dugum/ses_cikti icerik/dugum/ses_kuyruk/tamam
+          cp /tmp/all/*.mp3 icerik/dugum/ses_cikti/ 2>/dev/null || true
+          cp /tmp/all/*.json icerik/dugum/ses_cikti/ 2>/dev/null || true
+          cat /tmp/all/gunluk_*.txt > icerik/dugum/ses_cikti/gunluk.txt 2>/dev/null || true
+          python3 - <<'PY'
+          import json, os, shutil
+          for fn in json.loads('''${{ needs.plan.outputs.dosyalar }}'''):
+              src = os.path.join("icerik/dugum/ses_kuyruk", fn)
+              if os.path.exists(src):
+                  shutil.move(src, os.path.join("icerik/dugum/ses_kuyruk/tamam", fn))
+          PY
           git config user.name "aesun-yayin"; git config user.email "yayin@aksarayenerji.net"
           git add -A icerik/dugum/ses_cikti icerik/dugum/ses_kuyruk
           git diff --cached --quiet && exit 0
           git commit -qm "Düğüm serisi: Chatterbox sesleri hazır $(TZ=Europe/Istanbul date +'%d.%m %H:%M')"
-          for i in $(seq 1 12); do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && echo itildi && exit 0; sleep $((5 + RANDOM % 20)); done; echo 'NOT: itme başarısız'; exit 1
+          for i in $(seq 1 12); do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && echo itildi && exit 0; sleep $((5 + RANDOM % 15)); done; echo 'NOT: itme başarısız'; exit 1

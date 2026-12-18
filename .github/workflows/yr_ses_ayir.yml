@@ -1,0 +1,40 @@
+name: Yolu Seç çeviri — Türkçe anlatımı ayır (demucs)
+# sunucu/ceviri/yr/*.json için kaynak videodan anlatımı ayırır; arka plan (doğa sesi + müzik) bg/<kod>.m4a olarak kaydedilir.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['sunucu/ceviri/AYIR']
+permissions:
+  contents: write
+concurrency: { group: yr-ses-ayir, cancel-in-progress: false }
+jobs:
+  ayir:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Kur
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q demucs soundfile
+      - name: Ayır
+        run: |
+          mkdir -p sunucu/ceviri/yr/bg /tmp/src /tmp/sep
+          for j in sunucu/ceviri/yr/*.json; do
+            k=$(basename "$j" .json); [ -f "sunucu/ceviri/yr/bg/$k.m4a" ] && continue
+            c=$(python3 -c "import json;print(json.load(open('$j'))['kaynak']['commit'])")
+            git show "$c:sunucu/yt_kuyruk/$k.mp4" > /tmp/src/$k.mp4 || { echo "::warning::$k kaynak yok"; continue; }
+            ffmpeg -v error -y -i /tmp/src/$k.mp4 -vn -ac 2 -ar 44100 /tmp/src/$k.wav
+            python3 -m demucs --two-stems=vocals -n htdemucs -o /tmp/sep /tmp/src/$k.wav
+            ffmpeg -v error -y -i /tmp/sep/htdemucs/$k/no_vocals.wav -c:a aac -b:a 192k sunucu/ceviri/yr/bg/$k.m4a
+            echo "::notice::$k ayrıldı"
+          done
+      - name: Kaydet
+        run: |
+          git config user.name "aesun-yayin"; git config user.email "yayin@aksarayenerji.net"
+          git add sunucu/ceviri/yr/bg; git diff --cached --quiet && exit 0
+          git commit -qm "Yolu Seç çeviri: arka plan sesleri ayrıldı"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

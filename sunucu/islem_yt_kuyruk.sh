@@ -74,7 +74,7 @@ except Exception as _e:
 # publishAt aynı saatle ilk boş güne kaydırılır. Sayaç: /opt/aesun/youtube/hesap_sayac.json (anahtar "YYYY-MM-DD|KANAL")
 from datetime import datetime as _dt, timezone as _tz, timedelta as _td
 HESAP_GUNLUK = 6  # Ömer 10.12.2026: kanal başına günde 6 (önce 4)
-KANAL_GUNLUK = {"YR": 3}  # Ömer 18.12.2026: Yolu Seç günde 3 yayın (13:00/17:00/20:00 düzeni)
+KANAL_GUNLUK = {"YR": 3, "YR_EN": 5, "YR_ES": 5}  # Ömer 18.12.2026: Yolu Seç 3; Wild Path + Camino Salvaje günde 5
 # Tek seferlik istisna (Ömer, 15 Kas 2026 02:04): "15.11'e özel 6 video olsun" — yalnız listedeki maç günü videoları ek hakkı kullanır.
 HESAP_ISTISNA = {"2026-12-09": {"limit": 10, "kodlar": {"YS_D01_BOLUM_4A", "YS_D01_BOLUM_4B", "YS_D01_BOLUM_4C", "YS_D01_FINAL_5A", "YS_D01_FINAL_5B", "YS_D01_FINAL_5C"}}, "2026-11-15": {"limit": 6, "kodlar": {"SPT_FRA_TUR_KALMA_TR", "SPT_FRA_TUR_KALMA_FR"}}, "2026-11-27": {"limit": 8, "kodlar": {"YS_VIRAL_01", "YS_VIRAL_02", "YS_VIRAL_03", "YS_VIRAL_04"}}, "2026-11-28": {"limit": 11, "kodlar": {"YS_B2_DESTEK_01", "YS_B2_DESTEK_02", "YS_B2_DESTEK_03", "YS_B3_DESTEK_01", "YS_B3_DESTEK_02", "YS_B3_DESTEK_03"}}}
 _IST = _tz(_td(hours=3))

@@ -412,6 +412,98 @@ push(fr(D[NS + 2]), (i, n) => ({ k: 'end', u: i / (n - 1) }));
 USAGE.forEach((us, j) => push(fr(D[NS + 3 + j]), (i, n) => ({ k: 'usage', j, u: i / (n - 1) })));
 window.TOTAL = TL.length;
 
+
+// ---------- doğal ip (KN.dogal): ipin tamamı baştan var; serbest kısım elde sarkar, yerde sürüklenir ----------
+const NAT = { seg: 0.085, g: 7.0, sub: 4, it: 16 };
+const LTOT = LOOSE.s[LOOSE.s.length - 1];
+const F0 = TL.findIndex(x => x.k === 'step');
+let sim = null;
+function laidAt(s) {
+  const S = LOOSE.s; let lo = 0, hi = S.length - 1;
+  if (s <= 0) return { p: LOOSE.pts[0].clone(), i: 0 };
+  if (s >= S[hi]) return { p: LOOSE.pts[hi].clone(), i: hi };
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (S[m] < s) lo = m; else hi = m; }
+  const u = (s - S[lo]) / Math.max(1e-6, S[hi] - S[lo]);
+  return { p: LOOSE.pts[lo].clone().lerp(LOOSE.pts[hi], u), i: lo };
+}
+function handTarget(s) {
+  const kal = LTOT - s, lift = Math.min(1, kal / 1.2);
+  const a = laidAt(Math.min(LTOT, s + 1.1 * Math.min(1, kal / 1.1 + 0.001))).p;
+  const L = KN.el || [0, -0.18, 0.42];
+  return a.add(new THREE.Vector3(L[0] * lift, L[1] * lift, L[2] * lift));
+}
+function colliders(p, Ai, yakin) {
+  if (p.z < R) { p.z = R; return true; }
+  if (KN.post === 'tree') { const d = Math.hypot(p.x, p.y), m = 0.44 + R; if (d < m && p.z < 7.5) { p.x *= m / d; p.y *= m / d; } }
+  if (!yakin) return false;
+  const S = LOOSE.pts, lim = Math.max(0, Ai - 14);
+  for (let m = Math.max(0, Ai - 260); m < lim; m += 3) {
+    const q = S[m], dx = p.x - q.x, dy = p.y - q.y, dz = p.z - q.z, d2 = dx * dx + dy * dy + dz * dz, mn = 2 * R * 0.97;
+    if (d2 < mn * mn && d2 > 1e-8) { const d = Math.sqrt(d2), k = (mn - d) / d; p.x += dx * k; p.y += dy * k; p.z += dz * k; }
+  }
+  return false;
+}
+function simStep(s, dt) {
+  const A = laidAt(s), H = handTarget(s);
+  const n = Math.floor((LTOT - s) / NAT.seg);
+  while (sim.pos.length - 1 > n && sim.pos.length > 1) { sim.pos.pop(); sim.prev.pop(); }
+  const N = sim.pos.length - 1;
+  const k = N;
+  const hp = 0, h = dt / NAT.sub, g = NAT.g * h * h, P_ = sim.pos, Q = sim.prev;
+  for (let ss = 0; ss < NAT.sub; ss++) {
+    for (let j = 0; j < N; j++) {
+      const p = P_[j], q = Q[j], yer = p.z <= R * 1.02, dmp = yer ? 0.80 : 0.985;
+      const vx = (p.x - q.x) * dmp, vy = (p.y - q.y) * dmp, vz = (p.z - q.z) * 0.985;
+      q.copy(p); p.x += vx; p.y += vy; p.z += vz - g;
+    }
+    const ua = ss / NAT.sub;
+    for (let it = 0; it < NAT.it; it++) {
+      P_[N].copy(A.p); if (hp >= 0 && hp < N) P_[hp].copy(H);
+      for (let j = 0; j < N; j++) {
+        const a = P_[j], b = P_[j + 1], dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z, d = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1e-6;
+        const df = (d - NAT.seg) / d;
+        const wa = (j === hp) ? 0 : 1, wb = (j + 1 === N || j + 1 === hp) ? 0 : 1, w = wa + wb;
+        if (!w) continue;
+        a.x += dx * df * wa / w; a.y += dy * df * wa / w; a.z += dz * df * wa / w;
+        b.x -= dx * df * wb / w; b.y -= dy * df * wb / w; b.z -= dz * df * wb / w;
+      }
+      if (it % 4 === 3) for (let j = 0; j < N; j++) if (j !== hp) colliders(P_[j], A.i, N - j < 26 || j < 26);
+    }
+  }
+  P_[N].copy(A.p); if (hp >= 0 && hp < N) P_[hp].copy(H);
+  sim.hand = hp >= 0 ? H.clone() : null;
+}
+function simInit(s) {
+  const n = Math.floor((LTOT - s) / NAT.seg), A = laidAt(s), H = handTarget(s), pos = [], prev = [];
+  const L = n * NAT.seg, dz1 = A.p.z - R, dz2 = H.z - R, yer = Math.max(0, L - dz1 - dz2);
+  const dir = H.clone().sub(A.p).setZ(0); if (dir.length() < 1e-3) dir.set(-1, 0, 0); dir.normalize();
+  const yan = new THREE.Vector3(...(KN.yerYon || [0, -1, 0])).normalize();
+  for (let j = 0; j <= n; j++) {
+    const r = (n - j) * NAT.seg; let v;   // r: bağlanma noktasından uzaklık
+    if (r < dz1) v = A.p.clone().setZ(A.p.z - r);
+    else if (r < dz1 + yer) { const t = (r - dz1) / Math.max(1e-6, yer); v = A.p.clone().setZ(R).addScaledVector(yan, Math.sin(t * Math.PI) * yer * 0.35).addScaledVector(dir, t * A.p.distanceTo(H)); }
+    else v = H.clone().setZ(Math.min(H.z, R + (r - dz1 - yer)));
+    pos.push(v); prev.push(v.clone());
+  }
+  sim = { pos, prev, f: -1 };
+  for (let i = 0; i < 150; i++) simStep(s, 1 / FPS);
+}
+function naturalCurve(f, s) {
+  if (!sim || sim.f > f || sim.f < f - 1) {
+    simInit(TL[F0].smax); sim.f = F0;
+    for (let ff = F0 + 1; ff <= f; ff++) { simStep(TL[ff].smax ?? LTOT, 1 / FPS); sim.f = ff; }
+  } else if (sim.f === f - 1) { simStep(s, 1 / FPS); sim.f = f; }
+  const A = laidAt(s), pts = LOOSE.pts.slice(0, A.i + 1), zl = LOOSE.zl.slice(0, A.i + 1);
+  pts.push(A.p.clone()); zl.push(LOOSE.zl[A.i]);
+  for (let j = sim.pos.length - 2; j >= 0; j--) { pts.push(sim.pos[j].clone()); zl.push(0); }
+  const sa = [0]; for (let i = 1; i < pts.length; i++) sa.push(sa[i - 1] + pts[i].distanceTo(pts[i - 1]));
+  // çok kısa aralıkları ayıkla (tüp kırışmasın)
+  const P2 = [pts[0]], Z2 = [zl[0]], S2 = [0];
+  for (let i = 1; i < pts.length; i++) if (pts[i].distanceTo(P2[P2.length - 1]) > 0.02 || i === pts.length - 1) { P2.push(pts[i]); Z2.push(zl[i]); S2.push(S2[S2.length - 1] + pts[i].distanceTo(P2[P2.length - 2])); }
+  window._sim = { n: sim.pos.length, hand: sim.hand, ilk: sim.pos[0], son: sim.pos[sim.pos.length-1], A: A.p, s, LTOT };
+  return { pts: P2, zl: Z2, s: S2 };
+}
+
 function lerpCP(a, b, u) { return a.map((p, i) => KN.world ? [p[0] + (b[i][0] - p[0]) * u, p[1] + (b[i][1] - p[1]) * u, p[2] + (b[i][2] - p[2]) * u, p[3]] : [p[0] + (b[i][0] - p[0]) * u, p[1] + (b[i][1] - p[1]) * u, p[2]]); }
 const $ = id => document.getElementById(id);
 function setText(t, sub, cap, ok, dots, legend) {
@@ -513,7 +605,7 @@ function postFrame(F, f) {
     ground.material.map = ['box', 'sack'].includes(KN.post) ? WOOD_T : GRASS_T;
     let zoom = 0;
     if (F.k === 'title') { TINT = 0.0; setRope(sampleCurve(PT), 1e9); setText(KN.title, KN.sub, '', false, null, false); }
-    else if (F.k === 'step') { setRope(LOOSE, F.smax); setText(KN.title, '', STEPS[F.j][2], false, [F.j, NS], true); }
+    else if (F.k === 'step') { if (KN.dogal) setRope(naturalCurve(f, F.smax), 1e9); else setRope(LOOSE, F.smax); setText(KN.title, '', STEPS[F.j][2], false, [F.j, NS], true); }
     else { const u = F.k === 'tight' ? F.u : 1; setRope(sampleCurve(lerpCP(P, PT, u)), 1e9);
       zoom = F.k === 'end' ? ease(Math.min(1, F.u / 0.5)) : 0;
       setText(KN.title, '', F.k === 'tight' ? KN.tightCap : KN.endCap, F.k === 'end', null, true); }

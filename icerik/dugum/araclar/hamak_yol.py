@@ -4,14 +4,14 @@ import builtins          # ana ipin ekseni (x yönünde uzanır)
 def pt(x, r, phi, lv):       # phi=0: ön yüz (y-), 90: üst, 180: arka, 270: alt
     a = math.radians(phi); return [round(x,3), round(Y0 - r*math.cos(a),3), round(Z0 + r*math.sin(a),3), lv]
 def build(tight):
-    global Y0; Y0 = -0.95 if not tight else -0.6
+    global Y0; Y0 = -0.6
     s = 1.0 if not tight else 0.0
     rI, rw, rt, d = (0.86, 0.62, 0.38, 0.8) if not tight else (0.66, 0.42, 0.33, 0.55)
     gap = 1.15 if not tight else 0.8
     # ağaç + tam tur (eski yol aynen)
-    head = json.load(open('/tmp/head_%s.json' % ('t' if tight else 'l')))
+    head = json.load(open('/tmp/head_t.json'))
     out = head[:]; steps = []
-    x = -1.45 if not tight else -1.35
+    x = -1.35
     for h in range(2):
         st = len(out)
         xb = x - gap                     # sargının başladığı yer

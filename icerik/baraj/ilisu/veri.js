@@ -1,0 +1,19 @@
+window.CFG = {
+  ad: 'ILISU BARAJI', yukseklik: 135,
+  cap: [
+    "Dicle'yi durduran dev. Önü beton, içi kaya. Ilısu Barajı nasıl yapıldı?",
+    "5 Ağustos 2006. Mardin ile Şırnak sınırında, Dicle'nin vadisinde temel atıldı.",
+    "İlk iş, nehri dağın içinden açılan tünellere çevirmek. Vadi tabanı kurudu.",
+    "Bu gövdenin içinde kil yok, sıkıştırılmış kaya var. Suyu ön yüzdeki beton tutacak.",
+    "24 milyon m³ kaya, silindirlerle sıkıştırılarak katman katman serildi.",
+    "Gövde temelden 135 metreye çıktı. Sonra ön yüzü dev beton plakalarla kaplandı.",
+    "Santrale 6 türbin yerleşti. Her biri 200 MW.",
+    "2019 yazında su tutulmaya başlandı ve vadi dolmaya başladı.",
+    "Önü beton kaplı kaya dolgu barajlar arasında, dolgu hacmiyle dünyada birinci.",
+    "1.200 MW gücüyle yılda 4 milyar kWh'ten fazla elektrik üretiyor.",
+    "Sence serinin sıradaki barajı hangisi olsun? Yorumlara yaz!"
+  ],
+  chip: [null, null, ["DERİVASYON", "Dicle tünellere"], ["KAYA DOLGU", "kil çekirdek yok"], ["24 MİLYON m³", "sıkıştırılmış kaya"],
+    ["135 m", "temelden yükseklik"], ["6 × 200 MW", "türbin-jeneratör"], ["2019", "su tutma"], ["DÜNYADA 1.", "dolgu hacmi (CFRD)"], ["1.200 MW", "kurulu güç"], null],
+  yil: [null, [2006, 2006], [2007, 2008], [2009, 2010], [2010, 2014], [2014, 2017], [2017, 2018], [2019, 2019], [2019, 2020], null, null]
+};

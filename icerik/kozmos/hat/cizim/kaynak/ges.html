@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Kozmos Lab · Çizim Seti · GES</title>
+<link rel="stylesheet" href="lib/pafta.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head><body>
+<script type="module">
+import {pafta} from './lib/pafta.js';
+const P = pafta({ad:'Güneş santrali', no:'KZ-GES-001', kart:'ENERJİ · IŞIKTAN ŞEBEKEYE', golge:45,
+  fazlar:[['IŞIK','--co'],['DC','--pw'],['İNVERTER','--blue'],['ŞEBEKE','--in']], ticks:['güneş','panel','inverter','trafo','şebeke']}, {
+  kapak:{on:[0,1,2,3], ortho:74, cam:[70,72,40], look:[9,0,3], sheet:'1 / 3', scale:'1:500',
+    h1:'Panel <em>düz</em> akım üretir, şebeke <em>dalga</em> ister.',
+    lede:'Güneş santrali: paneller doğru akım üretir, inverter onu alternatif akıma çevirir, trafo gerilimi yükseltip şebekeye verir.',
+    figtag:'FIG. 01', figtxt:'Arazi tipi GES · izometrik · 9 masa', figshow:'İZOMETRİK · AKIŞ', pn:'01–08', pt:'Tüm saha', pq:'"ışıktan prize"'},
+  inverter:{on:[2], cam:[-3,7,25], look:[0,2.6,0], fov:28, sheet:'2 / 3', scale:'1:5',
+    h1:'İnverter akımı saniyede <em>binlerce kez</em> açıp kapatır.',
+    lede:'Yarı iletken anahtarlar düz akımı çok hızlı kıyar. Çıkıştaki bobinler bu kırpıntıları yumuşatıp şebekeyle aynı dalgayı çizer.',
+    figtag:'FIG. 02', figtxt:'String inverter · kapak kesiti · 3 faz çıkış', figshow:'KESİT · DALGA', pn:'03', pt:'Çevirme', pq:'"kıy, yumuşat, eşle"'},
+  trafo:{on:[3], dark:true, cam:[9,6.8,12.5], look:[0,1.3,-.4], fov:34, sheet:'3 / 3', scale:'1:50',
+    h1:'Şehre gitmeden önce gerilim <em>kırk kat</em> yükselir.',
+    lede:'Trafo köşkü: alçak gerilim girer, trafo yükseltir, orta gerilim hücreleri şebekeye bağlar. Yüksek gerilim, kayıpsız uzak yolculuk demek.',
+    figtag:'FIG. 03', figtxt:'Trafo köşkü · gece paftası · kesit', figshow:'KESİT · GERİLİM', pn:'04', pt:'Şebeke', pq:'"yükselt, bağla"'},
+});
+const {THREE, KARE, M, box, cyl, rod, pipe, ghost, arrow, instances, heat, mat, fat, S, DARK} = P;
+const panelM = new THREE.MeshStandardMaterial({color:0x1e3a8a, metalness:.4, roughness:.25});
+let LBL=[], NOTES=[];
+
+if (KARE==='kapak'){
+  box(70,.3,44,M.slab,[4,.15,0],{edge:.25,shadow:false});
+  // panel masaları: 3 sıra x 3 sütun, 25° eğim
+  const tilt = 25*Math.PI/180;
+  const rows=[-14,-4,6], cols=[-22,-6,10];
+  for (const z of rows) for (const x of cols){
+    const g = new THREE.Group(); g.position.set(x,2.2,z); g.rotation.x = -tilt; S.add(g);
+    for (let i=0;i<7;i++) for (let j=0;j<2;j++){
+      const p = new THREE.Mesh(new THREE.BoxGeometry(1.95,.08,1.95), panelM); p.position.set(-6.3+i*2.1, 0, -1+j*2.05);
+      p.castShadow=true; P.edges(p,.75); g.add(p);
+    }
+    for (const dx of [-5,0,5]){ rod([x+dx,0,z+1.4],[x+dx,1.6,z+1.4],.12,M.frame); rod([x+dx,0,z-1.4],[x+dx,2.9,z-1.4],.12,M.frame); }
+    pipe([[x+7,1.2,z],[x+8,.4,z],[17,.4,z]], .12, mat(0xe2482d));
+  }
+  // string inverterler (sıra sonlarında)
+  for (const z of rows){ box(1.2,1.6,.6,M.body,[18,1.6,z]); rod([18,0,z],[18,.8,z],.1,M.frame); }
+  // AC toplama hattı → AC pano → köşk
+  pipe([[18.6,.4,-14],[20,.3,-14],[20,.3,6],[20,.3,12],[23,.3,12]], .16, mat(0x2563eb));
+  box(1.6,2,1,M.body,[23,1,12]);
+  // trafo köşkü
+  box(6,3,3.4,M.concrete,[29,1.5,12]); box(6.4,.3,3.8,M.frame,[29,3.15,12]);
+  pipe([[24,1.4,12],[26,1.4,12]], .16, mat(0x2563eb));
+  // OG hat + direk
+  for (const x of [36,46]){ rod([x,0,14],[x,11,14],.25,M.frame); box(4,.3,.3,M.frame,[x,10.4,14]); }
+  for (const dz of [-1.6,0,1.6]){ pipe([[32,3,12+dz*.3],[36,10.2,14+dz]], .05, M.dark,30); pipe([[36,10.2,14+dz],[41,9.2,14+dz],[46,10.2,14+dz]], .05, M.dark,30); }
+  // meteoroloji istasyonu
+  rod([-30,0,12],[-30,5,12],.12,M.frame); box(1.2,.06,.8,panelM,[-30,5.1,12],{rot:[-.4,0,0]}); cyl(.25,.25,.3,M.steel,[-29.3,5.3,12]);
+  // çit (kesik)
+  ghost(new THREE.BoxGeometry(66,1.8,40), [4,.9,0], null, [1.2,.8]);
+  // güneş ışığı okları
+  for (const [x,z] of [[-22,-14],[-6,-4],[10,6]]) arrow([x+2,8,z-3],[-.15,-1,.35],'co',1.4);
+  arrow([20,1.2,0],[0,0,1],'bl',1.1); arrow([39,10,14],[1,0,0],'in',1.1);
+  LBL=[
+    {n:1,t:'Panel masası',a:[-22,3,-4.5]},
+    {n:2,t:'Fotovoltaik panel',a:[-6,2.7,-14.5]},
+    {n:3,t:'Kazık + konstrüksiyon',a:[5,1.4,7.4]},
+    {n:4,t:'DC kablo (string)',a:[14,.5,-4]},
+    {n:5,t:'String inverter',a:[18,2.3,-14]},
+    {n:6,t:'AC toplama panosu',a:[23,2,12]},
+    {n:7,t:'Trafo köşkü',a:[29,3.3,12]},
+    {n:8,t:'Orta gerilim hattı',a:[46,10.6,14]},
+    {n:9,t:'Meteoroloji istasyonu',a:[-30,5.2,12]},
+  ];
+}
+
+if (KARE==='inverter'){
+  // dolap: arka plaka katı, kapak hayalet
+  box(10,7,.3,M.body,[0,3.5,-1.6]);
+  ghost(new THREE.BoxGeometry(10,7,3.4), [0,3.5,0]);
+  // soğutucu kanatlar (arkadan taşar)
+  for (let i=0;i<14;i++) box(.08,3.4,1.4,M.steel,[-.6+i*.32,3.4,-2.45],{edge:.4});
+  box(4.8,3.6,.2,M.steel,[1.5,3.4,-1.75]);
+  // DC girişleri (kırmızı/siyah)
+  for (let i=0;i<3;i++){ cyl(.16,.16,.7,mat(0xe2482d),[-4.2+i*.5,.25,.6]); cyl(.16,.16,.7,M.dark,[-4.2+i*.5,.25,-.2]); }
+  // DC ayırıcı
+  box(1.2,1.4,.6,M.body,[-3.8,1.8,-1]); box(.25,.9,.2,mat(0xe2482d),[-3.8,1.8,-.6]);
+  // MPPT bobini (toroid)
+  P.add(new THREE.TorusGeometry(.75,.32,24,48), M.copper, [-2.2,4.8,-.9], {thr:60, edge:.5});
+  // kondansatör bankası
+  for (let i=0;i<4;i++) cyl(.4,.4,1.6,mat(0x2563eb,{metalness:.4}),[-1.6+i*.9,1.9,-.7]);
+  // IGBT köprüsü (soğutucu üstünde)
+  box(2.4,1.2,.5,M.motor,[1.6,4.4,-1.3]); for (let i=0;i<3;i++) box(.5,.5,.12,M.steel,[.9+i*.7,4.4,-1]);
+  // çıkış filtresi: 3 bobin (faz renkleri)
+  [0xe2482d,0xd97706,0x0ea5e9].forEach((c,i)=>{ cyl(.42,.42,1.2,M.copper,[3.2+i*.0,5.3-i*1.3,-.8],{rot:[Math.PI/2,0,0]}); cyl(.46,.46,.25,heat(c),[3.2,5.3-i*1.3,-.15],{rot:[Math.PI/2,0,0],edge:.4}); });
+  // AC terminali
+  [0xe2482d,0xd97706,0x0ea5e9,0x22c55e].forEach((c,i)=> cyl(.18,.18,.7,mat(c),[2.6+i*.5,.25,.3]));
+  // fan
+  cyl(.8,.8,.3,M.motor,[-.4,6.4,-1.2],{rot:[Math.PI/2,0,0]});
+  // bakır baralar
+  pipe([[-3.8,1.1,-1],[-2.6,1.2,-1],[-2.2,4,-1]],.07,M.copper); pipe([[-1.8,4.8,-1],[0,4.4,-1.2],[.4,4.4,-1.2]],.07,M.copper);
+  pipe([[2.8,4.4,-1.2],[3.2,4.9,-.8]],.07,M.copper); pipe([[3.2,2.7,-.8],[3.4,1,.1],[3.6,.6,.3]],.07,M.copper);
+  // dalga çizimleri: DC düz → PWM → sinüs (dolap üstünde)
+  const wave = (pts, color) => P.lines(pts, color, 3.4);
+  const Y0=8.2, Z0=0;
+  wave([[-4.6,Y0+.6,Z0],[-2,Y0+.6,Z0]], 0xe2482d);
+  const pwm=[]; let x=-1.4; const w=[.08,.14,.22,.26,.22,.14,.08,.08,.14,.22,.26,.22,.14,.08]; w.forEach((d,i)=>{ const s=i<7?1:-1;
+    pwm.push([x,Y0,Z0],[x,Y0+.6*s,Z0],[x+d,Y0+.6*s,Z0],[x+d,Y0,Z0],[x+.19,Y0,Z0]); x+=.19; });
+  wave(pwm, 0x2563eb);
+  const sn=[]; for(let i=0;i<=60;i++){ const t=i/60; sn.push([1.9+t*2.8, Y0+.6*Math.sin(t*Math.PI*2), Z0]); } wave(sn, 0x0ea5e9);
+  arrow([-1.75,Y0+.3,Z0],[1,0,0],'ex',.35); arrow([1.55,Y0+.3,Z0],[1,0,0],'ex',.35);
+  LBL=[
+    {n:1,t:'DC girişi (string)',a:[-3.7,.6,.6]},
+    {n:2,t:'DC ayırıcı',a:[-3.8,2.4,-.6]},
+    {n:3,t:'MPPT bobini',a:[-2.2,5.5,-.6]},
+    {n:4,t:'Kondansatör bankası',a:[-.25,2.7,-.4]},
+    {n:5,t:'IGBT köprüsü',a:[1.6,5,-1]},
+    {n:6,t:'Soğutucu kanatlar',a:[3,2,-2.4]},
+    {n:7,t:'Çıkış filtresi',a:[3.4,4,-.15]},
+    {n:8,t:'AC çıkış (3 faz)',a:[3.3,.6,.3]},
+  ];
+  NOTES=[{a:[-3.3,Y0+.6,Z0],t:'DC',c:'--pw',dy:-22},{a:[0,Y0+.6,Z0],t:'PWM',c:'--blue',dy:-22},{a:[3.3,Y0+.6,Z0],t:'AC 50 Hz',c:'--in',dy:-22}];
+}
+
+if (KARE==='trafo'){
+  box(14,.3,6,M.slab,[0,-.15,0],{edge:.3,shadow:false});
+  // köşk: arka + sol duvar katı, ön + sağ hayalet, çatı hayalet
+  box(10,3.4,.25,M.concrete,[0,1.7,-2.1]); box(.25,3.4,4.2,M.concrete,[-5,1.7,0]);
+  ghost(new THREE.BoxGeometry(10.2,3.4,4.4),[0,1.7,0]);
+  // AG pano
+  box(1.6,2.4,.8,M.body,[-3.8,1.2,-1.5]);
+  for (let i=0;i<3;i++) for (let j=0;j<2;j++) box(.35,.5,.1,M.motor,[-4.2+j*.8,.6+i*.7,-1.05],{edge:.4});
+  // trafo: tank + radyatör + buşingler
+  box(2.2,1.9,1.4,mat(0x64748b,{metalness:.5}),[-.6,1.05,-.6]);
+  for (const sx of [-1,1]) for (let i=0;i<8;i++) box(.06,1.5,.9,M.steel,[-.6+sx*1.35+sx*i*.0,1,-1.05+i*.13],{edge:.3});
+  for (let i=0;i<3;i++){ cyl(.1,.14,.7,mat(0xf1f5f9,{roughness:.2}),[-1.2+i*.6,2.35,-.6]); for (let k=0;k<3;k++) cyl(.17,.17,.06,mat(0xf1f5f9),[-1.2+i*.6,2.15+k*.18,-.6],{edge:.3}); }
+  for (let i=0;i<4;i++) cyl(.06,.06,.35,M.copper,[-1.3+i*.45,2.15,-.05],{edge:.3});
+  // OG hücreleri
+  for (let i=0;i<3;i++){ box(1,2.8,1.1,mat(0x94a3b8,{metalness:.4}),[2.2+i*1.05,1.4,-1.4]); box(.4,.3,.05,mat(0x0ea5e9,{emissive:0x0ea5e9,emissiveIntensity:.5}),[2.2+i*1.05,2.2,-.84],{edge:.3}); }
+  // kablolar
+  pipe([[-6.8,.15,-.5],[-5.2,.2,-.6],[-3.8,.1,-.9],[-3.8,.3,-1.4]], .12, mat(0x2563eb));
+  pipe([[-3,2.2,-1.5],[-2,2.6,-.4],[-1.3,2.35,-.05]], .1, M.dark);
+  pipe([[-.6,2.7,-.6],[.6,3,-.8],[1.8,2.9,-1.4]], .08, mat(0xe2482d));
+  pipe([[4.3,.2,-1.4],[5.6,.1,-.6],[7.2,.1,-.6]], .12, mat(0xe2482d));
+  // topraklama
+  pipe([[-5,.05,1.6],[0,.05,1.9],[4.8,.05,1.6]], .05, mat(0x22c55e));
+  arrow([-6.4,.5,-.5],[1,0,0],'bl',.6); arrow([6.8,.5,-.6],[1,0,0],'pw',.6);
+  LBL=[
+    {n:1,t:'AC kablo girişi',a:[-6.2,.2,-.5]},
+    {n:2,t:'AG pano',a:[-3.8,2.3,-1.1]},
+    {n:3,t:'Yükseltici trafo',a:[-.6,1.6,.1]},
+    {n:4,t:'Soğutma radyatörü',a:[.75,1.4,-.3]},
+    {n:5,t:'OG buşingi',a:[-.6,2.7,-.6]},
+    {n:6,t:'OG hücreleri',a:[3.25,2.6,-.85]},
+    {n:7,t:'Şebekeye çıkış',a:[6.6,.2,-.6]},
+    {n:8,t:'Topraklama',a:[2,.05,1.85]},
+  ];
+  NOTES=[{a:[-3.8,3.2,-1.5],t:'0,8 kV',c:'--blue',dy:-10},{a:[3.25,3.4,-1.4],t:'34,5 kV',c:'--pw',dy:-10}];
+}
+P.bitir(LBL, NOTES);
+</script>
+</body></html>

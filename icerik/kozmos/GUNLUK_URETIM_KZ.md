@@ -1,0 +1,77 @@
+# Kozmos Lab · Günlük üretim (günde 5 video, TR + EN)
+
+Ömer 18.12.2026: "Günde 5 video yap, EN versiyonunu da aynı şekilde yap."
+Her gün 5 yeni video üretilir. Her videonun Türkçesi **Kozmos Lab TR** (`KZ_TR`), İngilizcesi **Kozmos Lab** (`KZ_EN`) kanalına gider.
+Yani günde 10 yükleme. Bu dosya günlük görevin iş tarifidir; harfiyen uygula.
+
+## Değişmez kurallar
+- **Ücretli araç YOK.** Higgsfield, Topview, vidIQ üretimi, ElevenLabs, ücretli görsel/video modeli kullanılmaz. Her şey kodla ve ücretsiz araçlarla.
+- **Her seri kendi tarzında.** Bir serinin konusunu başka seriye taşıma. Konu tekrarı yok (aşağıdaki "yapılanlar" listeleri + `docs/yayin/yayin.json`).
+- **Seslendirme şart.** Ses: Chatterbox `cb_charon` (ücretsiz, Ses Atölyesi). TR işinde `"dil":"tr"`, EN işinde `"dil":"en"`. Aynı videoda tek ses.
+- **Ses yayından önce konuşma tanımayla denetlenir** (`ses_hizala.yml`, faster-whisper). Anlamsız ses, kesik kelime, tekrar varsa o cümle yeniden okutulur. Altyazı kelime zamanlarına bağlıdır.
+- **Elle iş bırakma.** Yükleme dahil her şey otomatik: video sunucuya, kart `sunucu/yt_kuyruk/`'a.
+- Ömer'in bilgisayarında hiçbir şey çalıştırma. Depo herkese açık: e-posta, hesap, kanal kimliği, şifre yazma.
+- EN sürüm TR'nin birebir çevirisi değil, doğal İngilizce anlatımdır; bilgi ve sahne sırası aynı kalır. Sayılar seslendirme metninde yazıyla.
+
+## Günlük dağılım (5 video)
+| # | Seri | Tarz | Kaynak (bu depoda) |
+|---|---|---|---|
+| 1-2 | Çizim Seti · Büyük Sistemler | testit3d teknik pafta, three.js | `hat/cizim/` |
+| 3 | ASCII Sistem Turu | ASCII SDF raymarch, açık tema, 1440×2560 | `hat/ascii/` |
+| 4 | Devre Atölyesi | how-its-wired 3B devre dersi | `hat/devre/` |
+| 5 | Aslında Nasıl Çalışır? | Blender (bpy) gerçekçi kesit, so.thats.how | `hat/nasil/` |
+
+DNA kartları: `hat/<seri>/dna_karti.md`. Konu listeleri: `hat/cizim/buyuk_sistemler.md`, `hat/cizim/icerik_fikirleri.md`, `hat/nasil/icerik_fikirleri.md`. Liste biterse aynı tarza uyan yeni konu bul (web araması, rakamları kaynaktan doğrula).
+
+## İki aşamalı akış (ses kuyruğu saatler sürer)
+Durum dosyası: `icerik/kozmos/gunluk/durum.json` → `{"KOD": {"seri", "konu", "asama", "tarih", "not"}}`.
+Aşamalar: `senaryo` → `ses_bekliyor` → `ses_hazir` → `denetim` → `render` → `kuyrukta` (ya da `sorun`).
+Her çalışmada:
+1. `bash icerik/kozmos/hat/hazirla.sh` (araçlar + `/mnt/project-files/...` yolları depodaki kopyaya bağlanır).
+2. **Önce bekleyenleri ilerlet:** `ses_bekliyor` olanların mp3'ü `sunucu/vox_kuyruk/cikti/` altına geldiyse denetle → render → kuyruğa koy.
+3. **Sonra bugünün partisi:** bugün için durum dosyasında 5 kod yoksa 5 konu seç, TR+EN senaryo yaz, sahneyi/sayfayı kur, ses işlerini TEK commit'te push et (`ses_bekliyor`).
+4. Durum dosyasını ve bu klasördeki "yapılanlar" listesini güncelle, commit + push.
+
+## Seslendirme
+- İş dosyası: `sunucu/vox_kuyruk/<ad>.json` → `{"ad","ses":"cb_charon","hiz","oto_ton":false,"dil":"tr|en","metin"}`. Push `ses_atolyesi.yml`'i başlatır. Çıktı `sunucu/vox_kuyruk/cikti/<YYYYMMDD_HHMMSS>_<ad>.mp3` (git pull ile gelir).
+- Ad kalıbı: `kozmos_<seri>_<NN>_<konu>[_bKK]_<tr|en>`. Çizim Seti'nde **her blok ayrı iş** (`_b00…_b99`), diğerlerinde bölüm başına tek iş, sahneler arası `[dur 1.2]`.
+- Denetim: mp3'ü `sunucu/ses_kuyruk/cikti/<ONEK>_TR_<parça>.mp3` ya da `<ONEK>_EN_<parça>.mp3` adıyla koy, `gh api -X POST repos/ekinciomer-ai/aesun/actions/workflows/ses_hizala.yml/dispatches -f ref=main -f 'inputs[onek]=<ONEK>' -f 'inputs[klasor]=<klasör>'`. `_TR_` / `_EN_` adı dili seçer. Kelime JSON'u gelince metinle karşılaştır (uyum < 0.8 ya da uydurma "Altyazı M.K." vb. = çöp ses → o cümleyi yeniden okut).
+- Bilinen tuzaklar (TR): "conta" → "djonta" yaz; "ray/raya/jant" kelimelerinden kaçın; "rezistans" whisper'da "rezisten" çıkar (ses hatası değil). Chatterbox cümle sonuna anlamsız ses ekleyebilir: son kelimeden sonrasını kes.
+
+## Seri ayrıntıları
+### Çizim Seti (TR + EN)
+- Sayfa: `hat/cizim/kaynak/<konu>.html` (ortak `lib/pafta.js`). 3 pafta: `kapak` + 2 kesit (biri `dark:true` gece paftası).
+- EN: sayfa aynı kalır, `kaynak/ceviri/<konu>.en.json` sözlüğü (TR metin → EN). `pafta.js` `?dil=en` ile çevirir.
+- Çekim: sunucu `cd hat/cizim/kaynak && setsid python3 -m http.server 8765 --bind 127.0.0.1 &`, sonra
+  `SAYFA=<konu> ONEK=KZ_<AD> DIL=tr node render_dil.mjs /mnt/project-files/testit3d/kareler kapak k2 k3`
+  ve `DIL=en ONEK=KZEN_<AD>` ile `/mnt/project-files/testit3d/kareler_en`. Çıkan `<ONEK>_eksik.json` boş olmalı (yalnız ölçek/FIG/sayı kalabilir).
+- Metin: TR `hat/cizim/video/<konu>.json`, EN `hat/cizim/video/en/<konu>.json` (alanlar: `onek, cikti, son, bloklar[kare,sure,z,isaret,yazi,ses], kareler_dir, cikti_dir, marka`). EN `marka`: "Kozmos Lab · Drawing Set", imza "And that's how.".
+- Kurgu: `python3 kurgu.py <json> --parcalar <blok mp3 klasörü>` (b00.mp3…b99.mp3 + kelime json'ları).
+- Örnek: 12 tesis (GES…doğalgaz) TR+EN hazır; EN ses işleri `kozmos_cizimen_NN_<konu>_bKK_en`.
+
+### ASCII Sistem Turu (TR + EN)
+- `hat/ascii/<seri>/{engine,scenes_*,render_*,audio_*}.py`, ortak `hat/ascii/ortak/{dil,altyazi,duzelt}.py`.
+- EN: `DIL=en` ortam değişkeni + `<seri>/ceviri_en.json` (başlıklar, HUD, etiketler). Yeni bölümde ekrana yazılan her metni `t("...")` ile sar.
+- Ses → ASR → `ortak/duzelt.py vox.json ham.mp3 asr.json çıkış` → `SURELER`, `ALTYAZI` env ile render.
+- Yapılan: dönme dolap, hız treni, atlıkarınca (EN ses işleri `kozmos_ascii_0N_*_en`). Sıradaki önerilen: salıncaklı dönme kule, çarpışan otolar, gondol, vinç, asansör…
+
+### Devre Atölyesi (TR + EN)
+- `hat/devre/<konu>.html` + `motor.js` + `stil.css`; kareler `kareler.mjs`; ses `ses_v3.py`; karışım `mix.py`.
+- EN: sayfanın `<konu>_en.html` kopyası (metinler çevrilmiş), `altyazi_<konu>_en.json`, `zaman_<konu>_en.json`.
+- Yapılan: el feneri, saç kurutma (EN'leri henüz yok: boş günde tamamla). Sıradaki: telefon şarj aleti, uzatma kablosu/sigorta, kaçak akım rölesi, merdiven otomatiği…
+
+### Aslında Nasıl Çalışır? (TR + EN)
+- Blender: `hat/nasil/<konu>/sahne.py` (bpy, Cycles CPU). Görüntüde yazı yok → **render bir kez**, iki dile aynı kareler.
+- Yazı/altyazı kurguda eklenir (ASS). EN: aynı kurgu, EN ses + EN altyazı. İmza TR "İşte böyle." / EN "So that's how."
+- Render yavaş (~3 sa): önce ses, sonra render (çekim süreleri cümlelere göre). Konteyner yeniden başlarsa `cek.py` kaldığı yerden devam eder.
+- Yapılan: düdüklü tencere, yoğuşmalı kombi, termosifon (EN'leri henüz yok). Sıradaki: `hat/nasil/icerik_fikirleri.md` (4: doğalgaz kokusu …).
+
+## Yayın
+1. Video ≥ 95 MB ise `split -b 95M` → `<KOD>.mp4.parcaNN` + `sha256.txt`, `tam/` klasöründe ayrı bir dala (ör. `kozmos-gunluk-YYYYMMDD`) push.
+2. `gh api -X POST .../actions/workflows/orman_video.yml/dispatches -f ref=main -f 'inputs[adim]=sunucuya' -f 'inputs[planlar]=<dal>:<KOD> <dal>:<KOD2>'` → sunucuda `/opt/aesun/video_bekleyen/<KOD>.mp4`.
+3. `sunucu/yt_kuyruk/<KOD>.json`: `kanal` KZ_TR / KZ_EN, `tur` Short, `kategori` 27, `seri`, `publishAt` (TR 12:30-21:30 arası boş saatler; EN 21:30/02:30 kitle saatleri), `baslik` (≤ 70 kr, #shorts), `aciklama` (kodla üretildi + seslendirme yapay zekâ sesidir beyanı), `etiketler`, `sentetik` true, `ureten` "Claude", `ust_bant_izinli` true, `muzik_lisans`, `sunucu_video`.
+   Kodlar: TR `KZ_<SERI>_<NN>_<KONU>`, EN `KZEN_<SERI>_<NN>_<KONU>`.
+4. Kanal günlük sınırı `islem_yt_kuyruk.sh` (`KANAL_GUNLUK`) ile; dolarsa yayın ertesi güne kayar, iş silinmez.
+
+## Bildirim
+Bitince Ömer'e en çok 5 satır: her video TR/EN başlık + yayın saati; ertelenen ve nedeni. Önizleme mp4'lerini (540p) ekle.

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Kozmos Lab · Çizim Seti · Fırçasız drone motoru</title>
+<link rel="stylesheet" href="lib/pafta.css">
+<style>
+.bar div{opacity:.32;font-size:16px;padding:9px 8px;text-align:center}
+.legend{display:flex;gap:26px;font-family:var(--mono);font-size:18px;color:var(--ink-2);margin-top:14px}
+.legend span::before{content:"";display:inline-block;width:16px;height:16px;border-radius:3px;margin-right:8px;vertical-align:-2px;background:var(--c)}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head>
+<body>
+<div class="zones"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+<div class="zonesL"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span></div>
+<div class="hdr">
+  <div class="logo"><svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="7" fill="#f08a1c"/><ellipse cx="20" cy="20" rx="17" ry="7" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(-25 20 20)"/></svg>Kozmos<b>Lab</b></div>
+  <div class="crumb">Çizim Seti / Teknoloji / <strong>Drone motoru</strong></div>
+</div>
+<div class="fig"><span class="figtag" id="figtag"></span><span class="figtxt" id="figtxt"></span><span class="figshow" id="figshow">KESİT · ETİKET</span></div>
+<div class="head"><h1 id="h1"></h1><p class="lede" id="lede"></p></div>
+<canvas id="c"></canvas>
+<svg id="ov"></svg>
+<div class="tb">
+  <div><small>ÇİZİM NO</small>KZ-DM-001</div><div><small>ÖLÇEK</small>3:1</div><div><small>PAFTA</small><span id="sheet">1 / 3</span></div>
+</div>
+<div class="card">
+  <div class="ch"><i>A</i>KOMÜTASYON · 6 ADIM = 1 ELEKTRİK TURU</div>
+  <div class="phase"><span class="n" id="pn"></span><span class="t" id="pt"></span><span class="q" id="pq"></span></div>
+  <div class="bar" id="bar"></div>
+  <div class="legend"><span style="--c:var(--pw)">A fazı</span><span style="--c:var(--in)">B fazı</span><span style="--c:var(--co)">C fazı</span><span style="--c:var(--ex)">boşta</span></div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from './lib/RoomEnvironment.js';
+import {LineSegments2} from './lib/LineSegments2.js';
+import {LineSegmentsGeometry} from './lib/LineSegmentsGeometry.js';
+import {LineMaterial} from './lib/LineMaterial.js';
+
+const P = new URLSearchParams(location.search);
+const KARE = P.get('kare') || 'kapak';
+const KARELER = {
+  kapak: {step:0, explode:0, sheet:'1 / 3', cam:[42,40,66], look:[0,6,0],
+    h1:'Drone motorunda <em>dönen kısım</em> dışarıda.',
+    lede:'Bobinler yerinden hiç kıpırdamaz. Mıknatıslı dış çan, sırayla elektrik verilen bobinlerin peşinden döner.',
+    figtag:'FIG. 01', figtxt:'Dış rotorlu fırçasız motor · 12 diş · 14 mıknatıs',
+    pn:'01', pt:'A → B', pq:'"çek, it, kovala"'},
+  adim: {step:1, explode:0, sheet:'2 / 3', cam:[33,56,58], look:[0,6,0], field:true,
+    h1:'Mıknatıs, <em>bir sonraki</em> bobini kovalar.',
+    lede:'Sürücü kart A ve C bobinlerini açar, mıknatıslar o dişlere çekilir. Yetiştikleri an akım sıradaki dişe geçer.',
+    figtag:'FIG. 02', figtxt:'Adım 02 · A+ C− açık · B boşta · üstten kesit',
+    pn:'02', pt:'A → C', pq:'"yetişti, sıradakine geç"'},
+  karanlik: {step:3, explode:1, sheet:'3 / 3', cam:[60,42,96], look:[0,11,0], dark:true,
+    h1:'Fırça yok, <em>kıvılcım yok</em>, aşınan tek parça rulman.',
+    lede:'Patlatılmış görünüm: pervane, mıknatıslı çan, rulman, sargılı stator ve gövde. Dönen parçaya kablo gitmez.',
+    figtag:'FIG. 03', figtxt:'Patlatılmış görünüm · gece paftası', pn:'04', pt:'B → A', pq:'"temas yok"'},
+};
+const K = KARELER[KARE];
+if (K.dark) document.body.classList.add('dark');
+const CSS = n => getComputedStyle(document.body).getPropertyValue(n).trim();
+for (const id of ['h1','lede','figtag','figtxt','pn','pt','pq','sheet']) document.getElementById(id).innerHTML = K[id];
+if (K.explode) document.getElementById('figshow').textContent = 'PATLATILMIŞ · ETİKET';
+
+// 6 adımlı komütasyon: [+faz, -faz]
+const STEPS = [['A','B'],['A','C'],['B','C'],['B','A'],['C','A'],['C','B']];
+const PH = {A:'--pw', B:'--in', C:'--co'};
+const bar = document.getElementById('bar');
+STEPS.forEach(([p,n],i)=>{ const d=document.createElement('div'); d.textContent=`${p}+ ${n}−`;
+  d.style.background=`var(${PH[p]})`; if(i===K.step) d.classList.add('on'); bar.appendChild(d); });
+
+// ---- sahne
+const DARK = !!K.dark, W = 1080, H = 960, TOP = 590;
+const cv = document.getElementById('c');
+const R = new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:true, preserveDrawingBuffer:true});
+R.setPixelRatio(2); R.setSize(W, H, false);
+R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.ACESFilmicToneMapping;
+R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+const S = new THREE.Scene();
+S.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
+const cam = new THREE.PerspectiveCamera(30, W/H, 1, 1000);
+cam.position.set(...K.cam); cam.lookAt(...K.look);
+S.add(new THREE.HemisphereLight(0xffffff, DARK?0x0c1626:0xdfe6ef, DARK?.5:.9));
+const sun = new THREE.DirectionalLight(0xffffff, DARK?1.4:2.0);
+sun.position.set(30,80,40); sun.castShadow = true; sun.shadow.mapSize.set(2048,2048); sun.shadow.radius = 8;
+Object.assign(sun.shadow.camera,{left:-60,right:60,top:60,bottom:-60,near:1,far:250}); S.add(sun);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(400,400), new THREE.ShadowMaterial({opacity:DARK?.35:.12}));
+ground.rotation.x = -Math.PI/2; ground.position.y = -8 - (K.explode?8:0); ground.receiveShadow = true; S.add(ground);
+
+const INK = DARK ? 0xe8eef7 : 0x0f1b2d;
+const LW = {edge:2.2, hidden:1.8};
+function fat(geo, color, width, op, dashed=false, dash=[1.1,.8]){
+  const g = new LineSegmentsGeometry().fromEdgesGeometry(geo);
+  const m = new LineMaterial({color, linewidth:width, transparent:true, opacity:op, dashed, dashSize:dash[0], gapSize:dash[1]});
+  m.resolution.set(W, H);
+  const l = new LineSegments2(g, m); if (dashed) l.computeLineDistances(); return l;
+}
+const edges = (mesh, op=.7, thr=30) => { mesh.add(fat(new THREE.EdgesGeometry(mesh.geometry, thr), INK, LW.edge, op)); return mesh; };
+function add(geo, mat, pos, {edge=.7, rot, parent=S, thr=30}={}){
+  const m = new THREE.Mesh(geo, mat); m.position.set(...pos); if (rot) m.rotation.set(...rot);
+  m.castShadow = true; m.receiveShadow = true; if (edge) edges(m, edge, thr); parent.add(m); return m;
+}
+const col = h => new THREE.Color(h);
+const M = {
+  alu:    new THREE.MeshStandardMaterial({color:0xc8d3e2, metalness:.85, roughness:.32}),
+  dark:   new THREE.MeshStandardMaterial({color:0x2a3a52, metalness:.5, roughness:.4}),
+  steel:  new THREE.MeshStandardMaterial({color:0xd8dee8, metalness:1, roughness:.2}),
+  lam:    new THREE.MeshStandardMaterial({color:0x5f6e85, metalness:.7, roughness:.45}),
+  copper: new THREE.MeshStandardMaterial({color:0xb87333, metalness:.9, roughness:.35}),
+  magN:   new THREE.MeshStandardMaterial({color:0x3d4b61, metalness:.6, roughness:.35}),
+  magS:   new THREE.MeshStandardMaterial({color:0xe6ebf2, metalness:.6, roughness:.3}),
+  prop:   new THREE.MeshStandardMaterial({color:DARK?0x24364f:0x172a45, roughness:.5}),
+  ghost:  new THREE.MeshBasicMaterial({color:DARK?0x38bdf8:0xffffff, transparent:true, opacity:DARK?.05:.18, depthWrite:false, side:THREE.DoubleSide}),
+};
+const PHC = {A:0xe2482d, B:0x0ea5e9, C:0xd97706};
+const phaseMat = (p, on) => new THREE.MeshStandardMaterial({color:PHC[p], emissive:PHC[p], emissiveIntensity:on?.55:0, metalness:.3, roughness:.4});
+
+const EX = K.explode ? 1 : 0;
+const rotorG = new THREE.Group(); rotorG.position.y = EX*13; S.add(rotorG);
+const propG  = new THREE.Group(); propG.position.y  = EX*22; S.add(propG);
+const baseG  = new THREE.Group(); baseG.position.y  = -EX*8; S.add(baseG);
+
+// gövde (taban): X kollu alüminyum
+add(new THREE.CylinderGeometry(8,9,3,48), M.alu, [0,-3.5,0], {parent:baseG, thr:40});
+for (let i=0;i<4;i++){ const a=i*Math.PI/2+Math.PI/4;
+  add(new THREE.BoxGeometry(14,2,4), M.alu, [Math.cos(a)*9,-4,Math.sin(a)*9], {rot:[0,-a,0], parent:baseG});
+  add(new THREE.CylinderGeometry(1,1,2.2,20), M.dark, [Math.cos(a)*14,-4,Math.sin(a)*14], {parent:baseG, edge:.5, thr:40}); }
+
+// stator: göbek + 12 diş + sargılar
+const NT = 12;
+add(new THREE.CylinderGeometry(5,5,8,48), M.lam, [0,5,0], {thr:40});
+const active = STEPS[K.step];
+const toothPhase = i => ['A','B','C'][i%3];
+for (let i=0;i<NT;i++){
+  const a = i/NT*Math.PI*2, c=Math.cos(a), s=Math.sin(a);
+  add(new THREE.BoxGeometry(6,8,1.8), M.lam, [c*8,5,s*8], {rot:[0,-a,0]});
+  add(new THREE.BoxGeometry(1,8,3.8), M.lam, [c*11,5,s*11], {rot:[0,-a,0]});
+  const ph = toothPhase(i);
+  const on = K.field && active.includes(ph);
+  const wm = K.field ? (on ? phaseMat(ph,true) : M.copper) : (K.explode ? phaseMat(ph,false) : M.copper);
+  add(new THREE.BoxGeometry(3.6,9.4,3.4), wm, [c*8.2,5,s*8.2], {rot:[0,-a,0], edge:.55});
+}
+// mil + rulman
+const shaft = add(new THREE.CylinderGeometry(1.4,1.4,24,32), M.steel, [0,12,0], {parent:rotorG, thr:40});
+shaft.position.y = 6;
+const brg = add(new THREE.TorusGeometry(2.4,.8,16,40), M.steel, [0,9.8,0], {rot:[Math.PI/2,0,0], edge:.5, thr:60});
+if (EX){ brg.position.y = 9.8 + 8; }
+
+// rotor çanı: hayalet dış silindir + kesik kenar, kapak
+const bellGeo = new THREE.CylinderGeometry(14,14,11,64,1,true);
+const bell = new THREE.Mesh(bellGeo, M.ghost); bell.position.y = 5; rotorG.add(bell);
+const bellE = fat(new THREE.EdgesGeometry(new THREE.CylinderGeometry(14,14,11,64)), DARK?0x7dd3fc:0x5f6e85, LW.hidden, .85, true); bellE.position.y = 5; rotorG.add(bellE);
+// kapak: arka yarısı katı alüminyum (kesit), ön yarısı hayalet
+add(new THREE.CylinderGeometry(14,14,1.4,64,1,false,Math.PI*.35,Math.PI*1.3), M.alu, [0,11.2,0], {parent:rotorG, thr:40});
+const capG = new THREE.CylinderGeometry(14,14,1.4,64); const cap = new THREE.Mesh(capG, M.ghost); cap.position.y = 11.2; rotorG.add(cap);
+// arka yarı çan duvarı katı (kesik yüzey)
+add(new THREE.CylinderGeometry(14,14,11,64,1,true,Math.PI*.35,Math.PI*1.3), new THREE.MeshStandardMaterial({color:0xc8d3e2, metalness:.85, roughness:.32, side:THREE.DoubleSide}), [0,5,0], {parent:rotorG, edge:0});
+// mıknatıslar: 14 adet, N/S sırayla; ön çeyrek kesitte kaldırıldı
+const NM = 14, rot0 = K.step*Math.PI/42;
+for (let i=0;i<NM;i++){
+  const a = i/NM*Math.PI*2 + rot0, c=Math.cos(a), s=Math.sin(a);
+  const front = (s > .2 && c > -.6);   // kameraya bakan ön kısım
+  if (front && !EX) continue;
+  add(new THREE.BoxGeometry(.9,9,4.6), i%2?M.magS:M.magN, [c*13,5,s*13], {rot:[0,-a,0], parent:rotorG, edge:.6});
+}
+// pervane: göbek + 2 bükümlü kanat
+add(new THREE.CylinderGeometry(3,3.4,3,40), M.prop, [0,14,0], {parent:propG, thr:40});
+add(new THREE.CylinderGeometry(1.2,1.2,1,24), M.steel, [0,16,0], {parent:propG, edge:.5, thr:40});
+for (const sgn of [1,-1]){
+  const g = new THREE.BoxGeometry(30,.7,5.2,24,1,1);
+  const p = g.attributes.position;
+  for (let k=0;k<p.count;k++){ const x=p.getX(k), t=Math.abs(x)/30;
+    const tw = (x*sgn>0?1:-1)*(.45 - .35*t);                     // uçlara doğru azalan büküm
+    const z=p.getZ(k)*(1-.5*t), y=p.getY(k);
+    p.setY(k, y*Math.cos(tw) - z*Math.sin(tw)); p.setZ(k, y*Math.sin(tw) + z*Math.cos(tw)); }
+  g.computeVertexNormals();
+  const b = add(g, M.prop, [sgn*16,14.2,0], {parent:propG, edge:.6, thr:25});
+  b.rotation.y = -0.55;
+  b.position.set(sgn*16*Math.cos(.55), 14.2, sgn*16*Math.sin(.55));
+}
+// faz kabloları
+const wire = (pts, color) => { const crv = new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)));
+  const m = new THREE.Mesh(new THREE.TubeGeometry(crv, 60, .55, 12), new THREE.MeshStandardMaterial({color, roughness:.5}));
+  m.castShadow = true; baseG.add(m); };
+[['A',-1.6],['B',0],['C',1.6]].forEach(([ph,dz])=> wire([[-6,-3,dz],[-14,-4.5,dz*1.6],[-24,-6,dz*2.2],[-32,-6.5,dz*2.6]], PHC[ph]));
+
+// eksen çizgisi (noktalı-kesik, teknik resim)
+const axis = fat(new THREE.EdgesGeometry(new THREE.BoxGeometry(.001, K.explode?52:34, .001)), DARK?0x7dd3fc:0x2563eb, 1.6, .7, true, [2.4,.9]);
+axis.position.y = K.explode?14:6; S.add(axis);
+
+// manyetik alan okları (adım karesi)
+if (K.field){
+  const arc = (r, a0, a1, color) => {
+    const pts=[]; for(let t=0;t<=24;t++){ const a=a0+(a1-a0)*t/24; pts.push(new THREE.Vector3(Math.cos(a)*r, 12.6, Math.sin(a)*r)); }
+    const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),40,.35,8), new THREE.MeshBasicMaterial({color}));
+    S.add(m);
+    const head = new THREE.Mesh(new THREE.ConeGeometry(1.1,2.6,20), new THREE.MeshBasicMaterial({color}));
+    const e = pts[pts.length-1], d = e.clone().sub(pts[pts.length-3]).normalize();
+    head.position.copy(e); head.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), d); S.add(head);
+  };
+  arc(17.5, -0.4, 1.1, 0x2563eb);
+  arc(17.5, Math.PI-0.4, Math.PI+1.1, 0x2563eb);
+}
+
+R.render(S, cam);
+
+// ---- etiketler
+const proj = v => { const p = new THREE.Vector3(...v).project(cam); return [(p.x+1)/2*W, TOP + (1-p.y)/2*H]; };
+const ey = EX;
+const backA = Math.PI*1.05;
+const C = [
+  {n:1, t:'Pervane',              a:[-16*Math.cos(.55)*.75, 14.6+ey*22, -16*Math.sin(.55)*.75]},
+  {n:2, t:'Mıknatıslı çan (rotor)', a:[Math.cos(-.2)*14, 9+ey*13, Math.sin(-.2)*14]},
+  {n:3, t:'Neodimyum mıknatıs',   a:[Math.cos(backA)*12.4, 7+ey*13, Math.sin(backA)*12.4]},
+  {n:4, t:'Bobin (sargı)',        a:[Math.cos(Math.PI*2/12*2)*8.2, 9.8, Math.sin(Math.PI*2/12*2)*8.2]},
+  {n:5, t:'Stator dişi',          a:[Math.cos(Math.PI*2/12*1)*11.5, 2, Math.sin(Math.PI*2/12*1)*11.5]},
+  {n:6, t:'Mil',                  a:[0, 17+ey*13, 0]},
+  {n:7, t:'Rulman',               a:[1.7, 9.8+ey*8, 1.7]},
+  {n:8, t:'Faz kabloları',  a:[-24,-6-ey*8,0]},
+];
+const ov = document.getElementById('ov'), NS='http://www.w3.org/2000/svg';
+const el = (tag, at, txt) => { const e=document.createElementNS(NS,tag); for (const k in at) e.setAttribute(k,at[k]); if(txt) e.textContent=txt; ov.appendChild(e); return e; };
+const pts = C.map(c=>({...c, p:proj(c.a)}));
+const cx = proj([0,6,0])[0];
+const sides = {L:[],R:[]};
+for (const c of pts) (c.p[0] < cx ? sides.L : sides.R).push(c);
+// dengele: bir taraf 5'ten fazlaysa merkeze en yakını öbür tarafa
+while (sides.L.length > 5){ sides.L.sort((a,b)=>b.p[0]-a.p[0]); sides.R.push(sides.L.shift()); }
+while (sides.R.length > 5){ sides.R.sort((a,b)=>a.p[0]-b.p[0]); sides.L.push(sides.R.shift()); }
+const MINY=650, MAXY=1440, GAP=76;
+for (const k of ['L','R']){
+  const arr = sides[k].sort((a,b)=>a.p[1]-b.p[1]); let y = MINY;
+  for (const c of arr){ c.y = Math.max(y, Math.min(MAXY, c.p[1])); y = c.y+GAP; }
+  for (let i=arr.length-1, lim=MAXY; i>=0; i--){ arr[i].y = Math.min(arr[i].y, lim); lim = arr[i].y-GAP; }
+}
+const leader=CSS('--leader'), lblbg=CSS('--label-bg'), surface=CSS('--surface'), ink=CSS('--ink');
+for (const k of ['L','R']) for (const c of sides[k]){
+  const left = k==='L', circX = left?250:830, elbowX = left?circX+40:circX-40;
+  el('polyline',{points:`${circX+(left?22:-22)},${c.y} ${elbowX},${c.y} ${c.p[0]},${c.p[1]}`, fill:'none', stroke:leader, 'stroke-width':2});
+  el('circle',{cx:c.p[0], cy:c.p[1], r:4.5, fill:ink});
+  el('circle',{cx:circX, cy:c.y, r:22, fill:surface, stroke:ink, 'stroke-width':2.5});
+  el('text',{x:circX, y:c.y+8, 'text-anchor':'middle', class:'num'}, String(c.n));
+  const lines = c.t.length > 16 && c.t.includes(' ') ? [c.t.slice(0,c.t.indexOf(' ')), c.t.slice(c.t.indexOf(' ')+1)] : [c.t];
+  lines.forEach((ln,j)=>{
+    const t = el('text',{x:left?circX-36:circX+36, y:c.y+10+(j-(lines.length-1)/2)*34, 'text-anchor':left?'end':'start', class:'lbl'}, ln);
+    const bb = t.getBBox(); const r = el('rect',{x:bb.x-8,y:bb.y-3,width:bb.width+16,height:bb.height+6,fill:lblbg}); ov.insertBefore(r,t);
+  });
+}
+// ölçü: çan çapı (Ø28)
+if (false){
+  const rgt = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,0).setY(0).normalize().multiplyScalar(14);
+  const a = proj([-rgt.x,-1,-rgt.z]), b = proj([rgt.x,-1,rgt.z]);
+  const off = 70;
+  el('line',{x1:a[0],y1:a[1]+off,x2:b[0],y2:b[1]+off,stroke:CSS('--blue'),'stroke-width':2.5});
+  for (const q of [a,b]) el('circle',{cx:q[0],cy:q[1]+off,r:5,fill:CSS('--blue')});
+  el('text',{x:(a[0]+b[0])/2, y:(a[1]+b[1])/2+off+38, 'text-anchor':'middle', class:'num', style:`fill:${CSS('--blue')}`}, 'Ø 28 mm');
+}
+await document.fonts.ready;
+document.body.dataset.ready = '1';
+</script>
+</body>
+</html>

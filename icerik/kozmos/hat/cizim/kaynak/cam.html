@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Kozmos Lab · Çizim Seti · Cam şişe fabrikası</title>
+<link rel="stylesheet" href="lib/pafta.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head><body>
+<script type="module">
+import {pafta} from './lib/pafta.js';
+const P = pafta({ad:'Cam şişe fabrikası', no:'KZ-CS-001', kart:'HAT · KUMDAN ŞİŞEYE', golge:50,
+  fazlar:[['HARMAN','--ex'],['ERGİTME','--pw'],['ŞEKİL','--co'],['TAVLAMA','--blue']], ticks:['kum+soda','eriyik','damla','şişe','palet']}, {
+  kapak:{on:[0,1,2,3], ortho:76, cam:[70,62,44], look:[4,3,0], sheet:'1 / 3', scale:'1:500',
+    h1:'Bir cam şişe, <em>kum, soda ve kireçtir.</em>',
+    lede:'Cam şişe fabrikası: hammaddeler karıştırılır, fırında eritilir, eriyik damlalara kesilir, kalıplarda şişirilir ve yavaşça soğutulup paketlenir.',
+    figtag:'FIG. 01', figtxt:'Cam ambalaj hattı · izometrik', figshow:'İZOMETRİK · AKIŞ', pn:'01–09', pt:'Tüm hat', pq:'"karıştır, erit, şişir"'},
+  kalip:{on:[2], cam:[1,11,34], look:[1,4,0], fov:40, sheet:'2 / 3', scale:'1:10',
+    h1:'Şişe, bir damla camın <em>iki kalıpta</em> şişirilmesiyle doğar.',
+    lede:'Kızgın damla ilk kalıba düşer, ağzı ve kaba şekli verilir. Kol onu ters çevirip ikinci kalıba taşır, basınçlı hava son şeklini verir.',
+    figtag:'FIG. 02', figtxt:'IS makinesi · bir istasyon · şişir-şişir', figshow:'SIRA · KESİT', pn:'05–06', pt:'Şekil', pq:'"düşür, çevir, şişir"'},
+  firin:{on:[1], dark:true, cam:[24,15,32], look:[0,3,0], fov:36, sheet:'3 / 3', scale:'1:200',
+    h1:'Cam fırını yıllarca <em>hiç sönmez.</em>',
+    lede:'Ergitme fırını gece gündüz çalışır; soğursa refrakter tuğlalar çatlar. Alevler eriyiğin üstünden geçer, atık ısı yan odalardaki tuğlalarda depolanıp geri kazanılır.',
+    figtag:'FIG. 03', figtxt:'Rejeneratif ergitme fırını · gece paftası · kesit', figshow:'KESİT · SICAKLIK', pn:'03', pt:'Ergitme', pq:'"hiç durma"'},
+});
+const {THREE, KARE, M, box, cyl, rod, pipe, ghost, arrow, instances, heat, mat, S, add} = P;
+let LBL=[], NOTES=[];
+const glow = (c=0xf08a1c, i=.8) => new THREE.MeshStandardMaterial({color:c, emissive:c, emissiveIntensity:i, roughness:.3});
+const glassM = new THREE.MeshPhysicalMaterial({color:0x6fbf73, transparent:true, opacity:.6, roughness:.05, metalness:0, clearcoat:1});
+const bottlePts = s => [[0,0],[1.1,0],[1.2,.15],[1.2,2.4],[1.05,2.9],[.5,3.6],[.42,4.2],[.5,4.3],[.5,4.45],[0,4.45]].map(([r,y])=>new THREE.Vector2(r*s,y*s));
+const bottle = (pos, s, m) => add(new THREE.LatheGeometry(bottlePts(s),40), m, pos, {thr:40, edge:.5});
+
+if (KARE==='kapak'){
+  box(84,.3,40,M.slab,[4,.15,0],{edge:.25,shadow:false});
+  // 1 hammadde siloları
+  [['kum',0xe6d3a3],['soda',0xf1f5f9],['kireç',0xd6d3d1],['cam kırığı',0x6fbf73]].forEach(([n,c],i)=>{ cyl(2,2,9,M.body,[-34+i*4.6,5.5,-13]); cyl(2,.5,1.8,M.body,[-34+i*4.6,.9,-13]); });
+  // 2 karıştırıcı
+  box(5,4,5,M.paint,[-18,2,-13]); pipe([[-34,1,-13],[-20.5,1,-13]],.3,M.frame);
+  // konveyör → fırın
+  rod([-15.5,2,-13],[-8,7,-6],.7,M.belt||M.dark);
+  // 3 ergitme fırını + rejeneratörler
+  box(16,6,10,M.concrete,[0,3,-4]); add(new THREE.CylinderGeometry(6,6,16,40,1,false,-Math.PI/2.4,Math.PI/1.2), mat(0xb45309), [0,5.8,-4],{rot:[0,0,Math.PI/2]});
+  box(16,7,3,mat(0x7c2d12),[0,3.5,-11]); box(16,7,3,mat(0x7c2d12),[0,3.5,3]);
+  cyl(1,1,14,M.concrete,[-10,7,-12]);
+  // 4 besleyici kanal (forehearth)
+  box(10,1.5,2,heat(0xd97706),[13,4.2,-4]);
+  // 5 IS makinesi (8 istasyon)
+  box(14,4,4,M.paint,[22,2.5,-4]); for (let i=0;i<8;i++) box(1.3,1.6,1.3,M.steel,[16+i*1.7,5.3,-4],{edge:.5});
+  // taşıma bandı + 6 tavlama fırını (lehr)
+  box(2,.4,14,M.dark,[30,2.8,3]); box(6,3,22,M.body,[30,1.8,14]); ghost(new THREE.BoxGeometry(6,3.2,22),[30,1.8,14]);
+  instances(new THREE.CylinderGeometry(.3,.3,1,10), glow(0xf08a1c,.6), 60, (o,rr,i)=>{ o.position.set(28+ (i%5)*1, 3.7, 4+Math.floor(i/5)*1.5); });
+  // 7 kontrol + 8 paketleme + 9 palet
+  box(4,3,4,M.body,[22,1.5,22]); box(2,.4,8,M.dark,[25,2.8,22],{rot:[0,Math.PI/2,0]});
+  box(6,5,6,M.paint,[12,2.5,22]);
+  for (let i=0;i<3;i++){ box(3,.3,3,mat(0xb08968),[2-i*4,.45,22]); box(2.8,2.4,2.8,mat(0x6fbf73,{transparent:true,opacity:.7}),[2-i*4,1.8,22],{edge:.5}); }
+  arrow([-26,9.6,-13],[1,0,0],'ex',1.3); arrow([8,7.8,-4],[1,0,0],'pw',1.3); arrow([22,6.6,-4],[0,-1,0],'co',1.3); arrow([30,3.6,24],[0,0,1],'bl',1.3);
+  LBL=[
+    {n:1,t:'Hammadde siloları',a:[-29,10,-11]},
+    {n:2,t:'Harman karıştırıcı',a:[-18,4,-10.5]},
+    {n:3,t:'Ergitme fırını',a:[0,8,-1]},
+    {n:4,t:'Rejeneratör',a:[0,7,4.5]},
+    {n:5,t:'Besleyici kanal',a:[13,5,-3]},
+    {n:6,t:'IS makinesi',a:[22,6,-2]},
+    {n:7,t:'Tavlama fırını',a:[30,3.4,18]},
+    {n:8,t:'Kalite kontrol',a:[22,3,24]},
+    {n:9,t:'Paketleme + palet',a:[-2,3,23.4]},
+  ];
+}
+
+if (KARE==='kalip'){
+  box(28,.3,10,M.slab,[0,-.15,0],{edge:.25,shadow:false});
+  box(26,1.2,6,M.paint,[0,.6,0]);
+  // besleyici + makas + damla
+  box(3,1.6,2,heat(0xd97706),[-9,9.4,0]); cyl(.5,.5,1.2,M.steel,[-9,8.1,0]);
+  box(2.2,.15,.6,M.steel,[-9,7.4,.3],{edge:.4}); box(2.2,.15,.6,M.steel,[-9,7.25,-.3],{edge:.4});
+  cyl(.45,.45,1.6,glow(),[-9,5.8,0],{edge:.4});
+  // 1. kalıp (ön kalıp) iki yarım, hayalet + içinde parison (ağız aşağıda)
+  for (const s of [-1,1]) ghost(new THREE.CylinderGeometry(1.7,1.7,4.4,32,1,true,s>0?0:Math.PI,Math.PI),[-9+s*.25,3.4,0]);
+  const par = add(new THREE.LatheGeometry(bottlePts(.68).map(v=>new THREE.Vector2(v.x*.75,v.y)),32), glow(0xf08a1c,.6), [-9,4.75,0],{edge:.4,thr:40}); par.rotation.x=Math.PI; par.position.y=4.95;
+  box(1.2,.5,1.2,M.steel,[-9,1.45,0],{edge:.4});
+  // ters çevirme kolu (yay ok)
+  rod([-7.6,3,0],[-4,6,0],.18,M.steel); rod([-4,6,0],[-1.4,3,0],.18,M.steel); cyl(.4,.4,.6,M.motor,[-4,6,0],{rot:[Math.PI/2,0,0]});
+  P.lines(Array.from({length:31},(_,i)=>{const a=Math.PI*(1-i/30); return [-4.5+Math.cos(a)*3.6, 4+Math.sin(a)*3.6, .9];}),0x2563eb,3);
+  arrow([-.9,4,.9],[0,-1,0],'bl',.5);
+  // 2. kalıp (son kalıp) hayalet + parlayan şişe
+  for (const s of [-1,1]) ghost(new THREE.CylinderGeometry(1.9,1.9,4.6,32,1,true,s>0?0:Math.PI,Math.PI),[1+s*.25,3.5,0]);
+  bottle([1,1.2,0],.95, glow(0xf08a1c,.45));
+  cyl(.9,.9,.8,M.steel,[1,6.3,0]); rod([1,7.4,0],[1,6.7,0],.15,M.steel);
+  arrow([1,7.9,0],[0,-1,0],'in',.5);
+  // çıkış: soğuyan şişeler bantta
+  box(10,.3,1.6,M.dark,[9,1.35,0]);
+  bottle([6,1.5,0],.95,glow(0xd97706,.25)); bottle([9,1.5,0],.95,new THREE.MeshPhysicalMaterial({color:0x9a6b3a,transparent:true,opacity:.75,roughness:.1})); bottle([12,1.5,0],.95,glassM);
+  LBL=[
+    {n:1,t:'Besleyici',a:[-9,10,1]},
+    {n:2,t:'Makas',a:[-8,7.4,.6]},
+    {n:3,t:'Cam damlası',a:[-9,6.2,.45]},
+    {n:4,t:'Ön kalıp',a:[-10.6,3.4,.6]},
+    {n:5,t:'Ters çevirme kolu',a:[-4,6,.4]},
+    {n:6,t:'Son kalıp',a:[2.8,3.6,.6]},
+    {n:7,t:'Şişirme havası',a:[1,7,.2]},
+    {n:8,t:'Soğuyan şişe',a:[12,4,0]},
+  ];
+  NOTES=[{a:[-9,5.2,-1],t:'≈ 1100 °C',c:'--pw',dx:70,dy:40}];
+}
+
+if (KARE==='firin'){
+  box(30,.3,20,M.slab,[0,-.15,0],{edge:.25,shadow:false});
+  const L=16, W=8;
+  // havuz: arka yarı + taban katı, ön yarı hayalet
+  box(L,1,W,M.concrete,[0,.5,0]); box(L,3.4,1,M.concrete,[0,2.2,-W/2]); box(1,3.4,W,M.concrete,[-L/2,2.2,0]); box(1,3.4,W,M.concrete,[L/2,2.2,0]);
+  ghost(new THREE.BoxGeometry(L,3.4,1),[0,2.2,W/2]);
+  add(new THREE.BoxGeometry(L-1,2.2,W-1), glow(0xf08a1c,.75), [0,2,0],{edge:.4});
+  // harman örtüsü (yüzen hammadde)
+  instances(new THREE.BoxGeometry(.9,.25,.9), mat(0xe6d3a3), 40, (o,rr,i)=>{ o.position.set(-6.5+rr()*5, 3.2, -3+rr()*6); o.rotation.y=rr()*3; });
+  // tavan kemeri (hayalet)
+  ghost(new THREE.CylinderGeometry(5,5,L,40,1,true,-Math.PI/2.6,Math.PI/1.3),[0,3,0],[0,0,Math.PI/2]);
+  // alevler (portlardan karşıya)
+  for (let i=0;i<4;i++){ const f=new THREE.Mesh(new THREE.ConeGeometry(.7,6,20,1,true), new THREE.MeshBasicMaterial({color:0xffb020,transparent:true,opacity:.7,side:THREE.DoubleSide})); f.rotation.x=Math.PI/2; f.position.set(-5+i*3.2,4.4,-1.2); S.add(f); }
+  for (let i=0;i<4;i++) box(1.4,1,1,M.concrete,[-5+i*3.2,4.4,-W/2-.4],{edge:.4});
+  // rejeneratör odaları (iki yan), dama tuğlaları
+  for (const z of [-W/2-3.2, W/2+3.2]){
+    if (z<0) box(L,7,4,mat(0x7c2d12),[0,3.5,z],{edge:.5});
+    if (false) { ghost(new THREE.BoxGeometry(L,7,4.02),[0,3.5,z]); for (let i=0;i<10;i++) for (let k=0;k<6;k++) box(1.2,.5,3.4,heat(k<3?0xe2482d:0xd97706),[-7+i*1.55,.8+k*.9,z],{edge:.25}); }
+  }
+  // boğaz + besleyici kanal
+  box(4,1.4,2,glow(0xd97706,.6),[L/2+2,1.8,0],{edge:.4});
+  // baca
+  cyl(1.2,1.2,14,M.concrete,[-L/2-3,7,-W/2-3.2]);
+  arrow([-4,4.4,1.2],[0,0,1],'pw',.8); arrow([L/2+3.6,2.6,0],[1,0,0],'co',.8);
+  LBL=[
+    {n:1,t:'Harman girişi',a:[-6,3.4,-1]},
+    {n:2,t:'Cam eriyiği',a:[2,2.8,3.6]},
+    {n:3,t:'Brülör portları',a:[1.4,4.4,-W/2-.4]},
+    {n:4,t:'Alev',a:[4.6,4.4,1.6]},
+    {n:5,t:'Tavan kemeri',a:[0,7.4,0]},
+    {n:6,t:'Rejeneratör odası',a:[-4,6.4,-W/2-1.2]},
+    {n:7,t:'Boğaz + besleyici',a:[L/2+2,2.6,1]},
+    {n:8,t:'Baca',a:[-L/2-3,12,-W/2-2]},
+  ];
+  NOTES=[{a:[0,3.1,W/2],t:'≈ 1500 °C',c:'--pw',dy:30}];
+}
+P.bitir(LBL, NOTES);
+</script>
+</body></html>

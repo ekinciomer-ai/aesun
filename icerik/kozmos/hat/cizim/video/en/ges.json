@@ -1,0 +1,110 @@
+{
+ "onek": "KZEN_GES",
+ "cikti": "KozmosLab_DrawingSet_01_SolarPlant_EN",
+ "son": [
+  "From light to socket.",
+  "And that's how."
+ ],
+ "bloklar": [
+  {
+   "kare": "kapak",
+   "sure": 4.0,
+   "z": 1.0,
+   "yazi": "Solar panels make electricity. But not the kind in your <socket>.",
+   "ses": "Solar panels make electricity. But not the kind in your socket."
+  },
+  {
+   "kare": "kapak",
+   "sure": 4.2,
+   "z": 2.0,
+   "isaret": [
+    2,
+    1
+   ],
+   "yazi": "A panel makes <direct current>: electricity flowing one way.",
+   "ses": "A panel makes direct current: electricity flowing one way."
+  },
+  {
+   "kare": "kapak",
+   "sure": 4.0,
+   "z": 2.0,
+   "isaret": [
+    4,
+    5
+   ],
+   "yazi": "Cables carry this current to the <inverters>.",
+   "ses": "Cables carry this current to the inverters."
+  },
+  {
+   "kare": "kapak",
+   "sure": 4.4,
+   "z": 2.0,
+   "isaret": [
+    7,
+    8
+   ],
+   "yazi": "But the grid wants current that flips direction <50 times> a second.",
+   "ses": "But the grid wants current that flips direction fifty times a second."
+  },
+  {
+   "kare": "inverter",
+   "sure": 3.4,
+   "z": 1.0,
+   "yazi": "The <inverter> does the translation.",
+   "ses": "The inverter does the translation."
+  },
+  {
+   "kare": "inverter",
+   "sure": 4.8,
+   "z": 1.9,
+   "isaret": [
+    5
+   ],
+   "yazi": "Semiconductor switches turn the current on and off <thousands of times> a second.",
+   "ses": "Semiconductor switches turn the current on and off thousands of times a second."
+  },
+  {
+   "kare": "inverter",
+   "sure": 4.8,
+   "z": 1.9,
+   "isaret": [
+    7,
+    8
+   ],
+   "yazi": "Coils smooth the pieces, and out comes <the same wave as the grid>.",
+   "ses": "Coils smooth the pieces, and out comes the same wave as the grid."
+  },
+  {
+   "kare": "trafo",
+   "sure": 3.4,
+   "z": 1.0,
+   "yazi": "Last stop: the <transformer kiosk>.",
+   "ses": "Last stop: the transformer kiosk."
+  },
+  {
+   "kare": "trafo",
+   "sure": 4.8,
+   "z": 1.9,
+   "isaret": [
+    3,
+    5
+   ],
+   "yazi": "The transformer lifts voltage <from 0.8 kV to 34.5 kV>.",
+   "ses": "The transformer lifts voltage from zero point eight kilovolts to thirty-four point five kilovolts."
+  },
+  {
+   "kare": "trafo",
+   "sure": 4.6,
+   "z": 1.9,
+   "isaret": [
+    6,
+    7
+   ],
+   "yazi": "High voltage means <less loss> on the long road.",
+   "ses": "High voltage means less loss on the long road."
+  }
+ ],
+ "kareler_dir": "/mnt/project-files/testit3d/kareler_en",
+ "cikti_dir": "/mnt/project-files/testit3d/video/en",
+ "marka": "Kozmos Lab · Drawing Set"
+}

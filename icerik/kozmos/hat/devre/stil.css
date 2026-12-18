@@ -1,0 +1,76 @@
+@font-face{font-family:SofiaSans;src:url(lib/fonts/sofia-sans-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:SofiaSans;src:url(lib/fonts/sofia-sans-latin-ext-400-normal.woff2);font-weight:400;unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:SofiaSans;src:url(lib/fonts/sofia-sans-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:SofiaSans;src:url(lib/fonts/sofia-sans-latin-ext-600-normal.woff2);font-weight:600;unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:SofiaCond;src:url(lib/fonts/sofia-sans-semi-condensed-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:SofiaCond;src:url(lib/fonts/sofia-sans-semi-condensed-latin-ext-700-normal.woff2);font-weight:700;unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:SofiaCond;src:url(lib/fonts/sofia-sans-semi-condensed-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:SofiaCond;src:url(lib/fonts/sofia-sans-semi-condensed-latin-ext-600-normal.woff2);font-weight:600;unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:JBM;src:url(lib/fonts/jetbrains-mono-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:JBM;src:url(lib/fonts/jetbrains-mono-latin-ext-500-normal.woff2);font-weight:500;unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:JBM;src:url(lib/fonts/jetbrains-mono-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:JBM;src:url(lib/fonts/jetbrains-mono-latin-ext-700-normal.woff2);font-weight:700;unicode-range:U+0100-024F,U+1E00-1EFF}
+:root{--bg:#f6eddd;--card:#f9f2e5;--card-soft:#faf4e9f7;--line:#cec0ad;--line-soft:#e2d7c7;--navy:#18213d;--navy-2:#24304a;--ink:#4f535b;--muted:#696d74;--faint:#ada293;--teal:#1aa3a1;--teal-deep:#3f7f8e;--track:#e3d8ca;--live:#e8842a;--neutral:#2f7fd8;--red:#d0412f}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:SofiaSans,sans-serif;color:var(--ink)}
+#c{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#leaders{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
+.leader{stroke:var(--navy);stroke-width:2.6;fill:none}
+.ldot{fill:var(--navy)}
+#ov{position:absolute;inset:0}
+.tag{position:absolute;white-space:nowrap;background:#fdf9f1;border:2.6px solid var(--navy);border-radius:9px;padding:7px 14px 5px;
+  font:700 27px/1 SofiaCond;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);box-shadow:0 3px 0 rgba(24,33,61,.18)}
+.tag.val{background:var(--navy);color:#fdf9f1;font:500 26px/1 JBM;letter-spacing:.02em;text-transform:none;padding:9px 14px}
+.tag.val.off{background:#4a5266}
+.tag.val.bad{background:var(--red);border-color:#8e2a1f}
+.tag.live{border-color:#b55e14} .tag.neutral{border-color:#1f5ea6}
+/* üst başlık */
+.hdr{position:absolute;left:52px;top:118px;display:flex;align-items:center;gap:22px}
+.logo{width:88px;height:88px;border:4px solid var(--navy);border-radius:20px;display:grid;place-items:center;background:#fdf9f1}
+.hdr h1{font:700 50px/1 SofiaCond;letter-spacing:.14em;color:var(--navy)}
+.hdr small{display:block;margin-top:10px;font:600 22px/1 SofiaCond;letter-spacing:.32em;color:var(--teal-deep)}
+.prog{position:absolute;right:52px;top:120px;width:300px;height:84px;border:2.5px solid var(--line);background:var(--card-soft);border-radius:12px;padding:14px 18px}
+.prog b{display:block;font:700 24px/1 SofiaCond;letter-spacing:.06em;color:var(--navy);text-transform:uppercase}
+.prog .row{display:flex;align-items:center;gap:12px;margin-top:12px}
+.prog .tr{flex:1;height:8px;border-radius:4px;background:var(--track);overflow:hidden}
+.prog .tr i{display:block;height:100%;background:var(--teal);border-radius:4px;transform-origin:left}
+.prog span{font:700 22px/1 JBM;color:var(--navy)}
+/* kanca başlığı */
+.hook{position:absolute;left:0;right:0;top:1270px;text-align:center}
+.hook h2{font:700 92px/1.02 SofiaCond;letter-spacing:.02em;text-transform:uppercase;color:var(--navy)}
+.hook h2 em{font-style:normal;color:var(--teal)}
+.hook p{margin-top:22px;font:600 34px/1.2 SofiaSans;color:var(--muted)}
+/* ders kartı */
+.card{position:absolute;left:52px;width:870px;top:1236px;border:2.6px solid var(--line);background:var(--card-soft);border-radius:16px;padding:28px 32px 26px;box-shadow:inset 0 2px #ffffffb3}
+.card .step{font:700 22px/1 JBM;color:var(--teal);letter-spacing:.06em}
+.card h3{margin-top:14px;font:700 50px/1.02 SofiaCond;letter-spacing:.035em;text-transform:uppercase;color:var(--navy)}
+.card p{margin-top:12px;font:400 33px/1.28 SofiaSans;color:#4f535b}
+.card p b{color:var(--navy);font-weight:600}
+.card .sema{margin-top:16px;border-top:2px dashed var(--line);padding-top:12px}
+.sema svg{display:block}
+.sema .w{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.sema .w.live{stroke:var(--live)} .sema .w.neutral{stroke:var(--neutral)}
+.sema .sym{fill:none;stroke:var(--navy);stroke-width:4;stroke-linecap:round}
+.sema .lbl{font:500 20px JBM;fill:var(--navy)}
+.sema .lamp{fill:#fdf9f1}
+.sema .lamp.on{fill:#ffe9a8}
+/* adım çipleri */
+.chips{position:absolute;left:52px;top:1688px;display:flex;gap:12px}
+.chip{height:58px;padding:0 18px;display:flex;align-items:center;gap:10px;border:2.4px solid var(--line);border-radius:11px;background:#fbf7ee;
+  font:700 22px/1 SofiaCond;letter-spacing:.06em;text-transform:uppercase;color:#8f877b}
+.chip i{font:700 20px JBM;font-style:normal;color:var(--faint)}
+.chip.on{border-color:var(--teal);color:var(--navy);background:#fdf9f1;box-shadow:0 0 0 3px #1aa3a133}
+.chip.on i{color:var(--teal)}
+.chip.ok{color:var(--navy)}
+/* kapanış */
+.outro{position:absolute;left:52px;width:870px;top:1236px;border:2.6px solid var(--navy);background:#fdf9f1;border-radius:16px;padding:30px 34px;opacity:0}
+.outro .r{display:flex;align-items:center;gap:18px;margin:10px 0;font:700 46px/1.05 SofiaCond;text-transform:uppercase;color:var(--navy);letter-spacing:.03em}
+.outro .r i{font-style:normal;font:700 26px/1 JBM;color:#fff;background:var(--teal);border-radius:8px;padding:9px 12px}
+.outro p{margin-top:16px;font:400 31px/1.28 SofiaSans;color:#4f535b}
+.outro .nx{margin-top:20px;font:700 22px/1 JBM;color:var(--teal);letter-spacing:.06em}
+/* kelimeye senkron alt yazı */
+.sub{position:absolute;left:52px;width:870px;top:1112px;text-align:center;font:700 50px/1.15 SofiaCond;letter-spacing:.01em;color:var(--navy)}
+.sub span{display:inline-block;padding:2px 8px;border-radius:10px;margin:0 -2px}
+.sub span.todo{color:#b9ad9c}
+.sub span.done{color:var(--navy)}
+.sub span.on{color:#fdf9f1;background:var(--teal)}

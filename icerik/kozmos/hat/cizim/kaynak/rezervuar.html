@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Kozmos Lab · Çizim Seti · Rezervuar</title>
+<style>
+@font-face{font-family:SS4;src:url(lib/fonts/source-serif-4-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:SS4x;src:url(lib/fonts/source-serif-4-latin-ext-700-normal.woff2);font-weight:700}
+@font-face{font-family:Geist;src:url(lib/fonts/geist-sans-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Geist;src:url(lib/fonts/geist-sans-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Geist;src:url(lib/fonts/geist-sans-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Geist;src:url(lib/fonts/geist-sans-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:GMono;src:url(lib/fonts/geist-mono-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:GMono;src:url(lib/fonts/geist-mono-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:GMonox;src:url(lib/fonts/geist-mono-latin-ext-400-normal.woff2);font-weight:400}
+@font-face{font-family:GMonox;src:url(lib/fonts/geist-mono-latin-ext-500-normal.woff2);font-weight:500}
+:root{
+  --bg:#f4f7fb;--surface:#fff;--line:#dfe6ef;--line-2:#c8d3e2;
+  --ink:#0f1b2d;--ink-2:#3d4b61;--ink-3:#5f6e85;--navy:#0f1b2d;
+  --accent:#f08a1c;--accent-ink:#b45a06;--blue:#2563eb;
+  --in:#0ea5e9;--co:#d97706;--pw:#e2482d;--ex:#64748b;
+  --grid-a:rgba(37,99,235,.067);--grid-b:rgba(37,99,235,.035);
+  --leader:rgba(15,27,45,.62);--label-bg:rgba(244,247,251,.85);
+  --sans:Geist,Inter,system-ui,sans-serif;--serif:SS4,SS4x,Georgia,serif;--mono:GMono,GMonox,"DejaVu Sans Mono",monospace;
+  --shadow:0 2px 4px rgba(15,27,45,.05),0 24px 64px -28px rgba(15,27,45,.18);
+}
+body.dark{
+  --bg:#060d18;--surface:#0c1626;--line:#1b2a40;--line-2:#24364f;
+  --ink:#e8eef7;--ink-2:#b4c1d4;--ink-3:#7f8ea6;--navy:#e8eef7;
+  --grid-a:rgba(56,189,248,.10);--grid-b:rgba(56,189,248,.045);
+  --leader:rgba(232,238,247,.55);--label-bg:rgba(6,13,24,.80);
+  --shadow:0 0 0 1px #1b2a40;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{font-family:var(--sans);color:var(--ink);background-color:var(--bg);
+  background-image:radial-gradient(1400px 900px at 90% -8%,rgba(37,99,235,.09),transparent 60%),
+  linear-gradient(var(--grid-a) 2px,transparent 2px),linear-gradient(90deg,var(--grid-a) 2px,transparent 2px),
+  linear-gradient(var(--grid-b) 1.5px,transparent 1.5px),linear-gradient(90deg,var(--grid-b) 1.5px,transparent 1.5px);
+  background-size:auto,192px 192px,192px 192px,48px 48px,48px 48px;position:relative}
+#c{position:absolute;left:0;top:590px;width:1080px;height:960px}
+svg#ov{position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none}
+.hdr{position:absolute;left:56px;right:56px;top:52px;height:72px;display:flex;align-items:center;gap:22px;border-bottom:2px solid var(--line)}
+.logo{display:flex;align-items:center;gap:14px;font-weight:700;font-size:32px;letter-spacing:-.01em}
+.logo b{color:var(--accent-ink)} body.dark .logo b{color:var(--accent)}
+.crumb{font-size:24px;color:var(--ink-3);margin-left:auto}
+.crumb strong{color:var(--ink);font-weight:600}
+.fig{position:absolute;left:56px;right:56px;top:158px;height:76px;background:var(--surface);border:2px solid var(--line);border-radius:20px;display:flex;align-items:center;gap:20px;padding:0 20px;box-shadow:var(--shadow)}
+.figtag{background:var(--navy);color:var(--bg);font-family:var(--mono);font-weight:500;font-size:22px;padding:8px 14px;border-radius:10px;letter-spacing:.04em}
+.figtxt{font-size:24px;color:var(--ink-2)}
+.figshow{margin-left:auto;font-family:var(--mono);font-size:18px;letter-spacing:.14em;color:var(--ink-3)}
+h1{font-family:var(--serif);font-weight:700;font-size:84px;line-height:1.05;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--accent-ink)} body.dark h1 em{color:var(--accent)}
+.head{position:absolute;left:56px;right:56px;top:272px}
+.lede{margin-top:18px;width:940px;font-size:30px;line-height:1.5;color:var(--ink-2)}
+.card{position:absolute;left:56px;right:56px;top:1530px;background:var(--surface);border:2px solid var(--line);border-radius:28px;padding:26px 30px;box-shadow:var(--shadow)}
+.ch{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:20px;letter-spacing:.16em;color:var(--ink)}
+.ch i{font-style:normal;background:var(--navy);color:var(--bg);width:34px;height:34px;border-radius:8px;display:grid;place-items:center;font-size:20px;letter-spacing:0}
+.phase{display:flex;align-items:baseline;gap:22px;margin:16px 0 18px}
+.phase .n{font-family:var(--serif);font-size:96px;line-height:.9;color:var(--line-2)}
+.phase .t{font-family:var(--serif);font-size:58px;line-height:1}
+.phase .q{font-family:var(--mono);font-size:22px;color:var(--ink-3)}
+.bar{display:flex;height:40px;border-radius:6px;overflow:hidden;gap:3px}
+.bar div{flex:1;font-family:var(--mono);font-size:17px;font-weight:500;color:#fff;padding:9px 12px;letter-spacing:.06em;opacity:.38}
+.bar div.on{opacity:1;box-shadow:inset 0 0 0 3px rgba(15,27,45,.35)}
+.ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:16px;color:var(--ink-3);margin-top:8px}
+.tb{position:absolute;right:56px;top:1460px;display:grid;grid-template-columns:auto auto auto;border:2px solid var(--line-2);background:var(--surface);font-family:var(--mono)}
+.tb div{padding:6px 14px;border-left:2px solid var(--line-2);font-size:20px;color:var(--ink)}
+.tb div:first-child{border-left:0}
+.tb small{display:block;font-size:13px;letter-spacing:.12em;color:var(--ink-3)}
+.zones{position:absolute;left:0;right:0;top:12px;display:flex;justify-content:space-around;font-family:var(--mono);font-size:16px;color:var(--ink-3);opacity:.7}
+.zonesL{position:absolute;top:0;bottom:0;left:14px;display:flex;flex-direction:column;justify-content:space-around;font-family:var(--mono);font-size:16px;color:var(--ink-3);opacity:.7}
+.lbl{font-family:var(--sans);font-weight:500;font-size:30px;fill:var(--ink)}
+.num{font-family:var(--mono);font-weight:500;font-size:22px;fill:var(--ink)}
+.note{position:absolute;font-family:var(--mono);font-size:20px;color:var(--ink-3);letter-spacing:.04em}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head>
+<body>
+<div class="zones"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+<div class="zonesL"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span></div>
+<div class="hdr">
+  <div class="logo"><svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="7" fill="#f08a1c"/><ellipse cx="20" cy="20" rx="17" ry="7" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(-25 20 20)"/></svg>Kozmos<b>Lab</b></div>
+  <div class="crumb">Çizim Seti / Banyo / <strong>Rezervuar</strong></div>
+</div>
+<div class="fig"><span class="figtag" id="figtag">FIG. 01</span><span class="figtxt" id="figtxt">Gömme olmayan rezervuar · kesit · şamandıralı dolum</span><span class="figshow">KESİT · ETİKET</span></div>
+<div class="head"><h1 id="h1">Rezervuar suyu <em>kendi kendine</em> nasıl keser?</h1>
+<p class="lede" id="lede">Elektrik yok, sensör yok. Suyu, suyun üstünde yüzen bir top kesiyor.</p></div>
+<canvas id="c"></canvas>
+<svg id="ov"></svg>
+<div class="tb">
+  <div><small>ÇİZİM NO</small>KZ-RZ-001</div><div><small>ÖLÇEK</small>NTS</div><div><small>PAFTA</small>1 / 4</div>
+</div>
+<div class="card">
+  <div class="ch"><i>A</i>DÖNGÜ</div>
+  <div class="phase"><span class="n" id="pn">04</span><span class="t" id="pt">Kesme</span><span class="q" id="pq">"top yükseldi, vana kapandı"</span></div>
+  <div class="bar">
+    <div id="b1" style="background:var(--pw)">BASIŞ</div>
+    <div id="b2" style="background:var(--ex)">BOŞALMA</div>
+    <div id="b3" style="background:var(--in)">DOLUM</div>
+    <div id="b4" style="background:var(--co)">KESME</div>
+  </div>
+  <div class="ticks"><span>0 sn</span><span>1</span><span>4</span><span>60</span><span>90 sn</span></div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from './lib/RoomEnvironment.js';
+import {LineSegments2} from './lib/LineSegments2.js';
+import {LineSegmentsGeometry} from './lib/LineSegmentsGeometry.js';
+import {LineMaterial} from './lib/LineMaterial.js';
+
+const P = new URLSearchParams(location.search);
+const KARE = P.get('kare') || 'kapak';
+const DARK = KARE === 'karanlik';
+if (DARK) document.body.classList.add('dark');
+const CSS = n => getComputedStyle(document.body).getPropertyValue(n).trim();
+
+// ---- kare içerikleri
+const KARELER = {
+  kapak:   {phase:4, level:27, vol:'6 L', cam:[70,44,104], look:[0,13,0], fov:30,
+            h1:'Suyu <em>bir top</em> kesiyor.',
+            lede:'Rezervuarında elektrik yok, sensör yok. Su yükseldikçe yüzen top kalkar ve kolu ile vanayı kapatır.',
+            figtag:'FIG. 01', figtxt:'Rezervuar · kesit · şamandıralı dolum',
+            pn:'04', pt:'Kesme', pq:'"top yükseldi, vana kapandı"'},
+  dolum:   {phase:3, level:15, vol:'3 L', cam:[60,40,96], look:[-2,14,0], fov:30, flow:true,
+            h1:'Su düştükçe <em>top da</em> düşer.',
+            lede:'Top aşağı inince kolu çeker, kol dolum vanasını açar. Şebeke suyu içeri akar.',
+            figtag:'FIG. 02', figtxt:'Dolum anı · şamandıra kolu açık', pn:'03', pt:'Dolum', pq:'"top indi, vana açık"'},
+  karanlik:{phase:2, level:6, vol:'1 L', cam:[70,44,104], look:[0,13,0], fov:30, flush:true,
+            h1:'Bir basış, <em>6 litre</em> su.',
+            lede:'Düğme, çubukla contayı kaldırır. Su kendi ağırlığıyla aşağı iner; conta yerine düşünce boşalma biter.',
+            figtag:'FIG. 03', figtxt:'Boşalma · gece paftası', pn:'02', pt:'Boşalma', pq:'"conta havada"'},
+};
+const K = KARELER[KARE];
+for (const id of ['h1','lede','figtag','figtxt','pn','pt','pq']) document.getElementById(id).innerHTML = K[id];
+document.getElementById('b'+K.phase).classList.add('on');
+
+// ---- sahne
+const cv = document.getElementById('c');
+const W = 1080, H = 960;
+const R = new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:true, preserveDrawingBuffer:true});
+R.setPixelRatio(2); R.setSize(W, H, false);
+R.outputColorSpace = THREE.SRGBColorSpace;
+R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = DARK ? 1.05 : 1.0;
+R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+const S = new THREE.Scene();
+S.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
+const cam = new THREE.PerspectiveCamera(K.fov, W/H, 1, 1000);
+cam.position.set(...K.cam); cam.lookAt(...K.look);
+
+S.add(new THREE.HemisphereLight(0xffffff, DARK?0x0c1626:0xdfe6ef, DARK?0.5:0.9));
+const sun = new THREE.DirectionalLight(0xffffff, DARK?1.4:2.0);
+sun.position.set(35, 80, 45); sun.castShadow = true;
+sun.shadow.mapSize.set(2048,2048); sun.shadow.radius = 8;
+Object.assign(sun.shadow.camera,{left:-60,right:60,top:60,bottom:-60,near:1,far:250});
+S.add(sun);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(400,400), new THREE.ShadowMaterial({opacity: DARK?0.35:0.12}));
+ground.rotation.x = -Math.PI/2; ground.position.y = -16; ground.receiveShadow = true; S.add(ground);
+
+const INK = DARK ? 0xe8eef7 : 0x0f1b2d;
+const M = {
+  ceramic: new THREE.MeshPhysicalMaterial({color:DARK?0x1b2a40:0xf6f8fc, roughness:.28, clearcoat:.6}),
+  plastic: new THREE.MeshStandardMaterial({color:0xc8d3e2, roughness:.55}),
+  dark:    new THREE.MeshStandardMaterial({color:0x3d4b61, roughness:.5}),
+  chrome:  new THREE.MeshStandardMaterial({color:0xd8dee8, metalness:1, roughness:.18}),
+  float:   new THREE.MeshStandardMaterial({color:0xf08a1c, roughness:.38}),
+  seal:    new THREE.MeshStandardMaterial({color:0xe2482d, roughness:.45}),
+  water:   new THREE.MeshPhysicalMaterial({color:0x0ea5e9, transparent:true, opacity:DARK?.30:.26, roughness:.1, depthWrite:false}),
+  surf:    new THREE.MeshBasicMaterial({color:0x7dd3fc, transparent:true, opacity:DARK?.35:.40, side:THREE.DoubleSide, depthWrite:false}),
+  ghost:   new THREE.MeshBasicMaterial({color:DARK?0x38bdf8:0xffffff, transparent:true, opacity:DARK?.04:.16, depthWrite:false}),
+};
+// çizim çizgisi: katı parçaların kenarı (1 px @1x ≈ 2 px @2x)
+// çizgi kalınlığı: ekran pikseli (1080 genişlikte). Kontur 2.2, gizli çizgi 1.8
+const LW = {edge:2.2, hidden:1.8, water:2.0};
+function fat(geo, color, width, op, dashed=false){
+  const g = new LineSegmentsGeometry().fromEdgesGeometry(geo);
+  const m = new LineMaterial({color, linewidth:width, transparent:true, opacity:op, dashed, dashSize:1.1, gapSize:.8, worldUnits:false});
+  m.resolution.set(1080, 960);
+  const l = new LineSegments2(g, m); if (dashed) l.computeLineDistances(); return l;
+}
+function edges(mesh, op=.55, thr=30){
+  mesh.add(fat(new THREE.EdgesGeometry(mesh.geometry, thr), INK, LW.edge, Math.min(1,op+.2))); return mesh;
+}
+// gizli çizgi: kesik kenar (hayalet gövde)
+function dashed(geo, pos, color=DARK?0x7dd3fc:0x5f6e85, op=.8){
+  const l = fat(new THREE.EdgesGeometry(geo), color, LW.hidden, op, true);
+  l.position.set(...pos); S.add(l); return l;
+}
+function add(geo, mat, pos, {edge=.55, shadow=true, rot}={}){
+  const m = new THREE.Mesh(geo, mat); m.position.set(...pos);
+  if (rot) m.rotation.set(...rot);
+  m.castShadow = shadow; m.receiveShadow = true;
+  if (edge) edges(m, edge); S.add(m); return m;
+}
+function rod(a, b, r, mat, edge=.45){
+  const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b);
+  const len = A.distanceTo(B);
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 32), mat);
+  m.position.copy(A).add(B).multiplyScalar(.5);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), B.clone().sub(A).normalize());
+  m.castShadow = true; if (edge) edges(m, edge, 40); S.add(m); return m;
+}
+
+// gövde (iç ölçü ~40 x 38 x 18)
+const TW=40, TH=38, TD=18;
+add(new THREE.BoxGeometry(TW+2,1.4,TD+2), M.ceramic, [0,.7,0]);             // taban
+add(new THREE.BoxGeometry(TW+2,TH,1.4), M.ceramic, [0,TH/2,-TD/2-.3]);        // arka duvar
+const ghostGeo = new THREE.BoxGeometry(TW+2,TH,TD+2);
+{const g=new THREE.Mesh(ghostGeo, M.ghost); g.position.set(0,TH/2,0); S.add(g);}
+dashed(ghostGeo, [0,TH/2,0]);
+const lidGeo = new THREE.BoxGeometry(TW+4,2.2,TD+4);
+{const g=new THREE.Mesh(lidGeo, M.ghost); g.position.set(0,TH+1.1,0); S.add(g);}
+dashed(lidGeo, [0,TH+1.1,0]);
+
+// su
+const L = K.level;
+add(new THREE.BoxGeometry(TW-.4,L-1.4,TD-.4), M.water, [0,1.4+(L-1.4)/2,0], {edge:0, shadow:false});
+const surf = add(new THREE.PlaneGeometry(TW-.4,TD-.4), M.surf, [0,L,0], {edge:0, shadow:false, rot:[-Math.PI/2,0,0]});
+const wl = fat(new THREE.EdgesGeometry(new THREE.PlaneGeometry(TW-.4,TD-.4)), 0x0284c7, LW.water, .95);
+wl.rotation.x = -Math.PI/2; wl.position.y = L; S.add(wl);
+
+// dolum vanası (sol)
+const FX=-13;
+add(new THREE.CylinderGeometry(1.2,1.2,29.5,32), M.plastic, [FX,1.4+14.75,0]);
+const head = add(new THREE.BoxGeometry(4.4,3.4,3.6), M.plastic, [FX,32.2,0]);
+add(new THREE.CylinderGeometry(1.9,1.9,1.4,32), M.dark, [FX,1.9,0]);          // somun
+// şamandıra kolu + top: top su yüzeyinde yüzer, kol menteşeden döner
+const pivot = new THREE.Vector3(FX+1.8, 32.2, 0);
+const armLen = 15;
+const ballY = L + 0.9;
+const dy = Math.max(-armLen*.95, Math.min(armLen*.95, ballY - pivot.y));
+const ballX = pivot.x + Math.sqrt(armLen*armLen - dy*dy);
+rod([pivot.x,pivot.y,0],[ballX,ballY,0], .38, M.chrome);
+const ball = add(new THREE.SphereGeometry(3.6,48,32), M.float, [ballX,ballY,0], {edge:0});
+const ballOutline = new THREE.Mesh(new THREE.SphereGeometry(3.75,48,32),
+  new THREE.MeshBasicMaterial({color:INK, side:THREE.BackSide, transparent:true, opacity:.7}));
+ball.add(ballOutline);
+
+// boşaltma ünitesi (sağ)
+const BX=9;
+add(new THREE.TorusGeometry(3.1,.55,16,48), M.dark, [BX,1.9,0], {rot:[Math.PI/2,0,0]});
+const sealY = K.flush ? 7.5 : 2.4;
+add(new THREE.CylinderGeometry(3.3,3.0,1.2,48), M.seal, [BX,sealY,0]);
+add(new THREE.CylinderGeometry(1.35,1.35,31-sealY,32), M.plastic, [BX,sealY+.6+(31-sealY)/2,0]);
+add(new THREE.TorusGeometry(1.35,.3,12,32), M.dark, [BX,31.6,0], {rot:[Math.PI/2,0,0]});
+const RX = BX+4.2;
+rod([RX,sealY,0],[RX,TH+2.2,0], .35, M.chrome);
+rod([BX+1.3,sealY+.3,0],[RX,sealY+.3,0], .3, M.chrome);
+add(new THREE.CylinderGeometry(2.8,2.8,1.2,48), M.chrome, [RX,TH+2.8+(K.flush?-.6:0),0]);   // basma düğmesi
+// çıkış borusu
+add(new THREE.CylinderGeometry(2.4,2.4,14,32), M.ceramic, [BX,-7,0]);
+// şebeke girişi + ara musluk
+rod([FX,0,0],[FX,-8,0], .9, M.chrome);
+rod([FX,-8,0],[FX,-8,-16], .9, M.chrome);
+const av = add(new THREE.BoxGeometry(2.6,2.6,3.2), M.chrome, [FX,-8,-6]);
+rod([FX,-8,-6],[FX,-4.2,-6], .3, M.chrome);
+add(new THREE.CylinderGeometry(1.6,1.6,.7,6), M.seal, [FX,-3.9,-6], {edge:.4});
+
+// akış okları
+function arrow(p, dir, color, s=1){
+  const g = new THREE.ConeGeometry(1.0*s, 2.4*s, 20);
+  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({color}));
+  m.position.set(...p);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), new THREE.Vector3(...dir).normalize());
+  S.add(m); return m;
+}
+if (K.flow){
+  for (const z of [-13,-9]) arrow([FX,-8,z],[0,0,1],0x0ea5e9);
+  arrow([FX,-4,0],[0,1,0],0x0ea5e9);
+  for (const [x,y] of [[FX+3,31],[FX+3.5,27],[FX+4,23]]) arrow([x,y,2],[0,-1,0],0x0ea5e9,.8);
+}
+if (K.flush){
+  for (const y of [-4,-9]) arrow([BX,y,4],[0,-1,0],0x0ea5e9,1.2);
+  for (const x of [BX-6,BX+6]) arrow([x,4.5,2],[(BX-x),-1.2,0],0x0ea5e9,.8);
+}
+
+R.render(S, cam);
+
+// ---- etiketler (projeksiyon → SVG)
+const proj = v => { const p = new THREE.Vector3(...v).project(cam);
+  return [(p.x+1)/2*W, 590 + (1-p.y)/2*H]; };
+const C = [
+  {n:1, t:'Basma düğmesi',     a:[RX,TH+3.2,0]},
+  {n:2, t:'Şamandıra',         a:[ballX,ballY+2.4,1.5]},
+  {n:3, t:'Dolum vanası',      a:[FX-2.2,32.2,1.8]},
+  {n:4, t:'Taşma borusu',      a:[BX,24,1.3]},
+  {n:5, t:'Boşaltma contası',  a:[BX-2.6,sealY,2]},
+  {n:6, t:'Ara musluk',        a:[FX,-8,-4.4]},
+  {n:7, t:'Su seviyesi',       a:[-TW/2+3,L,TD/2-.3]},
+  {n:8, t:'Kaldırma çubuğu',   a:[RX,18,.35]},
+];
+const ov = document.getElementById('ov'); const NS='http://www.w3.org/2000/svg';
+const el = (tag, at, txt) => { const e=document.createElementNS(NS,tag); for (const k in at) e.setAttribute(k,at[k]); if(txt) e.textContent=txt; ov.appendChild(e); return e; };
+const pts = C.map(c => ({...c, p:proj(c.a)}));
+const cx = proj([0,TH/2,0])[0];
+const sides = {L:[], R:[]};
+for (const c of pts) (c.p[0] < cx ? sides.L : sides.R).push(c);
+const MINY=690, MAXY=1430, GAP=72;
+for (const k of ['L','R']){
+  const arr = sides[k].sort((a,b)=>a.p[1]-b.p[1]);
+  let y = MINY;
+  for (const c of arr){ c.y = Math.max(y, Math.min(MAXY, c.p[1])); y = c.y + GAP; }
+  // alttan taşarsa yukarı it
+  for (let i=arr.length-1, lim=MAXY; i>=0; i--){ arr[i].y = Math.min(arr[i].y, lim); lim = arr[i].y - GAP; }
+}
+const leader = CSS('--leader'), lblbg = CSS('--label-bg'), surface = CSS('--surface'), ink = CSS('--ink');
+for (const k of ['L','R']) for (const c of sides[k]){
+  const left = k==='L';
+  const circX = left ? 300 : 780;
+  const elbowX = left ? circX+40 : circX-40;
+  el('polyline',{points:`${circX+(left?22:-22)},${c.y} ${elbowX},${c.y} ${c.p[0]},${c.p[1]}`, fill:'none', stroke:leader, 'stroke-width':2});
+  el('circle',{cx:c.p[0], cy:c.p[1], r:4.5, fill:ink});
+  el('circle',{cx:circX, cy:c.y, r:22, fill:surface, stroke:ink, 'stroke-width':2.5});
+  el('text',{x:circX, y:c.y+8, 'text-anchor':'middle', class:'num'}, String(c.n));
+  const tx = left ? circX-36 : circX+36;
+  const t = el('text',{x:tx, y:c.y+10, 'text-anchor':left?'end':'start', class:'lbl'}, c.t);
+  const bb = t.getBBox();
+  const r = el('rect',{x:bb.x-8, y:bb.y-4, width:bb.width+16, height:bb.height+8, fill:lblbg});
+  ov.insertBefore(r, t);
+}
+// ölçü çizgisi: su seviyesi (teknik resim dili)
+const top = proj([TW/2+1, L, TD/2+1]), bot = proj([TW/2+1, 1.4, TD/2+1]);
+const dx = 34;
+el('line',{x1:top[0]+dx, y1:top[1], x2:bot[0]+dx, y2:bot[1], stroke:CSS('--in'), 'stroke-width':2.5});
+for (const q of [top,bot]) el('line',{x1:q[0]+dx-12, y1:q[1], x2:q[0]+dx+12, y2:q[1], stroke:CSS('--in'), 'stroke-width':2.5});
+el('text',{x:top[0]+dx-14, y:(top[1]+bot[1])/2+8, 'text-anchor':'end', class:'num', fill:CSS('--in'), style:`fill:${CSS('--in')}`}, K.vol);
+await document.fonts.ready;
+document.body.dataset.ready = '1';
+</script>
+</body>
+</html>

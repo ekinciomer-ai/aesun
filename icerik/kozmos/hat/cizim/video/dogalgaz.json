@@ -1,0 +1,88 @@
+{
+ "onek": "KZ_DOGALGAZ",
+ "cikti": "KozmosLab_CizimSeti_12_DogalgazKompresor",
+ "son": [
+  "Basınç yeniden yolda.",
+  "İşte böyle."
+ ],
+ "bloklar": [
+  {
+   "kare": "kapak",
+   "sure": 4,
+   "yazi": "Gaz boruda yol aldıkça <basıncını kaybeder>.",
+   "z": 1.0
+  },
+  {
+   "kare": "kapak",
+   "sure": 4.2,
+   "yazi": "İstasyon önce gazı <filtrelerde> temizler.",
+   "z": 2.0,
+   "isaret": [
+    1,
+    3
+   ]
+  },
+  {
+   "kare": "kapak",
+   "sure": 4.4,
+   "yazi": "Sonra <gaz türbinli kompresörler> devreye girer.",
+   "z": 2.0,
+   "isaret": [
+    4,
+    5
+   ]
+  },
+  {
+   "kare": "kompresor",
+   "sure": 3.4,
+   "yazi": "Burada bir <jet motoru> çalışır.",
+   "z": 1.0
+  },
+  {
+   "kare": "kompresor",
+   "sure": 4.6,
+   "yazi": "Türbin, hattaki gazın <küçük bir kısmını> yakar.",
+   "z": 1.9,
+   "isaret": [
+    2,
+    3
+   ]
+  },
+  {
+   "kare": "kompresor",
+   "sure": 4.6,
+   "yazi": "Çarklar gazı savurur, difüzörde hız <basınca> döner.",
+   "z": 1.9,
+   "isaret": [
+    8,
+    9
+   ]
+  },
+  {
+   "kare": "sogutucu",
+   "sure": 3.4,
+   "yazi": "Sıkışan gaz <ısınır>.",
+   "z": 1.0
+  },
+  {
+   "kare": "sogutucu",
+   "sure": 4.8,
+   "yazi": "Gaz <kanatlı borulardan> geçer.",
+   "z": 1.9,
+   "isaret": [
+    2,
+    3
+   ]
+  },
+  {
+   "kare": "sogutucu",
+   "sure": 4.6,
+   "yazi": "Alttaki fanlar havayı üfler, gaz <soğuyup> yola çıkar.",
+   "z": 1.9,
+   "isaret": [
+    5,
+    8
+   ]
+  }
+ ]
+}

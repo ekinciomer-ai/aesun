@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Kozmos Lab · Çizim Seti · Doğalgaz kompresör istasyonu</title>
+<link rel="stylesheet" href="lib/pafta.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head><body>
+<script type="module">
+import {pafta} from './lib/pafta.js';
+const P = pafta({ad:'Gaz kompresör istasyonu', no:'KZ-KS-001', kart:'HAT · BORU HATTINDA BASINÇ', golge:60,
+  fazlar:[['GİRİŞ','--ex'],['SIKIŞTIRMA','--pw'],['SOĞUTMA','--in'],['ÇIKIŞ','--blue']], ticks:['düşük basınç','temiz gaz','sıkışmış','soğuk','hat']}, {
+  kapak:{on:[0,1,2,3], ortho:78, cam:[70,62,44], look:[2,3,0], sheet:'1 / 3', scale:'1:600',
+    h1:'Gaz boruda yol aldıkça <em>basıncını kaybeder.</em>',
+    lede:'Uzun boru hatlarında sürtünme gazın basıncını düşürür. Her 100–200 km’de bir kompresör istasyonu gazı temizler, sıkıştırır, soğutur ve yeniden yola çıkarır.',
+    figtag:'FIG. 01', figtxt:'Kompresör istasyonu · izometrik', figshow:'İZOMETRİK · AKIŞ', pn:'01–09', pt:'Tüm hat', pq:'"sıkıştır, soğut"'},
+  kompresor:{on:[1], cam:[8,10,36], look:[-1,3,0], fov:40, sheet:'2 / 3', scale:'1:50',
+    h1:'Bir jet motoru, <em>gazı gazla</em> sıkıştırır.',
+    lede:'İstasyondaki gaz türbini, hattan aldığı gazın küçük bir kısmını yakar. Türbin milinin döndürdüğü santrifüj kompresör çarkları gazı dışa savurur, difüzörde hız basınca dönüşür.',
+    figtag:'FIG. 02', figtxt:'Türbin tahrikli santrifüj kompresör · kesit', figshow:'KESİT · BASINÇ', pn:'03–04', pt:'Sıkıştırma', pq:'"savur, yavaşlat, sıkıştır"'},
+  sogutucu:{on:[2], dark:true, cam:[14,10,27], look:[0,4.4,0], fov:40, sheet:'3 / 3', scale:'1:50',
+    h1:'Sıkışan gaz ısınır, <em>fanlar soğutur.</em>',
+    lede:'Sıkıştırma gazı ısıtır; sıcak gaz boru hattının kaplamasına zarar verir. Hava soğutucularda gaz kanatlı borulardan geçer, alttaki dev fanlar havayı yukarı üfleyip ısıyı alır.',
+    figtag:'FIG. 03', figtxt:'Hava soğutmalı gaz soğutucu · gece paftası', figshow:'KESİT · ISI', pn:'05', pt:'Soğutma', pq:'"üfle, soğut"'},
+});
+const {THREE, KARE, M, box, cyl, rod, pipe, ghost, arrow, instances, heat, mat, S, add} = P;
+let LBL=[], NOTES=[];
+const yel = mat(0xeab308,{metalness:.3}), gasP = mat(0xd9dee6,{metalness:.5});
+
+if (KARE==='kapak'){
+  box(90,.3,40,M.slab,[2,.15,0],{edge:.25,shadow:false});
+  // 1 gelen boru hattı (yer altından çıkıyor) + vana
+  pipe([[-44,-1,12],[-36,1.2,12],[-30,1.2,12]],.7,yel);
+  cyl(.9,.9,2,M.paint,[-32,1.2,12],{rot:[Math.PI/2,0,0],edge:.4}); rod([-32,2,12],[-32,3.4,12],.12,M.steel); cyl(.6,.6,.15,M.dark,[-32,3.5,12],{edge:.4});
+  // 2 pig alıcısı
+  cyl(.9,.9,6,gasP,[-36,1.4,4],{rot:[0,0,Math.PI/2]}); pipe([[-33,1.4,4],[-30,1.2,8],[-30,1.2,12]],.5,yel);
+  // 3 filtre-separatörler
+  for (let i=0;i<3;i++){ cyl(1.2,1.2,6,gasP,[-24+i*3.2,3.6,6]); add(new THREE.SphereGeometry(1.2,20,10),gasP,[-24+i*3.2,6.6,6],{thr:40}); }
+  pipe([[-30,1.2,12],[-24,1.2,12],[-24,1.2,7]],.5,yel);
+  // 4 kompresör binası (hayalet) + türbin-kompresör üniteleri
+  ghost(new THREE.BoxGeometry(24,9,12),[-2,4.6,0]);
+  for (let i=0;i<2;i++){ const z=-3+i*6; box(8,2.4,2.4,M.paint,[-6,1.6,z]); cyl(1.4,1.4,3.6,M.steel,[1,1.8,z],{rot:[0,0,Math.PI/2]}); rod([-2,1.8,z],[-.8,1.8,z],.25,M.steel);
+    cyl(.8,.8,6,M.dark,[-9,7.6,z]); // egzoz bacası
+    box(3,3,2.6,M.body,[-12,1.8,z]); } // hava girişi filtre
+  cyl(.8,.8,9,M.dark,[-9,11.6,-3]); cyl(.8,.8,9,M.dark,[-9,11.6,3]);
+  pipe([[-21,1.2,4],[-14,1.2,8],[1,1.2,8],[1,3.6,3]],.45,yel);
+  // 5 hava soğutucular (fin-fan)
+  for (let i=0;i<4;i++){ box(4,.8,8,M.body,[16+i*4.4,6,-2]); for (const z of [-4,0]) rod([14.2+i*4.4,.3,-2+z+2],[14.2+i*4.4,5.6,-2+z+2],.15,M.frame); cyl(1.6,1.6,.2,M.dark,[16+i*4.4,5.2,-4],{edge:.4}); cyl(1.6,1.6,.2,M.dark,[16+i*4.4,5.2,0],{edge:.4}); }
+  pipe([[2.6,1.8,-3],[10,1.8,-3],[14,6,-6],[30,6.6,-6]],.4,heat(0xe2482d));
+  // 6 ölçüm (metering) + 7 çıkış + pig gönderici + kontrol binası + 9 baca/flare
+  box(6,1,3,M.steel,[34,1,6]); for (let i=0;i<3;i++) cyl(.4,.4,5,gasP,[32+i*1.5,1.2,6],{rot:[0,0,Math.PI/2],edge:.4});
+  pipe([[30,6.6,-6],[32,1.2,0],[32,1.2,6]],.45,M.paint);
+  pipe([[37,1.2,6],[42,1.2,10],[48,-1,10]],.7,yel);
+  cyl(.9,.9,6,gasP,[40,1.4,16],{rot:[0,0,Math.PI/2]});
+  box(8,4,6,M.body,[22,2.2,12]);
+  cyl(.3,.4,16,M.frame,[-26,8.3,-12]); add(new THREE.ConeGeometry(.6,1.6,16),new THREE.MeshBasicMaterial({color:0xf59e0b}),[-26,17,-12]);
+  arrow([-41,.6,12],[1,0,0],'ex',1.2); arrow([1,5,3],[0,1,0],'pw',1.1); arrow([18,8,-2],[0,1,0],'in',1.1); arrow([46,-.4,10],[1,-.3,0],'bl',1.2);
+  LBL=[
+    {n:1,t:'Gelen boru hattı',a:[-36,1.2,12]},
+    {n:2,t:'Pig alıcısı',a:[-38,1.4,4]},
+    {n:3,t:'Filtre-separatör',a:[-20.8,5.6,6]},
+    {n:4,t:'Gaz türbini',a:[-6,2.8,-3]},
+    {n:5,t:'Santrifüj kompresör',a:[1,2.8,3]},
+    {n:6,t:'Hava soğutucu',a:[22.6,6.4,-2]},
+    {n:7,t:'Ölçüm istasyonu',a:[34,1.5,6]},
+    {n:8,t:'Çıkan boru hattı',a:[44,.8,10]},
+    {n:9,t:'Emniyet bacası',a:[-26,15,-12]},
+  ];
+  NOTES=[{a:[1,1.8,3],t:'≈ 50 → 75 bar',c:'--pw',dx:110,dy:120}];
+}
+
+if (KARE==='kompresor'){
+  box(28,.3,10,M.slab,[2,-.15,0],{edge:.25,shadow:false});
+  // gaz türbini (sol): arka yarı gövde + hayalet ön
+  add(new THREE.CylinderGeometry(1.8,2.2,9,40,1,true,0,Math.PI),M.paint,[-7,3,0],{rot:[0,0,Math.PI/2],thr:40});
+  ghost(new THREE.CylinderGeometry(1.8,2.2,9,40,1,true,Math.PI,Math.PI),[-7,3,0],[0,0,Math.PI/2]);
+  // türbin içi: kompresör kademeleri + yanma + türbin kademeleri
+  cyl(.25,.25,16,M.steel,[0,3,0],{rot:[0,0,Math.PI/2]});
+  for (let i=0;i<8;i++) cyl(1.1+i*.05,1.1+i*.05,.12,M.steel,[-10.6+i*.5,3,0],{rot:[0,0,Math.PI/2],edge:.4});
+  for (let i=0;i<4;i++) cyl(.4,.4,1.4,heat(0xe2482d),[-6,3+Math.cos(i*1.57)*1.3,Math.sin(i*1.57)*1.3],{rot:[0,0,Math.PI/2],edge:.4});
+  for (let i=0;i<4;i++) cyl(1.5+i*.08,1.5+i*.08,.14,heat(0xd97706),[-4.4+i*.5,3,0],{rot:[0,0,Math.PI/2],edge:.4});
+  // egzoz + hava girişi
+  pipe([[-2.6,3,0],[-1.8,3,0],[-1.6,6,0],[-1.6,8.4,0]],.8,M.dark); arrow([-1.6,9,0],[0,1,0],'pw',.5);
+  box(2,3,2.8,M.body,[-12.6,3,0]); arrow([-14.2,3,0],[1,0,0],'ex',.5);
+  // kaplin
+  cyl(.5,.5,1,M.accent,[0,3,0],{rot:[0,0,Math.PI/2],edge:.5});
+  // santrifüj kompresör (sağ): gövde arka yarı + ön hayalet
+  add(new THREE.CylinderGeometry(2.6,2.6,7,40,1,true,0,Math.PI),M.steel,[5.6,3,0],{rot:[0,0,Math.PI/2],thr:40});
+  ghost(new THREE.CylinderGeometry(2.6,2.6,7,40,1,true,Math.PI,Math.PI),[5.6,3,0],[0,0,Math.PI/2]);
+  // çarklar (impeller) 4 kademe
+  for (let i=0;i<4;i++){ const x=3.2+i*1.6;
+    add(new THREE.CylinderGeometry(.5,1.7,.7,32),M.copper,[x,3,0],{rot:[0,0,-Math.PI/2],thr:40,edge:.5});
+    instances(new THREE.BoxGeometry(.6,.9,.05),M.copper,10,(o,rr,k)=>{const a=k/10*Math.PI*2; o.position.set(x,3+Math.cos(a)*1.1,Math.sin(a)*1.1); o.rotation.x=-a;});
+    // difüzör halkası
+    add(new THREE.TorusGeometry(2.05,.18,8,40),mat(0x94a3b8),[x+.4,3,0],{rot:[0,Math.PI/2,0],edge:0}); }
+  // emme / basma nozulları
+  cyl(1,1,3,yel,[3.4,6.4,0]); cyl(1,1,3,heat(0xe2482d),[8,6.4,0]);
+  arrow([3.4,8.4,0],[0,-1,0],'ex',.5); arrow([8,8.4,0],[0,1,0],'pw',.5);
+  // gaz yolu (çark → difüzör → sonraki çark)
+  P.lines([[2.8,3.3,1.2],[3.4,4.6,1.2],[4,4.9,1.2],[4.4,4.6,1.2],[4.4,3.4,1.2],[4.8,3.3,1.2],[5,4.6,1.2],[5.6,4.9,1.2],[6,4.6,1.2],[6,3.4,1.2],[6.4,3.3,1.2],[6.6,4.6,1.2],[7.2,4.9,1.2],[7.6,4.6,1.2],[7.6,3.4,1.2],[8,3.3,1.2],[8.2,4.6,1.2],[8.6,4.9,1.2]],0x0ea5e9,3);
+  // kızak + yataklar
+  box(26,.6,4,M.frame,[0,.3,0],{edge:.4});
+  for (const x of [-11,-3,1.4,9.6]) box(1,1.6,1.6,M.dark,[x,1.4,0],{edge:.4});
+  LBL=[
+    {n:1,t:'Hava girişi',a:[-12.6,4,1]},
+    {n:2,t:'Türbin kompresörü',a:[-9.4,3,1.1]},
+    {n:3,t:'Yanma odası',a:[-6,4.3,0]},
+    {n:4,t:'Güç türbini',a:[-3.6,3,1.6]},
+    {n:5,t:'Egzoz',a:[-1.6,7.6,0]},
+    {n:6,t:'Kaplin',a:[0,3.5,.3]},
+    {n:7,t:'Emme nozulu',a:[3.4,7.4,0]},
+    {n:8,t:'Kompresör çarkı',a:[4.8,4.4,.8]},
+    {n:9,t:'Difüzör',a:[6.4,5,0]},
+    {n:10,t:'Basma nozulu',a:[8,7.4,0]},
+  ];
+  NOTES=[{a:[0,3,0],t:'≈ 5000–10000 dev/dk',c:'--co',dx:-60,dy:170}];
+}
+
+if (KARE==='sogutucu'){
+  box(20,.3,14,M.slab,[0,-.15,0],{edge:.25,shadow:false});
+  // ayaklar + plenum
+  for (const [x,z] of [[-6,-4],[6,-4],[-6,4],[6,4]]) rod([x,.3,z],[x,5,z],.18,M.frame);
+  ghost(new THREE.BoxGeometry(12,2,8.4),[0,4.3,0]);
+  // fanlar
+  for (const x of [-3,3]){ cyl(2.6,2.6,.4,M.dark,[x,3.3,0],{open:true,edge:.5}); cyl(.3,.3,.4,M.motor,[x,3.3,0]);
+    for (let k=0;k<4;k++){ const b=box(2.3,.05,.5,M.steel,[x,3.3,0],{edge:.4,rot:[.3,k*Math.PI/2,0]}); b.position.set(x+Math.cos(k*Math.PI/2)*1.2,3.3,-Math.sin(k*Math.PI/2)*1.2); }
+    cyl(.4,.4,1.2,M.motor,[x,1.6,0]); }
+  // kanatlı boru demeti
+  for (let r=0;r<3;r++) for (let i=0;i<8;i++){ const z=-3.5+i*1, y=5.8+r*.5;
+    const t = cyl(.12,.12,12,heat(new THREE.Color().lerpColors(new THREE.Color(0xe2482d),new THREE.Color(0x0ea5e9),.15).getHex()),[0,y,z],{rot:[0,0,Math.PI/2],edge:0}); }
+  instances(new THREE.BoxGeometry(.03,1.6,8.4),mat(0xcbd5e1,{metalness:.6}),40,(o,rr,i)=>o.position.set(-5.8+i*.3,6.3,0));
+  // başlık kutuları (header) giriş/çıkış
+  box(.8,2,8.4,heat(0xe2482d),[-6.4,6.3,0],{edge:.5}); box(.8,2,8.4,M.paint,[6.4,6.3,0],{edge:.5});
+  pipe([[-6.4,7.3,0],[-6.4,9.4,0],[-9,9.4,0]],.45,heat(0xe2482d)); pipe([[6.4,7.3,0],[6.4,9.4,0],[9,9.4,0]],.45,M.paint);
+  arrow([-8.4,9.4,0],[1,0,0],'pw',.5); arrow([9.4,9.4,0],[1,0,0],'in',.5);
+  // hava akışı (yukarı) + ısınan hava
+  for (const x of [-4,-2,2,4]){ P.lines([[x,.6,1.6],[x,2.6,1.6]],0x7dd3fc,2.4,.9); P.lines([[x,7.6,1.6],[x+.3,8.4,1.6],[x-.2,9.2,1.6],[x+.2,10,1.6]],0xe2482d,2.4,.7); }
+  arrow([-4,2.8,1.6],[0,1,0],'in',.35); arrow([4,2.8,1.6],[0,1,0],'in',.35);
+  LBL=[
+    {n:1,t:'Sıcak gaz girişi',a:[-7.6,9.4,0]},
+    {n:2,t:'Giriş başlığı',a:[-6.4,6.3,4.2]},
+    {n:3,t:'Kanatlı borular',a:[-2,6.3,4.2]},
+    {n:4,t:'Soğuk hava',a:[-4,1.4,1.6]},
+    {n:5,t:'Fan',a:[-3,3.3,2.4]},
+    {n:6,t:'Fan motoru',a:[3,1.6,.4]},
+    {n:7,t:'Isınan hava',a:[4,9.2,1.6]},
+    {n:8,t:'Soğumuş gaz çıkışı',a:[8,9.4,0]},
+  ];
+  NOTES=[{a:[-6.4,7.6,0],t:'≈ 60 °C',c:'--pw',dx:140,dy:-90},{a:[6.4,7.6,0],t:'≈ 40 °C',c:'--in',dx:-150,dy:-90}];
+}
+P.bitir(LBL, NOTES);
+</script>
+</body></html>

@@ -1,0 +1,14 @@
+{"onek":"KZ_GES","cikti":"KozmosLab_CizimSeti_01_GES",
+ "son":["Işıktan prize.","İşte böyle."],
+ "bloklar":[
+  {"kare":"kapak","sure":4.0,"z":1.0,"yazi":"Güneş paneli elektrik üretir. Ama prizdeki elektriği <değil>."},
+  {"kare":"kapak","sure":4.2,"z":2.0,"isaret":[2,1],"yazi":"Panel <doğru akım> üretir: tek yöne akan elektrik."},
+  {"kare":"kapak","sure":4.0,"z":2.0,"isaret":[4,5],"yazi":"Kablolar bu akımı <inverterlere> taşır."},
+  {"kare":"kapak","sure":4.4,"z":2.0,"isaret":[7,8],"yazi":"Şebeke ise saniyede <50 kez> yön değiştiren akım ister."},
+  {"kare":"inverter","sure":3.4,"z":1.0,"yazi":"Bu çeviriyi <inverter> yapar."},
+  {"kare":"inverter","sure":4.8,"z":1.9,"isaret":[5],"yazi":"Yarı iletken anahtarlar akımı saniyede <binlerce kez> açıp kapatır."},
+  {"kare":"inverter","sure":4.8,"z":1.9,"isaret":[7,8],"yazi":"Bobinler kırpıntıları yumuşatır; çıkışta <şebekeyle aynı dalga> oluşur."},
+  {"kare":"trafo","sure":3.4,"z":1.0,"yazi":"Son durak: <trafo köşkü>."},
+  {"kare":"trafo","sure":4.8,"z":1.9,"isaret":[3,5],"yazi":"Trafo gerilimi <0,8 kV'tan 34,5 kV'a> çıkarır."},
+  {"kare":"trafo","sure":4.6,"z":1.9,"isaret":[6,7],"yazi":"Yüksek gerilim, uzun yolda <daha az kayıp> demek."}
+ ]}

@@ -1,0 +1,226 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Alt,Inter Display Black,74,&H00FFFFFF,&H00FFFFFF,&H00141414,&H64000000,-1,0,0,0,100,100,0,0,1,6,2,2,90,90,430,1
+Style: Ust,JetBrains Mono ExtraBold,34,&H00F0F0F0,&H00FFFFFF,&H00141414,&H00000000,-1,0,0,0,100,100,6,0,1,3,0,7,70,70,150,1
+Style: Baslik,Inter Display Black,150,&H00FFFFFF,&H00FFFFFF,&H00141414,&H50000000,-1,0,0,0,100,100,-2,0,1,7,3,7,62,62,200,1
+Style: Kart,Inter Display Black,120,&H00FFFFFF,&H00FFFFFF,&H00141414,&H50000000,-1,0,0,0,100,100,-1,0,1,6,3,7,70,70,0,1
+Style: Etiket,JetBrains Mono ExtraBold,40,&H00FFFFFF,&H00FFFFFF,&H00141414,&H00000000,-1,0,0,0,100,100,4,0,1,4,0,7,70,70,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.15,0:00:03.50,Ust,,0,0,0,,{\fad(200,250)}ASLINDA NASIL ÇALIŞIR
+Dialogue: 1,0:00:00.15,0:00:03.50,Baslik,,0,0,0,,{\fad(200,250)\pos(62,215)\an7}Yoğuşmalı\NKombi{\c&H0028A0FF&}.
+Dialogue: 0,0:00:00.38,0:00:00.85,Alt,,0,0,0,,{\c&H0028A0FF&}Kombinin{\c&H00FFFFFF&} altından su
+Dialogue: 0,0:00:00.85,0:00:01.32,Alt,,0,0,0,,Kombinin {\c&H0028A0FF&}altından{\c&H00FFFFFF&} su
+Dialogue: 0,0:00:01.32,0:00:01.48,Alt,,0,0,0,,Kombinin altından {\c&H0028A0FF&}su{\c&H00FFFFFF&}
+Dialogue: 0,0:00:01.48,0:00:02.05,Alt,,0,0,0,,{\c&H0028A0FF&}damlıyorsa{\c&H00FFFFFF&} bozuk olmayabilir.
+Dialogue: 0,0:00:02.05,0:00:02.37,Alt,,0,0,0,,damlıyorsa {\c&H0028A0FF&}bozuk{\c&H00FFFFFF&} olmayabilir.
+Dialogue: 0,0:00:02.37,0:00:03.05,Alt,,0,0,0,,damlıyorsa bozuk {\c&H0028A0FF&}olmayabilir.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:03.34,0:00:03.47,Alt,,0,0,0,,{\c&H0028A0FF&}O{\c&H00FFFFFF&} su,
+Dialogue: 0,0:00:03.47,0:00:03.72,Alt,,0,0,0,,O {\c&H0028A0FF&}su,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:03.72,0:00:04.41,Alt,,0,0,0,,{\c&H0028A0FF&}doğalgazın{\c&H00FFFFFF&} içinden çıktı.
+Dialogue: 0,0:00:04.41,0:00:04.91,Alt,,0,0,0,,doğalgazın {\c&H0028A0FF&}içinden{\c&H00FFFFFF&} çıktı.
+Dialogue: 0,0:00:04.91,0:00:05.35,Alt,,0,0,0,,doğalgazın içinden {\c&H0028A0FF&}çıktı.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:05.65,0:00:06.14,Alt,,0,0,0,,{\c&H0028A0FF&}Sonunda{\c&H00FFFFFF&} kombini nasıl
+Dialogue: 0,0:00:06.14,0:00:06.64,Alt,,0,0,0,,Sonunda {\c&H0028A0FF&}kombini{\c&H00FFFFFF&} nasıl
+Dialogue: 0,0:00:06.64,0:00:07.01,Alt,,0,0,0,,Sonunda kombini {\c&H0028A0FF&}nasıl{\c&H00FFFFFF&}
+Dialogue: 0,0:00:07.01,0:00:07.69,Alt,,0,0,0,,{\c&H0028A0FF&}ayarlarsan{\c&H00FFFFFF&} faturan düşer,
+Dialogue: 0,0:00:07.69,0:00:08.18,Alt,,0,0,0,,ayarlarsan {\c&H0028A0FF&}faturan{\c&H00FFFFFF&} düşer,
+Dialogue: 0,0:00:08.18,0:00:08.62,Alt,,0,0,0,,ayarlarsan faturan {\c&H0028A0FF&}düşer,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:08.62,0:00:08.86,Alt,,0,0,0,,{\c&H0028A0FF&}onu{\c&H00FFFFFF&} da göreceksin.
+Dialogue: 0,0:00:08.86,0:00:09.05,Alt,,0,0,0,,onu {\c&H0028A0FF&}da{\c&H00FFFFFF&} göreceksin.
+Dialogue: 0,0:00:09.05,0:00:09.79,Alt,,0,0,0,,onu da {\c&H0028A0FF&}göreceksin.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:10.09,0:00:10.63,Alt,,0,0,0,,{\c&H0028A0FF&}İşte{\c&H00FFFFFF&} nasıl.
+Dialogue: 0,0:00:10.63,0:00:11.39,Alt,,0,0,0,,İşte {\c&H0028A0FF&}nasıl.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:11.62,0:00:12.20,Alt,,0,0,0,,{\c&H0028A0FF&}Doğalgaz{\c&H00FFFFFF&} yanınca iki
+Dialogue: 0,0:00:12.20,0:00:12.73,Alt,,0,0,0,,Doğalgaz {\c&H0028A0FF&}yanınca{\c&H00FFFFFF&} iki
+Dialogue: 0,0:00:12.73,0:00:12.99,Alt,,0,0,0,,Doğalgaz yanınca {\c&H0028A0FF&}iki{\c&H00FFFFFF&}
+Dialogue: 0,0:00:12.99,0:00:13.25,Alt,,0,0,0,,{\c&H0028A0FF&}şey{\c&H00FFFFFF&} çıkar: karbondioksit
+Dialogue: 0,0:00:13.25,0:00:13.71,Alt,,0,0,0,,şey {\c&H0028A0FF&}çıkar:{\c&H00FFFFFF&} karbondioksit
+Dialogue: 0,0:00:13.71,0:00:14.62,Alt,,0,0,0,,şey çıkar: {\c&H0028A0FF&}karbondioksit{\c&H00FFFFFF&}
+Dialogue: 0,0:00:14.62,0:00:14.82,Alt,,0,0,0,,{\c&H0028A0FF&}ve{\c&H00FFFFFF&} su buharı.
+Dialogue: 0,0:00:14.82,0:00:15.01,Alt,,0,0,0,,ve {\c&H0028A0FF&}su{\c&H00FFFFFF&} buharı.
+Dialogue: 0,0:00:15.01,0:00:15.54,Alt,,0,0,0,,ve su {\c&H0028A0FF&}buharı.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:15.72,0:00:16.17,Alt,,0,0,0,,{\c&H0028A0FF&}Evet,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:16.17,0:00:16.55,Alt,,0,0,0,,{\c&H0028A0FF&}ateş{\c&H00FFFFFF&} su üretir.
+Dialogue: 0,0:00:16.55,0:00:16.77,Alt,,0,0,0,,ateş {\c&H0028A0FF&}su{\c&H00FFFFFF&} üretir.
+Dialogue: 0,0:00:16.77,0:00:17.37,Alt,,0,0,0,,ateş su {\c&H0028A0FF&}üretir.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:17.69,0:00:18.05,Alt,,0,0,0,,{\c&H0028A0FF&}Eski{\c&H00FFFFFF&} kombilerde bu
+Dialogue: 0,0:00:18.05,0:00:18.83,Alt,,0,0,0,,Eski {\c&H0028A0FF&}kombilerde{\c&H00FFFFFF&} bu
+Dialogue: 0,0:00:18.83,0:00:19.04,Alt,,0,0,0,,Eski kombilerde {\c&H0028A0FF&}bu{\c&H00FFFFFF&}
+Dialogue: 0,0:00:19.04,0:00:19.47,Alt,,0,0,0,,{\c&H0028A0FF&}sıcak{\c&H00FFFFFF&} buhar bacadan
+Dialogue: 0,0:00:19.47,0:00:19.90,Alt,,0,0,0,,sıcak {\c&H0028A0FF&}buhar{\c&H00FFFFFF&} bacadan
+Dialogue: 0,0:00:19.90,0:00:20.47,Alt,,0,0,0,,sıcak buhar {\c&H0028A0FF&}bacadan{\c&H00FFFFFF&}
+Dialogue: 0,0:00:20.47,0:00:20.90,Alt,,0,0,0,,{\c&H0028A0FF&}çıkıp{\c&H00FFFFFF&} gider ve
+Dialogue: 0,0:00:20.90,0:00:21.33,Alt,,0,0,0,,çıkıp {\c&H0028A0FF&}gider{\c&H00FFFFFF&} ve
+Dialogue: 0,0:00:21.33,0:00:21.54,Alt,,0,0,0,,çıkıp gider {\c&H0028A0FF&}ve{\c&H00FFFFFF&}
+Dialogue: 0,0:00:21.54,0:00:22.11,Alt,,0,0,0,,{\c&H0028A0FF&}ısısını{\c&H00FFFFFF&} da yanında
+Dialogue: 0,0:00:22.11,0:00:22.32,Alt,,0,0,0,,ısısını {\c&H0028A0FF&}da{\c&H00FFFFFF&} yanında
+Dialogue: 0,0:00:22.32,0:00:22.89,Alt,,0,0,0,,ısısını da {\c&H0028A0FF&}yanında{\c&H00FFFFFF&}
+Dialogue: 0,0:00:22.89,0:00:23.54,Alt,,0,0,0,,{\c&H0028A0FF&}götürür.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:23.74,0:00:24.53,Alt,,0,0,0,,{\c&H0028A0FF&}Yoğuşmalı{\c&H00FFFFFF&} kombi o
+Dialogue: 0,0:00:24.53,0:00:25.00,Alt,,0,0,0,,Yoğuşmalı {\c&H0028A0FF&}kombi{\c&H00FFFFFF&} o
+Dialogue: 0,0:00:25.00,0:00:25.16,Alt,,0,0,0,,Yoğuşmalı kombi {\c&H0028A0FF&}o{\c&H00FFFFFF&}
+Dialogue: 0,0:00:25.16,0:00:25.71,Alt,,0,0,0,,{\c&H0028A0FF&}buharı{\c&H00FFFFFF&} kaçırmaz.
+Dialogue: 0,0:00:25.71,0:00:26.50,Alt,,0,0,0,,buharı {\c&H0028A0FF&}kaçırmaz.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:26.77,0:00:27.48,Alt,,0,0,0,,{\c&H0028A0FF&}Peteklerden{\c&H00FFFFFF&} dönen serin
+Dialogue: 0,0:00:27.48,0:00:27.83,Alt,,0,0,0,,Peteklerden {\c&H0028A0FF&}dönen{\c&H00FFFFFF&} serin
+Dialogue: 0,0:00:27.83,0:00:28.19,Alt,,0,0,0,,Peteklerden dönen {\c&H0028A0FF&}serin{\c&H00FFFFFF&}
+Dialogue: 0,0:00:28.19,0:00:28.54,Alt,,0,0,0,,{\c&H0028A0FF&}suyu,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:28.54,0:00:28.95,Alt,,0,0,0,,{\c&H0028A0FF&}bacaya{\c&H00FFFFFF&} giden gazın
+Dialogue: 0,0:00:28.95,0:00:29.31,Alt,,0,0,0,,bacaya {\c&H0028A0FF&}giden{\c&H00FFFFFF&} gazın
+Dialogue: 0,0:00:29.31,0:00:29.66,Alt,,0,0,0,,bacaya giden {\c&H0028A0FF&}gazın{\c&H00FFFFFF&}
+Dialogue: 0,0:00:29.66,0:00:30.20,Alt,,0,0,0,,{\c&H0028A0FF&}yanından{\c&H00FFFFFF&} geçirir.
+Dialogue: 0,0:00:30.20,0:00:30.73,Alt,,0,0,0,,yanından {\c&H0028A0FF&}geçirir.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:30.93,0:00:31.31,Alt,,0,0,0,,{\c&H0028A0FF&}Buhar{\c&H00FFFFFF&} soğuyup tekrar
+Dialogue: 0,0:00:31.31,0:00:31.81,Alt,,0,0,0,,Buhar {\c&H0028A0FF&}soğuyup{\c&H00FFFFFF&} tekrar
+Dialogue: 0,0:00:31.81,0:00:32.26,Alt,,0,0,0,,Buhar soğuyup {\c&H0028A0FF&}tekrar{\c&H00FFFFFF&}
+Dialogue: 0,0:00:32.26,0:00:32.57,Alt,,0,0,0,,{\c&H0028A0FF&}suya{\c&H00FFFFFF&} döner ve
+Dialogue: 0,0:00:32.57,0:00:32.95,Alt,,0,0,0,,suya {\c&H0028A0FF&}döner{\c&H00FFFFFF&} ve
+Dialogue: 0,0:00:32.95,0:00:33.14,Alt,,0,0,0,,suya döner {\c&H0028A0FF&}ve{\c&H00FFFFFF&}
+Dialogue: 0,0:00:33.14,0:00:33.71,Alt,,0,0,0,,{\c&H0028A0FF&}dönerken{\c&H00FFFFFF&} içindeki ısıyı
+Dialogue: 0,0:00:33.71,0:00:34.28,Alt,,0,0,0,,dönerken {\c&H0028A0FF&}içindeki{\c&H00FFFFFF&} ısıyı
+Dialogue: 0,0:00:34.28,0:00:34.66,Alt,,0,0,0,,dönerken içindeki {\c&H0028A0FF&}ısıyı{\c&H00FFFFFF&}
+Dialogue: 0,0:00:34.66,0:00:35.22,Alt,,0,0,0,,{\c&H0028A0FF&}bırakır.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:35.43,0:00:35.90,Alt,,0,0,0,,{\c&H0028A0FF&}Bacadan{\c&H00FFFFFF&} kaçacak ısı
+Dialogue: 0,0:00:35.90,0:00:36.36,Alt,,0,0,0,,Bacadan {\c&H0028A0FF&}kaçacak{\c&H00FFFFFF&} ısı
+Dialogue: 0,0:00:36.36,0:00:36.59,Alt,,0,0,0,,Bacadan kaçacak {\c&H0028A0FF&}ısı{\c&H00FFFFFF&}
+Dialogue: 0,0:00:36.59,0:00:36.88,Alt,,0,0,0,,{\c&H0028A0FF&}geri{\c&H00FFFFFF&} kazanılır.
+Dialogue: 0,0:00:36.88,0:00:37.52,Alt,,0,0,0,,geri {\c&H0028A0FF&}kazanılır.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:37.84,0:00:38.24,Alt,,0,0,0,,{\c&H0028A0FF&}İşte{\c&H00FFFFFF&} o damlayan
+Dialogue: 0,0:00:38.24,0:00:38.40,Alt,,0,0,0,,İşte {\c&H0028A0FF&}o{\c&H00FFFFFF&} damlayan
+Dialogue: 0,0:00:38.40,0:00:39.11,Alt,,0,0,0,,İşte o {\c&H0028A0FF&}damlayan{\c&H00FFFFFF&}
+Dialogue: 0,0:00:39.11,0:00:39.35,Alt,,0,0,0,,{\c&H0028A0FF&}su{\c&H00FFFFFF&} bu.
+Dialogue: 0,0:00:39.35,0:00:39.67,Alt,,0,0,0,,su {\c&H0028A0FF&}bu.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:40.35,0:00:40.57,Alt,,0,0,0,,{\c&H0028A0FF&}İşin{\c&H00FFFFFF&} garip tarafı
+Dialogue: 0,0:00:40.57,0:00:40.83,Alt,,0,0,0,,İşin {\c&H0028A0FF&}garip{\c&H00FFFFFF&} tarafı
+Dialogue: 0,0:00:40.83,0:00:41.14,Alt,,0,0,0,,İşin garip {\c&H0028A0FF&}tarafı{\c&H00FFFFFF&}
+Dialogue: 0,0:00:41.14,0:00:41.32,Alt,,0,0,0,,{\c&H0028A0FF&}şu.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:42.05,0:00:42.51,Alt,,0,0,0,,{\c&H0028A0FF&}Kombin{\c&H00FFFFFF&} hem peteklerini
+Dialogue: 0,0:00:42.51,0:00:42.78,Alt,,0,0,0,,Kombin {\c&H0028A0FF&}hem{\c&H00FFFFFF&} peteklerini
+Dialogue: 0,0:00:42.78,0:00:43.58,Alt,,0,0,0,,Kombin hem {\c&H0028A0FF&}peteklerini{\c&H00FFFFFF&}
+Dialogue: 0,0:00:43.58,0:00:43.85,Alt,,0,0,0,,{\c&H0028A0FF&}hem{\c&H00FFFFFF&} musluk suyunu
+Dialogue: 0,0:00:43.85,0:00:44.31,Alt,,0,0,0,,hem {\c&H0028A0FF&}musluk{\c&H00FFFFFF&} suyunu
+Dialogue: 0,0:00:44.31,0:00:44.78,Alt,,0,0,0,,hem musluk {\c&H0028A0FF&}suyunu{\c&H00FFFFFF&}
+Dialogue: 0,0:00:44.78,0:00:45.31,Alt,,0,0,0,,{\c&H0028A0FF&}ısıtır,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:45.31,0:00:45.58,Alt,,0,0,0,,{\c&H0028A0FF&}ama{\c&H00FFFFFF&} bu iki
+Dialogue: 0,0:00:45.58,0:00:45.78,Alt,,0,0,0,,ama {\c&H0028A0FF&}bu{\c&H00FFFFFF&} iki
+Dialogue: 0,0:00:45.78,0:00:46.04,Alt,,0,0,0,,ama bu {\c&H0028A0FF&}iki{\c&H00FFFFFF&}
+Dialogue: 0,0:00:46.04,0:00:46.24,Alt,,0,0,0,,{\c&H0028A0FF&}su{\c&H00FFFFFF&} hiç karışmaz.
+Dialogue: 0,0:00:46.24,0:00:46.51,Alt,,0,0,0,,su {\c&H0028A0FF&}hiç{\c&H00FFFFFF&} karışmaz.
+Dialogue: 0,0:00:46.51,0:00:47.17,Alt,,0,0,0,,su hiç {\c&H0028A0FF&}karışmaz.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:47.43,0:00:47.91,Alt,,0,0,0,,{\c&H0028A0FF&}Petek{\c&H00FFFFFF&} suyu kapalı
+Dialogue: 0,0:00:47.91,0:00:48.31,Alt,,0,0,0,,Petek {\c&H0028A0FF&}suyu{\c&H00FFFFFF&} kapalı
+Dialogue: 0,0:00:48.31,0:00:48.87,Alt,,0,0,0,,Petek suyu {\c&H0028A0FF&}kapalı{\c&H00FFFFFF&}
+Dialogue: 0,0:00:48.87,0:00:49.20,Alt,,0,0,0,,{\c&H0028A0FF&}bir{\c&H00FFFFFF&} halkada yıllarca
+Dialogue: 0,0:00:49.20,0:00:49.84,Alt,,0,0,0,,bir {\c&H0028A0FF&}halkada{\c&H00FFFFFF&} yıllarca
+Dialogue: 0,0:00:49.84,0:00:50.56,Alt,,0,0,0,,bir halkada {\c&H0028A0FF&}yıllarca{\c&H00FFFFFF&}
+Dialogue: 0,0:00:50.56,0:00:50.96,Alt,,0,0,0,,{\c&H0028A0FF&}aynı{\c&H00FFFFFF&} su olarak
+Dialogue: 0,0:00:50.96,0:00:51.20,Alt,,0,0,0,,aynı {\c&H0028A0FF&}su{\c&H00FFFFFF&} olarak
+Dialogue: 0,0:00:51.20,0:00:51.76,Alt,,0,0,0,,aynı su {\c&H0028A0FF&}olarak{\c&H00FFFFFF&}
+Dialogue: 0,0:00:51.76,0:00:52.32,Alt,,0,0,0,,{\c&H0028A0FF&}döner.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:52.62,0:00:52.98,Alt,,0,0,0,,{\c&H0028A0FF&}Musluk{\c&H00FFFFFF&} suyu ise
+Dialogue: 0,0:00:52.98,0:00:53.24,Alt,,0,0,0,,Musluk {\c&H0028A0FF&}suyu{\c&H00FFFFFF&} ise
+Dialogue: 0,0:00:53.24,0:00:53.45,Alt,,0,0,0,,Musluk suyu {\c&H0028A0FF&}ise{\c&H00FFFFFF&}
+Dialogue: 0,0:00:53.45,0:00:53.70,Alt,,0,0,0,,{\c&H0028A0FF&}ince{\c&H00FFFFFF&} plakaların öbür
+Dialogue: 0,0:00:53.70,0:00:54.27,Alt,,0,0,0,,ince {\c&H0028A0FF&}plakaların{\c&H00FFFFFF&} öbür
+Dialogue: 0,0:00:54.27,0:00:54.53,Alt,,0,0,0,,ince plakaların {\c&H0028A0FF&}öbür{\c&H00FFFFFF&}
+Dialogue: 0,0:00:54.53,0:00:54.99,Alt,,0,0,0,,{\c&H0028A0FF&}yüzünden{\c&H00FFFFFF&} geçip ısınır.
+Dialogue: 0,0:00:54.99,0:00:55.30,Alt,,0,0,0,,yüzünden {\c&H0028A0FF&}geçip{\c&H00FFFFFF&} ısınır.
+Dialogue: 0,0:00:55.30,0:00:55.71,Alt,,0,0,0,,yüzünden geçip {\c&H0028A0FF&}ısınır.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:56.01,0:00:56.15,Alt,,0,0,0,,{\c&H0028A0FF&}En{\c&H00FFFFFF&} tuhafı,
+Dialogue: 0,0:00:56.15,0:00:56.51,Alt,,0,0,0,,En {\c&H0028A0FF&}tuhafı,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:56.51,0:00:56.83,Alt,,0,0,0,,{\c&H0028A0FF&}kombin{\c&H00FFFFFF&} suyu bir
+Dialogue: 0,0:00:56.83,0:00:57.06,Alt,,0,0,0,,kombin {\c&H0028A0FF&}suyu{\c&H00FFFFFF&} bir
+Dialogue: 0,0:00:57.06,0:00:57.24,Alt,,0,0,0,,kombin suyu {\c&H0028A0FF&}bir{\c&H00FFFFFF&}
+Dialogue: 0,0:00:57.24,0:00:57.65,Alt,,0,0,0,,{\c&H0028A0FF&}pompayla{\c&H00FFFFFF&} zorla dolaştırır.
+Dialogue: 0,0:00:57.65,0:00:57.92,Alt,,0,0,0,,pompayla {\c&H0028A0FF&}zorla{\c&H00FFFFFF&} dolaştırır.
+Dialogue: 0,0:00:57.92,0:00:58.47,Alt,,0,0,0,,pompayla zorla {\c&H0028A0FF&}dolaştırır.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:58.76,0:00:59.19,Alt,,0,0,0,,{\c&H0028A0FF&}Bunun{\c&H00FFFFFF&} için içeride
+Dialogue: 0,0:00:59.19,0:00:59.54,Alt,,0,0,0,,Bunun {\c&H0028A0FF&}için{\c&H00FFFFFF&} içeride
+Dialogue: 0,0:00:59.54,0:01:00.11,Alt,,0,0,0,,Bunun için {\c&H0028A0FF&}içeride{\c&H00FFFFFF&}
+Dialogue: 0,0:01:00.11,0:01:00.60,Alt,,0,0,0,,{\c&H0028A0FF&}basınç{\c&H00FFFFFF&} lazım.
+Dialogue: 0,0:01:00.60,0:01:01.10,Alt,,0,0,0,,basınç {\c&H0028A0FF&}lazım.{\c&H00FFFFFF&}
+Dialogue: 0,0:01:01.35,0:01:02.01,Alt,,0,0,0,,{\c&H0028A0FF&}Göstergedeki{\c&H00FFFFFF&} ibre bir
+Dialogue: 0,0:01:02.01,0:01:02.26,Alt,,0,0,0,,Göstergedeki {\c&H0028A0FF&}ibre{\c&H00FFFFFF&} bir
+Dialogue: 0,0:01:02.26,0:01:02.46,Alt,,0,0,0,,Göstergedeki ibre {\c&H0028A0FF&}bir{\c&H00FFFFFF&}
+Dialogue: 0,0:01:02.46,0:01:02.86,Alt,,0,0,0,,{\c&H0028A0FF&}buçuğun{\c&H00FFFFFF&} altına düşerse
+Dialogue: 0,0:01:02.86,0:01:03.21,Alt,,0,0,0,,buçuğun {\c&H0028A0FF&}altına{\c&H00FFFFFF&} düşerse
+Dialogue: 0,0:01:03.21,0:01:03.62,Alt,,0,0,0,,buçuğun altına {\c&H0028A0FF&}düşerse{\c&H00FFFFFF&}
+Dialogue: 0,0:01:03.62,0:01:03.92,Alt,,0,0,0,,{\c&H0028A0FF&}kombi{\c&H00FFFFFF&} kendini durdurur.
+Dialogue: 0,0:01:03.92,0:01:04.32,Alt,,0,0,0,,kombi {\c&H0028A0FF&}kendini{\c&H00FFFFFF&} durdurur.
+Dialogue: 0,0:01:04.32,0:01:04.82,Alt,,0,0,0,,kombi kendini {\c&H0028A0FF&}durdurur.{\c&H00FFFFFF&}
+Dialogue: 0,0:01:05.09,0:01:06.36,Alt,,0,0,0,,{\c&H0028A0FF&}Bozulmadı,{\c&H00FFFFFF&}
+Dialogue: 0,0:01:06.36,0:01:07.06,Alt,,0,0,0,,{\c&H0028A0FF&}susuz{\c&H00FFFFFF&} kaldı.
+Dialogue: 0,0:01:07.06,0:01:07.87,Alt,,0,0,0,,susuz {\c&H0028A0FF&}kaldı.{\c&H00FFFFFF&}
+Dialogue: 0,0:01:08.19,0:01:08.35,Alt,,0,0,0,,{\c&H0028A0FF&}O{\c&H00FFFFFF&} yüzden kalorifer
+Dialogue: 0,0:01:08.35,0:01:08.90,Alt,,0,0,0,,O {\c&H0028A0FF&}yüzden{\c&H00FFFFFF&} kalorifer
+Dialogue: 0,0:01:08.90,0:01:09.70,Alt,,0,0,0,,O yüzden {\c&H0028A0FF&}kalorifer{\c&H00FFFFFF&}
+Dialogue: 0,0:01:09.70,0:01:10.25,Alt,,0,0,0,,{\c&H0028A0FF&}suyunu{\c&H00FFFFFF&} sonuna kadar
+Dialogue: 0,0:01:10.25,0:01:10.81,Alt,,0,0,0,,suyunu {\c&H0028A0FF&}sonuna{\c&H00FFFFFF&} kadar
+Dialogue: 0,0:01:10.81,0:01:11.28,Alt,,0,0,0,,suyunu sonuna {\c&H0028A0FF&}kadar{\c&H00FFFFFF&}
+Dialogue: 0,0:01:11.28,0:01:11.76,Alt,,0,0,0,,{\c&H0028A0FF&}açma.{\c&H00FFFFFF&}
+Dialogue: 0,0:01:12.08,0:01:12.42,Alt,,0,0,0,,{\c&H0028A0FF&}Dönen{\c&H00FFFFFF&} su ne
+Dialogue: 0,0:01:12.42,0:01:12.59,Alt,,0,0,0,,Dönen {\c&H0028A0FF&}su{\c&H00FFFFFF&} ne
+Dialogue: 0,0:01:12.59,0:01:12.76,Alt,,0,0,0,,Dönen su {\c&H0028A0FF&}ne{\c&H00FFFFFF&}
+Dialogue: 0,0:01:12.76,0:01:13.09,Alt,,0,0,0,,{\c&H0028A0FF&}kadar{\c&H00FFFFFF&} serin olursa,
+Dialogue: 0,0:01:13.09,0:01:13.43,Alt,,0,0,0,,kadar {\c&H0028A0FF&}serin{\c&H00FFFFFF&} olursa,
+Dialogue: 0,0:01:13.43,0:01:13.87,Alt,,0,0,0,,kadar serin {\c&H0028A0FF&}olursa,{\c&H00FFFFFF&}
+Dialogue: 0,0:01:13.87,0:01:13.99,Alt,,0,0,0,,{\c&H0028A0FF&}o{\c&H00FFFFFF&} kadar çok
+Dialogue: 0,0:01:13.99,0:01:14.32,Alt,,0,0,0,,o {\c&H0028A0FF&}kadar{\c&H00FFFFFF&} çok
+Dialogue: 0,0:01:14.32,0:01:14.55,Alt,,0,0,0,,o kadar {\c&H0028A0FF&}çok{\c&H00FFFFFF&}
+Dialogue: 0,0:01:14.55,0:01:14.88,Alt,,0,0,0,,{\c&H0028A0FF&}buhar{\c&H00FFFFFF&} yoğuşur,
+Dialogue: 0,0:01:14.88,0:01:15.38,Alt,,0,0,0,,buhar {\c&H0028A0FF&}yoğuşur,{\c&H00FFFFFF&}
+Dialogue: 0,0:01:15.38,0:01:15.50,Alt,,0,0,0,,{\c&H0028A0FF&}o{\c&H00FFFFFF&} kadar çok
+Dialogue: 0,0:01:15.50,0:01:15.83,Alt,,0,0,0,,o {\c&H0028A0FF&}kadar{\c&H00FFFFFF&} çok
+Dialogue: 0,0:01:15.83,0:01:16.06,Alt,,0,0,0,,o kadar {\c&H0028A0FF&}çok{\c&H00FFFFFF&}
+Dialogue: 0,0:01:16.06,0:01:16.28,Alt,,0,0,0,,{\c&H0028A0FF&}ısı{\c&H00FFFFFF&} geri gelir.
+Dialogue: 0,0:01:16.28,0:01:16.56,Alt,,0,0,0,,ısı {\c&H0028A0FF&}geri{\c&H00FFFFFF&} gelir.
+Dialogue: 0,0:01:16.56,0:01:16.95,Alt,,0,0,0,,ısı geri {\c&H0028A0FF&}gelir.{\c&H00FFFFFF&}
+Dialogue: 0,0:01:17.16,0:01:17.63,Alt,,0,0,0,,{\c&H0028A0FF&}Çoğu{\c&H00FFFFFF&} evde orta
+Dialogue: 0,0:01:17.63,0:01:18.09,Alt,,0,0,0,,Çoğu {\c&H0028A0FF&}evde{\c&H00FFFFFF&} orta
+Dialogue: 0,0:01:18.09,0:01:18.56,Alt,,0,0,0,,Çoğu evde {\c&H0028A0FF&}orta{\c&H00FFFFFF&}
+Dialogue: 0,0:01:18.56,0:01:18.93,Alt,,0,0,0,,{\c&H0028A0FF&}bir{\c&H00FFFFFF&} ayar yeter.
+Dialogue: 0,0:01:18.93,0:01:19.40,Alt,,0,0,0,,bir {\c&H0028A0FF&}ayar{\c&H00FFFFFF&} yeter.
+Dialogue: 0,0:01:19.40,0:01:20.05,Alt,,0,0,0,,bir ayar {\c&H0028A0FF&}yeter.{\c&H00FFFFFF&}
+Dialogue: 0,0:01:20.29,0:01:20.59,Alt,,0,0,0,,{\c&H0028A0FF&}Kış{\c&H00FFFFFF&} başında peteklerin
+Dialogue: 0,0:01:20.59,0:01:21.19,Alt,,0,0,0,,Kış {\c&H0028A0FF&}başında{\c&H00FFFFFF&} peteklerin
+Dialogue: 0,0:01:21.19,0:01:22.00,Alt,,0,0,0,,Kış başında {\c&H0028A0FF&}peteklerin{\c&H00FFFFFF&}
+Dialogue: 0,0:01:22.00,0:01:22.67,Alt,,0,0,0,,{\c&H0028A0FF&}havasını{\c&H00FFFFFF&} al,
+Dialogue: 0,0:01:22.67,0:01:22.97,Alt,,0,0,0,,havasını {\c&H0028A0FF&}al,{\c&H00FFFFFF&}
+Dialogue: 0,0:01:22.97,0:01:23.79,Alt,,0,0,0,,{\c&H0028A0FF&}göstergeyi{\c&H00FFFFFF&} kontrol et.
+Dialogue: 0,0:01:23.79,0:01:24.38,Alt,,0,0,0,,göstergeyi {\c&H0028A0FF&}kontrol{\c&H00FFFFFF&} et.
+Dialogue: 0,0:01:24.38,0:01:24.68,Alt,,0,0,0,,göstergeyi kontrol {\c&H0028A0FF&}et.{\c&H00FFFFFF&}
+Dialogue: 0,0:01:25.00,0:01:25.51,Alt,,0,0,0,,{\c&H0028A0FF&}Damlayan{\c&H00FFFFFF&} su bir
+Dialogue: 0,0:01:25.51,0:01:25.67,Alt,,0,0,0,,Damlayan {\c&H0028A0FF&}su{\c&H00FFFFFF&} bir
+Dialogue: 0,0:01:25.67,0:01:25.90,Alt,,0,0,0,,Damlayan su {\c&H0028A0FF&}bir{\c&H00FFFFFF&}
+Dialogue: 0,0:01:25.90,0:01:26.23,Alt,,0,0,0,,{\c&H0028A0FF&}arıza{\c&H00FFFFFF&} değil,
+Dialogue: 0,0:01:26.23,0:01:26.62,Alt,,0,0,0,,arıza {\c&H0028A0FF&}değil,{\c&H00FFFFFF&}
+Dialogue: 0,0:01:26.62,0:01:26.90,Alt,,0,0,0,,{\c&H0028A0FF&}geri{\c&H00FFFFFF&} kazanılmış ısının
+Dialogue: 0,0:01:26.90,0:01:27.51,Alt,,0,0,0,,geri {\c&H0028A0FF&}kazanılmış{\c&H00FFFFFF&} ısının
+Dialogue: 0,0:01:27.51,0:01:27.91,Alt,,0,0,0,,geri kazanılmış {\c&H0028A0FF&}ısının{\c&H00FFFFFF&}
+Dialogue: 0,0:01:27.91,0:01:28.18,Alt,,0,0,0,,{\c&H0028A0FF&}izi.{\c&H00FFFFFF&}
+Dialogue: 0,0:01:28.47,0:01:29.11,Alt,,0,0,0,,{\c&H0028A0FF&}İşte{\c&H00FFFFFF&} böyle.
+Dialogue: 0,0:01:29.11,0:01:30.01,Alt,,0,0,0,,İşte {\c&H0028A0FF&}böyle.{\c&H00FFFFFF&}
+Dialogue: 2,0:00:11.60,0:00:17.40,Etiket,,0,0,0,,{\fad(250,250)\pos(70,230)}DOĞALGAZ YANINCA
+Dialogue: 2,0:00:11.60,0:00:17.40,Kart,,0,0,0,,{\fad(250,250)\pos(70,280)}CO2 {\c&H0028A0FF&}+ su
+Dialogue: 2,0:00:17.70,0:00:23.50,Etiket,,0,0,0,,{\fad(250,250)\pos(70,230)}ESKİ KOMBİ
+Dialogue: 2,0:00:17.70,0:00:23.50,Kart,,0,0,0,,{\fad(250,250)\pos(70,280)}Isı bacadan{\c&H0028A0FF&}\Nkaçar.
+Dialogue: 2,0:00:23.80,0:00:30.70,Etiket,,0,0,0,,{\fad(250,250)\pos(70,230)}YOĞUŞMA EŞANJÖRÜ
+Dialogue: 2,0:00:30.90,0:00:39.70,Etiket,,0,0,0,,{\fad(250,250)\pos(70,230)}BUHAR → SU
+Dialogue: 2,0:00:33.00,0:00:39.70,Kart,,0,0,0,,{\fad(250,250)\pos(70,280)}Isı {\c&H0028A0FF&}geri.
+Dialogue: 2,0:00:42.00,0:00:55.70,Etiket,,0,0,0,,{\fad(250,250)\pos(70,230)}PLAKALI EŞANJÖR
+Dialogue: 2,0:00:44.50,0:00:55.70,Kart,,0,0,0,,{\fad(250,250)\pos(70,280)}İki devre,\N{\c&H0028A0FF&}karışmaz.
+Dialogue: 2,0:00:56.00,0:01:01.20,Etiket,,0,0,0,,{\fad(250,250)\pos(70,230)}BASINÇ
+Dialogue: 2,0:00:58.80,0:01:04.90,Kart,,0,0,0,,{\fad(250,250)\pos(70,280)}1–2 {\c&H0028A0FF&}bar
+Dialogue: 2,0:01:05.10,0:01:07.90,Kart,,0,0,0,,{\fad(250,250)\pos(70,280)}Susuz{\c&H0028A0FF&}\Nkaldı.
+Dialogue: 2,0:01:08.20,0:01:16.90,Etiket,,0,0,0,,{\fad(250,250)\pos(70,230)}AYAR
+Dialogue: 2,0:01:17.20,0:01:20.10,Kart,,0,0,0,,{\fad(250,250)\pos(70,280)}Orta {\c&H0028A0FF&}ayar.
+Dialogue: 2,0:01:20.30,0:01:24.70,Etiket,,0,0,0,,{\fad(250,250)\pos(70,230)}KIŞ BAŞINDA
+Dialogue: 2,0:01:20.30,0:01:24.70,Kart,,0,0,0,,{\fad(250,250)\pos(70,280)}Hava al,\N{\c&H0028A0FF&}göstergeye bak.

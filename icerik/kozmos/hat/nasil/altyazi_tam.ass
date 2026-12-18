@@ -1,0 +1,212 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Alt,Inter Display Black,74,&H00FFFFFF,&H00FFFFFF,&H00141414,&H64000000,-1,0,0,0,100,100,0,0,1,6,2,2,90,90,430,1
+Style: Ust,JetBrains Mono ExtraBold,34,&H00F0F0F0,&H00FFFFFF,&H00141414,&H00000000,-1,0,0,0,100,100,6,0,1,3,0,7,70,70,150,1
+Style: Baslik,Inter Display Black,150,&H00FFFFFF,&H00FFFFFF,&H00141414,&H50000000,-1,0,0,0,100,100,-2,0,1,7,3,7,62,62,200,1
+Style: Kart,Inter Display Black,120,&H00FFFFFF,&H00FFFFFF,&H00141414,&H50000000,-1,0,0,0,100,100,-1,0,1,6,3,7,70,70,0,1
+Style: Etiket,JetBrains Mono ExtraBold,40,&H00FFFFFF,&H00FFFFFF,&H00141414,&H00000000,-1,0,0,0,100,100,4,0,1,4,0,7,70,70,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.15,0:00:03.50,Ust,,0,0,0,,{\fad(200,250)}ASLINDA NASIL ÇALIŞIR
+Dialogue: 1,0:00:00.15,0:00:03.50,Baslik,,0,0,0,,{\fad(200,250)\pos(62,215)\an7}Düdüklü\NTencere{\c&H0028A0FF&}.
+Dialogue: 0,0:00:00.55,0:00:01.07,Alt,,0,0,0,,{\c&H0028A0FF&}Düdüklü{\c&H00FFFFFF&} tencere yemeği
+Dialogue: 0,0:00:01.07,0:00:01.58,Alt,,0,0,0,,Düdüklü {\c&H0028A0FF&}tencere{\c&H00FFFFFF&} yemeği
+Dialogue: 0,0:00:01.58,0:00:02.04,Alt,,0,0,0,,Düdüklü tencere {\c&H0028A0FF&}yemeği{\c&H00FFFFFF&}
+Dialogue: 0,0:00:02.04,0:00:02.36,Alt,,0,0,0,,{\c&H0028A0FF&}daha{\c&H00FFFFFF&} güçlü ateşle
+Dialogue: 0,0:00:02.36,0:00:02.75,Alt,,0,0,0,,daha {\c&H0028A0FF&}güçlü{\c&H00FFFFFF&} ateşle
+Dialogue: 0,0:00:02.75,0:00:03.20,Alt,,0,0,0,,daha güçlü {\c&H0028A0FF&}ateşle{\c&H00FFFFFF&}
+Dialogue: 0,0:00:03.20,0:00:03.85,Alt,,0,0,0,,{\c&H0028A0FF&}pişirmez.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:04.40,0:00:04.74,Alt,,0,0,0,,{\c&H0028A0FF&}Suyun{\c&H00FFFFFF&} yüz derecede
+Dialogue: 0,0:00:04.74,0:00:04.96,Alt,,0,0,0,,Suyun {\c&H0028A0FF&}yüz{\c&H00FFFFFF&} derecede
+Dialogue: 0,0:00:04.96,0:00:05.47,Alt,,0,0,0,,Suyun yüz {\c&H0028A0FF&}derecede{\c&H00FFFFFF&}
+Dialogue: 0,0:00:05.47,0:00:06.15,Alt,,0,0,0,,{\c&H0028A0FF&}kaynamasını{\c&H00FFFFFF&} engelleyerek pişirir.
+Dialogue: 0,0:00:06.15,0:00:06.88,Alt,,0,0,0,,kaynamasını {\c&H0028A0FF&}engelleyerek{\c&H00FFFFFF&} pişirir.
+Dialogue: 0,0:00:06.88,0:00:07.39,Alt,,0,0,0,,kaynamasını engelleyerek {\c&H0028A0FF&}pişirir.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:07.69,0:00:08.15,Alt,,0,0,0,,{\c&H0028A0FF&}Sonunda{\c&H00FFFFFF&} kapağı neden
+Dialogue: 0,0:00:08.15,0:00:08.56,Alt,,0,0,0,,Sonunda {\c&H0028A0FF&}kapağı{\c&H00FFFFFF&} neden
+Dialogue: 0,0:00:08.56,0:00:08.91,Alt,,0,0,0,,Sonunda kapağı {\c&H0028A0FF&}neden{\c&H00FFFFFF&}
+Dialogue: 0,0:00:08.91,0:00:09.20,Alt,,0,0,0,,{\c&H0028A0FF&}asla{\c&H00FFFFFF&} zorla açmaman
+Dialogue: 0,0:00:09.20,0:00:09.55,Alt,,0,0,0,,asla {\c&H0028A0FF&}zorla{\c&H00FFFFFF&} açmaman
+Dialogue: 0,0:00:09.55,0:00:10.01,Alt,,0,0,0,,asla zorla {\c&H0028A0FF&}açmaman{\c&H00FFFFFF&}
+Dialogue: 0,0:00:10.01,0:00:10.71,Alt,,0,0,0,,{\c&H0028A0FF&}gerektiğini{\c&H00FFFFFF&} de göreceksin.
+Dialogue: 0,0:00:10.71,0:00:10.88,Alt,,0,0,0,,gerektiğini {\c&H0028A0FF&}de{\c&H00FFFFFF&} göreceksin.
+Dialogue: 0,0:00:10.88,0:00:11.58,Alt,,0,0,0,,gerektiğini de {\c&H0028A0FF&}göreceksin.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:11.87,0:00:12.13,Alt,,0,0,0,,{\c&H0028A0FF&}İşte{\c&H00FFFFFF&} nasıl.
+Dialogue: 0,0:00:12.13,0:00:12.48,Alt,,0,0,0,,İşte {\c&H0028A0FF&}nasıl.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:12.71,0:00:13.24,Alt,,0,0,0,,{\c&H0028A0FF&}Normal{\c&H00FFFFFF&} bir tencerede
+Dialogue: 0,0:00:13.24,0:00:13.54,Alt,,0,0,0,,Normal {\c&H0028A0FF&}bir{\c&H00FFFFFF&} tencerede
+Dialogue: 0,0:00:13.54,0:00:14.31,Alt,,0,0,0,,Normal bir {\c&H0028A0FF&}tencerede{\c&H00FFFFFF&}
+Dialogue: 0,0:00:14.31,0:00:14.54,Alt,,0,0,0,,{\c&H0028A0FF&}su{\c&H00FFFFFF&} yüz dereceye
+Dialogue: 0,0:00:14.54,0:00:14.84,Alt,,0,0,0,,su {\c&H0028A0FF&}yüz{\c&H00FFFFFF&} dereceye
+Dialogue: 0,0:00:14.84,0:00:15.53,Alt,,0,0,0,,su yüz {\c&H0028A0FF&}dereceye{\c&H00FFFFFF&}
+Dialogue: 0,0:00:15.53,0:00:16.14,Alt,,0,0,0,,{\c&H0028A0FF&}gelince{\c&H00FFFFFF&} kaynar ve
+Dialogue: 0,0:00:16.14,0:00:16.67,Alt,,0,0,0,,gelince {\c&H0028A0FF&}kaynar{\c&H00FFFFFF&} ve
+Dialogue: 0,0:00:16.67,0:00:16.90,Alt,,0,0,0,,gelince kaynar {\c&H0028A0FF&}ve{\c&H00FFFFFF&}
+Dialogue: 0,0:00:16.90,0:00:17.36,Alt,,0,0,0,,{\c&H0028A0FF&}orada{\c&H00FFFFFF&} takılır.
+Dialogue: 0,0:00:17.36,0:00:18.05,Alt,,0,0,0,,orada {\c&H0028A0FF&}takılır.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:18.32,0:00:18.76,Alt,,0,0,0,,{\c&H0028A0FF&}Ateşi{\c&H00FFFFFF&} ne kadar
+Dialogue: 0,0:00:18.76,0:00:18.97,Alt,,0,0,0,,Ateşi {\c&H0028A0FF&}ne{\c&H00FFFFFF&} kadar
+Dialogue: 0,0:00:18.97,0:00:19.41,Alt,,0,0,0,,Ateşi ne {\c&H0028A0FF&}kadar{\c&H00FFFFFF&}
+Dialogue: 0,0:00:19.41,0:00:19.99,Alt,,0,0,0,,{\c&H0028A0FF&}açarsan{\c&H00FFFFFF&} aç,
+Dialogue: 0,0:00:19.99,0:00:20.28,Alt,,0,0,0,,açarsan {\c&H0028A0FF&}aç,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:20.28,0:00:20.49,Alt,,0,0,0,,{\c&H0028A0FF&}su{\c&H00FFFFFF&} daha fazla
+Dialogue: 0,0:00:20.49,0:00:20.85,Alt,,0,0,0,,su {\c&H0028A0FF&}daha{\c&H00FFFFFF&} fazla
+Dialogue: 0,0:00:20.85,0:00:21.29,Alt,,0,0,0,,su daha {\c&H0028A0FF&}fazla{\c&H00FFFFFF&}
+Dialogue: 0,0:00:21.29,0:00:21.94,Alt,,0,0,0,,{\c&H0028A0FF&}ısınmaz.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:22.18,0:00:22.47,Alt,,0,0,0,,{\c&H0028A0FF&}Fazla{\c&H00FFFFFF&} enerji buhar
+Dialogue: 0,0:00:22.47,0:00:22.81,Alt,,0,0,0,,Fazla {\c&H0028A0FF&}enerji{\c&H00FFFFFF&} buhar
+Dialogue: 0,0:00:22.81,0:00:23.10,Alt,,0,0,0,,Fazla enerji {\c&H0028A0FF&}buhar{\c&H00FFFFFF&}
+Dialogue: 0,0:00:23.10,0:00:23.34,Alt,,0,0,0,,{\c&H0028A0FF&}olup{\c&H00FFFFFF&} uçar gider.
+Dialogue: 0,0:00:23.34,0:00:23.58,Alt,,0,0,0,,olup {\c&H0028A0FF&}uçar{\c&H00FFFFFF&} gider.
+Dialogue: 0,0:00:23.58,0:00:23.92,Alt,,0,0,0,,olup uçar {\c&H0028A0FF&}gider.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:24.23,0:00:24.81,Alt,,0,0,0,,{\c&H0028A0FF&}Düdüklü{\c&H00FFFFFF&} tencerede kapak,
+Dialogue: 0,0:00:24.81,0:00:25.53,Alt,,0,0,0,,Düdüklü {\c&H0028A0FF&}tencerede{\c&H00FFFFFF&} kapak,
+Dialogue: 0,0:00:25.53,0:00:26.04,Alt,,0,0,0,,Düdüklü tencerede {\c&H0028A0FF&}kapak,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:26.04,0:00:26.55,Alt,,0,0,0,,{\c&H0028A0FF&}lastik{\c&H00FFFFFF&} bir contayla
+Dialogue: 0,0:00:26.55,0:00:26.84,Alt,,0,0,0,,lastik {\c&H0028A0FF&}bir{\c&H00FFFFFF&} contayla
+Dialogue: 0,0:00:26.84,0:00:27.49,Alt,,0,0,0,,lastik bir {\c&H0028A0FF&}contayla{\c&H00FFFFFF&}
+Dialogue: 0,0:00:27.49,0:00:28.36,Alt,,0,0,0,,{\c&H0028A0FF&}kilitlenir.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:28.65,0:00:28.99,Alt,,0,0,0,,{\c&H0028A0FF&}Buhar{\c&H00FFFFFF&} kaçamaz,
+Dialogue: 0,0:00:28.99,0:00:29.50,Alt,,0,0,0,,Buhar {\c&H0028A0FF&}kaçamaz,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:29.50,0:00:29.95,Alt,,0,0,0,,{\c&H0028A0FF&}içeride{\c&H00FFFFFF&} birikir ve
+Dialogue: 0,0:00:29.95,0:00:30.41,Alt,,0,0,0,,içeride {\c&H0028A0FF&}birikir{\c&H00FFFFFF&} ve
+Dialogue: 0,0:00:30.41,0:00:30.57,Alt,,0,0,0,,içeride birikir {\c&H0028A0FF&}ve{\c&H00FFFFFF&}
+Dialogue: 0,0:00:30.57,0:00:30.91,Alt,,0,0,0,,{\c&H0028A0FF&}suyun{\c&H00FFFFFF&} üstüne bastırır.
+Dialogue: 0,0:00:30.91,0:00:31.31,Alt,,0,0,0,,suyun {\c&H0028A0FF&}üstüne{\c&H00FFFFFF&} bastırır.
+Dialogue: 0,0:00:31.31,0:00:31.88,Alt,,0,0,0,,suyun üstüne {\c&H0028A0FF&}bastırır.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:32.16,0:00:32.33,Alt,,0,0,0,,{\c&H0028A0FF&}Su{\c&H00FFFFFF&} artık kaynamak
+Dialogue: 0,0:00:32.33,0:00:32.67,Alt,,0,0,0,,Su {\c&H0028A0FF&}artık{\c&H00FFFFFF&} kaynamak
+Dialogue: 0,0:00:32.67,0:00:33.18,Alt,,0,0,0,,Su artık {\c&H0028A0FF&}kaynamak{\c&H00FFFFFF&}
+Dialogue: 0,0:00:33.18,0:00:33.46,Alt,,0,0,0,,{\c&H0028A0FF&}için{\c&H00FFFFFF&} daha çok
+Dialogue: 0,0:00:33.46,0:00:33.75,Alt,,0,0,0,,için {\c&H0028A0FF&}daha{\c&H00FFFFFF&} çok
+Dialogue: 0,0:00:33.75,0:00:33.97,Alt,,0,0,0,,için daha {\c&H0028A0FF&}çok{\c&H00FFFFFF&}
+Dialogue: 0,0:00:33.97,0:00:34.20,Alt,,0,0,0,,{\c&H0028A0FF&}ısı{\c&H00FFFFFF&} ister.
+Dialogue: 0,0:00:34.20,0:00:34.59,Alt,,0,0,0,,ısı {\c&H0028A0FF&}ister.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:34.85,0:00:35.34,Alt,,0,0,0,,{\c&H0028A0FF&}Yaklaşık{\c&H00FFFFFF&} yüz yirmi
+Dialogue: 0,0:00:35.34,0:00:35.56,Alt,,0,0,0,,Yaklaşık {\c&H0028A0FF&}yüz{\c&H00FFFFFF&} yirmi
+Dialogue: 0,0:00:35.56,0:00:35.89,Alt,,0,0,0,,Yaklaşık yüz {\c&H0028A0FF&}yirmi{\c&H00FFFFFF&}
+Dialogue: 0,0:00:35.89,0:00:36.38,Alt,,0,0,0,,{\c&H0028A0FF&}dereceye{\c&H00FFFFFF&} kadar sıvı
+Dialogue: 0,0:00:36.38,0:00:36.71,Alt,,0,0,0,,dereceye {\c&H0028A0FF&}kadar{\c&H00FFFFFF&} sıvı
+Dialogue: 0,0:00:36.71,0:00:36.98,Alt,,0,0,0,,dereceye kadar {\c&H0028A0FF&}sıvı{\c&H00FFFFFF&}
+Dialogue: 0,0:00:36.98,0:00:37.36,Alt,,0,0,0,,{\c&H0028A0FF&}kalır.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:37.67,0:00:37.98,Alt,,0,0,0,,{\c&H0028A0FF&}Yirmi{\c&H00FFFFFF&} derece az
+Dialogue: 0,0:00:37.98,0:00:38.34,Alt,,0,0,0,,Yirmi {\c&H0028A0FF&}derece{\c&H00FFFFFF&} az
+Dialogue: 0,0:00:38.34,0:00:38.49,Alt,,0,0,0,,Yirmi derece {\c&H0028A0FF&}az{\c&H00FFFFFF&}
+Dialogue: 0,0:00:38.49,0:00:38.75,Alt,,0,0,0,,{\c&H0028A0FF&}gibi{\c&H00FFFFFF&} duruyor.
+Dialogue: 0,0:00:38.75,0:00:39.22,Alt,,0,0,0,,gibi {\c&H0028A0FF&}duruyor.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:39.52,0:00:39.84,Alt,,0,0,0,,{\c&H0028A0FF&}Ama{\c&H00FFFFFF&} yemeğin içine
+Dialogue: 0,0:00:39.84,0:00:40.48,Alt,,0,0,0,,Ama {\c&H0028A0FF&}yemeğin{\c&H00FFFFFF&} içine
+Dialogue: 0,0:00:40.48,0:00:40.96,Alt,,0,0,0,,Ama yemeğin {\c&H0028A0FF&}içine{\c&H00FFFFFF&}
+Dialogue: 0,0:00:40.96,0:00:41.52,Alt,,0,0,0,,{\c&H0028A0FF&}ısının{\c&H00FFFFFF&} girme hızı
+Dialogue: 0,0:00:41.52,0:00:42.00,Alt,,0,0,0,,ısının {\c&H0028A0FF&}girme{\c&H00FFFFFF&} hızı
+Dialogue: 0,0:00:42.00,0:00:42.40,Alt,,0,0,0,,ısının girme {\c&H0028A0FF&}hızı{\c&H00FFFFFF&}
+Dialogue: 0,0:00:42.40,0:00:42.72,Alt,,0,0,0,,{\c&H0028A0FF&}çok{\c&H00FFFFFF&} artar.
+Dialogue: 0,0:00:42.72,0:00:43.28,Alt,,0,0,0,,çok {\c&H0028A0FF&}artar.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:43.56,0:00:43.84,Alt,,0,0,0,,{\c&H0028A0FF&}Bir{\c&H00FFFFFF&} saat süren
+Dialogue: 0,0:00:43.84,0:00:44.19,Alt,,0,0,0,,Bir {\c&H0028A0FF&}saat{\c&H00FFFFFF&} süren
+Dialogue: 0,0:00:44.19,0:00:44.61,Alt,,0,0,0,,Bir saat {\c&H0028A0FF&}süren{\c&H00FFFFFF&}
+Dialogue: 0,0:00:44.61,0:00:45.10,Alt,,0,0,0,,{\c&H0028A0FF&}nohut,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:45.10,0:00:45.52,Alt,,0,0,0,,{\c&H0028A0FF&}yirmi{\c&H00FFFFFF&} dakikaya iner.
+Dialogue: 0,0:00:45.52,0:00:46.15,Alt,,0,0,0,,yirmi {\c&H0028A0FF&}dakikaya{\c&H00FFFFFF&} iner.
+Dialogue: 0,0:00:46.15,0:00:46.57,Alt,,0,0,0,,yirmi dakikaya {\c&H0028A0FF&}iner.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:46.88,0:00:47.14,Alt,,0,0,0,,{\c&H0028A0FF&}İşin{\c&H00FFFFFF&} garip tarafı
+Dialogue: 0,0:00:47.14,0:00:47.45,Alt,,0,0,0,,İşin {\c&H0028A0FF&}garip{\c&H00FFFFFF&} tarafı
+Dialogue: 0,0:00:47.45,0:00:47.82,Alt,,0,0,0,,İşin garip {\c&H0028A0FF&}tarafı{\c&H00FFFFFF&}
+Dialogue: 0,0:00:47.82,0:00:48.03,Alt,,0,0,0,,{\c&H0028A0FF&}şu.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:48.34,0:00:48.89,Alt,,0,0,0,,{\c&H0028A0FF&}Erzurum{\c&H00FFFFFF&} gibi yüksek
+Dialogue: 0,0:00:48.89,0:00:49.23,Alt,,0,0,0,,Erzurum {\c&H0028A0FF&}gibi{\c&H00FFFFFF&} yüksek
+Dialogue: 0,0:00:49.23,0:00:49.71,Alt,,0,0,0,,Erzurum gibi {\c&H0028A0FF&}yüksek{\c&H00FFFFFF&}
+Dialogue: 0,0:00:49.71,0:00:49.99,Alt,,0,0,0,,{\c&H0028A0FF&}bir{\c&H00FFFFFF&} şehirde hava
+Dialogue: 0,0:00:49.99,0:00:50.54,Alt,,0,0,0,,bir {\c&H0028A0FF&}şehirde{\c&H00FFFFFF&} hava
+Dialogue: 0,0:00:50.54,0:00:50.88,Alt,,0,0,0,,bir şehirde {\c&H0028A0FF&}hava{\c&H00FFFFFF&}
+Dialogue: 0,0:00:50.88,0:00:51.43,Alt,,0,0,0,,{\c&H0028A0FF&}basıncı{\c&H00FFFFFF&} az olduğu
+Dialogue: 0,0:00:51.43,0:00:51.63,Alt,,0,0,0,,basıncı {\c&H0028A0FF&}az{\c&H00FFFFFF&} olduğu
+Dialogue: 0,0:00:51.63,0:00:52.11,Alt,,0,0,0,,basıncı az {\c&H0028A0FF&}olduğu{\c&H00FFFFFF&}
+Dialogue: 0,0:00:52.11,0:00:52.53,Alt,,0,0,0,,{\c&H0028A0FF&}için,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:52.53,0:00:52.73,Alt,,0,0,0,,{\c&H0028A0FF&}su{\c&H00FFFFFF&} doksan dört
+Dialogue: 0,0:00:52.73,0:00:53.21,Alt,,0,0,0,,su {\c&H0028A0FF&}doksan{\c&H00FFFFFF&} dört
+Dialogue: 0,0:00:53.21,0:00:53.56,Alt,,0,0,0,,su doksan {\c&H0028A0FF&}dört{\c&H00FFFFFF&}
+Dialogue: 0,0:00:53.56,0:00:54.04,Alt,,0,0,0,,{\c&H0028A0FF&}derece{\c&H00FFFFFF&} civarında kaynar.
+Dialogue: 0,0:00:54.04,0:00:54.72,Alt,,0,0,0,,derece {\c&H0028A0FF&}civarında{\c&H00FFFFFF&} kaynar.
+Dialogue: 0,0:00:54.72,0:00:55.27,Alt,,0,0,0,,derece civarında {\c&H0028A0FF&}kaynar.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:55.54,0:00:56.06,Alt,,0,0,0,,{\c&H0028A0FF&}Fasulye{\c&H00FFFFFF&} orada saatlerce
+Dialogue: 0,0:00:56.06,0:00:56.45,Alt,,0,0,0,,Fasulye {\c&H0028A0FF&}orada{\c&H00FFFFFF&} saatlerce
+Dialogue: 0,0:00:56.45,0:00:57.10,Alt,,0,0,0,,Fasulye orada {\c&H0028A0FF&}saatlerce{\c&H00FFFFFF&}
+Dialogue: 0,0:00:57.10,0:00:57.62,Alt,,0,0,0,,{\c&H0028A0FF&}pişmez.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:57.91,0:00:58.47,Alt,,0,0,0,,{\c&H0028A0FF&}Düdüklü{\c&H00FFFFFF&} tencere orada
+Dialogue: 0,0:00:58.47,0:00:59.02,Alt,,0,0,0,,Düdüklü {\c&H0028A0FF&}tencere{\c&H00FFFFFF&} orada
+Dialogue: 0,0:00:59.02,0:00:59.44,Alt,,0,0,0,,Düdüklü tencere {\c&H0028A0FF&}orada{\c&H00FFFFFF&}
+Dialogue: 0,0:00:59.44,0:00:59.79,Alt,,0,0,0,,{\c&H0028A0FF&}lüks{\c&H00FFFFFF&} değil,
+Dialogue: 0,0:00:59.79,0:01:00.27,Alt,,0,0,0,,lüks {\c&H0028A0FF&}değil,{\c&H00FFFFFF&}
+Dialogue: 0,0:01:00.27,0:01:00.89,Alt,,0,0,0,,{\c&H0028A0FF&}ihtiyaç.{\c&H00FFFFFF&}
+Dialogue: 0,0:01:01.20,0:01:01.41,Alt,,0,0,0,,{\c&H0028A0FF&}En{\c&H00FFFFFF&} tuhafı,
+Dialogue: 0,0:01:01.41,0:01:01.96,Alt,,0,0,0,,En {\c&H0028A0FF&}tuhafı,{\c&H00FFFFFF&}
+Dialogue: 0,0:01:01.96,0:01:02.10,Alt,,0,0,0,,{\c&H0028A0FF&}o{\c&H00FFFFFF&} düdük bir
+Dialogue: 0,0:01:02.10,0:01:02.51,Alt,,0,0,0,,o {\c&H0028A0FF&}düdük{\c&H00FFFFFF&} bir
+Dialogue: 0,0:01:02.51,0:01:02.78,Alt,,0,0,0,,o düdük {\c&H0028A0FF&}bir{\c&H00FFFFFF&}
+Dialogue: 0,0:01:02.78,0:01:03.19,Alt,,0,0,0,,{\c&H0028A0FF&}alarm{\c&H00FFFFFF&} değil.
+Dialogue: 0,0:01:03.19,0:01:03.68,Alt,,0,0,0,,alarm {\c&H0028A0FF&}değil.{\c&H00FFFFFF&}
+Dialogue: 0,0:01:03.97,0:01:04.18,Alt,,0,0,0,,{\c&H0028A0FF&}Bir{\c&H00FFFFFF&} vana.
+Dialogue: 0,0:01:04.18,0:01:04.48,Alt,,0,0,0,,Bir {\c&H0028A0FF&}vana.{\c&H00FFFFFF&}
+Dialogue: 0,0:01:05.17,0:01:05.60,Alt,,0,0,0,,{\c&H0028A0FF&}Basınç{\c&H00FFFFFF&} yükselince ağırlığı
+Dialogue: 0,0:01:05.60,0:01:06.29,Alt,,0,0,0,,Basınç {\c&H0028A0FF&}yükselince{\c&H00FFFFFF&} ağırlığı
+Dialogue: 0,0:01:06.29,0:01:06.84,Alt,,0,0,0,,Basınç yükselince {\c&H0028A0FF&}ağırlığı{\c&H00FFFFFF&}
+Dialogue: 0,0:01:06.84,0:01:07.46,Alt,,0,0,0,,{\c&H0028A0FF&}kaldırır,{\c&H00FFFFFF&}
+Dialogue: 0,0:01:07.46,0:01:08.08,Alt,,0,0,0,,{\c&H0028A0FF&}fazlasını{\c&H00FFFFFF&} dışarı atar.
+Dialogue: 0,0:01:08.08,0:01:08.52,Alt,,0,0,0,,fazlasını {\c&H0028A0FF&}dışarı{\c&H00FFFFFF&} atar.
+Dialogue: 0,0:01:08.52,0:01:08.89,Alt,,0,0,0,,fazlasını dışarı {\c&H0028A0FF&}atar.{\c&H00FFFFFF&}
+Dialogue: 0,0:01:09.16,0:01:09.94,Alt,,0,0,0,,{\c&H0028A0FF&}Tıkanırsa,{\c&H00FFFFFF&}
+Dialogue: 0,0:01:09.94,0:01:10.65,Alt,,0,0,0,,{\c&H0028A0FF&}yanındaki{\c&H00FFFFFF&} emniyet subabı
+Dialogue: 0,0:01:10.65,0:01:11.22,Alt,,0,0,0,,yanındaki {\c&H0028A0FF&}emniyet{\c&H00FFFFFF&} subabı
+Dialogue: 0,0:01:11.22,0:01:11.72,Alt,,0,0,0,,yanındaki emniyet {\c&H0028A0FF&}subabı{\c&H00FFFFFF&}
+Dialogue: 0,0:01:11.72,0:01:12.29,Alt,,0,0,0,,{\c&H0028A0FF&}devreye{\c&H00FFFFFF&} girer.
+Dialogue: 0,0:01:12.29,0:01:12.78,Alt,,0,0,0,,devreye {\c&H0028A0FF&}girer.{\c&H00FFFFFF&}
+Dialogue: 0,0:01:13.07,0:01:13.30,Alt,,0,0,0,,{\c&H0028A0FF&}Bu{\c&H00FFFFFF&} yüzden kapağı
+Dialogue: 0,0:01:13.30,0:01:13.82,Alt,,0,0,0,,Bu {\c&H0028A0FF&}yüzden{\c&H00FFFFFF&} kapağı
+Dialogue: 0,0:01:13.82,0:01:14.35,Alt,,0,0,0,,Bu yüzden {\c&H0028A0FF&}kapağı{\c&H00FFFFFF&}
+Dialogue: 0,0:01:14.35,0:01:14.72,Alt,,0,0,0,,{\c&H0028A0FF&}asla{\c&H00FFFFFF&} zorla açma.
+Dialogue: 0,0:01:14.72,0:01:15.17,Alt,,0,0,0,,asla {\c&H0028A0FF&}zorla{\c&H00FFFFFF&} açma.
+Dialogue: 0,0:01:15.17,0:01:15.62,Alt,,0,0,0,,asla zorla {\c&H0028A0FF&}açma.{\c&H00FFFFFF&}
+Dialogue: 0,0:01:15.92,0:01:16.24,Alt,,0,0,0,,{\c&H0028A0FF&}Önce{\c&H00FFFFFF&} ateşi kapat,
+Dialogue: 0,0:01:16.24,0:01:16.62,Alt,,0,0,0,,Önce {\c&H0028A0FF&}ateşi{\c&H00FFFFFF&} kapat,
+Dialogue: 0,0:01:16.62,0:01:17.06,Alt,,0,0,0,,Önce ateşi {\c&H0028A0FF&}kapat,{\c&H00FFFFFF&}
+Dialogue: 0,0:01:17.06,0:01:17.43,Alt,,0,0,0,,{\c&H0028A0FF&}düdük{\c&H00FFFFFF&} sussun,
+Dialogue: 0,0:01:17.43,0:01:17.94,Alt,,0,0,0,,düdük {\c&H0028A0FF&}sussun,{\c&H00FFFFFF&}
+Dialogue: 0,0:01:17.94,0:01:18.32,Alt,,0,0,0,,{\c&H0028A0FF&}kilit{\c&H00FFFFFF&} kendi açılsın.
+Dialogue: 0,0:01:18.32,0:01:18.69,Alt,,0,0,0,,kilit {\c&H0028A0FF&}kendi{\c&H00FFFFFF&} açılsın.
+Dialogue: 0,0:01:18.69,0:01:19.26,Alt,,0,0,0,,kilit kendi {\c&H0028A0FF&}açılsın.{\c&H00FFFFFF&}
+Dialogue: 0,0:01:19.47,0:01:19.98,Alt,,0,0,0,,{\c&H0028A0FF&}Düdüğün{\c&H00FFFFFF&} deliğini her
+Dialogue: 0,0:01:19.98,0:01:20.56,Alt,,0,0,0,,Düdüğün {\c&H0028A0FF&}deliğini{\c&H00FFFFFF&} her
+Dialogue: 0,0:01:20.56,0:01:20.81,Alt,,0,0,0,,Düdüğün deliğini {\c&H0028A0FF&}her{\c&H00FFFFFF&}
+Dialogue: 0,0:01:20.81,0:01:21.46,Alt,,0,0,0,,{\c&H0028A0FF&}seferinde{\c&H00FFFFFF&} kontrol et.
+Dialogue: 0,0:01:21.46,0:01:21.97,Alt,,0,0,0,,seferinde {\c&H0028A0FF&}kontrol{\c&H00FFFFFF&} et.
+Dialogue: 0,0:01:21.97,0:01:22.23,Alt,,0,0,0,,seferinde kontrol {\c&H0028A0FF&}et.{\c&H00FFFFFF&}
+Dialogue: 0,0:01:22.51,0:01:22.93,Alt,,0,0,0,,{\c&H0028A0FF&}Daha{\c&H00FFFFFF&} fazla ateş
+Dialogue: 0,0:01:22.93,0:01:23.43,Alt,,0,0,0,,Daha {\c&H0028A0FF&}fazla{\c&H00FFFFFF&} ateş
+Dialogue: 0,0:01:23.43,0:01:23.85,Alt,,0,0,0,,Daha fazla {\c&H0028A0FF&}ateş{\c&H00FFFFFF&}
+Dialogue: 0,0:01:23.85,0:01:24.44,Alt,,0,0,0,,{\c&H0028A0FF&}değil,{\c&H00FFFFFF&}
+Dialogue: 0,0:01:24.44,0:01:24.85,Alt,,0,0,0,,{\c&H0028A0FF&}daha{\c&H00FFFFFF&} fazla basınç.
+Dialogue: 0,0:01:24.85,0:01:25.36,Alt,,0,0,0,,daha {\c&H0028A0FF&}fazla{\c&H00FFFFFF&} basınç.
+Dialogue: 0,0:01:25.36,0:01:26.02,Alt,,0,0,0,,daha fazla {\c&H0028A0FF&}basınç.{\c&H00FFFFFF&}
+Dialogue: 0,0:01:26.31,0:01:26.55,Alt,,0,0,0,,{\c&H0028A0FF&}İşte{\c&H00FFFFFF&} böyle.
+Dialogue: 0,0:01:26.55,0:01:26.87,Alt,,0,0,0,,İşte {\c&H0028A0FF&}böyle.{\c&H00FFFFFF&}
+Dialogue: 2,0:00:13.00,0:00:23.90,Etiket,,0,0,0,,{\fad(250,250)\pos(70,230)}SU KAYNAR
+Dialogue: 2,0:00:13.00,0:00:23.90,Kart,,0,0,0,,{\fad(250,250)\pos(70,280)}100{\c&H0028A0FF&}°C
+Dialogue: 2,0:00:28.70,0:00:37.30,Etiket,,0,0,0,,{\fad(250,250)\pos(70,230)}KAPAK KİLİTLİ · BASINÇ ↑
+Dialogue: 2,0:00:32.20,0:00:37.30,Kart,,0,0,0,,{\fad(250,250)\pos(70,280)}~120{\c&H0028A0FF&}°C
+Dialogue: 2,0:00:43.60,0:00:46.70,Etiket,,0,0,0,,{\fad(250,250)\pos(70,230)}PİŞME SÜRESİ
+Dialogue: 2,0:00:43.60,0:00:46.70,Kart,,0,0,0,,{\fad(250,250)\pos(70,280)}60 → 20{\c&H0028A0FF&} dk
+Dialogue: 2,0:00:48.40,0:01:00.90,Etiket,,0,0,0,,{\fad(250,250)\pos(70,230)}ERZURUM · ~1.900 m
+Dialogue: 2,0:00:48.40,0:01:00.90,Kart,,0,0,0,,{\fad(250,250)\pos(70,280)}Su ~94°C'de\N{\c&H0028A0FF&}kaynar.
+Dialogue: 2,0:01:01.30,0:01:04.40,Etiket,,0,0,0,,{\fad(250,250)\pos(70,230)}DÜDÜK
+Dialogue: 2,0:01:03.90,0:01:12.80,Kart,,0,0,0,,{\fad(250,250)\pos(70,280)}Vana{\c&H0028A0FF&}.
+Dialogue: 2,0:01:09.20,0:01:12.80,Etiket,,0,0,0,,{\fad(250,250)\pos(70,520)}+ EMNİYET SUBABI
+Dialogue: 2,0:01:13.10,0:01:19.20,Etiket,,0,0,0,,{\fad(250,250)\pos(70,230)}KURAL
+Dialogue: 2,0:01:13.10,0:01:19.20,Kart,,0,0,0,,{\fad(250,250)\pos(70,280)}Zorla\Naçma{\c&H0028A0FF&}.

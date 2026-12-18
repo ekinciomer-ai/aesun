@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Kozmos Lab · Çizim Seti · Un fabrikası</title>
+<link rel="stylesheet" href="lib/pafta.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head><body>
+<script type="module">
+import {pafta} from './lib/pafta.js';
+const P = pafta({ad:'Un fabrikası', no:'KZ-UN-001', kart:'HAT · BUĞDAYDAN UNA', golge:60,
+  fazlar:[['TEMİZLEME','--ex'],['TAVLAMA','--in'],['ÖĞÜTME','--co'],['ELEME','--blue']], ticks:['buğday','temiz','tavlı','irmik','un']}, {
+  kapak:{on:[0,1,2,3], ortho:72, cam:[70,62,44], look:[2,8,0], sheet:'1 / 3', scale:'1:500',
+    h1:'Un, buğdayın <em>onlarca kez</em> kırılıp elenmesidir.',
+    lede:'Un fabrikası buğdayı temizler, nemlendirip dinlendirir, sonra vals ve elek arasında defalarca dolaştırır. Her geçişte biraz daha un ayrılır, kepek dışarıda kalır.',
+    figtag:'FIG. 01', figtxt:'Un değirmeni · izometrik · kat kat akış', figshow:'İZOMETRİK · AKIŞ', pn:'01–09', pt:'Tüm hat', pq:'"temizle, kır, ele"'},
+  vals:{on:[2], cam:[3,7,22], look:[0,3.6,0], fov:40, sheet:'2 / 3', scale:'1:10',
+    h1:'İki vals, <em>farklı hızda</em> döner.',
+    lede:'Valsli değirmende iki oluklu çelik silindir birbirine doğru döner; biri ötekinden yaklaşık 2,5 kat hızlıdır. Tane ezilmez, makas gibi açılır: iç kısım irmik olarak dökülür, kabuk büyük parçalar halinde kalır.',
+    figtag:'FIG. 02', figtxt:'Valsli değirmen · kesit · bir öğütme pasajı', figshow:'KESİT · KIRMA', pn:'04', pt:'Öğütme', pq:'"ezme, aç"'},
+  elek:{on:[3], dark:true, cam:[14,10,32], look:[0,6,0], fov:40, sheet:'3 / 3', scale:'1:20',
+    h1:'Plansifter, <em>yirmi kat elekle</em> sallanır.',
+    lede:'Öğütülen karışım üst üste dizilmiş eleklere düşer. Makine dairesel salınır; iri kepek üstte kalır, irmik ortada ayrılır, ince un en alttaki elekten geçer. Her parça ayrı kanaldan bir sonraki vals ya da un silosuna gider.',
+    figtag:'FIG. 03', figtxt:'Plansifter · gece paftası · kat kesiti', figshow:'KESİT · AYIRMA', pn:'05', pt:'Eleme', pq:'"salla, ayır"'},
+});
+const {THREE, KARE, M, box, cyl, rod, pipe, ghost, arrow, instances, heat, mat, S, add} = P;
+let LBL=[], NOTES=[];
+const wheat = mat(0xd4a24c), flour = mat(0xfaf7ef), bran = mat(0x9a6b3a), semo = mat(0xf1d27a);
+
+if (KARE==='kapak'){
+  box(84,.3,40,M.slab,[2,.15,0],{edge:.25,shadow:false});
+  // 1 kabul + buğday siloları
+  box(5,1,5,M.dark,[-34,.6,10]);
+  for (let i=0;i<4;i++){ cyl(3,3,16,M.steel,[-34+(i%2)*6.6,8.3,-12+Math.floor(i/2)*6.6]); add(new THREE.ConeGeometry(3,2,32),M.steel,[-34+(i%2)*6.6,17.3,-12+Math.floor(i/2)*6.6],{thr:40}); }
+  rod([-34,1,10],[-30,20,-6],.4,M.frame); // elevatör
+  // değirmen binası 6 kat (hayalet) + makineler
+  ghost(new THREE.BoxGeometry(18,22,12),[-8,11,-2]);
+  for (let k=1;k<5;k++) box(18,.2,12,new THREE.MeshBasicMaterial({color:0x94a3b8,transparent:true,opacity:.12}),[-8,k*4.4,-2],{edge:.2});
+  // 2 temizleme (kat 4)
+  box(4,2,3,M.body,[-13,14.4,-4]); box(3,2,2,M.paint,[-8,14.4,-4]);
+  // 3 tavlama siloları (kat 3)
+  for (let i=0;i<2;i++) cyl(1.4,1.4,4,M.body,[-3+i*0,10.8,-6+i*4]);
+  // 4 valsli değirmenler (kat 1)
+  for (let i=0;i<4;i++) box(2.6,2.6,1.8,M.paint,[-14+i*4,1.6,0],{edge:.6});
+  // 5 plansifter (kat 3)
+  for (let i=0;i<2;i++) box(4,3,3,M.body,[-14+i*5,10.4,2]);
+  // 6 sasör (kat 2)
+  box(8,1.4,1.6,M.steel,[-9,6,4]);
+  // pnömatik borular
+  for (let i=0;i<4;i++) pipe([[-14+i*4,3,0],[-14+i*4,3,-6.5],[-14+i*4,19,-6.5],[-12+i*2,19,1],[-12+i*2,12,2]],.12,M.frame,60);
+  // 7 un siloları + 8 paketleme + 9 palet
+  for (let i=0;i<3;i++) cyl(2.2,2.2,12,M.body,[10+i*5,7.8,-8]);
+  box(6,4,5,M.paint,[16,2,6]); box(8,.4,2,M.dark,[24,1.4,6]);
+  for (let i=0;i<3;i++){ box(3,.3,3,mat(0xb08968),[30,0.45+0,i*4],{edge:.4}); for (let k=0;k<3;k++) box(2.8,.5,1.4,flour,[30,.85+k*.5,i*4+(k%2?-.6:.6)],{edge:.4}); }
+  pipe([[2,12,-2],[10,15,-8],[20,15,-8]],.3,M.frame);
+  // kepek
+  box(3,2.4,3,bran,[-1,1.3,8]);
+  arrow([-32,3,10],[0,1,0],'ex',1.2); arrow([-3,13.4,-6],[0,-1,0],'in',1.1); arrow([-14,4,0],[0,1,0],'co',1.1); arrow([20,15,-8],[1,0,0],'bl',1.2);
+  LBL=[
+    {n:1,t:'Buğday siloları',a:[-30.7,14,-8.7]},
+    {n:2,t:'Temizleme',a:[-13,15.4,-2.5]},
+    {n:3,t:'Tavlama silosu',a:[-3,12.8,-2]},
+    {n:4,t:'Valsli değirmenler',a:[-10,2.9,.9]},
+    {n:5,t:'Plansifter',a:[-9,11.9,3.5]},
+    {n:6,t:'İrmik sasörü',a:[-6,6.7,4.8]},
+    {n:7,t:'Un siloları',a:[15,13.8,-8]},
+    {n:8,t:'Paketleme',a:[16,4,8.5]},
+    {n:9,t:'Un çuvalları',a:[30,2.2,8]},
+  ];
+  NOTES=[{a:[-3,8.8,-6],t:'≈ %16 nem · 24 sa',c:'--in',dx:120,dy:-60}];
+}
+
+if (KARE==='vals'){
+  box(18,.3,10,M.slab,[0,-.15,0],{edge:.25,shadow:false});
+  // gövde arka yarısı + hayalet ön
+  box(10,9,.4,M.body,[0,4.8,-2.6]); ghost(new THREE.BoxGeometry(10,9,5.6),[0,4.8,0]);
+  // besleme haznesi
+  add(new THREE.CylinderGeometry(2.6,.5,2.6,4,1,true),M.steel,[0,8.4,0],{rot:[0,Math.PI/4,0]});
+  instances(new THREE.SphereGeometry(.18,10,8),wheat,60,(o,rr,i)=>{o.position.set(-1+rr()*2,8.4+rr()*1.2,-1+rr()*2); o.scale.set(1,1,1.7);});
+  // besleme valsi
+  cyl(.5,.5,4,M.steel,[0,6.6,0],{rot:[Math.PI/2,0,0]});
+  // iki oluklu vals
+  const R=1.6;
+  for (const [x,c] of [[-1.62,M.steel],[1.62,M.steel]]){
+    cyl(R,R,4,c,[x,4.2,0],{rot:[Math.PI/2,0,0],seg:48,edge:.5});
+    instances(new THREE.BoxGeometry(.06,.06,4.02),M.frame,48,(o,rr,i)=>{const a=i/48*Math.PI*2; o.position.set(x+Math.cos(a)*R,4.2,Math.sin(a)*R*0); o.position.y=4.2+Math.sin(a)*R; o.rotation.z=a;});
+    cyl(.35,.35,6,M.steel,[x,4.2,0],{rot:[Math.PI/2,0,0]});
+  }
+  // dönüş yönü okları (yay çizgisi)
+  P.lines(Array.from({length:16},(_,i)=>{const a=Math.PI*.55+i*.08; return [-1.62+Math.cos(a)*2.1, 4.2+Math.sin(a)*2.1, 2.1];}),0xd97706,3);
+  P.lines(Array.from({length:16},(_,i)=>{const a=Math.PI*.45-i*.08; return [1.62+Math.cos(a)*2.1, 4.2+Math.sin(a)*2.1, 2.1];}),0xe2482d,3);
+  arrow([-1.62+Math.cos(Math.PI*.55+1.2)*2.1, 4.2+Math.sin(Math.PI*.55+1.2)*2.1, 2.1],[1,-.3,0],'co',.35);
+  arrow([1.62+Math.cos(Math.PI*.45-1.2)*2.1, 4.2+Math.sin(Math.PI*.45-1.2)*2.1, 2.1],[-1,-.3,0],'pw',.35);
+  // akan tane (iki vals arası) ve altta irmik/kepek/un
+  instances(new THREE.SphereGeometry(.18,10,8),wheat,8,(o,rr,i)=>{o.position.set(0,5.6+i*.12,-1.5+i*.4); o.scale.set(1,1,1.7);});
+  instances(new THREE.BoxGeometry(.22,.06,.3),bran,50,(o,rr,i)=>{o.position.set(-1.4+rr()*2.8,.6+rr()*2,-1.6+rr()*3.2); o.rotation.set(rr()*3,rr()*3,0);});
+  instances(new THREE.SphereGeometry(.07,6,4),semo,160,(o,rr,i)=>{o.position.set(-1.2+rr()*2.4,.5+rr()*2.1,-1.6+rr()*3.2);});
+  // hassas aralık ayar kolu + motor kayışı
+  rod([3.4,4.2,1.8],[4.8,6.8,1.8],.12,M.frame); cyl(.3,.3,.3,M.accent,[4.8,6.9,1.8],{rot:[Math.PI/2,0,0],edge:.4});
+  cyl(1,1,.4,M.dark,[-1.62,4.2,-3.2],{rot:[Math.PI/2,0,0]}); cyl(.55,.55,.4,M.dark,[1.62,4.2,-3.2],{rot:[Math.PI/2,0,0]});
+  // çıkış hunisi
+  add(new THREE.CylinderGeometry(2.4,.6,1.4,4,1,true),M.steel,[0,.8,0],{rot:[0,Math.PI/4,0],edge:.4});
+  arrow([0,10.2,0],[0,-1,0],'ex',.45); arrow([0,-.2,1.4],[0,0,1],'co',.4);
+  LBL=[
+    {n:1,t:'Buğday girişi',a:[-.6,9,0]},
+    {n:2,t:'Besleme valsi',a:[-.5,6.6,2]},
+    {n:3,t:'Yavaş vals',a:[-2.4,4.2,2]},
+    {n:4,t:'Hızlı vals',a:[2.4,4.2,2]},
+    {n:5,t:'Vals oluğu',a:[1.62,5.8,1.9]},
+    {n:6,t:'Kırılan tane',a:[0,4.2,.6]},
+    {n:7,t:'Kepek parçası',a:[-1,1.6,1.4]},
+    {n:8,t:'İrmik + un',a:[.8,1.2,1.4]},
+    {n:9,t:'Vals aralığı ayarı',a:[4.8,6.9,1.8]},
+  ];
+  NOTES=[{a:[0,4.2,2],t:'aralık ≈ 0,1–1 mm',c:'--co',dx:-40,dy:150},{a:[1.62,4.2,0],t:'hız oranı ≈ 2,5 : 1',c:'--pw',dx:60,dy:-200}];
+}
+
+if (KARE==='elek'){
+  box(20,.3,14,M.slab,[0,-.15,0],{edge:.25,shadow:false});
+  // askı çubukları
+  for (const [x,z] of [[-3,-3],[3,-3],[-3,3],[3,3]]) rod([x,10.6,z],[x,14,z],.1,M.steel);
+  // eksantrik motor
+  cyl(.8,.8,1.2,M.motor,[0,10.6,0]); cyl(1.4,1.4,.3,M.frame,[0,9.8,0],{edge:.4});
+  // elek katları: ön yarı hayalet, kat kat
+  const layers=[['kepek',bran,.10],['kaba irmik',semo,.07],['ince irmik',semo,.05],['un',flour,.035]];
+  layers.forEach(([n,m,s],k)=>{
+    const y=8.6-k*1.9;
+    box(7,.15,7,M.frame,[0,y-.7,0],{edge:.5});
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(6.8,6.8), new THREE.MeshBasicMaterial({color:0x7dd3fc, wireframe:true, transparent:true, opacity:.5}));
+    mesh.rotation.x=-Math.PI/2; mesh.position.set(0,y-.6,0); S.add(mesh);
+    instances(new THREE.SphereGeometry(s*2.2,6,4),m,90-k*10,(o,rr,i)=>o.position.set(-3+rr()*6, y-.5, -3+rr()*6));
+    ghost(new THREE.BoxGeometry(7.2,1.8,7.2),[0,y,0]);
+    // çıkış kanalı
+    pipe([[2.4-k*1.6,y-.4,-3.6],[2.4-k*1.6,y-.6,-5],[2.4-k*1.6,0.4,-5.4]],.22,m===flour?mat(0xe2e8f0):mat(k?0xd97706:0x9a6b3a));
+  });
+  // giriş
+  pipe([[0,14,0],[0,10.6+.6,0]],.3,M.steel); arrow([0,14.8,0],[0,-1,0],'co',.5);
+  // salınım dairesi
+  P.lines(Array.from({length:41},(_,i)=>{const a=i/40*Math.PI*2; return [Math.cos(a)*5.4, 9.9, Math.sin(a)*5.4];}),0x2563eb,3);
+  arrow([5.4,9.9,0],[0,0,-1],'bl',.5);
+  LBL=[
+    {n:1,t:'Öğütülmüş karışım',a:[0,13,0]},
+    {n:2,t:'Eksantrik tahrik',a:[0,10.6,.8]},
+    {n:3,t:'Kepek eleği',a:[-2.6,7.9,2.6]},
+    {n:4,t:'Kaba irmik',a:[-2.6,6,2.6]},
+    {n:5,t:'İnce irmik',a:[-2.6,4.1,2.6]},
+    {n:6,t:'Un (en ince)',a:[-2.6,2.2,2.6]},
+    {n:7,t:'Dairesel salınım',a:[-3.8,9.9,3.8]},
+    {n:8,t:'Ayrı çıkış kanalları',a:[2.4,3,-5.2]},
+  ];
+  NOTES=[{a:[0,1.5,0],t:'göz ≈ 0,1–0,2 mm',c:'--blue',dx:-20,dy:140}];
+}
+P.bitir(LBL, NOTES);
+</script>
+</body></html>

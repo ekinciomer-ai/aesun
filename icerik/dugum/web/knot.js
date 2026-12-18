@@ -379,7 +379,7 @@ function treeScene() {
   const g = new THREE.Group(); const p = woodPost(7.5); p.scale.set(1.0, 1.0, 1); g.add(p);
   for (const [dx, dy, dz, r] of [[0, 0.3, 7.6, 2.4], [-1.4, 0.8, 7.0, 1.7], [1.5, 0.5, 6.9, 1.8]]) {
     const c = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 16), new THREE.MeshStandardMaterial({ color: 0x3f7a35, roughness: 0.9 }));
-    c.position.set(dx, dy, dz); c.castShadow = true; g.add(c);
+    c.position.set(dx, dy, dz); c.castShadow = true; c.userData.yaprak = true; g.add(c);
   }
   // hamak: soldan gelen halatın ucunda kumaş
   const cloth = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 5.5, 32, 1, true, Math.PI * 0.15, Math.PI * 0.7),
@@ -610,6 +610,7 @@ function postFrame(F, f) {
       zoom = F.k === 'end' ? ease(Math.min(1, F.u / 0.5)) : 0;
       setText(KN.title, '', F.k === 'tight' ? KN.tightCap : KN.endCap, F.k === 'end', null, true); }
     const C = camFor(F);
+    { const pr0 = PROPS[KN.post]; if (pr0) pr0.traverse(o => { if (o.userData.yaprak) o.visible = C.h < 6; }); }
     const d = C.d - zoom * C.d * 0.28, a = F.k === 'title' ? -0.5 + t * 0.12 : Math.sin(t * 0.25) * 0.12;
     const TX = C.tx || 0; camera.up.set(0, 0, 1); camera.position.set(TX + Math.sin(a) * d, -Math.cos(a) * d, C.h - zoom * 0.6); camera.lookAt(TX, 0, C.tz);
   }

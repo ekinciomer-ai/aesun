@@ -376,7 +376,7 @@ function kanalOzet(c){const v=K.filter(x=>x.kanal===c.ad);const an=AN&&AN.kanall
  return {abone:cn.abone??(an?an.abone:(vq.abone??vq.takipci)),izl:Math.max(cn.izlenme||0,an?an.toplam_izlenme||0:vq.izlenme||0,vt)||null,yay:yay.length,pl:pl.length,ts:ts.length,g7,iy,kota,bag,
   begeni:yay.reduce((s,x)=>s+(x.begeni||0),0),dk:yay.reduce((s,x)=>s+(x.izlenme_dk||0),0),bg3,en:yay.filter(x=>x.izlenme!=null).sort((a,b)=>b.izlenme-a.izlenme)[0]}}
 function kanalKart(c){const o=kanalOzet(c),t=c.vidiq&&c.vidiq.trend;const pas=c.durum!=='aktif';
- const url=c.platform==='YouTube'&&c.id?'https://www.youtube.com/channel/'+c.id:c.platform==='TikTok'&&c.handle?'https://www.tiktok.com/'+c.handle:'';
+ const url=c.platform==='YouTube'&&c.id?'https://www.youtube.com/channel/'+c.id:c.platform==='YouTube'&&c.handle?'https://www.youtube.com/'+c.handle:c.platform==='TikTok'&&c.handle?'https://www.tiktok.com/'+c.handle:'';
  const bg=o.bag?'<span class="cip '+(o.bag.durum==='bağlı'?'y':o.bag.durum==='bağlı değil'?'k':'t')+'">'+esc(o.bag.durum==='bağlı'?'🔗 sunucuya bağlı':o.bag.durum)+'</span>':'';
  let vq='';if(t&&t.not){vq='<div class="vq">📈 <b>vidIQ</b>: '+esc(t.not)+'</div>'}else if(t){vq='<div class="vq">📈 <b>vidIQ · tipik video</b>: 24 saatte ~'+sayi(Math.round(t['24sa']??0))+(t['7g']!=null?', 7 günde ~'+sayi(Math.round(t['7g'])):'')+' izlenme'+(t.p70_24sa?' · iyi video (üst %30) 24 saatte '+sayi(Math.round(t.p70_24sa))+'+':'')+(t.not?' <i>('+esc(t.not)+')</i>':'')+'</div>'}
  else if(c.platform==='TikTok'&&c.vidiq&&c.vidiq.takipci!=null)vq='<div class="vq">📈 <b>vidIQ</b>: '+sayi(c.vidiq.takipci)+' takipçi · '+sayi(c.vidiq.begeni)+' beğeni · '+sayi(c.vidiq.video)+' video</div>';

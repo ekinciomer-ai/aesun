@@ -449,6 +449,23 @@ def main():
                             continue
                         if str(st.get(a2, "")).isdigit() and cn.get(k2) != int(st[a2]):
                             cn[k2] = int(st[a2]); hd += 1
+            # Kimliği dosyada tutulmayan kanallar (yalnız @adresi var): forHandle ile okunur, kimlik dosyaya yazılmaz.
+            for c in [c for h in H.get("hesaplar", []) for c in h.get("kanallar", [])
+                      if c.get("platform") == "YouTube" and not str(c.get("id", "")).startswith("UC")
+                      and str(c.get("handle", "")).startswith("@")]:
+                try:
+                    q = urllib.parse.urlencode({"part": "snippet,statistics", "forHandle": c["handle"], "key": anahtar})
+                    for it in json.loads(getir("https://www.googleapis.com/youtube/v3/channels?" + q)).get("items", [])[:1]:
+                        th = it.get("snippet", {}).get("thumbnails", {})
+                        logo = (th.get("high") or th.get("medium") or th.get("default") or {}).get("url")
+                        if logo and c.get("logo") != logo:
+                            c["logo"] = logo; hd += 1
+                        st = it.get("statistics", {}); cn = c.setdefault("canli", {})
+                        for k2, a2 in (("abone", "subscriberCount"), ("izlenme", "viewCount"), ("video", "videoCount")):
+                            if str(st.get(a2, "")).isdigit() and cn.get(k2) != int(st[a2]):
+                                cn[k2] = int(st[a2]); hd += 1
+                except Exception as e:
+                    notlar.append(f"{c.get('ad')} kanal kartı okunamadı: {e}")
             if hd:
                 H["kanal_guncelleme"] = simdi.isoformat(timespec="seconds")
                 json.dump(H, open(hyol, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

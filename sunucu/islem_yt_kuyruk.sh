@@ -42,6 +42,33 @@ def basliklar(tok, cid):
 
 sonuc, toklar, mevcut = [], {}, {}
 
+# Kimliği açık depoya yazılmayan kanallar (Ömer 29.11 yasağı): kanal, sunucudaki yetki dosyaları arasından
+# YouTube @adresiyle bulunur; eşleşme yalnız sunucuda (kanal_tutamac.json) tutulur.
+KANAL_TUTAMAC = {"YR_EN": "@wildpathchoose", "YR_ES": "@caminosalvajeelige"}
+try:
+    _th_yol = os.path.join(D, "kanal_tutamac.json")
+    _th = json.load(open(_th_yol, encoding="utf-8")) if os.path.exists(_th_yol) else {}
+    if any(h.lower() not in _th for h in KANAL_TUTAMAC.values()):
+        for _f in glob.glob(os.path.join(D, "kanallar", "*.json")):
+            _cid = os.path.basename(_f)[:-5]
+            if _cid in KANAL.values() or _cid in _th.values():
+                continue
+            try:
+                _u = "https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true"
+                with urllib.request.urlopen(urllib.request.Request(_u, headers={"Authorization": f"Bearer {token(_cid)}"}), timeout=30) as _r:
+                    for _it in json.load(_r).get("items", []):
+                        _h = (_it.get("snippet", {}).get("customUrl") or "").lower()
+                        if _h:
+                            _th[_h if _h.startswith("@") else "@" + _h] = _it["id"]
+            except Exception:
+                pass
+        json.dump(_th, open(_th_yol, "w", encoding="utf-8")); os.chmod(_th_yol, 0o600)
+    for _kod, _h in KANAL_TUTAMAC.items():
+        if _h.lower() in _th:
+            KANAL[_kod] = _th[_h.lower()]
+except Exception as _e:
+    print("NOT: tutamaç eşlemesi yapılamadı:", type(_e).__name__)
+
 # ── KANAL SINIRI (Ömer, 15 Kas 2026 düzeltme; ilk kural 13 Kas): HER KANAL için günde en fazla 4 YÜKLEME ve günde en fazla 4 YAYIN. ──
 # Sınır dolarsa iş silinmez: yükleme sırada kalır (kuyruk 4 saatte bir yeniden dener), yayın günü dolu ise
 # publishAt aynı saatle ilk boş güne kaydırılır. Sayaç: /opt/aesun/youtube/hesap_sayac.json (anahtar "YYYY-MM-DD|KANAL")
@@ -211,7 +238,7 @@ for jf in sorted(glob.glob(os.path.join(KQ, "*.json"))):
         if it["publishAt"][:10] != _eski_pa[:10]:
             print(f"NOT: {kod} KANAL SINIRI ({dil}): {_eski_pa[:16]} dolu, yayın {it['publishAt'][:16]} gününe kaydırıldı")
         boyut = os.path.getsize(mp4)
-        dil_kodu = {"TR": "tr", "EN": "en", "ES": "es", "KZ_TR": "tr", "OD": "tr", "NY": "tr", "YR": "tr", "LM": "en", "KK_TR": "tr", "KK_EN": "en", "KK_ES": "es"}.get(dil, "en")
+        dil_kodu = {"TR": "tr", "EN": "en", "ES": "es", "KZ_TR": "tr", "OD": "tr", "NY": "tr", "YR": "tr", "YR_EN": "en", "YR_ES": "es", "LM": "en", "KK_TR": "tr", "KK_EN": "en", "KK_ES": "es"}.get(dil, "en")
         from datetime import datetime, timezone
         hemen_yayin = datetime.fromisoformat(it["publishAt"]) <= datetime.now(timezone.utc)
         durum_alan = ({"privacyStatus": "public", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": bool(it.get("sentetik", False))}

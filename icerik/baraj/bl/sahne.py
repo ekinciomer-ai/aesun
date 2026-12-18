@@ -54,7 +54,8 @@ def h1(x, z): return float(height(np.array([x], float), np.array([z], float))[0]
 # ---------------- durum ----------------
 HD = 17.; CW, SU, SD = 1.6, 2.2, 1.9
 TIP = os.environ.get('BARAJ_TIP', 'kil')   # kil: kil çekirdekli kaya dolgu (Atatürk) · karma: kaya dolgu + beton ağırlık (Keban)
-KX0, KX1 = -12., 46.                          # karma: beton bölüm x aralığı
+KX0, KX1 = -12., 46.
+NTU = 6 if TIP == 'cfrd' else 8                # türbin sayısı                          # karma: beton bölüm x aralığı
 def state(t):
     t = min(t, SEG[-1][1] - 1e-4)
     i = next((k for k, (a, b) in enumerate(SEG) if t < b), len(SEG) - 1)
@@ -350,7 +351,7 @@ for k, (y0, y1) in enumerate(lay):
     if fresh:
         o2 = trap_slab(f'Taze{k:02d}', y1 - .02, y1 + .03, CW / 2, SU, SD, HD, RLEN - 2, M_FRESH, RX)
         key_vis(o2, [fresh <= f < fresh + 30 and S[f - 1]['hs'] < y1 + .6 for f in range(1, NF + 1)])
-CL = 30
+CL = 30 if TIP != 'cfrd' else 0
 for k in range(CL):
     y0 = -2 + k * (HD + 2.05) / CL; y1 = y0 + (HD + 2.05) / CL
     o = trap_slab(f'Cekirdek{k:02d}', y0, y1 + .01, .5, .33, .33, HD + .05, RLEN - .5, M_CLAY, RX)
@@ -358,6 +359,28 @@ for k in range(CL):
 crest = box('Kret', (RLEN, CW * .8, .3), (RX, 0, HD + .15), M_ASPH); key_vis(crest, [s['hs'] >= HD - .01 for s in S])
 for sgn in (-1, 1):
     r = box('Korkuluk', (RLEN, .12, .5), (RX, sgn * CW * .45, HD + .5), M_CONC); key_vis(r, [s['hs'] >= HD - .01 for s in S])
+if TIP == 'cfrd':
+    # ön yüz beton plakaları: gövde tamamlanınca şerit şerit, aşağıdan yukarı kaplanır
+    def u_(y): return CW / 2 + SU * (HD - y)
+    def face_piece(name, x0, x1, y0, y1):
+        prof = [(u_(y0) + .45, y0), (u_(y0) - .05, y0), (u_(y1) - .05, y1), (u_(y1) + .45, y1)]; v = []
+        for X in (x0, x1):
+            for (Y, Z) in prof: v.append((X, Y, Z))
+        f = [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)]
+        me = bpy.data.meshes.new(name); me.from_pydata(v, [], f); me.update()
+        o = bpy.data.objects.new(name, me); sc.collection.objects.link(o); o.data.materials.append(M_CONC); return o
+    def pf_of(s):
+        i, u = s['i'], s['u']
+        if i == 5: return sm(.35, 1, u) * .75
+        if i == 6: return lerp(.75, 1, sm(0, .6, u))
+        return 1. if s['hs'] >= HD - .01 and i not in (1, 2, 3, 4, 5) else 0.
+    NP, NK = 25, 6; pw = LEN / NP
+    for j in range(NP):
+        for k in range(NK):
+            y0 = -2 + k * (HD + 2) / NK; y1 = y0 + (HD + 2) / NK
+            o = face_piece(f'OnYuz{j:02d}_{k}', -LEN / 2 + j * pw + .06, -LEN / 2 + (j + 1) * pw - .06, y0, y1 - .01)
+            idx = j * NK + k
+            key_vis(o, [pf_of(s) * NP * NK > idx for s in S])
 if TIP == 'karma':
     # beton ağırlık bölümü: bloklar (monolit) kademeli yükselir
     def conc_slab(name, y0, y1, x0, x1):
@@ -435,8 +458,8 @@ wins = []
 for i in range(10): wins.append(link(box(f'Pencere{i}', (2.2, .2, 2.4), B(PX - 15 + i * 3.3, 4.6, PZ + 5.55), M_GLASS)))
 tail = strip('Kuyruksuyu', PZ + 6, PZ + 14, .25, 17); tail.location.x = PX
 turbs = []
-for i in range(8):
-    x = PX - 14.5 + i * 4.15
+for i in range(NTU):
+    x = PX - (NTU - 1) * 4.15 / 2 + i * 4.15
     hub = link(box(f'Turbin{i}', (1, 1, 1), B(x, 1.6, PZ), M_TURB))
     bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=1.35, depth=1.6, location=B(x, 3.4, PZ)); gen = link(bpy.context.active_object); gen.data.materials.append(M_GEN)
     bpy.ops.mesh.primitive_cylinder_add(vertices=6, radius=1.2, depth=.9, location=B(x, 1.6, PZ)); run = link(bpy.context.active_object); run.data.materials.append(M_TURB)
@@ -444,8 +467,8 @@ for i in range(8):
     turbs.append((gen, run))
 # cebri borular (mansap yüzünde, gerçek barajdaki gibi açıkta)
 pens = []
-for i in range(8):
-    x = PX - 14.5 + i * 4.15; pts = []
+for i in range(NTU):
+    x = PX - (NTU - 1) * 4.15 / 2 + i * 4.15; pts = []
     for j in range(21):
         if TIP == 'karma':
             z = lerp(1 + .78 * 5, PZ - 5.5, j / 20); yy = HD - (z - 1) / .78
@@ -586,6 +609,8 @@ if TIP == 'karma':
     CAM[6] = [V(36, 30, 88), V(17, 3, 22), V(6, 38, 76), V(17, 3, 22)]
     CAM[9][1] = V(17, 7, 40)
     CAM[4] = [V(40, 40, 80), V(10, 7, 0), V(-30, 42, 72), V(-10, 9, 0)]
+if TIP == 'cfrd':
+    CAM[5] = [V(45, 50, -150), V(0, 7, -20), V(18, 38, -95), V(0, 9, -8)]
 for f in range(1, NF + 1):
     s = S[f - 1]; c = CAM[s['i']]; k = ease(s['u']); t = f / FPS
     p = [lerp(c[0][q], c[2][q], k) for q in range(3)]; p[1] += math.sin(t * .7) * .4

@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-18T18:13+03:00",
+ "olusturma": "2026-12-18T18:33+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -910,12 +910,12 @@
   {
    "kanal": "Kozmos Lab TR",
    "seri": "Çalınan Dikkat",
-   "karar": "SÜRDÜR",
-   "neden": "tutma oranı %21",
-   "olculen": 14,
-   "erken": 6,
-   "medyan_48sa": 64,
-   "tutma_orani": 21,
+   "karar": "DEĞİŞTİR",
+   "neden": "son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir",
+   "olculen": 15,
+   "erken": 5,
+   "medyan_48sa": 75,
+   "tutma_orani": 20,
    "izlenme_yuzde": 52,
    "en_iyi": {
     "baslik": "Telefonuna 2 saniye bakmanın gerçek bedeli neden 23 dakika? 🧠📱 #shorts",
@@ -1413,15 +1413,15 @@
   }
  ],
  "esikler": {
-  "Ömür Dediğin": 285,
-  "Estudio Antiguo": 211,
-  "Kozmos Lab TR": 244,
-  "Antik Stüdyo": 637,
-  "Yolu Seç !": 75573,
-  "LVL MAX": 3315,
   "Kozmos Lab": 103,
+  "Estudio Antiguo": 211,
+  "LVL MAX": 3315,
   "Nasıl Yapıldı": 261,
-  "Ancient Studio": 219
+  "Kozmos Lab TR": 244,
+  "Ömür Dediğin": 285,
+  "Antik Stüdyo": 637,
+  "Ancient Studio": 219,
+  "Yolu Seç !": 75573
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1552,8 +1552,8 @@
     "medyan": 9
    },
    "02:00": {
-    "n": 1,
-    "medyan": 200
+    "n": 2,
+    "medyan": 180
    },
    "03:00": {
     "n": 3,
@@ -2459,6 +2459,7 @@
   "Kozmos Lab TR · Gezegen Kartları: ARTIR — videoların %60'i tuttu (eşik 244 izlenme / 48 sa).",
   "Kozmos Lab TR · Merak Lab: ARTIR — videoların %50'i tuttu (eşik 244 izlenme / 48 sa).",
   "Kozmos Lab TR · Uzay Akışı: ARTIR — videoların %100'i tuttu (eşik 244 izlenme / 48 sa).",
+  "Kozmos Lab TR · Çalınan Dikkat: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
   "LVL MAX · Gündem + Tarih: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %9.",
   "LVL MAX · Sheet Bounce 3D: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "LVL MAX · Tablo Serisi: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",

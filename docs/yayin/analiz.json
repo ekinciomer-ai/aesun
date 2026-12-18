@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-18T18:33+03:00",
+ "olusturma": "2026-12-18T18:44+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -455,7 +455,7 @@
    "izlenme_yuzde": 50,
    "en_iyi": {
     "baslik": "Uydu Yokken İstanbul'u Kuşbakışı Çizen Osmanlı Dehası: Matrakçı Nasuh! 🗺️🎨 #shorts",
-    "i48": 1379
+    "i48": 1374
    },
    "kaydirmadan_izleme_yuzde": 37
   },
@@ -1303,11 +1303,11 @@
    "kanal": "Yolu Seç !",
    "seri": "Yaban Hayatı",
    "karar": "DURDUR",
-   "neden": "son 3 videonun hiçbiri tutmadı, tutma oranı %13",
-   "olculen": 15,
-   "erken": 3,
-   "medyan_48sa": 4856,
-   "tutma_orani": 13,
+   "neden": "son 3 videonun hiçbiri tutmadı, tutma oranı %12",
+   "olculen": 16,
+   "erken": 2,
+   "medyan_48sa": 4803,
+   "tutma_orani": 12,
    "izlenme_yuzde": 80,
    "en_iyi": {
     "baslik": "Boynuz Savunmasıyla Gelen İnanılmaz Final! Vahşi Doğa 🏔️ #shorts",
@@ -1413,15 +1413,15 @@
   }
  ],
  "esikler": {
+  "Yolu Seç !": 75573,
+  "Ömür Dediğin": 285,
   "Kozmos Lab": 103,
   "Estudio Antiguo": 211,
   "LVL MAX": 3315,
   "Nasıl Yapıldı": 261,
-  "Kozmos Lab TR": 244,
-  "Ömür Dediğin": 285,
-  "Antik Stüdyo": 637,
   "Ancient Studio": 219,
-  "Yolu Seç !": 75573
+  "Antik Stüdyo": 637,
+  "Kozmos Lab TR": 244
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1633,7 +1633,7 @@
    },
    "19:00": {
     "n": 10,
-    "medyan": 602
+    "medyan": 604
    },
    "22:00": {
     "n": 1,
@@ -1644,6 +1644,10 @@
    "00:00": {
     "n": 1,
     "medyan": 1236
+   },
+   "02:00": {
+    "n": 1,
+    "medyan": 684
    },
    "12:00": {
     "n": 3,
@@ -2437,7 +2441,7 @@
   "Kozmos Lab TR: son 6 Short'tan 2 tanesi tuttu (eşik 244 izlenme / 48 sa).",
   "LVL MAX: son 6 Short'tan 0 tanesi tuttu (eşik 3315 izlenme / 48 sa).",
   "Nasıl Yapıldı: son 6 Short'tan 6 tanesi tuttu (eşik 261 izlenme / 48 sa).",
-  "Yolu Seç !: son 6 Short'tan 1 tanesi tuttu (eşik 75573 izlenme / 48 sa).",
+  "Yolu Seç !: son 6 Short'tan 0 tanesi tuttu (eşik 75573 izlenme / 48 sa).",
   "Ömür Dediğin: son 6 Short'tan 5 tanesi tuttu (eşik 285 izlenme / 48 sa).",
   "Ancient Studio · Gündem + Tarih: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
   "Ancient Studio · Tablo Serisi: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
@@ -2476,7 +2480,7 @@
   "Yolu Seç ! · Mühürlü Dosya #01 · Bölüm 2 Destek: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Yolu Seç ! · Mühürlü Dosya #01 · Bölüm 3 Destek: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Yolu Seç ! · Mühürlü Dosya · Bilgi Kartları: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
-  "Yolu Seç ! · Yaban Hayatı: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %13.",
+  "Yolu Seç ! · Yaban Hayatı: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %12.",
   "Yolu Seç ! · Yolu Seç · Hayatta Kalma İkilemi: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Yolu Seç ! · Yolu Seç · Isınma Turu: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Ömür Dediğin · Eskiden Nasıl Yapılırdı?: ARTIR — videoların %69'i tuttu (eşik 285 izlenme / 48 sa).",

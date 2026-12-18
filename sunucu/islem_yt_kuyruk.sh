@@ -137,6 +137,29 @@ for jf in sorted(glob.glob(os.path.join(KQ, "*.json"))):
                                          method="PUT", headers={"Authorization": f"Bearer {toklar[dil]}", "Content-Type": "application/json"})
             urllib.request.urlopen(req, timeout=30).read()
             print(f"NOT: {eski} planı kaldırıldı (Gizli)"); sonuc.append({"kod": kod, "durum": "plan kaldırıldı", "eski": eski}); continue
+        if it.get("islem") == "planla":
+            cid = KANAL[dil]
+            if dil not in toklar:
+                toklar[dil] = token(cid); mevcut[dil] = basliklar(toklar[dil], cid)
+            hv = it["vid"]
+            u = f"https://www.googleapis.com/youtube/v3/videos?part=status&id={hv}"
+            with urllib.request.urlopen(urllib.request.Request(u, headers={"Authorization": f"Bearer {toklar[dil]}"}), timeout=30) as r:
+                m = json.load(r)["items"][0]
+            json.dump(m, open(os.path.join(D, "yedek", f"planla_{hv}.json"), "w", encoding="utf-8"), ensure_ascii=False)
+            st = m["status"]
+            if st.get("privacyStatus") == "public":
+                print(f"NOT: {hv} zaten herkese açık; dokunulmadı"); sonuc.append({"kod": kod, "durum": "zaten yayında", "vid": hv}); continue
+            yeni_utc = _dt.fromisoformat(it["publishAt"]).astimezone(_tz.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            for k in ("uploadStatus", "failureReason", "rejectionReason", "madeForKids"): st.pop(k, None)
+            st["privacyStatus"] = "private"
+            st["publishAt"] = yeni_utc
+            st["selfDeclaredMadeForKids"] = False
+            st["containsSyntheticMedia"] = bool(it.get("sentetik", True))
+            req = urllib.request.Request("https://www.googleapis.com/youtube/v3/videos?part=status", data=json.dumps({"id": hv, "status": st}).encode(),
+                                         method="PUT", headers={"Authorization": f"Bearer {toklar[dil]}", "Content-Type": "application/json"})
+            urllib.request.urlopen(req, timeout=30).read()
+            print(f"NOT: {hv} yeniden planlandı → {it['publishAt']}")
+            sonuc.append({"kod": kod, "durum": "yeniden planlandı", "vid": hv, **{k: it.get(k) for k in ("kanal", "baslik", "publishAt", "seri", "ureten", "tur")}}); continue
         if it.get("islem") == "baslik_degis":
             # yüklenmiş videonun yalnız başlığını (ve verilirse açıklamasını) değiştirir; önce snippet yedeği
             cid = KANAL[dil]

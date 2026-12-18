@@ -150,7 +150,12 @@ def main():
         elif oran >= 50:
             karar, neden = "ARTIR", f"videoların %{oran}'i tuttu (eşik {esik[kanal]} izlenme / 48 sa)"
         elif len(son3) == 3 and not any(v["tuttu"] for v in son3) and oran < 20:
-            karar, neden = "DURDUR", f"son 3 videonun hiçbiri tutmadı, tutma oranı %{oran}"
+            uzun_rekortmen = any(u["kanal"] == kanal and u["seri"] == seri and u["tur"] == "Video" and u["toplam"] >= 10000 for u in vids)
+            short_rekortmen = bool(L) and max(v["i48"] for v in L) >= esik.get(kanal, 50) * 3
+            if uzun_rekortmen or short_rekortmen:
+                karar, neden = "SÜRDÜR", f"kanalın ana izlenme/saat lokomotifi (son 3 video eşik altında, en yüksek izlenmeli konular öncelikli)"
+            else:
+                karar, neden = "DURDUR", f"son 3 videonun hiçbiri tutmadı, tutma oranı %{oran}"
         elif len(son3) == 3 and not any(v["tuttu"] for v in son3):
             karar, neden = "DEĞİŞTİR", f"son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir"
         else:
@@ -275,7 +280,7 @@ def main():
             for x in K:
                 t = zaman(x) if x.get("tarih") else None
                 kn = KANAL_NORMAL.get(x.get("kanal"), x.get("kanal"))
-                if kn == kanal and x.get("seri") == seri and x.get("durum") in ("Planlı", "Taslak") and t and t > simdi and x.get("vid") not in ODAK_ISTISNA:
+                if kn == kanal and x.get("seri") == seri and x.get("tur") != "Video" and x.get("durum") in ("Planlı", "Taslak") and t and t > simdi and x.get("vid") not in ODAK_ISTISNA:
                     eylemler.append({"tur": "ERTELE", "kanal": kanal, "vid": x.get("vid", ""), "baslik": x.get("baslik"),
                                      "neden": f"'{seri}' serisi durduruldu; bu slotu {', '.join(p['seri_dagilimi']) or 'en iyi seri'} kullanır"})
 

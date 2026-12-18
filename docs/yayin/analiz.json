@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-18T23:34+03:00",
+ "olusturma": "2026-12-19T00:56+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -942,7 +942,7 @@
    "karar": "SÜRDÜR",
    "neden": "kanalın ana izlenme/saat lokomotifi (son 3 video eşik altında, en yüksek izlenmeli konular öncelikli)",
    "olculen": 22,
-   "erken": 0,
+   "erken": 1,
    "medyan_48sa": 4,
    "tutma_orani": 9,
    "izlenme_yuzde": 62,
@@ -1410,14 +1410,14 @@
   }
  ],
  "esikler": {
-  "Estudio Antiguo": 211,
-  "Kozmos Lab": 103,
-  "Yolu Seç !": 75573,
   "Antik Stüdyo": 637,
-  "Kozmos Lab TR": 244,
-  "Ömür Dediğin": 285,
+  "Estudio Antiguo": 211,
   "Nasıl Yapıldı": 261,
   "Ancient Studio": 219,
+  "Kozmos Lab TR": 244,
+  "Kozmos Lab": 103,
+  "Yolu Seç !": 75573,
+  "Ömür Dediğin": 285,
   "LVL MAX": 3315
  },
  "saatler": {
@@ -1747,14 +1747,6 @@
  "takvim_aciklari": [
   {
    "kanal": "Antik Stüdyo",
-   "tarih": "2026-12-18",
-   "planli_short": 0,
-   "hedef_kota": 4,
-   "eksik": 4,
-   "uyari": "19:00 Gündem+Tarih slotu BOŞ"
-  },
-  {
-   "kanal": "Antik Stüdyo",
    "tarih": "2026-12-19",
    "planli_short": 0,
    "hedef_kota": 4,
@@ -1770,12 +1762,12 @@
    "uyari": "19:00 Gündem+Tarih slotu BOŞ"
   },
   {
-   "kanal": "Ancient Studio",
-   "tarih": "2026-12-18",
-   "planli_short": 2,
-   "hedef_kota": 3,
-   "eksik": 1,
-   "uyari": "1 Short slotu boş"
+   "kanal": "Antik Stüdyo",
+   "tarih": "2026-12-21",
+   "planli_short": 0,
+   "hedef_kota": 4,
+   "eksik": 4,
+   "uyari": "19:00 Gündem+Tarih slotu BOŞ"
   },
   {
    "kanal": "Ancient Studio",
@@ -1783,7 +1775,7 @@
    "planli_short": 2,
    "hedef_kota": 3,
    "eksik": 1,
-   "uyari": "00:00/23:00 ana slot BOŞ"
+   "uyari": "1 Short slotu boş"
   },
   {
    "kanal": "Ancient Studio",
@@ -1794,12 +1786,12 @@
    "uyari": "00:00/23:00 ana slot BOŞ"
   },
   {
-   "kanal": "Estudio Antiguo",
-   "tarih": "2026-12-18",
-   "planli_short": 2,
+   "kanal": "Ancient Studio",
+   "tarih": "2026-12-21",
+   "planli_short": 0,
    "hedef_kota": 3,
-   "eksik": 1,
-   "uyari": "1 Short slotu boş"
+   "eksik": 3,
+   "uyari": "00:00/23:00 ana slot BOŞ"
   },
   {
    "kanal": "Estudio Antiguo",
@@ -1816,6 +1808,14 @@
    "hedef_kota": 3,
    "eksik": 1,
    "uyari": "1 Short slotu boş"
+  },
+  {
+   "kanal": "Estudio Antiguo",
+   "tarih": "2026-12-21",
+   "planli_short": 0,
+   "hedef_kota": 3,
+   "eksik": 3,
+   "uyari": "3 Short slotu boş"
   },
   {
    "kanal": "Kozmos Lab TR",
@@ -1826,12 +1826,12 @@
    "uyari": "1 Short slotu boş"
   },
   {
-   "kanal": "Kozmos Lab",
-   "tarih": "2026-12-18",
-   "planli_short": 0,
+   "kanal": "Kozmos Lab TR",
+   "tarih": "2026-12-21",
+   "planli_short": 1,
    "hedef_kota": 2,
-   "eksik": 2,
-   "uyari": "2 Short slotu boş"
+   "eksik": 1,
+   "uyari": "1 Short slotu boş"
   },
   {
    "kanal": "Kozmos Lab",
@@ -1850,38 +1850,38 @@
    "uyari": "2 Short slotu boş"
   },
   {
+   "kanal": "Kozmos Lab",
+   "tarih": "2026-12-21",
+   "planli_short": 0,
+   "hedef_kota": 2,
+   "eksik": 2,
+   "uyari": "2 Short slotu boş"
+  },
+  {
    "kanal": "Yolu Seç !",
-   "tarih": "2026-12-18",
+   "tarih": "2026-12-19",
+   "planli_short": 1,
+   "hedef_kota": 4,
+   "eksik": 3,
+   "uyari": "3 Short slotu boş"
+  },
+  {
+   "kanal": "Yolu Seç !",
+   "tarih": "2026-12-20",
+   "planli_short": 1,
+   "hedef_kota": 4,
+   "eksik": 3,
+   "uyari": "3 Short slotu boş"
+  },
+  {
+   "kanal": "Yolu Seç !",
+   "tarih": "2026-12-21",
    "planli_short": 0,
    "hedef_kota": 4,
    "eksik": 4,
    "uyari": "4 Short slotu boş"
   },
   {
-   "kanal": "Yolu Seç !",
-   "tarih": "2026-12-19",
-   "planli_short": 1,
-   "hedef_kota": 4,
-   "eksik": 3,
-   "uyari": "3 Short slotu boş"
-  },
-  {
-   "kanal": "Yolu Seç !",
-   "tarih": "2026-12-20",
-   "planli_short": 1,
-   "hedef_kota": 4,
-   "eksik": 3,
-   "uyari": "3 Short slotu boş"
-  },
-  {
-   "kanal": "LVL MAX",
-   "tarih": "2026-12-18",
-   "planli_short": 0,
-   "hedef_kota": 1,
-   "eksik": 1,
-   "uyari": "1 Short slotu boş"
-  },
-  {
    "kanal": "LVL MAX",
    "tarih": "2026-12-19",
    "planli_short": 0,
@@ -1892,6 +1892,14 @@
   {
    "kanal": "LVL MAX",
    "tarih": "2026-12-20",
+   "planli_short": 0,
+   "hedef_kota": 1,
+   "eksik": 1,
+   "uyari": "1 Short slotu boş"
+  },
+  {
+   "kanal": "LVL MAX",
+   "tarih": "2026-12-21",
    "planli_short": 0,
    "hedef_kota": 1,
    "eksik": 1,
@@ -2364,10 +2372,24 @@
    "vid": "",
    "baslik": "Yüzlerine GLADYATÖR TERİ süren zengin kadınlar?! ⚔️🏺 (Antik Roma Kremi)",
    "neden": "2026-11-05 20:00 planlıydı, hâlâ yayında görünmüyor"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "LVL MAX",
+   "vid": "tYlzJ-2gtE4",
+   "baslik": "Paganini 24 at Lightning Speed on Jade Keys 💚 | 3D Piano #shorts",
+   "neden": "'Sheet Bounce 3D' serisi durduruldu; bu slotu Tarihin Patileri kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "LVL MAX",
+   "vid": "sO08NbvEYXA",
+   "baslik": "Skyline Piano Groove Under Neon Rain 🌃 | 3D Piano #shorts",
+   "neden": "'Sheet Bounce 3D' serisi durduruldu; bu slotu Tarihin Patileri kullanır"
   }
  ],
  "bulgular": [
-  "Dün (2026-12-17) 535142 izlenme geldi; bir önceki gün 551855.",
+  "Dün (2026-12-18) 318169 izlenme geldi; bir önceki gün 535142.",
   "Ancient Studio: son 6 Short'tan 1 tanesi tuttu (eşik 219 izlenme / 48 sa).",
   "Antik Stüdyo: son 6 Short'tan 3 tanesi tuttu (eşik 637 izlenme / 48 sa).",
   "Estudio Antiguo: son 6 Short'tan 3 tanesi tuttu (eşik 211 izlenme / 48 sa).",
@@ -2443,7 +2465,7 @@
   "Ömür Dediğin: tutan Short'lar ortalama %54 izleniyor, tutmayanlar %46 → izleyen bitiriyor; sorun dağıtımda (konu/başlık ilgisi), kanca değil.",
   "Ömür Dediğin: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %39 (hedef ≥%70).",
   "Uzun videolar (24 yayında): medyan 16 izlenme → özel kapak (telefon doğrulaması) ve Shorts 'İlgili Video' köprüsü (15 eşleşme hazır) kritik.",
-  "TAKViM UYARISI · Antik Stüdyo 19:00 Gündem+Tarih slotu şu günlerde boş: 2026-12-18, 2026-12-19, 2026-12-20."
+  "TAKViM UYARISI · Antik Stüdyo 19:00 Gündem+Tarih slotu şu günlerde boş: 2026-12-19, 2026-12-20, 2026-12-21."
  ],
  "en_iyi": [
   {

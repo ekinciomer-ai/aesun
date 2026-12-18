@@ -387,7 +387,34 @@ function treeScene() {
   cloth.rotation.z = Math.PI / 2; cloth.position.set(-11.5, -0.95, 1.9); cloth.castShadow = true; g.add(cloth);
   return g;
 }
-const PROPS = { tree: treeScene(), sack: sackLike('sack'), clothbag: sackLike('clothbag'), hose: hose(), box: box(), bohca: bohca(), books: books(), logs: bundle('logs'), mat: bundle('mat'), sail: bundle('sail'), stake: stakeScene(), fence: fenceScene(), mooring: mooringScene(), bollard: bollard(), trunk: trunk(), ring: ring(), pulley: pulley(), plate: plate(), fairlead: fairlead() };
+
+function direkProp(r, h) {
+  const t = barkTexture();
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 1.04, h, 48), new THREE.MeshStandardMaterial({ map: t, bumpMap: t, bumpScale: 4, roughness: 0.92 }));
+  m.rotation.x = Math.PI / 2; m.position.z = h / 2; m.castShadow = m.receiveShadow = true;
+  const top = new THREE.Mesh(new THREE.CircleGeometry(r * 0.98, 48), new THREE.MeshStandardMaterial({ color: 0xc9a46a, roughness: 0.8 }));
+  top.position.z = h + 0.001; const g = new THREE.Group(); g.add(m, top); return g;
+}
+function dalScene(kind) {
+  const g = new THREE.Group(), t = barkTexture();
+  const bark = new THREE.MeshStandardMaterial({ map: t, bumpMap: t, bumpScale: 4, roughness: 0.92 });
+  const dal = new THREE.Mesh(new THREE.CylinderGeometry(1.08, 1.3, 30, 40), bark); dal.position.y = 9; g.add(dal);
+  const gov = new THREE.Mesh(new THREE.CylinderGeometry(2.0, 2.4, 40, 40), bark); gov.position.set(0, 24, -8); gov.rotation.x = Math.PI / 2; g.add(gov);
+  for (const [x, y, z, r] of [[4, 2, 4, 5], [-4, 3, 3.5, 4.2], [9, 1, 6, 5.5], [-9, 4, 2, 3.5]]) {
+    const c = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 16), new THREE.MeshStandardMaterial({ color: 0x3f7a35, roughness: 0.9 })); c.position.set(x, y + 3, z); g.add(c);
+  }
+  const wood = new THREE.MeshStandardMaterial({ map: WOOD, roughness: 0.7 });
+  if (kind === 'salincak') {
+    const k = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.6, 0.35), wood); k.position.set(-4.9, 0, -19.6); g.add(k);
+  } else {
+    const kova = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 0.8, 1.8, 32, 1, true), new THREE.MeshStandardMaterial({ color: 0x8a939c, metalness: 0.8, roughness: 0.35, side: THREE.DoubleSide }));
+    kova.rotation.x = Math.PI / 2; kova.position.set(-4.9, 0, -20.4); g.add(kova);
+  }
+  g.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } });
+  return g;
+}
+const PROPS = { tree: treeScene(), sack: sackLike('sack'), clothbag: sackLike('clothbag'), hose: hose(), box: box(), bohca: bohca(), books: books(), logs: bundle('logs'), mat: bundle('mat'), sail: bundle('sail'), stake: stakeScene(), fence: fenceScene(), mooring: mooringScene(), bollard: bollard(), trunk: trunk(), ring: ring(), pulley: pulley(), plate: plate(), fairlead: fairlead(), dal: dalScene('salincak'), dalKutuk: dalScene('kova') };
+if (KN.direk) { PROPS.direk = direkProp(KN.direk.r, KN.direk.h); scene.add(PROPS.direk); }
 Object.values(PROPS).forEach(p => { p.visible = false; props.add(p); });
 
 // ---------- zaman çizelgesi ----------
@@ -434,6 +461,7 @@ function handTarget(s) {
 }
 function colliders(p, Ai, yakin) {
   if (p.z < R) { p.z = R; return true; }
+  if (KN.direk) { const c = toW(KN.direk.at[0], KN.direk.at[1], 0), dx = p.x - c.x, dy = p.y - c.y, d = Math.hypot(dx, dy), m = KN.direk.r + R; if (d < m && p.z < KN.direk.h + R) { p.x = c.x + dx * m / d; p.y = c.y + dy * m / d; } }
   if (KN.post === 'tree') { const d = Math.hypot(p.x, p.y), m = 0.44 + R; if (d < m && p.z < 7.5) { p.x *= m / d; p.y *= m / d; } }
   if (!yakin) return false;
   const S = LOOSE.pts, lim = Math.max(0, Ai - 14);
@@ -531,6 +559,7 @@ window.setFrame = function (f) {
   TINT = 1.0; table.visible = true; ground.visible = false; scene.fog = null; table.material.map = WOOD; ropeG.rotation.set(0, 0, 0); ropeG.position.set(0, 0, 0);
   scene.background = F.k === 'usage' && USAGE[F.j][2].v ? SKY : null;
   if (KN.post) return postFrame(F, f);
+  if (KN.direk && F.k !== 'usage') { const Dp = toW(KN.direk.at[0], KN.direk.at[1], 0); PROPS.direk.visible = true; PROPS.direk.position.set(Dp.x, Dp.y, 0); }
   if (F.k === 'title') {
     TINT = 0.0;
     setRope(sampleCurve(PT), 1e9);
@@ -540,7 +569,7 @@ window.setFrame = function (f) {
     renderer.render(scene, camera); return true;
   }
   if (F.k === 'step') {
-    setRope(LOOSE, F.smax);
+    if (KN.dogal) setRope(naturalCurve(f, F.smax), 1e9); else setRope(LOOSE, F.smax);
     const t = f / FPS;
     cam(0.3 + Math.sin(t * 0.25) * 0.6 * VK, VW.ty - 0.49 * VW.d, VW.d, 0.1, VW.ty, 0);
     if (F.k === 'title') setText(KN.title, KN.sub, '', false, null, false);
@@ -566,13 +595,14 @@ window.setFrame = function (f) {
       pr.position.set(A.x, A.y, 0); pr.rotation.set(Math.PI / 2 * (USAGE[F.j][0] === 'bollard' ? 1 : 0), 0, 0);
       if (USAGE[F.j][0] === 'trunk') { pr.rotation.set(Math.PI / 2, 0, 0); pr.position.z = 3.5; }
       const a = -0.45 + F.u * 0.6;
-      camera.up.set(0, 0, 1); camera.position.set(Math.sin(a) * 8.0, 10.5, 6.6); camera.lookAt(-0.1, -1.8, 0.7);
+      if (U.rel) { camera.up.set(0, 0, 1); camera.position.set(A.x + 5 + Math.sin(a) * 4.0, A.y - 24, 13); camera.lookAt(A.x - 1.2, A.y - 8.5, 0.5); }
+      else { camera.up.set(0, 0, 1); camera.position.set(Math.sin(a) * 8.0, 10.5, 6.6); camera.lookAt(-0.1, -1.8, 0.7); }
     } else {
       table.visible = false;
       ropeG.rotation.set(Math.PI / 2, 0, 0);              // y -> z (dikey)
       ropeG.position.set(0, 0, 0);
       pr.position.set(A.x + (U.dx || 0), 0, A.y + (U.dz || 0)); pr.rotation.set(0, 0, 0);
-      const a = -0.5 + F.u * 0.6, d = U.d || 24, tz = U.tz ?? -3.7;
+      const a = (U.a0 ?? -0.5) + F.u * 0.6, d = U.d || 24, tz = U.tz ?? -3.7;
       camera.up.set(0, 0, 1); camera.position.set(Math.sin(a) * d, -Math.cos(a) * d, tz + 1.1); camera.lookAt(0, 0, tz);
     }
     if (F.u < 0.12) $('fade').style.opacity = 1 - F.u / 0.12;

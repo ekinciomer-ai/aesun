@@ -189,7 +189,7 @@
   "dil": "tr",
   "asama": "render",
   "tarih": "2026-12-19",
-  "not": "Ses kuruldu (iki okumadan seçim, /tmp betik termos_ses.py → ses.wav+altyazi.ass; kurulu ses KZGC1219_TR denetlendi). Blender kareleri cek.py kurgu_r.json (render_sure=sure*1.3, ornek 32) sürüyor; yedek /mnt/project-files/so-thats-how/kodla_3d/termos_kareler. Sahne süreleri TR [6.69,10.88,5.12,14.74,19.65,6.34]"
+  "not": "Ses kuruldu (iki okumadan seçim, /tmp betik termos_ses.py → ses.wav+altyazi.ass; kurulu ses KZGC1219_TR denetlendi). Blender kareleri cek.py kurgu_r.json (render_sure=sure*1.3, ornek 32) sürüyor; yedek /mnt/project-files/so-thats-how/kodla_3d/termos_kareler. Sahne süreleri TR [6.69,10.88,5.12,14.74,19.65,6.34] | 20.12 02:30: render yeniden başlatıldı, m4-m6 adım 8 (daha az kare, minterpolate). 03:40'ta m1,m2 tam, m3 38/72."
  },
  "KZEN_NASIL_04_TERMOS": {
   "seri": "nasil",
@@ -197,7 +197,7 @@
   "dil": "en",
   "asama": "render",
   "tarih": "2026-12-19",
-  "not": "EN ses kuruldu; sahne süreleri [6.73,10.37,3.95,13.74,18.0,5.99]; render TR ile ortak"
+  "not": "EN ses kuruldu; sahne süreleri [6.73,10.37,3.95,13.74,18.0,5.99]; render TR ile ortak | 20.12 02:30: render yeniden başlatıldı, m4-m6 adım 8 (daha az kare, minterpolate). 03:40'ta m1,m2 tam, m3 38/72."
  },
  "KZ_CIZIM_15_RAFINERI": {
   "seri": "cizim",
@@ -278,5 +278,21 @@
   "asama": "ses_bekliyor",
   "tarih": "2026-12-20",
   "not": "metin + ses işi push edildi 20.12 02:5x; sayfa/sahne kuruluyor"
+ },
+ "KZEN_DEVRE_01_EL_FENERI": {
+  "seri": "devre",
+  "konu": "el_feneri",
+  "dil": "en",
+  "asama": "ses_bekliyor",
+  "tarih": "2026-12-20",
+  "not": "eski bölümün EN'i (boş zaman); EN ses işi push edildi; sayfanın _en.html kopyası henüz yok"
+ },
+ "KZEN_DEVRE_02_SAC_KURUTMA": {
+  "seri": "devre",
+  "konu": "sac_kurutma",
+  "dil": "en",
+  "asama": "ses_bekliyor",
+  "tarih": "2026-12-20",
+  "not": "eski bölümün EN'i (boş zaman); EN ses işi push edildi; sayfanın _en.html kopyası henüz yok"
  }
 }

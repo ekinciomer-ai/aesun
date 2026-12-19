@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-19T21:11+03:00",
+ "olusturma": "2026-12-19T21:21+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -487,6 +487,18 @@
     "i48": 383
    },
    "kaydirmadan_izleme_yuzde": 43
+  },
+  {
+   "kanal": "Camino Salvaje",
+   "seri": "Camino Salvaje",
+   "karar": "DENE",
+   "neden": "0 ölçülmüş video var, karar için en az 3 gerekli",
+   "olculen": 0,
+   "erken": 1,
+   "medyan_48sa": null,
+   "tutma_orani": null,
+   "izlenme_yuzde": null,
+   "en_iyi": null
   },
   {
    "kanal": "Estudio Antiguo",
@@ -1440,16 +1452,17 @@
   }
  ],
  "esikler": {
-  "Nasıl Yapıldı": 261,
-  "LVL MAX": 3315,
-  "Kozmos Lab": 103,
   "Estudio Antiguo": 211,
-  "Wild Path": 50,
-  "Kozmos Lab TR": 258,
+  "LVL MAX": 3315,
   "Antik Stüdyo": 637,
   "Yolu Seç !": 75573,
-  "Ancient Studio": 219,
-  "Ömür Dediğin": 285
+  "Ömür Dediğin": 285,
+  "Nasıl Yapıldı": 261,
+  "Wild Path": 50,
+  "Camino Salvaje": 50,
+  "Kozmos Lab": 103,
+  "Kozmos Lab TR": 258,
+  "Ancient Studio": 219
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1976,7 +1989,7 @@
     {
      "vid": "LYZZ8R-Qo8A",
      "baslik": "How Did Mehmed II Lock the Bosphorus in Just 139 Days? 🏰 (1452) #shorts",
-     "izlenme": 267,
+     "izlenme": 268,
      "durum": "Yayında"
     },
     {
@@ -2039,7 +2052,7 @@
    "uzun_vid": "2Ks6oA8xFyk",
    "uzun_baslik": "Doğduğu Yerde Kaybolan Nehir: Tuna'nın 2.850 km'lik Yolculuğu",
    "uzun_durum": "Yayında",
-   "uzun_izlenme": 534,
+   "uzun_izlenme": 540,
    "baglanacak_shortlar": [
     {
      "vid": "68_OnlgGztU",
@@ -2152,7 +2165,7 @@
     {
      "vid": "FvZCiJBoMyg",
      "baslik": "Bu Rembrandt 36 yıldır kayıp 🕵️ #shorts",
-     "izlenme": 2199,
+     "izlenme": 2200,
      "durum": "Yayında"
     }
    ],
@@ -2306,9 +2319,9 @@
      "durum": "Yayında"
     },
     {
-     "vid": "CujdbAi8KRY",
-     "baslik": "Güneş paneli ışığı nasıl elektriğe çevirir? ☀️ #shorts",
-     "izlenme": 83,
+     "vid": "9O8ln1Q8wqg",
+     "baslik": "Bir cam şişe kum, soda ve kireçtir #shorts",
+     "izlenme": 108,
      "durum": "Yayında"
     }
    ],
@@ -2330,7 +2343,7 @@
     {
      "vid": "0eKZHk3Sq40",
      "baslik": "Okumadan attığı o tek imza iki kardeşi 40 yıl nasıl küstürdü? 📜😢",
-     "izlenme": 435,
+     "izlenme": 436,
      "durum": "Yayında"
     },
     {

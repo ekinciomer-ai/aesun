@@ -86,3 +86,7 @@ Yazım: `- [tarih verildi] konu · (varsa not)`
 - [18.12.2026] Kredi kartı dönem borcu dilimleri 40 bin / 200 bin TL ↔ Diners Club 8 Şubat 1950, karton kart · AS_GT_DINERS1950 · önerilen 19.12 13:00 (gündem, otomatik, 2D)
 - [18.12.2026] 10 bin öğretmen adayı açığı olan illere ↔ Darülmuallimîn 16 Mart 1848, ilk öğretmen okulu · AS_GT_MUALLIM1848 · önerilen 19.12 16:30 (gündem, otomatik, eskiz)
 - [18.12.2026] Beşiktaş–Çaykur Rizespor (20 Aralık) ↔ Rize'de çay: 407 sayılı kanun 1924, Zihni Derin, ilk fabrika 1947 · AS_SP_CAY1924 · önerilen 19.12 19:30 (gündem, otomatik, 2D)
+- [19.12.2026] Gençlerbirliği–Çorum FK (20 Aralık) ↔ Gençlerbirliği 14 Mart 1923, Ankara Sultanisi öğrencileri · AS_SP_GENCLER1923 · önerilen 20.12 10:00 (gündem, otomatik, eskiz)
+- [19.12.2026] Milli Piyango yılbaşı 1 milyar TL ↔ Tayyare Piyangosu, 9 Ocak 1926 · AS_GT_TAYYARE1926 · önerilen 20.12 13:00 (gündem, otomatik, 2D)
+- [19.12.2026] 21 Aralık kış gündönümü, en uzun gece ↔ Newgrange MÖ 3200, O'Kelly 21.12.1967 · AS_GT_NEWGRANGE · önerilen 20.12 16:30 (gündem, otomatik, eskiz)
+- [19.12.2026] Yılbaşı hindisi 5.490 TL ↔ hindi/turkey adının kökeni, 1500'lerin başı · AS_GT_HINDI · önerilen 20.12 19:30 (gündem, otomatik, 2D)

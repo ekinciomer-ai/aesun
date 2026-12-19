@@ -2,9 +2,6 @@
 import base64, glob, os, sys, cv2
 import motor, sozluk
 k = sys.argv[1]
-bgr = motor.resim_oku(f"{k}/bus.jpg")
-d = motor.owl_bul(bgr, ["person", "bus"], 0.05)
-print("NOT: bus ham (eşik 0.05):", sorted([(int(c), round(float(s), 2)) for c, s in zip(d.class_id, d.confidence)], key=lambda x: -x[1])[:14], flush=True)
 for f in sorted(glob.glob(f"{k}/*.jpg")):
     im = cv2.imread(f)
     o = 520 / max(im.shape[:2])

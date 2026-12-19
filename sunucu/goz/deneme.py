@@ -18,7 +18,7 @@ PLAN = [
     ("erik.jpg", "foto", "erik", {"detayli": True}),
     ("bulut.jpg", "foto", "bulut", {}),
     ("bitki.jpg", "bitki", "domates", {}),
-    ("arac.mp4", "video", "araç", {"cizgi": [0.0, 0.6, 1.0, 0.6]}),
+    ("yaya.avi", "video", "insan", {"cizgi": [0.5, 0.0, 0.5, 1.0]}),
 ]
 
 kaynak, hedef = sys.argv[1], sys.argv[2]
@@ -41,7 +41,7 @@ for dosya, tur, metin, ek in PLAN:
         else:
             s = motor.video_analiz(yol, hedefler, "orta", ek.get("cizgi"), k)
             # videodan 3 kare
-            for i, sn in enumerate((3, 9, 15)):
+            for i, sn in enumerate((2, 8)):
                 subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(sn), "-i", os.path.join(k, "cikti.mp4"),
                                 "-frames:v", "1", "-vf", "scale=720:-2", os.path.join(k, f"kare{i}.jpg")])
         im = cv2.imread(os.path.join(k, "cikti.jpg")) if tur != "video" else None

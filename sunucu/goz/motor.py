@@ -29,7 +29,8 @@ IS_PARCACIGI = int(os.environ.get("GOZ_CEKIRDEK", "4"))
 FONT_YOL = os.environ.get("GOZ_FONT", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
 
 ESIK = {  # hassasiyet -> eşik (düşük eşik = daha çok bulur, daha çok yanlış da olabilir)
-    "owl": {"dusuk": 0.30, "orta": 0.20, "yuksek": 0.12},
+    "owl": {"dusuk": 0.25, "orta": 0.15, "yuksek": 0.10},   # mutlak alt sınır
+    "owl_oran": {"dusuk": 0.60, "orta": 0.45, "yuksek": 0.30},  # aynı türün en emin bulgusuna oranla alt sınır
     "detr": {"dusuk": 0.55, "orta": 0.40, "yuksek": 0.28},
     "seg": {"dusuk": 0.50, "orta": 0.40, "yuksek": 0.30},
 }
@@ -190,29 +191,71 @@ def buyukleri_at(d, h, w, oran=0.45):
     return d[keep]
 
 
-def parcali_bul(bgr, istemler, esik, detayli, ilerleme=None):
-    """Küçük ve çok sayıda nesne için görüntüyü örtüşen parçalara bölüp ayrı ayrı tarar."""
+def ayikla(d, hassasiyet, oranli=True):
+    """Göreli eşik (her türün en emin bulgusuna göre), parça kutuları ve iç içe tekrarları temizler."""
+    if len(d) == 0:
+        return d
+    keep = d.confidence >= ESIK["owl"][hassasiyet]
+    if oranli:
+        for c in np.unique(d.class_id):
+            s = d.class_id == c
+            keep &= ~s | (d.confidence >= ESIK["owl_oran"][hassasiyet] * d.confidence[s].max())
+    d = d[keep]
+    if len(d) < 2:
+        return d
+    alan = (d.xyxy[:, 2] - d.xyxy[:, 0]) * (d.xyxy[:, 3] - d.xyxy[:, 1])
+    ort = np.median(alan)
+    sira = np.argsort(-alan)
+    tut = np.ones(len(d), bool)
+    for ii, i in enumerate(sira):
+        if not tut[i]:
+            continue
+        if alan[i] < 0.08 * ort:      # kesilmiş küçük parça
+            tut[i] = False
+            continue
+        for j in sira[ii + 1:]:       # i'nin içinde kalan aynı türden küçük kutu = tekrar
+            if not tut[j] or d.class_id[j] != d.class_id[i]:
+                continue
+            ix = max(0, min(d.xyxy[i, 2], d.xyxy[j, 2]) - max(d.xyxy[i, 0], d.xyxy[j, 0]))
+            iy = max(0, min(d.xyxy[i, 3], d.xyxy[j, 3]) - max(d.xyxy[i, 1], d.xyxy[j, 1]))
+            if ix * iy > 0.6 * alan[j] and alan[j] < 0.5 * alan[i]:
+                tut[j] = False
+    return d[tut]
+
+
+def _parcalar(h, w, detayli):
+    if not detayli:
+        return []
+    n = 2 if max(h, w) < 1800 else 3
+    tw, th = int(w / n * 1.25), int(h / n * 1.25)
+    ax, ay = (w - tw) / max(1, n - 1), (h - th) / max(1, n - 1)
+    return [(int(i * ax), int(j * ay), tw, th) for j in range(n) for i in range(n)]
+
+
+def parcali_bul(bgr, istemler, esik, detayli, ilerleme=None, hassasiyet="orta", bul=None):
+    """Küçük ve çok sayıda nesne için görüntüyü örtüşen parçalara bölüp ayrı ayrı tarar.
+    bul: (bgr) -> Detections; verilmezse OWLv2 düşük eşikle kullanılır, sonra ayıklanır."""
     h, w = bgr.shape[:2]
-    kutular = [owl_bul(bgr, istemler, esik)]
-    if detayli:
-        n = 2 if max(h, w) < 1800 else 3
-        tw, th = int(w / n * 1.25), int(h / n * 1.25)
-        adim_x = (w - tw) / max(1, n - 1)
-        adim_y = (h - th) / max(1, n - 1)
-        toplam, say = n * n, 0
-        for j in range(n):
-            for i in range(n):
-                x0, y0 = int(i * adim_x), int(j * adim_y)
-                p = owl_bul(bgr[y0:y0 + th, x0:x0 + tw], istemler, esik)
-                if len(p):
-                    p.xyxy[:, [0, 2]] += x0
-                    p.xyxy[:, [1, 3]] += y0
-                    kutular.append(p)
-                say += 1
-                if ilerleme:
-                    ilerleme(10 + 75 * say / toplam, f"Detaylı tarama {say}/{toplam}")
+    owl = bul is None
+    if owl:
+        bul = lambda x: owl_bul(x, istemler, 0.06)
+    kutular = [bul(bgr)]
+    pr = _parcalar(h, w, detayli)
+    for say, (x0, y0, tw, th) in enumerate(pr, 1):
+        p = bul(bgr[y0:y0 + th, x0:x0 + tw])
+        if len(p):
+            p.xyxy[:, [0, 2]] += x0
+            p.xyxy[:, [1, 3]] += y0
+            kutular.append(p)
+        if ilerleme:
+            ilerleme(10 + 75 * say / len(pr), f"Detaylı tarama {say}/{len(pr)}")
     d = sv.Detections.merge([k for k in kutular if len(k)]) if any(len(k) for k in kutular) else _bos()
-    return buyukleri_at(nms(d), h, w)
+    d = nms(d)
+    if owl:
+        d = ayikla(d, hassasiyet)
+    else:
+        d = ayikla(d, hassasiyet, oranli=False)
+    return buyukleri_at(d, h, w)
 
 
 def _font(boy):
@@ -274,6 +317,21 @@ def maske_temizle(m, en_kucuk_oran=0.0008):
     return temiz, parca
 
 
+def bolge_maske(bgr, istem, hassasiyet):
+    p = seg_olasilik(bgr, istem)
+    m = p >= ESIK["seg"][hassasiyet]
+    if istem == "cloud":
+        gok = (p >= 0.25) | (seg_olasilik(bgr, "sky") >= 0.3)
+        gok = cv2.dilate(gok.astype(np.uint8), np.ones((15, 15), np.uint8)) > 0
+        if gok.mean() > 0.03:
+            f = bgr.astype(np.float32)
+            hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
+            rb = (f[..., 2] + 1) / (f[..., 0] + 1)              # bulut beyaz/gri: kırmızı/mavi oranı yüksek
+            renk = ((rb > 0.72) | (hsv[..., 1] < 45)) & (hsv[..., 2] > 90)
+            m = (gok & renk) | m
+    return maske_temizle(m)
+
+
 def baslik_ciz(bgr, satirlar):
     """Görüntünün üstüne Türkçe karakterli özet bandı ekler."""
     im = _pil(bgr)
@@ -306,8 +364,7 @@ def foto_analiz(yol, hedefler, hassasiyet, detayli, cikti_klasor, ilerleme=lambd
 
     for k, a in enumerate(alan):
         ilerleme(5 + 20 * k / max(1, len(alan)), f"Bölge aranıyor: {a['ad']}")
-        p = seg_olasilik(bgr, a["istem"])
-        m, parca = maske_temizle(p >= ESIK["seg"][hassasiyet])
+        m, parca = bolge_maske(bgr, a["istem"], hassasiyet)
         yuzde = round(100.0 * m.mean(), 1)
         renk = RENKLER[(len(nesne) + k) % len(RENKLER)]
         cizim = bolge_ciz(cizim, m, renk)
@@ -316,7 +373,20 @@ def foto_analiz(yol, hedefler, hassasiyet, detayli, cikti_klasor, ilerleme=lambd
 
     if nesne:
         ilerleme(30, "Nesneler aranıyor")
-        d = parcali_bul(bgr, [x["istem"] for x in nesne], ESIK["owl"][hassasiyet], detayli, ilerleme)
+        coco_hedef = {c: k for k, x in enumerate(nesne) if x["coco"] for c in x["coco"]}
+        owl_no = [k for k, x in enumerate(nesne) if not x["coco"]]
+        parca = []
+        if coco_hedef:
+            dd = parcali_bul(bgr, None, None, detayli, ilerleme, hassasiyet,
+                             bul=lambda x: detr_bul(x, coco_hedef, ESIK["detr"][hassasiyet] - 0.05))
+            if len(dd):
+                parca.append(dd)
+        if owl_no:
+            do = parcali_bul(bgr, [nesne[k]["istem"] for k in owl_no], None, detayli, ilerleme, hassasiyet)
+            if len(do):
+                do.class_id = np.array([owl_no[int(c)] for c in do.class_id], int)
+                parca.append(do)
+        d = sv.Detections.merge(parca) if parca else _bos()
         cizim = kutulari_ciz(cizim, d, [x["ad"] for x in nesne])
         for k, x in enumerate(nesne):
             n = int((d.class_id == k).sum()) if len(d) else 0
@@ -467,13 +537,13 @@ def video_analiz(yol, hedefler, hassasiyet, cizgi, cikti_klasor, ilerleme=lambda
         ts = time.time()
         cizim = kare
         for k, ar in enumerate(alan):
-            m, parca = maske_temizle(seg_olasilik(kare, ar["istem"]) >= ESIK["seg"][hassasiyet])
+            m, parca = bolge_maske(kare, ar["istem"], hassasiyet)
             alan_seri[ar["ad"]].append(round(100.0 * m.mean(), 1))
             cizim = bolge_ciz(cizim, m, RENKLER[(len(nesne) + k) % len(RENKLER)])
         anlik = {}
         if nesne:
             d = detr_bul(kare, coco_hedef, ESIK["detr"][hassasiyet]) if hizli else \
-                buyukleri_at(nms(owl_bul(kare, [x["istem"] for x in nesne], ESIK["owl"][hassasiyet])), h, w)
+                buyukleri_at(ayikla(nms(owl_bul(kare, [x["istem"] for x in nesne], 0.06)), hassasiyet), h, w)
             d = tracker.update_with_detections(d)
             if cizgi_bolge is not None and len(d):
                 cizgi_bolge.guncelle(d)
@@ -547,12 +617,11 @@ def bitki_analiz(yol, meyveler, hassasiyet, cikti_klasor, ilerleme=lambda p, m: 
     f = bgr.astype(np.float32)
     b, g, r = f[..., 0], f[..., 1], f[..., 2]
     top = b + g + r + 1e-6
-    exg = 2 * g / top - r / top - b / top                       # yeşillik indeksi (-1..2)
-    e8 = np.clip((exg + 0.2) * 255 / 1.0, 0, 255).astype(np.uint8)
-    otsu, _ = cv2.threshold(e8, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
-    esik = max(otsu / 255.0 - 0.2, 0.06)
-    parlak = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)[..., 2] > 30
-    m, parca = maske_temizle((exg > esik) & parlak, 0.0003)
+    rn, gn, bn = r / top, g / top, b / top
+    exg = 2 * gn - rn - bn                                     # yeşillik indeksi
+    exgr = exg - (1.4 * rn - gn)                                # ExG - ExR: >0 bitki (bej/kahverengi/gri dışarıda)
+    parlak = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)[..., 2] > 25
+    m, parca = maske_temizle((exgr > 0.02) & parlak, 0.0002)
     alan_yuzde = round(100.0 * m.mean(), 2)
     sonuc = {"tur": "bitki", "boyut": [w, h], "uyarilar": [], "sayim": {}}
     if m.sum() == 0:
@@ -587,7 +656,7 @@ def bitki_analiz(yol, meyveler, hassasiyet, cikti_klasor, ilerleme=lambda p, m: 
                 (f"Sararma (yaklaşık) %{sonuc['sararma_yuzde']} · yeşillik {sonuc['yesillik']}", (255, 210, 90))]
     if meyveler:
         ilerleme(40, "Meyve/çiçek sayılıyor")
-        d = parcali_bul(bgr, [x["istem"] for x in meyveler], ESIK["owl"][hassasiyet], True, ilerleme)
+        d = parcali_bul(bgr, [x["istem"] for x in meyveler], None, True, ilerleme, hassasiyet)
         cizim = kutulari_ciz(cizim, d, [x["ad"] for x in meyveler])
         for k, x in enumerate(meyveler):
             n = int((d.class_id == k).sum()) if len(d) else 0

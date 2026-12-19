@@ -1,137 +1,55 @@
-model hazır (9 sn)
-CB_KZ_BM01_D1/P01 d1: puan=0.64 skor=0.64 fark=+0 | acih servis desaniyeler yarışırken neden ilk olarak 0 negatif kan aranır
-CB_KZ_BM01_D1/P01 d2: puan=0.67 skor=0.67 fark=-1 | acih serviste saniyeler yarışırken neden ilk olarak 0 negatif kamaranır
-CB_KZ_BM01_D1/P01 d3: puan=0.82 skor=0.82 fark=+0 | aciz serviste saniyeler yarışırken neden ilk olarak 0 negatif kan aranır
-CB_KZ_BM01_D1/P01 d4: puan=0.48 skor=0.48 fark=-1 | aciz servis desaniyeler yarışırken neden ilk olarak 0 negatif kanaranır
-CB_KZ_BM01_D1/P01 KONTROL puan 0.82 (5.7 sn, 218 sn)
-CB_KZ_BM01_D1/P02 d1: puan=0.80 skor=0.80 fark=+0 | bunun sırrı kırmızı kan hücelenin yüzeyindeki üç kimlik etiketinde gizle
-CB_KZ_BM01_D1/P02 d2: puan=0.86 skor=0.86 fark=+1 | bunun sır ve kırmızı kan hücrelerinin yüzeyindeki üç kimlik etiketinde gizli
-CB_KZ_BM01_D1/P02 d3: puan=1.00 skor=1.00 fark=+0 | bunun sırrı kırmızı kan hücrelerinin yüzeyindeki üç kimlik etiketinde gizli
-CB_KZ_BM01_D1/P02 tamam puan 1.00 (6.4 sn, 153 sn)
-CB_KZ_BM01_D1/P03 d1: puan=0.47 skor=0.47 fark=-1 | bunlar a antigeni b antigeni ve erhaş proteynidir
-CB_KZ_BM01_D1/P03 d2: puan=0.40 skor=0.16 fark=-3 | bunlar antigeni bantigeni ve erhaş proteinidir
-CB_KZ_BM01_D1/P03 d3: puan=0.25 skor=0.09 fark=-2 | bunlara antigeni ve antigeni ve erhaş proteinidir
-CB_KZ_BM01_D1/P03 d4: puan=0.27 skor=0.03 fark=-3 | bunlara antigeni beantigeni ve erhaş proteinidir
-CB_KZ_BM01_D1/P03 KONTROL puan 0.47 (5.9 sn, 187 sn)
-toplam 568 sn
-model hazır (8 sn)
-CB_KZ_BM01_D2/P01 d1: puan=0.91 skor=0.91 fark=+0 | kam plazmandaki savunma antikorları yabancı bir etikete rastladığı anda alarma geçer
-CB_KZ_BM01_D2/P01 d2: puan=0.86 skor=0.86 fark=-1 | kamplazmandaki savunma antikorları yabancı bir etikete rastladığı anda alarma geçer
-CB_KZ_BM01_D2/P01 d3: puan=0.91 skor=0.91 fark=+0 | kam plazmandaki savunma antikorları yabancı bir etikete rastladığı anda alarma geçer
-CB_KZ_BM01_D2/P01 d4: puan=1.00 skor=1.00 fark=+0 | kan plazmandaki savunma antikorları yabancı bir etikete rastladığı anda alarma geçer
-CB_KZ_BM01_D2/P01 tamam puan 1.00 (6.1 sn, 142 sn)
-CB_KZ_BM01_D2/P02 d1: puan=1.00 skor=1.00 fark=+0 | yabancı hücrelere kilitlenip kanı damar içinde hızla kümeleştirir
-CB_KZ_BM01_D2/P02 tamam puan 1.00 (5.4 sn, 29 sn)
-CB_KZ_BM01_D2/P03 d1: puan=0.83 skor=0.83 fark=+0 | tıpta bu tehlikeli pıhtılaşmaya agitinasyon denir
-CB_KZ_BM01_D2/P03 d2: puan=0.83 skor=0.83 fark=+0 | tıpta bu tehlikeli pıhtılaşmaya agrütinasyon denir
-CB_KZ_BM01_D2/P03 d3: puan=0.62 skor=0.62 fark=+1 | tıp da bu tehlikeli pıhtılaşmaya agrütinasyon denir
-CB_KZ_BM01_D2/P03 d4: puan=0.62 skor=0.62 fark=+1 | tıp da bu tehlikeli pıhtılaşmaya abrutinasyon denir
-CB_KZ_BM01_D2/P03 KONTROL puan 0.83 (4.3 sn, 117 sn)
-toplam 298 sn
-model hazır (9 sn)
-CB_KZ_BM01_D3/P01 d1: puan=0.70 skor=0.70 fark=-1 | türkiye de yalnızca üç virgül 9 görülen 0 negatif tamamen etketsizdir
-CB_KZ_BM01_D3/P01 d2: puan=0.73 skor=0.57 fark=-2 | türkiye de yalnızca üç 9 görülen 0 negatif tamamen etiketsizdir
-CB_KZ_BM01_D3/P01 d3: puan=0.61 skor=0.61 fark=-1 | türkiye de yalnız yüzyılda üç 9 görülen 0 negatif tamamen etiketsizdir
-CB_KZ_BM01_D3/P01 d4: puan=0.73 skor=0.57 fark=-2 | türkiye de yalnızca üç 9 görülen 0 negatif tamamen etiketsizdir
-CB_KZ_BM01_D3/P01 KONTROL puan 0.70 (6.3 sn, 144 sn)
-CB_KZ_BM01_D3/P02 d1: puan=0.87 skor=0.87 fark=-1 | yüzeyinde a etiketi yoktur b etiketi yoktur erhaş proteini de yoktur
-CB_KZ_BM01_D3/P02 d2: puan=0.52 skor=0.52 fark=-1 | yüzeyinde ay etkiti yoktur be etkiti yoktur erhaş proteini de yoktur
-CB_KZ_BM01_D3/P02 d3: puan=0.87 skor=0.87 fark=-1 | yüzeyinde a etiketi yoktur b etiketi yoktur erhaş proteini de yoktur
-CB_KZ_BM01_D3/P02 d4: puan=0.87 skor=0.87 fark=-1 | yüzeyinde a etiketi yoktur b etiketi yoktur erhaş proteini de yoktur
-CB_KZ_BM01_D3/P02 KONTROL puan 0.87 (5.9 sn, 138 sn)
-CB_KZ_BM01_D3/P03 d1: puan=0.80 skor=0.80 fark=+1 | bu yüzden sekiz grubun hepsini al yuvar verir ama sadece sıfır negatiften alabilir
-CB_KZ_BM01_D3/P03 d2: puan=0.88 skor=0.88 fark=+1 | bu yüzden sekiz grubun hepsine alıyor var verir ama sadece sıfır negatiften alabilir
-CB_KZ_BM01_D3/P03 d3: puan=0.83 skor=0.83 fark=+0 | bu yüzden sekiz grubun hepsine alüvar verir ama sadece 0 negatiften alabilir
-CB_KZ_BM01_D3/P03 d4: puan=0.80 skor=0.80 fark=+1 | bu yüzden sekiz grubun hepsine al yuvar verir ama sadece 0 negatiften alabilir
-CB_KZ_BM01_D3/P03 tamam puan 0.88 (6.1 sn, 137 sn)
-CB_KZ_BM01_D3/P04 d1: puan=0.43 skor=0.19 fark=-3 | 29108 lik 0 pozitif ise 4 pozitif kuluba kan verir
-CB_KZ_BM01_D3/P04 d2: puan=0.50 skor=0.34 fark=-2 | 29 sekiz lik 0 pozitif ise 4 pozitif gruba kan verir
-CB_KZ_BM01_D3/P04 d3: puan=0.42 skor=0.26 fark=-2 | 29 sekiz lik 0 pozitif ise 4 pozitif kurba kan verir
-CB_KZ_BM01_D3/P04 d4: puan=0.58 skor=0.42 fark=-2 | 29 bilgül sekizlik 0 pozitif ise 4 pozitif gruba kan verir
-CB_KZ_BM01_D3/P04 KONTROL puan 0.58 (5.6 sn, 135 sn)
-toplam 563 sn
-model hazır (9 sn)
-CB_KZ_BM01_D4/P01 d1: puan=0.83 skor=0.83 fark=+0 | a negatif dört gruba kan verebileş
-CB_KZ_BM01_D4/P01 d2: puan=1.00 skor=1.00 fark=+0 | a negatif dört gruba kan verebilir
-CB_KZ_BM01_D4/P01 tamam puan 1.00 (3.3 sn, 55 sn)
-CB_KZ_BM01_D4/P02 d1: puan=0.67 skor=0.51 fark=-2 | türkiye de 37 08 de en yaygın olan a pozitip ise iki gruba verir
-CB_KZ_BM01_D4/P02 d2: puan=0.71 skor=0.71 fark=-1 | türkiye de 37 birgür sekiz ile en yaygın olan a pozitif ise iki gruba verir
-CB_KZ_BM01_D4/P02 d3: puan=0.62 skor=0.38 fark=-3 | türkiye de 37 sekiz de en yaygın olana pozitif ise iki gruba verir
-CB_KZ_BM01_D4/P02 d4: puan=0.62 skor=0.38 fark=-3 | türkiye de 37 sekiz de en yaygın olana pozitif ise iki gruba verir
-CB_KZ_BM01_D4/P02 KONTROL puan 0.71 (6.6 sn, 134 sn)
-CB_KZ_BM01_D4/P03 d1: puan=0.85 skor=0.69 fark=-2 | aynı kural b gruplarında da işler b 4 b iki gruba verir
-CB_KZ_BM01_D4/P03 d2: puan=0.93 skor=0.93 fark=+0 | aynı kural b gruplarında da işler b negatif dört b pozitif iki gruba bir
-CB_KZ_BM01_D4/P03 d3: puan=0.93 skor=0.93 fark=+0 | aynı kural b gruplarında da işler b negatif 4 b pozitif iki gruba verir
-CB_KZ_BM01_D4/P03 d4: puan=1.00 skor=1.00 fark=+0 | aynı kural b gruplarında da işler b negatif dört b pozitif iki gruba verir
-CB_KZ_BM01_D4/P03 tamam puan 1.00 (6.8 sn, 142 sn)
-toplam 341 sn
 model hazır (10 sn)
-CB_KZ_BM01_D5/P01 d1: puan=0.56 skor=0.56 fark=-1 | 0 bir gül sekiz ile türkiye nin en nadir grubu ab negatifdir
-CB_KZ_BM01_D5/P01 d2: puan=0.43 skor=0.19 fark=-3 | 0 08 ile türkiye nin en nadir gruba b negatifdir
-CB_KZ_BM01_D5/P01 d3: puan=0.50 skor=0.34 fark=-2 | 0 sekiz ile türkiye nin en nadir grubuğa b negatif dış
-CB_KZ_BM01_D5/P01 d4: puan=0.42 skor=0.26 fark=-2 | 0 08 ile türkiye nin en nadir gruba b negatif tir
-CB_KZ_BM01_D5/P01 KONTROL puan 0.56 (5.5 sn, 221 sn)
-CB_KZ_BM01_D5/P02 d1: puan=0.76 skor=0.76 fark=+1 | a b positif ise üç etiketi de tanıdığı için sekiz grubun tamamından al yuvar alır
-CB_KZ_BM01_D5/P02 d2: puan=0.71 skor=0.71 fark=+0 | ab pozitif ise üç etiketi de tanıdığı için sekiz grubun tamamından ayı var alış
-CB_KZ_BM01_D5/P02 d3: puan=0.71 skor=0.71 fark=+0 | ab pozitif ise üç etiketi de tanıdığı için sekiz grubun tamamından al yuvar alış
-CB_KZ_BM01_D5/P02 d4: puan=0.79 skor=0.79 fark=+0 | ab pozitif ise üç etiketi de tanıdığı için sekiz grubun tamamından al yuvar alır
-CB_KZ_BM01_D5/P02 KONTROL puan 0.79 (5.5 sn, 228 sn)
-CB_KZ_BM01_D5/P03 d1: puan=0.81 skor=0.81 fark=-1 | üstelik plazma bağışında tabla tersine döner ve genel plazma vericisi ab grubu olur
-CB_KZ_BM01_D5/P03 d2: puan=0.93 skor=0.93 fark=+0 | üstelik plazma bağışında tablo tersine döner ve genel plazma vericisi a b grubu olur
-CB_KZ_BM01_D5/P03 d3: puan=0.93 skor=0.93 fark=+0 | üstelik plazma bağışında tablo tersine döner ve genel plazma vericisi a b grubu olur
-CB_KZ_BM01_D5/P03 d4: puan=0.86 skor=0.86 fark=+0 | üstelik plazma bağışında tablo tersine döner ve genel plazma velicisi a b grubu olur
-CB_KZ_BM01_D5/P03 tamam puan 0.93 (7.2 sn, 252 sn)
-toplam 712 sn
-model hazır (8 sn)
-CB_KZ_BM01_D6/P01 d1: puan=0.79 skor=0.63 fark=-2 | dünyanın en nadir kanı olan altın kanda ise 61 erhaş etiketinin hiçbiri yoktur
-CB_KZ_BM01_D6/P01 d2: puan=0.83 skor=0.83 fark=-1 | dünyanın en nadir kanı olan altın kanı ise altmış bir erhaş etiketinin hiçbiri yoktur
-CB_KZ_BM01_D6/P01 d3: puan=0.86 skor=0.70 fark=-2 | dünyanın en nadir kanı olan altın kanda ise 61er haş etiketinin hiçbiri yoktur
-CB_KZ_BM01_D6/P01 d4: puan=0.90 skor=0.90 fark=-1 | dünyanın en nadir kanı olan altın kanda ise altmış biler haş etiketinin hiçbiri yoktur
-CB_KZ_BM01_D6/P01 tamam puan 0.90 (6.0 sn, 139 sn)
-CB_KZ_BM01_D6/P02 d1: puan=0.73 skor=0.73 fark=+1 | yeryüzünde 50 den az insanda görülür
-CB_KZ_BM01_D6/P02 d2: puan=0.80 skor=0.80 fark=+0 | yeryüzünde elliden az insanda görür
-CB_KZ_BM01_D6/P02 d3: puan=0.73 skor=0.73 fark=+1 | yer yüzünde elliden az insanda görülür
-CB_KZ_BM01_D6/P02 d4: puan=0.73 skor=0.73 fark=+1 | yeryüzünde 50 den az insanda görülür
-CB_KZ_BM01_D6/P02 KONTROL puan 0.80 (4.3 sn, 104 sn)
-CB_KZ_BM01_D6/P03 d1: puan=1.00 skor=1.00 fark=+0 | bu rehberi kaydet kendi kan grubunu yoruma yaz
-CB_KZ_BM01_D6/P03 tamam puan 1.00 (4.0 sn, 25 sn)
-toplam 277 sn
-model hazır (9 sn)
-CB_KZ_RB01_S1/P01 d1: puan=0.91 skor=0.91 fark=+0 | doğadaki her sistem devrilmek ister iyi mühendislek ise buna izin vermez
-CB_KZ_RB01_S1/P01 d2: puan=0.82 skor=0.82 fark=+0 | doğadaki her sistemde evrilmek ister iyi mühendislik ise buna izin vermez
-CB_KZ_RB01_S1/P01 d3: puan=1.00 skor=1.00 fark=+0 | doğadaki her sistem devrilmek ister iyi mühendislik ise buna izin vermez
-CB_KZ_RB01_S1/P01 tamam puan 1.00 (5.8 sn, 149 sn)
-toplam 158 sn
-model hazır (9 sn)
-CB_KZ_RB01_S2/P01 d1: puan=0.75 skor=0.75 fark=+0 | karşındaki dizenek kontrol nuhendisliğinin en zorlu sınavlarından biridir
-CB_KZ_RB01_S2/P01 d2: puan=0.88 skor=0.88 fark=+0 | karşındaki düzenek kontrol mühendisliğinin en zorlu sınallarından biridir
-CB_KZ_RB01_S2/P01 d3: puan=1.00 skor=1.00 fark=+0 | karşındaki düzenek kontrol mühendisliğinin en zorlu sınavlarından biridir
-CB_KZ_RB01_S2/P01 tamam puan 1.00 (6.2 sn, 141 sn)
-CB_KZ_RB01_S2/P02 d1: puan=0.67 skor=0.67 fark=+0 | birbirine serbestce bağlı üçlü ters arkaç
-CB_KZ_RB01_S2/P02 d2: puan=0.67 skor=0.67 fark=+0 | birbirine serbest çebalı üçlü ters sarkaç
-CB_KZ_RB01_S2/P02 d3: puan=0.50 skor=0.50 fark=+0 | birbirine serbest cebaalı üçürü ters sarkaç
-CB_KZ_RB01_S2/P02 d4: puan=0.67 skor=0.67 fark=+0 | birbirine serbestce bağlı üçlü ters harkaç
-CB_KZ_RB01_S2/P02 KONTROL puan 0.67 (3.9 sn, 139 sn)
-toplam 289 sn
+CB_KZ_BM01_D3B/P01 d1: puan=0.81 skor=0.81 fark=-1 | türkiye de yalnızca yüzde üç 9 görülen 0 negatifte hiçbir kimlik etiketi bulunmaz
+CB_KZ_BM01_D3B/P01 d2: puan=0.77 skor=0.61 fark=-2 | türkiye de yalnızca üç 9 görülen 0 negatifte hiçbir kimlik etiketi bulunmaz
+CB_KZ_BM01_D3B/P01 d3: puan=0.69 skor=0.53 fark=-2 | türkiye de yalnızca üç 9 görülen 0 negatifte hiçbir kimlik etikete bulunmaz
+CB_KZ_BM01_D3B/P01 d4: puan=0.77 skor=0.61 fark=-2 | türkiye de yalnızca üç 9 görülen 0 negatifte hiçbir kimlik etiketi bulunmaz
+CB_KZ_BM01_D3B/P01 KONTROL puan 0.81 (6.5 sn, 250 sn)
+CB_KZ_BM01_D3B/P02 d1: puan=0.87 skor=0.87 fark=-1 | yüzeyinde a etiketi yoktur b etiketi yoktur erhaş proteini de yoktur
+CB_KZ_BM01_D3B/P02 d2: puan=0.61 skor=0.61 fark=-1 | yüzeyinde ay etkiti yoktur b etkiti yoktur erhaş proteini de yoktur
+CB_KZ_BM01_D3B/P02 d3: puan=0.87 skor=0.87 fark=-1 | yüzeyinde a etiketi yoktur b etiketi yoktur erhaş proteini de yoktur
+CB_KZ_BM01_D3B/P02 d4: puan=0.87 skor=0.87 fark=-1 | yüzeyinde a etiketi yoktur b etiketi yoktur erhaş proteini de yoktur
+CB_KZ_BM01_D3B/P02 KONTROL puan 0.87 (5.9 sn, 229 sn)
+CB_KZ_BM01_D3B/P03 d1: puan=0.72 skor=0.72 fark=+1 | bu yüzden sekiz grubun hepsini al yuvar verir ama sadece 0 negatiften alabilir
+CB_KZ_BM01_D3B/P03 d2: puan=0.80 skor=0.80 fark=+1 | bu yüzden sekiz grubun hepsine alıyor var verir ama sadece 0 negatiften alabilir
+CB_KZ_BM01_D3B/P03 d3: puan=0.92 skor=0.92 fark=+0 | bu yüzden sekiz grubun hepsine alüvar verir ama sadece sıfır negatiften alabilir
+CB_KZ_BM01_D3B/P03 d4: puan=0.88 skor=0.88 fark=+1 | bu yüzden sekiz grubun hepsine al yuvar verir ama sadece sıfır negatiften alabilir
+CB_KZ_BM01_D3B/P03 tamam puan 0.92 (6.7 sn, 224 sn)
+CB_KZ_BM01_D3B/P04 d1: puan=0.61 skor=0.37 fark=-3 | 29108 lik sıfır pozitif ise dört pozitif kuluba kan verir
+CB_KZ_BM01_D3B/P04 d2: puan=0.50 skor=0.34 fark=-2 | 29 sekiz lik 0 pozitif ise 4 pozitif gruba kan verir
+CB_KZ_BM01_D3B/P04 d3: puan=0.52 skor=0.28 fark=-3 | 29 88 sıfır pozitif ise 4 pozitif kurba kan verir
+CB_KZ_BM01_D3B/P04 d4: puan=0.58 skor=0.42 fark=-2 | 29 bilgül sekizlik 0 pozitif ise 4 pozitif gruba kan verir
+CB_KZ_BM01_D3B/P04 KONTROL puan 0.58 (5.6 sn, 218 sn)
+toplam 932 sn
 model hazır (11 sn)
-CB_KZ_RB01_S3/P01 d1: puan=1.00 skor=1.00 fark=+0 | altındaki motorlu ray saniyede tam bin kez açı hatasını ölçüyor
-CB_KZ_RB01_S3/P01 tamam puan 1.00 (5.5 sn, 48 sn)
-CB_KZ_RB01_S3/P02 d1: puan=0.71 skor=0.71 fark=+1 | yani her bir milisaniye de mikro denge cüzeltmesi yapıyor
-CB_KZ_RB01_S3/P02 d2: puan=1.00 skor=1.00 fark=+0 | yani her bir milisaniyede mikro denge düzeltmesi yapıyor
-CB_KZ_RB01_S3/P02 tamam puan 1.00 (4.8 sn, 69 sn)
-toplam 129 sn
-model hazır (10 sn)
-CB_KZ_RB01_S4/P01 d1: puan=0.92 skor=0.92 fark=+0 | dışarıdan sert bir darbe usan bile sekiz kararsız denge noktasını anında hesaplıyor
-CB_KZ_RB01_S4/P01 d2: puan=1.00 skor=1.00 fark=+0 | dışarıdan sert bir darbe vursan bile sekiz kararsız denge noktasını anında hesaplıyor
-CB_KZ_RB01_S4/P01 tamam puan 1.00 (6.5 sn, 116 sn)
-CB_KZ_RB01_S4/P02 d1: puan=0.89 skor=0.89 fark=+0 | ve üç çubuğu saliseler içinde yeniden dik konuma kiritliyor
-CB_KZ_RB01_S4/P02 d2: puan=0.89 skor=0.89 fark=+0 | ve üç şubu saliseler içinde yeniden dik konuma kilitliyor
-CB_KZ_RB01_S4/P02 d3: puan=1.00 skor=1.00 fark=+0 | ve üç çubuğu saliseler içinde yeniden dik konuma kilitliyor
-CB_KZ_RB01_S4/P02 tamam puan 1.00 (5.1 sn, 138 sn)
-toplam 265 sn
+CB_KZ_BM01_D4B/P01 d1: puan=0.83 skor=0.83 fark=+0 | a negatif dört kuruba kan verebilir
+CB_KZ_BM01_D4B/P01 d2: puan=0.83 skor=0.83 fark=+0 | a negatif dört gruba khan verebilir
+CB_KZ_BM01_D4B/P01 d3: puan=1.00 skor=1.00 fark=+0 | a negatif dört gruba kan verebilir
+CB_KZ_BM01_D4B/P01 tamam puan 1.00 (3.6 sn, 160 sn)
+CB_KZ_BM01_D4B/P02 d1: puan=0.75 skor=0.59 fark=-2 | türkiye de 37 sekiz de en yaygın grup olan a pozitif ise iki gruba verir
+CB_KZ_BM01_D4B/P02 d2: puan=0.75 skor=0.59 fark=-2 | türkiye de 37 08 ile en yaygın grup olan a pozitif ise iki gruba verir
+CB_KZ_BM01_D4B/P02 d3: puan=0.75 skor=0.59 fark=-2 | türkiye de 37 108 ile en yaygın grup olan a pozitif ise iki gruba verir
+CB_KZ_BM01_D4B/P02 d4: puan=0.75 skor=0.59 fark=-2 | türkiye de 37 sekiz ile en yaygın grup olan a pozitif ise iki gruba verir
+CB_KZ_BM01_D4B/P02 KONTROL puan 0.75 (5.8 sn, 248 sn)
+CB_KZ_BM01_D4B/P03 d1: puan=0.85 skor=0.69 fark=-2 | aynı kural b gruplarında da işler b 4 b iki gruba verir
+CB_KZ_BM01_D4B/P03 d2: puan=0.93 skor=0.93 fark=+0 | aynı kural b gruplarında da işler b negatif dört b pozitif iki gruba bir
+CB_KZ_BM01_D4B/P03 d3: puan=0.93 skor=0.93 fark=+0 | aynı kural b gruplarında da işler b negatif 4 b pozitif iki gruba verir
+CB_KZ_BM01_D4B/P03 d4: puan=1.00 skor=1.00 fark=+0 | aynı kural b gruplarında da işler b negatif dört b pozitif iki gruba verir
+CB_KZ_BM01_D4B/P03 tamam puan 1.00 (6.8 sn, 256 sn)
+toplam 676 sn
 model hazır (8 sn)
-CB_KZ_RB01_S5/P01 d1: puan=1.00 skor=1.00 fark=+0 | işte dikey iniş yapan uzay roketlerini ve insansı robotları ayakta tutan matematik budur
-CB_KZ_RB01_S5/P01 tamam puan 1.00 (6.9 sn, 44 sn)
-CB_KZ_RB01_S5/P02 d1: puan=1.00 skor=1.00 fark=+0 | yeni bilim videoları için takip etmeyi unutma
-CB_KZ_RB01_S5/P02 tamam puan 1.00 (3.4 sn, 23 sn)
-toplam 75 sn
+CB_KZ_BM01_D5B/P01 d1: puan=0.64 skor=0.64 fark=-1 | 01 gür sekiz ile türkiye nin en nadir grubu a b negatif
+CB_KZ_BM01_D5B/P01 d2: puan=0.58 skor=0.42 fark=-2 | 0118 ile türkiye nin en nadir grubu a ve negatif d
+CB_KZ_BM01_D5B/P01 d3: puan=0.50 skor=0.34 fark=-2 | 01gül sekiz ile türkiye nin en nadir gruba b negatif tir
+CB_KZ_BM01_D5B/P01 d4: puan=0.42 skor=0.26 fark=-2 | 0 08 ile türkiye nin en nadir gruba b negatif tir
+CB_KZ_BM01_D5B/P01 KONTROL puan 0.64 (6.1 sn, 137 sn)
+CB_KZ_BM01_D5B/P02 d1: puan=0.83 skor=0.83 fark=+1 | a b pozitif ise üç etiketi de tanıdığı için sekiz grubun tamamından aryu var alır
+CB_KZ_BM01_D5B/P02 d2: puan=0.76 skor=0.76 fark=+1 | a ve pozitif ise üç etiketi de tanıdığı için sekiz grubun tamamından alü var alış
+CB_KZ_BM01_D5B/P02 d3: puan=0.83 skor=0.83 fark=+1 | a ve pozitif ise üç etiketi de tanıdığı için sekiz grubun tamamından hali var alır
+CB_KZ_BM01_D5B/P02 d4: puan=0.76 skor=0.76 fark=+1 | a ve pozitif ise üç etiketi de tanıdığı için sekiz grubun tamamından alli var alış
+CB_KZ_BM01_D5B/P02 KONTROL puan 0.83 (6.4 sn, 133 sn)
+CB_KZ_BM01_D5B/P03 d1: puan=0.89 skor=0.89 fark=-1 | üstelik plazma bağışında tablo tersine döner ve genel plazma vericisi ab grubu olur
+CB_KZ_BM01_D5B/P03 d2: puan=0.93 skor=0.93 fark=+0 | üstelik plazma bağışında tablo tersine döner ve genel plazma vericisi a b grubu olur
+CB_KZ_BM01_D5B/P03 d3: puan=0.86 skor=0.86 fark=+0 | üstelik plazma bağışında tabla tersine döner ve genel plazma vericisi a ve grubu olur
+CB_KZ_BM01_D5B/P03 d4: puan=0.86 skor=0.86 fark=+0 | üstelik plazma bağışında tabla tersine döner ve genel plazma vericisi a b grubu olur
+CB_KZ_BM01_D5B/P03 tamam puan 0.93 (7.2 sn, 153 sn)
+toplam 432 sn

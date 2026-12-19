@@ -582,6 +582,7 @@ function sinema(t){ // film greni + vinyet
   const g=O.createRadialGradient(W/2,H*.48,H*.28,W/2,H*.48,H*.72); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(8,3,6,.45)'); O.fillStyle=g; O.fillRect(0,0,W,H);
   if(MOD==='govde' && GRUP==='bas'){ O.save(); O.font='500 22px Inter'; O.fillStyle='rgba(255,255,255,.5)'; O.textAlign='center'; O.fillText('Baş modeli: Lee Perry-Smith (Infinite-Realities) · CC BY 3.0',W/2,H-40); O.restore(); } }
 function olcek(t){ // sol altta ölçek çubuğu (kamera yaklaştıkça değişir)
+  if(Z.length>20 && t>=Z[20]-.3) return;
   const mmB = MOD==='levha'?1:(GRUP==='el'?20:55); cam.updateMatrixWorld(); const r=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,0);
   const a=proj(TGT.x,TGT.y,TGT.z), b=proj(TGT.x+r.x,TGT.y+r.y,TGT.z+r.z); const pxMm=Math.hypot(b[0]-a[0],b[1]-a[1])/mmB; if(!isFinite(pxMm)||pxMm<=0) return;
   let v=null; for(const c of [0.05,0.1,0.2,0.5,1,2,5,10,20,50,100]) if(c*pxMm<=230) v=c; if(!v) return; const L=v*pxMm;

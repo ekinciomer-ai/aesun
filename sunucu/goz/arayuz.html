@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1E2228">
+<title>AE Göz · Görüntü İşleme</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M4 32C12 18 22 12 32 12s20 6 28 20C52 46 42 52 32 52S12 46 4 32z' fill='%23D32027'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23fff'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%231E2228'/%3E%3C/svg%3E">
+<style>
+:root{--k:#D32027;--kk:#A8131B;--a:#1E2228;--y:#fff;--z:#F3F4F6;--c:#E1E4E8;--s:#646B75;--ys:#1F8A4C;--r:14px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--z);color:var(--a);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+header{position:sticky;top:0;z-index:5;background:var(--a);color:#fff;padding:10px 14px calc(0px);}
+.ust{display:flex;align-items:center;gap:10px;max-width:980px;margin:0 auto}
+.ust b{font-size:17px;letter-spacing:.01em}.ust small{opacity:.7;margin-left:auto;font-size:12px}
+nav{display:flex;gap:4px;max-width:980px;margin:8px auto 0;overflow-x:auto;scrollbar-width:none}
+nav button{flex:1 0 auto;background:none;border:0;color:#C9CED6;padding:9px 12px;font:600 14px system-ui;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+nav button.on{color:#fff;border-color:var(--k)}
+main{max-width:980px;margin:0 auto;padding:14px 12px 60px}
+.kart{background:var(--y);border:1px solid var(--c);border-radius:var(--r);padding:16px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 10px}
+label.b{display:block;font-weight:600;margin:12px 0 6px;font-size:14px}
+input[type=text],input[type=date],select{width:100%;padding:11px 12px;border:1px solid var(--c);border-radius:10px;font:15px system-ui;background:#fff;color:var(--a)}
+.dosya{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:2px dashed #C9CED6;border-radius:12px;padding:18px;text-align:center;cursor:pointer;color:var(--s);min-height:110px}
+.dosya img,.dosya canvas{max-width:100%;max-height:340px;border-radius:8px}
+.dosya input{display:none}
+.cips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cips button{border:1px solid var(--c);background:#fff;border-radius:999px;padding:6px 11px;font:13px system-ui;cursor:pointer;color:var(--a)}
+.cips button:active,.cips button.on{background:var(--a);color:#fff;border-color:var(--a)}
+.seg{display:flex;border:1px solid var(--c);border-radius:10px;overflow:hidden}
+.seg button{flex:1;border:0;background:#fff;padding:10px 4px;font:14px system-ui;cursor:pointer;color:var(--a)}
+.seg button.on{background:var(--a);color:#fff}
+.anahtar{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:14px}
+.anahtar input{width:20px;height:20px;margin:1px 0 0;flex:none}
+.btn{display:block;width:100%;margin-top:16px;background:var(--k);color:#fff;border:0;border-radius:12px;padding:13px;font:700 15px system-ui;cursor:pointer}
+.btn:disabled{opacity:.5}.btn.ik{background:#fff;color:var(--a);border:1px solid var(--c)}
+.ipucu{color:var(--s);font-size:13px;margin-top:6px}
+.cubuk{height:10px;background:#E8EAED;border-radius:6px;overflow:hidden;margin-top:12px}.cubuk i{display:block;height:100%;width:0;background:var(--k);transition:width .4s}
+.durum{font-size:13.5px;color:var(--s);margin-top:6px;min-height:20px}
+.hata{background:#FDECEC;color:#8E1117;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:14px}
+.uyari{background:#FFF6E0;color:#7A5200;border-radius:10px;padding:9px 12px;margin-top:8px;font-size:13.5px}
+.sayilar{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:12px 0}
+.sayi{background:var(--z);border-radius:12px;padding:10px 12px}
+.sayi b{display:block;font-size:26px;line-height:1.1}.sayi span{font-size:13px;color:var(--s)}
+.sonuc img,.sonuc video{width:100%;border-radius:10px;background:#000;display:block}
+.satir{display:flex;gap:8px;flex-wrap:wrap}.satir .btn{flex:1 1 140px;margin-top:10px}
+.liste{display:flex;flex-direction:column;gap:8px}
+.oge{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--c);border-radius:12px;padding:10px;cursor:pointer}
+.oge .rozet{font-size:11px;font-weight:700;padding:3px 7px;border-radius:6px;background:var(--z);flex:none}
+.oge .m{min-width:0;flex:1}.oge .m div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oge .m small{color:var(--s)}
+.bitti{color:var(--ys)}.hatali{color:var(--k)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{padding:7px 6px;border-bottom:1px solid var(--c);text-align:left}
+.tablo{overflow-x:auto}
+.grafik{width:100%;height:auto;display:block;margin-top:8px}
+.gizli{display:none!important}
+.kucukler{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin-top:10px}
+.kucukler a{display:block;position:relative}.kucukler img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}
+.kucukler span{position:absolute;left:4px;bottom:4px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;padding:1px 5px;border-radius:5px}
+.cizgiyardim{font-size:13px;color:var(--s);margin-top:6px}
+@media (min-width:760px){.iki{display:grid;grid-template-columns:1fr 1fr;gap:14px}.iki>.kart{margin:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="ust">
+    <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 32C12 18 22 12 32 12s20 6 28 20C52 46 42 52 32 52S12 46 4 32z" fill="#D32027"/><circle cx="32" cy="32" r="11" fill="#fff"/><circle cx="32" cy="32" r="5" fill="#1E2228"/></svg>
+    <b>AE Göz · Görüntü İşleme</b><small id="siraBilgi"></small>
+  </div>
+  <nav id="sekmeler">
+    <button data-s="foto" class="on">📷 Fotoğraf</button>
+    <button data-s="video">🎥 Video</button>
+    <button data-s="bitki">🌱 Bitki Takibi</button>
+    <button data-s="gecmis">🕘 Geçmiş</button>
+  </nav>
+</header>
+<main>
+
+<!-- FOTOĞRAF -->
+<section id="s-foto">
+  <div class="iki">
+  <div class="kart">
+    <h2>Fotoğrafta say, işaretle, sınır çiz</h2>
+    <label class="dosya" id="fotoKutu"><input type="file" id="fotoDosya" accept="image/*"><span>📷 Fotoğraf seç ya da çek</span></label>
+    <label class="b" for="fotoHedef">Ne arayalım?</label>
+    <input type="text" id="fotoHedef" placeholder="ör. domates, tavuk, araç, bulut" autocomplete="off">
+    <div class="cips" data-hedef="fotoHedef"></div>
+    <div class="ipucu">Virgülle birden çok şey yazılabilir. Sayılabilen şeyler kutuyla, bulut/gökyüzü/yeşil alan gibi bölgeler boyanarak gösterilir.</div>
+    <label class="b">Hassasiyet</label>
+    <div class="seg" data-ad="fotoHas"><button data-v="dusuk">Az (emin olduğu)</button><button data-v="orta" class="on">Orta</button><button data-v="yuksek">Çok (hepsi)</button></div>
+    <label class="anahtar"><input type="checkbox" id="fotoDetay"><span><b>Detaylı tarama</b><br><span class="ipucu">Ağaçtaki meyve, kümesteki tavuk gibi küçük ve çok sayıda nesne için. Daha yavaş.</span></span></label>
+    <button class="btn" id="fotoGonder">Analiz et</button>
+    <div class="cubuk gizli" id="fotoCubuk"><i></i></div><div class="durum" id="fotoDurum"></div>
+  </div>
+  <div class="kart sonuc gizli" id="fotoSonuc"></div>
+  </div>
+</section>
+
+<!-- VİDEO -->
+<section id="s-video" class="gizli">
+  <div class="iki">
+  <div class="kart">
+    <h2>Videoda takip et ve say</h2>
+    <label class="dosya" id="videoKutu"><input type="file" id="videoDosya" accept="video/*"><span>🎥 Video seç ya da çek</span></label>
+    <div id="cizgiAlan" class="gizli">
+      <canvas id="cizgiTuval" style="width:100%;border-radius:8px;touch-action:none;margin-top:10px"></canvas>
+      <div class="cizgiyardim">İsteğe bağlı: <b>sayım çizgisi</b> için resimde iki noktaya dokunun. Çizgiden geçenler iki yön ayrı sayılır (ör. yoldan gelen / giden araçlar); yönler ters çıkarsa çizgiyi öbür uçtan başlayarak çizin. <a href="#" id="cizgiSil">Çizgiyi sil</a></div>
+    </div>
+    <label class="b" for="videoHedef">Ne sayılsın?</label>
+    <input type="text" id="videoHedef" placeholder="ör. araç, insan, tavuk, bulut" autocomplete="off">
+    <div class="cips" data-hedef="videoHedef"></div>
+    <div class="ipucu">Araç, insan, tavuk, koyun, inek gibi bilinen sınıflar hızlı işlenir. Diğerleri (ör. domates) saniyede 1 kare incelenir, daha yavaştır. Aynı nesne bir kez sayılır.</div>
+    <label class="b">Hassasiyet</label>
+    <div class="seg" data-ad="videoHas"><button data-v="dusuk">Az</button><button data-v="orta" class="on">Orta</button><button data-v="yuksek">Çok</button></div>
+    <button class="btn" id="videoGonder">Analiz et</button>
+    <div class="cubuk gizli" id="videoCubuk"><i></i></div><div class="durum" id="videoDurum"></div>
+  </div>
+  <div class="kart sonuc gizli" id="videoSonuc"></div>
+  </div>
+</section>
+
+<!-- BİTKİ TAKİBİ -->
+<section id="s-bitki" class="gizli">
+  <div class="iki">
+  <div class="kart">
+    <h2>Bitki gelişimini takip et</h2>
+    <label class="b" for="takipAd">Takip adı</label>
+    <input type="text" id="takipAd" list="takipListe" placeholder="ör. Sera-1 domates 3. sıra" autocomplete="off">
+    <datalist id="takipListe"></datalist>
+    <label class="b" for="bitkiTarih">Çekim tarihi</label>
+    <input type="date" id="bitkiTarih">
+    <label class="dosya" id="bitkiKutu" style="margin-top:12px"><input type="file" id="bitkiDosya" accept="image/*"><span>🌱 Bitki fotoğrafı seç ya da çek</span></label>
+    <label class="b" for="bitkiMeyve">Ayrıca say (isteğe bağlı)</label>
+    <input type="text" id="bitkiMeyve" placeholder="ör. domates, çiçek, erik" autocomplete="off">
+    <div class="ipucu">En doğru karşılaştırma için her seferinde <b>aynı yerden, aynı uzaklıktan ve benzer ışıkta</b> çekin. Yeşil alan, boy ve sararma ölçülür; tarihler arası değişim grafikte gösterilir.</div>
+    <button class="btn" id="bitkiGonder">Kaydet ve ölç</button>
+    <div class="cubuk gizli" id="bitkiCubuk"><i></i></div><div class="durum" id="bitkiDurum"></div>
+  </div>
+  <div>
+    <div class="kart sonuc gizli" id="bitkiSonuc"></div>
+    <div class="kart gizli" id="seriKart"></div>
+  </div>
+  </div>
+</section>
+
+<!-- GEÇMİŞ -->
+<section id="s-gecmis" class="gizli">
+  <div class="kart"><h2>Son işler</h2><div class="liste" id="gecmisListe"><div class="ipucu">Yükleniyor…</div></div></div>
+  <div class="kart sonuc gizli" id="gecmisSonuc"></div>
+</section>
+
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SEC = {};
+const RENK = ['#FF4040','#00C4FF','#FFB633','#4CFB12','#CD3AFF','#FF7633','#00D6C1','#FF39C9'];
+
+async function api(yol, ops) {
+  const y = await fetch(yol, Object.assign({credentials: 'same-origin'}, ops || {}));
+  if (y.status === 401) { location.href = '/'; throw new Error('Oturum süresi doldu'); }
+  const v = await y.json().catch(() => ({}));
+  if (!y.ok) throw new Error(v.detail || ('HTTP ' + y.status));
+  return v;
+}
+
+// sekmeler
+document.querySelectorAll('#sekmeler button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#sekmeler button').forEach(x => x.classList.toggle('on', x === b));
+  ['foto','video','bitki','gecmis'].forEach(s => $('s-' + s).classList.toggle('gizli', s !== b.dataset.s));
+  if (b.dataset.s === 'gecmis') gecmisYukle();
+  if (b.dataset.s === 'bitki') takipListeYukle();
+});
+// seçim düğmeleri
+document.querySelectorAll('.seg').forEach(g => {
+  SEC[g.dataset.ad] = (g.querySelector('.on') || {}).dataset?.v;
+  g.querySelectorAll('button').forEach(b => b.onclick = () => {
+    g.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); SEC[g.dataset.ad] = b.dataset.v;
+  });
+});
+// hazır hedefler
+api('/api/sozluk').then(s => document.querySelectorAll('.cips').forEach(c => {
+  c.innerHTML = s.hazir.map(h => `<button type="button">${esc(h)}</button>`).join('');
+  c.querySelectorAll('button').forEach(b => b.onclick = () => {
+    const inp = $(c.dataset.hedef);
+    const var_ = inp.value.split(',').map(x => x.trim()).filter(Boolean);
+    const i = var_.indexOf(b.textContent);
+    if (i >= 0) var_.splice(i, 1); else var_.push(b.textContent);
+    inp.value = var_.join(', '); b.classList.toggle('on', i < 0);
+  });
+})).catch(() => {});
+
+// dosya önizleme
+function onizle(kutuId, dosyaId) {
+  $(dosyaId).onchange = () => {
+    const f = $(dosyaId).files[0]; if (!f) return;
+    const k = $(kutuId); k.querySelector('img')?.remove(); k.querySelector('span').textContent = f.name + ' · ' + (f.size / 1048576).toFixed(1) + ' MB';
+    if (f.type.startsWith('image/')) { const im = new Image(); im.src = URL.createObjectURL(f); k.insertBefore(im, k.querySelector('span')); }
+  };
+}
+onizle('fotoKutu', 'fotoDosya'); onizle('bitkiKutu', 'bitkiDosya');
+$('bitkiTarih').value = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+// video: ilk kare + sayım çizgisi
+let cizgi = [];
+let videoKare = null;
+$('videoDosya').onchange = () => {
+  const f = $('videoDosya').files[0]; if (!f) return;
+  $('videoKutu').querySelector('span').textContent = f.name + ' · ' + (f.size / 1048576).toFixed(1) + ' MB';
+  cizgi = []; videoKare = null;
+  const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = URL.createObjectURL(f);
+  v.onloadeddata = () => { v.currentTime = Math.min(0.5, (v.duration || 1) / 3); };
+  v.onseeked = () => {
+    const c = $('cizgiTuval'); c.width = v.videoWidth; c.height = v.videoHeight;
+    c.getContext('2d').drawImage(v, 0, 0); videoKare = c.getContext('2d').getImageData(0, 0, c.width, c.height);
+    $('cizgiAlan').classList.remove('gizli'); cizgiCiz();
+  };
+  v.onerror = () => { $('cizgiAlan').classList.add('gizli'); };
+};
+function cizgiCiz() {
+  const c = $('cizgiTuval'), x = c.getContext('2d'); if (!videoKare) return;
+  x.putImageData(videoKare, 0, 0);
+  const lw = Math.max(3, c.width / 250);
+  cizgi.forEach(p => { x.fillStyle = '#FFE500'; x.beginPath(); x.arc(p[0] * c.width, p[1] * c.height, lw * 2.2, 0, 7); x.fill(); });
+  if (cizgi.length === 2) { x.strokeStyle = '#FFE500'; x.lineWidth = lw; x.beginPath(); x.moveTo(cizgi[0][0] * c.width, cizgi[0][1] * c.height); x.lineTo(cizgi[1][0] * c.width, cizgi[1][1] * c.height); x.stroke(); }
+}
+$('cizgiTuval').addEventListener('pointerdown', e => {
+  const r = e.target.getBoundingClientRect();
+  const p = [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height];
+  if (cizgi.length >= 2) cizgi = []; cizgi.push(p); cizgiCiz();
+});
+$('cizgiSil').onclick = e => { e.preventDefault(); cizgi = []; cizgiCiz(); };
+
+// gönderme (yükleme ilerlemesi için XHR)
+function yukle(form, cubuk, durum) {
+  return new Promise((ok, red) => {
+    const x = new XMLHttpRequest(); x.open('POST', '/api/is'); x.withCredentials = true;
+    x.upload.onprogress = e => { if (e.lengthComputable) { cubuk.style.width = (e.loaded / e.total * 100).toFixed(0) + '%'; durum.textContent = 'Yükleniyor… %' + (e.loaded / e.total * 100).toFixed(0); } };
+    x.onload = () => { let v = {}; try { v = JSON.parse(x.responseText); } catch (e) {} x.status < 300 ? ok(v) : red(new Error(v.detail || ('HTTP ' + x.status))); };
+    x.onerror = () => red(new Error('Bağlantı koptu')); x.send(form);
+  });
+}
+async function isBekle(id, cubuk, durum) {
+  for (;;) {
+    const b = await api('/api/is/' + id);
+    cubuk.style.width = (b.ilerleme || 0) + '%';
+    durum.textContent = b.durum === 'sirada' ? 'Sırada bekliyor… (önce başka işler bitiyor)' : (b.mesaj || '');
+    if (b.durum === 'bitti' || b.durum === 'hata') return b;
+    await new Promise(r => setTimeout(r, 1500));
+  }
+}
+async function gonder(tur, dosyaId, ekle, onek) {
+  const f = $(dosyaId).files[0];
+  const durum = $(onek + 'Durum'), cubukK = $(onek + 'Cubuk'), cubuk = cubukK.querySelector('i'), btn = $(onek + 'Gonder');
+  durum.innerHTML = '';
+  if (!f) { durum.innerHTML = '<div class="hata">Önce dosya seçin.</div>'; return; }
+  const form = new FormData(); form.append('dosya', f); form.append('tur', tur); ekle(form);
+  btn.disabled = true; cubukK.classList.remove('gizli'); cubuk.style.width = '0';
+  try {
+    const v = await yukle(form, cubuk, durum);
+    const b = await isBekle(v.id, cubuk, durum);
+    if (b.durum === 'hata') throw new Error(b.mesaj);
+    durum.textContent = 'Bitti · ' + (b.sonuc?.sure_sn ?? '') + ' sn';
+    sonucGoster($(onek + 'Sonuc'), b);
+    if (tur === 'bitki') { seriGoster(b.takip_slug); takipListeYukle(); }
+  } catch (e) { durum.innerHTML = '<div class="hata">' + esc(e.message) + '</div>'; }
+  finally { btn.disabled = false; }
+}
+$('fotoGonder').onclick = () => gonder('foto', 'fotoDosya', f => {
+  f.append('hedef', $('fotoHedef').value); f.append('hassasiyet', SEC.fotoHas); f.append('detayli', $('fotoDetay').checked ? '1' : '0');
+}, 'foto');
+$('videoGonder').onclick = () => gonder('video', 'videoDosya', f => {
+  f.append('hedef', $('videoHedef').value); f.append('hassasiyet', SEC.videoHas);
+  if (cizgi.length === 2) f.append('cizgi', [cizgi[0][0], cizgi[0][1], cizgi[1][0], cizgi[1][1]].map(v => v.toFixed(4)).join(','));
+}, 'video');
+$('bitkiGonder').onclick = () => {
+  if (!$('takipAd').value.trim()) { $('bitkiDurum').innerHTML = '<div class="hata">Takip adı yazın (ör. Sera-1 domates).</div>'; return; }
+  gonder('bitki', 'bitkiDosya', f => {
+    f.append('hedef', $('bitkiMeyve').value); f.append('hassasiyet', 'orta'); f.append('takip_ad', $('takipAd').value.trim()); f.append('tarih', $('bitkiTarih').value);
+  }, 'bitki');
+};
+
+// sonuç kartı
+function sonucGoster(el, b) {
+  const s = b.sonuc || {}; const u = '/api/is/' + b.id + '/';
+  let h = `<h2>Sonuç · ${esc(b.hedef_metni || (b.tur === 'bitki' ? b.takip_ad : ''))}</h2><div class="sayilar">`;
+  Object.entries(s.sayim || {}).forEach(([a, n], i) => h += `<div class="sayi" style="border-left:4px solid ${RENK[i % 8]}"><b>${n}</b><span>${esc(a)}${b.tur === 'video' ? ' (farklı)' : ''}</span></div>`);
+  if (s.gecis) h += `<div class="sayi"><b>${s.gecis.toplam}</b><span>çizgiden geçen</span></div><div class="sayi"><b>${s.gecis.giren} / ${s.gecis.cikan}</b><span>yön: giren / çıkan</span></div>`;
+  Object.entries(s.alanlar || {}).forEach(([a, v]) => h += `<div class="sayi"><b>%${v.yuzde ?? v.ortalama}</b><span>${esc(a)} ${v.parca != null ? '· ' + v.parca + ' parça' : '(ortalama, en az %' + v.en_az + ' en çok %' + v.en_cok + ')'}</span></div>`);
+  if (b.tur === 'bitki') {
+    h += `<div class="sayi"><b>%${s.yesil_alan_yuzde}</b><span>yeşil alan</span></div><div class="sayi"><b>%${s.yukseklik_oran}</b><span>boy (resim yüksekliğine göre)</span></div>
+          <div class="sayi"><b>%${s.genislik_oran}</b><span>en</span></div><div class="sayi"><b>%${s.sararma_yuzde}</b><span>sararma (yaklaşık)</span></div>`;
+  }
+  h += '</div>';
+  (s.uyarilar || []).forEach(w => h += `<div class="uyari">${esc(w)}</div>`);
+  if (b.tur === 'video') {
+    h += `<video src="${u}cikti.mp4" controls playsinline preload="metadata" poster="${u}ilk_kare.jpg"></video>`;
+    h += `<div class="ipucu">Motor: ${esc(s.motor)} · ${s.video_sn} sn video · ${s.islenen_kare} kare incelendi</div>`;
+    h += zamanGrafigi(s.zaman || []);
+  } else {
+    h += `<a href="${u}cikti.jpg" target="_blank"><img src="${u}cikti.jpg" alt="işaretli sonuç"></a>`;
+  }
+  h += `<div class="satir"><a class="btn ik" href="${u}${b.tur === 'video' ? 'cikti.mp4' : 'cikti.jpg'}" download>⬇ İndir</a><a class="btn ik" href="${u}sonuc.csv" download>📊 Tablo (Excel)</a></div>`;
+  el.innerHTML = h; el.classList.remove('gizli');
+}
+function cizgiGrafik(seriler, etiketler, baslik) {
+  const W = 640, H = 220, P = 34; const n = etiketler.length; if (n < 2) return '';
+  const tum = seriler.flatMap(s => s.v).filter(v => v != null); const mx = Math.max(1, ...tum);
+  const X = i => P + (W - P - 10) * i / (n - 1), Y = v => H - 26 - (H - 46) * v / mx;
+  let g = `<svg class="grafik" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(baslik)}"><text x="${P}" y="14" font-size="13" fill="#646B75">${esc(baslik)}</text>`;
+  for (let k = 0; k <= 4; k++) { const v = mx * k / 4; g += `<line x1="${P}" x2="${W - 10}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E8EAED"/><text x="${P - 4}" y="${Y(v) + 4}" font-size="11" text-anchor="end" fill="#8A9099">${Math.round(v)}</text>`; }
+  const adim = Math.ceil(n / 6); etiketler.forEach((e, i) => { if (i % adim === 0 || i === n - 1) g += `<text x="${X(i)}" y="${H - 8}" font-size="11" text-anchor="middle" fill="#8A9099">${esc(e)}</text>`; });
+  seriler.forEach((s, j) => { const pts = s.v.map((v, i) => v == null ? null : `${X(i)},${Y(v)}`).filter(Boolean).join(' ');
+    g += `<polyline points="${pts}" fill="none" stroke="${s.r || RENK[j % 8]}" stroke-width="2.5" stroke-linejoin="round"/>`;
+    if (n <= 40) s.v.forEach((v, i) => { if (v != null) g += `<circle cx="${X(i)}" cy="${Y(v)}" r="3.5" fill="${s.r || RENK[j % 8]}"/>`; });
+  });
+  g += '</svg><div class="cips">' + seriler.map((s, j) => `<span style="font-size:12.5px;color:${s.r || RENK[j % 8]}">● ${esc(s.ad)}</span>`).join(' ') + '</div>';
+  return g;
+}
+function zamanGrafigi(z) {
+  if (z.length < 2) return '';
+  const adlar = [...new Set(z.flatMap(o => Object.keys(o).filter(k => k !== 'sn')))];
+  return cizgiGrafik(adlar.map(a => ({ad: a, v: z.map(o => o[a] ?? 0)})), z.map(o => Math.round(o.sn) + ' sn'), 'Ekrandaki sayı / oran (zamana göre)');
+}
+
+// bitki serisi
+let TAKIPLER = [];
+async function takipListeYukle() {
+  try { const t = await api('/api/takip'); TAKIPLER = t.takipler; $('takipListe').innerHTML = t.takipler.map(x => `<option value="${esc(x.ad)}">`).join(''); } catch (e) {}
+}
+async function seriGoster(slug) {
+  let t; try { t = await api('/api/takip/' + slug); } catch (e) { return; }
+  const k = t.kayitlar || []; const el = $('seriKart');
+  const et = k.map(x => (x.tarih || '').slice(5).split('-').reverse().join('.'));
+  let h = `<h2>${esc(t.ad)} · ${k.length} kayıt</h2>`;
+  h += cizgiGrafik([{ad: 'Yeşil alan %', v: k.map(x => x.yesil_alan_yuzde), r: '#1F8A4C'}, {ad: 'Boy %', v: k.map(x => x.yukseklik_oran), r: '#2463B5'}, {ad: 'Sararma %', v: k.map(x => x.sararma_yuzde), r: '#C9A200'}], et, 'Gelişim');
+  const meyveAd = [...new Set(k.flatMap(x => Object.keys(x.sayim || {})))];
+  if (meyveAd.length) h += cizgiGrafik(meyveAd.map(a => ({ad: a, v: k.map(x => (x.sayim || {})[a] ?? null)})), et, 'Sayım');
+  if (k.length >= 2) {
+    const a = k[0], s = k[k.length - 1], f = (x, y) => (y - x >= 0 ? '+' : '') + (y - x).toFixed(1);
+    h += `<div class="uyari" style="background:#E9F6EE;color:#14532D">İlk kayda göre: yeşil alan ${f(a.yesil_alan_yuzde, s.yesil_alan_yuzde)} puan · boy ${f(a.yukseklik_oran, s.yukseklik_oran)} puan · sararma ${f(a.sararma_yuzde, s.sararma_yuzde)} puan</div>`;
+  }
+  h += '<div class="tablo"><table><tr><th>Tarih</th><th>Yeşil %</th><th>Boy %</th><th>Sararma %</th>' + meyveAd.map(a => `<th>${esc(a)}</th>`).join('') + '</tr>';
+  k.slice().reverse().forEach(x => h += `<tr><td>${esc(x.tarih)}</td><td>${x.yesil_alan_yuzde}</td><td>${x.yukseklik_oran}</td><td>${x.sararma_yuzde}</td>` + meyveAd.map(a => `<td>${(x.sayim || {})[a] ?? '–'}</td>`).join('') + '</tr>');
+  h += '</table></div><div class="kucukler">' + k.slice().reverse().map(x => `<a href="/api/is/${x.is_id}/cikti.jpg" target="_blank"><img loading="lazy" src="/api/is/${x.is_id}/kucuk.jpg" alt=""><span>${esc(x.tarih)}</span></a>`).join('') + '</div>';
+  el.innerHTML = h; el.classList.remove('gizli');
+}
+$('takipAd').addEventListener('change', () => { const x = TAKIPLER.find(t => t.ad === $('takipAd').value.trim()); if (x) seriGoster(x.slug); });
+
+// geçmiş
+const TUR = {foto: '📷 Foto', video: '🎥 Video', bitki: '🌱 Bitki'};
+async function gecmisYukle() {
+  try {
+    const v = await api('/api/isler');
+    $('siraBilgi').textContent = v.sira ? v.sira + ' iş sırada' : '';
+    $('gecmisListe').innerHTML = v.isler.length ? v.isler.map(b => `<div class="oge" data-id="${esc(b.id)}"><span class="rozet">${TUR[b.tur] || b.tur}</span>
+      <div class="m"><div>${esc(b.hedef_metni || b.takip_ad || b.dosya_adi)}</div><small class="${b.durum === 'bitti' ? 'bitti' : (b.durum === 'hata' ? 'hatali' : '')}">${esc(b.durum === 'bitti' ? (b.ozet || 'Tamam') : (b.durum === 'hata' ? b.mesaj : (b.mesaj + ' · %' + Math.round(b.ilerleme || 0))))}</small></div>
+      <small style="color:#8A9099;flex:none">${esc(b.id.slice(6, 8) + '.' + b.id.slice(4, 6) + ' ' + b.id.slice(9, 11) + ':' + b.id.slice(11, 13))}</small></div>`).join('') : '<div class="ipucu">Henüz iş yok.</div>';
+    document.querySelectorAll('#gecmisListe .oge').forEach(o => o.onclick = async () => {
+      const b = await api('/api/is/' + o.dataset.id);
+      if (b.durum === 'bitti') { sonucGoster($('gecmisSonuc'), b); $('gecmisSonuc').scrollIntoView({behavior: 'smooth'}); }
+    });
+  } catch (e) { $('gecmisListe').innerHTML = '<div class="hata">' + esc(e.message) + '</div>'; }
+}
+</script>
+</body>
+</html>

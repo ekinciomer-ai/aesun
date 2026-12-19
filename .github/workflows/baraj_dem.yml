@@ -1,0 +1,25 @@
+name: Baraj DEM al
+# Baraj bölgesinin gerçek arazi verisini (Copernicus GLO-30) indirir, depoya yazar.
+on:
+  workflow_dispatch:
+    inputs:
+      liste: {description: "bolum=WikiBaşlık;... (ör. ataturk=Atatürk_Dam)", required: true}
+      yaricap: {description: "yarıçap km", required: false, default: "12"}
+permissions: {contents: write}
+jobs:
+  dem:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: icerik/baraj}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q rasterio numpy pillow
+      - name: İndir
+        run: |
+          IFS=';' read -ra L <<< "${{ inputs.liste }}"
+          for p in "${L[@]}"; do b="${p%%=*}"; t="${p#*=}"; python icerik/baraj/dem/dem_al.py "$t" "icerik/baraj/$b/dem" ${{ inputs.yaricap }}; done
+      - name: Yaz
+        run: |
+          git config user.name "aesun-yayin"; git config user.email "yayin@aksarayenerji.net"
+          git add icerik/baraj/*/dem && git commit -qm "baraj: gerçek arazi verisi (Copernicus DEM)" && for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-19T08:43+03:00",
+ "olusturma": "2026-12-19T09:04+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -65,8 +65,8 @@
   "Ancient Studio": {
    "gunluk_short_kotasi": 3,
    "seri_dagilimi": {
-    "Tablo Serisi": 1,
     "Spor + Tarih": 1,
+    "Tablo Serisi": 1,
     "Gündem + Tarih": 1
    },
    "durdurulan": [
@@ -205,10 +205,10 @@
    "seri": "Tablo Serisi",
    "karar": "DEĞİŞTİR",
    "neden": "son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir",
-   "olculen": 21,
-   "erken": 4,
-   "medyan_48sa": 82,
-   "tutma_orani": 38,
+   "olculen": 22,
+   "erken": 3,
+   "medyan_48sa": 70,
+   "tutma_orani": 36,
    "izlenme_yuzde": 55,
    "en_iyi": {
     "baslik": "Someone wrote a song on this man's butt 🎵 #shorts",
@@ -908,11 +908,11 @@
    "kanal": "Kozmos Lab TR",
    "seri": "Çalınan Dikkat",
    "karar": "SÜRDÜR",
-   "neden": "tutma oranı %25",
-   "olculen": 16,
-   "erken": 4,
-   "medyan_48sa": 81,
-   "tutma_orani": 25,
+   "neden": "tutma oranı %24",
+   "olculen": 17,
+   "erken": 3,
+   "medyan_48sa": 87,
+   "tutma_orani": 24,
    "izlenme_yuzde": 47,
    "en_iyi": {
     "baslik": "Telefonuna 2 saniye bakmanın gerçek bedeli neden 23 dakika? 🧠📱 #shorts",
@@ -1413,15 +1413,15 @@
   }
  ],
  "esikler": {
-  "Ömür Dediğin": 285,
-  "LVL MAX": 3315,
   "Estudio Antiguo": 211,
-  "Yolu Seç !": 75573,
-  "Kozmos Lab TR": 244,
+  "Nasıl Yapıldı": 261,
+  "Ömür Dediğin": 285,
   "Antik Stüdyo": 637,
-  "Kozmos Lab": 103,
+  "LVL MAX": 3315,
   "Ancient Studio": 219,
-  "Nasıl Yapıldı": 261
+  "Kozmos Lab": 103,
+  "Yolu Seç !": 75573,
+  "Kozmos Lab TR": 244
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1504,8 +1504,8 @@
     "medyan": 16
    },
    "17:00": {
-    "n": 11,
-    "medyan": 58
+    "n": 12,
+    "medyan": 40
    },
    "20:00": {
     "n": 5,
@@ -1580,8 +1580,8 @@
     "medyan": 66
    },
    "17:00": {
-    "n": 7,
-    "medyan": 87
+    "n": 8,
+    "medyan": 144
    },
    "18:00": {
     "n": 3,
@@ -2345,7 +2345,7 @@
  ],
  "bulgular": [
   "Dün (2026-12-18) 318169 izlenme geldi; bir önceki gün 535142.",
-  "Ancient Studio: son 6 Short'tan 1 tanesi tuttu (eşik 219 izlenme / 48 sa).",
+  "Ancient Studio: son 6 Short'tan 0 tanesi tuttu (eşik 219 izlenme / 48 sa).",
   "Antik Stüdyo: son 6 Short'tan 3 tanesi tuttu (eşik 637 izlenme / 48 sa).",
   "Estudio Antiguo: son 6 Short'tan 3 tanesi tuttu (eşik 211 izlenme / 48 sa).",
   "Kozmos Lab: son 6 Short'tan 1 tanesi tuttu (eşik 103 izlenme / 48 sa).",

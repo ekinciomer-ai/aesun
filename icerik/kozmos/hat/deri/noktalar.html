@@ -12,7 +12,7 @@ canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
 <script type="module">
 import * as THREE from 'three';
 import {RoomEnvironment} from './RoomEnvironment.js';
-import {govdeKur} from './govde.js';
+import {basKur,elKur} from './bas.js';
 
 const W=1080,H=1920;
 const q=new URLSearchParams(location.search);
@@ -82,51 +82,80 @@ const YD=-2.15;                  // dermis/hipodermis sınırı
 function yolYuzey(ctx,x0,fy,ters){ // üst kenar profili boyunca yol
   const n=160; for(let i=0;i<=n;i++){const x=x0+RW*(ters?1-i/n:i/n); const y=fy(x); ctx.lineTo(PX(x,x0),PY(y));}
 }
+// ---- gerçekçi doku gürültüleri
+function hsh(x,y,s){ let h=(x*374761393+y*668265263+s*982451653)|0; h=Math.imul(h^(h>>>13),1274126177); h^=h>>>16; return (h>>>0)/4294967296; }
+function vnoise(x,y,s){ const xi=Math.floor(x), yi=Math.floor(y), xf=x-xi, yf=y-yi; const u=xf*xf*(3-2*xf), v=yf*yf*(3-2*yf);
+  const a=hsh(xi,yi,s), b=hsh(xi+1,yi,s), c=hsh(xi,yi+1,s), d=hsh(xi+1,yi+1,s); return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v; }
+function fbm(x,y,s,o=4){ let v=0,a=.5,f=1; for(let i=0;i<o;i++){ v+=a*vnoise(x*f,y*f,s+i*17); f*=2.03; a*=.5; } return v/(1-Math.pow(.5,o)); }
+function hucre(x,y,s){ // F1, F2 ve hücre kimliği
+  const xi=Math.floor(x), yi=Math.floor(y); let f1=9,f2=9,id=0,cx=0,cy=0;
+  for(let j=-1;j<=1;j++) for(let i=-1;i<=1;i++){ const X=xi+i, Y=yi+j; const px=X+.15+.7*hsh(X,Y,s), py=Y+.15+.7*hsh(X,Y,s+5); const d=Math.hypot(x-px,y-py);
+    if(d<f1){ f2=f1; f1=d; id=hsh(X,Y,s+9); cx=px; cy=py; } else if(d<f2) f2=d; }
+  return [f1,f2,id,cx,cy]; }
+const NORM={};  // bölge -> normal kanvası
 function tabanBoya(ctx,x0,seed){
-  const R=rng(seed);
-  ctx.clearRect(0,0,CW,CH);
-  // hipodermis
-  ctx.fillStyle=C.yag; ctx.fillRect(0,PY(YD+0.15),CW,CH);
-  for(let i=0;i<260;i++){const x=R()*CW,y=PY(YD-0.05)+R()*(PY(YB)-PY(YD)), r=28+R()*30;
-    const g=ctx.createRadialGradient(x-r*.3,y-r*.3,r*.1,x,y,r); g.addColorStop(0,'#fff1bd'); g.addColorStop(.75,C.yag); g.addColorStop(1,C.yagK);
-    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fill(); ctx.strokeStyle='rgba(190,140,60,.55)'; ctx.lineWidth=2; ctx.stroke();}
-  // dermis
-  ctx.beginPath(); ctx.moveTo(0,PY(YD)); yolYuzey(ctx,x0,x=>yj(x)); ctx.lineTo(CW,PY(YD));
-  for(let i=0;i<=40;i++){const x=CW*(1-i/40); ctx.lineTo(x,PY(YD)+10*Math.sin(i*1.7+seed));}
-  ctx.closePath();
-  let g=ctx.createLinearGradient(0,PY(0),0,PY(YD)); g.addColorStop(0,C.der1); g.addColorStop(1,C.der2); ctx.fillStyle=g; ctx.fill();
-  ctx.save(); ctx.clip();
-  // kolajen lifleri
-  for(let i=0;i<520;i++){ const x=R()*CW, y=PY(-0.3)+R()*(PY(YD)-PY(-0.3)); const L=40+R()*120, a=(R()-.5)*0.9;
-    ctx.strokeStyle=`rgba(255,${215+R()*30|0},${205+R()*30|0},${.35+R()*.4})`; ctx.lineWidth=2+R()*3.5;
-    ctx.beginPath(); ctx.moveTo(x,y); for(let k=1;k<=8;k++){const s=k/8; ctx.lineTo(x+Math.cos(a)*L*s, y+Math.sin(a)*L*s+Math.sin(s*9+i)*5);} ctx.stroke(); }
-  // derin damarlar (kesit)
-  for(let i=0;i<5;i++){ const x=(i+.3+R()*.4)*CW/5, y=PY(-1.6-R()*0.4), r=12+R()*10;
-    ctx.fillStyle=i%2?C.ven:C.kan; ctx.beginPath(); ctx.ellipse(x,y,r*1.4,r,0,0,7); ctx.fill();
-    ctx.fillStyle='rgba(255,255,255,.35)'; ctx.beginPath(); ctx.ellipse(x-r*.4,y-r*.35,r*.45,r*.25,0,0,7); ctx.fill(); }
-  // kılcal kıvrımlar
-  ctx.lineCap='round';
-  for(let i=0;i<14;i++){ const x=(i+.5)/14*CW; const xx=x0+x/S; const top=PY(yj(xx))+14;
-    ctx.strokeStyle='rgba(200,40,58,.75)'; ctx.lineWidth=4;
-    ctx.beginPath(); ctx.moveTo(x-8,top+70); ctx.quadraticCurveTo(x-10,top-4,x,top); ctx.quadraticCurveTo(x+10,top-4,x+8,top+70); ctx.stroke(); }
+  const R=rng(seed); ctx.clearRect(0,0,CW,CH);
+  const img=ctx.createImageData(CW,CH), D=img.data; const HT=new Float32Array(CW*CH);
+  const yS=new Float32Array(CW), yJ=new Float32Array(CW);
+  for(let px=0;px<CW;px++){ const wx=x0+px/S; yS[px]=h(wx,ZF); yJ[px]=yj(wx); }
+  for(let py=0;py<CH;py++){ const wy=YT-py/S;
+    for(let px=0;px<CW;px++){ const o=py*CW+px, wx=x0+px/S; const ys=yS[px], yjv=yJ[px];
+      if(wy>ys){ D[o*4+3]=0; continue; }
+      let r,g,b,ht=0;
+      const yd=YD+0.06*(fbm(wx*3,0,seed+40,2)-.5);
+      if(wy>yjv){ // epidermis
+        const dd=(ys-wy)/(ys-yjv+1e-4); // 0 yüzey .. 1 bazal
+        if(ys-wy<0.045){ // boynuz tabaka: yatay pullar
+          const st=vnoise(wx*7,wy*160,seed+3); r=236+st*12; g=214+st*12; b=190+st*10; ht=.3+st*.4;
+        } else {
+          const sy=lerp(5.5,1.2,dd); const [f1,f2,id]=hucre(wx*30,(wy*30)*sy,seed+1); const ed=f2-f1;
+          const kenar=Math.min(1,ed*6), ck=.92+id*.12;
+          r=(lerp(240,214,dd))*ck; g=(lerp(196,150,dd))*ck; b=(lerp(170,128,dd))*ck;
+          r*= .78+.22*kenar; g*=.74+.26*kenar; b*=.76+.24*kenar; ht=kenar*.8;
+          if(dd>.3 && f1<0.16){ const k=1-f1/0.16; r=lerp(r,128,k*.75); g=lerp(g,72,k*.75); b=lerp(b,96,k*.75); ht+=k*.3; }  // çekirdek
+          if(dd>.82){ const k=(dd-.82)/.18; const m=.55+.45*vnoise(wx*60,wy*60,seed+7); r=lerp(r,120,k*m*.7); g=lerp(g,70,k*m*.7); b=lerp(b,46,k*m*.7); } // melanin
+        }
+      } else if(wy>yd){ // dermis
+        const dd=(yjv-wy)/(yjv-yd); const pap=dd<.22;
+        const wxw=wx+ .25*fbm(wx*1.5,wy*1.5,seed+11,3), wyw=wy+.12*fbm(wx*2,wy*2,seed+12,3);
+        const lif=fbm(wxw*5,wyw*26,seed+13,4);  // yatay uzanan kolajen demetleri
+        const ince=vnoise(wxw*30,wyw*120,seed+14);
+        const band=Math.pow(Math.min(1,Math.max(0,(lif-.3)/.4)),1.2);
+        const yog=pap? .45 : 1;
+        r=lerp(212,246,band*yog)+ince*8; g=lerp(118,190,band*yog)+ince*8; b=lerp(124,182,band*yog)+ince*6;
+        if(pap){ const n=fbm(wx*18,wy*18,seed+15,3); r=lerp(r,238,.35); g=lerp(g,170,.35); b=lerp(b,166,.35); r+=n*10; }
+        if(band<.15){ r*=.9; g*=.85; b*=.88; }  // lif arası boşluk
+        ht=band*.9+ince*.15;
+        const [f1,,id]=hucre(wx*14,wy*22,seed+16); if(f1<.07&&id>.55){ const k=1-f1/.07; r=lerp(r,140,k*.7); g=lerp(g,80,k*.7); b=lerp(b,110,k*.7); }  // fibroblast
+        if(dd>.85){ const k=(dd-.85)/.15; r=lerp(r,226,k*.4); g=lerp(g,170,k*.4); b=lerp(b,120,k*.4); }
+      } else { // hipodermis: yağ hücreleri
+        const [f1,f2,id,cx,cy]=hucre(wx*6.5,wy*6.5,seed+20); const ed=f2-f1; const ic=Math.min(1,ed*16);
+        const sh=1-Math.min(1,f1/0.65); // kubbe
+        r=lerp(206,255,ic)*(.94+id*.06); g=lerp(140,222,ic)*(.94+id*.06); b=lerp(118,128,ic);
+        r+=sh*6; g+=sh*10; b+=sh*14;
+        if(ic<.5){ const n=vnoise(wx*80,wy*80,seed+21); r=lerp(r,200,.3); g=lerp(g,120,.3); b=lerp(b,112,.3); r+=n*10; }
+        ht=ic*.6+sh*.5;
+      }
+      D[o*4]=Math.min(255,r); D[o*4+1]=Math.min(255,g); D[o*4+2]=Math.min(255,b); D[o*4+3]=255; HT[o]=ht; } }
+  ctx.putImageData(img,0,0);
+  // normal haritası
+  const nc=document.createElement('canvas'); nc.width=CW; nc.height=CH; const nx=nc.getContext('2d'); const ni=nx.createImageData(CW,CH), N=ni.data;
+  for(let py=0;py<CH;py++) for(let px=0;px<CW;px++){ const o=py*CW+px; const l=HT[o-(px>0)], rr=HT[o+(px<CW-1)], u=HT[o-(py>0)*CW], d=HT[o+(py<CH-1)*CW];
+    const dx=(rr-l)*2.2, dy=(d-u)*2.2, L=Math.hypot(dx,dy,1); N[o*4]=(-dx/L*.5+.5)*255; N[o*4+1]=(dy/L*.5+.5)*255; N[o*4+2]=(1/L*.5+.5)*255; N[o*4+3]=255; }
+  nx.putImageData(ni,0,0); NORM[seed]=nc;
+  // damarlar: tüp görünümlü çizim
+  ctx.save(); ctx.beginPath(); yolYuzey(ctx,x0,x=>yj(x)-0.02); ctx.lineTo(CW,PY(YD)); ctx.lineTo(0,PY(YD)); ctx.closePath(); ctx.clip();
+  const tup=(yol,w,renk)=>{ ctx.lineCap='round'; ctx.lineJoin='round';
+    for(const [k,c,a] of [[1,'#5e0d1a',1],[.72,renk,1],[.28,'rgba(255,190,190,.55)',1]]){ ctx.strokeStyle=c; ctx.globalAlpha=a; ctx.lineWidth=w*k; ctx.beginPath(); yol(); ctx.stroke(); } ctx.globalAlpha=1; };
+  // yatay pleksus
+  for(const [yy,ren,w] of [[-1.55,'#b3172e',12],[-1.75,'#5b4a9e',13],[-0.62,'#c0263a',6]]){ const off=R()*10;
+    tup(()=>{ ctx.moveTo(-20,PY(yy)); for(let x=0;x<=CW+20;x+=30) ctx.lineTo(x,PY(yy+.05*Math.sin(x*.006+off)+.02*Math.sin(x*.021+off))); },w,ren); }
+  // papiller kılcal kıvrımlar
+  for(let i=0;i<16;i++){ const x=(i+.5)/16*CW+(R()-.5)*20; const xx=x0+x/S; const top=PY(yj(xx))+10; const b0=PY(-0.62);
+    tup(()=>{ ctx.moveTo(x-7,b0); ctx.bezierCurveTo(x-9,top+40,x-8,top,x,top); ctx.bezierCurveTo(x+8,top,x+9,top+40,x+7,b0); },4.5,'#c22a3c'); }
   ctx.restore();
-  // epidermis
-  ctx.beginPath(); ctx.moveTo(0,PY(yj(x0))); yolYuzey(ctx,x0,x=>h(x,ZF)); yolYuzey(ctx,x0,x=>yj(x),true); ctx.closePath();
-  g=ctx.createLinearGradient(0,PY(0.05),0,PY(-0.45)); g.addColorStop(0,C.epi1); g.addColorStop(1,C.epi2); ctx.fillStyle=g; ctx.fill();
-  ctx.save(); ctx.clip();
-  for(let i=0;i<700;i++){ const x=R()*CW; const xx=x0+x/S; const top=h(xx,ZF), bot=yj(xx); const f=R(); const y=PY(lerp(top,bot,f));
-    const r=7+f*6; ctx.fillStyle=`rgba(255,235,220,${.25+R()*.25})`; ctx.strokeStyle='rgba(170,100,80,.35)'; ctx.lineWidth=1.5;
-    ctx.beginPath(); ctx.ellipse(x,y,r*(1.6-f*.5),r*(.55+f*.45),0,0,7); ctx.fill(); ctx.stroke();
-    if(f>.35){ctx.fillStyle='rgba(150,80,70,.45)'; ctx.beginPath(); ctx.arc(x,y,2.6,0,7); ctx.fill();} }
-  ctx.restore();
-  // bazal tabaka (melanin)
-  for(let i=0;i<200;i++){ const x=R()*CW, xx=x0+x/S; ctx.fillStyle=`rgba(120,64,40,${.35+R()*.3})`;
-    ctx.beginPath(); ctx.arc(x,PY(yj(xx))-6-R()*6,3+R()*3,0,7); ctx.fill(); }
-  // boynuz tabaka çizgisi
-  ctx.beginPath(); ctx.moveTo(0,PY(h(x0,ZF))); yolYuzey(ctx,x0,x=>h(x,ZF)); ctx.strokeStyle=C.kor; ctx.lineWidth=12; ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(0,PY(h(x0,ZF))+5); yolYuzey(ctx,x0,x=>h(x,ZF)-0.018); ctx.strokeStyle='rgba(200,150,120,.6)'; ctx.lineWidth=2; ctx.stroke();
-  // hipodermis/dermis ayrım gölgesi
-  g=ctx.createLinearGradient(0,PY(YD)-20,0,PY(YD)+30); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(120,60,40,.18)'); ctx.fillStyle=g; ctx.fillRect(0,PY(YD)-20,CW,50);
+  // dermis-hipodermis gölgesi
+  const g=ctx.createLinearGradient(0,PY(YD)-30,0,PY(YD)+20); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(110,50,40,.22)'); ctx.fillStyle=g; ctx.fillRect(0,PY(YD)-30,CW,50);
 }
 
 // kıl kökü / gözenek kanalı yolu (cx bölge px, açık=ağız açık)
@@ -268,14 +297,8 @@ function boyaLeke(B,p,t){ const {ctx}=B, cx=CW/2, R=rng(55); ctx.clearRect(0,0,C
 }
 
 function boyaKirmizi(B,p,t){ const {ctx}=B, cx=CW/2, R=rng(77); ctx.clearRect(0,0,CW,CH); ctx.drawImage(B.tb,0,0);
-  const y0=PY(h(B.cx,ZF))+40; const n=Math.round(46*p.yumak);
-  if(p.yumak>0){ const g=ctx.createRadialGradient(cx,y0+90,10,cx,y0+90,260); g.addColorStop(0,'rgba(220,40,60,.35)'); g.addColorStop(1,'rgba(220,40,60,0)'); ctx.fillStyle=g; ctx.fillRect(0,0,CW,CH); }
-  for(let i=0;i<46;i++){ const a=R()*6.283, rr=Math.sqrt(R()); const x=cx+Math.cos(a)*rr*150, y=y0+70+Math.sin(a)*rr*80; const r=(14+R()*22)*(.5+.5*p.yumak); if(i>=n) continue;
-    ctx.fillStyle='#8e1424'; ctx.beginPath(); ctx.ellipse(x,y,r*1.25+4,r+4,R(),0,7); ctx.fill();
-    const g=ctx.createRadialGradient(x-r*.3,y-r*.3,1,x,y,r*1.2); g.addColorStop(0,'#ff6b6b'); g.addColorStop(1,'#c4162e'); ctx.fillStyle=g; ctx.beginPath(); ctx.ellipse(x,y,r*1.25,r,0,0,7); ctx.fill();
-    for(let j=0;j<4;j++){ ctx.fillStyle='rgba(255,170,170,.8)'; ctx.beginPath(); ctx.arc(x+(R()-.5)*r,y+(R()-.5)*r*.7,3,0,7); ctx.fill(); } }
-  // besleyen damar
-  if(p.yumak>0){ ctx.globalAlpha=p.yumak; ctx.strokeStyle='#b8182e'; ctx.lineWidth=12; ctx.beginPath(); ctx.moveTo(cx-40,PY(-1.6)); ctx.quadraticCurveTo(cx-80,PY(-1.0),cx-20,y0+130); ctx.stroke(); ctx.globalAlpha=1; }
+  const y0=PY(h(B.cx,ZF))+40;
+  if(p.yumak>0){ const g=ctx.createRadialGradient(cx,y0+90,10,cx,y0+90,240); g.addColorStop(0,`rgba(200,30,50,${.28*p.yumak})`); g.addColorStop(1,'rgba(200,30,50,0)'); ctx.fillStyle=g; ctx.fillRect(0,0,CW,CH); }
   // yüzey kırmızısı
   ctx.save(); ctx.beginPath(); ctx.moveTo(0,0); yolYuzey(ctx,B.x0,x=>h(x,ZF)); ctx.lineTo(CW,CH); ctx.lineTo(0,CH); ctx.closePath(); ctx.clip();
   ctx.translate(cx,PY(h(B.cx,ZF))+18); ctx.scale(1,.28); const g2=ctx.createRadialGradient(0,0,5,0,0,170); g2.addColorStop(0,`rgba(215,25,45,${.85*p.yumak+.1})`); g2.addColorStop(1,'rgba(215,25,45,0)'); ctx.fillStyle=g2; ctx.beginPath(); ctx.arc(0,0,170,0,7); ctx.fill(); ctx.restore();
@@ -288,7 +311,9 @@ function yuzeyDoku(){
   const cw=6144, ch=1280, cv=document.createElement('canvas'); cv.width=cw; cv.height=ch; const ctx=cv.getContext('2d'); const R=rng(3);
   const U=x=>(x-XL)/(XR-XL)*cw, V=z=>(z-ZB)/(ZF-ZB)*ch;  // v: z arttıkça aşağı (ön kenar altta)
   ctx.fillStyle=C.ten; ctx.fillRect(0,0,cw,ch);
-  for(let i=0;i<9000;i++){ const x=R()*cw,y=R()*ch; ctx.fillStyle=`rgba(${205+R()*30|0},${140+R()*30|0},${120+R()*25|0},${.025+R()*.04})`; ctx.beginPath(); ctx.arc(x,y,20+R()*60,0,7); ctx.fill(); }
+  { const mc=document.createElement('canvas'); mc.width=cw/16; mc.height=ch/16; const mx=mc.getContext('2d');
+    for(let i=0;i<9000;i++){ const x=R()*mc.width,y=R()*mc.height; mx.fillStyle=`rgba(${205+R()*30|0},${140+R()*30|0},${120+R()*25|0},${.025+R()*.04})`; mx.beginPath(); mx.arc(x,y,(20+R()*60)/16,0,7); mx.fill(); }
+    ctx.imageSmoothingQuality='high'; ctx.drawImage(mc,0,0,cw,ch); }
   // ince çizgiler
   ctx.strokeStyle='rgba(170,105,85,.12)'; ctx.lineWidth=2;
   for(let i=0;i<260;i++){ const x=R()*cw,y=R()*ch,a=(i%2?.5:-.6)+(R()-.5)*.3,L=20+R()*40; ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+Math.cos(a)*L,y+Math.sin(a)*L); ctx.stroke(); }
@@ -339,7 +364,7 @@ govde.position.set(0,YB/2-0.004,(ZF+ZB)/2-0.002); LEV.add(govde);
 // ön kesit bölgeleri
 const bolgeler=[['siyah',REG.siyah,11,boyaSiyah],['beyaz',REG.beyaz,12,boyaBeyaz],['milia',REG.milia,13,boyaMilia],['ben',REG.ben,14,boyaBen],['et',REG.et,15,boyaEt],['leke',REG.leke,16,boyaLeke],['kirmizi',REG.kirmizi,17,boyaKirmizi]];
 for(const [ad,cx,seed,f] of bolgeler){ bolgeKur(ad,cx,seed,f); const B=BOLGE[ad];
-  const m=new THREE.MeshStandardMaterial({map:B.tex,transparent:false,alphaTest:.5,roughness:.75,emissive:'#ffffff',emissiveMap:B.tex,emissiveIntensity:.16});
+  const nt=new THREE.CanvasTexture(NORM[seed]); const m=new THREE.MeshPhysicalMaterial({map:B.tex,normalMap:nt,normalScale:new THREE.Vector2(.8,.8),transparent:false,alphaTest:.5,roughness:.42,clearcoat:.35,clearcoatRoughness:.35,sheen:.4,sheenColor:new THREE.Color('#ff9a90'),emissive:'#ffffff',emissiveMap:B.tex,emissiveIntensity:.12});
   const pl=new THREE.Mesh(new THREE.PlaneGeometry(RW,RH),m); pl.position.set(cx,(YT+YB)/2,ZF+0.001); LEV.add(pl); B.mesh=pl; }
 // et beni 3B (arka yarı + boyun)
 let etMesh;
@@ -353,8 +378,39 @@ let etMesh;
   etMesh.position.set(REG.et,h(REG.et,ZF),ZF); etMesh.castShadow=true; LEV.add(etMesh); }
 // arka plandaki ek et benleri
 const ekEt=[]; for(const [x,z,s] of [[6.8,-1.2,.6],[5.3,-2.2,.5],[6.4,-3.1,.45]]){ const m=etMesh.clone(); m.geometry=new THREE.LatheGeometry(etMesh.geometry.parameters.points,48); m.position.set(x,h(x,z),z); m.scale.setScalar(s); m.castShadow=true; LEV.add(m); ekEt.push(m); }
+// kiraz anjiyomu: 3B kılcal damar yumağı + akan alyuvarlar
+const YUM={tup:[],yol:[]};
+{ const R=rng(303); const cx=REG.kirmizi, cy=h(REG.kirmizi,ZF)-0.42, cz=ZF-0.05;
+  const kanM=new THREE.MeshPhysicalMaterial({color:'#b0142c',roughness:.32,clearcoat:.6,clearcoatRoughness:.25,sheen:.6,sheenColor:new THREE.Color('#ff6070'),emissive:'#5a0010',emissiveIntensity:.35,transmission:0});
+  const G=new THREE.Group(); LEV.add(G); YUM.G=G;
+  for(let k=0;k<22;k++){ const pts=[]; let p=new THREE.Vector3((R()-.5)*.5,(R()-.5)*.28,(R()-.5)*.3); let v=new THREE.Vector3(R()-.5,R()-.5,R()-.5).normalize();
+    for(let i=0;i<14;i++){ pts.push(new THREE.Vector3(cx+p.x,cy+p.y,cz+p.z)); v.add(new THREE.Vector3((R()-.5)*1.4,(R()-.5)*1.4,(R()-.5)*1.4)).normalize();
+      p.addScaledVector(v,.09); const e=new THREE.Vector3(p.x/.36,p.y/.2,p.z/.26); if(e.length()>1){ p.multiplyScalar(.85/e.length()); v.negate(); } }
+    const cur=new THREE.CatmullRomCurve3(pts); const r=.018+R()*.014;
+    const m=new THREE.Mesh(new THREE.TubeGeometry(cur,90,r,10,false),kanM); m.castShadow=false; G.add(m); YUM.tup.push(m); YUM.yol.push(cur); }
+  // besleyen damar (derinden)
+  const bes=new THREE.CatmullRomCurve3([new THREE.Vector3(cx-.5,-1.62,cz-.1),new THREE.Vector3(cx-.55,-1.1,cz),new THREE.Vector3(cx-.2,-.75,cz+.02),new THREE.Vector3(cx-.05,cy-.12,cz)]);
+  const bm=new THREE.Mesh(new THREE.TubeGeometry(bes,80,.045,12,false),kanM); G.add(bm); YUM.bes=bm; YUM.yol.push(bes);
+  // alyuvarlar
+  const rg=new THREE.SphereGeometry(.016,12,8); rg.scale(1,.38,1);
+  YUM.rbc=new THREE.InstancedMesh(rg,new THREE.MeshPhysicalMaterial({color:'#d0182f',roughness:.35,clearcoat:.4,emissive:'#600010',emissiveIntensity:.3}),160); G.add(YUM.rbc);
+  YUM.rb=[...Array(160)].map((_,i)=>({c:i%YUM.yol.length,o:R(),s:.08+R()*.08,q:new THREE.Quaternion().setFromEuler(new THREE.Euler(R()*6,R()*6,R()*6))}));
+}
+const _m4=new THREE.Matrix4(), _v=new THREE.Vector3(), _sc=new THREE.Vector3();
+function yumakGuncelle(p,t){ const n=Math.round(YUM.tup.length*p.yumak); YUM.tup.forEach((m,i)=>{ m.visible=i<Math.max(2,n); m.scale.setScalar(1); });
+  const ac=Math.max(2,n); YUM.rb.forEach((r,i)=>{ const ok=r.c<ac||r.c===YUM.yol.length-1; const u=((t*r.s+r.o)%1+1)%1; YUM.yol[r.c].getPointAt(u,_v);
+    _sc.setScalar(ok?1:0); _m4.compose(_v,r.q,_sc); YUM.rbc.setMatrixAt(i,_m4); }); YUM.rbc.instanceMatrix.needsUpdate=true; }
 // insan gövdesi
-const GOFF=new THREE.Vector3(0,-9,70); const GV=govdeKur(); GV.G.position.copy(GOFF); scene.add(GV.G);
+const GOFF=new THREE.Vector3(0,0,70), EOFF=new THREE.Vector3(0,0,140);
+const BAS=await basKur(); BAS.G.position.copy(GOFF); scene.add(BAS.G);
+const EL=elKur(); EL.G.position.copy(EOFF); scene.add(EL.G);
+{ const N=512, c=document.createElement('canvas'); c.width=c.height=N; const x=c.getContext('2d'); const d=x.createImageData(N,N); const H=new Float32Array(N*N);
+  for(let j=0;j<N;j++) for(let i=0;i<N;i++){ const u=i/N*8, v=j/N*8; const l1=Math.abs(Math.sin((u*1.3+v*.9)*3.1+fbm(u,v,71,2)*3)), l2=Math.abs(Math.sin((u*1.1-v*1.2)*3.3+fbm(u,v,72,2)*3));
+    H[j*N+i]=Math.min(l1,l2)*.5+fbm(u*6,v*6,73,3)*.35; }
+  const T=(i,j)=>H[((j+N)%N)*N+((i+N)%N)];
+  for(let j=0;j<N;j++) for(let i=0;i<N;i++){ const dx=(T(i+1,j)-T(i-1,j))*2, dy=(T(i,j+1)-T(i,j-1))*2, L=Math.hypot(dx,dy,1), o=(j*N+i)*4; d.data[o]=(-dx/L*.5+.5)*255; d.data[o+1]=(dy/L*.5+.5)*255; d.data[o+2]=(1/L*.5+.5)*255; d.data[o+3]=255; }
+  x.putImageData(d,0,0); const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(14,2.5); topMat.normalMap=t; topMat.normalScale=new THREE.Vector2(.6,.6); topMat.roughness=.5; topMat.needsUpdate=true; }
+const MERKEZ={}; for(const [grp,off] of [[BAS,GOFF],[EL,EOFF]]){ const say={}; for(const n of grp.NOK){ const k=n.tip; if(['ben','kirmizi','et'].includes(k)){ if(say[k]>=(k==='ben'?1:k==='et'?2:3)) continue; } MERKEZ[k]=MERKEZ[k]||new THREE.Vector3(); say[k]=(say[k]||0)+1; MERKEZ[k].add(n.p.clone().add(off)); } for(const k in say) MERKEZ[k].divideScalar(say[k]); }
 
 // ---------- kamera rotası (sahne -> hedef)
 // her durak: [x, y, z hedef, uzaklık, yükseklik açısı, yatay açı]
@@ -369,22 +425,25 @@ const D={
   abcde:[REG.ben,.3,ZF-.4,16,40,0]
 };
 // gövde hedefleri: [x,y,z (gövde yerel), uzaklık, yükseklik, yatay açı, etiket, nokta tipi]
-const BT={
-  tam:[0,12.3,0,48,4,-18,'',null], yuz:[0,16.0,.6,10,4,-14,'BURUN','siyah'], burun:[0,15.95,.85,5.2,6,-14,'BURUN','siyah'],
-  alin:[0,16.3,.7,6.5,6,14,'ALIN · ÇENE','beyaz'], goz:[0,16.2,.75,5.2,3,-10,'GÖZ ÇEVRESİ','milia'],
-  kol:[-1.3,12.2,0,13,5,-58,'KOL · OMUZ · SIRT','ben'], boyun:[-.6,14.0,.3,11,4,-34,'BOYUN · KOLTUK ALTI','et'],
-  el:[-2.6,8.6,.4,7,14,-8,'EL ÜSTÜ','leke'], gogus:[0,12.4,.6,11,6,12,'GÖĞÜS · SIRT','kirmizi']
+const BT={ // [hedef (tip ya da nokta), uzaklık, yükseklik, yatay açı, etiket, tip, grup]
+  tam:[[0,-.2,0],27,4,-20,'',null,'bas'], yuz:['siyah',11,3,-16,'BURUN','siyah','bas'], burun:['siyah',4.2,4,-20,'BURUN','siyah','bas'],
+  alin:['beyaz',8,6,16,'ALIN · ÇENE','beyaz','bas'], goz:['milia',4.6,2,-14,'GÖZ ÇEVRESİ','milia','bas'],
+  kol:['ben',5.2,4,-38,'YANAK · OMUZ · SIRT','ben','bas'], boyun:['et',4.6,-4,-38,'BOYUN · KOLTUK ALTI','et','bas'],
+  el:['leke',6.5,10,-8,'EL ÜSTÜ','leke','el'], gogus:[[0,-2.5,1.4],8.5,6,10,'GÖĞÜS · SIRT','kirmizi','bas']
 };
+const hedefOf=v=>{ if(Array.isArray(v[0])) return new THREE.Vector3(...v[0]).add(v[6]==='el'?EOFF:GOFF); return MERKEZ[v[0]].clone(); };
 const BOL=[{k:2,b:'burun'},{k:5,b:'alin'},{k:7,b:'goz'},{k:9,b:'kol'},{k:11,b:'boyun'},{k:14,b:'el'},{k:15,b:'gogus'}];
 const BDUR=2.4;   // bölüm başında gövde çekimi
 const PLAN=[ null,null, 'siyah','siyahYakin','siyahYakin', 'beyaz','beyazYakin', 'milia','miliaYakin', 'ben','benYakin',
   'et','etGenis','etGenis', 'leke', 'kirmizi','kirmiziYakin','kirmiziYakin', 'abcde','abcde', null ];
 let MOD='govde', FADE=0, GH=null, GHK=0;
 const SLABBAS=i=>{ const b=BOL.find(x=>x.k===i); return Z[i]+(b?BDUR:0); };
-function camSet(x,y,z,u,el,az){ const e=el*Math.PI/180, A=az*Math.PI/180;
+const TGT=new THREE.Vector3();
+function camSet(x,y,z,u,el,az){ TGT.set(x,y,z); const e=el*Math.PI/180, A=az*Math.PI/180;
   cam.position.set(x+Math.sin(A)*Math.cos(e)*u, y+Math.sin(e)*u, z+Math.cos(A)*Math.cos(e)*u); cam.lookAt(x,y,z); }
-function govdeCam(ad,uzK,azEk){ const v=BT[ad]; camSet(GOFF.x+v[0],GOFF.y+v[1],GOFF.z+v[2],v[3]*uzK,v[4],v[5]+azEk); }
-function lerpBT(a,b,k,uzK,azEk){ const A=BT[a],B=BT[b]; const v=A.slice(0,6).map((x,j)=>lerp(x,B[j],k)); camSet(GOFF.x+v[0],GOFF.y+v[1],GOFF.z+v[2],v[3]*uzK,v[4],v[5]+azEk); }
+let GRUP='bas';
+function govdeCam(ad,uzK,azEk){ const v=BT[ad]; const p=hedefOf(v); GRUP=v[6]; camSet(p.x,p.y,p.z,v[1]*uzK,v[2],v[3]+azEk); }
+function lerpBT(a,b,k,uzK,azEk){ const A=BT[a],B=BT[b]; const p=hedefOf(A).lerp(hedefOf(B),k); GRUP='bas'; camSet(p.x,p.y,p.z,lerp(A[1],B[1],k)*uzK,lerp(A[2],B[2],k),lerp(A[3],B[3],k)+azEk); }
 function kamera(t){
   let i=0; for(let k=0;k<Z.length;k++) if(t>=Z[k]-0.25) i=k;
   FADE=0; GH=null; GHK=0; const dr=Math.sin(t*.21)*1.2;
@@ -509,13 +568,26 @@ function kapanis(t){ const i=20; if(Z.length<21) return; const k=oc(seg(t,Z[i]+.
   O.font='600 34px Inter'; O.fillStyle='rgba(255,255,255,.75)'; O.fillText('siyah nokta · beyaz nokta · milia · ben · et beni · leke · kırmızı ben',W/2,410);
   O.font='500 28px Inter'; O.fillStyle='rgba(255,255,255,.6)'; O.fillText('Bilgilendirme amaçlıdır. Tanı ve tedavi için dermatoloğa başvurun.',W/2,1780); O.restore(); }
 function govdeIsaret(t){ if(MOD!=='govde'||!GH||GHK<=0) return; const v=BT[GH];
-  O.save(); O.globalAlpha=GHK;
-  for(const n of GV.NOK){ if(v[7] && n.tip!==v[7]) continue; const p=n.p.clone().add(GOFF); const [x,y]=proj(p.x,p.y,p.z); if(x<-50||x>W+50||y<-50||y>H+50) continue;
-    const ph=((t*1.3+n.p.x*3)%1+1)%1; O.strokeStyle=`rgba(255,211,77,${1-ph})`; O.lineWidth=5; O.beginPath(); O.arc(x,y,18+ph*34,0,7); O.stroke();
-    O.strokeStyle='#ffd34d'; O.lineWidth=3; O.beginPath(); O.arc(x,y,14,0,7); O.stroke(); }
-  if(v[6]){ O.font='800 44px Inter'; const w=O.measureText(v[6]).width+60; const x=W/2-w/2, y=1270; yuvarlak(x,y,w,76,38); O.fillStyle='rgba(22,12,18,.85)'; O.fill(); O.strokeStyle='#ffd34d'; O.lineWidth=3; O.stroke();
-    O.fillStyle='#ffd34d'; O.textAlign='center'; O.textBaseline='middle'; O.fillText(v[6],W/2,y+40); }
+  O.save(); O.globalAlpha=GHK; let say=0;
+  const grp=v[6]==='el'?EL:BAS, off=v[6]==='el'?EOFF:GOFF;
+  for(const n of grp.NOK){ if(!v[5] || n.tip!==v[5] || ++say>4) continue; const p=n.p.clone().add(off); const [x,y]=proj(p.x,p.y,p.z); if(x<-50||x>W+50||y<-50||y>H+50) continue;
+    const ph=((t*1.3+n.p.x*3)%1+1)%1; O.strokeStyle=`rgba(255,211,77,${1-ph})`; O.lineWidth=3; O.beginPath(); O.arc(x,y,22+ph*30,0,7); O.stroke(); }
+  if(v[4]){ O.font='800 44px Inter'; const w=O.measureText(v[4]).width+60; const x=W/2-w/2, y=1270; yuvarlak(x,y,w,76,38); O.fillStyle='rgba(22,12,18,.85)'; O.fill(); O.strokeStyle='#ffd34d'; O.lineWidth=3; O.stroke();
+    O.fillStyle='#ffd34d'; O.textAlign='center'; O.textBaseline='middle'; O.fillText(v[4],W/2,y+40); }
   O.restore(); }
+const GREN=(()=>{ const c=document.createElement('canvas'); c.width=540; c.height=960; const x=c.getContext('2d'); const d=x.createImageData(540,960); const R=rng(5);
+  for(let i=0;i<d.data.length;i+=4){ const v=R()*255; d.data[i]=d.data[i+1]=d.data[i+2]=v; d.data[i+3]=255; } x.putImageData(d,0,0); return c; })();
+function sinema(t){ // film greni + vinyet
+  O.save(); O.globalAlpha=.045; O.globalCompositeOperation='overlay'; const k=Math.floor(t*30)%4; O.drawImage(GREN,-(k%2)*270,-(k>>1)*480,W*1.5,H*1.5); O.restore();
+  const g=O.createRadialGradient(W/2,H*.48,H*.28,W/2,H*.48,H*.72); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(8,3,6,.45)'); O.fillStyle=g; O.fillRect(0,0,W,H);
+  if(MOD==='govde' && GRUP==='bas'){ O.save(); O.font='500 22px Inter'; O.fillStyle='rgba(255,255,255,.5)'; O.textAlign='center'; O.fillText('Baş modeli: Lee Perry-Smith (Infinite-Realities) · CC BY 3.0',W/2,H-40); O.restore(); } }
+function olcek(t){ // sol altta ölçek çubuğu (kamera yaklaştıkça değişir)
+  const mmB = MOD==='levha'?1:(GRUP==='el'?20:55); cam.updateMatrixWorld(); const r=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,0);
+  const a=proj(TGT.x,TGT.y,TGT.z), b=proj(TGT.x+r.x,TGT.y+r.y,TGT.z+r.z); const pxMm=Math.hypot(b[0]-a[0],b[1]-a[1])/mmB; if(!isFinite(pxMm)||pxMm<=0) return;
+  let v=null; for(const c of [0.05,0.1,0.2,0.5,1,2,5,10,20,50,100]) if(c*pxMm<=230) v=c; if(!v) return; const L=v*pxMm;
+  const ad=v<1? Math.round(v*1000)+' µm' : (v>=10? (v/10)+' cm' : v+' mm');
+  const x=60, y=H-120; O.save(); O.globalAlpha=.9*(1-FADE); O.fillStyle='#fff'; O.fillRect(x,y,L,6); O.fillRect(x,y-10,4,16); O.fillRect(x+L-4,y-10,4,16);
+  O.font='600 30px "JetBrains Mono", ui-monospace, monospace'; O.textAlign='left'; O.fillText(ad,x,y-20); O.restore(); }
 function bilgi(t){ // kalıcı küçük uyarı
   O.save(); O.font='500 24px Inter'; O.fillStyle='rgba(255,255,255,.45)'; O.textAlign='right'; O.fillText('Kaynak: NCI, AAD, MedlinePlus, Cleveland Clinic, DermNet',W-50,96); O.restore(); }
 
@@ -539,10 +611,11 @@ const ADLAR={siyah:boyaSiyah,beyaz:boyaBeyaz,milia:boyaMilia,ben:boyaBen,et:boya
 window.kare=function(t){
   const i=kamera(t); const P=param(t);
   // yalnız kamerada görünen bölgeleri her kare boya
-  LEV.visible=MOD==='levha'; GV.G.visible=MOD==='govde';
+  LEV.visible=MOD==='levha'; BAS.G.visible=MOD==='govde'&&GRUP==='bas'; EL.G.visible=MOD==='govde'&&GRUP==='el';
   for(const ad in BOLGE){ const B=BOLGE[ad]; if(MOD!=='levha') break; const [sx]=proj(B.cx,0,ZF); if(sx<-1600||sx>W+1600){ continue; }
     B.boya(B,P[ad],t); B.tex.needsUpdate=true; }
   // et beni 3B ölçek
+  yumakGuncelle(P.kirmizi,t);
   etMesh.scale.set(lerp(.2,1,P.et.boy),lerp(.05,1,P.et.boy),lerp(.2,1,P.et.boy));
   R3.render(scene,cam);
   O.clearRect(0,0,W,H);
@@ -550,7 +623,7 @@ window.kare=function(t){
   let g=O.createLinearGradient(0,0,0,600); g.addColorStop(0,'rgba(10,5,8,.55)'); g.addColorStop(1,'rgba(10,5,8,0)'); O.fillStyle=g; O.fillRect(0,0,W,600);
   g=O.createLinearGradient(0,1300,0,H); g.addColorStop(0,'rgba(10,5,8,0)'); g.addColorStop(1,'rgba(10,5,8,.7)'); O.fillStyle=g; O.fillRect(0,1300,W,H-1300);
   if(FADE>0){ O.fillStyle=`rgba(233,181,152,${FADE})`; O.fillRect(0,0,W,H); }
-  govdeIsaret(t);
+  sinema(t); govdeIsaret(t); olcek(t);
   marka(t); bilgi(t); kanca(t); bolumBaslik(i,t);
   const et=ETIKET[i]; const sb=SLABBAS(i); if(et && MOD==='levha' && t<ZS[i]+.4) et.forEach(([tx,p3,dx,dy],j)=>etiket(tx,p3,dx,dy,oc(seg(t,sb+.5+j*.5,sb+1.0+j*.5))));
   abcde(t); kapanis(t); altyazi(t);

@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+import * as THREE from 'three'; import {GLTFLoader} from './lib/GLTFLoader.js'; import {RoomEnvironment} from './RoomEnvironment.js';
+const R=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true}); R.setSize(1080,1920,false); R.outputColorSpace=THREE.SRGBColorSpace; R.toneMapping=THREE.ACESFilmicToneMapping;
+const S=new THREE.Scene(); S.background=new THREE.Color('#2a1a22'); const pm=new THREE.PMREMGenerator(R); S.environment=pm.fromScene(new RoomEnvironment(),.04).texture; S.environmentIntensity=.6;
+const L=new THREE.DirectionalLight('#fff0e0',2.5); L.position.set(-3,4,5); S.add(L); const L2=new THREE.DirectionalLight('#ffd0d0',1); L2.position.set(4,1,-3); S.add(L2);
+const cam=new THREE.PerspectiveCamera(30,1080/1920,.01,100);
+const gl=new GLTFLoader(); const tl=new THREE.TextureLoader();
+const which=new URLSearchParams(location.search).get('m')||'bas';
+if(which==='bas'){ const g=await gl.loadAsync('model/LeePerrySmith.glb'); const mesh=g.scene.children[0];
+  const map=tl.load('model/Map-COL.jpg'); map.colorSpace=THREE.SRGBColorSpace; map.flipY=false; const nm=tl.load('model/Infinite-Level_02_Tangent_SmoothUV.jpg'); nm.flipY=false; const sp=tl.load('model/Map-SPEC.jpg'); sp.flipY=false;
+  mesh.material=new THREE.MeshPhysicalMaterial({map,normalMap:nm,normalScale:new THREE.Vector2(.8,.8),roughness:.55,sheen:.4,sheenColor:new THREE.Color('#ff9a80'),specularIntensity:.5});
+  S.add(mesh); mesh.updateMatrixWorld(true);
+  const rc=new THREE.Raycaster(); let best=null; for(let y=-4;y<=4;y+=.05){ rc.set(new THREE.Vector3(0,y,10),new THREE.Vector3(0,0,-1)); const h=rc.intersectObject(mesh)[0]; if(h&&(!best||h.point.z>best.z)) best=h.point; } console.log('burun',JSON.stringify(best));
+  for(let x=-3;x<=3.01;x+=.5) for(let y=-4;y<=4.01;y+=.5){ rc.set(new THREE.Vector3(x,y,10),new THREE.Vector3(0,0,-1)); const h=rc.intersectObject(mesh)[0]; if(!h) continue; const d=new THREE.Mesh(new THREE.SphereGeometry(.04),new THREE.MeshBasicMaterial({color:(Math.abs(x)<.01||Math.abs(y)<.01)?'#00ff00':'#ffff00'})); d.position.copy(h.point); S.add(d); }
+  const b=new THREE.Box3().setFromObject(mesh); console.log('bas',JSON.stringify(b)); const c=b.getCenter(new THREE.Vector3()); cam.position.set(0,0,22); cam.lookAt(0,0,0);
+} else { const g=await gl.loadAsync('model/Michelle.glb'); S.add(g.scene); g.scene.traverse(o=>{ if(o.isMesh) console.log('mesh',o.name, o.material.name, o.material.map?.image?.width); });
+  const b=new THREE.Box3().setFromObject(g.scene); console.log('govde',JSON.stringify(b)); const c=b.getCenter(new THREE.Vector3()); cam.position.set(c.x,c.y,c.z+5.5); cam.lookAt(c); }
+await new Promise(r=>setTimeout(r,1500)); R.render(S,cam); document.body.dataset.ready='1';
+</script></body></html>

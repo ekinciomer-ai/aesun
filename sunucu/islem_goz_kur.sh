@@ -10,7 +10,9 @@ mkdir -p $D/kod $D/veri $D/ornek /opt/tampon/disari
 chown -R 1600:1600 $D/veri
 
 BOS=$(df --output=avail -BG / | tail -1 | tr -dc 0-9)
-[ "${BOS:-0}" -ge 12 ] || { echo "NOT: HATA diskte yer az (${BOS} GB boş), kurulum yapılmadı"; exit 1; }
+# ilk kurulum ~6 GB ister; güncellemede ağır katmanlar önbellekte olduğu için yalnız kod katmanı eklenir
+GEREK=12; docker images --format '{{.Repository}}' | grep -qx goz-servis && GEREK=4
+[ "${BOS:-0}" -ge $GEREK ] || { echo "NOT: HATA diskte yer az (${BOS} GB boş, gereken $GEREK), kurulum yapılmadı"; exit 1; }
 
 cp "$KAYNAK"/{Dockerfile,indir.py,sozluk.py,motor.py,app.py,arayuz.html,deneme.py} $D/kod/
 SURUM=$(cat $D/kod/* | sha256sum | cut -c1-12)
@@ -56,6 +58,7 @@ if ! echo "$SAGLIK" | grep -q '"tamam":true'; then
 fi
 [ -n "$ESKI" ] && docker rm -f goz-servis-eski >/dev/null 2>&1
 echo "NOT: goz-servis çalışıyor: $SAGLIK"
+for i in $(docker images goz-servis --format '{{.Repository}}:{{.Tag}}'); do [ "$i" = "$IMAJ" ] || docker rmi "$i" >/dev/null 2>&1; done
 
 # 3) Caddy: goz.<ip>.sslip.io -> goz-servis:8300
 AD="goz.$(echo "$IP" | tr . -).sslip.io"

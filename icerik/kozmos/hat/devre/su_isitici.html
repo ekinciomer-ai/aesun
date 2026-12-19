@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Kozmos Lab · Devre Atölyesi · Su ısıtıcısı</title>
+<link rel="stylesheet" href="stil.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head><body>
+<canvas id="c"></canvas><svg id="leaders"></svg><div id="ov"></div>
+<div class="hdr"><div class="logo"><svg width="56" height="56" viewBox="0 0 40 40"><circle cx="20" cy="20" r="7" fill="#e8842a"/><ellipse cx="20" cy="20" rx="17" ry="7" fill="none" stroke="#18213d" stroke-width="3" transform="rotate(-25 20 20)"/></svg></div>
+ <div><h1 id="bas">DEVRE ATÖLYESİ</h1><small id="alt">KUR · DENE · ÖĞREN</small></div></div>
+<div class="prog"><b id="konu">Su ısıtıcısı</b><div class="row"><div class="tr"><i id="pbar"></i></div><span id="pnum">0/4</span></div></div>
+<div class="hook" id="hook"><h2 id="hk"></h2><p id="hp"></p></div>
+<div class="card" id="card"><div class="step" id="step"></div><h3 id="h3"></h3><p id="p"></p><div class="sema" id="sema"></div></div>
+<div class="outro" id="outro"><div class="r" id="o1"></div><div class="r" id="o2"></div><p id="o3"></p><div class="nx" id="o4"></div></div>
+<div class="chips" id="chips"></div>
+<script type="module">
+import {THREE, kur, mat, RENK, E, seg, tahta, yuvarlakKutu, kablo, parilti, integral, etiketKatmani, altyazi} from './motor.js';
+const EN = /_en\.html$/.test(location.pathname), KONU = EN ? 'su_isitici_en' : 'su_isitici';
+const M = EN ? {
+  konu:'Electric kettle', bas:'CIRCUIT WORKSHOP', alt:'BUILD · TEST · LEARN',
+  hk:'How does a kettle<br>know when to <em>stop</em>?', hp:'No computer inside, just one clever disc',
+  beats:[['STEP 1 · POWER','2200 W heater','The element draws about <b>2200 watts</b>. At <b>230 volts</b> that is nearly <b>10 amps</b>.'],
+         ['STEP 2 · STEAM','A thin channel','When the water boils, <b>steam</b> rises and a channel carries it down to the <b>handle base</b>.'],
+         ['STEP 3 · BIMETAL','Two metals, one disc','Two metals bonded together. One <b>expands more</b>, so the hot disc <b>snaps inside out</b>.'],
+         ['STEP 4 · OFF','Contacts open','A pusher forces the <b>contacts apart</b>. Current drops to <b>0 A</b> and the switch pops up.']],
+  chips:['Power','Steam','Bimetal','Off'],
+  o1:'<i>STEAM</i> presses the switch', o2:'<i>DRY?</i> second disc', o3:'Two metals that grow <b>differently</b>: that is the whole trick.', o4:'NEXT › EXTENSION REEL',
+  tg:{priz:'Wall outlet',taban:'Base contact',rez:'Heating element',w:'2200 W',a:'≈ 10 A',kanal:'Steam channel',disk:'Bimetal disc',kontak:'Contacts',dugme:'Switch',sifir:'0 A',kuru:'Dry-boil disc'}
+} : {
+  konu:'Su ısıtıcısı', bas:'DEVRE ATÖLYESİ', alt:'KUR · DENE · ÖĞREN',
+  hk:'Su ısıtıcısı<br>kaynadığını <em>nasıl bilir</em>?', hp:'İçinde bilgisayar yok, akıllı bir disk var',
+  beats:[['ADIM 1 · GÜÇ','2200 W ısıtıcı','Isıtıcı yaklaşık <b>2200 vat</b> çeker. <b>230 voltta</b> bu, aşağı yukarı <b>10 amper</b>.'],
+         ['ADIM 2 · BUHAR','İnce bir kanal','Su kaynayınca <b>buhar</b> yükselir, bir kanal onu <b>sapın dibine</b> taşır.'],
+         ['ADIM 3 · BİMETAL','İki metal, tek disk','Birbirine yapışık iki metal. Biri <b>daha çok uzar</b>, ısınan disk <b>çıt diye ters döner</b>.'],
+         ['ADIM 4 · KAPAN','Kontaklar ayrılır','İtici <b>kontakları ayırır</b>. Akım <b>0 ampere</b> düşer, düğme yerinden fırlar.']],
+  chips:['Güç','Buhar','Bimetal','Kapan'],
+  o1:'<i>BUHAR</i> düğmeye basar', o2:'<i>SUSUZ?</i> ikinci disk', o3:'Farklı uzayan <b>iki metal</b>: bütün sır bu.', o4:'SIRADAKİ › UZATMA MAKARASI',
+  tg:{priz:'Priz',taban:'Taban kontağı',rez:'Isıtıcı rezistans',w:'2200 W',a:'≈ 10 A',kanal:'Buhar kanalı',disk:'Bimetal disk',kontak:'Kontaklar',dugme:'Düğme',sifir:'0 A',kuru:'Kuru çalışma diski'}
+};
+if (EN) document.documentElement.lang='en';
+for (const k of ['konu','bas','alt','hk','hp','o1','o2','o3','o4']) document.getElementById(k).innerHTML=M[k];
+
+await Promise.all(['700 64px SofiaCond','600 20px SofiaCond','400 20px SofiaSans','600 20px SofiaSans','500 20px JBM','700 20px JBM'].map(f=>document.fonts.load(f,'ğüşİıöç')));
+const K = kur({cy:800, zoom:17, az:30, el:28, target:[-2,8,0]});
+const S = K.scene;
+const gol = g=>{ g.traverse(m=>{ if(m.isMesh){ m.castShadow=true; m.receiveShadow=true; }}); return g; };
+const XP=-18, XK=4;
+// tezgâh
+const tz = tahta(48,22,3); tz.position.set(-4,-1.5,0); S.add(tz);
+// priz
+const priz = new THREE.Group(); S.add(priz); priz.position.set(XP,0,-6);
+{ const p=yuvarlakKutu(9,9,2.4,1.4, mat(RENK.ceramic,.45)); p.position.set(0,6,0); priz.add(p);
+  for (const s of [-1.6,1.6]) { const h=new THREE.Mesh(new THREE.CylinderGeometry(.6,.6,.4,16), mat(RENK.navy,.5)); h.rotation.x=Math.PI/2; h.position.set(s,6,1.3); priz.add(h); } }
+// taban (kordonsuz alt parça)
+const taban = new THREE.Group(); S.add(taban); taban.position.set(XK,0,0);
+{ const b=new THREE.Mesh(new THREE.CylinderGeometry(9,9.4,2,48), mat('#2b2f38',.5)); b.position.y=1; taban.add(b);
+  const k=new THREE.Mesh(new THREE.CylinderGeometry(1.4,1.4,.8,24), mat(RENK.metal,.3,.8)); k.position.y=2.3; taban.add(k); }
+// gövde (yarı saydam), su, rezistans
+const govde = new THREE.Group(); S.add(govde); govde.position.set(XK,2.6,0);
+const camM = mat('#dfe9f3',.15,0,{transparent:true,opacity:.28,depthWrite:false});
+{ const g=new THREE.Mesh(new THREE.CylinderGeometry(6.6,7.4,15,48,1,true), camM); g.position.y=7.5; govde.add(g);
+  const alt=new THREE.Mesh(new THREE.CylinderGeometry(7.4,7.4,1,48), mat(RENK.metal,.3,.7)); alt.position.y=.5; govde.add(alt);
+  const kap=new THREE.Mesh(new THREE.CylinderGeometry(6.4,6.6,1.2,48), mat('#2b2f38',.5)); kap.position.y=15.6; govde.add(kap);
+  const ag=yuvarlakKutu(3,2,3,.5, mat('#2b2f38',.5)); ag.position.set(-7.2,13.6,0); ag.rotation.z=.5; govde.add(ag);
+  // sap
+  const sap=yuvarlakKutu(2.6,14,3.2,1, mat('#2b2f38',.5)); sap.position.set(9.6,8.4,0); govde.add(sap);
+  const sapU=yuvarlakKutu(4,2.2,3.2,.8, mat('#2b2f38',.5)); sapU.position.set(8,15,0); govde.add(sapU);
+  const sapA=yuvarlakKutu(5,3,4,.8, mat('#353a45',.5)); sapA.position.set(8.4,1.8,0); govde.add(sapA); }
+const su = new THREE.Mesh(new THREE.CylinderGeometry(6.3,7.1,10,48), mat('#4aa3e0',.1,0,{transparent:true,opacity:.35,depthWrite:false})); su.position.y=6.2; govde.add(su);
+const rezM = mat('#c27a3a',.35,.6);
+const rez = new THREE.Mesh(new THREE.TorusGeometry(4.2,.55,14,64), rezM); rez.rotation.x=Math.PI/2; rez.position.y=1.6; govde.add(rez);
+// buhar kanalı (kapaktan sap dibine)
+const kanalM = mat('#9fb3c8',.3,.2,{transparent:true,opacity:.55});
+const kanal = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[5.6,14.6,0],[7.4,13.6,0],[7.6,8,0],[7.6,3.6,0]].map(p=>new THREE.Vector3(...p))),40,.45,10), kanalM); govde.add(kanal);
+// bimetal disk (kubbe) + kontaklar + düğme
+const disk = new THREE.Mesh(new THREE.SphereGeometry(1.5,32,12,0,Math.PI*2,0,.7), mat('#b8bcc4',.25,.8,{side:THREE.DoubleSide})); disk.position.set(8.4,3.4,0); govde.add(disk);
+const kontakA = yuvarlakKutu(1.2,.6,1.2,.15, mat(RENK.metal,.25,.8)); kontakA.position.set(9.6,2.3,1.4); govde.add(kontakA);
+const kontakB = yuvarlakKutu(1.2,.6,1.2,.15, mat(RENK.metal,.25,.8)); govde.add(kontakB);
+const dugme = yuvarlakKutu(1.6,1,2.2,.3, mat(RENK.red,.45)); govde.add(dugme);
+const kuru = new THREE.Mesh(new THREE.CylinderGeometry(1,1,.3,24), mat('#b8bcc4',.25,.8)); kuru.position.set(XK-3,2.2,0); S.add(kuru);
+// buhar kabarcıkları
+const buhar=[]; for (let i=0;i<26;i++){ const b=new THREE.Mesh(new THREE.SphereGeometry(.35+.2*((i*7)%3)/3,10,8), mat('#bfe0ff',.2,0,{transparent:true,opacity:.9,emissive:'#9fd3ff',emissiveIntensity:.4})); govde.add(b); buhar.push(b); }
+const rezGlow = parilti(S,'#ff7a1a',22);
+gol(priz); gol(taban); gol(govde);
+// kablolar
+const Y=.4;
+const W1=[kablo(S,[[XP+3,Y,-6],[XK-9,Y,-6],[XK-9,Y,-2]],RENK.live), kablo(S,[[XP-3,Y,-6],[XP-3,Y,6],[XK-9,Y,6],[XK-9,Y,2]],RENK.neutral)];
+const T=etiketKatmani();
+for (const k of Object.keys(M.tg)) T.tag(k, M.tg[k], ['w','a','sifir'].includes(k)?'val':'');
+
+const OLD=[0,4.5,13,21,31,40], END=44;
+const Z = await fetch(`zaman_${KONU}.json`).then(r=>r.ok?r.json():null).catch(()=>null);
+const ENDR = Z? Z.end : END;
+function warp(tr){
+  if(!Z) return tr;
+  const a=[...Z.seg, Z.end], o=[...OLD, END];
+  for (let k=0;k<a.length-1;k++) if (tr<a[k+1] || k===a.length-2) return o[k]+(Math.min(tr,a[k+1])-a[k])*(o[k+1]-o[k])/(a[k+1]-a[k]);
+}
+document.getElementById('chips').innerHTML=M.chips.map((c,i)=>`<div class="chip" id="ch${i}"><i>${i+1}</i>${c}</div>`).join('');
+// şema: su sıcaklığı (°C) ve akım çizgisi
+function sema(k, t){
+  const P=[], Q=[]; const kes=31; for (let i=0;i<=120;i++){ const x=i/120, tt=x*40;
+    const T=Math.min(100, 20+80*Math.min(1,tt/22)); P.push(`${40+x*700},${120-T*1}`);
+    const A = tt<kes? 1:0; Q.push(`${40+x*700},${126-A*40}`); }
+  const xn = 40+Math.min(1,t/40)*700;
+  return `<svg width="800" height="140" viewBox="0 0 800 140"><polyline points="${P.join(' ')}" fill="none" stroke="#e8842a" stroke-width="6"/><polyline points="${Q.join(' ')}" fill="none" stroke="#1aa3a1" stroke-width="4" stroke-dasharray="10 6"/><line x1="${xn}" y1="10" x2="${xn}" y2="134" stroke="#18213d" stroke-width="3"/><text x="745" y="24" font-family="JBM" font-size="22" fill="#18213d">°C</text></svg>`;
+}
+const pop=(t,a,b)=>{ const x=seg(t,a,b); return x<=0?0:E.outBack(x); };
+let lastBeat=-2;
+const ALT = await altyazi(KONU);
+window.kare = async (tr)=>{
+  ALT(tr);
+  const t = warp(tr);
+  K.view.az=(26+10*tr/ENDR)*Math.PI/180;
+  // yakınlaşma: adım 3-4'te sap dibine
+  const yak = E.inOutCubic(seg(t,21,23))*(1-E.inOutCubic(seg(t,38.5,40.5)));
+  K.view.zoom=17*(t<4.5? .9+.1*E.inOutCubic(seg(t,0,4.5)) : 1)*(1+.7*yak);
+  K.view.target.set(-2*(1-yak)+(XK+8.6)*yak, 8*(1-yak)+1.5*yak, 0);
+  const sc=(g,a,b)=>{ const s=Math.max(.001,pop(t,a,b)); g.scale.setScalar(s); g.visible=s>.01; };
+  sc(priz,.3,1.1); sc(taban,.6,1.4); sc(govde,.9,1.8);
+  const kesik = t>=33;          // kontak açıldı
+  const isil = Math.min(1, Math.max(0,(t-5)/14));
+  W1.forEach(w=>w.ciz(seg(t,5,6.5)));
+  const off=integral(x=>{ const q=warp(x); return q>6 && q<33?40:0; }, tr, 1/30);
+  W1.forEach(w=>w.akis(off, t>6.5 && !kesik?1:0));
+  rezM.emissive=new THREE.Color('#ff5a1a'); rezM.emissiveIntensity = kesik? Math.max(0,.6-(t-33)*.3) : (t>6.5? .6:0);
+  const rp = new THREE.Vector3(XK,4.2,0); rezGlow.position.copy(rp); rezGlow.material.opacity = rezM.emissiveIntensity*.8; rezGlow.scale.setScalar(16);
+  // buhar: 13'ten sonra yükselir, kanaldan iner
+  buhar.forEach((b,i)=>{ const ph=((t*.35+i/26)%1);
+    const on = t>13 && t<36.5; b.visible=on;
+    if (ph<.45){ const u=ph/.45; b.position.set(-3+((i*37)%60)/10, 11+u*4, ((i*13)%20)/5-2); }
+    else if (ph<.6){ const u=(ph-.45)/.15; b.position.set(5.6+1.8*u, 14.6-u, 0); }
+    else { const u=(ph-.6)/.4; b.position.set(7.6, 13.6-u*10, 0); }
+    b.scale.setScalar(on? (ph<.45?.6+ph:.5):.01); });
+  kanalM.emissive=new THREE.Color('#9fd3ff'); kanalM.emissiveIntensity = t>13.5 && t<36? .3:0;
+  // bimetal: 26'da ters döner
+  const fl = E.outBack(seg(t,26,26.4));
+  disk.rotation.z = Math.PI*fl; disk.position.y = 3.4 + .4*fl;
+  const dmat = disk.material; dmat.emissive=new THREE.Color('#ff7a1a'); dmat.emissiveIntensity = .5*seg(t,22,26)*(1-seg(t,34,37));
+  // kontaklar: 32-33'te ayrılır, düğme fırlar
+  const ac = E.outCubic(seg(t,32,33));
+  kontakB.position.set(9.6, 3.1 + 1.4*ac, 1.4);
+  dugme.position.set(10.6, 1.4 + 1.6*E.outBack(seg(t,33,33.6)), 0);
+  kuru.visible = t>40; kuru.material.emissive=new THREE.Color('#ff7a1a'); kuru.material.emissiveIntensity = t>40? .4+.3*Math.sin(t*6):0;
+  K.render();
+  const G=(x,y,z)=>K.ekran(new THREE.Vector3(XK+x,2.6+y,z)), P=(x,y,z)=>K.ekran(new THREE.Vector3(x,y,z));
+  const end = t>39.5? 1-seg(t,39.5,40): 1;
+  const az = 1-yak;
+  T.yer('priz', P(XP,10,-6), [-30,-160], pop(t,1.2,1.8)*end*az);
+  T.yer('taban', P(XK,2.4,9), [-120,150], pop(t,1.8,2.4)*end*az);
+  T.yer('rez', G(-4,1.6,0), [-170,120], pop(t,5.5,6)*end*az);
+  T.yer('w', G(-6,6,0), [-190,-60], pop(t,7,7.5)*end*az);
+  T.yer('a', P(XP+10,1,-6), [-40,140], pop(t,9,9.5)*end*az);
+  T.yer('kanal', G(7.6,11,0), [150,-140], pop(t,14,14.6)*end);
+  T.yer('disk', G(8.4,3.6,0), [-220,-120], pop(t,22.5,23)*end);
+  T.yer('kontak', G(9.6,2.6,1.4), [180,60], pop(t,31,31.5)*end);
+  T.yer('dugme', G(10.6,2.4,0), [180,-120], pop(t,33.2,33.8)*end);
+  T.yer('sifir', G(9.6,4,1.4), [200,160], pop(t,34,34.5)*end);
+  T.yer('kuru', P(XK-3,2.4,0), [-120,200], pop(t,40.2,40.8)*(1-seg(t,43,44)));
+  let bi=-1; for (let i=0;i<4;i++) if (t>=OLD[i+1]) bi=i; if (t>=OLD[5]) bi=-1;
+  if (bi!==lastBeat){ lastBeat=bi; if(bi>=0){ const b=M.beats[bi]; step.textContent=b[0]; h3.textContent=b[1]; p.innerHTML=b[2]; } }
+  if (bi>=0) document.getElementById('sema').innerHTML=sema(bi,t);
+  const bt = bi>=0? OLD[bi+1]:0, nx = bi>=0? OLD[bi+2]:0;
+  const ca = bi<0?0: Math.min(seg(t,bt,bt+.45), 1-seg(t,nx-.35,nx));
+  card.style.opacity=ca; card.style.transform=`translateY(${(1-E.outCubic(Math.min(1,seg(t,bt,bt+.5))))*40}px)`;
+  hook.style.opacity=seg(t,0,.35)*(1-seg(t,4,4.5)); hook.style.transform=`translateY(${(1-E.outCubic(seg(t,0,.6)))*30}px)`;
+  for (let i=0;i<4;i++) document.getElementById('ch'+i).className='chip'+(i===bi?' on':(i<bi||t>=OLD[5]?' ok':''));
+  const n = t>=OLD[5]?4:Math.max(0,bi+1);
+  pnum.textContent=`${n}/4`; pbar.style.transform=`scaleX(${n/4})`;
+  const oa=seg(t,40.2,40.8); outro.style.opacity=oa; outro.style.transform=`translateY(${(1-E.outCubic(oa))*40}px)`;
+  return true;
+};
+await document.fonts.ready;
+const q=new URLSearchParams(location.search);
+await window.kare(parseFloat(q.get('t')||'25'));
+document.body.dataset.ready='1';
+</script>
+</body></html>

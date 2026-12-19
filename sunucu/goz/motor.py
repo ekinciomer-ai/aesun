@@ -208,24 +208,22 @@ def ayikla(d, hassasiyet, oranli=True):
     d = d[keep]
     if len(d) < 2:
         return d
-    alan = (d.xyxy[:, 2] - d.xyxy[:, 0]) * (d.xyxy[:, 3] - d.xyxy[:, 1])
-    ort = np.median(alan)
-    sira = np.argsort(-alan)
-    tut = np.ones(len(d), bool)
-    for ii, i in enumerate(sira):
-        if not tut[i]:
-            continue
-        if alan[i] < 0.08 * ort:      # kesilmiş küçük parça
-            tut[i] = False
-            continue
-        for j in sira[ii + 1:]:       # i'nin içinde kalan aynı türden küçük kutu = tekrar
-            if not tut[j] or d.class_id[j] != d.class_id[i]:
-                continue
-            ix = max(0, min(d.xyxy[i, 2], d.xyxy[j, 2]) - max(d.xyxy[i, 0], d.xyxy[j, 0]))
-            iy = max(0, min(d.xyxy[i, 3], d.xyxy[j, 3]) - max(d.xyxy[i, 1], d.xyxy[j, 1]))
-            if ix * iy > 0.6 * alan[j] and alan[j] < 0.5 * alan[i]:
-                tut[j] = False
-    return d[tut]
+    xy = d.xyxy
+    alan = (xy[:, 2] - xy[:, 0]) * (xy[:, 3] - xy[:, 1])
+    n = len(d)
+    # icinde[i, j]: j kutusu i'nin içinde ve ondan belirgin küçük (aynı tür)
+    ix = np.clip(np.minimum(xy[:, None, 2], xy[None, :, 2]) - np.maximum(xy[:, None, 0], xy[None, :, 0]), 0, None)
+    iy = np.clip(np.minimum(xy[:, None, 3], xy[None, :, 3]) - np.maximum(xy[:, None, 1], xy[None, :, 1]), 0, None)
+    icinde = (ix * iy > 0.6 * alan[None, :]) & (alan[None, :] < 0.5 * alan[:, None]) & (d.class_id[:, None] == d.class_id[None, :])
+    np.fill_diagonal(icinde, False)
+    sayi = icinde.sum(1)
+    tut = sayi < 3                      # içinde 3+ nesne olan kutu = küme/bitki/ağaç kutusu -> at
+    for i in np.where(tut & (sayi > 0))[0]:
+        tut &= ~icinde[i]               # içinde 1-2 küçük kutu varsa onlar aynı nesnenin parçasıdır -> at
+    d, alan = d[tut], alan[tut]
+    if len(d) >= 4:
+        d = d[alan >= 0.08 * np.median(alan)]   # kesilmiş küçük parçalar
+    return d
 
 
 def _parcalar(h, w, detayli):

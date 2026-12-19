@@ -1,0 +1,195 @@
+[
+ {
+  "N": 86,
+  "kod": "KK_MIT_85",
+  "havuz": "KK_MIT_85_OKUL_ONU",
+  "hookNo": "MİT #85",
+  "src": "Yargıtay",
+  "sahne": "S[25].upd3 (19.12 yeni: gündüz yerleşim yeri iki yönlü cadde, İLKOKUL binası + OKUL uyarı levhası; sağda park halindeki aracın önünden 9 yaşındaki çocuk aniden yola girer; siyah ekran; TEMSİLİ)",
+  "pollQ": "SÜRÜCÜ CEZA ALDI MI?",
+  "opts": [
+   [
+    "A",
+    "Kusurlu, ceza aldı"
+   ],
+   [
+    "B",
+    "Kusursuz, beraat etti"
+   ],
+   [
+    "C",
+    "Kusur yarı yarıya"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: SÜRÜCÜ BERAAT ETTİ",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Park aracın önünden çıktı"
+   ],
+   [
+    "İkinci ipucu",
+    "Yola aniden girdi"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Sürücüye kusur yüklenemedi"
+   ]
+  ],
+  "reasons": [
+   [
+    "Mahkemeye göre",
+    "Çocuk aniden yola girdi"
+   ],
+   [
+    "kusuru bulunmuyordu",
+    "Sürücünün kusuru yok"
+   ]
+  ],
+  "hukumKey": "beraat etti",
+  "ders1": "Okul önündeki kaza sürücüyü <b style=\"color:#ffb15c\">kendiliğinden suçlu yapmaz.</b>",
+  "ders2": "⚠️ Okul önünde yavaşla,<br><b style=\"color:#34c759\">park araç arasından çıkma.</b>",
+  "black": "ÇOCUK<br><span style=\"color:#ff453a\">AĞIR YARALANDI</span>",
+  "sc": 25,
+  "upd": "upd3",
+  "tiL": 6.0,
+  "impKey": "çocuğa çarpıyor",
+  "camKaza": "{const cz=Math.max(st.car.position.z,-4);P=new THREE.Vector3(-4.5,8.5,cz+13);L=new THREE.Vector3(2.6,0,cz-7);f=46;}",
+  "camRest": "{const cz=Math.max(st.car.position.z,-4);P=new THREE.Vector3(-4.5,8.5,cz+13);L=new THREE.Vector3(2.6,0,cz-7);f=46;}",
+  "camKarar": "P=new THREE.Vector3(-5,9,10);L=new THREE.Vector3(3,0,-8);f=46;",
+  "chips": "",
+  "tagsK": "tg+=tag3(st.car,1.9,'SÜRÜCÜ','#ffd60a','#111');if(st.dt<-.1&&st.kid.visible)tg+=tag3(st.kid,1.4,'9 YAŞINDA ÇOCUK','#ff7a00','#111')",
+  "tagsS": "tg+=tag3(st.car,1.9,'KUSUR?','#ff453a')",
+  "hookMain": "“OKUL ÖNÜNDE<br>ÇOCUĞA ÇARPAN<br><span style=\"color:#ffb15c;font-size:1.25em\">HER ZAMAN</span><br>SUÇLUDUR”"
+ },
+ {
+  "N": 87,
+  "kod": "KK_MIT_86",
+  "havuz": "KK_MIT_86_TOPRAK_YOL_SIGORTA",
+  "hookNo": "MİT #86",
+  "src": "Yargıtay",
+  "sahne": "S[37].upd (19.12 yeni buildS38: gündüz asfaltsız stabilize yol, uzakta karayolu bağlantısı; çekici + römork (makeTruck) yol kenarında araç dışında çalışan turuncu yelekli adama çarpar; siyah ekran; TEMSİLİ)",
+  "pollQ": "SİGORTA ÖDEDİ Mİ?",
+  "opts": [
+   [
+    "A",
+    "Karayolu değil, sigorta ödemez"
+   ],
+   [
+    "B",
+    "Kapsamda, sigorta da öder"
+   ],
+   [
+    "C",
+    "Kusur adamda, dava ret"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: 50.603 TL + 7.500 TL MANEVİ",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Stabilize yol karayoluna bağlı"
+   ],
+   [
+    "İkinci ipucu",
+    "Kusur yarı yarıya"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Çekicinin trafik sigortası var"
+   ]
+  ],
+  "reasons": [
+   [
+    "karayoluyla bağlantılı",
+    "Stabilize yol = karayolu"
+   ],
+   [
+    "Yarı yarıya",
+    "Kusur: %50 – %50"
+   ]
+  ],
+  "hukumKey": "maddi tazminatı",
+  "ders1": "Asfalt olmaması <b style=\"color:#ffb15c\">sigortayı devre dışı bırakmaz.</b>",
+  "ders2": "⚠️ Kazayı tutanağa geçir,<br><b style=\"color:#34c759\">raporlarını sakla.</b>",
+  "black": "ÇALIŞAN ADAM<br><span style=\"color:#ff453a\">YARALANDI</span>",
+  "sc": 37,
+  "upd": "upd",
+  "tiL": 6.0,
+  "impKey": "adama çarpıyor",
+  "camKaza": "{const tz=Math.min(st.T.position.z,-6.6);P=new THREE.Vector3(-15,11,tz-11);L=new THREE.Vector3(-2.5,0,tz+2);f=48;}",
+  "camRest": "{const tz=Math.min(st.T.position.z,-6.6);P=new THREE.Vector3(-15,11,tz-11);L=new THREE.Vector3(-2.5,0,tz+2);f=48;}",
+  "camKarar": "P=new THREE.Vector3(-14,11,-15);L=new THREE.Vector3(-2.5,0,0);f=48;",
+  "chips": "",
+  "tagsK": "tg+=tag3(st.T,4.4,'ÇEKİCİ + RÖMORK','#ff7a00','#111');if(st.dt<0)tg+=tag3(st.W,2.1,'ARAÇ DIŞINDA ÇALIŞIYOR','#ffd60a','#111')",
+  "tagsS": "tg+=tag3(st.T,4.4,'SİGORTA ÖDER Mİ?','#ff453a')",
+  "hookMain": "“TOPRAK YOLDA<br>KAZA OLURSA<br><span style=\"color:#ffb15c;font-size:1.25em\">SİGORTA</span><br>ÖDEMEZ”"
+ },
+ {
+  "N": 88,
+  "kod": "KK_MIT_87",
+  "havuz": "KK_MIT_87_ARIZALI_SINYAL",
+  "hookNo": "MİT #87",
+  "src": "Danıştay",
+  "stamp": "'DANIŞTAY<br>ONADI'",
+  "sahne": "S[38].upd (19.12 yeni buildS39: gündüz karayolu üzerinde ışıklı dört yol kavşağı; mavi otomobile yeşil yanar, diğer yöndeki sinyal lambaları sönük/arızalı; diğer yoldan gelen beyaz otomobille çarpışır; siyah ekran; TEMSİLİ)",
+  "pollQ": "İDARE TAZMİNAT ÖDEDİ Mİ?",
+  "opts": [
+   [
+    "A",
+    "Sürücüler kusurlu, ret"
+   ],
+   [
+    "B",
+    "İdare %100 kusurlu, öder"
+   ],
+   [
+    "C",
+    "Kusur yarı yarıya"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: İDARE %100 · 15.380 TL",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Sürücüye yeşil yanıyordu"
+   ],
+   [
+    "İkinci ipucu",
+    "Sinyalizasyon arızalıydı"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Adli Tıp: kusur idarede"
+   ]
+  ],
+  "reasons": [
+   [
+    "Adli Tıp raporuna",
+    "Adli Tıp raporu esas alındı"
+   ],
+   [
+    "hizmet kusurluydu",
+    "İdare: %100 hizmet kusuru"
+   ]
+  ],
+  "hukumKey": "Sürücüye",
+  "ders1": "Arızalı ışık yüzünden zarar gördüysen <b style=\"color:#ffb15c\">idareden isteyebilirsin.</b>",
+  "ders2": "⚠️ Işıkların durumunu tutanağa yazdır,<br><b style=\"color:#34c759\">fotoğraf ya da video çek.</b>",
+  "black": "ARAÇLAR<br><span style=\"color:#ff453a\">ÇARPIŞTI</span>",
+  "sc": 38,
+  "upd": "upd",
+  "tiL": 6.0,
+  "impKey": "çarpışıyor",
+  "camKaza": "{P=new THREE.Vector3(-18,12,-9);L=new THREE.Vector3(3,0,-3);f=48;}",
+  "camRest": "{P=new THREE.Vector3(-18,12,-9);L=new THREE.Vector3(3,0,-3);f=48;}",
+  "camKarar": "P=new THREE.Vector3(-15,11,-8);L=new THREE.Vector3(2,0,-2);f=48;",
+  "chips": "",
+  "tagsK": "tg+=tag3(st.A,1.9,'YEŞİL YANIYORDU','#34c759','#111');tg+=tag3(st.TB,.6,'ARIZALI SİNYAL','#ff7a00','#111')",
+  "tagsS": "tg+=tag3(st.TB,.6,'KİMİN KUSURU?','#ff453a')",
+  "hookMain": "“IŞIK ARIZALIYSA<br>SUÇ SÜRÜCÜNÜN,<br><span style=\"color:#ffb15c;font-size:1.25em\">İDARE</span><br>ÖDEMEZ”"
+ }
+]

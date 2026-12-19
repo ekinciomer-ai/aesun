@@ -113,18 +113,22 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 88. Lastik patladıysa kaza mücbir sebeptir, kimse ödemez — KK_MIT_83 · teslim 18.12 (Yargıtay 11. HD E.2020/2329 K.2021/3973, onama: mücbir sebep değil, işleten kusursuz sorumlu; 4.925 TL + 6.000 TL manevi) https://lexara.com.tr/karar/1468237
 89. Yola devrilen trafik levhası aracına çarparsa kimse ödemez — KK_MIT_84 · teslim 18.12 (Danıştay 15. D E.2014/3663 K.2017/1375, onama: idare %100, 1.895 TL maddi + 5.000 TL manevi) https://lexara.com.tr/karar/18748337
 
+90. Okul önünde çocuğa çarpan sürücü her zaman suçludur — KK_MIT_85 · teslim 19.12 (Yargıtay 12. CD E.2019/7241 K.2020/4672, düzelterek onama: park halindeki aracın önünden aniden yola giren 9 yaşındaki çocuk, sürücünün kusuru yok, beraat; bekleyen #53 bu açıyla yapıldı) https://lexara.com.tr/karar/1477410
+91. Toprak yolda olan kazaya trafik sigortası ödemez — KK_MIT_86 · teslim 19.12 (Yargıtay 17. HD E.2015/4935 K.2015/7731, onama: stabilize yol karayolu eklentisi, kusur 4/8–4/8, 50.603 TL maddi sigorta dahil + 7.500 TL manevi) https://lexara.com.tr/karar/3833678
+92. Trafik ışıkları arızalıysa kaza sürücülerin suçudur, idare ödemez — KK_MIT_87 · teslim 19.12 (Danıştay 15. D E.2014/626 K.2017/796, onama: Adli Tıp sinyalizasyon arızası, idare %100, 15.380 TL) https://lexara.com.tr/karar/18748162
+
 ## Bekleyen (öncelik sırası)
 6. Park halindeki araca çarpıp gitmek önemsizdir — park halindeki araca çarpıp kaçma, tazminat/ceza (not 15.12: #79 KK_MIT_74 rücu açısını yaptı; bu konu yalnız ceza/KTK 81-e not bırakma açısıyla yapılmalı)
 7. Ambulansa yol verirken kırmızıda geçen cezalandırılır — geçiş üstünlüğü olan araç, kusur
 8. Kış lastiği yoksa sadece para cezası yersin — yazlık lastikle karlı yolda kaza, kusur (not 07.12: Yargıtay 12. CD E.2015/152 K.2015/5275 bilinçli taksir onaması uygun ama ceza miktarı metinde yok; miktarı net başka dava ara)
 14. Aracı kazadan sonra kenara çekersen haksız duruma düşersin — maddi hasarlı kaza, aracı kaldırma yükümlülüğü
 15. Sollama yaparken hız sınırını aşmak serbesttir — sollama, hız, kusur
-31. Yolda çalışan işçiye çarpan sürücü tek başına kusurludur — yol çalışması, işaretleme, kusur paylaşımı (01.12 eklendi)
+31. Yolda çalışan işçiye çarpan sürücü tek başına kusurludur — yol çalışması, işaretleme, kusur paylaşımı (01.12 eklendi; not 19.12: 17. HD'de kusur oranı net, işçi + yol çalışması kararı bulunamadı; 17. HD E.2015/4935 stabilize yol/sigorta açısıyla #86'da kullanıldı)
 35. Kasko ödediyse karşı taraftan başka hiçbir şey istenemez — kasko rücu, değer kaybı, tazminat (03.12 eklendi; not 14.12: değer kaybı kararları #32 KK_MIT_27 ile aynı sonucu veriyor, farklı açı (ör. kasko muafiyeti/ikame) bul)
 38. Kırmızı ışıkta sağa dönmek serbesttir — kırmızıda sağa dönüş, kavşak, kusur (06.12 eklendi; not 11.12: Yargıtay 12. CD E.2013/9772 K.2014/2367 onama uygun ama ceza miktarı metinde yok, miktarı net başka dava ara)
 43. İşaretsiz hız kesiciye (kasis) hızlı giren tek suçludur — kasis, işaretleme, idare kusuru (07.12 eklendi; not 11.12: Lexara Danıştay'da 'kasis' araması sonuç vermedi)
 46. Kaza yerinde üçgen reflektör koymamak önemsizdir — reflektör, ikinci kaza, kusur (08.12 eklendi; not 16.12: #82 KK_MIT_77 'reflektörsüz = otomatik suçlu' tersini yaptı; bu konu reflektör koymayanın kusurlu bulunduğu bir davayla yapılmalı)
 47. Kırmızıda yaya geçidinde bekleyen araca arkadan çarpan tek suçludur — yaya geçidi, duran araç, zincirleme kaza (09.12 eklendi; not 14.12: Yargıtay 17. HD E.2016/3728 K.2016/6514 uygun ama #39 KK_MIT_34'e çok benziyor)
-53. Okul önünde hız sınırına uyduysan çocuğa çarpınca kusurlu olmazsın — okul geçidi, çocuk yaya, kusur (17.12 eklendi)
 54. Rüzgârla yola devrilen ağaca çarptıysan kimse ödemez — devrilen ağaç, idare, yolun açık tutulması (18.12 eklendi; not: Danıştay 15. D E.2014/440 K.2017/76 bozma, kesin sonuç yok; onama kararı ara)
-55. Trafik ışıkları yanmıyorsa kaza tamamen sürücülerin suçudur — sinyalizasyon arızası, idare kusuru (18.12 eklendi; aday: Danıştay 15. D E.2017/1342 K.2017/5062, idare 6/8; #12 ile farkı: idare tazminatı)
+56. Dönerken sinyal vermemek sadece trafik cezasıdır — sinyal vermeden dönüş/şerit değiştirme, kusur, ceza (19.12 eklendi)
+57. Kazada ölen yolcunun ailesi, sürücü akrabaysa tazminat alamaz — destekten yoksun kalma, akraba sürücü, trafik sigortası (19.12 eklendi)

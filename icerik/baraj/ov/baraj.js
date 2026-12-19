@@ -359,8 +359,8 @@ function setText(st, t) {
   const k = Math.floor(p * n);
   const lo = Math.floor(k / 7) * 7, chunk = words.slice(lo, lo + 7);
   $('cap').firstChild.innerHTML = chunk.map((w, j) => (lo + j === Math.min(k, n - 1)) ? `<b>${w}</b>` : w).join(' ');
-  $('title').innerHTML = i === 0 ? (CFG.ad || 'ATATÜRK BARAJI') : '';
-  $('title').style.opacity = i === 0 ? sm(0, .4, t) : 0;
+  $('title').innerHTML = i === 0 ? (CFG.ad || 'ATATÜRK BARAJI') + (CFG.yer ? `<div style="font-size:38px;font-weight:800;margin-top:8px">📍 ${CFG.yer}</div>` : '') : (i === 1 && CFG.yer ? `<div style="font-size:38px;font-weight:800">📍 ${CFG.yer}</div>` : '');
+  $('title').style.opacity = i === 0 ? 1 : (i === 1 ? sm(SEG[1][0], SEG[1][0] + .4, t) : 0);
   const showYear = i >= 1 && i <= 8;
   if (CFG.yil && CFG.yil[i]) { const y = CFG.yil[i]; st.year = Math.round(lerp(y[0], y[1], st.u)); }
   $('year').textContent = showYear ? st.year : '';

@@ -1,4 +1,5 @@
 window.CFG = {
+  yer: 'Mardin – Şırnak · Dicle Nehri',
   ad: 'ILISU BARAJI', yukseklik: 135,
   cap: [
     "Dicle'yi durduran dev. Önü beton, içi kaya. Ilısu Barajı nasıl yapıldı?",

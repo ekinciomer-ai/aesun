@@ -1,4 +1,5 @@
 window.CFG = {
+  yer: 'Elazığ · Fırat Nehri',
   ad: 'KEBAN BARAJI', yukseklik: 207,
   cap: [
     "Türkiye'nin ilk dev barajı. Yarısı kaya, yarısı beton. Keban Barajı nasıl yapıldı?",

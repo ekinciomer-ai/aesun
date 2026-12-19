@@ -49,7 +49,19 @@ def height(x, z):
     near = np.abs(z) < 60
     tgt = y + ((27 + 6 * fbm(x * .05, z * .05, 2)) - y) * smv(44, 60, d) * smv(60, 30, np.abs(z))
     return np.where(near, np.maximum(y, tgt), y)
-def h1(x, z): return float(height(np.array([x], float), np.array([z], float))[0])
+DEMK = os.environ.get('BARAJ_DEM')
+LEN = float(os.environ.get('BARAJ_LEN', '150')); SCL = LEN / 150.
+if DEMK:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from dem_sahne import DEM
+    _k = [float(v) for v in os.environ.get('BARAJ_KAYMA', '0,0').split(',')]
+    DEMO = DEM(DEMK, float(os.environ.get('BARAJ_KRET', '1800')), float(os.environ.get('BARAJ_GOVDE', '169')), tuple(_k))
+    height = lambda x, z: DEMO.height(x, z)
+    LTOP = DEMO.lake_level(float(os.environ.get('BARAJ_GOL', '0')) or DEMO.B0 + 160)
+    print('NOT: DEM B0', DEMO.B0, 'göl', DEMO.lakeL, 'LTOP', LTOP, flush=True)
+else:
+    LTOP = 15.6
+def h1(x, z): return float(np.asarray(height(np.array([x], float), np.array([z], float))).ravel()[0])
 
 # ---------------- durum ----------------
 HD = 17.; CW, SU, SD = 1.6, 2.2, 1.9
@@ -145,7 +157,10 @@ sunO.rotation_euler = (math.radians(50), 0, math.radians(35))
 # ---- arazi ----
 TX, TZ, NX, NZ = 700., 1150., 420, 690
 xs = np.linspace(-TX / 2, TX / 2, NX + 1); zs = np.linspace(-830, 320, NZ + 1)
-XX, ZZ = np.meshgrid(xs, zs); YY = height(XX, ZZ)
+if DEMK:
+    TX = TZ = 2700.; NX = NZ = 540
+    xs = np.linspace(-1350, 1350, NX + 1); zs = np.linspace(-1350, 1350, NZ + 1)
+XX, ZZ = np.meshgrid(xs, zs); YY = np.asarray(height(XX, ZZ)).reshape(XX.shape)
 verts = np.stack([XX.ravel(), -ZZ.ravel(), YY.ravel()], 1).astype(np.float32)
 ii = np.arange((NZ + 1) * (NX + 1)).reshape(NZ + 1, NX + 1)
 q = np.stack([ii[:-1, :-1], ii[:-1, 1:], ii[1:, 1:], ii[1:, :-1]], -1).reshape(-1, 4)
@@ -163,7 +178,13 @@ terrain = mesh_from('Arazi', verts, q)
 
 from math import comb
 def tun_route(kx, n=80):
-    o = kx * 3.2; ctrl = [(-8, -78), (-40 - o, -55), (-58 - o, -20), (-58 - o, 20), (-40 - o, 55), (-8, 78)]; m = len(ctrl) - 1; out = []
+    o = kx * 3.2
+    if DEMK:
+        ab = next((x for x in np.arange(-6, -500, -2.) if h1(x, 0) > 13), -60.)
+        TS = (ab - 14) / -58.
+    else:
+        TS = SCL
+    ctrl = [(-8, -78), ((-40 - o) * TS, -55), ((-58 - o) * TS, -20), ((-58 - o) * TS, 20), ((-40 - o) * TS, 55), (-8, 78)]; m = len(ctrl) - 1; out = []
     for j in range(n):
         t = j / (n - 1)
         x = sum(comb(m, i) * (1 - t) ** (m - i) * t ** i * ctrl[i][0] for i in range(m + 1))
@@ -189,7 +210,7 @@ tc = N(nt, 'ShaderNodeTexCoord'); sep = N(nt, 'ShaderNodeSeparateXYZ'); L(nt, tc
 n1 = N(nt, 'ShaderNodeTexNoise', Scale=.012, Detail=8., Roughness=.6); L(nt, tc.outputs['Object'], n1.inputs['Vector'])
 c1 = ramp(nt, [(0, hexc('#6e4f33')), (.4, hexc('#93714b')), (.65, hexc('#a98a62')), (1, hexc('#7f6142'))]); L(nt, n1.outputs['Fac'], c1.inputs[0])
 # tabakalar
-wv = N(nt, 'ShaderNodeTexWave', wave_type='BANDS', bands_direction='Z', Scale=.09, Distortion=3., Detail=4.); L(nt, tc.outputs['Object'], wv.inputs['Vector'])
+wv = N(nt, 'ShaderNodeTexWave', wave_type='BANDS', bands_direction='Z', Scale=.09 if not DEMK else .035, Distortion=3., Detail=4.); L(nt, tc.outputs['Object'], wv.inputs['Vector'])
 wr = ramp(nt, [(0, (1, 1, 1, 1)), (.5, hexc('#9c8a72')), (1, (1, 1, 1, 1))]); L(nt, wv.outputs['Fac'], wr.inputs[0])
 col = mixc(nt, .55, c1.outputs[0], wr.outputs[0], 'MULTIPLY')
 # eğim: dik yerler koyu kaya
@@ -230,7 +251,7 @@ bush_m, bnt, bbs = mat('Cali'); bbs.inputs['Base Color'].default_value = hexc('#
 bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=.7, location=(0, 0, -500)); bush = bpy.context.active_object; bush.name = 'cali'
 bush.scale = (1, 1, .7); bush.data.materials.append(bush_m)
 vg = terrain.vertex_groups.new(name='cali')
-Yv = YY.ravel(); dv = np.abs(XX.ravel() - riverX(ZZ.ravel()))
+Yv = YY.ravel(); dv = np.abs(XX.ravel() - riverX(ZZ.ravel())) if not DEMK else np.zeros_like(Yv)
 wgt = np.clip((4 - Yv) / 4, 0, 1) * (dv < 30) * 1.0 + (Yv > 22) * .08 * (hashv(XX.ravel(), ZZ.ravel()) > .5)
 for k in np.nonzero(wgt > .01)[0]: vg.add([int(k)], float(wgt[k]), 'REPLACE')
 ps = terrain.modifiers.new('cali', 'PARTICLE_SYSTEM').particle_system; pst = ps.settings
@@ -260,9 +281,38 @@ def strip(name, z0, z1, y=.15, w=VW + 2):
     v[0::2] = np.stack([xx - w, -zz, np.full_like(zz, y)], 1); v[1::2] = np.stack([xx + w, -zz, np.full_like(zz, y)], 1)
     f = np.array([[2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2] for i in range(n)])
     ob = mesh_from(name, v, f); ob.data.materials.append(WM); return ob
-rUp = strip('NehirUst', -830, -48); rMid = strip('NehirOrta', -48, 48); rDn = strip('NehirAlt', 48, 320)
-bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 450, 0)); lake = bpy.context.active_object; lake.name = 'Gol'
-lake.scale = (700, 900, 1); lake.data.materials.append(WL)   # y: 0..900 (memba)
+def grid_mesh(name, vmask, hgt, fsel, mat_, anyc=False):
+    """Arazi ızgarasında maskedeki yüzlerden ağ (anyc: köşelerden biri yeterli)."""
+    ok = vmask.reshape(NZ + 1, NX + 1)
+    fm = (ok[:-1, :-1] | ok[:-1, 1:] | ok[1:, 1:] | ok[1:, :-1]) if anyc else (ok[:-1, :-1] & ok[:-1, 1:] & ok[1:, 1:] & ok[1:, :-1])
+    fm = fm & fsel
+    fi = np.nonzero(fm.ravel())[0]
+    if len(fi) == 0: fi = np.array([0])
+    faces = q[fi]; used = np.unique(faces); remap = np.full(len(verts), -1, np.int64); remap[used] = np.arange(len(used))
+    v = verts[used].copy(); v[:, 2] = hgt.ravel()[used]
+    ob = mesh_from(name, v.astype(np.float32), remap[faces]); ob.data.materials.append(mat_); return ob
+if not DEMK:
+    rUp = strip('NehirUst', -830, -48); rMid = strip('NehirOrta', -48, 48); rDn = strip('NehirAlt', 48, 320)
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 450, 0)); lake = bpy.context.active_object; lake.name = 'Gol'
+    lake.scale = (700, 900, 1); lake.data.materials.append(WL)   # y: 0..900 (memba)
+else:
+    from scipy import ndimage as _ndi
+    wv = DEMO.mask(DEMO.water, XX.ravel(), ZZ.ravel()).reshape(YY.shape)
+    wv = _ndi.binary_dilation(wv, iterations=2)
+    wl = _ndi.minimum_filter(np.where(wv, YY, 1e4), size=7) + .3       # düz su yüzü: kıyıyı arazi keser
+    wl = np.where(wv, np.minimum(wl, YY + .3), YY - 1)
+    fz = (ZZ[:-1, :-1] + ZZ[1:, 1:]) / 2
+    rUp = grid_mesh('NehirUst', wv.ravel(), wl, fz < -48, WM, True)
+    rMid = grid_mesh('NehirOrta', wv.ravel(), wl, np.abs(fz) <= 48, WM, True)
+    rDn = grid_mesh('NehirAlt', wv.ravel(), wl, fz > 48, WM, True)
+    from scipy import ndimage as _ndi
+    footv = DEMO.mask(DEMO.foot, XX.ravel(), ZZ.ravel()).reshape(YY.shape)
+    lm = (YY < LTOP - .03) & ~footv
+    lab, _n = _ndi.label(lm)
+    si = np.argmin(np.hypot(XX, ZZ + 160)); sid = lab.ravel()[si]
+    lmask = (lab == sid) if sid > 0 else lm
+    lmask = _ndi.binary_dilation(lmask, iterations=2) & ~footv
+    lake = grid_mesh('Gol', lmask.ravel(), np.zeros_like(YY), np.ones((NZ, NX), bool), WL)
 
 # ---- malzemeler: kaya dolgu, kil, beton, asfalt, çelik ----
 def rock_mat(name, c0, c1, scale=1.4, bstr=.8):
@@ -341,8 +391,9 @@ def linear_all():
                     k.interpolation = 'CONSTANT' if fc.data_path in ('hide_render', 'hide_viewport') else 'LINEAR'
 
 # ---------------- baraj gövdesi (katman katman) ----------------
-LEN = 150.; NL = 38
-RLEN, RX = (LEN, 0.) if TIP != 'karma' else (80 + KX0, (-80 + KX0) / 2)   # kaya dolgu uzunluğu / merkezi
+NL = 38
+KX1 = min(KX1, LEN / 2 + 4) if TIP == 'karma' else KX1
+RLEN, RX = (LEN, 0.) if TIP != 'karma' else (LEN / 2 + 5 + KX0, (-(LEN / 2 + 5) + KX0) / 2)   # kaya dolgu uzunluğu / merkezi
 lay = [(-2 + k * (HD + 2) / NL, -2 + (k + 1) * (HD + 2) / NL) for k in range(NL)]
 for k, (y0, y1) in enumerate(lay):
     o = trap_slab(f'Govde{k:02d}', y0, y1, CW / 2, SU, SD, HD, RLEN, M_ROCK, RX)
@@ -402,8 +453,8 @@ if TIP == 'karma':
     cc = box('BetonKret', (KX1 - KX0, 2., .3), ((KX0 + KX1) / 2, 0, HD + .15), M_ASPH); key_vis(cc, [s['hs'] >= HD - .01 for s in S])
 # memba yüzü: beton/taş kaplama şeridi (su tarafı)
 # batardolar
-cofU = trap_slab('BatardoMemba', -1, 3.2, .8, 1.6, 1.6, 3.2, 75, M_FRESH); cofU.location.y = 50
-cofD = trap_slab('BatardoMansap', -1, 2.4, .8, 1.6, 1.6, 2.4, 75, M_FRESH); cofD.location.y = -50
+cofU = trap_slab('BatardoMemba', -1, 3.2, .8, 1.6, 1.6, 3.2, 75 * SCL * 1.3, M_FRESH); cofU.location.y = 50
+cofD = trap_slab('BatardoMansap', -1, 2.4, .8, 1.6, 1.6, 2.4, 75 * SCL * 1.3, M_FRESH); cofD.location.y = -50
 for o in (cofU, cofD):
     key_vis(o, [s['cof'] > .02 for s in S]); key_seq(o, 'scale', lambda f: max(.02, S[f - 1]['cof']), idx=2, step=2)
 
@@ -493,14 +544,14 @@ spl = []
 if TIP != 'karma':
     pts = []
     for j in range(26):
-        z = lerp(-16, 80, j / 25); pts.append([62, max(h1(62, z), 0) + .5, z])
+        z = lerp(-16, 80, j / 25); pts.append([62 * SCL, max(h1(62 * SCL, z), 0) + .5, z])
     for j in range(1, len(pts)): pts[j][1] = min(pts[j][1], pts[j - 1][1])
     for j in range(len(pts) - 1):
         a, b = np.array(B(*pts[j])), np.array(B(*pts[j + 1])); c = (a + b) / 2; d = b - a; ln = np.linalg.norm(d)
         ang = math.atan2(d[2], -d[1])
         o = box(f'Dolusavak{j}', (14, ln + .2, .5), tuple(c), M_CONC, rot=(ang, 0, 0)); spl.append(o)
         for sx in (-7.2, 7.2): spl.append(box(f'DsDuvar{j}{sx}', (.5, ln + .2, 2.2), (c[0] + sx, c[1], c[2] + .9), M_CONC, rot=(ang, 0, 0)))
-    for g in range(6): spl.append(box(f'Kapak{g}', (2., .6, 4.), B(56.2 + g * 2.3, pts[0][1] + 2.2, -16), M_STEEL))
+    for g in range(6): spl.append(box(f'Kapak{g}', (2., .6, 4.), B(62 * SCL - 5.8 + g * 2.3, pts[0][1] + 2.2, -16), M_STEEL))
 else:
     # beton gövde üstünde kapaklı dolusavak + mansap yüzünde oluk
     sx0, sx1 = 34., 45.; ang = math.atan2(1, .78)
@@ -574,7 +625,7 @@ for dx in (-3.5, 0, 3.5):
 # ---------------- nehir / göl / gün ışığı anahtarları ----------------
 key_vis(rMid, [s['mid'] > .5 for s in S])
 key_vis(lake, [s['lake'] > .25 for s in S])
-key_seq(lake, 'location', lambda f: max(S[f - 1]['lake'], .2), idx=2, step=1)
+key_seq(lake, 'location', lambda f: max(S[f - 1]['lake'] * LTOP / 15.6, .2), idx=2, step=1)
 def sun_at(f):
     g = S[f - 1]['gold']; return g
 for f in range(1, NF + 1, 4):
@@ -611,10 +662,16 @@ if TIP == 'karma':
     CAM[4] = [V(40, 40, 80), V(10, 7, 0), V(-30, 42, 72), V(-10, 9, 0)]
 if TIP == 'cfrd':
     CAM[5] = [V(45, 50, -150), V(0, 7, -20), V(18, 38, -95), V(0, 9, -8)]
+if DEMK:
+    CAM[0] = [V(70, 300, 560), V(0, 8, -220), V(28, 70, 190), V(0, 8, -40)]
+    CAM[1] = [V(0, 640, 900), V(0, 0, -300), V(40, 150, 300), V(0, 2, 0)]
+    CAM[8] = [V(0, 950, 520), V(0, 0, -700), V(260, 520, 460), V(0, 0, -480)]
+    CAM[10] = [V(120, 260, 460), V(0, 10, -260), V(90, 200, 380), V(0, 10, -260)]
 for f in range(1, NF + 1):
     s = S[f - 1]; c = CAM[s['i']]; k = ease(s['u']); t = f / FPS
     p = [lerp(c[0][q], c[2][q], k) for q in range(3)]; p[1] += math.sin(t * .7) * .4
     g = [lerp(c[1][q], c[3][q], k) for q in range(3)]
+    if DEMK: p[1] = max(p[1], h1(p[0], p[2]) + 14)
     camO.location = B(*p); camO.keyframe_insert('location', frame=f)
     tgt.location = B(*g); tgt.keyframe_insert('location', frame=f)
 

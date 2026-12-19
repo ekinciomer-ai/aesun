@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Kozmos Lab · Derideki Noktalar</title>
+<style>
+html,body{margin:0;background:#120d10;overflow:hidden}
+#w{position:relative;width:1080px;height:1920px}
+canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
+</style>
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+</head><body>
+<div id="w"><canvas id="c" width="1080" height="1920"></canvas><canvas id="ov" width="1080" height="1920"></canvas></div>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from './RoomEnvironment.js';
+
+const W=1080,H=1920;
+const q=new URLSearchParams(location.search);
+// ---------- zaman: cümle başlangıçları (ses gelince zaman.json ile değişir)
+const CUMLE=[
+ "Burnundaki siyah noktalar kir değil.",
+ "Peki ne? Vücudunda sonradan çıkan bütün o noktaların bir sebebi var.",
+ "Siyah nokta, ağzı açık kalmış bir gözenektir.",
+ "İçinde yağ bezinin salgısı ve ölü deri hücreleri birikir.",
+ "Gözeneğin ağzı açık olduğu için bu tıkaç havayla temas eder, oksitlenir ve kararır.",
+ "Beyaz nokta aynı tıkaçtır, ama üstü ince bir deriyle kapalıdır. Hava giremez, rengi beyaz kalır.",
+ "Sıkarsan tıkaç derine kaçabilir, iltihap ve iz bırakabilir.",
+ "Göz çevresindeki sert, inci gibi beyaz noktalar ise sivilce değil.",
+ "Bunlara milia denir. Derinin altında hapsolmuş, keratin dolu minik kistlerdir. Çoğu birkaç hafta ya da ay içinde kendiliğinden geçer.",
+ "Benler, deriye renk veren melanosit hücrelerinin kümelenmesiyle oluşur.",
+ "Yeni benler yaklaşık kırk yaşına kadar çıkabilir. En büyük tetikleyici güneştir.",
+ "Et beni ise ince bir sapla deriye tutunan yumuşak bir deri parçasıdır. İçinde kolajen lifleri ve küçük damarlar bulunur.",
+ "Boyun, koltuk altı ve kasık gibi, derinin deriye sürtündüğü yerlerde çıkar.",
+ "Yaş, kilo ve hamilelik riski artırır. Çok sayıda et beni, insülin direnciyle de ilişkili olabilir.",
+ "El üstündeki kahverengi lekeler ise yıllarca biriken güneşin izidir.",
+ "Ama bir bende şu beş işaretten biri varsa dermatoloğa görün.",
+ "Asimetri, düzensiz kenar, birden çok renk, altı milimetreden büyük çap ve zamanla değişim.",
+ "Derideki her nokta bir hikâye anlatır. İşte böyle."];
+let Z=[],ZS=[],KEL=[];   // Z[i]=başlangıç, ZS[i]=bitiş, KEL=[{w,a,b,c}] kelime zamanı (c=cümle)
+async function zamanYukle(){
+  let j=null; try{ const r=await fetch('zaman.json?'+Date.now()); if(r.ok) j=await r.json(); }catch(e){}
+  if(j){ Z=j.cumle.map(c=>c.a); ZS=j.cumle.map(c=>c.b); KEL=j.kelime; return; }
+  let t=0.4; CUMLE.forEach((s,i)=>{ const ws=s.split(/\s+/); const d=ws.length/2.45; Z[i]=t; ZS[i]=t+d;
+    ws.forEach((w,k)=>KEL.push({w,a:t+d*k/ws.length,b:t+d*(k+1)/ws.length,c:i})); t+=d+0.55; });
+}
+const seg=(t,a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a)));
+const io=e=>e<.5?4*e*e*e:1-(-2*e+2)**3/2, oc=e=>1-(1-e)**3;
+const lerp=(a,b,k)=>a+(b-a)*k;
+function rng(s){return ()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
+function mixC(a,b,k){const A=new THREE.Color(a),B=new THREE.Color(b);return '#'+A.lerp(B,k).getHexString();}
+
+// ---------- geometri sabitleri
+const ZF=1.0, ZB=-4.0, XL=-12, XR=12, YB=-3.4, YT=1.5;   // ön kesit z=ZF
+const REG={siyah:-10, beyaz:-6, milia:-2, ben:2, et:6, leke:10};
+const bump=(x,z,cx,cz,r,hh)=>{const d=Math.hypot(x-cx,z-cz)/r; return d<1? hh*(Math.cos(d*Math.PI)*.5+.5):0;};
+function h(x,z){
+  let v=0.005*Math.sin(x*3.3+z*1.1)*Math.sin(z*2.7-x*1.3);
+  // beyaz nokta kubbeleri
+  v+=bump(x,z,REG.beyaz,ZF,.34,.11)+bump(x,z,-6.9,-.7,.22,.07)+bump(x,z,-5.3,-1.6,.2,.06)+bump(x,z,-6.3,-2.6,.18,.05);
+  // milia
+  v+=bump(x,z,REG.milia,ZF,.24,.06)+bump(x,z,-2.6,-.9,.12,.04)+bump(x,z,-1.4,-1.6,.1,.035)+bump(x,z,-2.1,-2.4,.11,.035);
+  // ben
+  v+=bump(x,z,REG.ben,ZF,.55,.075)+bump(x,z,2.9,-1.7,.3,.05)+bump(x,z,1.2,-2.8,.22,.04);
+  return v;
+}
+
+// ---------- renkler
+const C={kor:'#f4dccb',epi1:'#efc2a6',epi2:'#dfa086',bazal:'#a86a52',der1:'#f2aea4',der2:'#e2908b',lif:'#fbd3cb',
+ yag:'#f7d77f',yagK:'#d9ac4c',kan:'#c42b3a',ven:'#5a4fa8',kil:'#d97a6e',sebum:'#f0d68b',ten:'#e9b598',kahve:'#5b321f'};
+
+// ---------- ön kesit boyama (bölge kanvası)
+const S=300;                     // px / birim
+const RW=4, RH=YT-YB;            // bölge 4 birim genişlik
+const CW=RW*S, CH=Math.round(RH*S);
+const PX=(x,x0)=>(x-x0)*S, PY=y=>(YT-y)*S;
+const yj=x=>h(x,ZF)-0.36+0.07*Math.sin(x*8.5)+0.03*Math.sin(x*21);   // dermo-epidermal bileşke
+const YD=-2.15;                  // dermis/hipodermis sınırı
+function yolYuzey(ctx,x0,fy,ters){ // üst kenar profili boyunca yol
+  const n=160; for(let i=0;i<=n;i++){const x=x0+RW*(ters?1-i/n:i/n); const y=fy(x); ctx.lineTo(PX(x,x0),PY(y));}
+}
+function tabanBoya(ctx,x0,seed){
+  const R=rng(seed);
+  ctx.clearRect(0,0,CW,CH);
+  // hipodermis
+  ctx.fillStyle=C.yag; ctx.fillRect(0,PY(YD+0.15),CW,CH);
+  for(let i=0;i<260;i++){const x=R()*CW,y=PY(YD-0.05)+R()*(PY(YB)-PY(YD)), r=28+R()*30;
+    const g=ctx.createRadialGradient(x-r*.3,y-r*.3,r*.1,x,y,r); g.addColorStop(0,'#fff1bd'); g.addColorStop(.75,C.yag); g.addColorStop(1,C.yagK);
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fill(); ctx.strokeStyle='rgba(190,140,60,.55)'; ctx.lineWidth=2; ctx.stroke();}
+  // dermis
+  ctx.beginPath(); ctx.moveTo(0,PY(YD)); yolYuzey(ctx,x0,x=>yj(x)); ctx.lineTo(CW,PY(YD));
+  for(let i=0;i<=40;i++){const x=CW*(1-i/40); ctx.lineTo(x,PY(YD)+10*Math.sin(i*1.7+seed));}
+  ctx.closePath();
+  let g=ctx.createLinearGradient(0,PY(0),0,PY(YD)); g.addColorStop(0,C.der1); g.addColorStop(1,C.der2); ctx.fillStyle=g; ctx.fill();
+  ctx.save(); ctx.clip();
+  // kolajen lifleri
+  for(let i=0;i<520;i++){ const x=R()*CW, y=PY(-0.3)+R()*(PY(YD)-PY(-0.3)); const L=40+R()*120, a=(R()-.5)*0.9;
+    ctx.strokeStyle=`rgba(255,${215+R()*30|0},${205+R()*30|0},${.35+R()*.4})`; ctx.lineWidth=2+R()*3.5;
+    ctx.beginPath(); ctx.moveTo(x,y); for(let k=1;k<=8;k++){const s=k/8; ctx.lineTo(x+Math.cos(a)*L*s, y+Math.sin(a)*L*s+Math.sin(s*9+i)*5);} ctx.stroke(); }
+  // derin damarlar (kesit)
+  for(let i=0;i<5;i++){ const x=(i+.3+R()*.4)*CW/5, y=PY(-1.6-R()*0.4), r=12+R()*10;
+    ctx.fillStyle=i%2?C.ven:C.kan; ctx.beginPath(); ctx.ellipse(x,y,r*1.4,r,0,0,7); ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,.35)'; ctx.beginPath(); ctx.ellipse(x-r*.4,y-r*.35,r*.45,r*.25,0,0,7); ctx.fill(); }
+  // kılcal kıvrımlar
+  ctx.lineCap='round';
+  for(let i=0;i<14;i++){ const x=(i+.5)/14*CW; const xx=x0+x/S; const top=PY(yj(xx))+14;
+    ctx.strokeStyle='rgba(200,40,58,.75)'; ctx.lineWidth=4;
+    ctx.beginPath(); ctx.moveTo(x-8,top+70); ctx.quadraticCurveTo(x-10,top-4,x,top); ctx.quadraticCurveTo(x+10,top-4,x+8,top+70); ctx.stroke(); }
+  ctx.restore();
+  // epidermis
+  ctx.beginPath(); ctx.moveTo(0,PY(yj(x0))); yolYuzey(ctx,x0,x=>h(x,ZF)); yolYuzey(ctx,x0,x=>yj(x),true); ctx.closePath();
+  g=ctx.createLinearGradient(0,PY(0.05),0,PY(-0.45)); g.addColorStop(0,C.epi1); g.addColorStop(1,C.epi2); ctx.fillStyle=g; ctx.fill();
+  ctx.save(); ctx.clip();
+  for(let i=0;i<700;i++){ const x=R()*CW; const xx=x0+x/S; const top=h(xx,ZF), bot=yj(xx); const f=R(); const y=PY(lerp(top,bot,f));
+    const r=7+f*6; ctx.fillStyle=`rgba(255,235,220,${.25+R()*.25})`; ctx.strokeStyle='rgba(170,100,80,.35)'; ctx.lineWidth=1.5;
+    ctx.beginPath(); ctx.ellipse(x,y,r*(1.6-f*.5),r*(.55+f*.45),0,0,7); ctx.fill(); ctx.stroke();
+    if(f>.35){ctx.fillStyle='rgba(150,80,70,.45)'; ctx.beginPath(); ctx.arc(x,y,2.6,0,7); ctx.fill();} }
+  ctx.restore();
+  // bazal tabaka (melanin)
+  for(let i=0;i<200;i++){ const x=R()*CW, xx=x0+x/S; ctx.fillStyle=`rgba(120,64,40,${.35+R()*.3})`;
+    ctx.beginPath(); ctx.arc(x,PY(yj(xx))-6-R()*6,3+R()*3,0,7); ctx.fill(); }
+  // boynuz tabaka çizgisi
+  ctx.beginPath(); ctx.moveTo(0,PY(h(x0,ZF))); yolYuzey(ctx,x0,x=>h(x,ZF)); ctx.strokeStyle=C.kor; ctx.lineWidth=12; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0,PY(h(x0,ZF))+5); yolYuzey(ctx,x0,x=>h(x,ZF)-0.018); ctx.strokeStyle='rgba(200,150,120,.6)'; ctx.lineWidth=2; ctx.stroke();
+  // hipodermis/dermis ayrım gölgesi
+  g=ctx.createLinearGradient(0,PY(YD)-20,0,PY(YD)+30); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(120,60,40,.18)'); ctx.fillStyle=g; ctx.fillRect(0,PY(YD)-20,CW,50);
+}
+
+// kıl kökü / gözenek kanalı yolu (cx bölge px, açık=ağız açık)
+function kanalYol(ctx,cx,derin,ust,gen){ // ust=yüzey px y
+  ctx.beginPath(); ctx.moveTo(cx-gen,ust);
+  ctx.bezierCurveTo(cx-gen*.55,ust+60, cx-gen*.42,ust+140, cx-gen*.40,derin-60);
+  ctx.bezierCurveTo(cx-gen*.55,derin, cx+gen*.55,derin, cx+gen*.40,derin-60);
+  ctx.bezierCurveTo(cx+gen*.42,ust+140, cx+gen*.55,ust+60, cx+gen,ust); ctx.closePath();
+}
+function yagBezi(ctx,cx,y,yon,R){ for(let k=0;k<4;k++){ const x=cx+yon*(70+k%2*40), yy=y+(k>>1)*70-30, r=40;
+  const g=ctx.createRadialGradient(x-10,yy-10,5,x,yy,r); g.addColorStop(0,'#fff3c4'); g.addColorStop(1,'#e8c76a');
+  ctx.fillStyle=g; ctx.beginPath(); ctx.ellipse(x,yy,r*1.1,r*.85,0,0,7); ctx.fill(); ctx.strokeStyle='rgba(180,130,50,.8)'; ctx.lineWidth=3; ctx.stroke();
+  for(let j=0;j<7;j++){ctx.fillStyle='rgba(200,150,60,.6)'; ctx.beginPath(); ctx.arc(x+(R()-.5)*50,yy+(R()-.5)*40,5,0,7); ctx.fill();} }
+  ctx.strokeStyle='#e8c76a'; ctx.lineWidth=14; ctx.beginPath(); ctx.moveTo(cx+yon*30,y); ctx.lineTo(cx+yon*60,y); ctx.stroke(); }
+function tikac(ctx,cx,ust,alt,gen,renkUst,renkAlt,koyu,R){ // tıkaç (sebum + hücre)
+  ctx.save(); kanalYol(ctx,cx,alt+60,ust,gen*.86); ctx.clip();
+  const g=ctx.createLinearGradient(0,ust,0,alt); g.addColorStop(0,renkUst); g.addColorStop(Math.min(.95,koyu),renkUst); g.addColorStop(Math.min(1,koyu+.18),renkAlt); g.addColorStop(1,renkAlt);
+  ctx.fillStyle=g; ctx.fillRect(cx-gen,ust-30,gen*2,alt-ust+30);
+  for(let i=0;i<60;i++){ const y=lerp(ust,alt,R()), x=cx+(R()-.5)*gen*1.2; ctx.strokeStyle='rgba(255,255,255,.35)'; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.ellipse(x,y,14+R()*10,5,R()*.6-.3,0,7); ctx.stroke(); }
+  ctx.restore();
+}
+function ok(ctx,x1,y1,x2,y2,renk,kal=10){ ctx.strokeStyle=renk; ctx.fillStyle=renk; ctx.lineWidth=kal; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); const a=Math.atan2(y2-y1,x2-x1), s=kal*2.8;
+  ctx.beginPath(); ctx.moveTo(x2+Math.cos(a)*s*.6,y2+Math.sin(a)*s*.6); ctx.lineTo(x2-Math.cos(a-.6)*s,y2-Math.sin(a-.6)*s); ctx.lineTo(x2-Math.cos(a+.6)*s,y2-Math.sin(a+.6)*s); ctx.fill(); }
+function isinlar(ctx,cx,yy,k,t,yay=260){ if(k<=0) return; ctx.save(); ctx.globalAlpha=k;
+  for(let i=0;i<7;i++){ const ph=((t*0.9+i/7)%1); const x=cx+(i-3)*yay/3; const y0=PY(1.45), y1=lerp(y0,yy,ph);
+    const g=ctx.createLinearGradient(0,y0,0,yy); g.addColorStop(0,'rgba(255,214,90,0)'); g.addColorStop(1,'rgba(255,200,60,.95)');
+    ctx.strokeStyle=g; ctx.lineWidth=7; ctx.beginPath(); ctx.moveTo(lerp(x,cx,.0),y0); ctx.lineTo(lerp(x,cx,.55*ph),y1); ctx.stroke();
+    ctx.fillStyle='rgba(255,210,70,.95)'; ctx.beginPath(); ctx.arc(lerp(x,cx,.55*ph),y1,9,0,7); ctx.fill(); }
+  ctx.restore(); }
+
+const BOLGE={};  // ad -> {x0, cv, ctx, taban, tex, boya(t)}
+function bolgeKur(ad,cx,seed,boya){
+  const x0=cx-RW/2; const cv=document.createElement('canvas'); cv.width=CW; cv.height=CH; const ctx=cv.getContext('2d');
+  const tb=document.createElement('canvas'); tb.width=CW; tb.height=CH; tabanBoya(tb.getContext('2d'),x0,seed);
+  const tex=new THREE.CanvasTexture(cv); tex.colorSpace=THREE.SRGBColorSpace; tex.anisotropy=4;
+  BOLGE[ad]={x0,cx,cv,ctx,tb,tex,boya,seed,son:null};
+}
+// ---- bölge boyamaları: p = sahne parametreleri
+function boyaSiyah(B,p,t){ const {ctx}=B, cx=CW/2, ust=PY(h(B.cx,ZF)), R=rng(7);
+  ctx.clearRect(0,0,CW,CH); ctx.drawImage(B.tb,0,0);
+  yagBezi(ctx,cx-10,PY(-0.95),-1,R); yagBezi(ctx,cx+10,PY(-1.05),1,R);
+  kanalYol(ctx,cx,PY(-1.75),ust,95); ctx.fillStyle='#c97467'; ctx.fill(); ctx.strokeStyle='#9c4f45'; ctx.lineWidth=5; ctx.stroke();
+  kanalYol(ctx,cx,PY(-1.70),ust+6,80); ctx.fillStyle='#7a3b37'; ctx.fill();
+  // kıl
+  ctx.strokeStyle='#3b2418'; ctx.lineWidth=9; ctx.beginPath(); ctx.moveTo(cx,PY(-1.68)); ctx.quadraticCurveTo(cx+8,PY(-0.8),cx+5,ust-20); ctx.stroke();
+  ctx.fillStyle='#6b3a2a'; ctx.beginPath(); ctx.ellipse(cx,PY(-1.66),30,22,0,0,7); ctx.fill();
+  const dolu=p.dolu; if(dolu>0){ const alt=PY(-1.25), ust2=lerp(alt,ust-4,dolu);
+    tikac(ctx,cx,ust2,alt,95,mixC(C.sebum,'#1f1410',p.oks),C.sebum,lerp(0,.28,p.oks),R);
+    if(p.oks>0){ ctx.fillStyle=`rgba(25,15,12,${.9*p.oks})`; ctx.beginPath(); ctx.ellipse(cx,ust2+4,70,14,0,0,7); ctx.fill(); } }
+  // hücre/sebum akışı
+  if(p.akis>0){ ctx.save(); ctx.globalAlpha=p.akis; for(let i=0;i<10;i++){ const ph=(t*.5+i/10)%1;
+      const side=i%2?1:-1; const x=cx+side*lerp(110,20,ph), y=lerp(PY(-1.0),PY(-0.6),ph);
+      ctx.fillStyle=i%3?'#ffe9a0':'#ffd9c8'; ctx.beginPath(); ctx.arc(x,y,11,0,7); ctx.fill(); ctx.strokeStyle='rgba(150,100,40,.7)'; ctx.lineWidth=2; ctx.stroke(); } ctx.restore(); }
+  // O2 molekülleri
+  if(p.o2>0){ ctx.save(); ctx.globalAlpha=p.o2; ctx.font='800 34px Inter'; ctx.textAlign='center';
+    for(let i=0;i<8;i++){ const ph=(t*.45+i/8)%1; const a=i*0.8; const x=cx+Math.cos(a)*lerp(300,40,ph), y=lerp(PY(1.2),ust-30,ph)+Math.sin(a*3)*20;
+      ctx.fillStyle='#4fb3ff'; ctx.beginPath(); ctx.arc(x-12,y,15,0,7); ctx.arc(x+12,y,15,0,7); ctx.fill();
+      ctx.fillStyle='#0d3a66'; ctx.fillText('O₂',x,y-24); } ctx.restore(); }
+}
+function boyaBeyaz(B,p,t){ const {ctx}=B, cx=CW/2, ust=PY(h(B.cx,ZF)), R=rng(9);
+  ctx.clearRect(0,0,CW,CH); ctx.drawImage(B.tb,0,0);
+  yagBezi(ctx,cx-10,PY(-0.95),-1,R); yagBezi(ctx,cx+10,PY(-1.05),1,R);
+  const derin=PY(-1.75)+p.sik*90;
+  if(p.iltihap>0){ const g=ctx.createRadialGradient(cx,PY(-1.3),20,cx,PY(-1.3),330*p.iltihap+40); g.addColorStop(0,'rgba(230,30,50,.75)'); g.addColorStop(1,'rgba(230,30,50,0)');
+    ctx.fillStyle=g; ctx.fillRect(0,0,CW,CH); }
+  kanalYol(ctx,cx,derin,ust+40,95); ctx.fillStyle='#c97467'; ctx.fill(); ctx.strokeStyle='#9c4f45'; ctx.lineWidth=5; ctx.stroke();
+  tikac(ctx,cx,ust+30,PY(-1.25)+p.sik*110,95,'#fffaf0','#f6e6b8',.3,R);
+  // kapalı kapak: ince deri örtüsü
+  ctx.beginPath(); ctx.moveTo(cx-140,PY(h(B.cx-140/S,ZF))); for(let i=0;i<=40;i++){const x=cx-140+280*i/40; ctx.lineTo(x,PY(h(B.cx+(x-cx)/S,ZF)));}
+  for(let i=40;i>=0;i--){const x=cx-140+280*i/40; ctx.lineTo(x,PY(h(B.cx+(x-cx)/S,ZF))+26);} ctx.closePath(); ctx.fillStyle=C.epi1; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(cx-140,PY(h(B.cx-140/S,ZF))); for(let i=0;i<=40;i++){const x=cx-140+280*i/40; ctx.lineTo(x,PY(h(B.cx+(x-cx)/S,ZF)));} ctx.strokeStyle=C.kor; ctx.lineWidth=12; ctx.stroke();
+  if(p.yirtik>0){ ctx.strokeStyle=`rgba(150,20,30,${p.yirtik})`; ctx.lineWidth=7; for(let k=-1;k<=1;k+=2){ ctx.beginPath(); ctx.moveTo(cx+k*30,derin-70); ctx.lineTo(cx+k*70,derin-20); ctx.lineTo(cx+k*55,derin+15); ctx.stroke(); } }
+  if(p.hava>0){ ctx.save(); ctx.globalAlpha=p.hava; ctx.font='800 34px Inter'; ctx.textAlign='center';
+    for(let i=0;i<6;i++){ const ph=(t*.4+i/6)%1, x=cx+(i-2.5)*80, y=lerp(PY(1.2),ust-70,Math.min(ph*1.2,1));
+      ctx.fillStyle='#4fb3ff'; ctx.beginPath(); ctx.arc(x-12,y,15,0,7); ctx.arc(x+12,y,15,0,7); ctx.fill(); ctx.fillStyle='#0d3a66'; ctx.fillText('O₂',x,y-24); }
+    ctx.strokeStyle='#e23b3b'; ctx.lineWidth=12; ctx.beginPath(); ctx.moveTo(cx-60,ust-150); ctx.lineTo(cx+60,ust-40); ctx.moveTo(cx+60,ust-150); ctx.lineTo(cx-60,ust-40); ctx.stroke(); ctx.restore(); }
+  if(p.sikOk>0){ ctx.save(); ctx.globalAlpha=p.sikOk; const s=lerp(0,40,(Math.sin(t*6)*.5+.5)); ok(ctx,cx-380+s,ust-40,cx-200+s,ust+10,'#ffffff',14); ok(ctx,cx+380-s,ust-40,cx+200-s,ust+10,'#ffffff',14); ctx.restore(); }
+}
+function boyaMilia(B,p,t){ const {ctx}=B, cx=CW/2; ctx.clearRect(0,0,CW,CH); ctx.drawImage(B.tb,0,0);
+  const y=PY(-0.36), r=58*p.boy; if(r<1) return;
+  for(let k=8;k>=0;k--){ ctx.fillStyle=k%2?'#f3e6c8':'#fffdf5'; ctx.beginPath(); ctx.ellipse(cx,y,r*(k+1)/9*1.12,r*(k+1)/9,0,0,7); ctx.fill(); }
+  ctx.strokeStyle='#cdb58a'; ctx.lineWidth=5; ctx.beginPath(); ctx.ellipse(cx,y,r*1.12,r,0,0,7); ctx.stroke();
+  ctx.fillStyle='rgba(255,255,255,.8)'; ctx.beginPath(); ctx.ellipse(cx-r*.35,y-r*.4,r*.3,r*.16,-.4,0,7); ctx.fill();
+  if(p.sert>0){ ctx.save(); ctx.globalAlpha=p.sert; ctx.strokeStyle='#ffffff'; ctx.setLineDash([14,12]); ctx.lineWidth=5; ctx.beginPath(); ctx.arc(cx,y,r*1.9+Math.sin(t*4)*6,0,7); ctx.stroke(); ctx.restore(); }
+  if(p.ger>0){ ctx.save(); ctx.globalAlpha=p.ger*0.9; ctx.fillStyle='rgba(255,255,255,.0)'; ctx.restore(); }
+}
+function boyaBen(B,p,t){ const {ctx}=B, cx=CW/2, R=rng(21); ctx.clearRect(0,0,CW,CH); ctx.drawImage(B.tb,0,0);
+  // yüzey koyulaşması
+  ctx.save(); ctx.beginPath(); ctx.moveTo(0,0); yolYuzey(ctx,B.x0,x=>h(x,ZF)); ctx.lineTo(CW,0); ctx.closePath(); ctx.restore();
+  const n=Math.round(140*p.kume); const R2=rng(33);
+  for(let i=0;i<140;i++){ const yuva=i%7; const nx=cx+(yuva-3)*48+(R2()-.5)*40; const nxx=B.x0+nx/S; const y=PY(yj(nxx))+5+R2()*130*(yuva%3?1:1.6);
+    const x=nx+(R2()-.5)*36; if(i>=n) continue; const r=12+R2()*7;
+    const g=ctx.createRadialGradient(x-3,y-3,2,x,y,r); g.addColorStop(0,'#a8653d'); g.addColorStop(1,'#4a2614');
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fill(); ctx.fillStyle='#2a140a'; ctx.beginPath(); ctx.arc(x,y,3.5,0,7); ctx.fill(); }
+  // epidermis kahverengi pigment
+  if(p.kume>0){ ctx.save(); ctx.globalAlpha=.85*p.kume; ctx.beginPath(); ctx.moveTo(0,0); yolYuzey(ctx,B.x0,x=>h(x,ZF)); ctx.lineTo(CW,CH); ctx.lineTo(0,CH); ctx.closePath(); ctx.clip();
+    ctx.translate(cx,PY(h(B.cx,ZF))+30); ctx.scale(1,.32); const g=ctx.createRadialGradient(0,0,10,0,0,200); g.addColorStop(0,'rgba(95,50,28,.95)'); g.addColorStop(.6,'rgba(110,60,34,.7)'); g.addColorStop(1,'rgba(110,60,34,0)');
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(0,0,200,0,7); ctx.fill(); ctx.restore(); }
+  // melanosit dendritleri (tek hücre vurgusu)
+  if(p.hucre>0){ ctx.save(); ctx.globalAlpha=p.hucre; const x=cx+330, y=PY(yj(B.x0+(cx+330)/S))-10;
+    ctx.strokeStyle='#5b2f1a'; ctx.lineWidth=6; for(let k=0;k<6;k++){const a=-Math.PI*(0.1+0.8*k/5); ctx.beginPath(); ctx.moveTo(x,y); ctx.quadraticCurveTo(x+Math.cos(a)*40,y+Math.sin(a)*40-10,x+Math.cos(a)*85,y+Math.sin(a)*80); ctx.stroke();}
+    ctx.fillStyle='#7a4126'; ctx.beginPath(); ctx.arc(x,y,22,0,7); ctx.fill(); ctx.fillStyle='#2a140a'; ctx.beginPath(); ctx.arc(x,y,8,0,7); ctx.fill();
+    for(let k=0;k<26;k++){ctx.fillStyle='#4a2614'; ctx.beginPath(); ctx.arc(x+(R()-.5)*150,y-20-R()*70,4,0,7); ctx.fill();} ctx.restore(); }
+  isinlar(ctx,cx,PY(h(B.cx,ZF))-10,p.gunes,t);
+}
+// et beni profili (bölge yerel x)
+function etProfil(s){ // s: 0..1 dış hat parametre -> profil (x ofset birim, y birim)
+  return null; }
+function etYol(ctx,cx,taban){ const sap=.11, by=.62, bx=.36, byr=.30;
+  ctx.beginPath(); ctx.moveTo(cx-sap*S*1.6,taban);
+  ctx.bezierCurveTo(cx-sap*S,taban-0.05*S, cx-sap*S*.9,PY(0.32), cx-sap*S*1.1,PY(by-byr*.75));
+  ctx.bezierCurveTo(cx-bx*S*1.2,PY(by-byr*.2), cx-bx*S*1.1,PY(by+byr*1.05), cx,PY(by+byr));
+  ctx.bezierCurveTo(cx+bx*S*1.15,PY(by+byr*1.0), cx+bx*S*1.25,PY(by-byr*.3), cx+sap*S*1.1,PY(by-byr*.75));
+  ctx.bezierCurveTo(cx+sap*S*.9,PY(0.32), cx+sap*S,taban-0.05*S, cx+sap*S*1.6,taban); ctx.closePath(); }
+function boyaEt(B,p,t){ const {ctx}=B, cx=CW/2, R=rng(41); ctx.clearRect(0,0,CW,CH); ctx.drawImage(B.tb,0,0);
+  const taban=PY(h(B.cx,ZF))+4;
+  ctx.save(); ctx.translate(cx,taban); ctx.scale(lerp(.2,1,p.boy),lerp(.05,1,p.boy)); ctx.translate(-cx,-taban);
+  etYol(ctx,cx,taban); ctx.fillStyle=C.epi1; ctx.fill(); ctx.strokeStyle=C.kor; ctx.lineWidth=14; ctx.stroke();
+  ctx.save(); etYol(ctx,cx,taban+30); ctx.clip();
+  ctx.save(); ctx.translate(cx,PY(0.6)); ctx.scale(.84,.8); ctx.translate(-cx,-PY(0.6)); etYol(ctx,cx,taban+40); ctx.restore();
+  ctx.fillStyle=C.der1; ctx.beginPath(); ctx.ellipse(cx,PY(.6),.29*S,.23*S,0,0,7); ctx.fill(); ctx.fillRect(cx-.07*S,PY(.45),.14*S,taban-PY(.45)+30);
+  for(let i=0;i<70*p.ic+5;i++){ const a=R()*6.28, rr=R(); const x=cx+Math.cos(a)*rr*.26*S, y=PY(.6)+Math.sin(a)*rr*.2*S;
+    ctx.strokeStyle='rgba(255,226,214,.85)'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(x,y); ctx.quadraticCurveTo(x+20,y+(R()-.5)*30,x+40*Math.cos(a+1),y+40*Math.sin(a+1)); ctx.stroke(); }
+  if(p.ic>0){ ctx.globalAlpha=p.ic; ctx.strokeStyle=C.kan; ctx.lineWidth=9; ctx.beginPath(); ctx.moveTo(cx-6,taban+40); ctx.quadraticCurveTo(cx-14,PY(.35),cx-4,PY(.55));
+    ctx.quadraticCurveTo(cx-60,PY(.7),cx-90,PY(.66)); ctx.moveTo(cx-4,PY(.55)); ctx.quadraticCurveTo(cx+50,PY(.75),cx+85,PY(.62)); ctx.stroke();
+    ctx.strokeStyle=C.ven; ctx.lineWidth=7; ctx.beginPath(); ctx.moveTo(cx+10,taban+40); ctx.quadraticCurveTo(cx+18,PY(.35),cx+8,PY(.52)); ctx.quadraticCurveTo(cx+40,PY(.5),cx+70,PY(.48)); ctx.stroke(); ctx.globalAlpha=1; }
+  ctx.restore(); ctx.restore();
+  if(p.sur>0){ ctx.save(); ctx.globalAlpha=p.sur; const s=Math.sin(t*7)*45;
+    ok(ctx,cx-430+s,PY(.35),cx-250+s,PY(.35),'#ffffff',13); ok(ctx,cx+430-s,PY(.25),cx+250-s,PY(.25),'#ffffff',13);
+    ctx.font='800 40px Inter'; ctx.fillStyle='#fff'; ctx.textAlign='center'; ctx.fillText('sürtünme',cx,PY(1.25)); ctx.restore(); }
+}
+function boyaLeke(B,p,t){ const {ctx}=B, cx=CW/2, R=rng(55); ctx.clearRect(0,0,CW,CH); ctx.drawImage(B.tb,0,0);
+  const n=Math.round(320*p.mel);
+  for(let i=0;i<n;i++){ const x=cx+(R()-.5)*560; const xx=B.x0+x/S; ctx.fillStyle=`rgba(90,45,25,${.5+R()*.4})`;
+    ctx.beginPath(); ctx.arc(x,PY(yj(xx))-4-R()*40,3+R()*4,0,7); ctx.fill(); }
+  isinlar(ctx,cx,PY(h(B.cx,ZF))-10,p.gunes,t,420);
+}
+
+// ---------- üst yüzey dokusu
+function yuzeyDoku(){
+  const cw=6144, ch=1280, cv=document.createElement('canvas'); cv.width=cw; cv.height=ch; const ctx=cv.getContext('2d'); const R=rng(3);
+  const U=x=>(x-XL)/(XR-XL)*cw, V=z=>(z-ZB)/(ZF-ZB)*ch;  // v: z arttıkça aşağı (ön kenar altta)
+  ctx.fillStyle=C.ten; ctx.fillRect(0,0,cw,ch);
+  for(let i=0;i<9000;i++){ const x=R()*cw,y=R()*ch; ctx.fillStyle=`rgba(${205+R()*30|0},${140+R()*30|0},${120+R()*25|0},${.025+R()*.04})`; ctx.beginPath(); ctx.arc(x,y,20+R()*60,0,7); ctx.fill(); }
+  // ince çizgiler
+  ctx.strokeStyle='rgba(170,105,85,.12)'; ctx.lineWidth=2;
+  for(let i=0;i<260;i++){ const x=R()*cw,y=R()*ch,a=(i%2?.5:-.6)+(R()-.5)*.3,L=20+R()*40; ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+Math.cos(a)*L,y+Math.sin(a)*L); ctx.stroke(); }
+  // gözenekler
+  for(let i=0;i<2600;i++){ const x=R()*cw,y=R()*ch; ctx.fillStyle='rgba(150,85,70,.35)'; ctx.beginPath(); ctx.arc(x,y,1.6+R()*1.8,0,7); ctx.fill(); }
+  const nokta=(x,z,r,renk,kenar)=>{ const sz=z>=ZF-.01?3:1; ctx.save(); ctx.translate(U(x),V(z)); ctx.scale(1,sz); const g=ctx.createRadialGradient(0,0,0,0,0,r); g.addColorStop(0,renk); g.addColorStop(.7,renk); g.addColorStop(1,kenar||'rgba(0,0,0,0)'); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(0,0,r,0,7); ctx.fill(); ctx.restore(); };
+  // siyah noktalar
+  for(const [x,z,r] of [[-10,ZF,24],[-10.7,-.5,17],[-9.3,-1.1,16],[-10.3,-1.9,15],[-9.6,-2.8,14],[-11,-1.3,13],[-8.8,-.4,14],[-9.9,-3.4,12],[-10.9,-2.6,13],[-9.2,-2.0,12],[-10.5,-.1,12],[-11.4,-.6,11],[-8.6,-1.5,12],[-9.7,-.4,11]]) nokta(x,z,r,'#1d120d','rgba(60,30,20,0)');
+  // beyaz noktalar
+  for(const [x,z,r] of [[-6,ZF,40],[-6.9,-.7,28],[-5.3,-1.6,25],[-6.3,-2.6,22]]) nokta(x,z,r,'#fff6e6','rgba(240,200,170,0)');
+  // milia
+  for(const [x,z,r] of [[-2,ZF,30],[-2.6,-.9,17],[-1.4,-1.6,15],[-2.1,-2.4,15]]) nokta(x,z,r,'#ffffff','rgba(255,240,220,0)');
+  // benler
+  for(const [x,z,r] of [[2,ZF,70],[2.9,-1.7,40],[1.2,-2.8,28],[3.4,-.4,16],[.9,-.9,14]]) nokta(x,z,r,'#5a2f1b','rgba(110,60,35,0)');
+  // güneş lekesi (düzensiz)
+  ctx.save(); ctx.globalAlpha=.75; for(let i=0;i<60;i++){ const a=R()*6.28, rr=R()*.75; nokta(10+Math.cos(a)*rr*1.1,ZF-.15+Math.sin(a)*rr*.6-.2,40+R()*40,'rgba(140,85,50,.5)','rgba(140,85,50,0)'); }
+  for(let i=0;i<25;i++){ const a=R()*6.28, rr=R(); nokta(9.6+Math.cos(a)*rr*.6+(R()-.5),-1.6+Math.sin(a)*rr*.5,25+R()*25,'rgba(140,85,50,.45)','rgba(140,85,50,0)'); } ctx.restore();
+  const tex=new THREE.CanvasTexture(cv); tex.colorSpace=THREE.SRGBColorSpace; tex.anisotropy=8; return tex;
+}
+
+// ---------- sahne
+const R3=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});
+R3.setPixelRatio(1); R3.setSize(W,H,false); R3.outputColorSpace=THREE.SRGBColorSpace; R3.toneMapping=THREE.ACESFilmicToneMapping; R3.toneMappingExposure=1.0;
+R3.shadowMap.enabled=true; R3.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();
+const pm=new THREE.PMREMGenerator(R3); scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture; scene.environmentIntensity=.55;
+// arka plan: koyu sıcak degrade
+{ const cv=document.createElement('canvas'); cv.width=16; cv.height=512; const c=cv.getContext('2d'); const g=c.createLinearGradient(0,0,0,512);
+  g.addColorStop(0,'#2a1a22'); g.addColorStop(.55,'#3b2530'); g.addColorStop(1,'#140c10'); c.fillStyle=g; c.fillRect(0,0,16,512);
+  const t=new THREE.CanvasTexture(cv); t.colorSpace=THREE.SRGBColorSpace; scene.background=t; }
+const cam=new THREE.PerspectiveCamera(30,W/H,.1,200);
+const hemi=new THREE.HemisphereLight('#fff1e6','#3a2228',.9); scene.add(hemi);
+const sun=new THREE.DirectionalLight('#fff0dc',2.3); sun.position.set(-6,14,10); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-14,right:14,top:10,bottom:-10,near:1,far:60}); sun.shadow.bias=-.0004; scene.add(sun); scene.add(sun.target);
+const fill=new THREE.DirectionalLight('#ffd0d8',.6); fill.position.set(8,3,12); scene.add(fill);
+
+// üst yüzey
+const topGeo=new THREE.PlaneGeometry(XR-XL,ZF-ZB,720,150); topGeo.rotateX(-Math.PI/2); topGeo.translate((XL+XR)/2,0,(ZF+ZB)/2);
+{ const P=topGeo.attributes.position; for(let i=0;i<P.count;i++){ P.setY(i,h(P.getX(i),P.getZ(i))); } topGeo.computeVertexNormals(); }
+const topMat=new THREE.MeshStandardMaterial({map:yuzeyDoku(),roughness:.55,metalness:0});
+topMat.onBeforeCompile=s=>{}; // sade
+const top=new THREE.Mesh(topGeo,topMat); top.receiveShadow=true; top.castShadow=false; scene.add(top);
+// yan/arka/alt kutu (koyu)
+const govde=new THREE.Mesh(new THREE.BoxGeometry(XR-XL,-YB,ZF-ZB-0.002),new THREE.MeshStandardMaterial({color:'#b9786c',roughness:.8}));
+govde.position.set(0,YB/2-0.004,(ZF+ZB)/2-0.002); scene.add(govde);
+// ön kesit bölgeleri
+const bolgeler=[['siyah',REG.siyah,11,boyaSiyah],['beyaz',REG.beyaz,12,boyaBeyaz],['milia',REG.milia,13,boyaMilia],['ben',REG.ben,14,boyaBen],['et',REG.et,15,boyaEt],['leke',REG.leke,16,boyaLeke]];
+for(const [ad,cx,seed,f] of bolgeler){ bolgeKur(ad,cx,seed,f); const B=BOLGE[ad];
+  const m=new THREE.MeshStandardMaterial({map:B.tex,transparent:false,alphaTest:.5,roughness:.75,emissive:'#ffffff',emissiveMap:B.tex,emissiveIntensity:.16});
+  const pl=new THREE.Mesh(new THREE.PlaneGeometry(RW,RH),m); pl.position.set(cx,(YT+YB)/2,ZF+0.001); scene.add(pl); B.mesh=pl; }
+// et beni 3B (arka yarı + boyun)
+let etMesh;
+{ const pts=[]; const sap=.13, by=.55, bx=.29, byr=.26;
+  for(let i=0;i<=40;i++){ const s=i/40; // tabandan tepeye
+    let r,y; if(s<.45){ const k=s/.45; y=lerp(-0.02,by-byr*.75,k); r=lerp(sap*1.6,sap*1.1,Math.min(1,k*3))*(1-.15*Math.sin(k*3.14)); }
+    else { const k=(s-.45)/.55; const a=lerp(-Math.PI/2+0.45,Math.PI/2,k); y=by+Math.sin(a)*byr; r=Math.max(0.001,Math.cos(a)*bx); }
+    pts.push(new THREE.Vector2(r,y)); }
+  const g=new THREE.LatheGeometry(pts,64,Math.PI/2,Math.PI); // arka yarı (z<0 tarafı)
+  etMesh=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:'#e7ab90',roughness:.5}));
+  etMesh.position.set(REG.et,h(REG.et,ZF),ZF); etMesh.castShadow=true; scene.add(etMesh); }
+// arka plandaki ek et benleri
+const ekEt=[]; for(const [x,z,s] of [[6.8,-1.2,.6],[5.3,-2.2,.5],[6.4,-3.1,.45]]){ const m=etMesh.clone(); m.geometry=new THREE.LatheGeometry(etMesh.geometry.parameters.points,48); m.position.set(x,h(x,z),z); m.scale.setScalar(s); m.castShadow=true; scene.add(m); ekEt.push(m); }
+
+// ---------- kamera rotası (sahne -> hedef)
+// her durak: [x, y, z hedef, uzaklık, yükseklik açısı, yatay açı]
+const D={
+  genel:[REG.siyah+.3,0,-.6,13,42,-18],
+  siyah:[REG.siyah,-.35,ZF,12.5,14,-10], siyahYakin:[REG.siyah,-.25,ZF,9.0,10,-6],
+  beyaz:[REG.beyaz,-.35,ZF,12.5,14,-8], beyazYakin:[REG.beyaz,-.5,ZF,10.5,12,-4],
+  milia:[REG.milia,-.3,ZF,11.5,14,6], miliaYakin:[REG.milia,-.25,ZF,8.0,10,2],
+  ben:[REG.ben,-.35,ZF,12.0,15,8], benYakin:[REG.ben,-.2,ZF,9.5,11,4],
+  et:[REG.et,0,ZF,12.0,13,-6], etGenis:[REG.et-.5,-.2,ZF-1.2,15,24,-22],
+  leke:[REG.leke,-.3,ZF-.6,13,26,10], abcde:[REG.ben,.3,ZF-.4,16,40,0], kapanis:[1,-.6,-1.2,27,30,20]
+};
+function durak(ad){ return D[ad]; }
+// sahne planı: cümle -> [durak, ...]
+const PLAN=[ ['genel'],['genel'], ['siyah'],['siyahYakin'],['siyahYakin'], ['beyaz'],['beyazYakin'], ['milia'],['miliaYakin'], ['ben'],['benYakin'],
+  ['et'],['etGenis'],['etGenis'], ['leke'], ['abcde'],['abcde'], ['kapanis'] ];
+function kamera(t){
+  // her cümle başında bir öncekinden geçiş (1.1 sn)
+  let i=0; for(let k=0;k<Z.length;k++) if(t>=Z[k]-0.25) i=k;
+  const a=durak(PLAN[Math.max(0,i-1)][0]), b=durak(PLAN[i][0]);
+  const k=io(seg(t,Z[i]-0.25,Z[i]+1.15)); const v=a.map((x,j)=>lerp(x,b[j],i===0?1:k));
+  // yavaş sürüklenme
+  const dr=Math.sin(t*.21)*1.2, dz=Math.sin(t*.17)*.3;
+  const [x,y,z,u,el,az]=v; const e=(el)*Math.PI/180, A=(az+dr)*Math.PI/180;
+  cam.position.set(x+Math.sin(A)*Math.cos(e)*u, y+Math.sin(e)*u+dz, z+Math.cos(A)*Math.cos(e)*u);
+  cam.lookAt(x,y,z);
+  return i;
+}
+
+// ---------- katman (2B) : başlık, etiket, altyazı, ABCDE
+const ov=document.getElementById('ov'), O=ov.getContext('2d');
+const BASLIK={2:['1','SİYAH NOKTA','açık komedon'],5:['2','BEYAZ NOKTA','kapalı komedon'],7:['3','MİLİA','keratin kisti'],9:['4','BEN','melanositik nevüs'],11:['5','ET BENİ','akrokordon'],14:['6','GÜNEŞ LEKESİ','solar lentigo'],15:['!','DİKKAT','ABCDE kuralı']};
+function bolumBul(i){ let b=null; for(const k of Object.keys(BASLIK).map(Number)) if(i>=k) b=k; return i>=17?null:b; }
+function yuvarlak(x,y,w,h,r){ O.beginPath(); O.moveTo(x+r,y); O.arcTo(x+w,y,x+w,y+h,r); O.arcTo(x+w,y+h,x,y+h,r); O.arcTo(x,y+h,x,y,r); O.arcTo(x,y,x+w,y,r); O.closePath(); }
+function proj(x,y,z){ const v=new THREE.Vector3(x,y,z).project(cam); return [(v.x*.5+.5)*W,(-v.y*.5+.5)*H]; }
+function etiket(txt,p3,dx,dy,k,renk='#ffffff'){
+  if(k<=0) return; const [px,py]=proj(...p3); const x=px+dx, y=py+dy;
+  O.save(); O.globalAlpha=k; O.strokeStyle='rgba(255,255,255,.95)'; O.lineWidth=4; O.beginPath(); O.moveTo(px,py); O.lineTo(x,y); O.stroke();
+  O.fillStyle='#fff'; O.beginPath(); O.arc(px,py,9,0,7); O.fill(); O.fillStyle='#1b1016'; O.beginPath(); O.arc(px,py,4,0,7); O.fill();
+  O.font='700 40px Inter'; const w=O.measureText(txt).width+44; const bx=dx<0?x-w:x;
+  yuvarlak(bx,y-32,w,64,32); O.fillStyle='rgba(24,14,20,.82)'; O.fill(); O.strokeStyle=renk; O.lineWidth=3; O.stroke();
+  O.fillStyle=renk; O.textAlign='left'; O.textBaseline='middle'; O.fillText(txt,bx+22,y+2); O.restore();
+}
+const ETIKET={ // cümle -> [metin, nokta3B, dx, dy]
+  2:[['gözenek ağzı açık',[REG.siyah,0.02,ZF],180,-260]],
+  3:[['yağ bezi',[REG.siyah+.55,-1.05,ZF],200,130],['sebum + ölü hücre',[REG.siyah,-0.6,ZF],170,-40]],
+  4:[['oksitlenme → siyah',[REG.siyah,-0.05,ZF],-120,-230]],
+  5:[['ince deri örtüsü',[REG.beyaz,0.1,ZF],170,-230],['beyaz tıkaç',[REG.beyaz,-0.5,ZF],-170,60]],
+  6:[['iltihap',[REG.beyaz,-1.35,ZF],170,80]],
+  7:[['sert, inci gibi',[REG.milia,-.35,ZF],170,-230]],
+  8:[['keratin kisti',[REG.milia,-.36,ZF],-180,170]],
+  9:[['melanosit kümeleri',[REG.ben,-.55,ZF],180,150]],
+  10:[['UV ışını',[REG.ben,.9,ZF],170,-120]],
+  11:[['ince sap',[REG.et+.08,.2,ZF],190,60],['kolajen + damar',[REG.et,.62,ZF],-200,-170]],
+  13:[['insülin direnci?',[REG.et,.9,ZF-.2],-60,-260]],
+  14:[['yılların UV birikimi',[REG.leke,0,ZF-.3],-60,-280]],
+};
+function kelimeler(t){ // aktif cümle için 2 satırlık parça + vurgu
+  let idx=-1; for(let i=0;i<KEL.length;i++){ if(t>=KEL[i].a-0.05) idx=i; }
+  if(idx<0) return null; const c=KEL[idx].c; if(t>ZS[c]+0.5) return null;
+  const ws=KEL.map((k,i)=>({...k,i})).filter(k=>k.c===c);
+  // 5-6 kelimelik parçalar
+  const par=[]; let cur=[]; for(const w of ws){ cur.push(w); if(cur.length>=5 || /[.,?!:]$/.test(w.w)&&cur.length>=3){ par.push(cur); cur=[]; } } if(cur.length) par.push(cur);
+  const p=par.find(p=>p.some(w=>w.i===idx)) || par[par.length-1]; return {p,idx};
+}
+function altyazi(t){
+  const r=kelimeler(t); if(!r) return; const {p,idx}=r;
+  O.save(); O.font='900 66px Inter'; O.textBaseline='middle'; O.textAlign='left';
+  const sw=O.measureText(' ').width; const sat=[[]]; let lw=0;
+  for(const w of p){ const ww=O.measureText(w.w).width; if(lw+ww>900 && sat[sat.length-1].length){ sat.push([]); lw=0; } sat[sat.length-1].push([w,ww]); lw+=ww+sw; }
+  const y0=1560-(sat.length-1)*42;
+  sat.forEach((s,j)=>{ const tw=s.reduce((a,[_,ww])=>a+ww+sw,-sw); let x=W/2-tw/2; const y=y0+j*86;
+    for(const [w,ww] of s){ const ak=w.i===idx, gec=w.i<idx;
+      O.lineWidth=14; O.strokeStyle='rgba(15,8,12,.9)'; O.lineJoin='round'; O.strokeText(w.w,x,y);
+      O.fillStyle=ak?'#ffd34d':(gec?'#ffffff':'rgba(255,255,255,.88)'); O.fillText(w.w,x,y); x+=ww+sw; } });
+  O.restore();
+}
+function marka(t){ O.save(); O.font='800 30px Inter'; O.fillStyle='rgba(255,255,255,.85)'; O.textAlign='left'; O.fillText('KOZMOS LAB',60,96);
+  O.font='500 28px Inter'; O.fillStyle='rgba(255,255,255,.6)'; O.fillText('Deri Atlası',60,134); O.restore(); }
+function bolumBaslik(i,t){
+  const b=bolumBul(i); if(b==null) return; const [n,ad,alt]=BASLIK[b]; const k=oc(seg(t,Z[b]-.1,Z[b]+.6));
+  O.save(); O.globalAlpha=k; const y=250+(1-k)*30;
+  O.fillStyle=b===15?'#ff5a4f':'#ffd34d'; O.beginPath(); O.arc(112,y,46,0,7); O.fill();
+  O.fillStyle='#1b1016'; O.font='900 52px Inter'; O.textAlign='center'; O.textBaseline='middle'; O.fillText(n,112,y+3);
+  O.textAlign='left'; O.fillStyle='#fff'; O.font='900 76px Inter'; O.fillText(ad,182,y-8);
+  O.fillStyle='rgba(255,255,255,.7)'; O.font='600 36px Inter'; O.fillText(alt,186,y+52); O.restore();
+}
+function kanca(t){ // ilk iki cümle: büyük yazı
+  const k=seg(t,0,.5)*(1-seg(t,ZS[1]+.1,ZS[1]+.6)); if(k<=0) return;
+  O.save(); O.globalAlpha=k; O.textAlign='center'; O.textBaseline='middle';
+  O.font='900 92px Inter'; O.lineWidth=16; O.strokeStyle='rgba(15,8,12,.85)'; O.lineJoin='round';
+  const s1='Siyah noktalar', s2='KİR DEĞİL.'; O.strokeText(s1,W/2,330); O.fillStyle='#fff'; O.fillText(s1,W/2,330);
+  const k2=oc(seg(t,Z[0]+.9,Z[0]+1.4)); O.save(); O.translate(W/2,450); O.scale(.7+.3*k2,.7+.3*k2); O.globalAlpha=k*k2; O.font='900 120px Inter';
+  O.strokeText(s2,0,0); O.fillStyle='#ffd34d'; O.fillText(s2,0,0); O.restore();
+  const k3=seg(t,Z[1],Z[1]+.5); if(k3>0){ O.globalAlpha=k*k3; O.font='800 54px Inter'; O.strokeText('Peki ne?',W/2,560); O.fillStyle='#fff'; O.fillText('Peki ne?',W/2,560); }
+  O.restore();
+}
+function benCiz(x,y,r,tip,t){ // ABCDE simgeleri
+  O.save(); O.translate(x,y);
+  const R=rng(tip*13+5); O.beginPath();
+  const n=40; for(let i=0;i<=n;i++){ const a=i/n*6.283; let rr=r;
+    if(tip===1) rr=r*(1+.35*Math.sin(a)+.15*Math.cos(2*a)); if(tip===2) rr=r*(1+.18*Math.sin(a*7)+.1*Math.sin(a*13)); if(tip===4) rr=r*1.35;
+    const px=Math.cos(a)*rr*(tip===1?1.1:1), py=Math.sin(a)*rr; i?O.lineTo(px,py):O.moveTo(px,py); }
+  O.closePath();
+  if(tip===3){ const g=O.createLinearGradient(-r,-r,r,r); g.addColorStop(0,'#2a140a'); g.addColorStop(.4,'#8a4a2a'); g.addColorStop(.6,'#c0504a'); g.addColorStop(1,'#3a3f6a'); O.fillStyle=g; }
+  else O.fillStyle='#5a2f1b';
+  O.fill(); if(tip===5){ O.strokeStyle='#ffd34d'; O.lineWidth=5; O.setLineDash([10,8]); O.beginPath(); O.arc(0,0,r*(1.2+.25*Math.sin(t*3)),0,7); O.stroke(); }
+  O.restore(); }
+function abcde(t){
+  if(Z.length<17) return; const a=Z[15], b=ZS[16]+.6; const kk=seg(t,a,a+.5)*(1-seg(t,b,b+.5)); if(kk<=0) return;
+  O.save(); O.globalAlpha=kk; yuvarlak(70,420,940,860,44); O.fillStyle='rgba(22,12,18,.86)'; O.fill(); O.strokeStyle='rgba(255,90,79,.9)'; O.lineWidth=4; O.stroke();
+  O.fillStyle='#fff'; O.font='800 44px Inter'; O.textAlign='left'; O.fillText('Ben şunlardan birini gösteriyorsa:',120,500);
+  const S5=[['A','Asimetri','iki yarısı birbirine benzemez'],['B','Düzensiz kenar','tırtıklı, bulanık sınır'],['C','Birden çok renk','kahve, siyah, kırmızı, mavi'],['D','Çap > 6 mm','silgi ucundan büyük'],['E','Değişim','boyut, renk, şekil değişir']];
+  const ws=KEL.filter(k=>k.c===16); const anahtar=[0,1,3,5,10].map(j=>ws[Math.min(j,ws.length-1)]?.a ?? Z[16]+j*.5);
+  S5.forEach(([h1,b1,c1],i)=>{ const k=oc(seg(t,anahtar[i]-.1,anahtar[i]+.35)); if(k<=0) return; const y=600+i*140;
+    O.save(); O.globalAlpha=kk*k; O.translate((1-k)*60,0);
+    O.fillStyle='#ff5a4f'; O.font='900 70px Inter'; O.fillText(h1,120,y+24);
+    benCiz(250,y,34,i+1,t);
+    O.fillStyle='#fff'; O.font='800 46px Inter'; O.fillText(b1,320,y+4); O.fillStyle='rgba(255,255,255,.65)'; O.font='500 32px Inter'; O.fillText(c1,320,y+48); O.restore(); });
+  O.restore();
+}
+function kapanis(t){ const i=17; if(Z.length<18) return; const k=oc(seg(t,Z[i]+.2,Z[i]+1)); if(k<=0) return;
+  O.save(); O.globalAlpha=k; O.textAlign='center'; O.textBaseline='middle'; O.lineJoin='round';
+  O.font='900 84px Inter'; O.lineWidth=16; O.strokeStyle='rgba(15,8,12,.85)'; O.strokeText('Derideki noktalar',W/2,330); O.fillStyle='#fff'; O.fillText('Derideki noktalar',W/2,330);
+  O.font='600 34px Inter'; O.fillStyle='rgba(255,255,255,.75)'; O.fillText('siyah nokta · beyaz nokta · milia · ben · et beni · leke',W/2,410);
+  O.font='500 28px Inter'; O.fillStyle='rgba(255,255,255,.6)'; O.fillText('Bilgilendirme amaçlıdır. Tanı ve tedavi için dermatoloğa başvurun.',W/2,1780); O.restore(); }
+function bilgi(t){ // kalıcı küçük uyarı
+  O.save(); O.font='500 24px Inter'; O.fillStyle='rgba(255,255,255,.45)'; O.textAlign='right'; O.fillText('Kaynak: NCI, AAD, Cleveland Clinic, DermNet',W-50,96); O.restore(); }
+
+// ---------- sahne parametreleri
+function param(t){
+  const P={}; const s=(i,a=0,b=1)=>seg(t,Z[i]+a,Z[i]+b);
+  P.siyah={ dolu: Math.max(.25,oc(s(3,0,2.6))), akis: s(3,0,.6)*(1-s(4,0,.6)), o2: s(4,.2,.8)*(1-seg(t,ZS[4],ZS[4]+.6)), oks: Math.max(io(s(4,.8,3.2)), t<Z[2]?1:0) };
+  if(t<Z[3]) { P.siyah.dolu=1; P.siyah.oks=1; }  // ilk bakış: tam siyah nokta
+  if(t>=Z[3] && t<Z[4]) { P.siyah.oks=0; }
+  P.beyaz={ sik: io(s(6,.3,1.6)), iltihap: io(s(6,.8,2.4)), yirtik: s(6,.6,1.4), hava: s(5,1.5,2.2)*(1-s(6,0,.5)), sikOk: s(6,0,.4)*(1-seg(t,ZS[6],ZS[6]+.5)) };
+  if(t>Z[7]) {P.beyaz.sik=0; P.beyaz.iltihap=0; P.beyaz.yirtik=0;}
+  P.milia={ boy: Math.max(.0,oc(s(7,0,1)))||(t<Z[7]?1:0), sert: s(7,.6,1.2)*(1-s(8,0,.5)) }; if(t<Z[7]) P.milia.boy=1;
+  P.ben={ kume: t<Z[9]?1:Math.max(.08,oc(s(9,.2,3.0))), hucre: s(9,.3,1)*(1-s(10,0,.5)), gunes: s(10,1.2,2)*(1-seg(t,ZS[10],ZS[10]+.6)) };
+  P.et={ boy: t<Z[11]?1:oc(s(11,0,1.6)), ic: t<Z[11]?1:s(11,2.5,3.6), sur: s(12,0,.6)*(1-seg(t,ZS[12],ZS[12]+.5)) };
+  P.leke={ mel: t<Z[14]?1:oc(s(14,0,2.5)), gunes: s(14,.2,.8)*(1-seg(t,ZS[14],ZS[14]+.5)) };
+  return P;
+}
+const ADLAR={siyah:boyaSiyah,beyaz:boyaBeyaz,milia:boyaMilia,ben:boyaBen,et:boyaEt,leke:boyaLeke};
+window.kare=function(t){
+  const i=kamera(t); const P=param(t);
+  // yalnız kamerada görünen bölgeleri her kare boya
+  for(const ad in BOLGE){ const B=BOLGE[ad]; const [sx]=proj(B.cx,0,ZF); if(sx<-1600||sx>W+1600){ continue; }
+    B.boya(B,P[ad],t); B.tex.needsUpdate=true; }
+  // et beni 3B ölçek
+  etMesh.scale.set(lerp(.2,1,P.et.boy),lerp(.05,1,P.et.boy),lerp(.2,1,P.et.boy));
+  R3.render(scene,cam);
+  O.clearRect(0,0,W,H);
+  // üst/alt kararma (okunurluk)
+  let g=O.createLinearGradient(0,0,0,600); g.addColorStop(0,'rgba(10,5,8,.55)'); g.addColorStop(1,'rgba(10,5,8,0)'); O.fillStyle=g; O.fillRect(0,0,W,600);
+  g=O.createLinearGradient(0,1300,0,H); g.addColorStop(0,'rgba(10,5,8,0)'); g.addColorStop(1,'rgba(10,5,8,.7)'); O.fillStyle=g; O.fillRect(0,1300,W,H-1300);
+  marka(t); bilgi(t); kanca(t); bolumBaslik(i,t);
+  const et=ETIKET[i]; if(et && t<ZS[i]+.4) et.forEach(([tx,p3,dx,dy],j)=>etiket(tx,p3,dx,dy,oc(seg(t,Z[i]+.5+j*.5,Z[i]+1.0+j*.5))));
+  abcde(t); kapanis(t); altyazi(t);
+};
+window.SURE=()=>ZS[ZS.length-1]+2.0;
+await zamanYukle();
+await document.fonts.load('900 40px Inter'); await document.fonts.load('700 40px Inter'); await document.fonts.load('500 40px Inter');
+window.kare(+(q.get('t')||0));
+document.body.dataset.ready='1';
+</script></body></html>

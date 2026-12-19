@@ -72,7 +72,10 @@ def state(t):
     t = min(t, SEG[-1][1] - 1e-4)
     i = next((k for k, (a, b) in enumerate(SEG) if t < b), len(SEG) - 1)
     a, b = SEG[i]; u = clamp((t - a) / (b - a))
-    st = dict(i=i, u=u, hs=-2, hc=-2, lake=-1, mid=1, cof=0, tun=0, ph=0, turb=0, roof=0, trucks=0, cranes=0, pow=0, spill=0, gold=0, closed=0)
+    HKn = int(os.environ.get('BARAJ_HARITA', '0'))      # açılıştan sonraki harita bölümleri (render edilmez)
+    ismap = 1 <= i <= HKn
+    i = 0 if (i == 0 or ismap) else i - HKn
+    st = dict(map=ismap, i=i, u=u, hs=-2, hc=-2, lake=-1, mid=1, cof=0, tun=0, ph=0, turb=0, roof=0, trucks=0, cranes=0, pow=0, spill=0, gold=0, closed=0)
     def FIN(): st.update(hs=HD, hc=HD + .05, lake=15.6, mid=0, cof=0, ph=1, spill=1)
     if i == 0: FIN()
     elif i == 1: pass
@@ -682,6 +685,9 @@ os.makedirs(OUT, exist_ok=True)
 F1 = min(F1, NF)
 KL = [int(x) for x in os.environ['KARELER'].split(',')] if os.environ.get('KARELER') else range(F0, F1 + 1)
 for f in KL:
+    if S[f - 1].get('map'):
+        from PIL import Image as _I
+        _I.new('RGB', (sc.render.resolution_x, sc.render.resolution_y)).save(os.path.join(OUT, f'f_{f:05d}.png')); continue
     sc.frame_set(f); sc.render.filepath = os.path.join(OUT, f'f_{f:05d}.png')
     bpy.ops.render.render(write_still=True)
     print(f'NOT: kare {f}/{NF}', flush=True)

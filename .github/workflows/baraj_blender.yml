@@ -11,6 +11,7 @@ on:
       boy: {description: "kret uzunluğu m", required: false, default: "1800"}
       govde: {description: "gövde yüksekliği m", required: false, default: "169"}
       gol: {description: "göl kotu m (DEM'de göl yoksa)", required: false, default: "0"}
+      harita: {description: "harita bölüm sayısı", required: false, default: "0"}
       parcalar: {description: "JSON parça listesi", required: false, default: "[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]"}
 jobs:
   render:
@@ -34,7 +35,7 @@ jobs:
           DJ=$GITHUB_WORKSPACE/${{ inputs.dur }}; NF=$(python3 -c "import json,sys;D=json.load(open(sys.argv[1]));print(int(round((sum(D)+1.2)*24)))" $DJ)
           P=${{ matrix.parca }}; N=$(( (NF + 19) / 20 )); A=$(( P * N + 1 )); B=$(( (P + 1) * N )); [ $B -gt $NF ] && B=$NF
           echo "kareler $A-$B / $NF"
-          DM="${{ inputs.dem }}"; [ -n "$DM" ] && export BARAJ_DEM=$GITHUB_WORKSPACE/$DM BARAJ_KRET=${{ inputs.boy }} BARAJ_GOVDE=${{ inputs.govde }} BARAJ_GOL=${{ inputs.gol }} BARAJ_LEN=$(python3 -c "print(${{ inputs.boy }}/10+8)"); BARAJ_TIP=${{ inputs.tip }} python3 sahne.py $DJ $A $B /tmp/k ${{ inputs.genislik }} ${{ inputs.ornek }} 2>&1 | grep -E '^NOT:|Error|Traceback' 
+          DM="${{ inputs.dem }}"; [ -n "$DM" ] && export BARAJ_DEM=$GITHUB_WORKSPACE/$DM BARAJ_KRET=${{ inputs.boy }} BARAJ_GOVDE=${{ inputs.govde }} BARAJ_GOL=${{ inputs.gol }} BARAJ_LEN=$(python3 -c "print(${{ inputs.boy }}/10+8)"); export BARAJ_HARITA=${{ inputs.harita }}; BARAJ_TIP=${{ inputs.tip }} python3 sahne.py $DJ $A $B /tmp/k ${{ inputs.genislik }} ${{ inputs.ornek }} 2>&1 | grep -E '^NOT:|Error|Traceback' 
           ffmpeg -loglevel error -y -framerate 24 -start_number $A -i /tmp/k/f_%05d.png -c:v libx264 -preset slow -crf 14 -pix_fmt yuv420p /tmp/parca_$(printf %02d $P).mp4
           ls -la /tmp/parca_*.mp4
       - uses: actions/upload-artifact@v4

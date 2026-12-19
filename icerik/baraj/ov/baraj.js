@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { kur as haritaKur, ciz as haritaCiz } from './harita.js';
 
 // ---------------- ayarlar ----------------
 const Q = new URLSearchParams(location.search);
@@ -15,6 +16,7 @@ window.TOTAL = Math.round(TOTAL_SEC * FPS);
 
 // ekran metinleri (seslendirmeyle aynı sırada; sayılar rakamla)
 const CFG = window.CFG || {};
+const HK = (CFG.harita && CFG.harita.K) || 0;   // harita (nehir hikâyesi) bölüm sayısı, açılıştan hemen sonra
 const CAP = CFG.cap || [
   "Fırat'ı durdurmak için sıfırdan bir dağ inşa ettiler. Atatürk Barajı nasıl yapıldı?",
   "4 Kasım 1983. Şanlıurfa ile Adıyaman arasında, Fırat'ın aktığı derin bir vadi.",
@@ -305,10 +307,13 @@ for (const dx of [-3, 3]) {
 // her an için: baraj yüksekliği, çekirdek, su seviyesi, görünürlükler
 function state(t) {
   const s = SEG.findIndex(([a, b]) => t < b); const i = s < 0 ? SEG.length - 1 : s;
+  const oi = i === 0 ? 0 : (i <= HK ? -1 : i - HK);
   const [a, b] = SEG[i], u = clamp((t - a) / (b - a));
   const st = { i, u, hs: -2, hc: -2, lake: -1, midRiver: 1, cof: 0, tun: 0, pen: 0, ph: 0, turb: 0, roofOff: 0, trucks: 0, cranes: 0, pow: 0, spill: 0, year: 1983, bar: 0, tunClosed: 0 };
   const FIN = () => Object.assign(st, { hs: HD, hc: HD + .05, lake: 15.6, midRiver: 0, cof: 0, ph: 1, spill: 1, year: 2026 });
-  switch (i) {
+  st.oi = oi; st.map = oi < 0;
+  switch (oi) {
+    case -1: FIN(); break;
     case 0: FIN(); break;
     case 1: st.year = 1983; break;
     case 2: st.cof = sm(.05, .4, u); st.tun = sm(.15, .45, u); st.midRiver = 1 - sm(.55, .85, u); st.year = 1984; break;
@@ -352,31 +357,31 @@ function setCam(st, t) {
 // ---------------- metin ----------------
 const $ = id => document.getElementById(id);
 function setText(st, t) {
-  const i = st.i, [a, b] = SEG[i];
+  const i = st.i, [a, b] = SEG[i]; const oi = st.oi;
   // altyazı: kelime kelime
   const words = CAP[i].split(' '), n = words.length;
   const p = clamp((t - a - .15) / Math.max(.5, (b - a) - .5));
   const k = Math.floor(p * n);
   const lo = Math.floor(k / 7) * 7, chunk = words.slice(lo, lo + 7);
   $('cap').firstChild.innerHTML = chunk.map((w, j) => (lo + j === Math.min(k, n - 1)) ? `<b>${w}</b>` : w).join(' ');
-  $('title').innerHTML = i === 0 ? (CFG.ad || 'ATATÜRK BARAJI') + (CFG.yer ? `<div style="font-size:38px;font-weight:800;margin-top:8px">📍 ${CFG.yer}</div>` : '') : (i === 1 && CFG.yer ? `<div style="font-size:38px;font-weight:800">📍 ${CFG.yer}</div>` : '');
-  $('title').style.opacity = i === 0 ? 1 : (i === 1 ? sm(SEG[1][0], SEG[1][0] + .4, t) : 0);
-  const showYear = i >= 1 && i <= 8;
+  $('title').innerHTML = i === 0 ? (CFG.ad || 'ATATÜRK BARAJI') + (CFG.yer ? `<div style="font-size:38px;font-weight:800;margin-top:8px">📍 ${CFG.yer}</div>` : '') : (oi === 1 && CFG.yer ? `<div style="font-size:38px;font-weight:800">📍 ${CFG.yer}</div>` : '');
+  $('title').style.opacity = i === 0 ? 1 : (oi === 1 ? sm(SEG[i][0], SEG[i][0] + .4, t) : 0);
+  const showYear = oi >= 1 && oi <= 8;
   if (CFG.yil && CFG.yil[i]) { const y = CFG.yil[i]; st.year = Math.round(lerp(y[0], y[1], st.u)); }
   $('year').textContent = showYear ? st.year : '';
-  $('bar').style.opacity = showYear && i >= 3 ? 1 : 0;
+  $('bar').style.opacity = showYear && oi >= 3 ? 1 : 0;
   $('bar').firstChild.style.width = (st.bar * 100).toFixed(1) + '%';
-  $('barl').textContent = showYear && i >= 3 ? `GÖVDE ${Math.round(clamp((st.hs + 2) / (HD + 2)) * (CFG.yukseklik || 169))} m` : '';
+  $('barl').textContent = showYear && oi >= 3 ? `GÖVDE ${Math.round(clamp((st.hs + 2) / (HD + 2)) * (CFG.yukseklik || 169))} m` : '';
   const ch = CHIP[i], u = st.u;
   if (ch && u > .12) {
     const o = sm(.12, .25, u) * (1 - sm(.9, 1, u));
     let big = ch[0];
-    if (i === 5) big = Math.round(clamp((st.hs + 2) / (HD + 2)) * (CFG.yukseklik || 169)) + ' m';
-    if (i === 9 && !CFG.chip) big = Math.round(2400 * sm(.15, .7, u)).toLocaleString('tr-TR') + ' MW';
+    if (oi === 5) big = Math.round(clamp((st.hs + 2) / (HD + 2)) * (CFG.yukseklik || 169)) + ' m';
+    if (oi === 9 && !CFG.chip) big = Math.round(2400 * sm(.15, .7, u)).toLocaleString('tr-TR') + ' MW';
     $('chip').innerHTML = `<span style="transform:scale(${.85 + .15 * o})">${big}<small>${ch[1]}</small></span>`;
     $('chip').style.opacity = o;
   } else $('chip').style.opacity = 0;
-  $('xray').textContent = (i === 2 || i === 6) ? '◉ KESİT GÖRÜNÜM' : (i === 3 ? '◉ GÖVDE KESİTİ' : '');
+  $('xray').textContent = (oi === 2 || oi === 6) ? '◉ KESİT GÖRÜNÜM' : (oi === 3 ? '◉ GÖVDE KESİTİ' : '');
   $('fade').style.opacity = sm(TOTAL_SEC - .9, TOTAL_SEC, t);   // başta karartma yok (Shorts ilk karesi parlak olmalı)
   // sahne geçişlerinde kısa beyaz flaş
   let f = 0; for (let j = 1; j < SEG.length; j++) f = Math.max(f, 1 - clamp(Math.abs(t - SEG[j][0]) / .12));
@@ -426,9 +431,15 @@ function setFrame(fr) {
   const gold = st.i >= 9 ? sm(0, 1, st.i === 9 ? st.u : 1) : 0;
   sun.color.set('#fff1d6').lerp(new THREE.Color('#ffb36b'), gold * .8);
   sun.position.set(lerp(160, 260, gold), lerp(220, 110, gold), lerp(120, -60, gold));
+  if (HK) {
+    const hm = $('harita');
+    if (st.map) { const [a0, b0] = SEG[st.i]; hm.style.opacity = st.i === 1 ? sm(a0, a0 + .3, t) : (st.i === HK ? 1 - sm(b0 - .3, b0, t) : 1); haritaCiz(CFG.harita, st.i, st.u); }
+    else hm.style.opacity = 0;
+  }
   setCam(st, t); setText(st, t);
   if (!OV) renderer.render(scene, camera);
 }
+if (HK) await haritaKur(document.getElementById('harita'));
 window.setFrame = setFrame;
 setFrame(0);
 window.READY = true;

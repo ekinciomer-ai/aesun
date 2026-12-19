@@ -4,7 +4,11 @@ import json, sys, wave, numpy as np
 from scipy.signal import butter, sosfilt
 SR = 44100
 D = json.load(open(sys.argv[1])); ON = sys.argv[2]; OUT = sys.argv[3]
-SEG = np.concatenate([[0], np.cumsum(D)]); T = SEG[-1] + 1.2; N = int(SR * T)
+import os
+K = int(os.environ.get('BARAJ_HARITA', '0'))
+DA = D; SEGA = np.concatenate([[0], np.cumsum(DA)]); T = SEGA[-1] + 1.2; N = int(SR * T)
+# efekt zaman çizelgesi eski (haritasız) bölüm numaralarıyla yazıldı: harita bölümlerini atla
+D = [DA[0]] + list(DA[K + 1:]); SEG = np.array([SEGA[0]] + list(SEGA[K + 1:]))
 rng = np.random.default_rng(5)
 mus = np.zeros((N, 2)); fx = np.zeros((N, 2)); vo = np.zeros((N, 2))
 t = np.arange(N) / SR
@@ -22,7 +26,7 @@ m2f = lambda m: 440 * 2 ** ((m - 69) / 12)
 # ---- müzik: Dm - Bb - F - C, yavaş epik yatak, sona doğru yükselir ----
 BPM = 84; bar = 4 * 60 / BPM
 prog = [[50, 53, 57], [46, 50, 53], [41, 45, 48], [48, 52, 55]]
-intensity = np.interp(t, [0, SEG[1], SEG[4], SEG[6], SEG[8], SEG[9], T - 3, T], [.7, .45, .6, .8, .95, 1, 1, 0])
+intensity = np.interp(t, [0, SEGA[1], SEG[1], SEG[4], SEG[6], SEG[8], SEG[9], T - 3, T], [.7, .4, .45, .6, .8, .95, 1, 1, 0])
 k = 0
 while k * bar < T:
     ch = prog[k % 4]; st = k * bar; n = int(bar * SR * 1.05); tt = np.arange(n) / SR
@@ -75,7 +79,8 @@ def ding():
 
 add(fx, wind(T), 0, .05)
 add(fx, boom(), .05, .5)
-for s in SEG[1:-1]: add(fx, whoosh(), s - .3, .35)
+for s in SEGA[1:-1]: add(fx, whoosh(), s - .3, .35)
+for j in range(1, K + 1): add(fx, ding() * .5, SEGA[j] + .3, .12)   # harita: işaret sesi
 add(fx, water(D[1]), SEG[1], .10)                                   # nehir
 add(fx, water(D[2] * .6), SEG[2] + D[2] * .4, .16, pan=-.6)         # tünele akış
 add(fx, rumble(D[3] * .7), SEG[3] + D[3] * .3, .5)                  # kazı
@@ -90,12 +95,12 @@ for j in range(int(D[9] * 5 * .55)): add(fx, tick(), SEG[9] + D[9] * .15 + j / 5
 add(fx, ding(), SEG[10], .25)
 
 # ---- anlatım ----
-for i in range(len(D)):
+for i in range(len(DA)):
     w = wave.open(f"{ON}{i:02d}.wav"); ch = w.getnchannels(); fr = w.getframerate()
     a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
     a = a.reshape(-1, ch).mean(1)
     if fr != SR: a = np.interp(np.arange(int(len(a) * SR / fr)) * fr / SR, np.arange(len(a)), a)
-    add(vo, a, SEG[i] + .1, 1.0)
+    add(vo, a, SEGA[i] + .1, 1.0)
 v = np.abs(vo).max(1); k = int(SR * .3); env = np.convolve(v, np.ones(k) / k, 'same')
 duck = np.convolve(np.where(env > .015, .45, 1.0), np.ones(int(SR * .25)) / int(SR * .25), 'same')
 def norm(x, p): m = np.abs(x).max(); return x / m * p if m > 0 else x

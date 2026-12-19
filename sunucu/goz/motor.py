@@ -182,12 +182,17 @@ def nms(d, iou=0.45):
 
 
 def buyukleri_at(d, h, w, oran=0.45):
-    """Tek bir meyve/hayvan aranırken bütün ağacı ya da bütün kümeyi saran dev kutuları atar."""
+    """Tek bir meyve/hayvan aranırken bütün ağacı ya da bütün kümeyi saran dev kutuları atar (tür başına)."""
     if len(d) <= 3:
         return d
     alan = (d.xyxy[:, 2] - d.xyxy[:, 0]) * (d.xyxy[:, 3] - d.xyxy[:, 1])
-    ort = np.median(alan)
-    keep = (alan < oran * h * w) & (alan < 25 * max(ort, 1))
+    keep = np.ones(len(d), bool)
+    for c in np.unique(d.class_id):
+        s = d.class_id == c
+        if s.sum() <= 3:
+            continue
+        ort = np.median(alan[s])
+        keep &= ~s | ((alan < oran * h * w) & (alan < 25 * max(ort, 1)))
     return d[keep]
 
 
@@ -628,8 +633,13 @@ def bitki_analiz(yol, meyveler, hassasiyet, cikti_klasor, ilerleme=lambda p, m: 
         sonuc["uyarilar"].append("Yeşil bitki bulunamadı. Fotoğraf bitkiyi göstermeli.")
         satir, sut = np.array([]), np.array([])
     else:
-        satir = np.where(m.sum(1) > 0.004 * w)[0]
-        sut = np.where(m.sum(0) > 0.004 * h)[0]
+        n_, lab_, st_, _ = cv2.connectedComponentsWithStats(m, 8)
+        ana = np.zeros_like(m)
+        for i_ in range(1, n_):
+            if st_[i_, cv2.CC_STAT_AREA] >= 0.015 * m.sum():
+                ana[lab_ == i_] = 1
+        satir = np.where(ana.sum(1) > 0.002 * w)[0]
+        sut = np.where(ana.sum(0) > 0.002 * h)[0]
     ust, alt = (int(satir.min()), int(satir.max())) if len(satir) else (0, 0)
     sol, sag = (int(sut.min()), int(sut.max())) if len(sut) else (0, 0)
     hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)

@@ -14,6 +14,7 @@ import sozluk
 PLAN = [
     ("bus.jpg", "foto", "insan, otobüs", {}),
     ("domates.jpg", "foto", "domates", {"detayli": True}),
+    ("domates.jpg", "foto", "domates", {}),
     ("tavuk.jpg", "foto", "tavuk", {"detayli": True}),
     ("erik.jpg", "foto", "erik", {"detayli": True}),
     ("bulut.jpg", "foto", "bulut", {}),

@@ -65,6 +65,17 @@ def denetle(wav, sr, metin, yol):
                 kes_sn = kel[idx_w].end + 0.32
     return puan, kes_sn, " ".join(duyulan), fazla
 
+def tr_hazirla(metin, js):
+    """Türkçe telaffuz düzeltmesi. Model metni Python lower() ile küçültüyor: 'I'->'i', 'İ'->'i̇' olur
+    (Irak->irak, Ilısu->ilısu) ve özel adlar yabancı gibi okunur. Önce Türkçe kuralla küçült,
+    özel ad eklerindeki kesme işaretini kaldır (Elazığ'da -> elazığda), iş dosyasındaki 'telaffuz' sözlüğünü uygula."""
+    if js.get("tr_duzelt", True) is False:
+        return metin
+    for k, v in (js.get("telaffuz") or {}).items():
+        metin = re.sub(rf"(?<!\w){re.escape(k)}", v, metin)
+    metin = re.sub(r"(?<=\w)['’](?=\w)", "", metin)
+    return metin.replace("I", "ı").replace("İ", "i").lower()
+
 for f in isler:
     js = json.load(open(os.path.join(KUY, f), encoding="utf-8"))
     kod = js["kod"]
@@ -82,7 +93,7 @@ for f in isler:
             torch.manual_seed(1200 + d * 137 + idx_p * 17)
             with torch.inference_mode():
                 wav = model.generate(
-                    p["metin"],
+                    tr_hazirla(p["metin"], js),
                     language_id="tr",
                     audio_prompt_path=js["ref"],
                     exaggeration=ex if d < 2 else max(0.36, ex - 0.10),

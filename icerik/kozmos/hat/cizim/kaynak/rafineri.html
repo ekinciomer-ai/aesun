@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Kozmos Lab · Çizim Seti · Rafineri</title>
+<link rel="stylesheet" href="lib/pafta.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head><body>
+<script type="module">
+import {pafta} from './lib/pafta.js';
+const P = pafta({ad:'Petrol Rafinerisi', no:'KZ-RAF-001', kart:'ENERJİ · HAM PETROLDEN YAKITA', golge:46, zemin:-1,
+  fazlar:[['ISIT','--pw'],['BUHARLAŞ','--co'],['AYRIŞ','--blue'],['ÇEK','--in']], ticks:['fırın','kolon','tepsi','benzin','motorin']}, {
+  kapak:{on:[0,1,2,3], ortho:50, cam:[42,30,60], look:[-1,10,0], sheet:'1 / 3', scale:'1:1000',
+    h1:'Ham petrol <em>hiçbir motora</em> doğrudan girmez.',
+    lede:'Rafineri onu önce ısıtır, sonra uzun bir kolonda kaynama noktalarına göre ayırır. Her yükseklikten ayrı bir yakıt alınır.',
+    figtag:'FIG. 01', figtxt:'Atmosferik damıtma ünitesi · genel görünüş', figshow:'KESİT · AKIŞ', pn:'01–08', pt:'Tüm ünite', pq:'"ısıt, yükselt, ayır"'},
+  kolon:{on:[1,2], cam:[16,12,16], look:[0,8,0], fov:44, sheet:'2 / 3', scale:'1:200',
+    h1:'Kolonun içi <em>kat kat tepsi</em>.',
+    lede:'Buhar tepsilerdeki deliklerden yukarı süzülür ve soğur. Her madde kendi kaynama noktasına gelince sıvılaşır ve o katta toplanır.',
+    figtag:'FIG. 02', figtxt:'Damıtma kolonu · yarım kesit', figshow:'KESİT · SICAKLIK', pn:'01–07', pt:'Ayrışma', pq:'"hafif yukarı, ağır aşağı"'},
+  firin:{on:[0,1], dark:true, cam:[14,9,16], look:[0,4,0], fov:42, sheet:'3 / 3', scale:'1:100',
+    h1:'Petrol <em>aleve hiç değmez</em>.',
+    lede:'Fırında ham petrol ince çelik borulardan geçer. Brülörlerin alevi boruları dışarıdan ısıtır; ısınan petrol kolona koşar.',
+    figtag:'FIG. 03', figtxt:'Proses fırını · gece paftası', figshow:'KESİT · ETİKET', pn:'01–06', pt:'Isıtma', pq:'"boru içinde, alev dışında"'},
+});
+const {THREE, KARE, M, box, cyl, rod, pipe, ghost, arrow, heat, mat, add} = P;
+let LBL=[], NOTES=[];
+const crude = new THREE.MeshStandardMaterial({color:0x3b2f2a, metalness:.3, roughness:.5});
+const hotO = new THREE.MeshStandardMaterial({color:0xe2482d, emissive:0xe2482d, emissiveIntensity:.25, metalness:.3, roughness:.4});
+const PR = [0x93c5fd, 0xfacc15, 0xf59e0b, 0xea580c, 0x7c2d12]; // gaz, benzin, gazyağı, motorin, kalıntı
+const pm = c => new THREE.MeshStandardMaterial({color:c, metalness:.3, roughness:.45});
+
+if (KARE==='kapak'){
+  box(64,.4,30,M.slab,[0,-.2,0],{edge:.3});
+  // ham petrol tankı
+  cyl(5,5,6,M.body,[-24,3,-4]); cyl(5.2,5.2,.3,M.frame,[-24,6.1,-4]);
+  pipe([[-19,1.2,-4],[-16,1.2,-2],[-13.5,1.2,0]],.4,crude,20);
+  // fırın (kutu + baca)
+  box(7,7,6,M.body,[-10,3.5,0],{edge:.6}); box(7.4,.4,6.4,M.frame,[-10,7.1,0]);
+  cyl(.8,1,9,M.frame,[-10,11.6,0]);
+  for (let i=0;i<3;i++) box(1,.6,1,heat(0xe2482d),[-12+i*2,.4,3.1],{edge:.3});
+  pipe([[-6.5,3,0],[-4,3.4,0],[-1.6,4,0]],.45,hotO,20);
+  // damıtma kolonu
+  cyl(2.4,2.4,24,M.body,[0,12,0]); cyl(2.6,2.6,.4,M.frame,[0,24.2,0]);
+  for (let i=0;i<7;i++) cyl(2.5,2.5,.12,M.frame,[0,3+i*3,0],{edge:.4});
+  box(6,.4,6,M.concrete,[0,.2,0],{edge:.3});
+  // tepe kondenseri
+  pipe([[0,24.4,0],[0,26,0],[5,26,0],[7,22,0]],.35,pm(PR[0]),30);
+  cyl(1.2,1.2,4,M.steel,[8,21,0],{rot:[0,0,Math.PI/2]});
+  // ürün çekişleri → ürün tankları
+  const Y=[22,17,12,7,2.2];
+  for (let i=0;i<5;i++){
+    const zz=-8+i*4;
+    pipe([[2.4,Y[i],0],[6,Y[i],zz*.3],[12,Math.max(1.2,Y[i]-4),zz],[17,1.2,zz]],.3,pm(PR[i]),30);
+    cyl(1.6,1.6,3,pm(PR[i]),[19,1.5,zz]);
+  }
+  // akış okları
+  arrow([-16,1.2,-2],[1,0,.6],'ex',.8); arrow([-4,3.4,0],[1,.2,0],'pw',.8);
+  arrow([0,26.8,0],[0,1,0],'co',.8); arrow([14,1.4,-8],[1,0,0],'in',.6);
+  NOTES=[{a:[-10,7,3],t:'≈ 350 °C',c:'--pw',dy:-30},{a:[0,24,2.4],t:'tepe ≈ 100 °C',c:'--blue',dy:-24}];
+  LBL=[
+    {n:1,t:'Ham petrol tankı',a:[-24,6,-4]},
+    {n:2,t:'Fırın',a:[-10,5,3]},
+    {n:3,t:'Kolon girişi',a:[-1.6,4,0]},
+    {n:4,t:'Damıtma kolonu',a:[0,15,2.4]},
+    {n:5,t:'Ürün çekişleri',a:[6,17,0]},
+    {n:6,t:'Ürün tankları',a:[19,3,0]},
+    {n:7,t:'Tepe kondenseri',a:[8,22,0]},
+    {n:8,t:'Ağır kalıntı',a:[19,3,8]},
+  ];
+}
+
+if (KARE==='kolon'){
+  const R=3, H=16;
+  // yarım kesit gövde
+  add(new THREE.CylinderGeometry(R,R,H,48,1,true,Math.PI,Math.PI), new THREE.MeshStandardMaterial({color:0x94a3b8,metalness:.6,roughness:.35,side:THREE.DoubleSide}), [0,H/2,0], {thr:40});
+  ghost(new THREE.CylinderGeometry(R,R,H,48,1,true),[0,H/2,0]);
+  // tepsiler + kabarcık başlıkları + tepside sıvı
+  for (let i=0;i<7;i++){
+    const y=2+i*2;
+    add(new THREE.CylinderGeometry(R-.05,R-.05,.12,48,1,false,Math.PI,Math.PI), M.steel, [0,y,0], {edge:.4});
+    for (let k=0;k<5;k++){ const x=-2+k; cyl(.28,.28,.3,M.frame,[x,y+.22,-.8],{edge:.3}); cyl(.08,.08,.35,M.dark,[x,y+.05,-.8],{edge:0}); }
+    const c = PR[Math.max(0,Math.min(4,4-Math.floor(i*5/7)))];
+    add(new THREE.CylinderGeometry(R-.1,R-.1,.18,48,1,false,Math.PI,Math.PI), new THREE.MeshStandardMaterial({color:c,transparent:true,opacity:.55,roughness:.2}), [0,y+.16,0], {edge:0, shadow:false});
+    // iniş kanalı
+    box(.12,1.6,2.4,M.frame,[i%2?R-.8:-(R-.8),y+.9,-1.2],{edge:.4});
+  }
+  // buhar kabarcıkları
+  P.instances(new THREE.SphereGeometry(.12,10,8), new THREE.MeshStandardMaterial({color:0xfbbf24, emissive:0xd97706, emissiveIntensity:.35, transparent:true, opacity:.8}), 120, (o,r)=>{ const a=Math.PI+r()*Math.PI; const rr=r()*(R-.4); o.position.set(Math.cos(a)*rr, 1+r()*14, Math.sin(a)*rr); });
+  // besleme + çekişler
+  pipe([[-7,3,0],[-R-.1,3,0]],.45,hotO,10);
+  for (const [y,i] of [[15.2,1],[11.2,2],[7.2,3],[1.2,4]]) pipe([[R+.1,y,0],[R+2.8,y,0],[R+3.4,y-1.2,0]],.3,pm(PR[i]),20);
+  pipe([[0,H,0],[0,H+1.4,0],[2,H+2,0]],.4,pm(PR[0]),20);
+  arrow([-6,3,0],[1,0,0],'pw',.7); arrow([0,H+1.2,0],[0,1,0],'co',.6);
+  arrow([-1,5,-1.6],[0,1,0],'co',.5); arrow([1,11,-1.6],[0,1,0],'co',.5);
+  NOTES=[{a:[0,1.4,-2],t:'dip ≈ 350 °C',c:'--pw',dy:30},{a:[0,15.4,-2],t:'tepe ≈ 100 °C',c:'--blue',dy:-30}];
+  LBL=[
+    {n:1,t:'Tepsiler',a:[-2,8.1,-.4]},
+    {n:2,t:'Kabarcık başlıkları',a:[0,10.2,-.8]},
+    {n:3,t:'Gaz + benzin',a:[0,H+1,0]},
+    {n:4,t:'Gazyağı + motorin',a:[R+2.4,9.2,0]},
+    {n:5,t:'Yükselen buhar',a:[1,11,-1.6]},
+    {n:6,t:'Ağır kalıntı',a:[R+2.4,1.2,0]},
+    {n:7,t:'Besleme',a:[-6,3,0]},
+  ];
+}
+
+if (KARE==='firin'){
+  // yarım kesit fırın odası
+  box(8,.3,6,M.concrete,[0,.15,0],{edge:.4});
+  box(.3,8,6,M.body,[-4,4.3,0],{edge:.5}); box(8,8,.3,M.body,[0,4.3,-3],{edge:.5});
+  ghost(new THREE.BoxGeometry(8,8,6),[0,4.3,0]);
+  // konveksiyon başlığı + baca
+  box(6,2,5,M.body,[0,9.3,0],{edge:.5}); cyl(.9,1.1,5,M.frame,[0,12.8,0]);
+  // ısıtma boruları (duvar boyunca dikey U'lar)
+  for (let i=0;i<9;i++){ const x=-3.3+i*.8; rod([x,1,-2.6],[x,7.6,-2.6],.18,hotO,{edge:.4}); }
+  for (let i=0;i<5;i++){ const z=-2+i*.9; rod([-3.6,1,z],[-3.6,7.6,z],.18,hotO,{edge:.4}); }
+  // brülörler + alevler
+  for (let i=0;i<3;i++){
+    const x=-2+i*2; cyl(.4,.5,.6,M.frame,[x,.6,0]);
+    add(new THREE.ConeGeometry(.6,3.2,20), new THREE.MeshBasicMaterial({color:0xf97316, transparent:true, opacity:.85}), [x,2.5,0], {edge:0, shadow:false});
+    add(new THREE.ConeGeometry(.3,2.2,16), new THREE.MeshBasicMaterial({color:0xfde047}), [x,2,0], {edge:0, shadow:false});
+  }
+  // giriş/çıkış
+  pipe([[-7,8.8,-2.6],[-3.3,8.8,-2.6],[-3.3,7.6,-2.6]],.25,crude,20);
+  pipe([[3.1,7.6,-2.6],[3.1,8.4,-2.6],[7,8.4,-1]],.28,hotO,20);
+  arrow([-6,8.8,-2.6],[1,0,0],'ex',.5); arrow([6.4,8.4,-1.2],[1,0,.3],'pw',.5);
+  arrow([0,11,0],[0,1,0],'co',.5);
+  NOTES=[{a:[0,4,0],t:'alev ≠ petrol',c:'--pw',dy:-34}];
+  LBL=[
+    {n:1,t:'Ham petrol girişi',a:[-6,8.8,-2.6]},
+    {n:2,t:'Isıtma boruları',a:[-1.7,6,-2.6]},
+    {n:3,t:'Brülörler',a:[0,.6,.5]},
+    {n:4,t:'Alevler',a:[2,2.6,0]},
+    {n:5,t:'Baca',a:[0,13.5,.9]},
+    {n:6,t:'Kolona giden',a:[6.4,8.4,-1.2]},
+  ];
+}
+P.bitir(LBL, NOTES);
+</script>
+</body></html>

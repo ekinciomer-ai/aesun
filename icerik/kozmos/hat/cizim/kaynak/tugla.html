@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Kozmos Lab · Çizim Seti · Tuğla</title>
+<link rel="stylesheet" href="lib/pafta.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head><body>
+<script type="module">
+import {pafta} from './lib/pafta.js';
+const P = pafta({ad:'Tuğla Fabrikası', no:'KZ-TUG-001', kart:'MALZEME · KİLDEN DUVARA', golge:46, zemin:-1,
+  fazlar:[['HAZIRLA','--co'],['PRES','--blue'],['KURUT','--in'],['PİŞİR','--pw']], ticks:['kil','helezon','vakum','tel','fırın']}, {
+  kapak:{on:[0,1,2,3], ortho:42, cam:[40,30,58], look:[0,2,0], sheet:'1 / 3', scale:'1:500',
+    h1:'Her tuğla <em>bir avuç kil</em> olarak başlar.',
+    lede:'Kil ezilir, suyla yoğrulur, bir presten sonsuz bir şerit gibi çıkar. Tellerle kesilir, kurutulur ve tünel fırında pişirilir.',
+    figtag:'FIG. 01', figtxt:'Tuğla üretim hattı · genel görünüş', figshow:'AKIŞ · HAT', pn:'01–08', pt:'Tüm hat', pq:'"ez, sık, kes, pişir"'},
+  ekstruder:{on:[1], cam:[14,8,14], look:[0,2,0], fov:42, sheet:'2 / 3', scale:'1:50',
+    h1:'Presin içinde <em>dev bir helezon</em> döner.',
+    lede:'Vakum odası çamurdaki havayı çeker; hava kalırsa tuğla fırında çatlar. Helezon çamuru kalıptan iter, gergin teller şeridi tuğla boyunda keser.',
+    figtag:'FIG. 02', figtxt:'Vakumlu ekstrüder + tel kesici · yarım kesit', figshow:'KESİT · AKIŞ', pn:'01–07', pt:'Pres', pq:'"havasız çamur, düz kesik"'},
+  tunel:{on:[2,3], dark:true, cam:[18,9,16], look:[0,2,0], fov:42, sheet:'3 / 3', scale:'1:200',
+    h1:'Ortada ısı <em>1000 °C\'ye</em> yaklaşır.',
+    lede:'Tuğlalar vagonların üstünde fırının bir ucundan girer, günler içinde öbür ucundan çıkar. Ortadaki ateş bölgesinde kil pişip taşa döner.',
+    figtag:'FIG. 03', figtxt:'Tünel fırın · gece paftası', figshow:'KESİT · ISI', pn:'01–06', pt:'Pişirme', pq:'"ısın, piş, soğu"'},
+});
+const {THREE, KARE, M, box, cyl, rod, pipe, ghost, arrow, heat, mat, add} = P;
+let LBL=[], NOTES=[];
+const kil = new THREE.MeshStandardMaterial({color:0xa16207, roughness:.9});
+const ham = new THREE.MeshStandardMaterial({color:0xb45309, roughness:.85});
+const pis = new THREE.MeshStandardMaterial({color:0xb91c1c, roughness:.8});
+const kor = new THREE.MeshStandardMaterial({color:0xf97316, emissive:0xea580c, emissiveIntensity:.7, roughness:.6});
+
+function tugla(pos, m, s=1, rot){ return box(1.9*s,.9*s,.9*s,m,pos,{edge:.4, rot}); }
+
+if (KARE==='kapak'){
+  box(62,.4,24,M.slab,[0,-.2,0],{edge:.3});
+  // kil yığını + kırıcı
+  add(new THREE.ConeGeometry(4,3.4,24), kil, [-26,1.7,-4], {edge:.4});
+  box(4,3,3.4,M.body,[-18,2.6,-2],{edge:.6}); for (const z of [-.8,.8]) cyl(.7,.7,3.6,M.steel,[-18,4.2,-2+z],{rot:[0,0,Math.PI/2]});
+  // bant: kırıcıdan prese
+  box(8,.3,1.4,M.frame,[-12,1.4,-1],{rot:[0,0,.12]});
+  // ekstrüder (yatay silindir + vakum odası)
+  box(3,3.2,3,M.body,[-7,3.4,0],{edge:.6}); cyl(1.3,1.3,8,M.paint,[-2,2,0],{rot:[0,0,Math.PI/2]});
+  box(1.6,2,2,M.frame,[2.6,2,0]); cyl(.7,.7,1.4,M.motor,[-7,5.8,0]);
+  // çıkan şerit + teller
+  box(6,.9,1.9,ham,[6.4,1.6,0],{edge:.4});
+  box(.3,3,3,M.frame,[10,2.2,0],{edge:.5}); for (let i=0;i<5;i++) rod([10.15,.8,-1.2+i*.6],[10.15,3.4,-1.2+i*.6],.03,M.dark,{edge:0});
+  for (let i=0;i<4;i++) tugla([12.4+i*2.1,1.6,0],ham,1);
+  // kurutma odası
+  box(10,4,6,M.concrete,[23,2,-6],{edge:.6}); ghost(new THREE.BoxGeometry(10,4,6),[23,2,-6]);
+  for (let i=0;i<3;i++) for (let j=0;j<2;j++) tugla([20+i*3,1,-7+j*2],ham,1);
+  // tünel fırın (uzun gövde + baca)
+  box(34,3.6,4.4,M.body,[6,1.8,8],{edge:.6}); cyl(.7,.9,7,M.frame,[6,7,8]);
+  for (let i=0;i<5;i++) box(1.6,.5,.4,heat(0xe2482d),[0+i*3,2.2,10.3],{edge:.3});
+  // akış
+  arrow([-14,2.4,-1],[1,.2,0],'co',.7); arrow([8,2.6,0],[1,0,0],'bl',.7);
+  arrow([23,4.6,-6],[0,0,1],'in',.7); arrow([-12,1.8,8],[1,0,0],'pw',.7);
+  NOTES=[{a:[4,3.6,8],t:'≈ 1000 °C',c:'--pw',dy:30}];
+  LBL=[
+    {n:1,t:'Kil stoku',a:[-26,2.6,-4]},
+    {n:2,t:'Kırıcı valsler',a:[-18,4.2,-1]},
+    {n:3,t:'Vakumlu pres',a:[-3,3.2,0]},
+    {n:4,t:'Kil şeridi',a:[6.4,2,0]},
+    {n:5,t:'Kurutma odası',a:[23,4,-3]},
+    {n:6,t:'Tünel fırın',a:[0,3.6,8]},
+    {n:7,t:'Tel kesici',a:[10,3.6,0]},
+    {n:8,t:'Ham tuğla',a:[16,2.2,0]},
+  ];
+}
+
+if (KARE==='ekstruder'){
+  const L=8, R=1.2;
+  // gövde yarım kesit
+  add(new THREE.CylinderGeometry(R,R,L,48,1,true,Math.PI,Math.PI), new THREE.MeshStandardMaterial({color:0x94a3b8,metalness:.6,roughness:.35,side:THREE.DoubleSide}), [0,2,0], {rot:[0,0,Math.PI/2], thr:40});
+  ghost(new THREE.CylinderGeometry(R,R,L,48,1,true),[0,2,0],[0,0,Math.PI/2]);
+  // helezon: kanatlar
+  rod([-L/2-1,2,0],[L/2-.2,2,0],.3,M.steel);
+  for (let i=0;i<34;i++){ const x=-L/2+.2+i*.22, a=i*.75; box(.08,1.6,.7,M.steel,[x,2+Math.sin(a)*.4,Math.cos(a)*.4],{rot:[a,0,.35],edge:.3}); }
+  // çamur dolgusu (yarı saydam)
+  add(new THREE.CylinderGeometry(R-.1,R-.1,L-.6,40,1,false,Math.PI,Math.PI), new THREE.MeshStandardMaterial({color:0xb45309,transparent:true,opacity:.35,roughness:.9}), [.3,2,0], {rot:[0,0,Math.PI/2], edge:0, shadow:false});
+  // vakum odası + pompa borusu
+  box(2.4,2.6,2.6,M.body,[-L/2-1.6,3,0],{edge:.6}); ghost(new THREE.BoxGeometry(2.4,2.6,2.6),[-L/2-1.6,3,0]);
+  pipe([[-L/2-1.6,4.3,0],[-L/2-1.6,6,0],[-L/2-4,6,-1],[-L/2-4.6,4.4,-1.6]],.18,M.paint,30);
+  cyl(.5,.5,1,M.motor,[-L/2-4.6,3.8,-1.6]);
+  // kalıp + çıkan şerit (delikli)
+  box(.6,2,2.6,M.frame,[L/2+.3,2,0],{edge:.6});
+  box(4,1,2.2,new THREE.MeshStandardMaterial({color:0xb45309, roughness:.85}),[L/2+2.6,2,0],{edge:.4});
+  for (let i=0;i<3;i++) cyl(.18,.18,4.02,M.dark,[L/2+2.6,2.1,-.6+i*.6],{rot:[0,0,Math.PI/2],edge:0});
+  // tel kesici
+  box(.15,2.8,3.2,M.frame,[L/2+5.4,2.4,0],{edge:.5});
+  for (let i=0;i<4;i++) rod([L/2+5.5,.8,-1.2+i*.8],[L/2+5.5,3.6,-1.2+i*.8],.025,M.dark,{edge:0});
+  for (let i=0;i<2;i++) tugla([L/2+6.8+i*2.1,2,0],new THREE.MeshStandardMaterial({color:0xb45309, roughness:.85}),1.1);
+  arrow([-L/2-1.6,5.4,0],[0,1,0],'in',.45); arrow([L/2+3.6,2.8,0],[1,0,0],'bl',.45);
+  NOTES=[{a:[-L/2-1.6,3,1.3],t:'hava çekilir',c:'--blue',dy:-34}];
+  LBL=[
+    {n:1,t:'Vakum odası',a:[-L/2-1.6,3,1.3]},
+    {n:2,t:'Vakum pompası',a:[-L/2-4.6,3.8,-1.6]},
+    {n:3,t:'Kalıp',a:[L/2+.3,3,0]},
+    {n:4,t:'Kesme telleri',a:[L/2+5.5,3.6,0]},
+    {n:5,t:'Helezon',a:[0,2.4,-.4]},
+    {n:6,t:'Delik çekirdekleri',a:[L/2+2.6,2.5,.6]},
+    {n:7,t:'Kesilmiş tuğla',a:[L/2+8,2.5,0]},
+  ];
+}
+
+if (KARE==='tunel'){
+  const L=20;
+  // yarım kesit tünel: arka duvar + tavan hayalet
+  box(L,.3,4,M.concrete,[0,.15,0],{edge:.4});
+  box(L,4,.4,M.body,[0,2.3,-2],{edge:.5}); ghost(new THREE.BoxGeometry(L,4,4),[0,2.3,0]);
+  // ısı bölgeleri (arka duvarda renk bandı)
+  const Z=[[-7,0x7c2d12],[-2,0xea580c],[2,0xfbbf24],[7,0x1e3a8a]];
+  for (const [x,c] of Z) box(4.6,3.4,.05,new THREE.MeshBasicMaterial({color:c, transparent:true, opacity:.35}),[x,2.2,-1.75],{edge:0, shadow:false});
+  // vagonlar + üstünde istif tuğla
+  for (let v=0;v<6;v++){
+    const x=-8.5+v*3.4; box(3,.4,2.6,M.frame,[x,.8,0],{edge:.4});
+    for (const dx of [-1,1]) for (const dz of [-1,1]) cyl(.22,.22,.15,M.dark,[x+dx,.45,dz*1.1],{rot:[Math.PI/2,0,0],edge:0});
+    const m = (x>-3 && x<4)? kor : (x>=4? pis : M.body===null?ham:ham);
+    for (let i=0;i<3;i++) for (let j=0;j<2;j++) box(.8,1.6,.5,m,[x-.9+i*.9,1.9,-.5+j*1],{edge:.3});
+  }
+  // brülörler (tavandan)
+  for (let i=0;i<4;i++){ const x=-1.5+i*1.2; cyl(.15,.15,.6,M.steel,[x,4.4,0]); add(new THREE.ConeGeometry(.25,1,14), new THREE.MeshBasicMaterial({color:0xf97316}), [x,3.7,0], {rot:[Math.PI,0,0],edge:0,shadow:false}); }
+  // fan + sıcak hava geri dönüş
+  pipe([[7,4.4,0],[7,6,0],[-6,6,0],[-6,4.4,0]],.25,M.paint,40);
+  arrow([-11,1.6,0],[1,0,0],'co',.5); arrow([11,1.6,0],[1,0,0],'in',.5);
+  arrow([0,6,0],[-1,0,0],'pw',.45);
+  NOTES=[{a:[0,3,0],t:'≈ 1000 °C',c:'--pw',dy:-40}];
+  LBL=[
+    {n:1,t:'Vagonlar',a:[-8.5,.8,1.3]},
+    {n:2,t:'Ön ısıtma',a:[-7,3.4,-1.7]},
+    {n:3,t:'Ateş bölgesi',a:[0,4.2,0]},
+    {n:4,t:'Kızgın tuğla',a:[1.7,2.6,.5]},
+    {n:5,t:'Soğutma',a:[7,3.4,-1.7]},
+    {n:6,t:'Sıcak hava dönüşü',a:[1,6,0]},
+  ];
+}
+P.bitir(LBL, NOTES);
+</script>
+</body></html>

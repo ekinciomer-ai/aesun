@@ -1,0 +1,44 @@
+{
+ "kod": "KZ_MRK_73_YAYIN",
+ "kanal": "KZ_TR",
+ "platformlar": [
+  "youtube"
+ ],
+ "format": "Short",
+ "seri": "Merak Lab",
+ "dil": "tr",
+ "kategori": "27",
+ "sentetik": true,
+ "ekran_yazisi": "tasarim",
+ "ureten": "Claude",
+ "hedef_kitle": "Türkiye, 16-45, bilim/teknoloji/enerji meraklıları",
+ "konu": "1 saat video izlemek kaç Wh elektrik harcar? ▶️⚡ #shorts",
+ "grup": "KZ_MRK",
+ "amac": "Merak Lab serisi: soru kancası + 3D mekanizma + adım adım hesap + net cevap (chionglab formatının Kozmos Lab uyarlaması). Ölçüt: izlemeyi seçme ≥%55, ortalama izleme ≥%70, yorum sayısı.",
+ "baslik": "1 saat video izlemek kaç Wh elektrik harcar? ▶️⚡ #shorts",
+ "aciklama": "Uluslararası Enerji Ajansı (IEA) analizine göre 2019'da bir saat Netflix videosu izlemek tipik olarak ≈ 0,077 kWh (77 Wh) elektrik harcadı. Ortalama izleme alışkanlığıyla bu enerjinin ≈ %72'si izleme cihazında (≈ 55 Wh), ≈ %23'ü veri iletim ağında (≈ 17,7 Wh), ≈ %5'i veri merkezlerinde (≈ 3,9 Wh) harcanır. 50 inçlik LED televizyon telefondan ≈ 100 kat, dizüstü bilgisayardan ≈ 5 kat fazla elektrik çeker.\n\n77 Wh ÷ 19 Wh (5.000 mAh × 3,85 V telefon bataryası) ≈ 4 telefon. 1 dakikalık video: 77 ÷ 60 ≈ 1,3 Wh. 2.000 W'lık su ısıtıcısı 77 Wh'yi ≈ 139 saniyede (≈ 2 dk 19 sn) harcar.\n\nNot: Sonuç cihaza, bağlantı türüne ve çözünürlüğe çok bağlıdır; IEA'ya göre Wi-Fi'de telefonla bir saat SD video ≈ 37 Wh. Rakamlar 2019 içindir.\n\nSen kaç Wh tahmin ettin? Yorumlara yaz 👇\n\nAnimasyon şematiktir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: IEA — The carbon footprint of streaming video: fact-checking the headlines (G. Kamiya, 10.12.2020).\n\n#kozmoslab #enerji #elektrik #internet #video #bilim #merak #shorts",
+ "etiketler": [
+  "elektrik tüketimi",
+  "video izlemek",
+  "internet enerjisi",
+  "veri merkezi",
+  "enerji",
+  "bilim",
+  "merak lab",
+  "kozmos lab",
+  "shorts"
+ ],
+ "kaynaklar": [
+  "IEA, The carbon footprint of streaming video: fact-checking the headlines (George Kamiya, 10.12.2020): 'streaming a Netflix video in 2019 typically consumed around 0.077 kWh of electricity per hour'; 'viewing devices account for the majority of energy use (72%), followed by data transmission (23%) and data centres (5%)'; 50-inch LED TV 'much more electricity than a smartphone (100 times) or laptop (5 times)'; 'Streaming an hour-long SD video through a phone on WiFi ... uses just 0.037 kWh'; sonuç 'highly sensitive to the choice of viewing device, type of network connection and resolution'",
+  "Telefon bataryası 5.000 mAh × 3,85 V ≈ 19 Wh (önceki bölümlerle aynı ölçü)",
+  "Su ısıtıcısı ~2.000 W (önceki bölümlerle aynı ölçü)",
+  "Hesap: 77 × 0,72 = 55,4 Wh; 77 × 0,23 = 17,7 Wh; 77 × 0,05 = 3,85 Wh; 77 ÷ 19 ≈ 4,05; 77 ÷ 60 ≈ 1,28 Wh; 77 Wh ÷ 2.000 W = 0,0385 sa ≈ 139 sn"
+ ],
+ "lisans": {
+  "muzik": "özgün, kodla sentez (numpy) atmosfer + efektler, telif yok",
+  "gorsel": "kodla üretilmiş özgün 3D animasyon (three.js); gezegen dokuları kodla üretildi (kara maskesi: global-land-mask/GLOBE, kamu malı veri)",
+  "ses": "Google Gemini TTS (onaylı ses kütüphanesi), yapay zekâ sesi"
+ },
+ "kaynak_dosya": "/opt/aesun/video_bekleyen/KZ_MRK_73_YAYIN.mp4",
+ "kaynak_url": "https://raw.githubusercontent.com/ekinciomer-ai/aesun/video-onizleme/KZ_MRK_73_YAYIN.mp4"
+}

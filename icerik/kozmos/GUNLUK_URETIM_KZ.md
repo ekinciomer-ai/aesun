@@ -55,18 +55,21 @@ Her çalışmada:
 - EN: `DIL=en` ortam değişkeni + `<seri>/ceviri_en.json` (başlıklar, HUD, etiketler). Yeni bölümde ekrana yazılan her metni `t("...")` ile sar.
 - Ses → ASR → `ortak/duzelt.py vox.json ham.mp3 asr.json çıkış` → `SURELER`, `ALTYAZI` env ile render.
 - Yapılan: dönme dolap, hız treni, atlıkarınca (EN ses işleri `kozmos_ascii_0N_*_en`), 19.12 salıncaklı kule (`salincak/`). Sıradaki önerilen: çarpışan otolar, gondol, vinç, asansör…
+- Çöp ses aralığı: `ortak/kes.py in.mp3 in.json out.mp3 out.json a:b` aralığı hem sesten hem ASR kelimelerinden çıkarır, sonra duzelt.py.
 - Tuzak: `labels(self, t)` içinde `t("...")` çeviri fonksiyonunu gölgeler (EN'de çöker). Sahnelerde `_t("...")` kullan (19.12'de dolap/tren/karusel düzeltildi).
 
 ### Devre Atölyesi (TR + EN)
 - `hat/devre/<konu>.html` + `motor.js` + `stil.css`; kareler `kareler.mjs`; ses `ses_v3.py`; karışım `mix.py`.
 - EN: sayfanın `<konu>_en.html` kopyası (metinler çevrilmiş), `altyazi_<konu>_en.json`, `zaman_<konu>_en.json`.
+- Yeni konu karışımı: `devre_ses.py zaman_<konu>.json ses.wav çıkış.wav` (OLD zaman çizelgesi sayfadakiyle aynı olmalı).
 - Yapılan: el feneri, saç kurutma (EN'leri henüz yok: boş günde tamamla), 19.12 telefon şarj aleti (metin + ses işi). Sıradaki: uzatma kablosu/sigorta, kaçak akım rölesi, merdiven otomatiği…
 
 ### Aslında Nasıl Çalışır? (TR + EN)
 - Blender: `hat/nasil/<konu>/sahne.py` (bpy, Cycles CPU). Görüntüde yazı yok → **render bir kez**, iki dile aynı kareler.
 - Yazı/altyazı kurguda eklenir (ASS). EN: aynı kurgu, EN ses + EN altyazı. İmza TR "İşte böyle." / EN "So that's how."
 - Render yavaş (~3 sa): önce ses, sonra render (çekim süreleri cümlelere göre). Konteyner yeniden başlarsa `cek.py` kaldığı yerden devam eder.
-- Yapılan: düdüklü tencere, yoğuşmalı kombi, termosifon (EN'leri henüz yok), 19.12 termos (metin + ses işi). Sıradaki: `hat/nasil/icerik_fikirleri.md` (4: doğalgaz kokusu …).
+- Yapılan: düdüklü tencere, yoğuşmalı kombi, termosifon (EN'leri henüz yok), 19.12 termos (metin + ses işi).
+- Termos devam (19.12): `python3 termos/termos_ses.py tr|en` (iki okumadan iyisini seçer → /tmp/kz/termos/<dil>/ses.wav, altyazi.ass, plan.json), kareler bitince `python3 termos/termos_montaj.py tr KZ_NASIL_04_TERMOS` ve `en KZEN_NASIL_04_TERMOS`. Kareler: `KZ_KURGU=kurgu_r.json python3 cek.py $PWD/blender_shim.sh 32` (yarım kalanlar /mnt/project-files/so-thats-how/kodla_3d/termos_kareler yedeğinden kareler/ altına kopyalanır). Sıradaki: `hat/nasil/icerik_fikirleri.md` (4: doğalgaz kokusu …).
 
 ## Yayın
 1. Video ≥ 95 MB ise `split -b 95M` → `<KOD>.mp4.parcaNN` + `sha256.txt`, `tam/` klasöründe ayrı bir dala (ör. `kozmos-gunluk-YYYYMMDD`) push.

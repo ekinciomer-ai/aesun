@@ -461,6 +461,65 @@ class SayimCizgisi:
                     self.cikan += 1
 
 
+def _video_bilgi(yol):
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                        "stream=width,height,r_frame_rate,avg_frame_rate:stream_side_data=rotation:stream_tags=rotate:format=duration",
+                        "-of", "json", yol], capture_output=True, text=True, timeout=60)
+    try:
+        j = json.loads(r.stdout)
+        st = j["streams"][0]
+    except Exception:
+        raise ValueError("Video açılamadı (desteklenmeyen biçim olabilir).")
+
+    def oran(s):
+        try:
+            p, q = s.split("/")
+            return float(p) / float(q) if float(q) else 0.0
+        except Exception:
+            return 0.0
+    fps = oran(st.get("avg_frame_rate", "0/0")) or oran(st.get("r_frame_rate", "0/0")) or 25.0
+    if not (1 <= fps <= 240):
+        fps = 25.0
+    w, h = int(st["width"]), int(st["height"])
+    rot = 0
+    for sd in st.get("side_data_list", []) or []:
+        rot = int(sd.get("rotation", 0) or 0)
+    rot = rot or int((st.get("tags") or {}).get("rotate", 0) or 0)
+    if abs(rot) % 180 == 90:
+        w, h = h, w
+    sure = float(j.get("format", {}).get("duration", 0) or 0)
+    return {"fps": fps, "w": w, "h": h, "sure": sure}
+
+
+class _VideoOkuyucu:
+    """ffmpeg ile kareleri istenen hızda ve en çok 960 piksel boyutunda okur (döndürme bilgisi uygulanır)."""
+
+    def __init__(self, yol, fps, sure, bilgi):
+        w, h = bilgi["w"], bilgi["h"]
+        o = min(1.0, 960 / max(w, h))
+        self.w, self.h = max(2, int(w * o) // 2 * 2), max(2, int(h * o) // 2 * 2)
+        self.p = subprocess.Popen(
+            ["ffmpeg", "-loglevel", "error", "-t", f"{sure:.2f}", "-i", yol, "-an",
+             "-vf", f"fps={fps:.4f},scale={self.w}:{self.h}", "-pix_fmt", "bgr24", "-f", "rawvideo", "-"],
+            stdout=subprocess.PIPE, bufsize=self.w * self.h * 3 * 2)
+        self.boy = self.w * self.h * 3
+
+    def __iter__(self):
+        while True:
+            b = self.p.stdout.read(self.boy)
+            if len(b) < self.boy:
+                return
+            yield np.frombuffer(b, np.uint8).reshape(self.h, self.w, 3).copy()
+
+    def kapat(self):
+        try:
+            self.p.stdout.close()
+            self.p.kill()
+            self.p.wait(timeout=10)
+        except Exception:
+            pass
+
+
 class _VideoYazici:
     def __init__(self, yol, w, h, fps):
         self.p = subprocess.Popen(
@@ -480,14 +539,9 @@ class _VideoYazici:
 def video_analiz(yol, hedefler, hassasiyet, cizgi, cikti_klasor, ilerleme=lambda p, m: None, en_uzun_sn=900):
     """cizgi: [x1,y1,x2,y2] 0-1 oranında ya da None. Çizgi varsa geçişler (giren/çıkan) sayılır."""
     t0 = time.time()
-    cap = cv2.VideoCapture(yol)
-    if not cap.isOpened():
-        raise ValueError("Video açılamadı (desteklenmeyen biçim olabilir).")
-    fps = cap.get(cv2.CAP_PROP_FPS) or 25.0
-    if not (1 <= fps <= 240):
-        fps = 25.0
-    kare_say = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
-    sure = kare_say / fps if kare_say else 0
+    bilgi = _video_bilgi(yol)
+    fps, sure = bilgi["fps"], bilgi["sure"]
+    kare_say = int(sure * fps)
     nesne = [x for x in hedefler if x["tur"] == "nesne"]
     alan = [x for x in hedefler if x["tur"] == "alan"]
     sonuc = {"tur": "video", "sayim": {}, "gecis": None, "alanlar": {}, "uyarilar": [], "zaman": []}
@@ -505,7 +559,6 @@ def video_analiz(yol, hedefler, hassasiyet, cizgi, cikti_klasor, ilerleme=lambda
     sonuc["motor"] = "hızlı (RT-DETR)" if hizli else ("yazıyla arama (OWLv2)" if nesne else "bölge (CLIPSeg)")
     if sure > en_uzun_sn:
         sonuc["uyarilar"].append(f"Video {int(sure // 60)} dk; yalnız ilk {en_uzun_sn // 60} dakikası işlendi.")
-    son_kare = int(min(sure, en_uzun_sn) * fps) if kare_say else 10 ** 9
 
     tracker = sv.ByteTrack(track_activation_threshold=ESIK["detr" if hizli else "owl"][hassasiyet],
                            lost_track_buffer=int(max(8, 2.5 * islenen_fps)), frame_rate=max(1, round(islenen_fps)),
@@ -514,24 +567,14 @@ def video_analiz(yol, hedefler, hassasiyet, cizgi, cikti_klasor, ilerleme=lambda
     yazici = None
     goruldu = {}  # tracker_id -> {sinif: adet}
     alan_seri = {a["ad"]: [] for a in alan}
-    i = 0
     islenen = 0
     t_kare = None
-    while True:
-        ok = cap.grab()
-        if not ok or i >= son_kare:
-            break
-        if i % adim:
-            i += 1
-            continue
-        ok, kare = cap.retrieve()
-        if not ok:
-            break
-        h0, w0 = kare.shape[:2]
-        if max(h0, w0) > 960:
-            o = 960 / max(h0, w0)
-            kare = cv2.resize(kare, (int(w0 * o) // 2 * 2, int(h0 * o) // 2 * 2), interpolation=cv2.INTER_AREA)
-        h, w = kare.shape[:2]
+    oku_sure = min(sure, en_uzun_sn) if sure else en_uzun_sn
+    okuyucu = _VideoOkuyucu(yol, islenen_fps, oku_sure, bilgi)
+    h, w = okuyucu.h, okuyucu.w
+    hedef_toplam = max(1, int(oku_sure * islenen_fps))
+    for i_kare, kare in enumerate(okuyucu):
+        i = int(round(i_kare * adim))
         if yazici is None:
             yazici = _VideoYazici(os.path.join(cikti_klasor, "cikti.mp4"), w, h, islenen_fps)
             jpg_yaz(os.path.join(cikti_klasor, "ilk_kare.jpg"), kare)
@@ -583,11 +626,9 @@ def video_analiz(yol, hedefler, hassasiyet, cizgi, cikti_klasor, ilerleme=lambda
                                **{a: s[-1] for a, s in alan_seri.items()}})
         islenen += 1
         t_kare = (time.time() - ts) if t_kare is None else 0.8 * t_kare + 0.2 * (time.time() - ts)
-        hedef_toplam = max(1, (min(son_kare, kare_say or son_kare)) // adim)
         kalan = max(0, hedef_toplam - islenen) * (t_kare or 0)
         ilerleme(min(97, 3 + 94 * islenen / hedef_toplam), f"Kare {islenen}/{hedef_toplam} · kalan ~{int(kalan // 60)} dk {int(kalan % 60)} sn")
-        i += 1
-    cap.release()
+    okuyucu.kapat()
     if yazici is None:
         raise ValueError("Videodan kare okunamadı.")
     yazici.kapat()

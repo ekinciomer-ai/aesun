@@ -41,7 +41,7 @@ jobs:
           cd icerik/baraj/ov && npm i --silent
       - name: Yazı katmanı
         run: |
-          if [ "${{ inputs.veri }}" != "icerik/baraj/ov/veri.js" ]; then cp "$GITHUB_WORKSPACE/${{ inputs.veri }}" icerik/baraj/ov/veri.js; fi; cd icerik/baraj/ov && DUR="$(cat $GITHUB_WORKSPACE/${{ inputs.dur }})" set -o pipefail; python ov.py /tmp/ov.mov | tail -3
+          if [ "${{ inputs.veri }}" != "icerik/baraj/ov/veri.js" ]; then cp "$GITHUB_WORKSPACE/${{ inputs.veri }}" icerik/baraj/ov/veri.js; fi; cd icerik/baraj/ov && export DUR="$(cat $GITHUB_WORKSPACE/${{ inputs.dur }})"; set -o pipefail; python ov.py /tmp/ov.mov | tail -3
       - name: Birleştir
         run: |
           ls /tmp/p; cd /tmp/p && for f in $(ls parca_*.mp4 | sort); do echo "file '$PWD/$f'"; done > liste.txt

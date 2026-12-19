@@ -1,77 +1,77 @@
 {
-"not": "Termos (19.12.2026). Süreler ses gelince cümle sınırlarından yeniden ayarlanır (denetim/yeniden.py). Render bir kez; TR ve EN aynı kareleri kullanır.",
-"sahneler": [
-{
-"kod": "m1_dis",
-"kare": "dis",
-"sure": 6,
-"kam_bas": "0.30,-0.80,0.34",
-"hedef_bas": "0,0,0.19",
-"kam_son": "0.16,-0.58,0.30",
-"hedef": "0,0,0.19",
-"adim": "4",
-"olcek": "0.75",
-"render_sure": 7.8
-},
-{
-"kod": "m2_kesit",
-"kare": "kesit",
-"sure": 10,
-"kam_bas": "0.12,-0.95,0.24",
-"hedef_bas": "0,0,0.17",
-"kam_son": "0.06,-0.62,0.20",
-"hedef": "0,0,0.16",
-"adim": "4",
-"olcek": "0.75",
-"render_sure": 13.0
-},
-{
-"kod": "m3_vakum",
-"kare": "kesit",
-"sure": 9,
-"kam_bas": "0.05,-0.30,0.12",
-"hedef_bas": "0.04,0,0.11",
-"kam_son": "0.07,-0.22,0.14",
-"hedef": "0.04,0,0.12",
-"adim": "4",
-"olcek": "0.75",
-"render_sure": 11.7
-},
-{
-"kod": "m4_isi",
-"kare": "isi",
-"sure": 11,
-"kam_bas": "0.04,-0.42,0.15",
-"hedef_bas": "0,0,0.13",
-"kam_son": "0.02,-0.32,0.13",
-"hedef": "0,0,0.12",
-"adim": "4",
-"olcek": "0.75",
-"render_sure": 14.3
-},
-{
-"kod": "m5_agiz",
-"kare": "agiz",
-"sure": 12,
-"kam_bas": "0.08,-0.24,0.35",
-"hedef_bas": "0,0,0.29",
-"kam_son": "0.05,-0.16,0.32",
-"hedef": "0,0,0.29",
-"adim": "4",
-"olcek": "0.75",
-"render_sure": 15.6
-},
-{
-"kod": "m6_kapanis",
-"kare": "dis",
-"sure": 9,
-"kam_bas": "0.16,-0.58,0.30",
-"hedef_bas": "0,0,0.19",
-"kam_son": "0.35,-0.95,0.36",
-"hedef": "0,0,0.19",
-"adim": "4",
-"olcek": "0.75",
-"render_sure": 11.7
-}
-]
+ "not": "Termos (19.12.2026). Süreler ses gelince cümle sınırlarından yeniden ayarlanır (denetim/yeniden.py). Render bir kez; TR ve EN aynı kareleri kullanır.",
+ "sahneler": [
+  {
+   "kod": "m1_dis",
+   "kare": "dis",
+   "sure": 6,
+   "kam_bas": "0.30,-0.80,0.34",
+   "hedef_bas": "0,0,0.19",
+   "kam_son": "0.16,-0.58,0.30",
+   "hedef": "0,0,0.19",
+   "adim": "4",
+   "olcek": "0.75",
+   "render_sure": 7.8
+  },
+  {
+   "kod": "m2_kesit",
+   "kare": "kesit",
+   "sure": 10,
+   "kam_bas": "0.12,-0.95,0.24",
+   "hedef_bas": "0,0,0.17",
+   "kam_son": "0.06,-0.62,0.20",
+   "hedef": "0,0,0.16",
+   "adim": "4",
+   "olcek": "0.75",
+   "render_sure": 13.0
+  },
+  {
+   "kod": "m3_vakum",
+   "kare": "kesit",
+   "sure": 9,
+   "kam_bas": "0.05,-0.30,0.12",
+   "hedef_bas": "0.04,0,0.11",
+   "kam_son": "0.07,-0.22,0.14",
+   "hedef": "0.04,0,0.12",
+   "adim": "4",
+   "olcek": "0.75",
+   "render_sure": 11.7
+  },
+  {
+   "kod": "m4_isi",
+   "kare": "isi",
+   "sure": 11,
+   "kam_bas": "0.04,-0.42,0.15",
+   "hedef_bas": "0,0,0.13",
+   "kam_son": "0.02,-0.32,0.13",
+   "hedef": "0,0,0.12",
+   "adim": "8",
+   "olcek": "0.75",
+   "render_sure": 14.3
+  },
+  {
+   "kod": "m5_agiz",
+   "kare": "agiz",
+   "sure": 12,
+   "kam_bas": "0.08,-0.24,0.35",
+   "hedef_bas": "0,0,0.29",
+   "kam_son": "0.05,-0.16,0.32",
+   "hedef": "0,0,0.29",
+   "adim": "8",
+   "olcek": "0.75",
+   "render_sure": 15.6
+  },
+  {
+   "kod": "m6_kapanis",
+   "kare": "dis",
+   "sure": 9,
+   "kam_bas": "0.16,-0.58,0.30",
+   "hedef_bas": "0,0,0.19",
+   "kam_son": "0.35,-0.95,0.36",
+   "hedef": "0,0,0.19",
+   "adim": "8",
+   "olcek": "0.75",
+   "render_sure": 11.7
+  }
+ ]
 }

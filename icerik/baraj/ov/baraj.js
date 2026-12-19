@@ -347,7 +347,7 @@ const CAM = [
   [V(60, 86, 232), V(0, 10, -90), V(40, 76, 192), V(0, 10, -90)],
 ];
 function setCam(st, t) {
-  const c = CAM[st.i], k = ease(st.u);
+  const c = CAM[Math.max(0, st.oi)], k = ease(st.u);
   camera.position.copy(c[0]).lerp(c[2], k);
   const tg = c[1].clone().lerp(c[3], k);
   camera.position.y += Math.sin(t * .7) * .4;
@@ -428,7 +428,7 @@ function setFrame(fr) {
   // iletim
   lines.visible = st.pow > .01; powMat.opacity = st.pow; powTex.offset.x = -t * 2;
   // ışık: son sahnede altın saat
-  const gold = st.i >= 9 ? sm(0, 1, st.i === 9 ? st.u : 1) : 0;
+  const gold = st.oi >= 9 ? sm(0, 1, st.oi === 9 ? st.u : 1) : 0;
   sun.color.set('#fff1d6').lerp(new THREE.Color('#ffb36b'), gold * .8);
   sun.position.set(lerp(160, 260, gold), lerp(220, 110, gold), lerp(120, -60, gold));
   if (HK) {

@@ -156,7 +156,12 @@ def seg_olasilik(bgr, istem):
     proc, model = _yukle("seg")
     girdi = proc(text=[istem], images=[_pil(bgr)], padding=True, return_tensors="pt")
     with torch.no_grad():
-        lg = model(**girdi).logits
+        try:
+            lg = model(**girdi, interpolate_pos_encoding=True).logits
+        except (TypeError, ValueError):
+            girdi = proc(text=[istem], images=[_pil(bgr).resize((224, 224))], padding=True, return_tensors="pt",
+                         size={"height": 224, "width": 224})
+            lg = model(**girdi).logits
     p = torch.sigmoid(lg).reshape(-1, lg.shape[-2], lg.shape[-1])[0].numpy()
     return cv2.resize(p, (w, h), interpolation=cv2.INTER_LINEAR)
 

@@ -246,8 +246,9 @@ Her parti: 3 konu kartı + 3 TTS metni + 3 önizleme isteği tek commit. Ömer �
 - Not: Süreler 60/62/64 sn (Gemini Puck ×3), sesler ilk denemede tam; havuza teslim, plan 29.01 13:00 (HF_21) · 29.01 19:30 (SQ_21) · 30.01 13:00 (YM_19) (onay bekliyor). Puck'ta ~85 kelime bile ~60 sn+ çıkıyor; şıklı/yemekte ~75-80 kelime hedefle.
 
 ## Parti 36 — Karışık formatlar (2026-12-19)
-- [~] NY_EN_20_GOC · En çok göç alan 3 il (TÜİK İç Göç 2025): İzmir 106.083, Ankara 176.833, İstanbul 329.912 kişi; İstanbul'dan 371.258 kişi ayrıldı, net −41 bin (Türkiye'de 2,48 milyon kişi il değiştirdi) — kanca: "En çok göç alan il göçle nüfus kaybediyor"
-- [~] NY_BL_20_TESCIL · AB'de tescilli 46 lezzet (TÜRKPATENT, Ekim 2026): Kayseri pastırması #46, Adana şalgamı #45, Aydın adını taşıyan 5 ürün → ilk: Antep baklavası 2013 (Türkiye AB dışı ülkelerde 3.) — kanca: "İlki hangisi?"
-- [~] NY_HF_22_BAK · Görsel hafıza "5 saniye bak, 3 soru": Ağrı, Karaman, Çankırı (+Kocaeli, Yozgat) — mor/sarı/yeşil soruldu; bilgiler Ağrı Dağı (en yüksek dağ, ilin adını taşıyor), 13 Mayıs 1277 Türkçe fermanı, yerin 150 m altındaki tuz mağarası
+- [x] NY_EN_20_GOC · En çok göç alan 3 il (TÜİK İç Göç 2025): İzmir 106.083, Ankara 176.833, İstanbul 329.912 kişi; İstanbul'dan 371.258 kişi ayrıldı, net −41 bin (Türkiye'de 2,48 milyon kişi il değiştirdi) — kanca: "En çok göç alan il göçle nüfus kaybediyor"
+- [x] NY_BL_20_TESCIL · AB'de tescilli 46 lezzet (TÜRKPATENT, Ekim 2026): Kayseri pastırması #46, Adana şalgamı #45, Aydın adını taşıyan 5 ürün → ilk: Antep baklavası 2013 (Türkiye AB dışı ülkelerde 3.) — kanca: "İlki hangisi?"
+- [x] NY_HF_22_BAK · Görsel hafıza "5 saniye bak, 3 soru": Ağrı, Karaman, Çankırı (+Kocaeli, Yozgat) — mor/sarı/yeşil soruldu; bilgiler Ağrı Dağı (en yüksek dağ, ilin adını taşıyor), 13 Mayıs 1277 Türkçe fermanı, yerin 150 m altındaki tuz mağarası
 - Not: İl bazında net göç hızı (binde) haberlerde yok; sıralama brüt göç alana göre. "Son 3 yılda tescil" sayısı 36/38 çelişkili, Ağrı Dağı yüksekliği (5.137/5.165) ve tuz mağarasının Hitit dönemi (bir kaynakta tahmin) kullanılmadı.
 - Not: Yerel kontrolde "iki bin yirmi beşte" → "2.020 BEŞTE", "bin iki yüz yetmiş yedide" → "1.270 YEDİDE" altyazı hatası çıktı; yıllar "… yılında" kalıbıyla yazıldı.
+- Not: Süreler 46/46/55 sn (Gemini Charon/Charon/Puck), sesler ilk denemede tam, render 38 işin hepsi başarılı; havuza teslim, plan 01.02 13:00 (BL_20) · 01.02 19:30 (EN_20) · 02.02 13:00 (HF_22) (onay bekliyor). EN_20 (113 kelime) ve BL_20 (104 kelime) ~46 sn çıktı; Charon'da 45-60 sn için ~120 kelime hedefle.

@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-19T23:35+03:00",
+ "olusturma": "2026-12-19T23:41+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -203,12 +203,12 @@
   {
    "kanal": "Ancient Studio",
    "seri": "Tablo Serisi",
-   "karar": "DEĞİŞTİR",
-   "neden": "son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir",
+   "karar": "SÜRDÜR",
+   "neden": "tutma oranı %39",
    "olculen": 23,
    "erken": 4,
    "medyan_48sa": 82,
-   "tutma_orani": 35,
+   "tutma_orani": 39,
    "izlenme_yuzde": 55,
    "en_iyi": {
     "baslik": "Someone wrote a song on this man's butt 🎵 #shorts",
@@ -1035,12 +1035,12 @@
    "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 1,
    "erken": 2,
-   "medyan_48sa": 1059,
+   "medyan_48sa": 1068,
    "tutma_orani": 100,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "İzbarço Düğümü Nasıl Atılır? 🪢 Asla Kaymayan İlmek #shorts",
-    "i48": 1059
+    "i48": 1068
    }
   },
   {
@@ -1452,17 +1452,17 @@
   }
  ],
  "esikler": {
-  "Antik Stüdyo": 637,
-  "Wild Path": 50,
-  "Nasıl Yapıldı": 261,
-  "Yolu Seç !": 75573,
-  "Kozmos Lab": 103,
   "Ömür Dediğin": 285,
-  "Ancient Studio": 219,
+  "Kozmos Lab TR": 258,
   "Camino Salvaje": 50,
-  "Estudio Antiguo": 211,
+  "Wild Path": 50,
+  "Ancient Studio": 219,
+  "Nasıl Yapıldı": 261,
+  "Kozmos Lab": 103,
+  "Yolu Seç !": 75573,
+  "Antik Stüdyo": 637,
   "LVL MAX": 3315,
-  "Kozmos Lab TR": 258
+  "Estudio Antiguo": 211
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -2380,7 +2380,7 @@
  ],
  "bulgular": [
   "Dün (2026-12-18) 318169 izlenme geldi; bir önceki gün 535142.",
-  "Ancient Studio: son 6 Short'tan 0 tanesi tuttu (eşik 219 izlenme / 48 sa).",
+  "Ancient Studio: son 6 Short'tan 1 tanesi tuttu (eşik 219 izlenme / 48 sa).",
   "Antik Stüdyo: son 6 Short'tan 3 tanesi tuttu (eşik 637 izlenme / 48 sa).",
   "Estudio Antiguo: son 6 Short'tan 3 tanesi tuttu (eşik 211 izlenme / 48 sa).",
   "Kozmos Lab: son 6 Short'tan 1 tanesi tuttu (eşik 103 izlenme / 48 sa).",
@@ -2390,7 +2390,6 @@
   "Yolu Seç !: son 6 Short'tan 0 tanesi tuttu (eşik 75573 izlenme / 48 sa).",
   "Ömür Dediğin: son 6 Short'tan 5 tanesi tuttu (eşik 285 izlenme / 48 sa).",
   "Ancient Studio · Gündem + Tarih: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
-  "Ancient Studio · Tablo Serisi: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
   "Ancient Studio · Tarihi Magazin: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Ancient Studio · Tarihin Patileri: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Antik Stüdyo · Gece Yasakları: ARTIR — videoların %60'i tuttu (eşik 637 izlenme / 48 sa).",

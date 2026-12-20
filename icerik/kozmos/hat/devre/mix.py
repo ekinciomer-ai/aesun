@@ -2,8 +2,9 @@
 # kullanım: python3 mix.py <konu> <ses.wav (ses_hazirla çıktısı)> <cikti.wav> '<ses_hazirla JSON>'   (konu: el_feneri | sac_kurutma)
 import sys, json, subprocess, re, numpy as np, os
 konu, mp3, out = sys.argv[1:4]
+ana = konu[:-3] if konu.endswith('_en') else konu   # EN sürüm aynı olay çizelgesini kullanır
 D = os.path.dirname(os.path.abspath(__file__))
-N = {'el_feneri':6, 'sac_kurutma':5}[konu]
+N = {'el_feneri':6, 'sac_kurutma':5}[ana]
 # 1) bölüm başları: ses_hazirla.py çıktısı (4. argüman, JSON)
 LEAD = 0.6
 if sys.argv[4] == 'hazir':   # ses_v3.py zaman dosyasını zaten yazdı
@@ -15,7 +16,7 @@ else:
     json.dump({'seg':seg,'end':end}, open(f'{D}/zaman_{konu}.json','w'))
 print('seg', seg, 'end', end)
 # 2) eski olay zamanlarını gerçek zamana çevir (warp'ın tersi, örnekleyerek)
-if konu=='el_feneri':
+if ana=='el_feneri':
     OLD=[3.5,10.5,18.5,26,33.2,38]
     def warp(tr):
         a=seg; a1=a[1]
@@ -39,14 +40,14 @@ else:
 ts = np.arange(0,end,1/200); ws=np.array([warp(x) for x in ts])
 def real(o):
     i = np.argmax(ws>=o); return float(ts[i])
-ev = json.load(open(f'{D}/olaylar_{konu}.json'))
+ev = json.load(open(f'{D}/olaylar_{ana}.json'))
 ev2=[]
 for e in ev:
     e=list(e); t0=e[0]; e[0]=real(t0)
     if e[1] in ('motor','hum'): e[2]=real(e[2])
     if e[1] in ('zip','whoosh'): e[2]=max(.3, real(t0+e[2])-e[0])
     ev2.append(e)
-if konu=='el_feneri': ev2 += [[0.3,'tok',0.0],[0.9,'tink']]
+if ana=='el_feneri': ev2 += [[0.3,'tok',0.0],[0.9,'tink']]
 json.dump(ev2, open('/tmp/olay_gercek.json','w'))
 subprocess.run(['python3',f'{D}/ses.py','/tmp/muzik.wav',str(end),'/tmp/olay_gercek.json'],check=True)
 # 3) karışım: müzik+efekt %38, ses önde

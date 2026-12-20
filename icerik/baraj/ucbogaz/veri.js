@@ -10,7 +10,7 @@ window.CFG = {
   "14 Aralık 1994. Yangtze'nin boğazlardan çıktığı geniş vadi.",
   "İlk iş, nehri yolundan çekmek. Kıyıya dev bir kanal açıldı ve Yangtze oraya çevrildi.",
   "Kuruyan yatakta temel kayaya kadar kazıldı. Sonra ilk beton bloklar döküldü.",
-  "Bloklar sırayla, kat kat yükseldi. Toplam 27 milyon m³ beton.",
+  "Beton, kat kat yükseldi. Toplam 27 milyon m³.",
   "Gövde yükseldi. 181 metre yükseklik, 2.335 metre uzunluk.",
   "Santrale 32 dev türbin yerleşti. Her biri 700 MW.",
   "2003'te su tutulmaya başlandı ve vadi dolmaya başladı.",

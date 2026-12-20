@@ -6,7 +6,7 @@ window.CFG = {
   "İki ülke, tek baraj. Yıllarca dünyanın en çok elektrik üreten santrali. Itaipu nasıl yapıldı?",
   "Paraná Nehri, Brezilya'nın iç kesimlerinde doğar. Arjantin'de okyanusa ulaşır.",
   "Bir bölümü Brezilya ile Paraguay arasında sınır çizer. İki ülke de enerjiye ihtiyaç duyuyordu.",
-  "1973'te anlaştılar: Sınırda ortak bir baraj. Sahipliği yarı yarıya.",
+  "1973'te anlaştılar: Sınırda ortak bir baraj yapılacak, sahipliği yarı yarıya olacaktı.",
   "1975. Foz do Iguaçu yakınında, Paraná'nın sınır vadisi.",
   "İlk iş, nehri yolundan çekmek. 1978'de Paraná, kayaya oyulan dev bir kanala çevrildi.",
   "Kuruyan yatakta temel kazıldı. İçi boş beton bloklar yükselmeye başladı.",

@@ -7,7 +7,7 @@ L=[]
 for sh,D in zip(K,P['sahne']):
     fr=sorted(glob.glob(f"{B}/kareler/{sh['kod']}/f_*.png")); n=len(fr)
     c=f'/tmp/kz/termos/_{dil}_{sh["kod"]}.mp4'
-    ff('-framerate',f'{n/D:.4f}','-pattern_type','glob','-i',f"{B}/kareler/{sh['kod']}/f_*.png",'-vf',
+    ff('-framerate',f'{n/(D+0.6):.4f}','-pattern_type','glob','-i',f"{B}/kareler/{sh['kod']}/f_*.png",'-vf',
        f"minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:vsbmc=1,trim=duration={D:.3f},setpts=PTS-STARTPTS,scale=1080:1920:flags=lanczos,format=yuv420p",
        '-c:v','libx264','-crf','16','-preset','fast',c); L.append(c)
 open(f'{O}/liste.txt','w').write(''.join(f"file '{x}'\n" for x in L))

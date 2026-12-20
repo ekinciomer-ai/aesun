@@ -97,7 +97,9 @@ for i in $(seq 1 15); do
 done
 echo "NOT: dış kontrol: saglik=$K · kok=$(curl -s -o /dev/null -w '%{http_code}' --max-time 8 "https://$AD/") (302 beklenir) · api=$(curl -s -o /dev/null -w '%{http_code}' --max-time 8 "https://$AD/api/isler") (401 beklenir)"
 
-# 4) örneklerle deneme (açık lisanslı örnekler; sonuç küçük resimleri iş çıktısı olarak geri gelir)
+# 4) örneklerle deneme: yalnız ilk kurulumda (sonraki denemeler: islem_goz_tani)
+if [ -d $D/veri/deneme_cikti ]; then echo "NOT: bellek $(docker stats --no-stream --format '{{.MemUsage}}' goz-servis)"; exit 0; fi
+ (açık lisanslı örnekler; sonuç küçük resimleri iş çıktısı olarak geri gelir)
 UA="AE-Goz-deneme/1.0 (tampon test)"
 cd $D/ornek
 [ -s bus.jpg ] || curl -sfL -A "$UA" -o bus.jpg https://ultralytics.com/images/bus.jpg || true

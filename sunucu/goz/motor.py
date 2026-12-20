@@ -553,7 +553,7 @@ def video_analiz(yol, hedefler, hassasiyet, cizgi, cikti_klasor, ilerleme=lambda
         for k, x in enumerate(nesne):
             for c in x["coco"]:
                 coco_hedef.setdefault(c, k)
-    hedef_fps = 8.0 if hizli else (1.0 if nesne else 1.0)
+    hedef_fps = 5.0 if hizli else 1.0   # sunucu işlemcisi için: hızlı motor saniyede 5, diğerleri 1 kare
     adim = max(1, round(fps / hedef_fps))
     islenen_fps = fps / adim
     sonuc["motor"] = "hızlı (RT-DETR)" if hizli else ("yazıyla arama (OWLv2)" if nesne else "bölge (CLIPSeg)")

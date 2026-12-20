@@ -6,9 +6,13 @@ import numpy as np, rasterio
 from rasterio.enums import Resampling
 T, OUT = sys.argv[1], sys.argv[2]; R = float(sys.argv[3]) if len(sys.argv) > 3 else 12.
 os.makedirs(OUT, exist_ok=True)
-u = 'https://en.wikipedia.org/w/api.php?' + urllib.parse.urlencode({'action': 'query', 'prop': 'coordinates', 'titles': T, 'format': 'json'})
-d = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'aesun-baraj/1.0'})))
-c = list(d['query']['pages'].values())[0]['coordinates'][0]; lat0, lon0 = c['lat'], c['lon']
+import re as _re
+if _re.fullmatch(r"-?[0-9.]+,-?[0-9.]+", T):
+    lat0, lon0 = map(float, T.split(','))
+else:
+    u = 'https://en.wikipedia.org/w/api.php?' + urllib.parse.urlencode({'action': 'query', 'prop': 'coordinates', 'titles': T, 'format': 'json'})
+    d = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'aesun-baraj/1.0'})))
+    c = list(d['query']['pages'].values())[0]['coordinates'][0]; lat0, lon0 = c['lat'], c['lon']
 print('NOT: koordinat', T, lat0, lon0)
 STEP = 25.; N = int(2 * R * 1000 / STEP) + 1
 xs = (np.arange(N) - N // 2) * STEP           # doğu (m)

@@ -1,0 +1,117 @@
+{
+ "kanal": "NY",
+ "seri": "İllere Göre Yemekler",
+ "dil": "tr",
+ "kod": "NY_YM_20_PERDE",
+ "baslik_bant": "HANGİ İLİN MEŞHURU?",
+ "tip": "quiz",
+ "abartma": 11,
+ "tema": "illustre",
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "PERDE",
+   "ust": "BU PİLAV BİR",
+   "alt": "İÇİNDE PİŞİYOR · CEVAP SONDA",
+   "alt_kelime": "perdenin"
+  },
+  {
+   "id": "s02",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU YEMEK HANGİ İLİN?",
+   "siklar": [
+    "Karaman",
+    "Konya",
+    "Aksaray",
+    "Niğde"
+   ],
+   "dogru": 1,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/etliekmek.jpg"
+  },
+  {
+   "id": "s03",
+   "sahne": "q_cevap",
+   "il": "Konya"
+  },
+  {
+   "id": "s04",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU KEBAP HANGİ İLİN?",
+   "siklar": [
+    "Mersin",
+    "Kahramanmaraş",
+    "Osmaniye",
+    "Hatay"
+   ],
+   "dogru": 3,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/tepsi_kebabi.jpg"
+  },
+  {
+   "id": "s05",
+   "sahne": "q_cevap",
+   "il": "Hatay"
+  },
+  {
+   "id": "s06",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU PİLAV HANGİ İLİN?",
+   "siklar": [
+    "Batman",
+    "Bitlis",
+    "Siirt",
+    "Mardin"
+   ],
+   "dogru": 2,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/perde_pilavi.jpg"
+  },
+  {
+   "id": "s07",
+   "sahne": "q_cevap",
+   "il": "Siirt"
+  },
+  {
+   "id": "s08",
+   "sahne": "kapanis",
+   "cta": "KAÇ DOĞRU YAPTIN?",
+   "cta_alt": "PUANINI YORUMA YAZ ↓"
+  }
+ ],
+ "kaynaklar": [
+  "Konya-Karaman Bölgesi Coğrafi İşaretler (Ekim 2016) – Konya Etliekmek: ince açılan hamur, kıyma, domates, biber; odun ateşli kara fırında 300-320 °C'de yaklaşık 4-5 dk https://www.konyadayatirim.gov.tr/assets/upload/dosyalar/konya-karaman-bolgesi-cografi-isaretler.pdf",
+  "Hürriyet Lezizz – Etli ekmek 800 yıldır Konya'da üretiliyor (ince uzun hamur, fırın) https://www.hurriyet.com.tr/lezizz/galeri-etli-ekmek-800-yildir-konyada-uretiliyor-41043881/1",
+  "haberler.com (22.04.2026) – Hatay'da 7 yeni yöresel lezzet coğrafi işaret tescili aldı; listede Hatay tepsi kebabı https://www.haberler.com/guncel/hatay-da-7-yeni-yoresel-lezzet-cografi-isaret-tescili-aldi-19774848-haberi/",
+  "TRT Haber (09.01.2024) – Hatay coğrafi işaret başvurusunda ilk sırada; tepsi kebabı başvurulan ürünler arasında https://www.trthaber.com/haber/turkiye/hatay-cografi-isaret-basvurusunda-ilk-sirada-yer-aldi-827622.html",
+  "KÜRE Ansiklopedi – Perde Pilav: Siirt, mahreç işareti (tescil no 58); tavuklu pilav, hamurla kaplı kubbe biçimli kapta fırında https://kureansiklopedi.com/tr/detay/perde-pilav",
+  "TGRT Haber – Siirt'in efsane yemeği perde pilavı; Türk Patent tescili, Siirt İl Özel İdaresi başvurusu https://www.tgrthaber.com/aktuel/siirtin-efsane-yemegi-perde-pilavindaki-evlilik-sembolleri-ve-gizemli-anlamlar-2959620",
+  "Bianet – Siirt'in misafir yemeği perde pilavı https://bianet.org/haber/siirtin-misafir-yemegi-perde-pilavi-67253",
+  "Not: Perde pilavı tescil tarihi (TGRT 2004, KÜRE yok), etli ekmeğin boyu (70-80 / 85-90 cm), eti (koyun/dana) ve tescil durumu kaynaklarda farklı; videoda kullanılmadı. Tepsi kebabı tescil numarası bulunamadı.",
+  "Fotoğraflar: Wikimedia Commons (serbest lisans, yazarlar lisans.json'da) · Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Bu pilav bir perdenin içinde pişiyor! Hangi ilin biliyor musun?",
+  "aciklama": "3 yöre lezzeti, 3 soru: odun fırınından çıkan ince uzun bir hamur, tepside pişen bir kebap ve hamurdan bir perdenin içinde pişen pilav. Hangisi hangi ilin? Cevaplar videoda.\n\n💬 Kaç doğru yaptın? Puanını yorumlara yaz.",
+  "etiketler": [
+   "bu yemek hangi ilin",
+   "perde pilavı",
+   "etli ekmek",
+   "tepsi kebabı",
+   "coğrafi işaret",
+   "yöresel lezzetler",
+   "türk mutfağı",
+   "quiz",
+   "shorts"
+  ],
+  "tiktok_metin": "Bu pilav bir perdenin içinde pişiyor 🍚 Hangi ilin biliyor musun? #yemek #türkiye #quiz",
+  "amac": "İllere göre yemekler serisi; tahmin + yorum etkileşimi",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

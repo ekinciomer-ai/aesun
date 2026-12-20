@@ -1,0 +1,118 @@
+{
+ "kanal": "NY",
+ "seri": "Bilgi Şıklı Soru",
+ "dil": "tr",
+ "kod": "NY_SQ_22_SAAT",
+ "baslik_bant": "BU SAAT KULESİ HANGİ İLDE?",
+ "tip": "quiz",
+ "abartma": 11,
+ "tema": "illustre",
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "HEDİYE",
+   "ust": "BU KULENİN SAATİ",
+   "alt": "BİR İMPARATORDAN · CEVAP SONDA",
+   "alt_kelime": "hediyesi"
+  },
+  {
+   "id": "s02",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BÜYÜK SAAT HANGİ İLDE?",
+   "siklar": [
+    "Mersin",
+    "Adana",
+    "Hatay",
+    "Osmaniye"
+   ],
+   "dogru": 1,
+   "bekle": 3,
+   "il": "Adana"
+  },
+  {
+   "id": "s03",
+   "sahne": "q_cevap",
+   "il": "Adana"
+  },
+  {
+   "id": "s04",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "TOPHANE SAAT KULESİ HANGİ İLDE?",
+   "siklar": [
+    "Bursa",
+    "İstanbul",
+    "Kocaeli",
+    "Sakarya"
+   ],
+   "dogru": 0,
+   "bekle": 3,
+   "il": "Bursa"
+  },
+  {
+   "id": "s05",
+   "sahne": "q_cevap",
+   "il": "Bursa"
+  },
+  {
+   "id": "s06",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "KONAK SAAT KULESİ HANGİ İLDE?",
+   "siklar": [
+    "Aydın",
+    "Manisa",
+    "Muğla",
+    "İzmir"
+   ],
+   "dogru": 3,
+   "bekle": 3,
+   "il": "İzmir"
+  },
+  {
+   "id": "s07",
+   "sahne": "q_cevap",
+   "il": "İzmir"
+  },
+  {
+   "id": "s08",
+   "sahne": "kapanis",
+   "cta": "KAÇ DOĞRU YAPTIN?",
+   "cta_alt": "PUANINI YORUMA YAZ ↓"
+  }
+ ],
+ "kaynaklar": [
+  "DHA (06.10.2026) – Adana Büyük Saat: Seyhan, 32 metre, 1882'de tamamlandı https://www.dha.com.tr/foto-galeri/turkiyenin-en-yuksek-saat-kulesinin-yer-aldigi-cadde-trafige-kapatildi-2957324",
+  "Milliyet (04.11.2019) – Adana'daki Büyüksaat 137 yıldır çalışıyor; 32 metre; mekanizma 1925'te Almanya'dan getirildi https://www.milliyet.com.tr/galeri/adanadaki-buyuksaat-137-yildir-calisiyor-6071489",
+  "KÜRE Ansiklopedi – Adana Büyük Saat Kulesi: 1881'de başlandı, 1882'de tamamlandı, 32 m https://kureansiklopedi.com/tr/detay/adana-buyuk-saat-kulesi-e2bd5",
+  "Wikipedia – Tophane Clock Tower (Bursa, Osmangazi): 1904-1905, 33 m, 6 kat, üst balkon yangın gözetleme https://en.wikipedia.org/wiki/Tophane_Clock_Tower",
+  "KÜRE Ansiklopedi – Tophane Saat Kulesi (Bursa): 31 Ağustos 1905 açılış, 33 m, 6 kat, balkon yangın gözetleme https://kureansiklopedi.com/detay/tophane-saat-kulesi-bursa-e9103",
+  "İzmir İl Kültür ve Turizm Müdürlüğü – Saat Kulesi: 1901, 25 m; saat Alman İmparatoru II. Wilhelm'in hediyesi https://izmir.ktb.gov.tr/EN-239241/clock-tower.html",
+  "Wikipedia – İzmir Clock Tower: 1901, II. Abdülhamid'in tahta çıkışının 25. yılı, Konak Meydanı https://en.wikipedia.org/wiki/%C4%B0zmir_Clock_Tower",
+  "KÜRE Ansiklopedi – İzmir Saat Kulesi: saatler II. Wilhelm'in hediyesi https://kureansiklopedi.com/tr/detay/izmir-saat-kulesi-556ba",
+  "Not: 'Türkiye'nin en yüksek saat kulesi' iddiası (Adana 32 m, Bursa Tophane 33 m) çelişkili, kullanılmadı. Büyük Saat basamak sayısı (110/112) ve İzmir kulesinin mimarı kaynaklarda farklı, kullanılmadı.",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Bu kulenin saati bir imparatorun hediyesi! Hangi ilde biliyor musun?",
+  "aciklama": "3 tarihi saat kulesi, 3 soru: 1882'de tamamlanan 32 metrelik bir kule, balkonundan yangın gözlenen bir kule ve saati Alman İmparatoru II. Wilhelm'in hediyesi olan bir kule. Hangisi hangi ilde? Cevaplar videoda.\n\n💬 Kaç doğru yaptın? Puanını yorumlara yaz.",
+  "etiketler": [
+   "saat kulesi",
+   "büyük saat",
+   "tophane saat kulesi",
+   "izmir saat kulesi",
+   "hangi ilde",
+   "türkiye coğrafyası",
+   "tarih",
+   "quiz",
+   "shorts"
+  ],
+  "tiktok_metin": "Bu kulenin saati bir imparatorun hediyesi 🕰️ Hangi ilde? #türkiye #tarih #quiz",
+  "amac": "Bilgi şıklı soru serisi (saat kuleleri); tahmin + yorum etkileşimi",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

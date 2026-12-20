@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-20T09:53+03:00",
+ "olusturma": "2026-12-20T10:04+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -568,11 +568,11 @@
    "kanal": "Estudio Antiguo",
    "seri": "İnanç & Kültür Tarihi",
    "karar": "SÜRDÜR",
-   "neden": "tutma oranı %43",
-   "olculen": 14,
-   "erken": 4,
-   "medyan_48sa": 140,
-   "tutma_orani": 43,
+   "neden": "tutma oranı %40",
+   "olculen": 15,
+   "erken": 3,
+   "medyan_48sa": 123,
+   "tutma_orani": 40,
    "izlenme_yuzde": 67,
    "en_iyi": {
     "baslik": "El 'Ojo Turco' ya estaba en España hace 2.500 años 🧿 (De Mesopotamia a Ibiza) #historia",
@@ -936,11 +936,11 @@
    "kanal": "Kozmos Lab TR",
    "seri": "Çizim Seti: Büyük Sistemler",
    "karar": "SÜRDÜR",
-   "neden": "tutma oranı %25",
-   "olculen": 4,
-   "erken": 2,
-   "medyan_48sa": 132,
-   "tutma_orani": 25,
+   "neden": "tutma oranı %20",
+   "olculen": 5,
+   "erken": 1,
+   "medyan_48sa": 154,
+   "tutma_orani": 20,
    "izlenme_yuzde": 45,
    "en_iyi": {
     "baslik": "Çimento aslında pişirilmiş taştır #shorts",
@@ -1454,17 +1454,17 @@
   }
  ],
  "esikler": {
-  "Camino Salvaje": 50,
-  "Kozmos Lab": 103,
-  "Antik Stüdyo": 637,
-  "Ancient Studio": 219,
-  "Kozmos Lab TR": 258,
   "Estudio Antiguo": 211,
-  "Ömür Dediğin": 285,
-  "Yolu Seç !": 75573,
   "LVL MAX": 3315,
+  "Kozmos Lab": 103,
+  "Kozmos Lab TR": 258,
+  "Yolu Seç !": 75573,
+  "Ancient Studio": 219,
+  "Wild Path": 50,
+  "Antik Stüdyo": 637,
+  "Camino Salvaje": 50,
   "Nasıl Yapıldı": 261,
-  "Wild Path": 50
+  "Ömür Dediğin": 285
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1573,8 +1573,8 @@
     "medyan": 1
    },
    "18:00": {
-    "n": 7,
-    "medyan": 180
+    "n": 8,
+    "medyan": 158
    },
    "21:00": {
     "n": 1,
@@ -1627,8 +1627,8 @@
     "medyan": 145
    },
    "18:00": {
-    "n": 4,
-    "medyan": 132
+    "n": 5,
+    "medyan": 154
    },
    "19:00": {
     "n": 27,
@@ -2403,7 +2403,7 @@
   "Dün (2026-12-19) 406702 izlenme geldi; bir önceki gün 318169.",
   "Ancient Studio: son 6 Short'tan 1 tanesi tuttu (eşik 219 izlenme / 48 sa).",
   "Antik Stüdyo: son 6 Short'tan 3 tanesi tuttu (eşik 637 izlenme / 48 sa).",
-  "Estudio Antiguo: son 6 Short'tan 3 tanesi tuttu (eşik 211 izlenme / 48 sa).",
+  "Estudio Antiguo: son 6 Short'tan 2 tanesi tuttu (eşik 211 izlenme / 48 sa).",
   "Kozmos Lab: son 6 Short'tan 1 tanesi tuttu (eşik 103 izlenme / 48 sa).",
   "Kozmos Lab TR: son 6 Short'tan 3 tanesi tuttu (eşik 258 izlenme / 48 sa).",
   "LVL MAX: son 6 Short'tan 0 tanesi tuttu (eşik 3315 izlenme / 48 sa).",
@@ -2450,7 +2450,7 @@
   "Ömür Dediğin · Toprak Uğruna: ARTIR — videoların %67'i tuttu (eşik 285 izlenme / 48 sa).",
   "Antik Stüdyo: en iyi yayın saati şimdilik 02:00 (medyan 1060 izlenme, 3 video).",
   "Ancient Studio: en iyi yayın saati şimdilik 23:00 (medyan 213 izlenme, 2 video).",
-  "Estudio Antiguo: en iyi yayın saati şimdilik 18:00 (medyan 180 izlenme, 7 video).",
+  "Estudio Antiguo: en iyi yayın saati şimdilik 18:00 (medyan 158 izlenme, 8 video).",
   "Kozmos Lab TR: en iyi yayın saati şimdilik 14:00 (medyan 1075 izlenme, 3 video).",
   "Kozmos Lab: en iyi yayın saati şimdilik 02:00 (medyan 37 izlenme, 11 video).",
   "Ömür Dediğin: en iyi yayın saati şimdilik 11:00 (medyan 984 izlenme, 10 video).",

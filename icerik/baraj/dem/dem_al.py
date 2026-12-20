@@ -18,7 +18,7 @@ LON = lon0 + xs[None, :] / mlon + 0 * ys[:, None]; LAT = lat0 + ys[:, None] / ml
 Z = np.full((N, N), np.nan, np.float32)
 for la in range(math.floor(LAT.min()), math.floor(LAT.max()) + 1):
     for lo in range(math.floor(LON.min()), math.floor(LON.max()) + 1):
-        nm = f"Copernicus_DSM_COG_10_N{la:02d}_00_E{lo:03d}_00_DEM"
+        nm = f"Copernicus_DSM_COG_10_{'N' if la >= 0 else 'S'}{abs(la):02d}_00_{'E' if lo >= 0 else 'W'}{abs(lo):03d}_00_DEM"
         url = f"https://copernicus-dem-30m.s3.amazonaws.com/{nm}/{nm}.tif"
         try:
             with rasterio.open(url) as src:

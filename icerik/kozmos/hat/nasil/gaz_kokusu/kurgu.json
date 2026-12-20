@@ -1,0 +1,80 @@
+{
+ "not": "Doğalgaz kokusu (21.12.2026). render_sure = sure*1.3; süreler ses gelince cümle sınırlarından ayarlanır, render bir kez TR+EN.",
+ "sahneler": [
+  {
+   "kod": "m1_ocak",
+   "kare": "ocak",
+   "sure": 8,
+   "kam_bas": "0.75,-1.25,1.5",
+   "hedef_bas": "-0.05,0.0,0.95",
+   "kam_son": "0.45,-0.85,1.3",
+   "hedef": "-0.1,0.0,0.95",
+   "adim": "12",
+   "olcek": "0.75",
+   "render_sure": 10.4
+  },
+  {
+   "kod": "m2_metan",
+   "kare": "molekul",
+   "sure": 7.5,
+   "kam_bas": "6.0,-2.8,1.3",
+   "hedef_bas": "6.0,0.2,1.2",
+   "kam_son": "6.2,-2.2,1.25",
+   "hedef": "6.0,0.2,1.2",
+   "adim": "12",
+   "olcek": "0.75",
+   "render_sure": 9.8
+  },
+  {
+   "kod": "m3_istasyon",
+   "kare": "istasyon",
+   "sure": 9.5,
+   "kam_bas": "13.4,-2.4,1.7",
+   "hedef_bas": "12.0,0.0,0.9",
+   "kam_son": "12.9,-1.8,1.4",
+   "hedef": "12.0,0.0,0.85",
+   "adim": "12",
+   "olcek": "0.75",
+   "render_sure": 12.3
+  },
+  {
+   "kod": "m4_olcek",
+   "kare": "olcek",
+   "sure": 11,
+   "kam_bas": "18.9,-2.6,1.3",
+   "hedef_bas": "18.1,0.0,1.0",
+   "kam_son": "18.7,-2.2,1.2",
+   "hedef": "18.1,0.0,0.9",
+   "adim": "12",
+   "olcek": "0.75",
+   "render_sure": 14.3
+  },
+  {
+   "kod": "m5_oda",
+   "kare": "oda",
+   "sure": 9.5,
+   "kam_bas": "27.3,-3.2,1.7",
+   "hedef_bas": "25.9,0.5,1.3",
+   "kam_son": "27.0,-2.7,1.6",
+   "hedef": "25.9,0.5,1.4",
+   "adim": "12",
+   "olcek": "0.75",
+   "render_sure": 12.3
+  },
+  {
+   "kod": "m6_vana",
+   "kare": "vana",
+   "sure": 9.5,
+   "kam_bas": "0.8,-0.3,1.22",
+   "hedef_bas": "0.55,0.3,1.05",
+   "kam_son": "1.0,-1.3,1.5",
+   "hedef": "0.1,0.1,1.0",
+   "adim": "12",
+   "olcek": "0.75",
+   "render_sure": 12.3,
+   "env": {
+    "KZ_VANA": "2.5"
+   }
+  }
+ ]
+}

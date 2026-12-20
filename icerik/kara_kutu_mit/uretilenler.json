@@ -1,6 +1,6 @@
 {
- "son_mit_no": 84,
- "son_render_no": 85,
+ "son_mit_no": 90,
+ "son_render_no": 91,
  "not": "Yeni bölüm: mit_no=son_mit_no+1 (ekrandaki MİT #), render_no=son_render_no+1 (renderMit<N>, tl/mit<N>_tl.json), TTS kodu KK_MIT_<mit_no 2 hane> | 24.11.2026: MİT #15-17 için render_no 16-18 kullanıldı (iptal edilen eski #15/#16'nın render 16/17 numaraları sahnede hiç kullanılmamıştı); TTS kodları KK_MIT_15/16/17 (tamam/ içindeki eski KK_MIT_15.json üzerine yazıldı).",
  "bolumler": [
   {
@@ -817,11 +817,41 @@
    "sahne": "S[38].upd (19.12 yeni buildS39: gündüz karayolu üzerinde ışıklı dört yol kavşağı; mavi otomobile yeşil yanar, diğer yöndeki sinyal lambaları sönük/arızalı; diğer yoldan gelen beyaz otomobille çarpışır; siyah ekran; TEMSİLİ)",
    "ses": "KK_MIT_87__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; tek işte 7/7)",
    "teslim": "2026-12-19 (islem_havuz_kk_gunluk_20261219)"
+  },
+  {
+   "kaynak": "Yargıtay 12. Ceza Dairesi, E. 2022/4471, K. 2023/1248 (T. 13.04.2023) — onama (U dönüşü için sinyal vermeden sola yönelen ehliyetsiz, 0,97 promil sürücü tam kusurlu; motosikletli kusursuz, yüzde sabit iz; bilinçli taksir, 6.000 TL adli para cezası) — https://lexara.com.tr/karar/562883",
+   "kod": "KK_MIT_88_SINYALSIZ_DONUS",
+   "mit": "Dönerken sinyal vermemek sadece trafik cezasıdır",
+   "mit_no": 88,
+   "render_no": 89,
+   "sahne": "S[39].upd (20.12 yeni buildS40: gündüz yerleşim yeri dışı bölünmüş yol, bizim yön tek yönlü 2 şerit; sağ şeritteki gri otomobil U dönüşü için sinyal vermeden sola yönelir, sol şeritten gelen motosiklet çarpar; siyah ekran; TEMSİLİ)",
+   "ses": "KK_MIT_88__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; tek işte 7/7)",
+   "teslim": "2026-12-20 (islem_havuz_kk_gunluk_20261220)"
+  },
+  {
+   "kaynak": "Yargıtay 4. Hukuk Dairesi, E. 2023/6715, K. 2026/4021 (T. 13.04.2026) — onama (beton bloğa çarpan tek taraflı kaza; sürücü baba %100 kusurlu, onun için destek yok; yolcu anne için çocuğa ZMMS'den 67.581,63 TL) — https://lexara.com.tr/karar/21642386",
+   "kod": "KK_MIT_89_AKRABA_SURUCU",
+   "mit": "Kazada ölen yolcunun ailesi, sürücü yakınıysa tazminat alamaz",
+   "mit_no": 89,
+   "render_no": 90,
+   "sahne": "S[40].upd (20.12 yeni buildS41: gündüz iki yönlü yolda yol çalışması, kazı + beton bloklar, ilki şeride taşar; mavi otomobil beton bloğa çarpar; araçtakiler gösterilmez; siyah ekran; TEMSİLİ)",
+   "ses": "KK_MIT_89__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; tek işte 7/7)",
+   "teslim": "2026-12-20 (islem_havuz_kk_gunluk_20261220)"
+  },
+  {
+   "kaynak": "Danıştay 15. Daire, E. 2018/84, K. 2018/8246 (T. 13.12.2018) — onama (meskun mahalde yola çıkan hayvan; sürücünün dikkatsizliği illiyet bağını kesti, idarenin hizmet kusuru yok; 3.000 TL maddi + 50.000 TL manevi dava ret) — https://lexara.com.tr/karar/18752912",
+   "kod": "KK_MIT_90_KOY_YOLU_HAYVAN",
+   "mit": "Yola hayvan çıkıp kaza olursa yolun sorumlusu idare öder",
+   "mit_no": 90,
+   "render_no": 91,
+   "sahne": "S[41].upd (20.12 yeni buildS42: gündüz köyün içinden geçen iki yönlü karayolu, kiremit çatılı evler, 50 levhası; yola aniden bir hayvan çıkar, otomobil fren yapar ama çarpar; hayvanın türü kararda yok; siyah ekran; TEMSİLİ)",
+   "ses": "KK_MIT_90__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; tek işte 7/7)",
+   "teslim": "2026-12-20 (islem_havuz_kk_gunluk_20261220)"
   }
  ],
  "ertelenen": [],
  "ertelenen_not": "10.12.2026: #55-#57 tamamlandı ve teslim edildi.",
- "son_gun": "2026-12-19: 3 yeni bölüm (#85-#87) teslim edildi.",
+ "son_gun": "2026-12-20: 3 yeni bölüm (#88-#90) teslim edildi.",
  "iptal": [
   {
    "kod": "KK_MIT_15_KACMAK",

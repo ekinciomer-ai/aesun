@@ -369,7 +369,8 @@ def kutu(cr, tur, lt, ld, a):
     yazi(cr, "TEKNİK ÇİZİM", 18, 34, 20, ACC, 1)
     baslik = {"tunel": "Derivasyon tüneli", "cekirdek": "Kil çekirdek", "dolgu": "Katman katman dolgu",
               "turbin": "Türbin parçaları", "karma": "Karma gövde · plan", "beton": "Beton bloklar",
-              "kaya_yuz": "Kaya gövde + beton yüz", "plaka": "Ön yüz plakaları"}[tur]
+              "kaya_yuz": "Kaya gövde + beton yüz", "plaka": "Ön yüz plakaları",
+              "agirlik": "Beton ağırlık kesiti", "kemer_plan": "Kemer · yukarıdan"}[tur]
     yazi(cr, baslik, 18, 62, 24, LINE, 1)
     c = seg(lt, .2, 1.2)
     cr.rectangle(3, 70, KW - 6, KH - 73); cr.clip()
@@ -451,4 +452,28 @@ def kutu(cr, tur, lt, ld, a):
             kontur(cr, q, c, 2.4 if k == "yuz" else 1.6, ACC if k == "yuz" else LINE)
         cr.set_source_rgba(*WAT, .35 * c); cr.move_to(0, 60); cr.line_to(8 + 0.33 * (100 + 370 * 540 / 600), 60); cr.line_to(8 + 33, 228); cr.line_to(0, 228); cr.close_path(); cr.fill()
         yazi(cr, "beton yüz suyu tutar", w / 2, h - 6, 18, SOL, c, N, merkez=True)
+    elif tur == "agirlik":
+        q = [(150, 30), (196, 30), (300, h - 40), (150, h - 40)]
+        cr.set_source_rgba(*WAT, .35 * c); cr.rectangle(10, 60, 140, h - 100); cr.fill()
+        doldur(cr, q, "beton", olcek=.6); kontur(cr, q, c, 2.2)
+        for k in range(4):
+            u = ((lt * .7 + k / 4) % 1); yy = 80 + k * 38
+            cr.set_source_rgba(*WAT, c); cr.set_line_width(3); cr.move_to(40 + 60 * u, yy); cr.line_to(140, yy); cr.stroke()
+            cr.move_to(146, yy); cr.line_to(134, yy - 6); cr.line_to(134, yy + 6); cr.close_path(); cr.fill()
+        aa = .5 + .5 * math.sin(lt * 3)
+        cr.set_source_rgba(*ACC, c); cr.set_line_width(5); cr.move_to(205, 90); cr.line_to(205, 175 + 8 * aa); cr.stroke()
+        cr.move_to(205, 190 + 8 * aa); cr.line_to(193, 170 + 8 * aa); cr.line_to(217, 170 + 8 * aa); cr.close_path(); cr.fill()
+        yazi(cr, "kendi ağırlığıyla tutar", w / 2, h - 6, 18, SOL, c, N, merkez=True)
+    elif tur == "kemer_plan":
+        wl = [(10, 20), (70, 20), (64, 150), (80, h - 40), (10, h - 40)]; wr = [(w - 10, 20), (w - 70, 20), (w - 64, 150), (w - 80, h - 40), (w - 10, h - 40)]
+        for q in (wl, wr): doldur(cr, q, "kaya", olcek=.5); kontur(cr, q, c, 1.8)
+        cr.set_source_rgba(*WAT, .3 * c); cr.move_to(70, 20); cr.line_to(w - 70, 20); cr.line_to(w - 64, 140); cr.curve_to(w - 110, 70, 110, 70, 64, 140); cr.close_path(); cr.fill()
+        cr.set_source_rgba(*BET, c); cr.set_line_width(14); cr.move_to(64, 150); cr.curve_to(110, 80, w - 110, 80, w - 64, 150); cr.stroke()
+        aa = seg(lt, .8, 1.6)
+        for (x1, y1, x2, y2) in ((140, 112, 78, 158), (w - 140, 112, w - 78, 158)):
+            cr.set_source_rgba(*ACC, aa * c); cr.set_line_width(4); cr.move_to(x1, y1); cr.line_to(x1 + (x2 - x1) * aa, y1 + (y2 - y1) * aa); cr.stroke()
+        for k in range(3):
+            xx = w / 2 - 50 + k * 50; u = (lt * .8 + k / 3) % 1
+            cr.set_source_rgba(*WAT, c); cr.set_line_width(3); cr.move_to(xx, 30 + 20 * u); cr.line_to(xx, 60 + 20 * u); cr.stroke()
+        yazi(cr, "yük iki yamaca aktarılır", w / 2, h - 6, 18, SOL, c, N, merkez=True)
     cr.pop_group_to_source(); cr.paint_with_alpha(a); cr.restore()

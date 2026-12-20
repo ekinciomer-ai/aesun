@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1E2228">
+<title>AE Göz · Canlı Analiz</title>
+<style>
+:root{--k:#D32027;--a:#1E2228;--z:#F3F4F6;--c:#E1E4E8;--s:#646B75}
+*{box-sizing:border-box}
+html,body{margin:0;background:#111418;color:#E9ECEF;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+header{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--a);position:sticky;top:0;z-index:5}
+header b{font-size:16px}header a{color:#C9CED6;text-decoration:none;font-size:13px;margin-left:auto;border:1px solid #3A4049;border-radius:8px;padding:5px 9px}
+main{max-width:1100px;margin:0 auto;padding:10px}
+.sahne{position:relative;background:#000;border-radius:12px;overflow:hidden;min-height:180px;display:flex;align-items:center;justify-content:center}
+#tuval{width:100%;height:auto;display:block;touch-action:none}
+.bos{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#9AA1AB;text-align:center;padding:20px}
+.ust-sayac{position:absolute;left:8px;top:8px;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 16px);pointer-events:none}
+.ust-sayac span{background:rgba(0,0,0,.62);border-radius:8px;padding:4px 8px;font:600 13px system-ui;color:#fff;white-space:nowrap}
+.fps{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.55);border-radius:6px;padding:2px 6px;font:12px monospace;color:#9fe39f;pointer-events:none}
+.cubuk{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.cubuk button,.cubuk label.dugme{flex:1 1 120px;background:#252A31;color:#fff;border:1px solid #3A4049;border-radius:10px;padding:11px 8px;font:600 14px system-ui;cursor:pointer;text-align:center}
+.cubuk button.on{background:var(--k);border-color:var(--k)}
+.cubuk button:disabled{opacity:.45}
+label.dugme input{display:none}
+.kart{background:#1B1F25;border:1px solid #2C323A;border-radius:12px;padding:12px;margin-top:10px}
+.kart h3{margin:0 0 8px;font-size:14px;color:#C9CED6}
+.cips{display:flex;flex-wrap:wrap;gap:6px}
+.cips button{border:1px solid #3A4049;background:#252A31;color:#E9ECEF;border-radius:999px;padding:6px 11px;font:13px system-ui;cursor:pointer}
+.cips button.on{background:#E9ECEF;color:#111;border-color:#E9ECEF}
+.satir{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.satir label{display:flex;gap:8px;align-items:center;font-size:14px}
+input[type=range]{width:160px}
+.seg{display:flex;border:1px solid #3A4049;border-radius:10px;overflow:hidden}
+.seg button{border:0;background:#252A31;color:#E9ECEF;padding:8px 12px;font:13px system-ui;cursor:pointer}
+.seg button.on{background:#E9ECEF;color:#111}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:6px;border-bottom:1px solid #2C323A;text-align:left}td b{font-size:18px}
+.ipucu{color:#8A929C;font-size:12.5px;margin-top:6px}
+.durum{color:#FFD27A;font-size:13px;margin-top:8px;min-height:18px}
+@media (min-width:900px){.iki{display:grid;grid-template-columns:1fr 340px;gap:12px;align-items:start}.iki .kart:first-child{margin-top:0}}
+</style>
+</head>
+<body>
+<header><b>🔴 AE Göz · Canlı Analiz</b><a href="/">← Ana sayfa</a></header>
+<main>
+<div class="iki">
+  <div>
+    <div class="sahne">
+      <canvas id="tuval" width="1280" height="720"></canvas>
+      <div class="bos" id="bos"><div style="font-size:40px">👁️</div><div>Kamerayı aç ya da bir video seç.<br>Analiz bu cihazda, anlık yapılır; görüntü hiçbir yere gönderilmez.</div></div>
+      <div class="ust-sayac" id="ustSayac"></div>
+      <div class="fps" id="fps"></div>
+    </div>
+    <div class="cubuk">
+      <button id="kameraBtn">📷 Kamera</button>
+      <label class="dugme">🎞 Video seç<input type="file" id="videoDosya" accept="video/*"></label>
+      <button id="durBtn" disabled>⏸ Durdur</button>
+      <button id="cizgiBtn">📏 Sayım çizgisi</button>
+      <button id="kayitBtn" disabled>⏺ Kaydet</button>
+      <button id="sifirBtn">↺ Sıfırla</button>
+    </div>
+    <div class="durum" id="durum"></div>
+  </div>
+  <div>
+    <div class="kart">
+      <h3>Ne izlensin?</h3>
+      <div class="cips" id="hedefler"></div>
+      <div class="ipucu">Bulut ve yeşil alan renge göre boyanır. Domates, erik gibi diğer nesneler için ana sayfadaki Fotoğraf / Video bölümünü kullan.</div>
+    </div>
+    <div class="kart">
+      <h3>Ayarlar</h3>
+      <div class="satir" style="margin-bottom:10px"><span style="font-size:14px">Model</span>
+        <div class="seg" id="modelSec"><button data-v="lite0" class="on">Hızlı</button><button data-v="lite2">Hassas</button></div></div>
+      <div class="satir"><label>Güven <input type="range" id="esik" min="0.2" max="0.7" step="0.05" value="0.4"><span id="esikYazi">0.40</span></label></div>
+      <div class="ipucu">Güveni düşürürsen daha çok şey bulur ama yanlışlar artar. “Hassas” model uzaktaki ve küçük nesnelerde daha iyidir, ama daha yavaştır.</div>
+    </div>
+    <div class="kart">
+      <h3>Sayım</h3>
+      <table id="tablo"><tr><td colspan="3" class="ipucu">Analiz başlayınca burada görünür.</td></tr></table>
+      <div class="ipucu">“Toplam” her nesneyi bir kez sayar. Çizgi çizdiysen geçişler iki yönde ayrı sayılır.</div>
+      <div class="cubuk"><button id="csvBtn">📊 Tablo (Excel)</button></div>
+    </div>
+  </div>
+</div>
+</main>
+<script type="module">
+const $ = id => document.getElementById(id);
+const SAHTE = new URLSearchParams(location.search).has('sahte');
+// MediaPipe COCO adları -> Türkçe hedefler
+const HEDEF = [
+  {ad: 'araç', sinif: ['car', 'truck', 'bus', 'motorcycle'], on: true, r: '#FF4040'},
+  {ad: 'insan', sinif: ['person'], on: true, r: '#00C4FF'},
+  {ad: 'bisiklet', sinif: ['bicycle'], r: '#FFB633'},
+  {ad: 'tavuk/kuş', sinif: ['bird'], r: '#FF7633'},
+  {ad: 'koyun', sinif: ['sheep'], r: '#E8E8E8'},
+  {ad: 'inek', sinif: ['cow'], r: '#CD3AFF'},
+  {ad: 'at', sinif: ['horse'], r: '#B88A5A'},
+  {ad: 'köpek', sinif: ['dog'], r: '#00D6C1'},
+  {ad: 'kedi', sinif: ['cat'], r: '#FF39C9'},
+  {ad: 'elma', sinif: ['apple'], r: '#FF3355'},
+  {ad: 'portakal', sinif: ['orange'], r: '#FF9900'},
+  {ad: 'bulut', piksel: 'bulut', r: '#FF5577'},
+  {ad: 'yeşil alan', piksel: 'yesil', r: '#4CFB12'},
+];
+const tuval = $('tuval'), cx = tuval.getContext('2d');
+const video = document.createElement('video'); video.playsInline = true; video.muted = true; window.__goz = () => ({rs: video.readyState, p: video.paused, t: video.currentTime, calisiyor, w: video.videoWidth});
+let detektor = null, modelAd = 'lite0', calisiyor = false, kaynak = null, akis = null;
+let cizgi = [], cizgiModu = false, kayit = null, parcalar = [];
+let izler = [], sonrakiId = 1, toplam = {}, gecis = {ileri: 0, geri: 0}, gunluk = [], sonGunluk = 0;
+let olcFps = [], sonTespit = 0, tespitMs = 0, pikselSonuc = {}, pikselSay = 0;
+
+// ---------------- arayüz
+function hedefCiz() {
+  $('hedefler').innerHTML = HEDEF.map((h, i) => `<button data-i="${i}" class="${h.on ? 'on' : ''}">${h.ad}</button>`).join('');
+  $('hedefler').querySelectorAll('button').forEach(b => b.onclick = () => { const h = HEDEF[b.dataset.i]; h.on = !h.on; b.classList.toggle('on', h.on); ayarUygula(); });
+}
+hedefCiz();
+$('esik').oninput = () => { $('esikYazi').textContent = (+$('esik').value).toFixed(2); ayarUygula(); };
+$('modelSec').querySelectorAll('button').forEach(b => b.onclick = async () => {
+  $('modelSec').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  modelAd = b.dataset.v; detektor?.close?.(); detektor = null; await modelYukle();
+});
+const durum = t => $('durum').textContent = t || '';
+const aktif = () => HEDEF.filter(h => h.on);
+const sinifHedef = {}; // coco adı -> hedef
+function izinListesi() { Object.keys(sinifHedef).forEach(k => delete sinifHedef[k]); const l = []; aktif().forEach(h => (h.sinif || []).forEach(s => { sinifHedef[s] = h; l.push(s); })); return l; }
+
+// ---------------- model
+let mp = null;
+async function modelYukle() {
+  izinListesi();
+  if (SAHTE) { detektor = {sahte: true}; return; }
+  try {
+    durum('Model yükleniyor… (ilk seferde birkaç saniye)');
+    mp = mp || await import('/canli/lib/vision_bundle.mjs');
+    const dosyalar = await mp.FilesetResolver.forVisionTasks('/canli/lib');
+    const ayar = d => ({baseOptions: {modelAssetPath: `/canli/model/${modelAd}.tflite`, delegate: d}, runningMode: 'VIDEO',
+      scoreThreshold: +$('esik').value, maxResults: 60, categoryAllowlist: izinListesi()});
+    try { detektor = await mp.ObjectDetector.createFromOptions(dosyalar, ayar('GPU')); }
+    catch (e) { detektor = await mp.ObjectDetector.createFromOptions(dosyalar, ayar('CPU')); }
+    durum('');
+  } catch (e) { durum('Model yüklenemedi: ' + e.message); }
+}
+async function ayarUygula() {
+  const l = izinListesi();
+  if (detektor && !detektor.sahte) { try { await detektor.setOptions({scoreThreshold: +$('esik').value, categoryAllowlist: l.length ? l : ['__yok__']}); } catch (e) {} }
+}
+
+// ---------------- kaynaklar
+async function baslat(src) {
+  kaynak = src; $('bos').style.display = 'none';
+  if (!detektor) await modelYukle();
+  await video.play().catch(() => {});
+  calisiyor = true; $('durBtn').disabled = false; $('kayitBtn').disabled = false; $('durBtn').textContent = '⏸ Durdur';
+  requestAnimationFrame(dongu);
+}
+function durdurKaynak() {
+  calisiyor = false;
+  if (akis) { akis.getTracks().forEach(t => t.stop()); akis = null; }
+  video.pause(); video.removeAttribute('src'); video.srcObject = null;
+}
+$('kameraBtn').onclick = async () => {
+  try {
+    durum('Kamera açılıyor…'); durdurKaynak();
+    akis = await navigator.mediaDevices.getUserMedia({video: {facingMode: {ideal: 'environment'}, width: {ideal: 1280}, height: {ideal: 720}}, audio: false});
+    video.srcObject = akis; sifirla(); await baslat('kamera'); durum('');
+  } catch (e) { durum('Kamera açılamadı: ' + e.message + ' (tarayıcı izni gerekli)'); }
+};
+$('videoDosya').onchange = async () => {
+  const f = $('videoDosya').files[0]; if (!f) return;
+  const url = URL.createObjectURL(f);
+  durdurKaynak(); video.src = url; video.loop = false; sifirla();
+  await new Promise(r => video.onloadeddata = r);
+  await baslat('dosya');
+};
+video.onended = () => { if (kaynak === 'dosya') { calisiyor = false; $('durBtn').textContent = '▶ Baştan'; durum('Video bitti. Sonuçlar sağda; ⏺ ile kaydettiysen indirilir.'); kayitBitir(); } };
+$('durBtn').onclick = async () => {
+  if (calisiyor) { calisiyor = false; video.pause(); $('durBtn').textContent = '▶ Devam'; }
+  else { if (video.ended) { video.currentTime = 0; sifirla(); } await video.play().catch(() => {}); calisiyor = true; $('durBtn').textContent = '⏸ Durdur'; requestAnimationFrame(dongu); }
+};
+$('sifirBtn').onclick = () => sifirla();
+function sifirla() { izler = []; sonrakiId = 1; toplam = {}; gecis = {ileri: 0, geri: 0}; gunluk = []; sonGunluk = 0; tabloGuncelle(); }
+
+// ---------------- çizgi
+$('cizgiBtn').onclick = () => { cizgiModu = !cizgiModu; $('cizgiBtn').classList.toggle('on', cizgiModu); if (cizgiModu) { cizgi = []; durum('Görüntüde çizginin iki ucuna dokun.'); } else durum(''); };
+tuval.addEventListener('pointerdown', e => {
+  if (!cizgiModu) return;
+  const r = tuval.getBoundingClientRect();
+  cizgi.push([(e.clientX - r.left) / r.width * tuval.width, (e.clientY - r.top) / r.height * tuval.height]);
+  if (cizgi.length === 2) { cizgiModu = false; $('cizgiBtn').classList.remove('on'); gecis = {ileri: 0, geri: 0}; izler.forEach(t => t.sayildi = false); durum('Çizgi hazır. Geçenler sayılıyor.'); }
+});
+const yan = p => cizgi.length < 2 ? 0 : (cizgi[1][0] - cizgi[0][0]) * (p[1] - cizgi[0][1]) - (cizgi[1][1] - cizgi[0][1]) * (p[0] - cizgi[0][0]);
+function cizgidenGecti(p, q) {
+  const sp = yan(p), sq = yan(q); if (sp === sq || (sp > 0) === (sq > 0)) return false;
+  const t = sp / (sp - sq), x = [p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])];
+  const d = [cizgi[1][0] - cizgi[0][0], cizgi[1][1] - cizgi[0][1]];
+  const u = ((x[0] - cizgi[0][0]) * d[0] + (x[1] - cizgi[0][1]) * d[1]) / (d[0] * d[0] + d[1] * d[1] || 1);
+  return u >= -0.03 && u <= 1.03;
+}
+
+// ---------------- takip (her nesneye numara; aynı nesne bir kez sayılır)
+const iou = (a, b) => { const ix = Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])), iy = Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1])); const i = ix * iy; return i / ((a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - i || 1); };
+const merkez = b => [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2];
+function takip(bulgular, dt) {
+  const eslesti = new Set();
+  // önce tahmini konumlar
+  izler.forEach(t => { t.tahmin = [t.kutu[0] + t.v[0] * dt, t.kutu[1] + t.v[1] * dt, t.kutu[2] + t.v[0] * dt, t.kutu[3] + t.v[1] * dt]; });
+  const ciftler = [];
+  izler.forEach((t, i) => bulgular.forEach((b, j) => {
+    if (t.hedef !== b.hedef) return;
+    const o = iou(t.tahmin, b.kutu);
+    const m1 = merkez(t.tahmin), m2 = merkez(b.kutu), boy = Math.max(t.kutu[2] - t.kutu[0], t.kutu[3] - t.kutu[1]);
+    const yakin = Math.hypot(m1[0] - m2[0], m1[1] - m2[1]) / (boy || 1);
+    if (o > 0.15 || yakin < 0.6) ciftler.push([o - yakin * 0.3, i, j]);
+  }));
+  ciftler.sort((a, b) => b[0] - a[0]);
+  const kullanilan = new Set();
+  for (const [, i, j] of ciftler) {
+    if (eslesti.has(i) || kullanilan.has(j)) continue;
+    eslesti.add(i); kullanilan.add(j);
+    const t = izler[i], b = bulgular[j], eskiM = merkez(t.kutu), yeniM = merkez(b.kutu);
+    if (dt > 0) t.v = [0.6 * t.v[0] + 0.4 * (yeniM[0] - eskiM[0]) / dt, 0.6 * t.v[1] + 0.4 * (yeniM[1] - eskiM[1]) / dt];
+    t.kutu = b.kutu; t.skor = b.skor; t.vurus++; t.kayip = 0;
+    if (!t.onayli && t.vurus >= 3) { t.onayli = true; t.no = sonrakiId++; toplam[t.hedef.ad] = (toplam[t.hedef.ad] || 0) + 1; }
+    if (t.onayli && cizgi.length === 2 && !t.sayildi && t.oncekiM && cizgidenGecti(t.oncekiM, yeniM)) { t.sayildi = true; yan(yeniM) > 0 ? gecis.ileri++ : gecis.geri++; }
+    t.oncekiM = yeniM;
+  }
+  izler.forEach((t, i) => { if (!eslesti.has(i)) { t.kayip++; t.kutu = t.tahmin; } });
+  bulgular.forEach((b, j) => { if (!kullanilan.has(j)) izler.push({kutu: b.kutu, hedef: b.hedef, skor: b.skor, v: [0, 0], vurus: 1, kayip: 0, onayli: false, oncekiM: merkez(b.kutu)}); });
+  izler = izler.filter(t => t.kayip < (t.onayli ? 25 : 4));
+}
+
+// ---------------- renkle bölge (bulut / yeşil alan), küçük kopyada hesaplanır
+const kucuk = document.createElement('canvas'), kx = kucuk.getContext('2d', {willReadFrequently: true});
+const maskeT = document.createElement('canvas'), mx = maskeT.getContext('2d');
+function pikselAnaliz(tur, renk) {
+  const W = 192, H = Math.round(192 * tuval.height / tuval.width);
+  kucuk.width = maskeT.width = W; kucuk.height = maskeT.height = H;
+  kx.drawImage(video, 0, 0, W, H);
+  const d = kx.getImageData(0, 0, W, H).data, m = mx.createImageData(W, H), md = m.data;
+  const [rr, gg, bb] = [parseInt(renk.slice(1, 3), 16), parseInt(renk.slice(3, 5), 16), parseInt(renk.slice(5, 7), 16)];
+  let say = 0;
+  for (let i = 0; i < d.length; i += 4) {
+    const r = d[i], g = d[i + 1], b = d[i + 2], mx_ = Math.max(r, g, b), mn = Math.min(r, g, b), s = mx_ ? (mx_ - mn) / mx_ : 0;
+    let evet;
+    if (tur === 'bulut') evet = mx_ > 110 && ((r + 1) / (b + 1) > 0.74 && s < 0.25 || s < 0.12) && i < d.length * 0.85;  // beyaz/gri, gökyüzü üst kısımda
+    else { const t = r + g + b + 1, rn = r / t, gn = g / t, bn = b / t; evet = (2 * gn - rn - bn) - (1.4 * rn - gn) > 0.02 && mx_ > 30; }
+    if (evet) { md[i] = rr; md[i + 1] = gg; md[i + 2] = bb; md[i + 3] = 115; say++; }
+  }
+  mx.putImageData(m, 0, 0);
+  return {yuzde: Math.round(1000 * say / (W * H)) / 10, maske: maskeT};
+}
+
+// ---------------- ana döngü: görüntü her karede çizilir, tespit cihaz yetiştikçe yapılır
+let sonT = performance.now();
+function dongu(now) {
+  if (!calisiyor) return;
+  if (video.readyState >= 2 && video.videoWidth) {
+    if (tuval.width !== video.videoWidth || tuval.height !== video.videoHeight) { tuval.width = video.videoWidth; tuval.height = video.videoHeight; }
+    cx.drawImage(video, 0, 0, tuval.width, tuval.height);
+    const dt = Math.min(0.5, (now - sonT) / 1000); sonT = now;
+    // nesne tespiti
+    const t0 = performance.now();
+    let bulgular = [];
+    if (detektor && Object.keys(sinifHedef).length) {
+      if (detektor.sahte) bulgular = sahteBul();
+      else {
+        try {
+          const r = detektor.detectForVideo(video, t0);
+          bulgular = r.detections.map(d => { const c = d.categories[0], bb = d.boundingBox, h = sinifHedef[c.categoryName];
+            return h ? {hedef: h, skor: c.score, kutu: [bb.originX, bb.originY, bb.originX + bb.width, bb.originY + bb.height]} : null; }).filter(Boolean);
+        } catch (e) { durum('Tespit hatası: ' + e.message); }
+      }
+    }
+    tespitMs = 0.8 * tespitMs + 0.2 * (performance.now() - t0);
+    takip(bulgular, dt);
+    // renkle bölgeler (her 3 karede bir hesap, her karede çizim)
+    pikselSay++;
+    aktif().filter(h => h.piksel).forEach(h => { if (pikselSay % 3 === 0 || !pikselSonuc[h.ad]) pikselSonuc[h.ad] = pikselAnaliz(h.piksel, h.r);
+      cx.imageSmoothingEnabled = true; cx.drawImage(pikselSonuc[h.ad].maske, 0, 0, tuval.width, tuval.height); });
+    Object.keys(pikselSonuc).forEach(k => { if (!aktif().some(h => h.ad === k)) delete pikselSonuc[k]; });
+    ciz();
+    olcFps.push(now); while (olcFps.length && now - olcFps[0] > 1000) olcFps.shift();
+    $('fps').textContent = `${olcFps.length} kare/sn · ${tespitMs.toFixed(0)} ms`;
+    if (now - sonGunluk > 1000) { sonGunluk = now; gunlukEkle(); tabloGuncelle(); }
+  }
+  requestAnimationFrame(dongu);
+}
+function ciz() {
+  const k = Math.max(2, tuval.width / 400), f = Math.max(13, tuval.width / 55);
+  cx.font = `600 ${f}px system-ui`; cx.lineWidth = k;
+  const anlik = {};
+  izler.filter(t => t.onayli && t.kayip < 6).forEach(t => {
+    const [x0, y0, x1, y1] = t.kutu; cx.strokeStyle = t.hedef.r; cx.strokeRect(x0, y0, x1 - x0, y1 - y0);
+    const yazi = `#${t.no}`, w = cx.measureText(yazi).width + 8;
+    cx.fillStyle = t.hedef.r; cx.fillRect(x0, Math.max(0, y0 - f - 6), w, f + 6);
+    cx.fillStyle = '#000'; cx.fillText(yazi, x0 + 4, Math.max(f, y0 - 5));
+    anlik[t.hedef.ad] = (anlik[t.hedef.ad] || 0) + 1;
+  });
+  if (cizgi.length) {
+    cx.strokeStyle = '#FFE500'; cx.lineWidth = k * 1.8; cx.beginPath(); cx.moveTo(...cizgi[0]); if (cizgi[1]) cx.lineTo(...cizgi[1]); cx.stroke();
+    cizgi.forEach(p => { cx.fillStyle = '#FFE500'; cx.beginPath(); cx.arc(p[0], p[1], k * 3, 0, 7); cx.fill(); });
+  }
+  const parca = aktif().filter(h => !h.piksel).map(h => `<span style="border-left:4px solid ${h.r}">${h.ad}: ${anlik[h.ad] || 0} · toplam ${toplam[h.ad] || 0}</span>`);
+  aktif().filter(h => h.piksel && pikselSonuc[h.ad]).forEach(h => parca.push(`<span style="border-left:4px solid ${h.r}">${h.ad}: %${pikselSonuc[h.ad].yuzde}</span>`));
+  if (cizgi.length === 2) parca.push(`<span style="border-left:4px solid #FFE500">çizgi ➜ ${gecis.ileri} · ⬅ ${gecis.geri}</span>`);
+  $('ustSayac').innerHTML = parca.join('');
+  ciz.anlik = anlik;
+}
+function gunlukEkle() {
+  const z = {zaman: kaynak === 'dosya' ? video.currentTime.toFixed(1) + ' sn' : new Date().toLocaleTimeString('tr-TR')};
+  aktif().forEach(h => { if (h.piksel) z[h.ad + ' %'] = pikselSonuc[h.ad]?.yuzde ?? ''; else { z[h.ad + ' anlık'] = (ciz.anlik || {})[h.ad] || 0; z[h.ad + ' toplam'] = toplam[h.ad] || 0; } });
+  if (cizgi.length === 2) { z['çizgi ileri'] = gecis.ileri; z['çizgi geri'] = gecis.geri; }
+  gunluk.push(z); if (gunluk.length > 36000) gunluk.shift();
+}
+function tabloGuncelle() {
+  const s = aktif().filter(h => !h.piksel).map(h => `<tr><td style="color:${h.r}">●</td><td>${h.ad}</td><td><b>${toplam[h.ad] || 0}</b> toplam · ${(ciz.anlik || {})[h.ad] || 0} anlık</td></tr>`);
+  aktif().filter(h => h.piksel).forEach(h => s.push(`<tr><td style="color:${h.r}">●</td><td>${h.ad}</td><td><b>%${pikselSonuc[h.ad]?.yuzde ?? '–'}</b> kaplama</td></tr>`));
+  if (cizgi.length === 2) s.push(`<tr><td style="color:#FFE500">●</td><td>çizgi</td><td><b>${gecis.ileri + gecis.geri}</b> geçiş (➜ ${gecis.ileri} · ⬅ ${gecis.geri})</td></tr>`);
+  $('tablo').innerHTML = s.join('') || '<tr><td class="ipucu">Hedef seçilmedi.</td></tr>';
+}
+$('csvBtn').onclick = () => {
+  if (!gunluk.length) { durum('Henüz kayıt yok.'); return; }
+  const k = Object.keys(gunluk[gunluk.length - 1]);
+  const csv = '\ufeff' + [k.join(';'), ...gunluk.map(z => k.map(a => z[a] ?? '').join(';'))].join('\n');
+  indir(new Blob([csv], {type: 'text/csv'}), 'ae_goz_canli.csv');
+};
+
+// ---------------- işaretli videoyu kaydet (cihazda)
+$('kayitBtn').onclick = () => {
+  if (kayit) { kayitBitir(); return; }
+  try {
+    const tip = ['video/mp4;codecs=avc1', 'video/webm;codecs=vp9', 'video/webm'].find(t => MediaRecorder.isTypeSupported(t)) || '';
+    kayit = new MediaRecorder(tuval.captureStream(30), tip ? {mimeType: tip, videoBitsPerSecond: 6e6} : undefined);
+    parcalar = []; kayit.ondataavailable = e => e.data.size && parcalar.push(e.data);
+    kayit.onstop = () => { const b = new Blob(parcalar, {type: kayit.mimeType}); indir(b, 'ae_goz_canli.' + (kayit.mimeType.includes('mp4') ? 'mp4' : 'webm')); kayit = null; $('kayitBtn').textContent = '⏺ Kaydet'; $('kayitBtn').classList.remove('on'); };
+    kayit.start(1000); $('kayitBtn').textContent = '⏹ Kaydı bitir'; $('kayitBtn').classList.add('on');
+  } catch (e) { durum('Bu tarayıcı kaydı desteklemiyor: ' + e.message); }
+};
+function kayitBitir() { if (kayit && kayit.state !== 'inactive') kayit.stop(); }
+function indir(blob, ad) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = ad; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+
+// ---------------- yalnız deneme: ?sahte ile kırmızı lekeleri "araç" sayar
+function sahteBul() {
+  const W = 160, H = Math.round(160 * tuval.height / tuval.width); kucuk.width = W; kucuk.height = H; kx.drawImage(video, 0, 0, W, H);
+  const d = kx.getImageData(0, 0, W, H).data, g = new Uint8Array(W * H), out = [];
+  for (let i = 0; i < W * H; i++) g[i] = d[i * 4] > 150 && d[i * 4 + 1] < 80 ? 1 : 0;
+  for (let i = 0; i < W * H; i++) if (g[i]) { let x0 = 1e9, y0 = 1e9, x1 = 0, y1 = 0, st = [i]; g[i] = 0; while (st.length) { const p = st.pop(), x = p % W, y = (p / W) | 0; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); for (const q of [p - 1, p + 1, p - W, p + W]) if (q >= 0 && q < W * H && g[q]) { g[q] = 0; st.push(q); } }
+    if ((x1 - x0) * (y1 - y0) > 20) { const o = tuval.width / W; out.push({hedef: HEDEF[0], skor: 0.9, kutu: [x0 * o, y0 * o, (x1 + 1) * o, (y1 + 1) * o]}); } }
+  return out;
+}
+</script>
+</body>
+</html>

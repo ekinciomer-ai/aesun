@@ -10,6 +10,7 @@ Uçlar:
 Veriler /veri altında: isler/<id>/ (girdi, sonuç), takip/<slug>.json
 """
 import hashlib
+import mimetypes
 import hmac
 import json
 import os
@@ -48,6 +49,12 @@ EN_BUYUK_DOSYA = 700 * 1024 * 1024
 EN_AZ_BOS_DISK = 15 * 1024 ** 3
 TR = timezone(timedelta(hours=3))
 TLS_CTX = ssl.create_default_context()
+
+mimetypes.add_type("application/wasm", ".wasm")
+mimetypes.add_type("text/javascript", ".mjs")
+CANLI_LIB = Path(os.environ.get("GOZ_CANLI_LIB", "/app/canli_lib"))
+CANLI_DOSYA = {"vision_bundle.mjs", "vision_wasm_internal.js", "vision_wasm_internal.wasm",
+               "vision_wasm_module_internal.js", "vision_wasm_module_internal.wasm"}
 
 RESIM_UZ = {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tif", ".tiff"}
 VIDEO_UZ = {".mp4", ".mov", ".m4v", ".avi", ".mkv", ".webm", ".3gp"}
@@ -328,6 +335,30 @@ def ana(req: Request):
     if not oturum(req):
         return RedirectResponse(BASLATICI, 302)
     return HTMLResponse(ARAYUZ.read_text(encoding="utf-8"), headers={"Cache-Control": "no-cache"})
+
+
+@app.get("/canli")
+def canli(req: Request):
+    if not oturum(req):
+        return RedirectResponse(BASLATICI, 302)
+    return HTMLResponse(Path(__file__).with_name("canli.html").read_text(encoding="utf-8"), headers={"Cache-Control": "no-cache"})
+
+
+@app.get("/canli/lib/{ad}")
+def canli_lib(req: Request, ad: str):
+    oturum_sart(req)
+    if ad not in CANLI_DOSYA or not (CANLI_LIB / ad).is_file():
+        raise HTTPException(404, "Dosya yok")
+    return FileResponse(CANLI_LIB / ad, headers={"Cache-Control": "private, max-age=604800"})
+
+
+@app.get("/canli/model/{ad}")
+def canli_model(req: Request, ad: str):
+    oturum_sart(req)
+    if ad not in ("lite0.tflite", "lite2.tflite") or not (CANLI_LIB / ad).is_file():
+        raise HTTPException(404, "Model yok")
+    return FileResponse(CANLI_LIB / ad, media_type="application/octet-stream",
+                        headers={"Cache-Control": "private, max-age=604800"})
 
 
 @app.get("/api/sozluk")

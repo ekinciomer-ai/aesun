@@ -69,6 +69,7 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{padding:7px 6px
     <b>AE Göz · Görüntü İşleme</b><small id="siraBilgi"></small>
   </div>
   <nav id="sekmeler">
+    <button onclick="location.href='/canli'">🔴 Canlı</button>
     <button data-s="foto" class="on">📷 Fotoğraf</button>
     <button data-s="video">🎥 Video</button>
     <button data-s="bitki">🌱 Bitki Takibi</button>
@@ -102,6 +103,7 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{padding:7px 6px
   <div class="iki">
   <div class="kart">
     <h2>Videoda takip et ve say</h2>
+    <div class="uyari" style="margin:0 0 10px">Anlık ve akıcı izlemek için <a href="/canli"><b>🔴 Canlı</b></a> bölümünü kullan (kamera ya da video, cihazında anında). Bu bölüm videoyu sunucuda ayrıntılı işler, daha yavaştır; domates gibi her nesneyi arayabilir.</div>
     <label class="dosya" id="videoKutu"><input type="file" id="videoDosya" accept="video/*"><span>🎥 Video seç ya da çek</span></label>
     <div id="cizgiAlan" class="gizli">
       <canvas id="cizgiTuval" style="width:100%;border-radius:8px;touch-action:none;margin-top:10px"></canvas>
@@ -166,8 +168,8 @@ async function api(yol, ops) {
 }
 
 // sekmeler
-document.querySelectorAll('#sekmeler button').forEach(b => b.onclick = () => {
-  document.querySelectorAll('#sekmeler button').forEach(x => x.classList.toggle('on', x === b));
+document.querySelectorAll('#sekmeler button[data-s]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#sekmeler button[data-s]').forEach(x => x.classList.toggle('on', x === b));
   ['foto','video','bitki','gecmis'].forEach(s => $('s-' + s).classList.toggle('gizli', s !== b.dataset.s));
   if (b.dataset.s === 'gecmis') gecmisYukle();
   if (b.dataset.s === 'bitki') takipListeYukle();

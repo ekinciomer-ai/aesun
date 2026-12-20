@@ -14,7 +14,7 @@ BOS=$(df --output=avail -BG / | tail -1 | tr -dc 0-9)
 GEREK=12; docker images --format '{{.Repository}}' | grep -qx goz-servis && GEREK=4
 [ "${BOS:-0}" -ge $GEREK ] || { echo "NOT: HATA diskte yer az (${BOS} GB boş, gereken $GEREK), kurulum yapılmadı"; exit 1; }
 
-cp "$KAYNAK"/{Dockerfile,indir.py,sozluk.py,motor.py,app.py,arayuz.html,deneme.py} $D/kod/
+cp "$KAYNAK"/{Dockerfile,indir.py,sozluk.py,motor.py,app.py,arayuz.html,canli.html,deneme.py} $D/kod/
 SURUM=$(cat $D/kod/* | sha256sum | cut -c1-12)
 IMAJ=goz-servis:$SURUM
 
@@ -95,7 +95,8 @@ fi
 for i in $(seq 1 15); do
   K=$(curl -s -o /dev/null -w '%{http_code}' --max-time 8 "https://$AD/saglik" || true); [ "$K" = 200 ] && break; sleep 4
 done
-echo "NOT: dış kontrol: saglik=$K · kok=$(curl -s -o /dev/null -w '%{http_code}' --max-time 8 "https://$AD/") (302 beklenir) · api=$(curl -s -o /dev/null -w '%{http_code}' --max-time 8 "https://$AD/api/isler") (401 beklenir)"
+echo "NOT: canlı dosyaları: $(docker exec goz-servis ls -la /app/canli_lib | awk 'NR>3{printf "%s %.1fMB; ", $9, $5/1e6}')"
+echo "NOT: dış kontrol: canli=$(curl -s -o /dev/null -w '%{http_code}' --max-time 8 "https://$AD/canli") (302 beklenir) · saglik=$K · kok=$(curl -s -o /dev/null -w '%{http_code}' --max-time 8 "https://$AD/") (302 beklenir) · api=$(curl -s -o /dev/null -w '%{http_code}' --max-time 8 "https://$AD/api/isler") (401 beklenir)"
 
 # 4) örneklerle deneme: yalnız ilk kurulumda (sonraki denemeler: islem_goz_tani)
 if [ -d $D/veri/deneme_cikti ]; then echo "NOT: bellek $(docker stats --no-stream --format '{{.MemUsage}}' goz-servis)"; exit 0; fi

@@ -1,0 +1,25 @@
+{"kod":"KZ_MRK_75_YILDIRIM","no":"MERAK #75","tema":"acik","ses":"charon","ses_modu":"enerji",
+ "soru":{"ust":"MERAK LAB","t":"YILDIRIM GÜNEŞ'TEN<br><i>SICAK MI?</i>"},
+ "parcalar":[
+  {"id":"s01","sahne":"yildirim","p":{"mod":"soru"},"metin":"Bir yıldırım, Güneş'in yüzeyinden daha mı sıcak? Tahminini aklında tut, cevap birazdan.","ekran":[]},
+  {"id":"s02","sahne":"yildirim","p":{"mod":"gerilim","kart":57},"metin":"Tipik bir yıldırım yaklaşık üç yüz milyon volttur. Bu, evdeki prizin bir milyon üç yüz bin katı.","ekran":[{"tip":"sayi","ust":"GERİLİM","say":300,"dec":0,"on":"≈ ","ek":" milyon V","k":"üç"},{"tip":"etiket","y":"≈ 1,3 milyon × priz 🔌 (230 V)","k":"prizin"}]},
+  {"id":"s03","sahne":"yildirim","p":{"mod":"akim","kart":57},"metin":"Akımı otuz bin amper: iki bin vatlık bir su ısıtıcısının çektiği akımın üç bin katından fazla.","ekran":[{"tip":"sayi","ust":"AKIM","say":30000,"dec":0,"on":"≈ ","ek":" A","k":"otuz"},{"tip":"etiket","y":"☕ ≈ 3.400 × su ısıtıcısı","k":"katından"}]},
+  {"id":"s04","sahne":"yildirim","p":{"mod":"sure","kart":57},"metin":"Ama bütün bu boşalma, yarım saniyeden kısa sürer.","ekran":[{"tip":"etiket","y":"⏱️ < 0,5 sn","k":"yarım"}]},
+  {"id":"s05","sahne":"yildirim","p":{"mod":"isi","kart":57},"metin":"O anda kanalın çevresindeki hava, yaklaşık yirmi sekiz bin santigrat dereceye ısınır.","ekran":[{"tip":"sayi","ust":"HAVA","say":28000,"den":20,"dec":0,"on":"≈ ","ek":" °C","k":"yirmi"}]},
+  {"id":"s06","sahne":"yildirim","p":{"mod":"kaynar","kart":57},"metin":"Su yüz derecede kaynar. Yıldırımın havası bunun iki yüz seksen katı sıcak.","ekran":[{"tip":"formul","y":"28.000 <em>÷</em> 100","k":"Yıldırımın"},{"tip":"etiket","y":"≈ 280 × kaynar su ☕","k":"seksen"}]},
+  {"id":"s07","sahne":"yildirim","p":{"mod":"gunes","kart":57},"metin":"Güneş'in yüzeyi ise yaklaşık beş bin beş yüz derece.","ekran":[{"tip":"sayi","ust":"GÜNEŞ YÜZEYİ","say":5500,"dec":0,"on":"≈ ","ek":" °C","k":"beş"}]},
+  {"id":"s08","sahne":"yildirim","p":{"mod":"hesap","kart":57},"metin":"Yirmi sekiz bini beş bin beş yüze bölelim: yaklaşık beş kat.","ekran":[{"tip":"formul","y":"28.000 <em>÷</em> 5.500","k":"bölelim"},{"tip":"etiket","y":"≈ 5 × Güneş yüzeyi ☀️","k":"kat"}]},
+  {"id":"s09","sahne":"yildirim","p":{"mod":"gok","kart":57},"metin":"Hava öyle hızlı genleşir ki ses hızını aşar. Gök gürültüsü işte bu patlamadır, on altı kilometreden duyulabilir.","ekran":[{"tip":"etiket","y":"💥 Gök gürültüsü","k":"Gök"},{"tip":"etiket","y":"≈ 16 km'den duyulur","k":"altı"}]},
+  {"id":"s10","sahne":"yildirim","p":{"mod":"son","kart":57},"metin":"Cevap: evet, yıldırımın havası Güneş'in yüzeyinden yaklaşık beş kat sıcak. Sen ne tahmin ettin? Yorumlara yaz.","ekran":[{"tip":"etiket","y":"⚡ ≈ 28.000 °C ≈ 5 × ☀️","k":"Cevap:"},{"tip":"etiket","y":"Yorumlara yaz 👇","k":"Yorumlara"}]}
+ ],
+ "yayin":{"baslik":"Yıldırım Güneş'ten sıcak mı? ⚡☀️ #shorts",
+  "aciklama":"ABD Ulusal Hava Durumu Servisi'ne (NWS) göre tipik bir yıldırım ≈ 300 milyon volt ve ≈ 30.000 amperdir; yıldırım geçtiği havayı ≈ 50.000 °F'ye (≈ 28.000 °C) ısıtır, bu da Güneş yüzeyinin ≈ 5 katıdır. Bütün süreç genellikle yarım saniyeden kısa sürer. Hava ses hızından hızlı genleşir: gök gürültüsü bu ses patlamasıdır ve ≈ 16 km'den duyulabilir.\n\nNASA'ya göre Güneş'in yüzeyi (fotosfer) ≈ 5.500 °C → 28.000 ÷ 5.500 ≈ 5. Priz 230 V → 300.000.000 ÷ 230 ≈ 1,3 milyon kat. 2.000 W su ısıtıcısı 230 V'ta ≈ 8,7 A çeker → 30.000 ÷ 8,7 ≈ 3.400 kat. Su 100 °C'de kaynar → 28.000 ÷ 100 = 280.\n\nGüvenlik: gök gürlüyorsa kapalı bir binaya gir.\n\nSen ne tahmin ettin? Yorumlara yaz 👇\n\nAnimasyon şematiktir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: NWS Lightning Temperature; NWS Lightning Power; NWS Melbourne — What is lightning?; NASA Sun Facts.\n\n#kozmoslab #enerji #elektrik #yildirim #gunes #bilim #merak #shorts",
+  "etiketler":["yıldırım","şimşek","güneş sıcaklığı","elektrik","volt amper","bilim","merak lab","kozmos lab","shorts"]},
+ "kaynaklar":[
+  "NWS Lightning Temperature (weather.gov/safety/lightning-temperature): 'lightning can heat the air it passes through to 50,000 degrees Fahrenheit (5 times hotter than the surface of the sun)'",
+  "NWS Lightning Power (weather.gov/safety/lightning-power): 'A typical lightning flash is about 300 million Volts and about 30,000 Amps'",
+  "NWS Melbourne, What is lightning? (weather.gov/mlb/what_is_lightning): '50,000 F (~28,000 C), a temperature that is five times the surface of the sun'; 'The entire process usually occurs in less than a half-second'; 'its expansion rate exceeds the speed of sound, and a sonic boom (thunder) results'; 'Thunder can typically be heard up to 10 miles (16 kilometers) away'",
+  "NASA Sun Facts (science.nasa.gov/sun/facts): 'the photosphere – is a relatively cool 10,000 °F (5,500 °C)'; UCAR SciEd: 'around 5,500 °C'",
+  "Türkiye şebekesi 230 V (önceki bölümlerle aynı); su ısıtıcısı ~2.000 W (önceki bölümlerle aynı ölçü); suyun deniz seviyesinde kaynama noktası 100 °C",
+  "Hesap: 300.000.000 ÷ 230 ≈ 1,30 milyon; 2.000 ÷ 230 ≈ 8,7 A → 30.000 ÷ 8,7 ≈ 3.450; 28.000 ÷ 100 = 280; 28.000 ÷ 5.500 ≈ 5,1"
+ ]}

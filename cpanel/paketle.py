@@ -77,6 +77,7 @@ yaz(os.path.join(P, "yayin", "format.html"), oku(os.path.join(DOCS, "yayin", "fo
 yaz(os.path.join(P, "asistan", "index.html"), oku(os.path.join(DOCS, "asistan", "index.html")).replace("../portal/", "../"))   # Özel Alan · Sunucu Asistanı (Antigravity)
 yaz(os.path.join(P, "tartisma", "index.html"), oku(os.path.join(DOCS, "tartisma", "index.html")).replace("../portal/", "../"))   # Özel Alan · Üç Vuruş senaryo tartışması (veri: n8n tartisma-portal)
 yaz(os.path.join(P, "avy", "index.html"), oku(os.path.join(DOCS, "avy", "index.html")).replace("../portal/", "../"))   # Özel Alan · AVY (Arazi Veri Yönetimi)
+yaz(os.path.join(P, "goz", "index.html"), oku(os.path.join(DOCS, "goz", "index.html")).replace("../portal/", "../"))   # Özel Alan · AE Göz (Görüntü İşleme)
 yaz(os.path.join(P, "ses-atolyesi", "index.html"), oku(os.path.join(DOCS, "ses-atolyesi", "index.html")).replace("../portal/", "../"))   # Özel Alan · Ses Üretim Atölyesi (VoxCPM2)
 yaz(os.path.join(P, "calisma", "index.html"), oku(os.path.join(DOCS, "calisma", "index.html")).replace("../portal/", "../"))
 yaz(os.path.join(P, "calisma", "eyotek.js"), oku(os.path.join(DOCS, "calisma", "eyotek.js")))   # Özel Alan · Ders Çalışma (10. sınıf soru bankası; ilerleme öğrencinin cihazında)
@@ -125,6 +126,6 @@ betik_ayir(os.path.join(P, "monitoring", "index.html"))
 for d in (S, P):
     n = sum(len(f) for _, _, f in os.walk(d))
     print(d, n, "dosya")
-kalan = [p for p in ("../portal/",) if p in oku(os.path.join(P, "monitoring", "index.html")) + oku(os.path.join(P, "demo", "index.html")) + oku(os.path.join(P, "aecad", "index.html")) + oku(os.path.join(P, "gundem", "index.html")) + oku(os.path.join(P, "kapasite", "index.html")) + oku(os.path.join(P, "avy", "index.html"))]
+kalan = [p for p in ("../portal/",) if p in oku(os.path.join(P, "monitoring", "index.html")) + oku(os.path.join(P, "demo", "index.html")) + oku(os.path.join(P, "aecad", "index.html")) + oku(os.path.join(P, "gundem", "index.html")) + oku(os.path.join(P, "kapasite", "index.html")) + oku(os.path.join(P, "avy", "index.html")) + oku(os.path.join(P, "goz", "index.html"))]
 if kalan or 'href="portal/"' in oku(os.path.join(S, "index.html")):
     sys.exit("bağlantı dönüşümü eksik")

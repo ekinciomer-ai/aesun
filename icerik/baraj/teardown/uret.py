@@ -16,10 +16,12 @@ CFG = {
 CFG.update({
  "ucbogaz": dict(tip="agirlik", ad="ÜÇ BOĞAZ BARAJI", y=181, kutular={6: "agirlik", 7: "beton", 9: "turbin"}, ekle=9,
    metin="Peki içinde ne var? Kat kat dökülmüş beton bloklar. Tepede seli bırakan kapaklar, içinde muayene galerileri. Dipte otuz iki türbin.",
+   alt="Peki içinde ne var? Kat kat dökülmüş beton bloklar. Tepede seli bırakan kapaklar, içinde muayene galerileri. Dipte 32 türbin.",
    etiket=[("Beton bloklar", "kat kat döküldü", "bet2"), ("Dolusavak kapağı", "seli bırakır", "kapak"), ("Muayene galerisi", "gövdenin içi", "galeri"),
            ("Temel + perde", "kayaya enjeksiyon", "perde"), ("Derivasyon kanalı", "nehri yoldan çeker", "tunel"), ("Türbin (32 adet)", "her biri 700 MW", "turbin")]),
  "itaipu": dict(tip="agirlik", ad="ITAIPU BARAJI", y=196, kutular={6: "agirlik", 7: "beton", 9: "turbin"}, ekle=9, ozel={"bos": True},
    metin="Peki içinde ne var? Gövdenin içi boş. Dev beton hücreler, daha az betonla aynı gücü veriyor. Dipte yirmi türbin.",
+   alt="Peki içinde ne var? Gövdenin içi boş. Dev beton hücreler, daha az betonla aynı gücü veriyor. Dipte 20 türbin.",
    etiket=[("İçi boş beton", "%30 daha az beton", "bet2"), ("Dolusavak kapağı", "seli bırakır", "kapak"), ("İç boşluk", "hücreli gövde", "galeri"),
            ("Temel + perde", "kayaya enjeksiyon", "perde"), ("Derivasyon kanalı", "nehri yoldan çeker", "tunel"), ("Türbin (20 adet)", "her biri 700 MW", "turbin")]),
  "jinping": dict(tip="kemer", ad="JİNPİNG-I BARAJI", y=305, kutular={5: "tunel", 6: "kemer_plan", 7: "beton", 9: "turbin"}, ekle=9, kemer_k=.22, ozel={"kalin": 16},
@@ -32,6 +34,7 @@ CFG.update({
            ("Temel + perde", "kayaya enjeksiyon", "perde"), ("4 tünel", "nehri yoldan çeker", "tunel"), ("Türbin (17 adet)", "toplam 2.080 MW", "turbin")]),
  "nurek": dict(tip="kil", ad="NUREK BARAJI", y=300, kutular={5: "tunel", 6: "cekirdek", 7: "dolgu", 9: "turbin"}, ekle=9,
    metin="Peki içinde ne var? Ortada suyu geçirmeyen çekirdek, iki yanında filtreler, dışta milyonlarca ton kaya ve toprak.",
+   yer=[(360, 380), (40, 470), (640, 560), (330, 1330), (40, 1420), (400, 1548)],
    etiket=[("Geçirimsiz çekirdek", "suyu tutan kalp", "cekir"), ("Filtre katmanları", "çekirdeği korur", "filtL"), ("Kaya + toprak dolgu", "54 milyon m³", "kabukR"),
            ("Temel + perde", "kayaya enjeksiyon", "perde"), ("Derivasyon", "nehri yoldan çeker", "tunel"), ("Türbin (9 adet)", "toplam 3.015 MW", "turbin")]),
 })
@@ -51,7 +54,7 @@ def main(baraj, vo_sure, out):
                           "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", os.path.join(out, "td.mp4")], stdin=subprocess.PIPE)
     for i in range(int(round(L * FPS))):
         s = cairo.ImageSurface(cairo.FORMAT_RGB24, 1080, 1920); cr = cairo.Context(s)
-        ciz.tam_sahne(cr, i / FPS, c["tip"], c["ad"], c["y"], L, c["metin"], VO_BAS, vo_sure, c.get("etiket"), None, c.get("ozel"))
+        ciz.tam_sahne(cr, i / FPS, c["tip"], c["ad"], c["y"], L, c.get("alt", c["metin"]), VO_BAS, vo_sure, c.get("etiket"), c.get("yer"), c.get("ozel"))
         s.flush(); p.stdin.write(bytes(s.get_data()))
     p.stdin.close(); p.wait()
     # 2) köşe kutuları (ana zaman çizelgesi üzerinde, 420x420 saydam)

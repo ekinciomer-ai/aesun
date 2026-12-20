@@ -680,6 +680,19 @@ if DEMK:
     CAM[1] = [V(0, 640, 900), V(0, 0, -300), V(40, 150, 300), V(0, 2, 0)]
     CAM[8] = [V(0, 950, 520), V(0, 0, -700), V(260, 520, 460), V(0, 0, -480)]
     CAM[10] = [V(120, 260, 460), V(0, 10, -260), V(90, 200, 380), V(0, 10, -260)]
+if DEMK:   # görüş hattı: kamera ile hedef arasında tepe varsa kamerayı yükselt
+    def _acik(p, g):
+        for q in np.linspace(.08, .92, 24):
+            x, y, z = (p[0] + (g[0] - p[0]) * q, p[1] + (g[1] - p[1]) * q, p[2] + (g[2] - p[2]) * q)
+            if h1(x, z) > y - 2.5: return False
+        return True
+    for c in CAM:
+        for (pi, gi) in ((0, 1), (2, 3)):
+            p = list(c[pi]); p[1] = max(p[1], h1(p[0], p[2]) + 14)
+            for _ in range(60):
+                if _acik(p, c[gi]): break
+                p[1] += 6
+            c[pi] = V(*p)
 for f in range(1, NF + 1):
     s = S[f - 1]; c = CAM[s['i']]; k = ease(s['u']); t = f / FPS
     p = [lerp(c[0][q], c[2][q], k) for q in range(3)]; p[1] += math.sin(t * .7) * .4

@@ -86,7 +86,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:6px;borde
 </main>
 <script type="module">
 const $ = id => document.getElementById(id);
-const SAHTE = new URLSearchParams(location.search).has('sahte');
+const SAHTE = new URLSearchParams(location.search).has('sahte'), YAVAS = +(new URLSearchParams(location.search).get('yavas') || 0);
 // MediaPipe COCO adları -> Türkçe hedefler
 const HEDEF = [
   {ad: 'araç', sinif: ['car', 'truck', 'bus', 'motorcycle'], on: true, r: '#FF4040'},
@@ -136,7 +136,7 @@ async function modelYukle() {
     mp = mp || await import('/canli/lib/vision_bundle.mjs');
     const dosyalar = await mp.FilesetResolver.forVisionTasks('/canli/lib');
     const ayar = d => ({baseOptions: {modelAssetPath: `/canli/model/${modelAd}.tflite`, delegate: d}, runningMode: 'VIDEO',
-      scoreThreshold: +$('esik').value, maxResults: 60, categoryAllowlist: izinListesi()});
+      scoreThreshold: +$('esik').value, maxResults: 40, categoryAllowlist: izinListesi()});
     try { detektor = await mp.ObjectDetector.createFromOptions(dosyalar, ayar('GPU')); }
     catch (e) { detektor = await mp.ObjectDetector.createFromOptions(dosyalar, ayar('CPU')); }
     durum('');
@@ -226,7 +226,7 @@ function takip(bulgular, dt) {
     if (t.onayli && cizgi.length === 2 && !t.sayildi && t.oncekiM && cizgidenGecti(t.oncekiM, yeniM)) { t.sayildi = true; yan(yeniM) > 0 ? gecis.ileri++ : gecis.geri++; }
     t.oncekiM = yeniM;
   }
-  izler.forEach((t, i) => { if (!eslesti.has(i)) { t.kayip++; t.kutu = t.tahmin; } });
+  izler.forEach((t, i) => { if (!eslesti.has(i)) { t.kayip++; t.kutu = t.tahmin; t.v = [t.v[0] * 0.85, t.v[1] * 0.85]; } });
   bulgular.forEach((b, j) => { if (!kullanilan.has(j)) izler.push({kutu: b.kutu, hedef: b.hedef, skor: b.skor, v: [0, 0], vurus: 1, kayip: 0, onayli: false, oncekiM: merkez(b.kutu)}); });
   izler = izler.filter(t => t.kayip < (t.onayli ? 25 : 4));
 }
@@ -252,41 +252,59 @@ function pikselAnaliz(tur, renk) {
   return {yuzde: Math.round(1000 * say / (W * H)) / 10, maske: maskeT};
 }
 
-// ---------------- ana döngü: görüntü her karede çizilir, tespit cihaz yetiştikçe yapılır
-let sonT = performance.now();
+// ---------------- ana döngü: görüntü her karede çizilir; nesne arama küçük kopyada, cihaz yetiştikçe yapılır,
+// aradaki karelerde kutular hareket yönüne göre kaydırılır (akıcı görüntü)
+const ara = document.createElement('canvas'), ax = ara.getContext('2d');
+const EN_FAZLA = 1280;          // ekran tuvali en çok bu genişlikte (4K videoda bile akıcı)
+const ARAMA_GEN = 512;          // nesne arama kopyası genişliği
+let sonT = performance.now(), sonAramaT = 0;
+function tahminKaydir(dt) {
+  izler.forEach(t => { if (!t.v) return; t.kutu = [t.kutu[0] + t.v[0] * dt, t.kutu[1] + t.v[1] * dt, t.kutu[2] + t.v[0] * dt, t.kutu[3] + t.v[1] * dt]; });
+}
+function nesneAra(now) {
+  const W = ARAMA_GEN, H = Math.round(ARAMA_GEN * tuval.height / tuval.width);
+  if (ara.width !== W || ara.height !== H) { ara.width = W; ara.height = H; }
+  ax.drawImage(video, 0, 0, W, H);
+  const o = tuval.width / W;
+  if (detektor.sahte) return sahteBul();
+  const r = detektor.detectForVideo(ara, now);
+  return r.detections.map(d => { const c = d.categories[0], bb = d.boundingBox, h = sinifHedef[c.categoryName];
+    return h ? {hedef: h, skor: c.score, kutu: [bb.originX * o, bb.originY * o, (bb.originX + bb.width) * o, (bb.originY + bb.height) * o]} : null; }).filter(Boolean);
+}
 function dongu(now) {
   if (!calisiyor) return;
   if (video.readyState >= 2 && video.videoWidth) {
-    if (tuval.width !== video.videoWidth || tuval.height !== video.videoHeight) { tuval.width = video.videoWidth; tuval.height = video.videoHeight; }
-    cx.drawImage(video, 0, 0, tuval.width, tuval.height);
+    const s = Math.min(1, EN_FAZLA / video.videoWidth), TW = Math.round(video.videoWidth * s), TH = Math.round(video.videoHeight * s);
+    if (tuval.width !== TW || tuval.height !== TH) { tuval.width = TW; tuval.height = TH; cizgi = []; }
+    cx.drawImage(video, 0, 0, TW, TH);
     const dt = Math.min(0.5, (now - sonT) / 1000); sonT = now;
-    // nesne tespiti
-    const t0 = performance.now();
-    let bulgular = [];
-    if (detektor && Object.keys(sinifHedef).length) {
-      if (detektor.sahte) bulgular = sahteBul();
-      else {
-        try {
-          const r = detektor.detectForVideo(video, t0);
-          bulgular = r.detections.map(d => { const c = d.categories[0], bb = d.boundingBox, h = sinifHedef[c.categoryName];
-            return h ? {hedef: h, skor: c.score, kutu: [bb.originX, bb.originY, bb.originX + bb.width, bb.originY + bb.height]} : null; }).filter(Boolean);
-        } catch (e) { durum('Tespit hatası: ' + e.message); }
-      }
+    // arama sıklığı: aramanın sürdüğü kadar ara ver (ekran kareleri arada akar); en sık 30/sn
+    const bekle = Math.max(33, tespitMs * 1.5);
+    if (detektor && Object.keys(sinifHedef).length && now - sonAramaT >= bekle) {
+      const t0 = performance.now(), dtA = Math.min(0.6, (now - (sonAramaT || now)) / 1000);
+      let bulgular = [];
+      try { bulgular = nesneAra(t0); } catch (e) { durum('Tespit hatası: ' + e.message); }
+      tespitMs = 0.8 * tespitMs + 0.2 * (performance.now() - t0);
+      // takip, son aramadan bu yana geçen süreye göre (kutular arada zaten kaydırıldı -> hızı geri al)
+      tahminKaydir(-Math.max(0, dtA - dt));
+      takip(bulgular, dtA);
+      sonAramaT = now; aramaSay++;
+    } else {
+      tahminKaydir(dt);
     }
-    tespitMs = 0.8 * tespitMs + 0.2 * (performance.now() - t0);
-    takip(bulgular, dt);
-    // renkle bölgeler (her 3 karede bir hesap, her karede çizim)
+    // renkle bölgeler (her 5 karede bir hesap, her karede çizim)
     pikselSay++;
-    aktif().filter(h => h.piksel).forEach(h => { if (pikselSay % 3 === 0 || !pikselSonuc[h.ad]) pikselSonuc[h.ad] = pikselAnaliz(h.piksel, h.r);
+    aktif().filter(h => h.piksel).forEach(h => { if (pikselSay % 5 === 0 || !pikselSonuc[h.ad]) pikselSonuc[h.ad] = pikselAnaliz(h.piksel, h.r);
       cx.imageSmoothingEnabled = true; cx.drawImage(pikselSonuc[h.ad].maske, 0, 0, tuval.width, tuval.height); });
     Object.keys(pikselSonuc).forEach(k => { if (!aktif().some(h => h.ad === k)) delete pikselSonuc[k]; });
     ciz();
     olcFps.push(now); while (olcFps.length && now - olcFps[0] > 1000) olcFps.shift();
-    $('fps').textContent = `${olcFps.length} kare/sn · ${tespitMs.toFixed(0)} ms`;
-    if (now - sonGunluk > 1000) { sonGunluk = now; gunlukEkle(); tabloGuncelle(); }
+    if (now - sonFpsYaz > 500) { sonFpsYaz = now; $('fps').textContent = `görüntü ${olcFps.length}/sn · arama ${aramaHiz}/sn · ${tespitMs.toFixed(0)} ms`; }
+    if (now - sonGunluk > 1000) { sonGunluk = now; aramaHiz = aramaSay; aramaSay = 0; gunlukEkle(); tabloGuncelle(); }
   }
   requestAnimationFrame(dongu);
 }
+let aramaSay = 0, aramaHiz = 0, sonFpsYaz = 0;
 function ciz() {
   const k = Math.max(2, tuval.width / 400), f = Math.max(13, tuval.width / 55);
   cx.font = `600 ${f}px system-ui`; cx.lineWidth = k;
@@ -343,6 +361,7 @@ function indir(blob, ad) { const a = document.createElement('a'); a.href = URL.c
 
 // ---------------- yalnız deneme: ?sahte ile kırmızı lekeleri "araç" sayar
 function sahteBul() {
+  if (YAVAS) { const t = performance.now(); while (performance.now() - t < YAVAS) {} }
   const W = 160, H = Math.round(160 * tuval.height / tuval.width); kucuk.width = W; kucuk.height = H; kx.drawImage(video, 0, 0, W, H);
   const d = kx.getImageData(0, 0, W, H).data, g = new Uint8Array(W * H), out = [];
   for (let i = 0; i < W * H; i++) g[i] = d[i * 4] > 150 && d[i * 4 + 1] < 80 ? 1 : 0;

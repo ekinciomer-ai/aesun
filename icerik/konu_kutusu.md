@@ -90,3 +90,7 @@ Yazım: `- [tarih verildi] konu · (varsa not)`
 - [19.12.2026] Milli Piyango yılbaşı 1 milyar TL ↔ Tayyare Piyangosu, 9 Ocak 1926 · AS_GT_TAYYARE1926 · önerilen 20.12 13:00 (gündem, otomatik, 2D)
 - [19.12.2026] 21 Aralık kış gündönümü, en uzun gece ↔ Newgrange MÖ 3200, O'Kelly 21.12.1967 · AS_GT_NEWGRANGE · önerilen 20.12 16:30 (gündem, otomatik, eskiz)
 - [19.12.2026] Yılbaşı hindisi 5.490 TL ↔ hindi/turkey adının kökeni, 1500'lerin başı · AS_GT_HINDI · önerilen 20.12 19:30 (gündem, otomatik, 2D)
+- [20.12.2026] TBMM 2027 bütçesi (14 madde kabul) ↔ ilk Batılı bütçe 1863-64, Kanun-ı Esasi 1876, II. Meşrutiyet 1908 · AS_GT_BUTCE1863 · önerilen 21.12 10:00 (gündem, otomatik, eskiz)
+- [20.12.2026] Motorine 3,19 TL zam (22 Aralık) ↔ Diesel motoru 1900 Paris'te yer fıstığı yağıyla · AS_GT_DIESEL1900 · önerilen 21.12 13:00 (gündem, otomatik, 2D)
+- [20.12.2026] Trabzonspor–Kocaelispor (21 Aralık) ↔ birleşmeyle doğan iki kulüp, 24.04.1966 ve 02.08.1967 · AS_SP_KOCAELI1966 · önerilen 21.12 16:30 (gündem, otomatik, eskiz)
+- [20.12.2026] Yılbaşı / Noel Baba ↔ Demre'li Aziz Nikolaos, 1087 Bari, 2024 lahit · AS_GT_NIKOLAOS · önerilen 21.12 19:30 (gündem, otomatik, 2D)

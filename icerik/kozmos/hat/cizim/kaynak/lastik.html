@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Kozmos Lab · Çizim Seti · Lastik</title>
+<link rel="stylesheet" href="lib/pafta.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head><body>
+<script type="module">
+import {pafta} from './lib/pafta.js';
+const P = pafta({ad:'Lastik Fabrikası', no:'KZ-LST-001', kart:'MALZEME · HAMURDAN YOLA', golge:46, zemin:-1,
+  fazlar:[['KARIŞTIR','--co'],['KAT','--blue'],['SAR','--in'],['PİŞİR','--pw']], ticks:['kauçuk','karbon','çelik','tambur','kalıp']}, {
+  kapak:{on:[0,1,2,3], ortho:56, cam:[40,30,58], look:[-3,2,0], sheet:'1 / 3', scale:'1:500',
+    h1:'Bir lastik <em>katman katman</em> yapılır.',
+    lede:'Kauçuk, karbon siyahı ve kükürt yoğrulur, levha olur, çelik tellerle birleşir. Tamburda sarılan yeşil lastik sıcak kalıpta pişirilir.',
+    figtag:'FIG. 01', figtxt:'Lastik üretim hattı · genel görünüş', figshow:'AKIŞ · HAT', pn:'01–08', pt:'Tüm hat', pq:'"yoğur, kat, sar, pişir"'},
+  karistirici:{on:[0], cam:[13,8,13], look:[0,3,0], fov:42, sheet:'2 / 3', scale:'1:20',
+    h1:'Karıştırıcıda <em>iki rotor</em> birbirine doğru döner.',
+    lede:'Karbon siyahı kauçuğu güçlendirir ve lastiği siyah yapar. Rotorlar hamuru sıkıştırıp ezer; sürtünme hamuru ısıtır, sıcaklık her an izlenir.',
+    figtag:'FIG. 02', figtxt:'İç karıştırıcı · yarım kesit', figshow:'KESİT · AKIŞ', pn:'01–07', pt:'Karıştırıcı', pq:'"ez, katla, ısıt"'},
+  pres:{on:[3], dark:true, cam:[11,7,11], look:[0,2,0], fov:42, sheet:'3 / 3', scale:'1:10',
+    h1:'Yaklaşık <em>170 °C\'de</em> hamur lastiğe döner.',
+    lede:'Yeşil lastik sıcak kalıba kapanır, içindeki buhar balonu onu desene bastırır. Isıda kükürt kauçuk zincirlerini birbirine bağlar.',
+    figtag:'FIG. 03', figtxt:'Vulkanizasyon presi · gece paftası', figshow:'KESİT · ISI', pn:'01–06', pt:'Pişirme', pq:'"bastır, ısıt, bağla"'},
+});
+const {THREE, KARE, M, box, cyl, rod, pipe, ghost, arrow, heat, mat, add} = P;
+let LBL=[], NOTES=[];
+const kauc = new THREE.MeshStandardMaterial({color:0x27272a, roughness:.85});
+const yesil = new THREE.MeshStandardMaterial({color:0x4d5b3a, roughness:.8});
+const tire = (r,t,m,pos,rot=[0,0,0],o={}) => add(new THREE.TorusGeometry(r,t,24,64), m, pos, {rot, ...o});
+
+if (KARE==='kapak'){
+  box(66,.4,26,M.slab,[0,-.2,0],{edge:.3});
+  // hammadde siloları
+  for (let i=0;i<3;i++){ cyl(1.4,1.4,6,M.body,[-28+i*3.2,4,-7],{edge:.6}); add(new THREE.ConeGeometry(1.4,1.6,24), M.body, [-28+i*3.2,.8,-7], {rot:[Math.PI,0,0]}); }
+  for (let i=0;i<3;i++) box(1.6,1.2,1.6,kauc,[-28+i*2,.6,-1],{edge:.4});
+  // karıştırıcı (Banbury) kule
+  box(4,7,4,M.paint,[-18,3.5,-4],{edge:.6}); cyl(.9,.9,2,M.motor,[-18,8,-4]);
+  pipe([[-25,7,-7],[-21,7,-5],[-19.5,6,-4]],.25,M.frame,20);
+  // kalender valsleri
+  box(6,4,4,M.frame,[-8,2,-2],{edge:.5}); for (let i=0;i<3;i++) cyl(.8,.8,4.4,M.steel,[-8,1.2+i*1.3,-2],{rot:[Math.PI/2,0,0]});
+  box(8,.15,3,kauc,[-1,1.2,-2],{edge:.3});
+  // çelik tel bobinleri (creel)
+  for (let i=0;i<4;i++) for (let j=0;j<2;j++) cyl(.5,.5,.8,M.steel,[-9+i*1.4,1+j*1.4,4],{rot:[Math.PI/2,0,0]});
+  for (let i=0;i<6;i++) rod([-5,1.6,4],[2,1.3,-1+i*.1],.02,M.steel,{edge:0});
+  // konfeksiyon tamburu
+  box(4,3,3,M.body,[7,1.5,-2],{edge:.5}); cyl(1.5,1.5,1.8,M.steel,[10,2.4,-2],{rot:[Math.PI/2,0,0]});
+  tire(1.6,.55,yesil,[10,2.4,-2]);
+  // yeşil lastik rafı
+  for (let i=0;i<3;i++) tire(1.3,.45,yesil,[15,.6+i*1,3],[Math.PI/2,0,0]);
+  // vulkanizasyon presleri
+  for (let i=0;i<3;i++){ box(3.6,3.6,3.6,M.motor,[20+i*4.6,1.8,-3],{edge:.6}); cyl(1.6,1.6,.6,heat(0xe2482d),[20+i*4.6,3.9,-3]); }
+  // bitmiş lastikler
+  for (let i=0;i<4;i++) tire(1.3,.5,kauc,[30,.55+i*1.05,5],[Math.PI/2,0,0]);
+  arrow([-15,2,-4],[1,0,0],'co',.7); arrow([3,1.6,-2],[1,0,0],'bl',.7);
+  arrow([13,2.4,0],[1,0,0],'in',.7); arrow([28,2,0],[1,0,1],'pw',.7);
+
+  LBL=[
+    {n:1,t:'Hammadde siloları',a:[-25,7,-7]},
+    {n:2,t:'Karıştırıcı',a:[-18,5,-2]},
+    {n:3,t:'Kalender (levha)',a:[-8,4,-2]},
+    {n:4,t:'Çelik tel bobinleri',a:[-7,1.8,4.4]},
+    {n:5,t:'Sarma tamburu',a:[10,4,-2]},
+    {n:6,t:'Yeşil lastik',a:[15,3,3]},
+    {n:7,t:'Pişirme presleri',a:[24.6,3.6,-1.2]},
+    {n:8,t:'Bitmiş lastik',a:[30,4.4,5]},
+  ];
+}
+
+if (KARE==='karistirici'){
+  // gövde yarım kesit
+  box(6,4,.3,M.body,[0,2,-2],{edge:.5}); ghost(new THREE.BoxGeometry(6,4,4),[0,2,0]);
+  box(6,.4,4,M.frame,[0,-.2,0],{edge:.4});
+  // iki rotor (spiral kanatlı)
+  for (const [x,s] of [[-1.3,1],[1.3,-1]]){
+    rod([x,2,-2],[x,2,2.4],.35,M.steel);
+    for (let i=0;i<16;i++){ const z=-1.6+i*.22, a=s*i*.5; box(.18,1.8,.25,M.steel,[x,2,z],{rot:[0,0,a],edge:.3}); }
+  }
+  // hamur topları
+  let _r=5; const rnd=()=>((_r=(_r*16807)%2147483647)/2147483647);
+  for (let i=0;i<20;i++) add(new THREE.SphereGeometry(.18+rnd()*.15,10,8), kauc, [-2.4+rnd()*4.8,.8+rnd()*2.4,-1.4+rnd()*2.8], {edge:0, shadow:false});
+  // üst piston (ram) + besleme hunisi
+  box(2.4,1,2.4,M.motor,[0,5.2,0],{edge:.5}); rod([0,5.7,0],[0,8.4,0],.25,M.steel);
+  box(2.6,1.6,2.6,M.paint,[-3.6,5.4,0],{edge:.5});
+  // karbon siyahı girişi
+  pipe([[-3.6,6.2,0],[-3.6,7.6,0],[-6,8.4,-1]],.3,M.frame,20);
+  for (let i=0;i<10;i++) add(new THREE.SphereGeometry(.08,6,6), M.dark, [-3.4+rnd()*.8,4.8+rnd()*1.2,rnd()*.6], {edge:0,shadow:false});
+  // soğutma ceketi (mavi borular)
+  for (let i=0;i<3;i++) pipe([[-3,.8+i*1.2,-2.1],[3,.8+i*1.2,-2.1]],.08,new THREE.MeshStandardMaterial({color:0x0ea5e9}),10);
+  // termokupl
+  rod([2.9,3.3,1],[3.8,3.8,1],.06,M.steel); box(.6,.4,.3,M.dark,[4,4,1],{edge:.3});
+  // alt boşaltma kapağı
+  box(2,.3,2,M.frame,[0,.2,1.6],{edge:.4,rot:[.3,0,0]});
+  arrow([-4.8,8.2,-.6],[1,-.5,0],'co',.4); arrow([0,-.6,2.6],[0,-1,0],'bl',.4);
+  NOTES=[{a:[4,4,1],t:'°C izlenir',c:'--pw',dy:-34}];
+  LBL=[
+    {n:1,t:'Karbon siyahı girişi',a:[-3.6,7,0]},
+    {n:2,t:'Kauçuk hamuru',a:[0,1.4,1]},
+    {n:3,t:'Sıcaklık ölçer',a:[4,4,1]},
+    {n:4,t:'Soğutma suyu',a:[2,2,-2.1]},
+    {n:5,t:'Rotorlar',a:[-1.3,3,1.8]},
+    {n:6,t:'Piston',a:[0,5.6,1.2]},
+    {n:7,t:'Boşaltma kapağı',a:[0,.3,2.6]},
+  ];
+}
+
+if (KARE==='pres'){
+  // alt + üst kalıp yarım kesit
+  const kal = new THREE.MeshStandardMaterial({color:0x94a3b8, metalness:.7, roughness:.3, side:THREE.DoubleSide});
+  box(7,1,7,M.motor,[0,.5,0],{edge:.5});
+  add(new THREE.CylinderGeometry(3.2,3.2,1.6,64,1,false,0,Math.PI), kal, [0,1.8,0], {edge:.4});
+  add(new THREE.CylinderGeometry(3.2,3.2,1.6,64,1,false,0,Math.PI), kal, [0,4.6,0], {edge:.4});
+  ghost(new THREE.CylinderGeometry(3.2,3.2,4.4,64),[0,3.2,0]);
+  box(7,1,7,M.motor,[0,6,0],{edge:.5}); rod([0,6.5,0],[0,9,0],.5,M.steel);
+  // pişen lastik (yarım torus) + desen dişleri
+  add(new THREE.TorusGeometry(2.2,.75,24,64,Math.PI), heat(0x3f3f46), [0,3.2,0], {rot:[Math.PI/2,0,0]});
+  for (let i=0;i<=20;i++){ const a=i/20*Math.PI; box(.18,1.1,.22,heat(0xe2482d),[Math.cos(a)*2.95,3.2,Math.sin(a)*2.95],{rot:[0,-a,0],edge:.2}); }
+  // buhar balonu (bladder)
+  add(new THREE.TorusGeometry(1.7,.45,20,64,Math.PI), new THREE.MeshStandardMaterial({color:0x0ea5e9,transparent:true,opacity:.6}), [0,3.2,0], {rot:[Math.PI/2,0,0],edge:.2});
+  pipe([[0,3.2,0],[0,1.4,0],[-4,1.4,0]],.15,heat(0xe2482d),20);
+  // kükürt köprüsü detayı (yan çizim)
+  for (let k=0;k<3;k++){ const z=-3+k*.7; rod([3.6,1.2,z+1],[6,1.5,z+1],.06,M.steel,{edge:0}); }
+  for (let k=0;k<3;k++) rod([4.2+k*.7,1.3,-2],[4.2+k*.7,1.4,-.6],.05,new THREE.MeshStandardMaterial({color:0xfacc15}),{edge:0});
+  arrow([-3.6,1.4,0],[1,0,0],'pw',.35);
+  NOTES=[{a:[0,3.2,2.2],t:'≈ 170 °C',c:'--pw',dy:-40},{a:[4.8,1.4,-1.3],t:'kükürt köprüsü',c:'--co',dy:34}];
+  LBL=[
+    {n:1,t:'Kalıp',a:[0,4.6,3]},
+    {n:2,t:'Desen dişleri',a:[2.95,3.2,.6]},
+    {n:3,t:'Kükürt bağları',a:[4.8,1.4,-1.3]},
+    {n:4,t:'Pişen lastik',a:[-2.2,3.6,.6]},
+    {n:5,t:'Buhar balonu',a:[1.7,3.2,.4]},
+    {n:6,t:'Hidrolik piston',a:[0,8,0]},
+  ];
+}
+P.bitir(LBL, NOTES);
+</script>
+</body></html>

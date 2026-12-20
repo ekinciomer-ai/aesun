@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Kozmos Lab · Çizim Seti · Biyogaz</title>
+<link rel="stylesheet" href="lib/pafta.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head><body>
+<script type="module">
+import {pafta} from './lib/pafta.js';
+const P = pafta({ad:'Biyogaz Tesisi', no:'KZ-BYG-001', kart:'ENERJİ · ATIKTAN ELEKTRİĞE', golge:46, zemin:-1,
+  fazlar:[['TOPLA','--co'],['ÇÜRÜT','--in'],['YAK','--pw'],['ŞEBEKE','--blue']], ticks:['gübre','bakteri','metan','motor','gübre']}, {
+  kapak:{on:[0,1,2,3], ortho:52, cam:[40,30,58], look:[2,3,0], sheet:'1 / 3', scale:'1:500',
+    h1:'Bu tesis <em>inek gübresinden</em> elektrik üretir.',
+    lede:'Gübre ve yemek atıkları ısıtılır, oksijensiz bir reaktörde bakterilere bırakılır. Çıkan gaz bir motoru, motor da jeneratörü döndürür.',
+    figtag:'FIG. 01', figtxt:'Biyogaz tesisi · genel görünüş', figshow:'AKIŞ · HAT', pn:'01–08', pt:'Tüm tesis', pq:'"karıştır, beklet, yak"'},
+  reaktor:{on:[1], cam:[16,10,16], look:[0,3,0], fov:42, sheet:'2 / 3', scale:'1:100',
+    h1:'İçeride <em>yaklaşık 38 °C</em>. Bir mide kadar sıcak.',
+    lede:'Karıştırıcılar atığı yavaşça çevirir. Oksijen olmadığı için bakteriler atığı yakmaz, metana çevirir. Atık içeride yaklaşık otuz gün kalır.',
+    figtag:'FIG. 02', figtxt:'Çürütücü reaktör · yarım kesit', figshow:'KESİT · GAZ', pn:'01–06', pt:'Reaktör', pq:'"havasız, sıcak, sabırlı"'},
+  motor:{on:[2,3], dark:true, cam:[14,8,14], look:[0,2,0], fov:42, sheet:'3 / 3', scale:'1:50',
+    h1:'Gaz temizlenir, sonra <em>motorda yanar</em>.',
+    lede:'Kükürt filtresi gazı arındırır. Motor jeneratörü döndürür; motorun sıcak suyu reaktörü ısıtmaya geri gider. Kalan çamur tarlaya gübre olur.',
+    figtag:'FIG. 03', figtxt:'Kojenerasyon ünitesi · gece paftası', figshow:'KESİT · ISI', pn:'01–06', pt:'Motor', pq:'"elektrik de, ısı da"'},
+});
+const {THREE, KARE, M, box, cyl, rod, pipe, ghost, arrow, heat, mat, add} = P;
+let LBL=[], NOTES=[];
+let _r=11; const rnd=()=>((_r=(_r*16807)%2147483647)/2147483647);
+const gubre = new THREE.MeshStandardMaterial({color:0x6b4f2a, roughness:.95});
+const camur = new THREE.MeshStandardMaterial({color:0x5b4a2e, transparent:true, opacity:.55, roughness:.9});
+const kubbe = new THREE.MeshStandardMaterial({color:0x15803d, roughness:.6, metalness:.1});
+const yesil = new THREE.MeshStandardMaterial({color:0x22c55e, roughness:.6});
+
+function tank(x,z,r,h){ cyl(r,r,h,M.concrete,[x,h/2,z],{edge:.6});
+  add(new THREE.SphereGeometry(r,40,16,0,Math.PI*2,0,Math.PI/2), kubbe, [x,h,z], {edge:.4}).scale.set(1,.45,1); }
+
+if (KARE==='kapak'){
+  box(64,.4,28,M.slab,[0,-.2,0],{edge:.3});
+  // gübre girişi: kamyon + çukur
+  box(5,2.4,2.6,M.paint,[-27,1.4,-6],{edge:.6}); box(2,1.8,2.4,M.body,[-24,1.1,-6],{edge:.5});
+  add(new THREE.ConeGeometry(2.6,1.6,20), gubre, [-27,1.2,2], {edge:.3});
+  // ön tank
+  cyl(3,3,3.4,M.concrete,[-17,1.7,-2],{edge:.6}); cyl(2.8,2.8,.1,gubre,[-17,3.3,-2],{edge:0});
+  cyl(.2,.2,3,M.steel,[-17,4.6,-2]); cyl(.6,.6,.8,M.motor,[-17,6.3,-2]);
+  // iki reaktör
+  tank(-5,-3,5.4,6); tank(9,-3,5.4,6);
+  pipe([[-14,1.4,-2],[-10.5,1.4,-3]],.3,M.paint,10); pipe([[0.4,2,-3],[3.6,2,-3]],.3,M.paint,10);
+  // gaz hattı + filtre + motor konteyneri
+  pipe([[-5,8.6,-3],[-5,10,-3],[9,10,-3],[9,8.6,-3]],.22,new THREE.MeshStandardMaterial({color:0xeab308}),30);
+  pipe([[9,10,-3],[19,10,-3],[19,3,4]],.22,new THREE.MeshStandardMaterial({color:0xeab308}),30);
+  cyl(1,1,4,M.steel,[19,2,0],{edge:.6});
+  box(9,3.2,3.4,M.body,[24,1.6,6],{edge:.6}); cyl(.4,.4,4,M.frame,[21,5,6]);
+  // trafo + direk
+  box(2.4,2.4,2,M.frame,[29,1.2,-4],{edge:.5}); rod([31,0,-6],[31,9,-6],.15,M.frame);
+  // çamur deposu (açık lagün)
+  cyl(4,4,1.6,M.concrete,[2,.8,9],{edge:.5}); cyl(3.8,3.8,.1,gubre,[2,1.5,9],{edge:0});
+  // akış
+  arrow([-22,2.2,-3],[1,0,0],'co',.7); arrow([2,7.2,-3],[1,0,0],'in',.7);
+  arrow([15,10.4,-3],[1,0,0],'pw',.7); arrow([27,3.4,-1],[1,0,-1],'bl',.7);
+  NOTES=[{a:[-5,7,-3],t:'≈ 38 °C',c:'--in',dy:-36}];
+  LBL=[
+    {n:1,t:'Gübre girişi',a:[-27,2,2]},
+    {n:2,t:'Ön tank',a:[-17,3.4,-1]},
+    {n:3,t:'Reaktör',a:[-5,4,2.4]},
+    {n:4,t:'Gaz kubbesi',a:[9,8,-3]},
+    {n:5,t:'Gaz motoru',a:[24,3.2,6]},
+    {n:6,t:'Jeneratör',a:[27,2.4,7.7]},
+    {n:7,t:'Kükürt filtresi',a:[19,4,0]},
+    {n:8,t:'Çamur deposu',a:[2,1.6,13]},
+  ];
+}
+
+if (KARE==='reaktor'){
+  const R=5, H=5;
+  // yarım kesit duvar + taban
+  add(new THREE.CylinderGeometry(R,R,H,56,1,true,Math.PI*.5,Math.PI), new THREE.MeshStandardMaterial({color:0xcbd5e1,roughness:.85,side:THREE.DoubleSide}), [0,H/2,0], {thr:40});
+  ghost(new THREE.CylinderGeometry(R,R,H,56,1,true),[0,H/2,0]);
+  cyl(R+.3,R+.3,.4,M.concrete,[0,-.2,0],{edge:.4});
+  // çamur dolgusu
+  add(new THREE.CylinderGeometry(R-.15,R-.15,H-1,48,1,false,Math.PI*.5,Math.PI), camur, [0,(H-1)/2,0], {edge:0, shadow:false});
+  // ısıtma boruları duvarda
+  for (let i=0;i<4;i++) add(new THREE.TorusGeometry(R-.35,.09,8,48,Math.PI), heat(0xe2482d), [0,.7+i*.9,0], {rot:[Math.PI/2,0,Math.PI*.5],edge:0});
+  // karıştırıcılar
+  for (const [x,z,a] of [[-2,1.5,.5],[2,1.8,-.4]]){ rod([x,H+1.6,z],[x,1.6,z],.12,M.steel); cyl(.5,.5,.8,M.motor,[x,H+2,z]);
+    for (let k=0;k<3;k++) box(1.6,.08,.4,M.steel,[x,1.6+k*.02,z],{rot:[0,a+k*2.1,0],edge:.3}); }
+  // bakteri noktaları + gaz kabarcıkları
+  for (let i=0;i<60;i++){ const a=Math.PI*.5+rnd()*Math.PI, r=rnd()*(R-.6), y=.3+rnd()*3.4;
+    add(new THREE.SphereGeometry(.07,8,6), yesil, [Math.cos(a)*r,y,-Math.sin(a)*r*0+Math.sin(a)*r], {edge:0,shadow:false}); }
+  for (let i=0;i<24;i++){ const x=-3.5+rnd()*7, z=rnd()*3.5, y=1+rnd()*3;
+    add(new THREE.SphereGeometry(.12+rnd()*.1,10,8), new THREE.MeshStandardMaterial({color:0xfde047,transparent:true,opacity:.75}), [x,y,z], {edge:0,shadow:false}); }
+  // gaz kubbesi (membran)
+  add(new THREE.SphereGeometry(R,48,16,0,Math.PI*2,0,Math.PI/2), new THREE.MeshStandardMaterial({color:0x15803d,transparent:true,opacity:.35,roughness:.6,side:THREE.DoubleSide}), [0,H,0], {edge:.3, shadow:false}).scale.set(1,.45,1);
+  pipe([[0,H+2.2,0],[0,H+3.2,0],[6,H+3.2,0]],.2,new THREE.MeshStandardMaterial({color:0xeab308}),20);
+  // giriş / çıkış
+  pipe([[-R-3,1,2],[-R+.2,1,2]],.3,M.paint,8); pipe([[R-.2,.8,2],[R+3,.8,2]],.3,M.frame,8);
+  arrow([-R-2,1.6,2],[1,0,0],'co',.45); arrow([R+2,1.4,2],[1,0,0],'ex',.45); arrow([3,H+3.6,0],[1,0,0],'pw',.45);
+  NOTES=[{a:[0,2,3],t:'≈ 38 °C · ~30 gün',c:'--in',dy:-30},{a:[0,H+2,0],t:'%50–70 metan',c:'--pw',dy:-34}];
+  LBL=[
+    {n:1,t:'Karıştırıcı',a:[-2,3.4,1.5]},
+    {n:2,t:'Bakteriler',a:[1,1.4,2.6]},
+    {n:3,t:'Gaz kubbesi',a:[-3,H+1.2,0]},
+    {n:4,t:'Çürümüş çamur çıkışı',a:[R+1,.8,2]},
+    {n:5,t:'Isıtma boruları',a:[-R+.4,1.6,1]},
+    {n:6,t:'Atık girişi',a:[-R-1.5,1,2]},
+  ];
+}
+
+if (KARE==='motor'){
+  // kükürt filtresi
+  cyl(1,1,4,M.steel,[-7,2,0],{edge:.6}); ghost(new THREE.CylinderGeometry(1,1,4,32),[-7,2,0]);
+  for (let i=0;i<5;i++) box(1.6,.1,1.6,new THREE.MeshStandardMaterial({color:0xfacc15}),[-7,.6+i*.7,0],{edge:.2});
+  pipe([[-7,4,0],[-7,5,0],[-3.4,5,0],[-3.4,3,0]],.18,new THREE.MeshStandardMaterial({color:0xeab308}),20);
+  // gaz motoru (blok + silindirler)
+  box(5,2.2,2.2,M.motor,[-1,1.6,0],{edge:.6});
+  for (let i=0;i<6;i++){ cyl(.32,.32,1,M.steel,[-3+i*.8,3.2,0],{edge:.4}); add(new THREE.SphereGeometry(.22,10,8), heat(0xf97316), [-3+i*.8,2.3,.9], {edge:0,shadow:false}); }
+  // jeneratör
+  cyl(1.2,1.2,2.6,M.paint,[3,1.6,0],{rot:[0,0,Math.PI/2],edge:.6}); rod([1.5,1.6,0],[1.7,1.6,0],.3,M.steel);
+  // eşanjör + sıcak su hattı
+  box(1.6,2.4,1.4,M.body,[-1,1.2,-3],{edge:.5});
+  pipe([[-1,2.4,-3],[-1,3.6,-3],[-8,3.6,-5]],.16,heat(0xe2482d),20);
+  pipe([[-1,.4,-3],[-1,.4,-5],[-8,.4,-5]],.16,new THREE.MeshStandardMaterial({color:0x0ea5e9}),20);
+  // egzoz
+  rod([-1,2.8,0],[-1,7,0],.25,M.frame); arrow([-1,7.4,0],[0,1,0],'ex',.4);
+  // kablo -> trafo
+  box(1.8,2,1.6,M.frame,[7,1,0],{edge:.5}); pipe([[4.4,1.6,0],[6.1,1.2,0]],.08,M.dark,8);
+  // çamur → tarla
+  cyl(1.8,1.8,1,M.concrete,[5,.5,-4],{edge:.4}); cyl(1.7,1.7,.08,gubre,[5,1,-4],{edge:0});
+  arrow([-5,5.4,0],[1,0,0],'pw',.4); arrow([8.4,1.6,0],[1,0,0],'bl',.4); arrow([-6,3.6,-4.6],[-1,0,0],'pw',.35);
+  NOTES=[{a:[-1,3.6,-3],t:'sıcak su → reaktör',c:'--pw',dy:-34}];
+  LBL=[
+    {n:1,t:'Kükürt filtresi',a:[-7,4,0]},
+    {n:2,t:'Gaz motoru',a:[-1,2.7,1.1]},
+    {n:3,t:'Isı eşanjörü',a:[-1,2.4,-3]},
+    {n:4,t:'Gübre (çamur)',a:[5,1,-4]},
+    {n:5,t:'Jeneratör',a:[3,2.8,0]},
+    {n:6,t:'Trafo',a:[7,2,0]},
+  ];
+}
+P.bitir(LBL, NOTES);
+</script>
+</body></html>

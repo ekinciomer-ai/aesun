@@ -10,6 +10,7 @@ on:
       veri: {description: "yazı katmanı veri.js", required: false, default: "icerik/baraj/ov/veri.js"}
       ses: {description: "ses dosyası", required: false, default: "icerik/baraj/ov/ses.m4a"}
       run_id3: {description: "ikinci düzeltme render kimliği", required: false, default: ""}
+      hibrit: {description: "teardown klasörü (kutu.webm, td.mp4, ekle.txt); boşsa eklenmez", required: false, default: ""}
 permissions: {contents: write, actions: read}
 jobs:
   birlestir:
@@ -47,9 +48,17 @@ jobs:
           ls /tmp/p; cd /tmp/p && for f in $(ls parca_*.mp4 | sort); do echo "file '$PWD/$f'"; done > liste.txt
           ffmpeg -loglevel error -y -f concat -safe 0 -i liste.txt -c copy /tmp/blender.mp4
           ffprobe -v error -show_entries format=duration -of csv=p=0 /tmp/blender.mp4
+          HB="${{ inputs.hibrit }}"
+          if [ -z "$HB" ]; then
           ffmpeg -loglevel error -y -i /tmp/blender.mp4 -i /tmp/ov.mov -i $GITHUB_WORKSPACE/${{ inputs.ses }} \
             -filter_complex "[0:v]scale=1080:1920:flags=lanczos,unsharp=5:5:0.6,eq=saturation=1.08[b];[b][1:v]overlay=0:0:format=auto,format=yuv420p[v]" \
             -map "[v]" -map 2:a -r 24 -c:v libx264 -preset slow -crf 18 -c:a aac -b:a 192k -shortest -movflags +faststart /tmp/${{ inputs.ad }}.mp4
+          else
+          H=$GITHUB_WORKSPACE/$HB; T=$(cat $H/ekle.txt); echo "araya ekleme: $T sn"
+          ffmpeg -loglevel error -y -i /tmp/blender.mp4 -i /tmp/ov.mov -c:v libvpx-vp9 -i $H/kutu.webm -i $H/td.mp4 -i $GITHUB_WORKSPACE/${{ inputs.ses }} \
+            -filter_complex "[0:v]scale=1080:1920:flags=lanczos,unsharp=5:5:0.6,eq=saturation=1.08,fps=24[b];[b][1:v]overlay=0:0:format=auto[b2];[b2][2:v]overlay=10:1010:format=auto:eof_action=pass,format=yuv420p,split[x][y];[x]trim=end=$T,setpts=PTS-STARTPTS[a];[y]trim=start=$T,setpts=PTS-STARTPTS[c];[3:v]fps=24,scale=1080:1920,setsar=1,format=yuv420p[t];[a][t][c]concat=n=3:v=1:a=0[v]" \
+            -map "[v]" -map 4:a -r 24 -c:v libx264 -preset slow -crf 18 -c:a aac -b:a 192k -shortest -movflags +faststart /tmp/${{ inputs.ad }}.mp4
+          fi
           ffmpeg -loglevel error -y -i /tmp/${{ inputs.ad }}.mp4 -vf scale=540:-2 -c:v libx264 -preset veryfast -crf 26 -c:a aac -b:a 128k -movflags +faststart /tmp/onizleme_${{ inputs.ad }}.mp4
           ls -la /tmp/*.mp4
       - name: Sunucuya

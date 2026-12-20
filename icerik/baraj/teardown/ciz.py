@@ -85,6 +85,9 @@ def doldur(cr, poly, desen, dx=0, dy=0, olcek=1.0):
         k = -(y1 - y0) - 40
         while k < (x1 - x0) + 40:
             cr.move_to(x0 + dx + k, y1 + dy + 20); cr.line_to(x0 + dx + k + (y1 - y0) + 40, y0 + dy - 20); cr.stroke(); k += st
+    elif desen == "celik":
+        cr.set_source_rgba(.55, .62, .7, .8); cr.paint(); cr.set_source_rgba(.85, .9, .95, .9); cr.set_line_width(2 * olcek)
+        for i in range(int(x0), int(x1), 12): cr.move_to(i + dx, y0 + dy); cr.line_to(i + dx, y1 + dy); cr.stroke()
     elif desen in ("beton", "plaka"):
         cr.set_source_rgba(*BET, .32); cr.paint(); cr.set_source_rgba(*BET, .9); cr.set_line_width(1.4 * olcek)
         for u, v in NOKTA[::3]:
@@ -107,6 +110,7 @@ def kil_govde(cx, hb, Y0, Y1, hc=70):
     }
 
 
+KEMER_K = .22
 def govde(tip, Y0, Y1):
     """Parçalar: ad -> (çokgen, desen, patlama ofseti)."""
     P = {}
@@ -127,6 +131,20 @@ def govde(tip, Y0, Y1):
             xm_a = (x0 + xa) / 2; xm_b = (x0 + xb) / 2
             P[f"bet{i}a"] = ([(x0, ya), (x0, yb), (xm_b, yb), (xm_a, ya)], "beton", (20, -38 * i - 10))
             P[f"bet{i}b"] = ([(xm_a, ya), (xm_b, yb), (xb, yb), (xa, ya)], "beton", (70, -38 * i - 10))
+    elif tip == "agirlik":
+        x0, cw, k = 300, 110, .95
+        for i in range(4):
+            ya = Y1 - (Y1 - Y0) * i / 4; yb = Y1 - (Y1 - Y0) * (i + 1) / 4
+            xa = x0 + cw + (Y1 - ya) * 0 + (ya - Y0) * k; xb = x0 + cw + (yb - Y0) * k
+            P[f"bet{i}"] = ([(x0, ya), (x0, yb), (xb, yb), (xa, ya)], "beton", (0, -34 * i - 8))
+        P["kapak"] = ([(x0 + 8, Y0 - 34), (x0 + cw - 8, Y0 - 34), (x0 + cw - 8, Y0), (x0 + 8, Y0)], "celik", (0, -150))
+    elif tip == "kemer":
+        x0, cw = 660, 34
+        k = KEMER_K
+        for i in range(4):
+            ya = Y1 - (Y1 - Y0) * i / 4; yb = Y1 - (Y1 - Y0) * (i + 1) / 4
+            xa = x0 + cw + (ya - Y0) * k; xb = x0 + cw + (yb - Y0) * k
+            P[f"bet{i}"] = ([(x0, ya), (x0, yb), (xb, yb), (xa, ya)], "beton", (40, -34 * i - 8))
     else:  # cfrd: önü beton kaplı kaya dolgu
         a, b = (100, Y1), (470, Y0)
         def iceri(p, q, d):  # memba yüzüne paralel kaydır
@@ -157,6 +175,13 @@ YER = {  # etiket kutusu konumları (sol üst köşe referansı: daire merkezini
  "karma": [(260, 390), (640, 380), (30, 500), (330, 1330), (40, 1420), (400, 1548)],
  "cfrd": [(40, 420), (40, 540), (640, 560), (300, 1330), (40, 1420), (400, 1548)],
 }
+
+YER["agirlik"] = [(620, 520), (420, 420), (640, 680), (330, 1330), (40, 1420), (400, 1548)]
+YER["kemer"] = [(40, 400), (560, 430), (150, 990), (330, 1330), (40, 1420), (400, 1548)]
+ETIKET["agirlik"] = [("Beton bloklar", "kat kat döküldü", "bet2"), ("Dolusavak kapağı", "seli bırakır", "kapak"), ("Muayene galerisi", "gövdenin içi", "galeri"),
+                     ("Temel + perde", "kayaya enjeksiyon", "perde"), ("Derivasyon", "nehri yoldan çeker", "tunel"), ("Türbinler", "", "turbin")]
+ETIKET["kemer"] = [("Kemer", "yukarıdan görünüş", "kemer"), ("Beton bloklar", "kat kat döküldü", "bet1"), ("Kaya yamaçlar", "yükü taşır", "yamac"),
+                   ("Temel + perde", "kayaya enjeksiyon", "perde"), ("Derivasyon", "nehri yoldan çeker", "tunel"), ("Türbinler", "", "turbin")]
 
 
 def etiket(cr, n, baslik, alt, x, y, a):
@@ -229,7 +254,8 @@ def altyazi(cr, metin, t, bas, sure, y=1665):
             x += cr.text_extents(w)[4]
 
 
-def tam_sahne(cr, t, tip, ad, yukseklik, L, metin=None, vo_bas=.35, vo_sure=None):
+def tam_sahne(cr, t, tip, ad, yukseklik, L, metin=None, vo_bas=.35, vo_sure=None, etiket_l=None, yer_l=None, ozel=None):
+    ozel = ozel or {}
     """L saniyelik parçalarına ayırma sahnesi. Gövde çizilir, açılır, etiketler sırayla gelir."""
     cr.set_source_rgb(*BG); cr.paint(); izgara(cr, 0, 0, W, H)
     a0 = seg(t, 0, .5)
@@ -241,17 +267,18 @@ def tam_sahne(cr, t, tip, ad, yukseklik, L, metin=None, vo_bas=.35, vo_sure=None
     P = govde(tip, Y0, Y1)
     # memba suyu
     sa = 1 - ex * .6; su_y = Y0 + 40
-    cr.set_source_rgba(*WAT, .22 * sa); cr.rectangle(0, su_y, 110 if tip != "kil" else 120, Y1 - su_y); cr.fill()
+    sx0, sx1 = {"agirlik": (0, 300), "kemer": (560, 660)}.get(tip, (0, 110 if tip != "kil" else 120))
+    cr.set_source_rgba(*WAT, .22 * sa); cr.rectangle(sx0, su_y, sx1 - sx0, Y1 - su_y); cr.fill()
     cr.set_source_rgba(*WAT, .9 * sa); cr.set_line_width(3)
     for k in range(2):
-        x0 = 6 + k * 52; cr.move_to(x0, su_y)
+        x0 = sx0 + 6 + k * 46; cr.move_to(x0, su_y)
         for q in range(5): cr.line_to(x0 + q * 9, su_y + 5 * math.sin(q * 1.4 + t * 3))
         cr.stroke()
     # temel + enjeksiyon perdesi
     fy = 50 * ex
     cr.set_source_rgba(*LINE, .10); cr.rectangle(30, Y1 + fy, 1020, 60); cr.fill()
     kontur(cr, [(30, Y1 + fy), (1050, Y1 + fy), (1050, Y1 + 60 + fy), (30, Y1 + 60 + fy)], ciz, 3)
-    px = {"kil": 540, "karma": 285, "cfrd": 100}[tip]
+    px = {"kil": 540, "karma": 285, "cfrd": 100, "agirlik": 350, "kemer": 700}[tip]
     cr.set_line_width(2); cr.set_dash([10, 8]); cr.set_source_rgba(*LINE, ciz)
     for gx in range(-60, 61, 20):
         cr.move_to(px + gx, Y1 + 60 + fy); cr.line_to(px + gx, Y1 + 60 + fy + 140 * seg(t, .8, 1.8)); cr.stroke()
@@ -271,6 +298,29 @@ def tam_sahne(cr, t, tip, ad, yukseklik, L, metin=None, vo_bas=.35, vo_sure=None
         kontur(cr, [(x + dx, y + dy) for x, y in poly], ciz, 3.5)
         xs = [x + dx for x, _ in poly]; ys = [y + dy for _, y in poly]
         nokta[k] = (sum(xs) / len(xs), sum(ys) / len(ys))
+    if tip == "agirlik":   # muayene galerisi / iç boşluk (Itaipu: içi boş)
+        gx, gy, gw, gh = (350, 770, 190, 210) if ozel.get("bos") else (340, Y1 - 85, 36, 36)
+        dy = -8 * ex
+        cr.set_source_rgba(*BG, .95 * ciz); cr.rectangle(gx, gy + dy, gw, gh); cr.fill()
+        kontur(cr, [(gx, gy + dy), (gx + gw, gy + dy), (gx + gw, gy + gh + dy), (gx, gy + gh + dy)], ciz, 2.5, ACC)
+        nokta["galeri"] = (gx + gw / 2, gy + gh / 2 + dy)
+    if tip == "kemer":     # yukarıdan görünüş: kemer, yamaçlar, itki okları
+        pa = seg(t, .3, 1.4)
+        wl = [(40, 560), (120, 560), (110, 760), (130, 940), (40, 940)]; wr = [(500, 560), (420, 560), (430, 760), (410, 940), (500, 940)]
+        for w_ in (wl, wr): doldur(cr, w_, "kaya", olcek=.8); kontur(cr, w_, pa, 2.5)
+        cr.set_source_rgba(*WAT, .28 * pa); cr.move_to(120, 560); cr.line_to(420, 560); cr.line_to(428, 700); cr.curve_to(380, 610, 160, 610, 112, 700); cr.close_path(); cr.fill()
+        cr.set_source_rgba(*BET, .9 * pa); cr.set_line_width(ozel.get("kalin", 22)); cr.move_to(112, 712); cr.curve_to(160, 622, 380, 622, 428, 712); cr.stroke()
+        cr.set_source_rgba(*LINE, pa); cr.set_line_width(2); cr.move_to(112, 712); cr.curve_to(160, 622, 380, 622, 428, 712); cr.stroke()
+        aa = seg(t, 2.4, 3.0)
+        for (x1, y1, x2, y2) in ((200, 670, 122, 728), (340, 670, 418, 728)):
+            if aa <= 0: continue
+            cr.set_source_rgba(*ACC, aa); cr.set_line_width(5); cr.move_to(x1, y1); cr.line_to(x1 + (x2 - x1) * aa, y1 + (y2 - y1) * aa); cr.stroke()
+            ang = math.atan2(y2 - y1, x2 - x1); ex2, ey2 = x1 + (x2 - x1) * aa, y1 + (y2 - y1) * aa
+            cr.move_to(ex2, ey2); cr.line_to(ex2 - 16 * math.cos(ang - .4), ey2 - 16 * math.sin(ang - .4)); cr.line_to(ex2 - 16 * math.cos(ang + .4), ey2 - 16 * math.sin(ang + .4)); cr.close_path(); cr.fill()
+        for k_ in range(3):
+            xx = 200 + k_ * 70; cr.set_source_rgba(*WAT, aa); cr.set_line_width(3); cr.move_to(xx, 575); cr.line_to(xx, 610); cr.stroke()
+            cr.move_to(xx, 618); cr.line_to(xx - 7, 604); cr.line_to(xx + 7, 604); cr.close_path(); cr.fill()
+        nokta["kemer"] = (270, 627); nokta["yamac"] = (70, 800)
     # yükseklik ölçüsü
     ha = seg(t, .9, 1.4) * (1 - seg(t, 1.5, 2.0)) + seg(t, 3.2, 3.8)
     if ha > 0:
@@ -289,10 +339,11 @@ def tam_sahne(cr, t, tip, ad, yukseklik, L, metin=None, vo_bas=.35, vo_sure=None
     kon = turbin(cr, bx, by, tb, seg(t, 2.0, 2.4), seg(t, 3.8, 4.3))
     j = kon["çark"]; nokta["turbin"] = (j[0], j[1] + j[3] / 2)
     # etiketler
-    n = len(ETIKET[tip]); bas_e = 3.4; ara = max(.45, (L - bas_e - 1.2) / n)
-    for i, (bas, alt, hedef) in enumerate(ETIKET[tip]):
+    EL = etiket_l or ETIKET[tip]; YL = yer_l or YER[tip]
+    n = len(EL); bas_e = 3.4; ara = max(.45, (L - bas_e - 1.2) / n)
+    for i, (bas, alt, hedef) in enumerate(EL):
         a = seg(t, bas_e + i * ara, bas_e + i * ara + .4)
-        x, y = YER[tip][i]
+        x, y = YL[i]
         hx, hy = nokta.get(hedef, (x, y))
         if hedef not in ("tunel", "turbin"): ok(cr, x + 24, y + 14 if hy > y else y - 34, hx, hy, a)
         etiket(cr, i + 1, bas, alt, x, y, a)

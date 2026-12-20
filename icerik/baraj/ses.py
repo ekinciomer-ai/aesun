@@ -1,6 +1,6 @@
 """Atatürk Barajı: kodla müzik + ses efekti + anlatım miksi (telifsiz, numpy).
 kullanım: ses.py <dur.json> <anlatim_onek> <cikti.wav>   (anlatım: <onek>00.wav ...)"""
-import json, sys, wave, numpy as np
+import json, sys, os, wave, numpy as np
 from scipy.signal import butter, sosfilt
 SR = 44100
 D = json.load(open(sys.argv[1])); ON = sys.argv[2]; OUT = sys.argv[3]
@@ -87,7 +87,8 @@ add(fx, rumble(D[3] * .7), SEG[3] + D[3] * .3, .5)                  # kazı
 add(fx, rumble(D[4] + D[5]), SEG[4], .7)                            # kamyonlar
 for j in range(int(D[5] * 6)): add(fx, tick(), SEG[5] + j / 6, .10) # metre sayacı
 add(fx, boom(1.2), SEG[6] - .05, .35)                               # 169 m vuruşu
-for j in range(8): add(fx, ding() * .4, SEG[6] + .4 + j * D[6] * .07, .18)   # türbinler
+NTD = min(int(os.environ.get('BARAJ_TURBIN', '8')), 12)
+for j in range(NTD): add(fx, ding() * .4, SEG[6] + .4 + j * D[6] * .56 / NTD, .18)   # türbinler
 add(fx, boom(), SEG[7] + D[7] * .2, .45)                            # tünel kapanışı
 add(fx, water(D[7] * .8 + D[8]), SEG[7] + D[7] * .2, .35)           # göl dolar
 add(fx, zap(), SEG[9] + D[9] * .05, .35); add(fx, zap(), SEG[9] + D[9] * .2, .25)

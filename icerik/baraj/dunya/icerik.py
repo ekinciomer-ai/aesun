@@ -80,7 +80,7 @@ B['nurek'] = dict(
   ("Ama rekoru tehlikede. Aynı nehirde yapılan Rogun Barajı onu geçecek.", "Ama rekoru tehlikede: Aynı nehirde yapılan Rogun Barajı onu geçecek.", ["ROGUN", "yapım sürüyor"], None),
   ("Sence toprakla mı yükselmek daha zor, betonla mı? Yorumlara yaz!", "Sence toprakla mı yükselmek daha zor, betonla mı? Yorumlara yaz!", None, None)],
  harita=dict(K=3, baraj=[69.348, 38.372], lat0=38, vurgu=["Tajikistan"],
-   nehir={"Vahş": [[73.4, 39.6], [72.6, 39.35], [71.6, 39.1], [70.8, 39.0], [70.2, 38.8], [69.78, 38.69], [69.55, 38.5], [69.348, 38.372], [69.05, 38.1], [68.9, 37.8], [68.75, 37.4], [68.6, 37.12]],
+   nehir={"Vahş": [[72.9, 39.35], [72.0, 39.2], [71.3, 39.15], [70.85, 39.1], [70.37, 39.03], [70.1, 38.9], [69.95, 38.78], [69.78, 38.69], [69.62, 38.6], [69.47, 38.48], [69.348, 38.372], [69.28, 38.25], [69.1, 38.05], [68.9, 37.9], [68.78, 37.75], [68.6, 37.45], [68.4, 37.2], [68.21, 37.02]],
           "Amu Derya": [[71.5, 37.2], [70.3, 37.6], [69.5, 37.4], [68.6, 37.12], [67.6, 37.25], [66.6, 37.4], [65.4, 37.9], [64.4, 38.6], [63.4, 39.2], [62.3, 40.2], [61.3, 41.3], [60.4, 42.3], [59.9, 43.0], [59.5, 43.7]]},
    sehir={"Duşanbe": [68.78, 38.56], "Nurek": [69.32, 38.39], "Bişkek": [74.59, 42.87], "Semerkant": [66.96, 39.65]},
    ulke={"TACİKİSTAN": [71.0, 38.9], "ÖZBEKİSTAN": [63.5, 41.5], "KIRGIZİSTAN": [74.5, 41.4], "AFGANİSTAN": [66.5, 34.5]},
@@ -149,7 +149,10 @@ def kuyruk():
         json.dump(j, open(os.path.join(KOK, '..', '..', 'dugum', 'ses_kuyruk', f"NY_DUNYA_{KOD[k]}.json"), 'w'), ensure_ascii=False, indent=1)
 
 def veri():
+    ne = json.load(open(os.path.join(KOK, 'nehirler.json'))); ne['itaipu|Paraná'] = json.load(open(os.path.join(KOK, 'parana.json')))
     for k, b in B.items():
+        for n in b['harita']['nehir']:
+            if f'{k}|{n}' in ne: b['harita']['nehir'][n] = ne[f'{k}|{n}']
         d = os.path.join(KOK, '..', k); os.makedirs(d, exist_ok=True)
         cfg = dict(ad=b['ad'], yer=b['yer'], yukseklik=b['yukseklik'], cap=[s[1] for s in b['sat']], chip=[s[2] for s in b['sat']],
                    yil=[s[3] for s in b['sat']], harita=b['harita'])

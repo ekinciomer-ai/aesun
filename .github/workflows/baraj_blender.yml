@@ -5,7 +5,7 @@ on:
     inputs:
       genislik: {description: "render genişliği", required: false, default: "720"}
       ornek: {description: "örnek sayısı", required: false, default: "24"}
-      tip: {description: "baraj tipi: kil | karma", required: false, default: "kil"}
+      tip: {description: "baraj tipi: kil | karma | cfrd | agirlik | kemer; ek ortam: tip;AD=DEĞER;... (KARELER=.. test)", required: false, default: "kil"}
       dur: {description: "süre dosyası (depo yolu)", required: false, default: "icerik/baraj/bl/dur.json"}
       dem: {description: "DEM klasörü (boş = hayali vadi)", required: false, default: ""}
       boy: {description: "kret uzunluğu m", required: false, default: "1800"}
@@ -13,6 +13,7 @@ on:
       gol: {description: "göl kotu m (DEM'de göl yoksa)", required: false, default: "0"}
       harita: {description: "harita bölüm sayısı", required: false, default: "0"}
       parcalar: {description: "JSON parça listesi", required: false, default: "[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]"}
+permissions: {contents: write}
 jobs:
   render:
     runs-on: ubuntu-24.04
@@ -35,7 +36,13 @@ jobs:
           DJ=$GITHUB_WORKSPACE/${{ inputs.dur }}; NF=$(python3 -c "import json,sys;D=json.load(open(sys.argv[1]));print(int(round((sum(D)+1.2)*24)))" $DJ)
           P=${{ matrix.parca }}; N=$(( (NF + 19) / 20 )); A=$(( P * N + 1 )); B=$(( (P + 1) * N )); [ $B -gt $NF ] && B=$NF
           echo "kareler $A-$B / $NF"
-          DM="${{ inputs.dem }}"; [ -n "$DM" ] && export BARAJ_DEM=$GITHUB_WORKSPACE/$DM BARAJ_KRET=${{ inputs.boy }} BARAJ_GOVDE=${{ inputs.govde }} BARAJ_GOL=${{ inputs.gol }} BARAJ_LEN=$(python3 -c "print(${{ inputs.boy }}/10+8)"); export BARAJ_HARITA=${{ inputs.harita }}; BARAJ_TIP=${{ inputs.tip }} python3 sahne.py $DJ $A $B /tmp/k ${{ inputs.genislik }} ${{ inputs.ornek }} 2>&1 | grep -E '^NOT:|Error|Traceback' 
+          DM="${{ inputs.dem }}"; [ -n "$DM" ] && export BARAJ_DEM=$GITHUB_WORKSPACE/$DM BARAJ_KRET=${{ inputs.boy }} BARAJ_GOVDE=${{ inputs.govde }} BARAJ_GOL=${{ inputs.gol }} BARAJ_LEN=$(python3 -c "print(${{ inputs.boy }}/10+8)"); export BARAJ_HARITA=${{ inputs.harita }}; TP="${{ inputs.tip }}"; IFS=';' read -ra EK <<< "$TP"; for e in "${EK[@]:1}"; do export "$e"; done; BARAJ_TIP=${EK[0]} python3 sahne.py $DJ $A $B /tmp/k ${{ inputs.genislik }} ${{ inputs.ornek }} 2>&1 | grep -E '^NOT:|Error|Traceback' 
+          if [ -n "$KARELER" ]; then
+            mkdir -p /tmp/t && for f in /tmp/k/f_*.png; do ffmpeg -loglevel error -y -i $f -vf scale=360:-1 /tmp/t/$(basename $f .png).jpg; done
+            cd /tmp/t && git init -q && git config user.name aesun-yayin && git config user.email yayin@aksarayenerji.net
+            git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"; git checkout -q --orphan baraj-test
+            mkdir -p "${EK[0]}" && mv *.jpg "${EK[0]}/" && git add -A && git commit -qm test && git push -q -f origin HEAD:baraj-test-${{ matrix.parca }}-${EK[0]}; exit 0
+          fi
           ffmpeg -loglevel error -y -framerate 24 -start_number $A -i /tmp/k/f_%05d.png -c:v libx264 -preset slow -crf 14 -pix_fmt yuv420p /tmp/parca_$(printf %02d $P).mp4
           ls -la /tmp/parca_*.mp4
       - uses: actions/upload-artifact@v4

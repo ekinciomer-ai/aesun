@@ -1,17 +1,17 @@
 // Nehir hikâyesi haritası (SVG). Ülke sınırları: Natural Earth (kamu malı), harita.json.
 // window.harita(k, u, t) — k: harita bölümü (1..K), u: bölüm ilerlemesi 0..1
 const NS = 'http://www.w3.org/2000/svg';
-const LAT0 = 37, CS = Math.cos(LAT0 * Math.PI / 180);
+let LAT0 = 37, CS = Math.cos(LAT0 * Math.PI / 180);
 const P = (lon, lat) => [(lon - 30) * CS * 100, -(lat - LAT0) * 100];
-const NEHIR = {
+let NEHIR = {
   'Fırat': [[41.27, 39.93], [40.5, 39.72], [39.5, 39.72], [39.03, 39.55], [38.88, 39.15], [38.78, 38.86], [38.95, 38.6], [39.13, 38.23], [38.8, 37.85], [38.32, 37.48], [37.98, 37.03], [38.01, 36.82], [38.57, 35.87], [39.01, 35.95], [40.14, 35.34], [40.92, 34.45], [42.37, 34.14], [43.3, 33.42], [43.78, 33.35], [44.42, 32.48], [45.28, 31.31], [46.26, 31.05], [47.43, 31.0], [47.81, 30.51], [48.47, 29.97]],
   'Murat': [[43.6, 39.55], [42.6, 39.1], [41.5, 38.75], [40.6, 38.75], [39.95, 38.69], [39.3, 38.75], [38.88, 38.82]],
   'Karasu': [[41.27, 39.93], [40.5, 39.72], [39.5, 39.72], [39.03, 39.55], [38.88, 39.15], [38.8, 38.86]],
   'Dicle': [[39.4, 38.49], [39.85, 38.2], [40.24, 37.91], [40.66, 37.85], [41.41, 37.71], [41.85, 37.53], [42.19, 37.33], [42.38, 37.07], [43.13, 36.34], [43.68, 34.6], [43.87, 34.2], [44.37, 33.31], [45.83, 32.5], [47.15, 31.84], [47.43, 31.0]]
 };
-const SEHIR = { 'Erzurum': [41.27, 39.9], 'Elazığ': [39.22, 38.67], 'Malatya': [38.31, 38.35], 'Adıyaman': [38.28, 37.76], 'Şanlıurfa': [38.79, 37.16],
+let SEHIR = { 'Erzurum': [41.27, 39.9], 'Elazığ': [39.22, 38.67], 'Malatya': [38.31, 38.35], 'Adıyaman': [38.28, 37.76], 'Şanlıurfa': [38.79, 37.16],
   'Diyarbakır': [40.23, 37.91], 'Mardin': [40.74, 37.31], 'Şırnak': [42.46, 37.52], 'Muş': [41.5, 38.75], 'Bağdat': [44.37, 33.31], 'Basra': [47.81, 30.51], 'Erzincan': [39.5, 39.75] };
-const ULKE = { 'TÜRKİYE': [34.5, 39.3], 'SURİYE': [38.3, 35.1], 'IRAK': [43.3, 33.0], 'İRAN': [47.6, 35.5] };
+let ULKE = { 'TÜRKİYE': [34.5, 39.3], 'SURİYE': [38.3, 35.1], 'IRAK': [43.3, 33.0], 'İRAN': [47.6, 35.5] };
 
 let svg, gW, view, rivers = {}, labels = {}, pin, ova, ok, ovaT, ready = false;
 function el(t, a, p) { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; }
@@ -26,9 +26,13 @@ export async function kur(host) {
   const defs = el('defs', {});
   const f = el('filter', { id: 'glow', x: '-50%', y: '-50%', width: '200%', height: '200%' }, defs);
   el('feGaussianBlur', { stdDeviation: 4, result: 'b' }, f); const m = el('feMerge', {}, f); el('feMergeNode', { in: 'b' }, m); el('feMergeNode', { in: 'SourceGraphic' }, m);
-  const data = await (await fetch('harita.json')).json();
+  const H = (window.CFG && window.CFG.harita) || {};
+  if (H.lat0 !== undefined) { LAT0 = H.lat0; CS = Math.cos(LAT0 * Math.PI / 180); }
+  if (H.nehir) NEHIR = H.nehir; if (H.sehir) SEHIR = H.sehir; if (H.ulke) ULKE = H.ulke;
+  const VURGU = H.vurgu || ['Turkey'];
+  const data = await (await fetch(H.vurgu ? 'harita_dunya.json' : 'harita.json')).json();
   gW = el('g', {});
-  for (const c of data) el('path', { d: pathOf(c.g), fill: c.n === 'Turkey' ? '#d9c79f' : '#8f887b', stroke: '#ffffff', 'stroke-opacity': .55, 'stroke-width': 1.2, 'vector-effect': 'non-scaling-stroke' }, gW);
+  for (const c of data) el('path', { d: pathOf(c.g), fill: VURGU.includes(c.n) ? '#d9c79f' : '#8f887b', stroke: '#ffffff', 'stroke-opacity': .55, 'stroke-width': 1.2, 'vector-effect': 'non-scaling-stroke' }, gW);
   ova = el('ellipse', { cx: P(39.03, 36.87)[0], cy: P(39.03, 36.87)[1], rx: 30, ry: 22, fill: '#e07a2e', 'fill-opacity': 0, stroke: '#ffb070', 'stroke-dasharray': '6 5', 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke' });
   for (const [n, pts] of Object.entries(NEHIR)) {
     const d = 'M' + pts.map(c => P(c[0], c[1]).map(v => v.toFixed(1)).join(',')).join('L');

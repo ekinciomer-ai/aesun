@@ -23,7 +23,7 @@ RUN mkdir -p /app/canli_lib && cd /tmp && \
     for n in 0 2; do curl -sfL -o /app/canli_lib/lite$n.tflite $M/efficientdet_lite$n/float16/1/efficientdet_lite$n.tflite \
       || curl -sfL -o /app/canli_lib/lite$n.tflite $M/efficientdet_lite$n/int8/1/efficientdet_lite$n.tflite; done && \
     ls -la /app/canli_lib && test $(stat -c %s /app/canli_lib/lite0.tflite) -gt 1000000 && test $(stat -c %s /app/canli_lib/lite2.tflite) -gt 1000000
-ENV HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 GOZ_MODEL=/modeller GOZ_VERI=/veri
+ENV HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 GOZ_MODEL=/modeller GOZ_VERI=/veri MPLCONFIGDIR=/tmp/mpl
 RUN useradd -u 1600 -m goz && mkdir -p /veri && chown goz /veri
 WORKDIR /app
 COPY sozluk.py motor.py app.py arayuz.html canli.html deneme.py /app/

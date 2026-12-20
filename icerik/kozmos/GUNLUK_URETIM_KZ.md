@@ -71,6 +71,8 @@ Her çalışmada:
 - Yapılan: düdüklü tencere, yoğuşmalı kombi, termosifon (EN'leri henüz yok), 19.12 termos (metin + ses işi).
 - Termos devam (19.12): `python3 termos/termos_ses.py tr|en` (iki okumadan iyisini seçer → /tmp/kz/termos/<dil>/ses.wav, altyazi.ass, plan.json), kareler bitince `python3 termos/termos_montaj.py tr KZ_NASIL_04_TERMOS` ve `en KZEN_NASIL_04_TERMOS`. Kareler: `KZ_KURGU=kurgu_r.json python3 cek.py $PWD/blender_shim.sh 32` (yarım kalanlar /mnt/project-files/so-thats-how/kodla_3d/termos_kareler yedeğinden kareler/ altına kopyalanır). Sıradaki: `hat/nasil/icerik_fikirleri.md` (4: doğalgaz kokusu …).
 
+- Eski bölümlerin EN'i (20.12): ses işleri `kozmos_duduklu_en`, `kozmos_kombi_en`, `kozmos_termosifon_en` push edildi. Eski Blender kareleri yok, TR videolarda altyazı gömülü → kareler yeniden render edilir (~31 sn/kare, ornek 32). Termosifon başladı: `cd hat/nasil/termosifon && python3 cek.py $PWD/blender_shim.sh 32`; önce `/mnt/project-files/so-thats-how/kodla_3d/termosifon_kareler/` yedeğini `kareler/` altına kopyala (biten kareler atlanır). Kareler bitince montaj asansor/termos kalıbıyla (EN ses → ASR → sahne süreleri → `-framerate n/(D+0.6)` + EN ASS). Sonra düdüklü (`duduklu_sahne.py` + `kurgu_render.json`), kombi (`kombi/`).
+
 ## Yayın
 1. Video ≥ 95 MB ise `split -b 95M` → `<KOD>.mp4.parcaNN` + `sha256.txt`, `tam/` klasöründe ayrı bir dala (ör. `kozmos-gunluk-YYYYMMDD`) push.
 2. `gh api -X POST .../actions/workflows/orman_video.yml/dispatches -f ref=main -f 'inputs[adim]=sunucuya' -f 'inputs[planlar]=<dal>:<KOD> <dal>:<KOD2>'` → sunucuda `/opt/aesun/video_bekleyen/<KOD>.mp4`.

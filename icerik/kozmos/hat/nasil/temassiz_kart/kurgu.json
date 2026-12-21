@@ -1,0 +1,80 @@
+{
+ "not": "Temassız kart (22.12.2026). 6 fps render (adim 4) + ara kare; render_sure = sure*1.3, TR+EN aynı kareler.",
+ "sahneler": [
+  {
+   "kod": "k1_turnike",
+   "kare": "turnike",
+   "sure": 8,
+   "kam_bas": "1.9,-4.3,4.1",
+   "hedef_bas": "0.05,0,2.15",
+   "kam_son": "1.2,-3.1,3.5",
+   "hedef": "0.05,0,2.25",
+   "adim": "4",
+   "olcek": "0.75",
+   "render_sure": 10.4
+  },
+  {
+   "kod": "k2_ic",
+   "kare": "ic",
+   "sure": 10,
+   "kam_bas": "0.5,-1.9,1.95",
+   "hedef_bas": "0,0.05,0.5",
+   "kam_son": "0.25,-1.6,1.75",
+   "hedef": "0,0.05,0.5",
+   "adim": "4",
+   "olcek": "0.75",
+   "render_sure": 13.0
+  },
+  {
+   "kod": "k3_okuyucu",
+   "kare": "okuyucu",
+   "sure": 10,
+   "kam_bas": "1.3,-3.0,1.7",
+   "hedef_bas": "0,0,0.5",
+   "kam_son": "0.2,-3.1,2.2",
+   "hedef": "0,0,0.5",
+   "adim": "4",
+   "olcek": "0.75",
+   "render_sure": 13.0
+  },
+  {
+   "kod": "k4_uyanis",
+   "kare": "uyanis",
+   "sure": 11,
+   "kam_bas": "0.8,-2.6,2.3",
+   "hedef_bas": "0,0,0.55",
+   "kam_son": "0.1,-2.0,2.1",
+   "hedef": "0,0,0.52",
+   "adim": "4",
+   "olcek": "0.75",
+   "render_sure": 14.3
+  },
+  {
+   "kod": "k5_titreme",
+   "kare": "titreme",
+   "sure": 11,
+   "kam_bas": "1.0,-4.0,1.8",
+   "hedef_bas": "0,0,0.95",
+   "kam_son": "0.0,-3.6,2.2",
+   "hedef": "0,0,0.98",
+   "adim": "4",
+   "olcek": "0.75",
+   "render_sure": 14.3
+  },
+  {
+   "kod": "k6_iki",
+   "kare": "iki",
+   "sure": 13.5,
+   "kam_bas": "0.5,-2.3,2.1",
+   "hedef_bas": "0.05,0,0.3",
+   "kam_son": "0.6,-3.0,2.6",
+   "hedef": "0.45,0,0.3",
+   "adim": "4",
+   "olcek": "0.75",
+   "render_sure": 17.6,
+   "env": {
+    "KZ_AYIR": "8.0"
+   }
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Kozmos Lab · Çizim Seti · Gübre</title>
+<link rel="stylesheet" href="lib/pafta.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head><body>
+<script type="module">
+import {pafta} from './lib/pafta.js';
+const P = pafta({ad:'Gübre Fabrikası', no:'KZ-GBR-001', kart:'AZOT · HAVADAN TARLAYA', golge:46, zemin:-1,
+  fazlar:[['HAVA','--in'],['HİDROJEN','--co'],['SENTEZ','--pw'],['GÜBRE','--blue']], ticks:['hava','doğalgaz','450 °C','amonyak','granül']}, {
+  kapak:{on:[0,1,2,3], ortho:61, cam:[56,40,44], look:[0,2.5,0], sheet:'1 / 3', scale:'1:600',
+    h1:'Gübre <em>havadan</em> yapılır.',
+    lede:'Havadaki azot, doğalgazdan alınan hidrojenle birleşip amonyak olur. Dünya nüfusunun yaklaşık yarısı bu yolla üretilen gübreyle doyuyor.',
+    figtag:'FIG. 01', figtxt:'Amonyak ve gübre hattı · genel görünüş', figshow:'AKIŞ · HAT', pn:'01–08', pt:'Tüm tesis', pq:'"havayı al, bağı kır, bağla"'},
+  reaktor:{on:[2], cam:[13,9,15], look:[0,5.0,0], fov:47, sheet:'2 / 3', scale:'1:50',
+    h1:'Azotun bağı <em>demirin üstünde</em> kopar.',
+    lede:'Hidrojen ve azot, kalın çelik bir gövdede demir katalizör yataklarından geçer. Yaklaşık 450 °C ve 200 atmosferde bile gazın yalnız yüzde 15\'i amonyak olur.',
+    figtag:'FIG. 02', figtxt:'Amonyak reaktörü · yarım kesit', figshow:'KESİT · AKIŞ', pn:'01–06', pt:'Sentez', pq:'"ısıt, sıkıştır, bağla"'},
+  ayirici:{on:[2,3], dark:true, cam:[12,8,14], look:[.2,2.6,0], fov:48, sheet:'3 / 3', scale:'1:40',
+    h1:'Amonyak <em>soğuyunca</em> ayrılır.',
+    lede:'Karışım soğutulunca amonyak sıvılaşıp dibe iner. Birleşmeyen azot ve hidrojen kompresörle yeniden reaktöre gönderilir.',
+    figtag:'FIG. 03', figtxt:'Soğutma ve ayırma · gece paftası', figshow:'KESİT · AKIŞ', pn:'01–06', pt:'Ayırma', pq:'"soğut, ayır, geri gönder"'},
+});
+const {THREE, KARE, M, box, cyl, rod, pipe, ghost, arrow, heat, mat, add} = P;
+let LBL=[], NOTES=[]; let _r=11; const rnd=()=>((_r=(_r*16807)%2147483647)/2147483647);
+const sari=mat(0xeab308,{metalness:.2}), mavi=mat(0x38bdf8,{metalness:.2}), beyaz=mat(0xf8fafc,{roughness:.8});
+const yari=(r,h,m,pos,o={})=>add(new THREE.CylinderGeometry(r,r,h,64,1,true,Math.PI*.727,Math.PI), m, pos, {edge:.5,...o});
+
+if (KARE==='kapak'){
+  box(66,.4,28,M.slab,[1,-.2,0],{edge:.3});
+  // hava alma + kompresör
+  cyl(1.2,1.2,3,M.body,[-28,2.4,-3],{edge:.6}); cyl(1.9,1.2,1.1,M.steel,[-28,4.4,-3],{edge:.6});
+  pipe([[-28,1,-3],[-26,1,-1],[-23,1.6,0]],.4,mavi,24);
+  box(5,1,3,M.concrete,[-21,.5,0],{edge:.5}); cyl(1.3,1.3,3.4,M.paint,[-21.4,2.2,0],{rot:[0,0,Math.PI/2],edge:.6}); box(1.6,1.8,1.8,M.motor,[-18.6,1.9,0],{edge:.5});
+  // doğalgaz boru + reformer fırını
+  pipe([[-24,.8,9],[-16,.8,9],[-13,1.4,5],[-11,2,2]],.45,sari,40); cyl(.8,.8,.5,M.accent,[-19,1.6,9]); rod([-19,.8,9],[-19,1.6,9],.15,M.steel);
+  box(7,7,6,M.body,[-9,3.5,-1],{edge:.7}); for (let i=0;i<5;i++) box(.5,4.6,.1,heat(0xe2482d),[-11.4+i*1.2,3.2,2.06],{edge:.3});
+  cyl(.7,.9,6,M.concrete,[-10.5,10,-2.5],{edge:.6}); cyl(.7,.7,6.6,M.steel,[-3.4,3.3,-3],{edge:.6}); cyl(.7,.7,5.6,M.steel,[-1.6,2.8,-3],{edge:.6});
+  pipe([[-18,2.4,-1],[-16,4.6,-2],[-12.6,5,-2]],.32,mavi,24);
+  // reaktör kulesi
+  cyl(1.6,1.6,10,M.steel,[4,6,-2],{edge:.7}); add(new THREE.SphereGeometry(1.6,32,16,0,Math.PI*2,0,Math.PI/2),M.steel,[4,11,-2],{edge:0}); cyl(1.9,2.1,1,M.concrete,[4,.5,-2]);
+  for (const y of [3.4,6,8.6]) cyl(1.64,1.64,.5,heat(0xf08a1c),[4,y,-2],{edge:.4});
+  pipe([[-1.6,5.8,-3],[-.4,7.4,-3],[2,8,-2.6],[2.6,8,-2]],.32,M.accent,24);
+  // soğutma kulesi
+  add(new THREE.LatheGeometry([[2.6,0],[2.1,2],[1.8,4],[2.1,6]].map(p=>new THREE.Vector2(...p)),48), new THREE.MeshStandardMaterial({color:0xe6ebf2,side:THREE.DoubleSide,roughness:.7}), [10.5,0,-6], {edge:.5});
+  // amonyak küresel tankı
+  add(new THREE.SphereGeometry(3,40,24),M.body,[13,4.2,1],{edge:0}); for (let i=0;i<6;i++){const a=i/6*Math.PI*2; rod([13+Math.cos(a)*2.6,0,1+Math.sin(a)*2.6],[13+Math.cos(a)*2.7,3.6,1+Math.sin(a)*2.7],.16,M.frame);} 
+  add(new THREE.TorusGeometry(3.02,.06,10,64),M.paint,[13,4.2,1],{rot:[Math.PI/2,0,0],edge:0});
+  pipe([[5.6,3,-2],[8,2.4,-1],[10.2,3.4,.6]],.32,M.copper,24);
+  // granül kulesi + yığın + çuvallar
+  box(4,10,4,M.concrete,[22,5,-4],{edge:.7}); box(4.4,.8,4.4,M.frame,[22,10.4,-4],{edge:.5});
+  pipe([[16,4.2,1],[18.4,6,-1],[19.9,8,-3]],.28,M.copper,24);
+  rod([23,2,-2],[27.4,1.6,3],.3,M.dark); add(new THREE.ConeGeometry(2.8,2.6,40),beyaz,[28,1.3,5],{edge:.4});
+  for (let i=0;i<3;i++) for(let j=0;j<2;j++) box(1.6,.7,1.1,mat(0x60a5fa),[20+i*1.8,.36+j*.72,5.4],{edge:.5});
+  arrow([-24.6,3.1,-1.4],[1,-.2,.3],'in',.8); arrow([-14,3.2,4.4],[.6,.4,-1],'co',.8); arrow([1.2,9.6,-2.4],[1,0,0],'pw',.8); arrow([17.6,7.4,-.6],[1,.8,-.8],'bl',.7);
+  LBL=[
+    {n:1,t:'Hava girişi',a:[-28,4.6,-2]},{n:2,t:'Hava kompresörü',a:[-21.4,3.3,.6]},
+    {n:3,t:'Doğalgaz girişi',a:[-19,1.4,9.4]},{n:4,t:'Buharlı fırın',a:[-9,5.4,2]},
+    {n:5,t:'Amonyak reaktörü',a:[4,8.6,-.4]},{n:6,t:'Amonyak tankı',a:[13,5.4,3.6]},
+    {n:7,t:'Granül kulesi',a:[22,9,-2]},{n:8,t:'Gübre yığını',a:[28,2.2,5.6]}];
+}
+if (KARE==='reaktor'){
+  const kalin=new THREE.MeshStandardMaterial({color:0x94a3b8,metalness:.75,roughness:.3,side:THREE.DoubleSide});
+  const ic=new THREE.MeshStandardMaterial({color:0xcbd5e1,metalness:.5,roughness:.4,side:THREE.DoubleSide});
+  yari(2.7,9,kalin,[0,5,0]); yari(2.35,9,ic,[0,5,0]);
+  // kesit yüzü (kalın et)
+  { const a0=Math.PI*.727; for (const a of [a0,a0+Math.PI]) box(.36,9,.06,mat(0x475569,{metalness:.6}),[Math.sin(a)*2.52,5,Math.cos(a)*2.52],{rot:[0,a-Math.PI/2,0],edge:.6}); }
+  add(new THREE.SphereGeometry(2.7,48,20,0,Math.PI*2,0,Math.PI/2),M.ghost,[0,9.5,0],{edge:0,shadow:false}); ghost(new THREE.CylinderGeometry(2.7,2.7,9,32),[0,5,0]);
+  cyl(3.1,3.3,.6,M.concrete,[0,.2,0],{edge:.6}); cyl(2.9,2.9,.4,M.frame,[0,9.7,0],{edge:.6}); cyl(.5,.5,1.4,M.steel,[0,10.5,0]);
+  // katalizör yatakları
+  const dem=mat(0x3f3f46,{metalness:.5,roughness:.6});
+  for (const [y,c] of [[7.6,0xf59e0b],[5.2,0xf08a1c],[2.8,0xe2482d]]){
+    cyl(2.2,2.2,.1,M.steel,[0,y-.72,0],{edge:.6});
+    for (let i=0;i<230;i++){ const a=rnd()*Math.PI*2, r=Math.sqrt(rnd())*2.05; add(new THREE.IcosahedronGeometry(.15+rnd()*.08,0), rnd()<.3?heat(c):dem, [Math.cos(a)*r,y-.55+rnd()*1.05,Math.sin(a)*r],{edge:0,shadow:false}); }
+  }
+  // ısı değiştirici (altta) + borular
+  for (let i=0;i<9;i++) rod([-1.6+i*.4,.7,.3],[-1.6+i*.4,1.7,.3],.09,M.copper,{edge:.3});
+  pipe([[-6,10.4,0],[-2.4,11.4,0],[0,11.4,0],[0,10.6,0]],.34,mavi,30); pipe([[1.6,1.1,1.2],[3.4,1.1,2],[4.8,1.1,2.4]],.34,heat(0xe2482d),24);
+  // moleküller: N2 (mavi çift) + H2 (beyaz çift) üstte, NH3 altta
+  const N=mat(0x2563eb), Hm=mat(0xf8fafc);
+  for (let i=0;i<7;i++){ const x=-1.7+rnd()*3.2,y=8.7+rnd()*.6,z=.3+rnd()*1.2; const m=i%3?Hm:N, r=i%3?.11:.17; add(new THREE.SphereGeometry(r,14,10),m,[x,y,z],{edge:0}); add(new THREE.SphereGeometry(r,14,10),m,[x+r*1.5,y,z],{edge:0}); }
+  arrow([-4.4,11.1,0],[1,.4,0],'in',.5); arrow([5.2,1.1,2.5],[1,0,.2],'pw',.5); arrow([0,6.4,2.2],[0,-1,0],'co',.4); arrow([0,4,2.2],[0,-1,0],'co',.4);
+  NOTES=[{a:[.6,6.35,2.3],t:'≈ 450 °C · 200 atm',c:'--pw',dy:8}];
+  LBL=[{n:1,t:'Demir katalizör',a:[-1.2,7.7,1.7]},{n:2,t:'Azot + hidrojen girişi',a:[-3.6,11.1,0]},{n:3,t:'Amonyaklı gaz çıkışı',a:[3.8,1.3,2.2]},
+    {n:4,t:'Isı değiştirici',a:[-1.2,1.3,.4]},{n:5,t:'Kalın çelik gövde',a:[2.5,7.2,-1.2]},{n:6,t:'İkinci yatak',a:[1.4,5.3,1.6]}];
+}
+if (KARE==='ayirici'){
+  const cam=new THREE.MeshStandardMaterial({color:0x64748b,metalness:.7,roughness:.3,side:THREE.DoubleSide});
+  // ayırıcı tank yarım
+  yari(2,5,cam,[1.2,3.4,0]); ghost(new THREE.CylinderGeometry(2,2,5,32),[1.2,3.4,0]); cyl(2.2,2.2,.3,M.frame,[1.2,.8,0],{edge:.6}); cyl(2.1,2.1,.25,M.frame,[1.2,6,0],{edge:.6});
+  for (let i=0;i<4;i++){const a=i/4*Math.PI*2+.4; rod([1.2+Math.cos(a)*1.8,-1,Math.sin(a)*1.8],[1.2+Math.cos(a)*1.8,.7,Math.sin(a)*1.8],.14,M.steel);} 
+  cyl(1.9,1.9,1.5,new THREE.MeshStandardMaterial({color:0x38bdf8,emissive:0x0ea5e9,emissiveIntensity:.35,transparent:true,opacity:.8}),[1.2,1.75,0],{edge:.4,shadow:false});
+  for (let i=0;i<46;i++){ const a=rnd()*6.28,r=Math.sqrt(rnd())*1.7; add(new THREE.SphereGeometry(.06+rnd()*.05,10,8),mat(0x7dd3fc,{emissive:0x38bdf8,emissiveIntensity:.6}),[1.2+Math.cos(a)*r,2.7+rnd()*2.4,Math.sin(a)*r],{edge:0,shadow:false}); }
+  // soğutucu serpantin (solda)
+  ghost(new THREE.BoxGeometry(3,3.4,2.6),[-4,3.6,0]); box(3.2,.3,2.8,M.frame,[-4,1.7,0],{edge:.5}); rod([-5.2,-1,0],[-5.2,1.6,0],.14,M.steel); rod([-2.8,-1,0],[-2.8,1.6,0],.14,M.steel);
+  { const p=[]; for (let i=0;i<=90;i++){const a=i/90*Math.PI*2*5; p.push([-4+Math.cos(a)*1.05,2.2+i/90*2.8,Math.sin(a)*1.05]);} pipe(p,.17,mat(0x7dd3fc,{metalness:.5,emissive:0x0ea5e9,emissiveIntensity:.3}),260); }
+  pipe([[-7.6,5.6,0],[-6,5.6,0],[-4,5.4,1],[-3,5,.2]],.24,heat(0xe2482d),30); pipe([[-3,2.2,0],[-1.8,2.4,.4],[-1.4,4.2,.4],[-.7,4.4,.2]],.24,mavi,30);
+  // kalan gaz: üstten kompresöre
+  pipe([[1.2,6,0],[1.2,7.6,0],[3.6,7.6,0],[5,6.4,0],[5,4.4,0]],.26,mat(0xfbbf24,{emissive:0xf59e0b,emissiveIntensity:.35}),50);
+  box(3,.6,2.4,M.concrete,[5.4,1.7,0],{edge:.5}); rod([4.4,-1,0],[4.4,1.4,0],.16,M.steel); rod([6.4,-1,0],[6.4,1.4,0],.16,M.steel);
+  cyl(1.15,1.15,1.5,M.paint,[5,3.2,0],{rot:[Math.PI/2,0,0],edge:.7}); for (let i=0;i<8;i++) box(.12,1.6,.1,M.steel,[5,3.2,.82],{rot:[0,0,i/8*Math.PI],edge:.2}); cyl(.6,.6,1.4,M.motor,[6.8,3,0],{rot:[0,0,Math.PI/2],edge:.5});
+  pipe([[5,2.2,0],[5,.4,1.6],[2,-.2,3.2],[-5,-.2,3.2]],.22,mat(0xfbbf24,{emissive:0xf59e0b,emissiveIntensity:.35}),50); arrow([-5.6,-.2,3.2],[-1,0,0],0xfbbf24,.5);
+  pipe([[1.2,.8,0],[1.2,-.4,0],[1.2,-.6,2]],.2,mavi,20); arrow([-6.6,5.6,0],[1,0,0],'pw',.4); arrow([1.2,7.3,0],[0,1,0],0xfbbf24,.4);
+  NOTES=[{a:[-3.6,-.2,3.2],t:'reaktöre geri',c:'--co',dy:40}];
+  LBL=[{n:1,t:'Soğutma borusu',a:[-4,3.4,1.1]},{n:2,t:'Sıvı amonyak',a:[.6,1.9,1.8]},{n:3,t:'Kalan gaz',a:[2.8,7.6,0]},{n:4,t:'Çevrim kompresörü',a:[5,3.4,.9]},
+    {n:5,t:'Sıcak karışım',a:[-6.4,5.6,0]},{n:6,t:'Ayırıcı tank',a:[2.6,5.4,-.8]}];
+}
+P.bitir(LBL, NOTES);
+</script>
+</body></html>

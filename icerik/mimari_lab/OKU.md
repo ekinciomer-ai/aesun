@@ -1,0 +1,10 @@
+# Mimari Lab — üretim (format 16, ücretsiz, tamamen kod)
+Kural (Ömer, 22 Ara 2026): ÜCRETLİ ARAÇ YOK. Görsel üretimi yalnız kodla.
+1. Yeni klasör: `motor/*` + bölümün `sehir.js`, `bolum.py`, `sehir.html` dosyaları. `npm i three esbuild`.
+2. Ses: `sunucu/tts_kuyruk/<KOD>.json` (Charon) → `ses/s01.wav ...`. Müzik: `muzik.mp3` (Müzik Üret).
+3. `bash on.sh 0.5 13 40` seçili kareleri çizer. Bitince: `python3 bolum.py && python3 ses.py && python3 film.py film g.mp4 2`, sonra `g.mp4` + `ses.wav` birleştirilir.
+4. Süre: 65 sn'lik film iki çekirdekte, ekran kartı olmadan yaklaşık 14 dk.
+- `motor.js`: tek malzeme, kodla doku (tuğla, çim, asfalt, taş, parke, cam, panel, su, cephe), gölge, kontur, gece ışığı. `Parca` ile kutu, silindir, halka, şekil eklenir.
+- `sehir.js`: yer altı boruları, yol katmanları, dönel kavşak, katları açılan apartman, okul, market, park, araç, yaya, bisiklet. Yeni bölümler bu parçaları kullanır.
+- Zamanlama kelimeden gelir: `bolum.py` içinde `w(sahne,'kelime')`.
+- `b00_safranbolu`: ücretli çizimle başlanıp durdurulan deneme; çizimler hazır, yeni kredi gerekmez.

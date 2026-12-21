@@ -1,0 +1,56 @@
+name: Tarım Teknik · klip hazırlığı
+# YAYINLAMAZ. adim=aday_al: sunucudaki Pixabay aday panolarını (islem_tt01_aday.sh) çıktı dalına koyar.
+# adim=klip: sunucu/tarim_teknik/secim_<bolum>.json içindeki seçilen klipleri Pixabay CDN'den indirir,
+# 1920x1080 30 fps sessiz parçalara çevirip çıktı dalına koyar (kurgu sohbet tarafında yapılır).
+on:
+  workflow_dispatch:
+    inputs:
+      adim: {description: "aday_al | klip", required: true}
+      bolum: {description: "bölüm kodu, ör. tt01", required: false, default: "tt01"}
+permissions: {contents: write}
+concurrency: {group: "tarim-teknik-${{ inputs.bolum }}", cancel-in-progress: false}
+jobs:
+  calis:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Aday panolarını sunucudan al
+        if: inputs.adim == 'aday_al'
+        env: {ANAHTAR: "${{ secrets.SUNUCU_SSH }}", ADRES: "${{ secrets.SUNUCU_ADRES }}"}
+        run: |
+          mkdir -p ~/.ssh /tmp/cikti
+          printf '%s' "$ANAHTAR" | python3 -c "import sys,re; t=sys.stdin.read().replace(chr(13),''); m=re.search(r'-----BEGIN ([A-Z ]+)-----(.*?)-----END \\1-----', t, re.S); g=re.sub(r'\\s+','',m.group(2)); print('-----BEGIN '+m.group(1)+'-----'); [print(g[i:i+70]) for i in range(0,len(g),70)]; print('-----END '+m.group(1)+'-----')" > ~/.ssh/k
+          chmod 600 ~/.ssh/k
+          ssh -i ~/.ssh/k -o StrictHostKeyChecking=accept-new -o BatchMode=yes -o ConnectTimeout=20 root@${ADRES} "tar czf - -C /opt/tampon/${{ inputs.bolum }}/aday pano" | tar xzf - -C /tmp/cikti
+          rm -f ~/.ssh/k; ls /tmp/cikti/pano
+      - name: Seçilen klipleri indir ve hazırla
+        if: inputs.adim == 'klip'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          mkdir -p /tmp/cikti/klip
+          python3 - <<'PY'
+          import json, subprocess, urllib.request
+          b = "${{ inputs.bolum }}"
+          sec = json.load(open(f"sunucu/tarim_teknik/secim_{b}.json", encoding="utf-8"))
+          kay = []
+          for k in sec["klipler"]:
+              src = f"/tmp/{k['ad']}_src.mp4"
+              urllib.request.urlretrieve(k["url"], src)
+              bas = float(k.get("bas", 0)); sure = float(k.get("sure", 8))
+              vf = "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30,format=yuv420p"
+              subprocess.check_call(["ffmpeg", "-v", "error", "-y", "-ss", str(bas), "-i", src, "-t", str(sure), "-an",
+                                     "-vf", vf, "-c:v", "libx264", "-preset", "medium", "-crf", "22", f"/tmp/cikti/klip/{k['ad']}.mp4"])
+              kay.append({"ad": k["ad"], "id": k["id"], "yazar": k.get("yazar"), "sayfa": k.get("sayfa")})
+              print("hazır", k["ad"])
+          json.dump(kay, open("/tmp/cikti/klip/kaynaklar.json", "w"), ensure_ascii=False, indent=1)
+          PY
+          du -sh /tmp/cikti/klip
+      - name: Çıktı dalına koy
+        run: |
+          D="${{ inputs.bolum }}-calisma"
+          cd /tmp/cikti && git init -q && git checkout -q -b "$D"
+          git config user.name "aesun-yayin"; git config user.email "yayin@aksarayenerji.net"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git fetch -q --depth=1 origin "$D" 2>/dev/null && git reset -q --soft FETCH_HEAD || true
+          git add -A && git commit -qm "Tarım Teknik ${{ inputs.bolum }}: ${{ inputs.adim }}" && git push -q origin "HEAD:$D"

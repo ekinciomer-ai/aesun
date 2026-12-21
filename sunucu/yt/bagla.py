@@ -23,6 +23,54 @@ def oku(yol):
     return json.load(open(yol, encoding="utf-8")) if os.path.exists(yol) else {}
 
 
+def paket_ac(metin):
+    """Paket: JSON listesi ([{"kod":[..]}] ya da ["kod",..]) veya boşlukla ayrılmış kodlar. Döner: iş listesi (her iş = aday kodlar)."""
+    metin = metin.strip()
+    if metin[:1] in "[{":
+        v = json.loads(metin)
+        if isinstance(v, dict): v = [{"kod": x} for x in v.values()] if "kod" not in v else [v]
+        cik = []
+        for x in v:
+            k = (x.get("kod") or x.get("code") or x.get("kodlar")) if isinstance(x, dict) else x
+            if isinstance(k, dict): k = k.get("kod") or k.get("code")
+            cik.append([k] if isinstance(k, str) else list(k or []))
+        return cik
+    return [[k] for k in metin.split()]
+
+
+def depo_paketi():
+    """Depoya gelen şifreli izin paketini GitHub iş sırasını beklemeden alır (dakikalık zamanlayıcı)."""
+    U = "https://github.com/ekinciomer-ai/aesun"
+    sha = subprocess.run(["git", "ls-remote", U + ".git", "refs/heads/main"], capture_output=True, text=True, timeout=30).stdout.split()
+    if not sha: return 0
+    son = D + "/izin_son.json"; g = oku(son)
+    if g.get("commit") == sha[0]: return 0
+    try:
+        ham = urllib.request.urlopen(f"https://raw.githubusercontent.com/ekinciomer-ai/aesun/{sha[0]}/sunucu/yt/kod.sifreli", timeout=30).read()
+    except urllib.error.HTTPError as e:
+        if e.code == 404: yaz(son, {**g, "commit": sha[0]})
+        return 0
+    ozet = hashlib.sha256(ham).hexdigest()
+    yaz(son, {"commit": sha[0], "paket": ozet})
+    if g.get("paket") == ozet: return 0
+    import base64, tempfile
+    d = json.loads(ham)
+    with tempfile.TemporaryDirectory() as t:
+        open(t + "/ak", "wb").write(base64.b64decode(d["ak"])); open(t + "/ct", "wb").write(base64.b64decode(d["ct"]))
+        subprocess.run(["openssl", "pkeyutl", "-decrypt", "-inkey", "/opt/aesun/sir/ozel.pem", "-pkeyopt", "rsa_padding_mode:oaep", "-pkeyopt", "rsa_oaep_md:sha256", "-in", t + "/ak", "-out", t + "/k"], check=True, capture_output=True)
+        m = subprocess.run(["openssl", "enc", "-d", "-aes-256-cbc", "-K", open(t + "/k", "rb").read().hex(), "-iv", d["iv"], "-in", t + "/ct"], check=True, capture_output=True).stdout.decode()
+    return coklu(m)
+
+
+def coklu(metin):
+    sonuc = []
+    for n, k in enumerate(paket_ac(metin), 1):
+        try: ok, m = bagla([urllib.parse.unquote(x) for x in k])
+        except Exception as e: ok, m = False, type(e).__name__
+        sonuc.append(ok); print(f"NOT: izin {n}:", "bağlandı ·" if ok else "HATA", m)
+    durum_yaz(f"{sum(sonuc)}/{len(sonuc)} izin bağlandı"); return 0 if any(sonuc) else 1
+
+
 def bagla(kodlar):
     c = json.load(open(D + "/istemci.json")); r = None; neden = "kod bulunamadı"
     for kod in kodlar:
@@ -67,8 +115,8 @@ def durum_yaz(son=""):
 
 def main():
     if sys.argv[1:] == ["--durum"]: durum_yaz(); return 0
-    if sys.argv[1:] != ["--kasa"]:
-        ok, m = bagla(open(sys.argv[1]).read().split()); print("NOT:", "bağlandı ·" if ok else "HATA", m); durum_yaz(); return 0 if ok else 1
+    if sys.argv[1:] == ["--depo"]: return depo_paketi()
+    if sys.argv[1:] != ["--kasa"]: return coklu(open(sys.argv[1], encoding="utf-8").read())
     f = KASA + "/youtube_izin.sifreli"
     try:
         d = subprocess.run(["/opt/aesun/kasa_coz.sh", "youtube_izin"], capture_output=True, text=True, timeout=30, check=True).stdout.strip()

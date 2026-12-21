@@ -35,15 +35,30 @@ PathExists=/var/lib/docker/volumes/aesun_aesun_veri/_data/kasa/youtube_izin.sifr
 [Install]
 WantedBy=multi-user.target
 EOF
+# Depo yolu: şifreli izin paketi gelince GitHub iş sırası beklenmeden (dakikada bir bakılır) alınır; kodlar 10 dk'da ölür.
+cat > /etc/systemd/system/aesun-yt-paket.service <<'EOF'
+[Unit]
+Description=Depodaki sifreli YouTube izin paketini alir
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/aesun/youtube/bagla.py --depo
+EOF
+cat > /etc/systemd/system/aesun-yt-paket.timer <<'EOF'
+[Unit]
+Description=Sifreli YouTube izin paketi (dakikalik)
+[Timer]
+OnCalendar=minutely
+AccuracySec=5s
+[Install]
+WantedBy=timers.target
+EOF
+systemctl daemon-reload; systemctl enable --now aesun-yt-paket.timer >/dev/null 2>&1 || true
+echo "NOT: paket izleyici $(systemctl is-active aesun-yt-paket.timer)"
 systemctl daemon-reload; systemctl enable --now aesun-yt-izin.path >/dev/null 2>&1 || true
 python3 $D/bagla.py --durum; echo "NOT: kasa izleyici $(systemctl is-active aesun-yt-izin.path)"
 # Yükleme Yöneticisi yeni kanalları sunucudaki eşlemeden okusun
 [ -d /opt/aesun/havuz ] && { cp -a /opt/aesun/havuz/yonetici.py /opt/aesun/havuz/yonetici.py.onceki; install -m 755 sunucu/havuz/yonetici.py /opt/aesun/havuz/yonetici.py; python3 /opt/aesun/havuz/yonetici.py durum >/dev/null && echo "NOT: yönetici güncellendi" || { mv /opt/aesun/havuz/yonetici.py.onceki /opt/aesun/havuz/yonetici.py; echo "NOT: HATA yönetici geri alındı"; }; }
-if [ -f sunucu/yt/kod.sifreli ]; then
-  coz sunucu/yt/kod.sifreli $D/kod.txt
-  python3 $D/bagla.py $D/kod.txt || true
-  rm -f $D/kod.txt
-fi
+python3 $D/bagla.py --depo || true
 if ls $D/kanallar/*.json >/dev/null 2>&1; then
   python3 - $D <<'PY'
 import json, os, sys, urllib.request, urllib.parse, glob

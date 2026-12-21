@@ -366,7 +366,7 @@ function setText(st, t) {
   $('cap').firstChild.innerHTML = chunk.map((w, j) => (lo + j === Math.min(k, n - 1)) ? `<b>${w}</b>` : w).join(' ');
   $('title').innerHTML = i === 0 ? (CFG.ad || 'ATATÜRK BARAJI') + (CFG.yer ? `<div style="font-size:38px;font-weight:800;margin-top:8px">📍 ${CFG.yer}</div>` : '') : (oi === 1 && CFG.yer ? `<div style="font-size:38px;font-weight:800">📍 ${CFG.yer}</div>` : '');
   $('title').style.opacity = i === 0 ? 1 : (oi === 1 ? sm(SEG[i][0], SEG[i][0] + .4, t) : 0);
-  const showYear = oi >= 1 && oi <= 8;
+  const showYear = oi >= 1 && oi <= 8 && !(CFG.yil && CFG.yil.length > i && CFG.yil[i] === null && oi >= 2);
   if (CFG.yil && CFG.yil[i]) { const y = CFG.yil[i]; st.year = Math.round(lerp(y[0], y[1], st.u)); }
   $('year').textContent = showYear ? st.year : '';
   $('bar').style.opacity = showYear && oi >= 3 ? 1 : 0;

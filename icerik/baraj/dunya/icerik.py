@@ -148,7 +148,13 @@ def kuyruk():
         j = dict(kod=f"NY_DUNYA_{KOD[k]}", ref="icerik/dugum/ses_ref/puck_ref.wav", max_deneme=6, telaffuz=b['telaffuz'], parcalar=par)
         json.dump(j, open(os.path.join(KOK, '..', '..', 'dugum', 'ses_kuyruk', f"NY_DUNYA_{KOD[k]}.json"), 'w'), ensure_ascii=False, indent=1)
 
+YIL_DUZELT = {  # türbin/göl yılları gövde yıllarıyla iç içe: yıl geri gitmesin diye bu bölümlerde yıl gizlenir (None)
+ 'ucbogaz': {'B05': [2003, 2006], 'B06': [2006, 2012], 'B07': None, 'B08': None},
+ 'itaipu': {'B06': None}, 'hoover': {'B06': None}, 'jinping': {'B06': None}, 'nurek': {'B06': None}}
 def veri():
+    for k, d in YIL_DUZELT.items():
+        for ad, v in d.items():
+            i = AD.index(ad); t = list(B[k]['sat'][i]); t[3] = v; B[k]['sat'][i] = tuple(t)
     ne = json.load(open(os.path.join(KOK, 'nehirler.json'))); ne['itaipu|Paraná'] = json.load(open(os.path.join(KOK, 'parana.json')))
     for k, b in B.items():
         for n in b['harita']['nehir']:

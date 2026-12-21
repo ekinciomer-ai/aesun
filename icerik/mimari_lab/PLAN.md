@@ -1,37 +1,45 @@
 # Mimari Lab — içerik planı
 
 **Kural:** Ücretli araç yok. Her şey kodla (şehir motoru), ses Charon (ücretsiz), müzik kendi Müzik Üret aracımız.
-**Stil:** Konturlu 3D çizim, kuş bakışı, renkli etiketler, çatısı kalkan binalar, parça parça kurulum, gece finali.
-**Esin:** @heyfercho11, @ingenieria360pro. Kalıp alınır; sahne, model ve metin bizimdir.
+**Stil:** Konturlu 3D çizim, kuş bakışı, renkli etiketler, parça parça kurulum, gece finali.
+**Akış:** Önizleme → Ömer'in onayı → tam kalite → Yükleme Yöneticisi. Onaysız yayın yok.
 
-## Neden bu konular
-- @heyfercho11'de son paylaşımların en çok izlenenleri arsa yerleşimi: 8×30 arsa 852 bin, köşe arsa 732 bin.
-- @ingenieria360pro'da cadde üstü 10×30 arsa 363 bin, 10×20'ye 12 daire 350 bin.
-- Salt teknik anlatım belirgin biçimde az izleniyor. Bu yüzden her bölüm "senin arsan, senin mahallen" sorusuyla açılır.
+## Proje 1 — Küçük Şehir: "Bir şehir nasıl olmalı?"
+Tek model; uzun video ve bütün Shorts buradan çıkar. Şehirde olanlar:
+- **Merkez:** belediye, meydan, kütüphane, çarşı ve pazar, cami, ofisler, apartmanlar
+- **Eğitim ve kültür:** ilkokul, ortaokul, kültür merkezi, açık tiyatro, spor sahaları, stadyum
+- **Sağlık ve güvenlik:** helikopter pistli hastane, itfaiye, polis
+- **Ulaşım:** ana cadde, ara sokaklar, dönel kavşak, araç köprüsü, yaya köprüsü, tren köprüsü, istasyon
+- **Doğa:** nehir, taşkın parkı, koru
+- **Üretim:** hayvan çiftliği, teraslı bağ, meyve bahçesi, tarlalar, seralar, fabrikalar
+- **Altyapı:** güneş tarlası, rüzgâr türbinleri, atık su arıtma
 
-## Seri A — Şehir Kuruyoruz
-1. Önce bina mı, yol mu? (hazırlandı)
-2. Dönel kavşak mı, ışık mı?
-3. Yolun altında ne var? (kat kat söküm)
-4. Metro istasyonu nasıl kurulur?
-5. Köprü ayakları suya nasıl iner?
-6. Sel basmayan sokak nasıl yapılır?
+### Uzun video (16:9, yaklaşık 2 dk 45 sn)
+13 sahne: yer seçimi, yollar, köprüler, evler, okul, hastane, meydan, yeşil alan, çiftlik, bağ-bahçe, sanayi-enerji-arıtma, gece.
 
-## Seri B — Senin Arsan
-7. Köşe arsan varsa evi ortaya koyma
-8. 10×20 arsaya kaç daire sığar?
-9. Yola cepheli dar arsa: önde dükkân, arkada ev
-10. Eğimli arsa kötü arsa mı?
-11. 500 m² köy arsası: ev, bahçe, güneş paneli
+### Shorts
+1. Önce bina mı, yol mu? (önizleme hazır)
+2. Evi nehrin dibine yapma (önizleme hazır)
+3. Hastane neden ortada olmamalı? (önizleme hazır)
+4. Süt ve üzüm nereden geliyor? (önizleme hazır)
+5. Gece turu: araba içinden, oyun ekranı gibi 8 duraklı sürüş (önizleme hazır)
+6. Tek köprülü şehir neden risklidir?
+7. Okul evine kaç metre olmalı?
+8. Çöpün gece nereye gidiyor?
+9. İtfaiye nereye kurulur?
+10. Pazar yeri neden önemli?
+11. Fabrika rüzgârın hangi tarafına?
+12. Kirli su nehre nasıl döner?
+13. İyi toprağa neden ev yapılmaz?
 
-## Seri C — Binayı Açıyoruz (söküm)
-12. Gökdelen neden devrilmez?
-13. Deprem izolatörü nasıl çalışır?
-14. Asansörün halatı koparsa ne olur?
-15. Apartmanın çatısındaki güneş paneli kaç daireye yeter?
+## Proje 2 — Şehirler Nasıl Büyüdü? (zaman akışı serisi)
+1. **Atça, Aydın — Türkiye'nin yıldız kasabası.** Gerçek sokak haritası; eski doku, yangın, 1926 planı, 8 cadde, bugüne kadar büyüme.
+2. Sonraki adaylar: Ankara'nın ilk planlı yılları, Karabük (fabrika şehri), Safranbolu (12 çizim hazır), Eskişehir ve Porsuk, Aksaray
 
-## Yayın ritmi
-Haftada 3–4 Shorts, 60–70 sn. İlk 6 bölümden sonra tutan seri çoğaltılır.
-
-## Kontrol
-İmar, deprem ve maliyet bilgileri her bölümde kaynakla doğrulanır; yerel imar kuralı değişebileceği için kesin hüküm verilmez.
+## Kaynaklar
+- İlkokul 500 m, ortaokul 1000 m: Mekânsal Planlar Yapım Yönetmeliği m. 12 (dergipark 465677)
+- Yeşil alan 300 m içinde en az 0,5 hektar: Dünya Sağlık Örgütü önerisi (isglobalranking.org)
+- Çarpışma noktası 32 → 8: ABD Ulaştırma Bakanlığı, FHWA
+- Atça: 1926'ya kadar organik doku (dergipark 4662974); plan 3 Ağustos 1926, 8 cadde, 45 derece (ekonomim.com, dergipark 514755); nüfus 7.563, 2022 (Wikipedia)
+- Atça sokakları: © OpenStreetMap katkıcıları. Video açıklamasına bu satır eklenir.
+- Atça'nın 1926 öncesi sokakları elde olmadığı için o sahne temsilîdir ve videoda öyle yazar. Ev konumları da sokak boyunca üretilmiştir.

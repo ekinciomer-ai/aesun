@@ -12,6 +12,16 @@ def oku(p):
 def kirp(x):
     e = np.convolve(np.abs(x), np.ones(480)/480, 'same'); k = np.where(e > .012)[0]; return x[max(0, k[0]-960):k[-1]+2400] if len(k) else x
 SESL = [kirp(oku(f'{SES}/S{i+1:02d}.mp3')) for i in range(10)] if SES != 'yok' else [np.zeros(int((d-.35)*SR)) for d in D]
+# ses bölümden uzunsa hafif hızlandır; başlangıç, önceki cümle bitmeden gelmesin
+def hizla(x, k):
+    x.astype(np.float32).tofile('/tmp/h.f32'); q = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '/tmp/h.f32', '-af', f'atempo={k:.4f}', '-f', 'f32le', '-'], capture_output=True).stdout; return np.frombuffer(q, np.float32).copy()
+topk = sum(len(x) for x in SESL)/SR/(TOT-1.6) if SES != 'yok' else 1; print('ses/süre', round(topk, 3))
+BAS = []; son_ = 0
+for i in range(10):
+    k = max(topk if topk > 1 else 1, len(SESL[i])/SR/(D[i]+.35)); 
+    if SES != 'yok' and k > 1.01: SESL[i] = hizla(SESL[i], min(k, 1.18)); print('bölüm', i+1, 'hız', round(k, 3))
+    b = max(T0[i]+ON, son_+.10); BAS.append(b); son_ = b+len(SESL[i])/SR
+print('kayma', [round(b-T0[i], 2) for i, b in enumerate(BAS)], 'son', round(son_, 2), '/', round(TOT, 2))
 # ---- kelime zamanları: cümle sınırları sessizlikten, içi harf sayısından
 def zaman(metin, x):
     c = re.findall(r'[^,.!?…]+[,.!?…]*', metin); c = [q.strip() for q in c if q.strip()]; n = np.array([len(q)+2 for q in c], float); L = len(x)/SR
@@ -38,8 +48,8 @@ for i, m in enumerate(IS):
     w = zaman(m, SESL[i]); g = []
     for z in w:
         g.append(z); L = sum(len(q[0])+1 for q in g)
-        if z[3] or L > 15 or len(g) >= 3: CAP.append((T0[i]+ON, g)); g = []
-    if g: CAP.append((T0[i]+ON, g))
+        if z[3] or L > 15 or len(g) >= 3: CAP.append((BAS[i], g)); g = []
+    if g: CAP.append((BAS[i], g))
 flat = [(t0+g[0][1], g, t0) for t0, g in CAP]
 # ---- yazı
 FT = cairo.ToyFontFace('Montserrat', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); FP = cairo.ToyFontFace('Poppins ExtraBold', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
@@ -112,7 +122,7 @@ if TEST:
     sys.exit()
 # ---- ses karışımı
 rng = np.random.default_rng(3); N = int((TOT)*SR); v = np.zeros(N); fx = np.zeros(N)
-for i, x in enumerate(SESL): a = int((T0[i]+ON)*SR); x = x[:N-a]; v[a:a+len(x)] += x
+for i, x in enumerate(SESL): a = int(BAS[i]*SR); x = x[:N-a]; v[a:a+len(x)] += x
 v *= .125/np.sqrt(np.mean(v[np.abs(v) > .01]**2)); v = np.tanh(v*1.15)/1.05
 def bp(x, lo, hi): return sosfilt(butter(2, [lo, hi], 'band', fs=SR, output='sos'), x)
 def ek(t, x, g=1.): a = int(t*SR); x = x[:max(0, N-a)]; fx[a:a+len(x)] += x*g

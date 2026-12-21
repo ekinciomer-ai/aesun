@@ -61,7 +61,7 @@ for k in(.3,.52,.74):koy(B[8]+P[8]*k,vur(),.6);koy(B[8]+P[8]*k,cizir(.6,190),.34
 koy(B[9]+P[9]*.35,whoosh(.9),.2);koy(SURE-1.5,isil(1.3),.14);koy(SURE-1.55,vur(),.4)
 mz=np.resize(oku('fon.mp3'),N);rms=np.sqrt(np.mean(mz**2));mz*=.085/rms
 g=np.sqrt(np.convolve(ses**2,np.ones(9600)/9600,'same'));duck=1-.62*np.clip(g/.06,0,1);k=9600;duck=np.convolve(duck,np.ones(k)/k,'same')
-fd=np.ones(N);fd[-int(.7*SR):]=np.linspace(1,0,int(.7*SR));mix=ses+fx*.8+mz*duck*fd
+fd=np.ones(N);fd[-int(.7*SR):]=np.linspace(1,0,int(.7*SR));fd2=np.convolve(1-.8*np.clip(g/.06,0,1),np.ones(4800)/4800,'same');mix=ses+fx*.75*fd2+mz*.85*duck*fd
 mix=np.tanh(mix*1.05)
 with wave.open('ham.wav','wb') as w:
     w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.clip(mix,-1,1)*32000).astype(np.int16).tobytes())

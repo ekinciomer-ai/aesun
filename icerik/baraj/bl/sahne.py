@@ -286,7 +286,7 @@ def strip(name, z0, z1, y=.15, w=VW + 2):
     v[0::2] = np.stack([xx - w, -zz, np.full_like(zz, y)], 1); v[1::2] = np.stack([xx + w, -zz, np.full_like(zz, y)], 1)
     f = np.array([[2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2] for i in range(n)])
     ob = mesh_from(name, v, f); ob.data.materials.append(WM); return ob
-def grid_mesh(name, vmask, hgt, fsel, mat_, anyc=False):
+def grid_mesh(name, vmask, hgt, fsel, mat_, anyc=False, zmax=None):
     """Arazi ızgarasında maskedeki yüzlerden ağ (anyc: köşelerden biri yeterli)."""
     ok = vmask.reshape(NZ + 1, NX + 1)
     fm = (ok[:-1, :-1] | ok[:-1, 1:] | ok[1:, 1:] | ok[1:, :-1]) if anyc else (ok[:-1, :-1] & ok[:-1, 1:] & ok[1:, 1:] & ok[1:, :-1])
@@ -295,6 +295,7 @@ def grid_mesh(name, vmask, hgt, fsel, mat_, anyc=False):
     if len(fi) == 0: fi = np.array([0])
     faces = q[fi]; used = np.unique(faces); remap = np.full(len(verts), -1, np.int64); remap[used] = np.arange(len(used))
     v = verts[used].copy(); v[:, 2] = hgt.ravel()[used]
+    if zmax is not None: v[:, 1] = np.maximum(v[:, 1], -zmax.ravel()[used])   # Blender Y = -z: suyu baraj yüzünde kes
     ob = mesh_from(name, v.astype(np.float32), remap[faces]); ob.data.materials.append(mat_); return ob
 if not DEMK:
     rUp = strip('NehirUst', -830, -48); rMid = strip('NehirOrta', -48, 48); rDn = strip('NehirAlt', 48, 320)
@@ -312,12 +313,18 @@ else:
     rDn = grid_mesh('NehirAlt', wv.ravel(), wl, fz > 48, WM, True)
     from scipy import ndimage as _ndi
     footv = DEMO.mask(DEMO.foot, XX.ravel(), ZZ.ravel()).reshape(YY.shape)
-    lm = (YY < LTOP - .03) & ~footv
+    # göl baraj yüzüne kadar gelsin: yalnız gövdenin memba yüzünden mansaba kalan kısmı engel
+    # (eski hâli tüm taban izini dışlıyordu → su setten ~650 m geride kalıyordu)
+    _SAG = LEN * .11 if TIP == 'kemer' else 0.
+    _xr = np.clip(XX / (LEN / 2 + 3), -1, 1)
+    zface = -_SAG * (1 - _xr ** 2)
+    engel = footv & (ZZ > zface - .4)
+    lm = (YY < LTOP - .03) & ~engel
     lab, _n = _ndi.label(lm)
     si = np.argmin(np.hypot(XX, ZZ + 160)); sid = lab.ravel()[si]
     lmask = (lab == sid) if sid > 0 else lm
-    lmask = _ndi.binary_dilation(lmask, iterations=2) & ~footv
-    lake = grid_mesh('Gol', lmask.ravel(), np.zeros_like(YY), np.ones((NZ, NX), bool), WL)
+    lmask = _ndi.binary_dilation(lmask, iterations=2) & ~engel
+    lake = grid_mesh('Gol', lmask.ravel(), np.zeros_like(YY), np.ones((NZ, NX), bool), WL, anyc=True, zmax=zface - .15)
 
 # ---- malzemeler: kaya dolgu, kil, beton, asfalt, çelik ----
 def rock_mat(name, c0, c1, scale=1.4, bstr=.8):

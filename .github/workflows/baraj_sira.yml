@@ -26,7 +26,7 @@ jobs:
           pip install -q numpy scipy pillow cairocffi
       - name: Uçuşlar
         run: |
-          cd icerik/baraj/sira && K=$(python3 -c "import metin;print(' '.join(e['k'] for e in metin.SERI['${{ inputs.seri }}']['liste']))")
+          cd icerik/baraj/sira && K=$(python3 -c "import metin;S=metin.SERI['${{ inputs.seri }}'];print(' '.join(e['k'] for e in S['liste']+([S['refe']] if S.get('refe') else [])))")
           mkdir -p /tmp/uc && for k in $K; do git clone -q --depth 1 -b ucus-$k "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" /tmp/uc/ucus-$k || echo "NOT: uçuş yok $k"; done; ls /tmp/uc/*
       - name: Anlatım
         run: |

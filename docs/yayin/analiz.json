@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-21T10:54+03:00",
+ "olusturma": "2026-12-21T11:04+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -956,7 +956,7 @@
    "izlenme_yuzde": 46,
    "en_iyi": {
     "baslik": "Bir cam şişe kum, soda ve kireçtir #shorts",
-    "i48": 421
+    "i48": 456
    },
    "kaydirmadan_izleme_yuzde": 20
   },
@@ -1029,9 +1029,9 @@
    "seri": "Bilgi Şıklı Soru",
    "karar": "ARTIR",
    "neden": "videoların %100'i tuttu (eşik 261 izlenme / 48 sa)",
-   "olculen": 15,
-   "erken": 3,
-   "medyan_48sa": 1008,
+   "olculen": 16,
+   "erken": 2,
+   "medyan_48sa": 1006,
    "tutma_orani": 100,
    "izlenme_yuzde": 47,
    "en_iyi": {
@@ -1052,7 +1052,7 @@
    "izlenme_yuzde": 47,
    "en_iyi": {
     "baslik": "Kazık Bağı Nasıl Atılır? 🪢 Saniyede Atılır, Kolay Çözülür #shorts",
-    "i48": 1110
+    "i48": 1112
    },
    "kaydirmadan_izleme_yuzde": 35
   },
@@ -1092,13 +1092,16 @@
    "kanal": "Nasıl Yapıldı",
    "seri": "Kodla ASCII",
    "karar": "DENE",
-   "neden": "0 ölçülmüş video var, karar için en az 3 gerekli",
-   "olculen": 0,
-   "erken": 1,
-   "medyan_48sa": null,
-   "tutma_orani": null,
+   "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
+   "olculen": 1,
+   "erken": 0,
+   "medyan_48sa": 263,
+   "tutma_orani": 100,
    "izlenme_yuzde": null,
-   "en_iyi": null
+   "en_iyi": {
+    "baslik": "Gerçek Tren Videosu Sadece Harf ve Sembollerle Nasıl Yeniden Çizilir? 🚂💻 #shorts",
+    "i48": 263
+   }
   },
   {
    "kanal": "Nasıl Yapıldı",
@@ -1438,7 +1441,7 @@
    "karar": "ARTIR",
    "neden": "videoların %67'i tuttu (eşik 285 izlenme / 48 sa)",
    "olculen": 21,
-   "erken": 4,
+   "erken": 6,
    "medyan_48sa": 827,
    "tutma_orani": 67,
    "izlenme_yuzde": 53,
@@ -1452,11 +1455,11 @@
    "kanal": "Ömür Dediğin",
    "seri": "Toprak Uğruna",
    "karar": "ARTIR",
-   "neden": "videoların %67'i tuttu (eşik 285 izlenme / 48 sa)",
-   "olculen": 6,
-   "erken": 1,
-   "medyan_48sa": 490,
-   "tutma_orani": 67,
+   "neden": "videoların %57'i tuttu (eşik 285 izlenme / 48 sa)",
+   "olculen": 7,
+   "erken": 0,
+   "medyan_48sa": 406,
+   "tutma_orani": 57,
    "izlenme_yuzde": 48,
    "en_iyi": {
     "baslik": "Gece tarla sınır taşını oynatan komşuya dedenin verdiği o ibretlik ders! 🌾⚖️",
@@ -1467,16 +1470,16 @@
  ],
  "esikler": {
   "Ömür Dediğin": 285,
-  "Kozmos Lab": 103,
-  "Kozmos Lab TR": 258,
-  "Estudio Antiguo": 232,
-  "Yolu Seç !": 75573,
   "LVL MAX": 3315,
+  "Yolu Seç !": 75573,
   "Ancient Studio": 219,
-  "Nasıl Yapıldı": 261,
-  "Wild Path": 50,
+  "Camino Salvaje": 50,
+  "Kozmos Lab TR": 258,
+  "Kozmos Lab": 103,
   "Antik Stüdyo": 637,
-  "Camino Salvaje": 50
+  "Nasıl Yapıldı": 261,
+  "Estudio Antiguo": 233,
+  "Wild Path": 50
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1687,8 +1690,8 @@
     "medyan": 966
    },
    "19:00": {
-    "n": 12,
-    "medyan": 510
+    "n": 13,
+    "medyan": 406
    },
    "22:00": {
     "n": 1,
@@ -1755,8 +1758,8 @@
     "medyan": 1032
    },
    "19:00": {
-    "n": 12,
-    "medyan": 1010
+    "n": 14,
+    "medyan": 1009
    }
   },
   "LVL MAX": {
@@ -2414,13 +2417,13 @@
   "Dün (2026-12-20) 505047 izlenme geldi; bir önceki gün 406702.",
   "Ancient Studio: son 6 Short'tan 2 tanesi tuttu (eşik 219 izlenme / 48 sa).",
   "Antik Stüdyo: son 6 Short'tan 3 tanesi tuttu (eşik 637 izlenme / 48 sa).",
-  "Estudio Antiguo: son 6 Short'tan 2 tanesi tuttu (eşik 232 izlenme / 48 sa).",
+  "Estudio Antiguo: son 6 Short'tan 2 tanesi tuttu (eşik 233 izlenme / 48 sa).",
   "Kozmos Lab: son 6 Short'tan 1 tanesi tuttu (eşik 103 izlenme / 48 sa).",
   "Kozmos Lab TR: son 6 Short'tan 3 tanesi tuttu (eşik 258 izlenme / 48 sa).",
   "LVL MAX: son 6 Short'tan 0 tanesi tuttu (eşik 3315 izlenme / 48 sa).",
   "Nasıl Yapıldı: son 6 Short'tan 6 tanesi tuttu (eşik 261 izlenme / 48 sa).",
   "Yolu Seç !: son 6 Short'tan 0 tanesi tuttu (eşik 75573 izlenme / 48 sa).",
-  "Ömür Dediğin: son 6 Short'tan 4 tanesi tuttu (eşik 285 izlenme / 48 sa).",
+  "Ömür Dediğin: son 6 Short'tan 3 tanesi tuttu (eşik 285 izlenme / 48 sa).",
   "Ancient Studio · Gündem + Tarih: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
   "Ancient Studio · Tarihi Magazin: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Ancient Studio · Tarihin Patileri: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
@@ -2459,7 +2462,7 @@
   "Yolu Seç ! · Yolu Seç · Hayatta Kalma İkilemi: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Yolu Seç ! · Yolu Seç · Isınma Turu: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Ömür Dediğin · Eskiden Nasıl Yapılırdı?: ARTIR — videoların %67'i tuttu (eşik 285 izlenme / 48 sa).",
-  "Ömür Dediğin · Toprak Uğruna: ARTIR — videoların %67'i tuttu (eşik 285 izlenme / 48 sa).",
+  "Ömür Dediğin · Toprak Uğruna: ARTIR — videoların %57'i tuttu (eşik 285 izlenme / 48 sa).",
   "Antik Stüdyo: en iyi yayın saati şimdilik 02:00 (medyan 1060 izlenme, 3 video).",
   "Ancient Studio: en iyi yayın saati şimdilik 23:00 (medyan 213 izlenme, 2 video).",
   "Estudio Antiguo: en iyi yayın saati şimdilik 18:00 (medyan 180 izlenme, 9 video).",

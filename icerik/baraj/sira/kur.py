@@ -23,6 +23,12 @@ for e in L:
     try: mj = json.load(open(os.path.join(KOK, e['k'], 'meta.json'))); e['lat'], e['lon'] = mj['lat'], mj['lon']
     except Exception: e['lat'], e['lon'] = 30., 100.
 REFLL = (37.4817, 38.3175)
+ON = S.get('ondalik', 0)
+def fmt(v, son=False):
+    """Türkçe sayı: binlik nokta, ondalık virgül"""
+    x = f'{v:,.{ON}f}' if (son or ON == 0) else f'{v:,.{ON}f}'
+    return x.replace(',', '§').replace('.', ',').replace('§', '.')
+GIR = S.get('giris', ('DÜNYANIN', 'EN YÜKSEK', '5 BARAJI')); KIY = S.get('kiyas', 'YÜKSEKLİK KIYASI')
 
 def sure(f): return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]))
 ADLAR = ['G'] + [f'S{5 - i}' for i in range(len(L))] + ['K']
@@ -104,13 +110,13 @@ def cubuklar(cr, t, aktif, acilan, a=1.):
     satir = [(REF[0], REF[1], GRI, False)] + [(L[i]['ad'].replace(' Barajı', ''), L[i]['d'], ACC if i == aktif else (.95, .95, .95), i == aktif) for i in acilan]
     n = len(satir); x0, y0, w = 60, 1170, 960; rh = 46; h = 64 + n * rh
     kutu(cr, x0 - 20, y0 - 50, w + 40, h, 22, KOY, .62 * a)
-    yazi(cr, f'YÜKSEKLİK KIYASI', x0, y0 - 10, 26, GRI, a, golge=False)
+    yazi(cr, KIY, x0, y0 - 10, 26, GRI, a, golge=False)
     for r, (ad, d, col, akt) in enumerate(satir):
         y = y0 + 22 + r * rh; g = seg(t, .25 + r * .06, 1.1 + r * .06) if akt else 1.
         bw = (w - 300) * d / (MAXD * 1.02) * g
         yazi(cr, ad, x0, y + 24, 27, col, a, w=B if akt else NW, golge=False)
         kutu(cr, x0 + 250, y + 2, max(6, bw), 28, 8, col, (.95 if akt else .55) * a)
-        yazi(cr, f'{int(round(d * g))} {OL}', x0 + 262 + bw, y + 26, 27, col, a, golge=False)
+        yazi(cr, f'{fmt(d * g)} {OL}', x0 + 262 + bw, y + 26, 27, col, a, golge=False)
 
 def konum(cr, e, a):
     x0, y0, w, h = 770, 470, 250, 170
@@ -128,14 +134,14 @@ def giris(cr, t, d):
     P = harita(cr, -40, y0, W + 80, hh, lo0, lo1, la0, la1)
     cr.rectangle(0, 0, W, y0); cr.set_source_rgb(*(.05, .09, .15)); cr.fill()
     cr.rectangle(0, y0 + hh, W, H); cr.set_source_rgb(*(.05, .09, .15)); cr.fill()
-    yazi(cr, 'DÜNYANIN', W / 2, 250, 64, GRI, seg(t, 0, .4), hiza=1)
-    yazi(cr, 'EN YÜKSEK', W / 2, 345, 96, BEY, seg(t, .15, .55), hiza=1)
-    yazi(cr, '5 BARAJI', W / 2, 455, 110, ACC, seg(t, .3, .7), hiza=1)
+    yazi(cr, GIR[0], W / 2, 250, 64, GRI, seg(t, 0, .4), hiza=1)
+    yazi(cr, GIR[1], W / 2, 345, 96 if len(GIR[1]) < 14 else 80, BEY, seg(t, .15, .55), hiza=1)
+    yazi(cr, GIR[2], W / 2, 455, 110 if len(GIR[2]) < 12 else 84, ACC, seg(t, .3, .7), hiza=1)
     rx, ry = P(REFLL[1], REFLL[0]); g = seg(t, 1.2, 1.8)
     if g > 0:
         cr.set_source_rgba(*MAV, g); cr.new_sub_path(); cr.arc(rx, ry, 9, 0, 7); cr.fill()
         cr.set_source_rgba(*MAV, g * (1 - (t * 1.2 % 1))); cr.set_line_width(3); cr.new_sub_path(); cr.arc(rx, ry, 10 + 30 * (t * 1.2 % 1), 0, 7); cr.stroke()
-        yazi(cr, 'Atatürk Barajı', rx + 18, ry - 14, 32, BEY, g); yazi(cr, f'{REF[1]} {OL}', rx + 18, ry + 26, 32, MAV, g)
+        yazi(cr, 'Atatürk Barajı', rx + 18, ry - 14, 32, BEY, g); yazi(cr, f'{fmt(REF[1])} {OL}', rx + 18, ry + 26, 32, MAV, g)
     for i, e in enumerate(L):
         g = seg(t, d * .55 + i * .22, d * .55 + i * .22 + .3)
         if g <= 0: continue
@@ -155,8 +161,9 @@ def sira_kat(cr, t, d, i):
     yazi(cr, e['ad'], 345, 300, 58 if len(e['ad']) < 18 else 50, BEY, seg(t, .2, .5))
     yazi(cr, e['yer'], 345, 356, 32, GRI, seg(t, .3, .6), NW)
     v = e['d'] * seg(t, .5, 1.8)
-    yazi(cr, f'{int(round(v))}', 60, 590, 150, BEY, seg(t, .4, .6))
-    cr.select_font_face(F, cairo.FONT_SLANT_NORMAL, B); cr.set_font_size(150); vw = cr.text_extents(str(int(round(e['d']))))[4]
+    BS = 150 if len(fmt(e['d'])) <= 4 else 126
+    yazi(cr, fmt(v), 60, 590, BS, BEY, seg(t, .4, .6))
+    cr.select_font_face(F, cairo.FONT_SLANT_NORMAL, B); cr.set_font_size(BS); vw = cr.text_extents(fmt(e['d']))[4]
     yazi(cr, OL, 80 + vw, 590, 70, ACC, seg(t, .4, .6))
     ca = seg(t, 1.0, 1.4)
     if ca > 0:
@@ -191,7 +198,7 @@ def kapanis(cr, t, d):
         g = seg(t, .3 + k * .15, 1.1 + k * .15); hh = dd * olc * g; x = x0 + k * bw + 12; ww = bw - 24
         cr.move_to(x, zemin); cr.line_to(x + ww * .18, zemin - hh); cr.line_to(x + ww * .82, zemin - hh); cr.line_to(x + ww, zemin); cr.close_path()
         cr.set_source_rgba(*col, .9 * g); cr.fill()
-        yazi(cr, f'{int(round(dd * g))}', x + ww / 2, zemin - hh - 16, 34, col, g, hiza=1)
+        tx = fmt(dd * g); yazi(cr, tx, x + ww / 2, zemin - hh - 16, 34 if len(tx) <= 5 else 27, col, g, hiza=1)
         cr.save(); cr.translate(x + ww / 2 + 11, zemin - 24); cr.rotate(-math.pi / 2)
         cr.rectangle(0, -40, max(0, hh - 34), 60); cr.clip()
         yazi(cr, ad, 0, 0, 30, KOY, g, golge=False); cr.restore()

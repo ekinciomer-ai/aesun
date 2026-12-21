@@ -6,3 +6,5 @@
 5. Tek kural: dönem hatası kontrolü (Çatalhöyük'te yan kapı, pencere, tekerlek, metal yok). Mezar kapalı bohça olarak gösterilir.
 ## Sıradaki bölümler
 Hattuşa (Hitit) · Göbeklitepe çevresi · Efes yamaç evleri (Roma) · Roma apartmanı (insula) · Göktürk/Oğuz otağı · Sümer evi · Mısır işçi köyü Deir el-Medine · Kapadokya yeraltı şehri · Osmanlı hayatlı evi
+
+Ses notu: Charon sesi 1.1 kat hızlandırılır (atempo). Müzik Üret sırası uzunsa `video/arac/muzik_sentez.py cikti.wav 7 <süre>` (hicaz dizisi, telifsiz).

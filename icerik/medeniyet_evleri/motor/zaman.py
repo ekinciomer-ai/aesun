@@ -2,6 +2,8 @@
 import json,re,os,subprocess,sys
 D=os.path.dirname(os.path.abspath(__file__));B=json.load(open(f'{D}/bolum.json',encoding='utf-8'))
 AR=.22;t=.0;C=[];A=[];SES=[]
+OKU={'9':'dokuz',"450'den":'dört yüz elliden','20':'yirmi'}
+uz=lambda w:len(re.sub(r'\W','',OKU.get(w,w)))+1.6
 def sure(p):return float(subprocess.check_output(['ffprobe','-v','0','-show_entries','format=duration','-of','csv=p=0',p]))
 for s in B['sahne']:
     p=f"{D}/ses/{s['ad']}.wav";m=s['metin'];ws=m.split();var=os.path.exists(p)
@@ -18,7 +20,7 @@ for s in B['sahne']:
         seg[-1].append(w)
         if re.search(r'[.!?…,:]$',w):seg.append([])
     seg=[x for x in seg if x]
-    ag=lambda x:sum(len(re.sub(r'\W','',w))+1.6 for w in x)
+    ag=lambda x:sum(uz(w) for w in x)
     top=sum(map(ag,seg));kon=son-bas-sum(b-a for a,b in ic);kes=[];kk=0.;kul=set()
     for i in range(len(seg)-1):
         kk+=ag(seg[i])/top;h=bas+kk*kon   # sessizlik öncesi beklenen konuşma anı
@@ -37,7 +39,7 @@ for s in B['sahne']:
         son2=kes[j][0] if j<len(seg)-1 else son
         gr=[w for q in seg[i:j+1] for w in q];g=ag(gr);y=x
         for w in gr:
-            l=(len(re.sub(r'\W','',w))+1.6)/g*(son2-x);W.append([w,y,y+l]);y+=l
+            l=uz(w)/g*(son2-x);W.append([w,y,y+l]);y+=l
         x=kes[j][1] if j<len(seg)-1 else son;i=j+1
     ofs=t;SES.append({'ad':s['ad'],'b':t})
     gr=[]

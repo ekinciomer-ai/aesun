@@ -3,7 +3,8 @@
 # Kullanım: yedekle.sh [etiket]   etiket: gece (varsayılan) | on_degisiklik | elle
 set -uo pipefail
 ETIKET=${1:-gece}
-export RESTIC_REPOSITORY=/var/yedek/restic RESTIC_PASSWORD_FILE=/opt/aesun/sir/restic.pass
+# Depo Google Drive'da (21.12.2026, Ömer: "yedekleri Drive'a alalım"); sunucu diskinde yalnız restic önbelleği kalır.
+export RESTIC_REPOSITORY=rclone:gdrive:aesun-yedek/restic RESTIC_PASSWORD_FILE=/opt/aesun/sir/restic.pass RCLONE_CONFIG=/opt/aesun/drive/rclone.conf
 D=/var/yedek/dump; L=/var/log/aesun-yedek.log; DURUM=/opt/aesun/yedek/durum.json
 mkdir -p $D; chmod 700 /var/yedek $D
 bas=$(date +%s); hata=""
@@ -39,7 +40,7 @@ fi
 
 sure=$(( $(date +%s) - bas ))
 son=$(restic snapshots --latest 1 --json 2>/dev/null | python3 -c "import json,sys;d=json.load(sys.stdin);print(d[-1]['short_id'] if d else '')" 2>/dev/null)
-boyut=$(du -sh /var/yedek/restic 2>/dev/null | cut -f1)
+boyut=$(timeout 120 rclone size gdrive:aesun-yedek/restic --json 2>/dev/null | python3 -c "import json,sys;print(f\"{json.load(sys.stdin)['bytes']/2**30:.1f}G (Drive)\")" 2>/dev/null)
 mkdir -p "$(dirname $DURUM)"
 printf '{"zaman":"%s","etiket":"%s","basarili":%s,"hatalar":"%s","sure_sn":%s,"son_kopya":"%s","depo_boyut":"%s"}\n' \
   "$(date -Is)" "$ETIKET" "$([ -z "$hata" ] && echo true || echo false)" "${hata# }" "$sure" "$son" "$boyut" > $DURUM

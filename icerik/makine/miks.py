@@ -44,6 +44,16 @@ q = tt(D[11] * .13); ekle(bant(R.normal(0, 1, len(q)), 3000, 11000) * (q / q[-1]
 c = T[11] + D[11] * .245; ekle(vur(38, 2.), c, 1.); ekle(metal([210, 480, 910, 1630], 1.6, 3.2), c, .30)
 ekle(hus(.6), T[11] + D[11] * .5, .3); ekle(metal([330, 870, 1500, 2600], .9, 6), T[11] + D[11] * .68, .30, -.5); ekle(metal([350, 910, 1560, 2700], .9, 6), T[11] + D[11] * .70, .28, .5)
 ekle(hus(1.2, 200, 2500), T[12] + .05, .3); [ekle(metal([700 + 90 * j, 1900], .4, 12), T[12] + .5 + .22 * j, .08, (-1) ** j * .4) for j in range(6)]; ekle(vur(55, .8), T[12] + D[12] * .6, .3)
+# --- çizim stillerinin sesleri ---
+def cizik(d): q = tt(d); return bant(R.normal(0, 1, len(q)), 2200, 7000) * (np.sin(2 * np.pi * 7 * q) ** 2 * .8 + .2) * np.sin(np.pi * q / d)
+ekle(cizik(.6), T[3] + .95, .22, -.3); ekle(hus(.6, 200, 1600), T[4] + 1., .20); ekle(cizik(.5), T[8] + .35, .30, .3); ekle(cizik(.35), T[8] + 1., .18, -.3)
+q = tt(D[5] - 1.6); ekle((np.sign(np.sin(2 * np.pi * 100 * q)) * .4 + np.sin(2 * np.pi * 200 * q)) * np.minimum(1, q / .05) * np.minimum(1, (q[-1] - q) / .4) * np.where((q < .5) & (np.sin(2 * np.pi * 17 * q) < 0), .1, 1), T[5] + .95, .030)
+ascii_(T[6] + .1, .5, .07)
+for j, z in enumerate((0, .07, .14, .21, .28, .35)): ekle(np.sign(bip(523 * 2 ** ((0, 4, 7, 12, 16, 19)[j] / 12), .09)) * np.exp(-tt(.09) * 30), T[7] + .95 + z, .05)
+for z in np.arange(0, D[9] * .5, 1 / 12): ekle(tik(), T[9] + z, .035)
+ekle(hus(.6, 400, 3000), T[10] + D[10] * .3, .2)
+for j in range(12): ekle(tik(), T[12] + j * 4 / 24, .16, (-1) ** j * .5); ekle(bip(440 * 2 ** (j / 12), .08), T[12] + j * 4 / 24, .12)
+q = tt(1.9); ekle(np.sin(2 * np.pi * np.cumsum(330 + 330 * q / 1.9 + 25 * np.sin(2 * np.pi * 6 * q)) / SR) * np.sin(np.pi * q / 1.9) ** .5, T[12] + 1.55, .05); ekle(metal([1318, 1975, 2637], 1.2, 4), T[12] + 3.45, .12)
 ir = R.normal(0, 1, (int(.5 * SR), 2)) * np.exp(-np.arange(int(.5 * SR)) / SR * 11)[:, None]; ir /= np.sqrt((ir ** 2).sum(0)); fx = fx + .22 * np.stack([fftconvolve(fx[:, j], ir[:, j])[:N] for j in (0, 1)], 1)
 fx = np.tanh(fx * 1.1) * .8
 an = wavfile.read(sys.argv[2])[1].astype(float) / 32768; an = np.pad(an, (0, max(0, N - len(an))))[:N]; an *= 10 ** (-17 / 20) / np.sqrt(np.mean(an[np.abs(an) > .01] ** 2))

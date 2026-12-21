@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFont
 HAM, NK, ALT, SES, CIK = sys.argv[1:6]; SEC = [int(x) for x in sys.argv[6].split(',')] if len(sys.argv) > 6 else None
 J = json.load(open(NK)); K = J['K']; D = J['D']; FPS = J['fps']; ALTY = json.load(open(ALT)); W, H = 1080, 1920; T0 = np.concatenate([[0], np.cumsum(D)])
 KLS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kriko')
-import ctypes, ctypes.util
+import cizim as Z
 SARI = (1, .70, .10); BEY = (1, 1, 1); KIR = (1, .20, .10); YES = (.25, .88, .45); KOY = (.035, .05, .08)
 # cairo + PIL: yazı PIL ile (ttf dosyası), çizgi cairo ile
 _f = {}
@@ -75,15 +75,42 @@ def tara(im, q, t, ters=False):
             a, b = max(0, y - d), min(H, y + d)
             if b > a: o[a:b] = cv2.addWeighted(o[a:b], 1, np.full_like(o[a:b], (60, 190, 255)), g, 0)
     return o
-def asciiet(im, f, k):
-    i, s, t = k['i'], k['s'], f / FPS; h = .5 * D[2]
+_son = {}
+def stil(ad, im, f):
+    """çizim stilleri 12 kare/sn işler (elle çizilmiş hissi): tek karelerde önceki çizim tutulur"""
+    if ad in ('hologram', 'neon'): return Z.STIL[ad](im, f)
+    if f % 2 and _son.get('a') == (ad, f - 1): return _son['c']
+    c = Z.STIL[ad](im, f // 2); _son.update(a=(ad, f), c=c); return c
+def ara(im, ad, f, s, g0, g1, tur, c0=None, c1=None, tur2=None, mer=(540, 960)):
+    """g0-g1: stile giriş, c0-c1: 3B'ye dönüş"""
+    if s <= g0 or (c1 is not None and s >= c1): return im
+    B = stil(ad, im, f)
+    if s < g1: return Z.gecis(im, B, (s - g0) / (g1 - g0), tur, mer)
+    if c0 is not None and s > c0: return Z.gecis(B, im, (s - c0) / (c1 - c0), tur2 or tur, mer)
+    return B
+MONTAJ = ['riso', 'ukiyoe', 'vitray', 'neon', 'piksel', 'mavikopya', 'kagit', 'roman', 'tahta', 'suluboya', 'sessizfilm', 'hologram']; MS = 4 / 24
+def hibrit(im, f, k):
+    i, s, t, d, a = k['i'], k['s'], f / FPS, D[k['i']], k['a']; h = .5 * D[2]
     if i == 2:
         if h - .75 <= s < h: return tara(im, (s - h + .75) / .55, t)
         if h <= s < h + .8: return tara(im, (s - h - .2) / .6, t, True)
-    if i == 3 and s > D[3] - .32: return tara(im, (s - D[3] + .32) / .25, t)
-    if i == 4 and s < .42: return tara(im, (s - .05) / .37, t, True)
-    if i == 11 and .16 < s - D[11] * .245 < .34: return ascii_(im, t)
-    if i == 12 and s > D[12] - .55: return tara(im, (s - D[12] + .55) / .5, t)
+    elif i == 3:
+        im = ara(im, 'mavikopya', f, s, .95, 1.6, 'yan')
+        if s > d - .32: return tara(im, (s - d + .32) / .25, t)
+    elif i == 4:
+        if s < .42: return tara(im, (s - .05) / .37, t, True)
+        return ara(im, 'suluboya', f, s, 1.0, 1.7, 'capraz', d - .75, d - .15)
+    elif i == 5: return ara(im, 'neon', f, s, .9, 1.6, 'daire', d - .7, d - .1, 'daire', tuple(a['b1'] if s < 3 else a['b2']))
+    elif i == 6: return ara(im, 'hologram', f, s, .10, .65, 'dik', d * .50, d * .50 + .6, 'daire', tuple(a['yagram']))
+    elif i == 7: return ara(im, 'piksel', f, s, .95, 1.45, 'piksel', d - .55, d - .1)
+    elif i == 8: return ara(im, 'tahta', f, s, .30, .95, 'capraz')
+    elif i == 9: return ara(im, 'sessizfilm', f, s, -2, -1, 'yan', d * .50, d * .50 + .7, 'daire', (540, 700))
+    elif i == 10: return ara(im, 'kagit', f, s, d * .30, d * .30 + .65, 'yan')
+    elif i == 11: c = d * .245; return ara(im, 'roman', f, s, c + .06, c + .07, 'yan', c + .95, c + 1.25, 'capraz')
+    elif i == 12:
+        n = int(s / MS)
+        if n < len(MONTAJ): return stil(MONTAJ[n], im, f)
+        if s > d - .55: return tara(im, (s - d + .55) / .5, t)
     return im
 # ---- bölüm katmanları ----
 def tr(x, n=1): return f'{x:.{n}f}'.replace('.', ',')
@@ -93,10 +120,10 @@ def katman(L, f, k):
         q = eo(d * .5, d * .5 + .3, s) * cik
         L.ciz(lambda c: (panel(c, 60, 62, F(46).getlength('HİDROLİK KRİKO') + 48, 76, q, SARI), None)); L.yazi('HİDROLİK KRİKO', 84, 100, 46, SARI, q)
     elif i == 1:
-        t = N('tut'); t = (min(t[0], 1010), t[1]); etiket(L, t, 560, t[1] - 300, '14 kg', 'elinin uyguladığı kuvvet', bas(u, s, 1.5), b=70)
+        t = N('tut'); t = (min(t[0], 1010), t[1]); L.ciz(lambda c: Z.yumurta(c, t[0], t[1], 830 - .12 * max(0, 760 - t[1]) + (0 if t[1] > 760 else 14 * math.sin(s * 8)), min(1260, t[1] + 500), 470, s)); etiket(L, (t[0] - 4, t[1] - 18), 400, 90, '14 kg', 'elinin uyguladığı kuvvet', bas(u, s, 1.5), b=70)
         q = bas(u, s, 1.8)
         if q > 0:
-            y = t[1] - 60 + 16 * math.sin(s * 9)
+            y = t[1] - 74 + 16 * math.sin(s * 9)
             L.ciz(lambda c: (c.set_source_rgba(*SARI, q), c.move_to(t[0] - 40, y - 30), c.line_to(t[0], y + 22), c.line_to(t[0] + 40, y - 30), c.set_line_width(14), c.set_line_cap(1), c.set_line_join(1), c.stroke()))
         etiket(L, (max(26, a['ram'][0]), a['ram'][1]), 60, 90, '2.000 kg', 'yük', bas(u, s, .25), KIR, 56)
     elif i == 3:
@@ -137,10 +164,11 @@ def katman(L, f, k):
         L.yazi('ALAN', 560, 1246, 34, BEY, q, 700); L.yazi(f'×{max(1, int(n + .01))}', 560, 1310, 84, SARI, q)
         z2 = bas(u, s, d * .66); L.yazi('KUVVET', 790, 1246, 34, BEY, z2 * cik, 700); L.yazi('×9', 790, 1310, 84, KIR, z2 * cik); L.yazi('222 kg → 2.000 kg', 560, 1400, 42, BEY, z2 * cik)
     elif i == 8:
+        t = N('tut'); L.ciz(lambda c: Z.yumurta(c, t[0], t[1], t[0] - 150, min(1330, t[1] + 430), 400, s, s > .72))
         q = eo(0, .35, s) * cik; L.ciz(lambda c: panel(c, 90, 520, 900, 190, q, SARI)); y = 615
         for t_, x, c_, w_ in (('9', 190, KIR, .3), ('×', 300, BEY, .5), ('16', 430, SARI, .8), ('=', 580, BEY, d * .55), ('144', 790, YES, d * .58)): L.yazi(t_, x, y - 10, 104, c_, bas(u, s, w_, .25) * cik, 900, 'mm')
         L.yazi('piston', 190, y + 66, 28, KIR, bas(u, s, .3) * cik, 700, 'mm'); L.yazi('kol', 430, y + 66, 28, SARI, bas(u, s, .8) * cik, 700, 'mm'); L.yazi('kat kuvvet', 790, y + 66, 28, YES, bas(u, s, d * .58) * cik, 700, 'mm')
-        etiket(L, N('tut'), 620, min(a['tut'][1] + 150, 1330), 'Kol 40 cm', 'pompa kolu 2,5 cm', bas(u, s, .8) * cik, b=38)
+        etiket(L, ((a['tut'][0] * .55 + a['pim'][0] * .45), (a['tut'][1] * .55 + a['pim'][1] * .45)), 60, 1360, 'Kol 40 cm', 'pompa kolu 2,5 cm', bas(u, s, .8) * cik, b=38)
     elif i == 9:
         p = 1 - k['p']; el = p * 30; yk = p * 2.2; q = eo(0, .35, s) * cik
         def g(c):
@@ -154,15 +182,22 @@ def katman(L, f, k):
     elif i == 11:
         z = s - d * .245
         if u < .46:
-            etiket(L, N('kapust'), 600, a['kapust'][1] - 60, 'Conta kaçırdı', 'basınç bir anda düşer', bas(u, s, .7), KIR, 42)
+            etiket(L, N('kapust'), 600, a['kapust'][1] + 40, 'Conta kaçırdı', 'basınç bir anda düşer', bas(u, s, .7), KIR, 42)
+            if .04 < z < 1.0:
+                b = eo(.04, .22, z) * (1 + .04 * math.sin(z * 50))
+                def pat(c):
+                    for o, col in ((1.10, (.05, .05, .07)), (1., (1, .82, .12)), (.80, (1, .30, .12))):
+                        for j in range(28):
+                            r_ = (300 if j % 2 else 205 + 30 * math.sin(j * 5)) * b * o; w_ = j * math.pi / 14; (c.move_to if j == 0 else c.line_to)(720 + r_ * 1.1 * math.cos(w_), 420 + r_ * .8 * math.sin(w_))
+                        c.close_path(); c.set_source_rgba(*col, 1); c.fill()
+                L.ciz(pat); L.yazi('GÜM!', 720, 420, max(10, int(130 * b)), BEY, 1, 900, 'mm', 10)
             if z > 0:
                 g = max(0, 1 - z / 1.1) * (.6 + .4 * math.sin(z * 30)); L.ciz(lambda c: (c.set_source_rgba(*KIR, max(0, g) * .9), c.set_line_width(56), c.rectangle(0, 0, W, H), c.stroke()))
         else:
             v = (s - .72 * d) / .5; x = min(max(a['sehpa'][0], 80), 1000); etiket(L, (x, a['sehpa'][1]), 560, 110, 'Sehpa koy', 'yükü kriko değil, sehpa taşısın', cl(v), YES, 52)
     elif i == 12:
-        q = bas(u, s, .15, .4)
-        if q > 0:
-            L.ciz(lambda c: panel(c, 70, 130, 940, 250, eo(0, 1, q), SARI)); L.yazi('SIRADA HANGİ', 540, 210, 78, BEY, q, 900, 'mm'); L.yazi('MAKİNE?', 540, 305, 92, SARI, q, 900, 'mm')
+        q = cl((s - 1.55) / 1.9)
+        if q > 0: L.ciz(lambda c: Z.fourier(c, q * q * (3 - 2 * q), 540, 310, .86))
 def altyazi(L, t):
     g = next((g for g in ALTY if g['a'] <= t < g['b']), None)
     if not g: return
@@ -181,7 +216,7 @@ def altyazi(L, t):
             x += l + bo
         y += 86
 def isle(im, f):
-    k = K[min(f, len(K) - 1)]; im = asciiet(im, f, k); L = Kat(); katman(L, f, k); altyazi(L, f / FPS)
+    k = K[min(f, len(K) - 1)]; im = hibrit(im, f, k); L = Kat(); katman(L, f, k); altyazi(L, f / FPS)
     o = np.asarray(L.im); a = o[..., 3]; ys = np.where(a.any(1))[0]
     if len(ys):
         y0, y1 = ys[0], ys[-1] + 1; A = a[y0:y1, :, None].astype(np.uint16); v = o[y0:y1, :, 2::-1].astype(np.uint16); im = im.copy()

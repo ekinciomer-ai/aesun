@@ -1,5 +1,5 @@
 name: Ses hizalama (kelime zamanları + yazıya döküm)
-# sunucu/ses_kuyruk/cikti/<önek>*.mp3 dosyalarını faster-whisper ile yazıya döker; kelime zamanlarını icerik/<klasör>/kelimeler/<ad>.json'a yazar.
+# sunucu/ses_kuyruk/cikti/ ve sunucu/vox_kuyruk/cikti/ altındaki <önek>*.mp3 dosyalarını faster-whisper ile yazıya döker; kelime zamanlarını icerik/<klasör>/kelimeler/<ad>.json'a yazar.
 # Kurgu betikleri altyazıyı bu zamanlarla senkronlar; yazıya döküm sesin bozuk/eksik okunup okunmadığını gösterir.
 on:
   workflow_dispatch:
@@ -24,7 +24,7 @@ jobs:
           m = WhisperModel("small", device="cpu", compute_type="int8")
           onek, kl = os.environ["ONEK"], os.environ["KLASOR"]; os.makedirs(f"{kl}/kelimeler", exist_ok=True)
           dil = {"TR": "tr", "EN": "en", "ES": "es"}
-          for f in sorted(glob.glob(f"sunucu/ses_kuyruk/cikti/{onek}*.mp3")):
+          for f in sorted(glob.glob(f"sunucu/ses_kuyruk/cikti/{onek}*.mp3") + glob.glob(f"sunucu/vox_kuyruk/cikti/{onek}*.mp3")):
               ad = os.path.basename(f)[:-4]; l = next((v for k, v in dil.items() if f"_{k}_" in ad), None)
               segs, _ = m.transcribe(f, language=l, word_timestamps=True)
               w = [{"k": x.word.strip(), "b": round(x.start, 2), "s": round(x.end, 2)} for sg in segs for x in sg.words]

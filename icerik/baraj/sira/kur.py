@@ -181,7 +181,7 @@ def sira_kat(cr, t, d, i):
 
 def isaret(cr, x, y, t, d):
     a = seg(t, 2.2, 2.6) * (1 - seg(t, d - .8, d - .3))
-    if a <= 0 or not (40 < x < W - 40 and 700 < y < 1150): return
+    if a <= 0 or not (40 < x < W - 40 and 680 < y < 1040): return
     ph = (t * .9) % 1
     cr.new_sub_path(); cr.arc(x, y, 12, 0, 7); cr.set_source_rgba(*ACC, a); cr.set_line_width(4); cr.stroke()
     cr.new_sub_path(); cr.arc(x, y, 14 + 40 * ph, 0, 7); cr.set_source_rgba(*ACC, a * (1 - ph)); cr.set_line_width(3); cr.stroke()

@@ -1,0 +1,28 @@
+name: Baraj uydu + arazi al
+# Sıralama videoları için: her baraj noktasına Copernicus DEM + Sentinel-2 doğal renk görüntü (açık veri, ticari kullanım serbest).
+on:
+  workflow_dispatch:
+    inputs:
+      liste: {description: "klasor=WikiBaşlık ya da lat,lon;... (ör. sira/jinping=28.18,101.63)", required: true}
+      yaricap: {description: "yarıçap km", required: false, default: "10"}
+permissions: {contents: write}
+jobs:
+  al:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: icerik/baraj}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q rasterio numpy pillow pyproj
+      - name: İndir
+        run: |
+          IFS=';' read -ra L <<< "${{ inputs.liste }}"
+          for p in "${L[@]}"; do b="${p%%=*}"; t="${p#*=}"
+            python icerik/baraj/dem/dem_al.py "$t" "icerik/baraj/$b" ${{ inputs.yaricap }} || { echo "NOT: DEM HATA $b"; continue; }
+            python icerik/baraj/uydu/uydu_al.py "icerik/baraj/$b" 10 || echo "NOT: UYDU HATA $b"
+          done
+      - name: Yaz
+        run: |
+          git config user.name "aesun-yayin"; git config user.email "yayin@aksarayenerji.net"
+          git add -f icerik/baraj/sira && git commit -qm "baraj sıralama: arazi + uydu (Copernicus)" && for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

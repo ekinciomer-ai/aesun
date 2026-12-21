@@ -1,6 +1,6 @@
 {
- "son_mit_no": 90,
- "son_render_no": 91,
+ "son_mit_no": 93,
+ "son_render_no": 94,
  "not": "Yeni bölüm: mit_no=son_mit_no+1 (ekrandaki MİT #), render_no=son_render_no+1 (renderMit<N>, tl/mit<N>_tl.json), TTS kodu KK_MIT_<mit_no 2 hane> | 24.11.2026: MİT #15-17 için render_no 16-18 kullanıldı (iptal edilen eski #15/#16'nın render 16/17 numaraları sahnede hiç kullanılmamıştı); TTS kodları KK_MIT_15/16/17 (tamam/ içindeki eski KK_MIT_15.json üzerine yazıldı).",
  "bolumler": [
   {
@@ -847,11 +847,41 @@
    "sahne": "S[41].upd (20.12 yeni buildS42: gündüz köyün içinden geçen iki yönlü karayolu, kiremit çatılı evler, 50 levhası; yola aniden bir hayvan çıkar, otomobil fren yapar ama çarpar; hayvanın türü kararda yok; siyah ekran; TEMSİLİ)",
    "ses": "KK_MIT_90__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; tek işte 7/7)",
    "teslim": "2026-12-20 (islem_havuz_kk_gunluk_20261220)"
+  },
+  {
+   "kaynak": "Yargıtay 12. Ceza Dairesi, E. 2021/8605, K. 2025/3937 (T. 16.04.2025) — onama (yaya geçidinde hızını düşürmeyen, hız sınırını aşan otobüs sürücüsü asli ve tam kusurlu, yaya kusursuz; 3 yıl 4 ay hapis, ehliyete 1 yıl el koyma) — https://lexara.com.tr/karar/1278623",
+   "kod": "KK_MIT_91_YAYA_GECIDI",
+   "mit": "Yaya geçidinde yavaşlamak zorunda değilsin, yaya beklesin",
+   "mit_no": 91,
+   "render_no": 92,
+   "sahne": "S[42].upd (21.12 yeni buildS43: sabaha karşı aydınlatmalı bölünmüş 3+3 şeritli şehir yolu, yaya geçidi + 70 levhası; sol şeritteki otobüs sağdan giren yayaya çarpar; siyah ekran)",
+   "ses": "KK_MIT_91__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 7/7)",
+   "teslim": "2026-12-21 (islem_havuz_kk_gunluk_20261221)"
+  },
+  {
+   "kaynak": "Yargıtay 17. Hukuk Dairesi, E. 2018/3934, K. 2019/1183 (T. 11.02.2019) — onama (harici satış üçüncü kişiye karşı ileri sürülemez; kayıtlı malik işleten sıfatıyla sorumlu; 17.643,75 TL faiziyle müteselsilen) — https://lexara.com.tr/karar/2262606",
+   "kod": "KK_MIT_92_NOTERSIZ_SATIS",
+   "mit": "Arabanı satıp teslim ettiysen yaptığı kazadan sorumlu olmazsın",
+   "mit_no": 92,
+   "render_no": 93,
+   "sahne": "S[43].upd (21.12 yeni buildS44: gündüz şehir içi; kaldırımda anahtar teslimi, sonra mavi otomobil kavşakta beyaz otomobile çarpar; kazanın yeri/biçimi kararda yok; siyah ekran; TEMSİLİ)",
+   "ses": "KK_MIT_92__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 7/7)",
+   "teslim": "2026-12-21 (islem_havuz_kk_gunluk_20261221)"
+  },
+  {
+   "kaynak": "Danıştay 15. Daire, E. 2018/1449, K. 2018/6978 (T. 17.10.2018) — kabule ilişkin kısım, mükerrer ödeme yapılmaması açıklamasıyla onama (bakım çalışmasında dökülen mıcır; sürücü kusursuz, şirket %75, idare %25; 40.299,57 TL'nin tamamı idareden) — https://lexara.com.tr/karar/18752325",
+   "kod": "KK_MIT_93_OZEL_SIRKET_YOL",
+   "mit": "Yol çalışmasını özel şirket yaptıysa kazadan idare sorumlu olmaz",
+   "mit_no": 93,
+   "render_no": 94,
+   "sahne": "S[44].upd (21.12 yeni buildS45: gündüz bölünmüş karayolu, asfalt bakım çalışması, yola dökülmüş mıcır, silindir + kamyon; kırmızı otomobil mıcırda kayıp orta refüje çarpar; siyah ekran)",
+   "ses": "KK_MIT_93__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 7/7)",
+   "teslim": "2026-12-21 (islem_havuz_kk_gunluk_20261221)"
   }
  ],
  "ertelenen": [],
  "ertelenen_not": "10.12.2026: #55-#57 tamamlandı ve teslim edildi.",
- "son_gun": "2026-12-20: 3 yeni bölüm (#88-#90) teslim edildi.",
+ "son_gun": "2026-12-21: 3 yeni bölüm (#91-#93) teslim edildi.",
  "iptal": [
   {
    "kod": "KK_MIT_15_KACMAK",

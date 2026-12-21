@@ -21,6 +21,7 @@ mk_tl.DISP.update({'yirmi sekiz bin üç yüz lira':'28.300 lira','ehliyet bir y
 mk_tl.DISP.update({'dört bin dokuz yüz yirmi beş lira':'4.925 lira','bin sekiz yüz doksan beş lira':'1.895 lira'})
 mk_tl.DISP.update({'elli bin altı yüz üç lira':'50.603 lira','yüzde otuzdan':"%30'dan",'on beş bin üç yüz seksen lira':'15.380 lira'})
 mk_tl.DISP.update({'altı bin lira':'6.000 lira','sıfır virgül doksan yedi promil':'0,97 promil','altmış yedi bin beş yüz seksen bir lira':'67.581 lira'})
+mk_tl.DISP.update({'üç yıl dört ay':'3 yıl 4 ay','yirmi üç bin beş yüz yirmi beş lira':'23.525 lira','On yedi bin altı yüz kırk üç lira':'17.643 lira','otuz sekiz bin lira':'38.000 lira','kırk bin iki yüz doksan dokuz lira':'40.299 lira','üç şeritli':'3 şeritli','da bir yıl el':'da 1 yıl el'})
 mk_tl.DISP=dict(sorted(mk_tl.DISP.items(),key=lambda kv:-len(kv[0])))
 def disp(x):
   for a,b in mk_tl.DISP.items(): x=x.replace(a,b)
@@ -44,7 +45,7 @@ for e in E:
     caps=mk_tl.caps_for([p['metin'] for p in json.load(open(f"{AESUN}/sunucu/tts_kuyruk/tamam/{e['kod']}.json"))['parcalar']],S,D)
     _,imp=find(caps,S[2],T['poll'],e['impKey'])
     rw=tiL-2.6
-    return {'_imp':imp,'map':[[T['kaza'],1.8],[S[2],tiL-2],[imp,tiL],[T['poll'],tiL+1.4]],'rwTo':rw,'slowRate':(tiL-.2-rw)/(T['karar']-T['slow'])}
+    return {'_imp':imp,'map':[[T['kaza'],1.8],[S[2],tiL-e.get('v3pre',2)],[imp,tiL],[T['poll'],tiL+1.4]],'rwTo':rw,'slowRate':(tiL-.2-rw)/(T['karar']-T['slow'])}
   out=f'tl/mit{N}_tl.json'
   T=mk_tl.build(e['kod'],f'vm{N}',out,mapf,[(1,'x')]*3,[(0,'x')]+[0,1.7])
   C=T['caps'];S=T['_starts']

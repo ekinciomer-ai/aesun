@@ -36,11 +36,16 @@ jobs:
           kay = []
           for k in sec["klipler"]:
               src = f"/tmp/{k['ad']}_src.mp4"
-              urllib.request.urlretrieve(k["url"], src)
+              try:
+                  rq = urllib.request.Request(k["url"], headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64)"})
+                  with urllib.request.urlopen(rq, timeout=120) as r, open(src, "wb") as f: f.write(r.read())
+              except Exception as e:
+                  print(f"::warning::{k['ad']} indirilemedi: {type(e).__name__} {e}"); continue
               bas = float(k.get("bas", 0)); sure = float(k.get("sure", 8))
               vf = "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30,format=yuv420p"
-              subprocess.check_call(["ffmpeg", "-v", "error", "-y", "-ss", str(bas), "-i", src, "-t", str(sure), "-an",
+              rc = subprocess.call(["ffmpeg", "-v", "error", "-y", "-ss", str(bas), "-i", src, "-t", str(sure), "-an",
                                      "-vf", vf, "-c:v", "libx264", "-preset", "medium", "-crf", "22", f"/tmp/cikti/klip/{k['ad']}.mp4"])
+              if rc: print(f"::warning::{k['ad']} ffmpeg hata {rc}"); continue
               kay.append({"ad": k["ad"], "id": k["id"], "yazar": k.get("yazar"), "sayfa": k.get("sayfa")})
               print("hazır", k["ad"])
           json.dump(kay, open("/tmp/cikti/klip/kaynaklar.json", "w"), ensure_ascii=False, indent=1)

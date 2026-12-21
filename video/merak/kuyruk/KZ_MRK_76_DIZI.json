@@ -1,0 +1,231 @@
+{
+ "kod": "KZ_MRK_76_DIZI",
+ "no": "MERAK #76",
+ "tema": "acik",
+ "ses": "charon",
+ "ses_modu": "uzay",
+ "soru": {
+  "ust": "MERAK LAB",
+  "t": "DÜNYA–AY ARASINA<br><i>7 GEZEGEN SIĞAR MI?</i>"
+ },
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "dizi",
+   "p": {
+    "mod": "soru"
+   },
+   "metin": "Dünya ile Ay arasındaki boşluğa, Güneş sisteminin diğer yedi gezegeni yan yana sığar mı? Tahminini aklında tut.",
+   "ekran": []
+  },
+  {
+   "id": "s02",
+   "sahne": "dizi",
+   "p": {
+    "mod": "mesafe",
+    "kart": 57
+   },
+   "metin": "Ay bizden ortalama üç yüz seksen dört bin kilometre uzakta. Bu, merkezden merkeze ölçü.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "DÜNYA → AY",
+     "say": 384400,
+     "dec": 0,
+     "on": "",
+     "ek": " km",
+     "k": "üç"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "sahne": "dizi",
+   "p": {
+    "mod": "bosluk",
+    "kart": 57
+   },
+   "metin": "Yüzeyden yüzeye boşluk, yaklaşık üç yüz yetmiş altı bin kilometre. İstanbul–Ankara yolunun sekiz yüz otuz katı.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "BOŞLUK",
+     "say": 376000,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": " km",
+     "k": "üç"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ 830 × İstanbul–Ankara 🚗",
+     "k": "sekiz"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "sahne": "dizi",
+   "p": {
+    "mod": "kucuk",
+    "kart": 57
+   },
+   "metin": "Önce küçükleri dizelim. Merkür, Venüs ve Mars, üçü birden yalnızca yirmi dört bin kilometre.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "3 KÜÇÜK GEZEGEN",
+     "say": 24000,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": " km",
+     "k": "yirmi"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "sahne": "dizi",
+   "p": {
+    "mod": "buz",
+    "kart": 57
+   },
+   "metin": "Neptün ve Uranüs, yüz bir bin kilometre daha ekler.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "+ NEPTÜN + URANÜS",
+     "say": 101000,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": " km",
+     "k": "yüz"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "sahne": "dizi",
+   "p": {
+    "mod": "dev",
+    "kart": 57
+   },
+   "metin": "Şimdi devler! Satürn ile Jüpiter, tek başlarına boşluğun yüzde yetmişini kaplar.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "🪐 ≈ 264.000 km",
+     "k": "Satürn"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ boşluğun %70'i",
+     "k": "yüzde"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "sahne": "dizi",
+   "p": {
+    "mod": "toplam",
+    "kart": 57
+   },
+   "metin": "Toplam, üç yüz seksen sekiz bin kilometre. Kıl payı sığmadı! Neredeyse bir Dünya boyu taşıyor.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "388.000 <em>−</em> 376.000",
+     "k": "üç"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ 12.000 km fazla 🌍",
+     "k": "Neredeyse"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "sahne": "dizi",
+   "p": {
+    "mod": "uzak",
+    "kart": 57
+   },
+   "metin": "Ama Ay'ın yörüngesi tam bir daire değil. En uzak noktasında boşluk, üç yüz doksan yedi bin kilometreye çıkar.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "AY EN UZAKTA",
+     "say": 397000,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": " km",
+     "k": "üç"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "sahne": "dizi",
+   "p": {
+    "mod": "sigar",
+    "kart": 57
+   },
+   "metin": "İşte o zaman yedisi de sığar. Üstelik dokuz bin kilometre boşluk kalır.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "≈ 9.000 km ≈ 21 × İstanbul–Ankara 🚗",
+     "k": "dokuz"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "sahne": "dizi",
+   "p": {
+    "mod": "son",
+    "kart": 57
+   },
+   "metin": "Cevap: ortalama uzaklıkta sığmaz, Ay en uzaktayken sığar. Sen ne tahmin ettin? Yorumlara yaz.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "Ortalama ✗ · En uzak ✓",
+     "k": "Cevap:"
+    },
+    {
+     "tip": "etiket",
+     "y": "Yorumlara yaz 👇",
+     "k": "Yorumlara"
+    }
+   ]
+  }
+ ],
+ "yayin": {
+  "baslik": "Dünya ile Ay arasına bütün gezegenler sığar mı? 🪐🌙 #shorts",
+  "aciklama": "NASA'ya göre Ay ortalama 384.400 km uzakta (merkezden merkeze). Dünya'nın (6.371 km) ve Ay'ın (1.737 km) yarıçapını çıkarınca yüzeyden yüzeye ≈ 376.300 km kalır.\n\nDiğer yedi gezegenin çapları: Merkür 4.879 + Venüs 12.104 + Mars 6.792 + Jüpiter 142.984 + Satürn 120.536 + Uranüs 51.118 + Neptün 49.528 = 387.941 km. Ortalama uzaklıkta ≈ 11.600 km fazla gelir. Ay yörüngesinin en uzak noktasındayken (ortalama 405.500 km) boşluk ≈ 397.400 km'dir ve yedisi de sığar.\n\nNot: Satürn'ün halkaları sayılmadı. Dev gezegenler kutuplardan basıktır; ortalama çaplarla toplam ≈ 380.000 km olur, sonuç yine değişmez.\n\nSen ne tahmin ettin? Yorumlara yaz 👇\n\nAnimasyon çapları ve uzaklığı gerçek ölçekte gösterir (soldaki büyük Dünya ve Ay hariç). 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: NASA NSSDC Planetary Fact Sheet; NASA NSSDC Moon Fact Sheet.\n\n#kozmoslab #uzay #ay #gezegenler #jupiter #bilim #merak #shorts",
+  "etiketler": [
+   "ay",
+   "dünya ay mesafesi",
+   "gezegenler",
+   "jüpiter",
+   "satürn",
+   "uzay",
+   "astronomi",
+   "güneş sistemi",
+   "merak lab",
+   "kozmos lab",
+   "shorts"
+  ]
+ },
+ "kaynaklar": [
+  "NASA NSSDC Planetary Fact Sheet – Metric (nssdc.gsfc.nasa.gov/planetary/factsheet): Diameter (km) Merkür 4879, Venüs 12.104, Mars 6792, Jüpiter 142.984, Satürn 120.536, Uranüs 51.118, Neptün 49.528",
+  "NASA NSSDC Moon Fact Sheet (moonfact.html): yarı büyük eksen 0,3844; yerberi 0,3633; yeröte 0,4055 (10⁶ km, ortalama değerler); ortalama yarıçap 1737,4 km",
+  "NASA NSSDC Earth Fact Sheet: ortalama yarıçap 6371,0 km",
+  "İstanbul–Ankara ≈ 450 km (önceki bölümlerle aynı)",
+  "Hesap: 384.400 − 6.371 − 1.737 = 376.292; çap toplamı 387.941 → fark 11.649 (Dünya çapı 12.756'nın 0,91'i); 405.500 − 8.108 = 397.392 → 9.451 boş ≈ 21 × 450; 376.292 ÷ 450 ≈ 836; 263.520 ÷ 376.292 ≈ %70; küçükler 23.775; Uranüs + Neptün 100.646",
+  "Ortalama (hacimsel) çaplarla toplam ≈ 380.016 km: ortalama uzaklıkta yine sığmaz, yerötede sığar"
+ ]
+}

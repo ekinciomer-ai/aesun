@@ -1,0 +1,229 @@
+{
+ "kod": "KZ_MRK_77_DAMLA",
+ "no": "MERAK #77",
+ "tema": "acik",
+ "ses": "charon",
+ "ses_modu": "enerji",
+ "soru": {
+  "ust": "MERAK LAB",
+  "t": "DAMLAYAN MUSLUK<br><i>YILDA KAÇ LİTRE?</i>"
+ },
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "damla",
+   "p": {
+    "mod": "soru"
+   },
+   "metin": "Musluğun saniyede bir damla damlatıyor. Sence bir yılda kaç litre su boşa gider? Tahminini aklında tut.",
+   "ekran": []
+  },
+  {
+   "id": "s02",
+   "sahne": "damla",
+   "p": {
+    "mod": "gun",
+    "kart": 57
+   },
+   "metin": "Bir günde seksen altı bin dört yüz saniye var. Yani her gün seksen altı bin dört yüz damla.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "1 GÜN",
+     "say": 86400,
+     "dec": 0,
+     "on": "",
+     "ek": " damla",
+     "k": "seksen"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "sahne": "damla",
+   "p": {
+    "mod": "litre",
+    "kart": 57
+   },
+   "metin": "Bu, günde yaklaşık otuz bir litre su eder. Bir buçuk damacanadan fazla!",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "1 GÜN",
+     "say": 31,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": " litre",
+     "k": "otuz"
+    },
+    {
+     "tip": "etiket",
+     "y": "> 1,5 damacana 💧",
+     "k": "buçuk"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "sahne": "damla",
+   "p": {
+    "mod": "yil",
+    "kart": 57
+   },
+   "metin": "Bir yılda ise on bir bin litreyi aşar.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "1 YIL",
+     "say": 11000,
+     "dec": 0,
+     "on": "> ",
+     "ek": " litre",
+     "k": "on"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "sahne": "damla",
+   "p": {
+    "mod": "kup",
+    "kart": 57
+   },
+   "metin": "Gözünde canlandır: her kenarı bir metre olan, on bir küp dolusu su.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "11 × 1 m³ 🧊",
+     "k": "on"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "sahne": "damla",
+   "p": {
+    "mod": "damacana",
+    "kart": 57
+   },
+   "metin": "Damacanayla sayalım. On dokuz litrelik damacanalardan yaklaşık altı yüz tane.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "11.350 <em>÷</em> 19",
+     "k": "On"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ 600 damacana",
+     "k": "altı"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "sahne": "damla",
+   "p": {
+    "mod": "dus",
+    "kart": 57
+   },
+   "metin": "Aynı suyla yüz seksenden fazla duş alınabilir. Yani altı ay boyunca, her gün bir duş.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "> 180 duş 🚿",
+     "k": "yüz"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ 6 ay, her gün",
+     "k": "altı"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "sahne": "damla",
+   "p": {
+    "mod": "sicak",
+    "kart": 57
+   },
+   "metin": "Damlayan su sıcaksa, elektrik de akıp gider: yılda yaklaşık beş yüz otuz kilovatsaat. Üç buzdolabının yıllık tüketimi kadar.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "SICAK SU",
+     "say": 530,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": " kWh",
+     "k": "beş"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ 3 buzdolabı · 1 yıl",
+     "k": "Üç"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "sahne": "damla",
+   "p": {
+    "mod": "conta",
+    "kart": 57
+   },
+   "metin": "Suçlu ise çoğu zaman küçücük bir parça: eskimiş bir conta.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "🔧 Eskimiş conta",
+     "k": "eskimiş"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "sahne": "damla",
+   "p": {
+    "mod": "son",
+    "kart": 57
+   },
+   "metin": "Cevap: yılda on bir bin litreden fazla. Sen ne tahmin ettin? Yorumlara yaz.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "💧 > 11.000 litre / yıl",
+     "k": "Cevap:"
+    },
+    {
+     "tip": "etiket",
+     "y": "Yorumlara yaz 👇",
+     "k": "Yorumlara"
+    }
+   ]
+  }
+ ],
+ "yayin": {
+  "baslik": "Damlayan musluk yılda kaç litre su harcar? 💧 #shorts",
+  "aciklama": "ABD Çevre Koruma Ajansı'na (EPA WaterSense) göre saniyede bir damla akıtan musluk yılda 3.000 galondan (≈ 11.350 litre) fazla suyu boşa harcayabilir; bu, 180'den fazla duşa yeter.\n\nHesap: 86.400 damla/gün; 11.350 ÷ 365 ≈ 31 litre/gün; 11.350 ÷ 19 ≈ 600 damacana. Damlayan su sıcaksa: 11.350 litreyi 40 °C ısıtmak (ör. 15 → 55 °C, elektrikli ısıtıcı, kayıpsız) ≈ 530 kWh; bir buzdolabı yılda ortalama ≈ 181 kWh harcar (AB Komisyonu) → ≈ 3 buzdolabı. Damla boyu musluğa göre değişir; rakamlar yaklaşıktır.\n\nEPA: damlatmanın sık nedeni eskimiş conta ve pullardır.\n\nSen ne tahmin ettin? Yorumlara yaz 👇\n\nAnimasyon şematiktir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: EPA WaterSense Fix a Leak Week; AB Komisyonu (buzdolabı tüketimi).\n\n#kozmoslab #su #tasarruf #enerji #musluk #bilim #merak #shorts",
+  "etiketler": [
+   "su tasarrufu",
+   "damlayan musluk",
+   "su israfı",
+   "enerji tasarrufu",
+   "musluk contası",
+   "bilim",
+   "merak lab",
+   "kozmos lab",
+   "shorts"
+  ]
+ },
+ "kaynaklar": [
+  "EPA WaterSense, Fix a Leak Week (epa.gov/watersense/fix-leak-week): 'A leaky faucet that drips at the rate of one drip per second can waste more than 3,000 gallons per year'; 'That's the amount of water needed to take more than 180 showers!'; 'Old and worn faucet washers and gaskets frequently cause leaks in faucets.'",
+  "1 ABD galonu = 3,785 L → 3.000 galon ≈ 11.356 L ≈ 11,4 m³",
+  "Suyun özgül ısısı 4.184 J/kg·°C (#24 ile aynı)",
+  "AB Komisyonu: buzdolabı 2020 ort. 181 kWh/yıl (#26 ile aynı)",
+  "Hesap: 24 × 60 × 60 = 86.400; 11.356 ÷ 365 ≈ 31,1 L (÷ 19 ≈ 1,6 damacana); 11.356 ÷ 19 ≈ 598; 180 gün ≈ 6 ay; 11.356 × 4.184 × 40 ÷ 3.600.000 ≈ 528 kWh; 528 ÷ 181 ≈ 2,9"
+ ]
+}

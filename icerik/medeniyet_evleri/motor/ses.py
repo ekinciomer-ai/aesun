@@ -9,8 +9,9 @@ def koy(b,s,t,g=1.):
 def bant(n,a,b):
     f=np.fft.rfft(rng.standard_normal(n));q=np.fft.rfftfreq(n,1/R);f*=np.exp(-((np.log(q+1)-np.log((a*b)**.5))/(np.log(b/a)/1.6))**2);s=np.fft.irfft(f,n);return (s/np.abs(s).max()).astype(np.float32)
 # Geçişlerde 'vışh' sesi yok (Ömer istemedi, 22 Ara 2026)
-def tik(f=520):
-    n=int(.16*R);t=np.arange(n)/R;return ((np.sin(2*np.pi*f*t*(1+.6*np.exp(-t*60)))+.4*np.sin(2*np.pi*f*2.76*t)*np.exp(-t*40))*np.exp(-t*34)).astype(np.float32)
+def tik(_=0):   # tınısız, kısa ahşap dokunuşu (din-don yok)
+    n=int(.09*R);t=np.arange(n)/R;k=1+rng.uniform(-.07,.07)
+    return (.7*bant(n,240*k,900*k)*np.exp(-t*95)+.5*np.sin(2*np.pi*185*k*t)*np.exp(-t*75)).astype(np.float32)*np.minimum(1,t*1500)
 def tas(d=1.7):
     n=int(d*R);u=np.linspace(0,1,n);g=np.repeat(rng.random(n//900+1),900)[:n];g=np.convolve(g,np.ones(700)/700,'same')
     return (bant(n,60,420)*(.4+.9*g))*np.minimum(1,u*8)*(1-u)**.8
@@ -19,13 +20,11 @@ for s in T['ses']:
     if os.path.exists(p):koy(V,oku(p),s['b'])
 for i,c in enumerate(T['cekim']):
     if c.get('ozel')=='cati':koy(X,tas(),c['b']+.2,.55)
-    if c.get('ozel')=='gece':
-        n=int((c['s']-c['b'])*R);t=np.arange(n)/R;cr=np.sin(2*np.pi*4300*t)*(np.sin(2*np.pi*17*t)>.2)*(np.sin(2*np.pi*1.3*t)>-.1)*np.clip((t-1)/1.5,0,1);koy(X,cr.astype(np.float32),c['b'],.018)
     if c.get('ates'):
         n=int((c['s']-c['b'])*R);z=np.zeros(n,np.float32)
         for k in rng.integers(0,max(1,n-900),int(n/R*14)):z[k:k+500]+=(rng.standard_normal(500)*np.exp(-np.arange(500)/70)*rng.random()).astype(np.float32)
         koy(X,z,c['b'],.07)
-    for j,e in enumerate(c.get('etiket',[])):koy(X,tik([523,587,659,440][j%4]),c['b']+e[5]+.12,.17)
+    for j,e in enumerate(c.get('etiket',[])):koy(X,tik(),c['b']+e[5]+.12,.13)
 m=f'{D}/muzik.mp3';M=np.zeros(N,np.float32)
 if os.path.exists(m):
     a=oku(m);a=a[np.argmax(np.abs(a)>.01):];xf=int(2*R);p=0

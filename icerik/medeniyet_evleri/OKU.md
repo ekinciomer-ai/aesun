@@ -7,5 +7,6 @@
 ## Sıradaki bölümler
 Hattuşa (Hitit) · Göbeklitepe çevresi · Efes yamaç evleri (Roma) · Roma apartmanı (insula) · Göktürk/Oğuz otağı · Sümer evi · Mısır işçi köyü Deir el-Medine · Kapadokya yeraltı şehri · Osmanlı hayatlı evi
 
-Ses notu: Charon sesi 1.1 kat hızlandırılır (atempo). Müzik Üret sırası uzunsa `video/arac/muzik_sentez.py cikti.wav 7 <süre>` (hicaz dizisi, telifsiz).
+Ses notu: Charon sesi 1.1 kat hızlandırılır (atempo).
 Geçişlerde 'vışh' (whoosh) efekti KULLANILMAZ (Ömer, 22 Ara 2026).
+Oyun gibi duyulan düz tonlar (din-don etiket sesi, `muzik_sentez.py` müziği) KULLANILMAZ. Yedek fon: `motor/muzik_saz.py cikti.wav <süre>` (bağlama + def). Etiketlerde yalnız çok hafif ahşap dokunuşu (Ömer, 22 Ara 2026).

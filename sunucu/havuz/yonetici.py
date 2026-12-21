@@ -28,6 +28,11 @@ IST = timezone(timedelta(hours=3))
 IDX = f"{KOK}/havuz.json"
 GEREKLI = ["kod", "kanal", "platformlar", "format", "seri", "amac", "baslik", "aciklama", "dil", "sentetik", "kaynaklar", "lisans", "kaynak_dosya"]
 KANALLAR = {"TR": "Antik Stüdyo", "EN": "Ancient Studio", "ES": "Estudio Antiguo", "KZ_TR": "Kozmos Lab TR", "KZ_EN": "Kozmos Lab", "OD": "Ömür Dediğin", "YR": "Yeraltı", "NY": "Nasıl Yapıldı", "LM": "LVL MAX", "KK_TR": "Kara Kutu Mayday", "KK_EN": "Black Box Files Mayday", "KK_ES": "Caja Negra"}
+# Sonradan bağlanan kanallar sunucudaki eşlemeden gelir (yt_kur yazar; ad ve kimlik depoya konmaz)
+try:
+    KANALLAR.update({k: v["ad"] for k, v in json.load(open("/opt/aesun/youtube/kanal_kod.json", encoding="utf-8")).items() if k not in KANALLAR})
+except (OSError, ValueError):
+    pass
 PLATFORMLAR = {"youtube", "tiktok", "instagram"}
 # TikTok hesabı kanala göre: boş = @antikstudyo (/opt/aesun/tiktok), "yr" = @yolu.sec (/opt/aesun/tiktok_yr)
 TT_HESAP = {"YR": "yr"}

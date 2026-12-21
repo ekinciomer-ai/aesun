@@ -20,6 +20,11 @@ KANAL = {"TR": "UC77LyY3gqWmBNAKp2lbsGBg", "EN": "UCFLJUlhUSgjcLbp9ad_t9PQ", "ES
          "KK_TR": "UCYtvxRIP1eF3-f0TAqh2PvA",
          "KK_EN": "UCsV0ubiBEy8dxigNk8I_LqA",
          "KK_ES": "UCM6LhKp6tDx4ddZ65oZUCvQ"}
+# Sonradan bağlanan kanallar (yt_kur yazar; kimlikler yalnız sunucuda durur)
+try:
+    for _k, _v in json.load(open(os.path.join(D, "kanal_kod.json"), encoding="utf-8")).items(): KANAL.setdefault(_k, _v["id"])
+except FileNotFoundError:
+    pass
 kayit_yol = os.path.join(D, "yuklenen_kuyruk.json")
 kayit = json.load(open(kayit_yol, encoding="utf-8")) if os.path.exists(kayit_yol) else {}
 

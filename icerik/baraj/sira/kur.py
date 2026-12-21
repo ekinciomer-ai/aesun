@@ -230,6 +230,7 @@ class Kaynak:
         try: s.ek = json.load(open(os.path.join(UC, f"ucus-{e['k']}", 'baraj_ekran.json')))
         except Exception: pass
         if f and os.path.exists(f):
+            s.olc = min(1., sure(f) / max(d, .1))   # uçuş bölümden kısaysa yavaşlat, donmasın
             s.p = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-i', f, '-vf', f'scale={W}:{H}:flags=lanczos,eq=saturation=1.06', '-f', 'rawvideo', '-pix_fmt', 'bgra', '-'], stdout=subprocess.PIPE)
             s.son = None
         else:
@@ -237,7 +238,7 @@ class Kaynak:
             im = Image.open(os.path.join(KOK, e['k'], 'uydu.jpg')).convert('RGB'); s.im = im
     def kare(s, t):
         if s.p is not None:
-            while s.n <= int(t * FPS):
+            while s.n <= int(t * s.olc * FPS):
                 b = s.p.stdout.read(W * H * 4)
                 if len(b) < W * H * 4: break
                 s.son = b; s.n += 1

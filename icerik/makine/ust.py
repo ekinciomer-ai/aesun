@@ -93,8 +93,8 @@ def katman(L, f, k):
         q = eo(d * .5, d * .5 + .3, s) * cik
         L.ciz(lambda c: (panel(c, 60, 62, F(46).getlength('HİDROLİK KRİKO') + 48, 76, q, SARI), None)); L.yazi('HİDROLİK KRİKO', 84, 100, 46, SARI, q)
     elif i == 1:
-        t = N('tut'); t = (min(t[0], 1010), t[1]); etiket(L, t, 560, t[1] - 300, '14 kg', 'elinin uyguladığı kuvvet', bas(u, s, .9), b=70)
-        q = bas(u, s, 1.2)
+        t = N('tut'); t = (min(t[0], 1010), t[1]); etiket(L, t, 560, t[1] - 300, '14 kg', 'elinin uyguladığı kuvvet', bas(u, s, 1.5), b=70)
+        q = bas(u, s, 1.8)
         if q > 0:
             y = t[1] - 60 + 16 * math.sin(s * 9)
             L.ciz(lambda c: (c.set_source_rgba(*SARI, q), c.move_to(t[0] - 40, y - 30), c.line_to(t[0], y + 22), c.line_to(t[0] + 40, y - 30), c.set_line_width(14), c.set_line_cap(1), c.set_line_join(1), c.stroke()))
@@ -119,7 +119,7 @@ def katman(L, f, k):
             e = .75 * math.pi + 1.5 * math.pi * P / 350; c.set_source_rgba(*(SARI if P < 150 else KIR), q); c.arc(cx, cy, r, .75 * math.pi, e + .001); c.stroke()
             c.set_line_width(8); c.set_source_rgba(1, 1, 1, q); j = .015 * math.sin(s * 60) * (P > 200); c.move_to(cx, cy); c.line_to(cx + 80 * math.cos(e + j), cy + 80 * math.sin(e + j)); c.stroke(); c.arc(cx, cy, 13, 0, 7); c.fill()
             z = eo(d * .55, d * .55 + 1.1, s)
-            c.set_source_rgba(*SARI, q); rr(c, 660, 1400 - 4, 6 + .8, 22, 3); c.fill()
+            c.set_source_rgba(*SARI, q * bas(u, s, d * .5)); rr(c, 660, 1400 - 4, 6 + .8, 22, 3); c.fill()
             if z > 0: c.set_source_rgba(*KIR, q); rr(c, 660, 1352, 8 + 330 * z, 22, 8); c.fill()
         L.ciz(g); L.yazi(f'{P:.0f}', 330, 1300, 120, KIR if P > 150 else BEY, q); L.yazi('bar', 336, 1400, 46, (.75, .8, .88), q, 700)
         z = bas(u, s, d * .5); L.yazi('×120', 660, 1262, 92, SARI, z * cik); L.yazi('lastik basıncının', 660, 1326, 30, BEY, z * cik, 700); L.yazi('lastik: 2,3 bar', 690, 1408, 28, SARI, z * cik, 700)

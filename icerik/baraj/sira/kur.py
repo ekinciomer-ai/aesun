@@ -43,6 +43,7 @@ def harita(cr, x0, y0, w, h, lon0, lon1, lat0, lat1, a=1., kara=(.16, .22, .30),
     for ul in DUNYA:
         for pg in poligonlar(ul['g']):
             r = pg[0]
+            if max(p[0] for p in r) - min(p[0] for p in r) > 200: r = [(p[0] + 360 if p[0] < 0 else p[0], p[1]) for p in r]
             if max(p[0] for p in r) < lon0 - 5 or min(p[0] for p in r) > lon1 + 5: continue
             cr.move_to(*P(*r[0]))
             for p in r[1:]: cr.line_to(*P(*p))
@@ -94,6 +95,9 @@ def altyazi(cr, metin_, t, d):
         cr.set_source_rgba(*col, a); cr.move_to(x, y); cr.show_text(w_)
         x += cr.text_extents(w_)[4] + sp + (cr.text_extents(w_ + ' ')[4] - cr.text_extents(w_)[4] - sp)
 
+def ekran(m):
+    for a, b in S.get('ekran', {}).items(): m = m.replace(a, b)
+    return m
 MAXD = max(e['d'] for e in L)
 def cubuklar(cr, t, aktif, acilan, a=1.):
     """kıyas: Atatürk + açılan barajlar, yatay çubuk"""
@@ -114,9 +118,9 @@ def konum(cr, e, a):
     lo0, la0 = e['lon'] - 40, e['lat'] - 20
     P = harita(cr, x0, y0, w, h, lo0, lo0 + 80, la0, la0 + 54, a)
     px, py = P(e['lon'], e['lat']); rx, ry = P(REFLL[1], REFLL[0])
-    cr.set_source_rgba(*GRI, a); cr.arc(rx, ry, 4, 0, 7); cr.fill()
-    cr.set_source_rgba(*ACC, a); cr.arc(px, py, 7, 0, 7); cr.fill()
-    cr.set_source_rgba(*ACC, a * .5); cr.set_line_width(2); cr.arc(px, py, 14, 0, 7); cr.stroke()
+    cr.set_source_rgba(*GRI, a); cr.new_sub_path(); cr.arc(rx, ry, 4, 0, 7); cr.fill()
+    cr.set_source_rgba(*ACC, a); cr.new_sub_path(); cr.arc(px, py, 7, 0, 7); cr.fill()
+    cr.set_source_rgba(*ACC, a * .5); cr.set_line_width(2); cr.new_sub_path(); cr.arc(px, py, 14, 0, 7); cr.stroke()
 
 def giris(cr, t, d):
     lo0, lo1 = 22 - 6 * seg(t, 0, d), 118 + 2 * seg(t, 0, d); la0, la1 = 8, 56
@@ -129,15 +133,16 @@ def giris(cr, t, d):
     yazi(cr, '5 BARAJI', W / 2, 455, 110, ACC, seg(t, .3, .7), hiza=1)
     rx, ry = P(REFLL[1], REFLL[0]); g = seg(t, 1.2, 1.8)
     if g > 0:
-        cr.set_source_rgba(*MAV, g); cr.arc(rx, ry, 9, 0, 7); cr.fill()
-        cr.set_source_rgba(*MAV, g * (1 - (t * 1.2 % 1))); cr.set_line_width(3); cr.arc(rx, ry, 10 + 30 * (t * 1.2 % 1), 0, 7); cr.stroke()
+        cr.set_source_rgba(*MAV, g); cr.new_sub_path(); cr.arc(rx, ry, 9, 0, 7); cr.fill()
+        cr.set_source_rgba(*MAV, g * (1 - (t * 1.2 % 1))); cr.set_line_width(3); cr.new_sub_path(); cr.arc(rx, ry, 10 + 30 * (t * 1.2 % 1), 0, 7); cr.stroke()
         yazi(cr, 'Atatürk Barajı', rx + 18, ry - 14, 32, BEY, g); yazi(cr, f'{REF[1]} {OL}', rx + 18, ry + 26, 32, MAV, g)
     for i, e in enumerate(L):
         g = seg(t, d * .55 + i * .22, d * .55 + i * .22 + .3)
         if g <= 0: continue
         px, py = P(e['lon'], e['lat']); rr = 10 * bk(g)
-        cr.set_source_rgba(*ACC, g); cr.arc(px, py, rr, 0, 7); cr.fill()
+        cr.set_source_rgba(*ACC, g); cr.new_sub_path(); cr.arc(px, py, rr, 0, 7); cr.fill()
         yazi(cr, '?', px + (14 if i % 2 else -34), py - 12 - 18 * (i % 3), 40, ACC, g)
+    altyazi(cr, ekran(PAR['G']), t - .1, VD[0])
     yazi(cr, 'Kaynak: resmî proje verileri · Harita: Natural Earth', W / 2, 1880, 20, GRI, .7, NW, 1, False)
 
 def sira_kat(cr, t, d, i):
@@ -146,9 +151,9 @@ def sira_kat(cr, t, d, i):
     kutu(cr, W / 2 - 300, 120, 600, 56, 28, KOY, .72); yazi(cr, S['baslik'], W / 2, 158, 26, BEY, 1, hiza=1, golge=False)
     g = bk(seg(t, 0, .45)); a = seg(t, 0, .2)
     cr.save(); cr.translate(60, 400); cr.scale(.6 + .4 * g, .6 + .4 * g)
-    yazi(cr, f'#{rank}', 0, 0, 200, ACC, a); cr.restore()
-    yazi(cr, e['ad'], 330, 300, 58 if len(e['ad']) < 18 else 50, BEY, seg(t, .2, .5))
-    yazi(cr, e['yer'], 330, 356, 32, GRI, seg(t, .3, .6), NW)
+    yazi(cr, f'#{rank}', 0, 0, 190, ACC, a); cr.restore()
+    yazi(cr, e['ad'], 345, 300, 58 if len(e['ad']) < 18 else 50, BEY, seg(t, .2, .5))
+    yazi(cr, e['yer'], 345, 356, 32, GRI, seg(t, .3, .6), NW)
     v = e['d'] * seg(t, .5, 1.8)
     yazi(cr, f'{int(round(v))}', 60, 590, 150, BEY, seg(t, .4, .6))
     cr.select_font_face(F, cairo.FONT_SLANT_NORMAL, B); cr.set_font_size(150); vw = cr.text_extents(str(int(round(e['d']))))[4]
@@ -164,7 +169,7 @@ def sira_kat(cr, t, d, i):
     kat = round(e['d'] / REF[1], 1)
     cubuklar(cr, t, i, list(range(0, i + 1)), seg(t, .2, .6))
     yazi(cr, f'Atatürk Barajı\'nın {kat:.1f} katı'.replace('.', ','), W / 2, 1100, 40, ACC, seg(t, 1.6, 2.0), hiza=1)
-    altyazi(cr, PAR[ADLAR[i + 1]], t - .1, VD[i + 1])
+    altyazi(cr, ekran(PAR[ADLAR[i + 1]]), t - .1, VD[i + 1])
     yazi(cr, f"Görüntü: {UY.get(e['k'], 'Contains modified Copernicus Sentinel data')} · Arazi: Copernicus DEM GLO-30", W / 2, 1890, 19, GRI, .75, NW, 1, False)
 
 def kapanis(cr, t, d):
@@ -178,11 +183,13 @@ def kapanis(cr, t, d):
         cr.move_to(x, zemin); cr.line_to(x + ww * .18, zemin - hh); cr.line_to(x + ww * .82, zemin - hh); cr.line_to(x + ww, zemin); cr.close_path()
         cr.set_source_rgba(*col, .9 * g); cr.fill()
         yazi(cr, f'{int(round(dd * g))}', x + ww / 2, zemin - hh - 16, 34, col, g, hiza=1)
-        cr.save(); cr.translate(x + ww / 2 + 10, zemin + 20); cr.rotate(math.pi / 4)
-        yazi(cr, ad, 0, 0, 26, col, g, w=NW); cr.restore()
-    yazi(cr, f'#1 ≈ Atatürk Barajı x{L[-1]["d"] / REF[1]:.1f}'.replace('.', ','), W / 2, 1520, 52, ACC, seg(t, 1.6, 2.1), hiza=1)
-    yazi(cr, S['kapanis']['cta'], W / 2, 1630, 44, BEY, seg(t, 2.4, 2.9), hiza=1)
-    yazi(cr, 'Yorumlara yaz!', W / 2, 1700, 44, ACC, seg(t, 2.6, 3.1), hiza=1)
+        cr.save(); cr.translate(x + ww / 2 + 11, zemin - 24); cr.rotate(-math.pi / 2)
+        cr.rectangle(0, -40, max(0, hh - 34), 60); cr.clip()
+        yazi(cr, ad, 0, 0, 30, KOY, g, golge=False); cr.restore()
+    yazi(cr, f'#1 ≈ Atatürk Barajı x{L[-1]["d"] / REF[1]:.1f}'.replace('.', ','), W / 2, 1375, 52, ACC, seg(t, 1.6, 2.1), hiza=1)
+    altyazi(cr, ekran(PAR['K']), t - .1, VD[-1])
+    yazi(cr, S['kapanis']['cta'], W / 2, 1700, 44, BEY, seg(t, VD[-1] * .55, VD[-1] * .55 + .5), hiza=1)
+    yazi(cr, 'Yorumlara yaz!', W / 2, 1770, 48, ACC, seg(t, VD[-1] * .7, VD[-1] * .7 + .5), hiza=1)
 
 UY = {}
 for e in L:

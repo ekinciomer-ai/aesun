@@ -4,6 +4,7 @@ KOK = os.path.dirname(os.path.abspath(__file__))
 SERI = {
  'yuksek': dict(kod='NY_SIRA_YUKSEK', baslik='DÜNYANIN EN YÜKSEK 5 BARAJI', olcu='m', ref=('Atatürk Barajı', 169),
   telaffuz={},
+  ekran={'Şiaovan': 'Xiaowan', 'Liyanghıkou': 'Lianghekou', 'Cinping Bir': 'Jinping-I', 'Şuangciangkou': 'Shuangjiangkou'},
   liste=[  # S5 → S1 sırasıyla
    dict(k='xiaowan', ad='Xiaowan Barajı', yer='Çin · Lancang (Mekong) Nehri', d=292, tip='Çift eğrilikli beton kemer', yil=2010),
    dict(k='lianghekou', ad='Lianghekou Barajı', yer='Çin · Yalong Nehri', d=295, tip='Kil çekirdekli taş dolgu', yil=2021),

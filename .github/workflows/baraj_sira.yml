@@ -1,0 +1,57 @@
+name: Baraj sıralama videosu kur
+# Uydu uçuşları (ucus-<k> dalları) + seslendirme + cairo bilgi katmanı → tek video. Final: sunucu /opt/aesun/video_bekleyen/, önizleme: video-onizleme dalı.
+on:
+  workflow_dispatch:
+    inputs:
+      seri: {description: "metin.py seri adı", required: true, default: "yuksek"}
+      ad: {description: "çıktı adı", required: true, default: "NY_SIRA_YUKSEK"}
+      kod: {description: "seslendirme kodu (ses_cikti/<kod>__<parça>.mp3)", required: true, default: "NY_SIRA_YUKSEK"}
+      sunucu: {description: "sunucuya da gönder (1/0)", required: false, default: "1"}
+permissions: {contents: write}
+jobs:
+  kur:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "icerik/baraj\nicerik/dugum/ses_cikti"}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Kur
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-montserrat >/dev/null || sudo apt-get install -y -qq ffmpeg >/dev/null
+          mkdir -p ~/.fonts && cp icerik/baraj/ov/Montserrat.ttf ~/.fonts/ && fc-cache -f >/dev/null
+          pip install -q numpy scipy pillow cairocffi
+      - name: Uçuşlar
+        run: |
+          cd icerik/baraj/sira && K=$(python3 -c "import metin;print(' '.join(e['k'] for e in metin.SERI['${{ inputs.seri }}']['liste']))")
+          mkdir -p /tmp/uc && for k in $K; do git clone -q --depth 1 -b ucus-$k "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" /tmp/uc/ucus-$k || echo "NOT: uçuş yok $k"; done; ls /tmp/uc/*
+      - name: Anlatım
+        run: |
+          cd icerik/baraj/sira && mkdir -p /tmp/vo
+          AF="silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,atempo=1.08,loudnorm=I=-16:TP=-1.5"
+          for a in $(python3 -c "import metin;print(' '.join(p[0] for p in metin.SERI['${{ inputs.seri }}']['parcalar']))"); do
+            S=$GITHUB_WORKSPACE/icerik/dugum/ses_cikti/${{ inputs.kod }}__$a.mp3; [ -f "$GITHUB_WORKSPACE/icerik/dugum/ses_cikti/${{ inputs.kod }}_FIX__$a.mp3" ] && S=$GITHUB_WORKSPACE/icerik/dugum/ses_cikti/${{ inputs.kod }}_FIX__$a.mp3
+            ffmpeg -loglevel error -y -i $S -af "$AF" -ar 44100 -ac 1 /tmp/vo/$a.wav
+          done
+      - name: Kurgu
+        run: |
+          cd icerik/baraj/sira && python3 kur.py ${{ inputs.seri }} /tmp/vo /tmp/v.mp4 /tmp/uc && python3 ses_sira.py /tmp/vo /tmp/mix.wav
+          ffmpeg -loglevel error -y -i /tmp/v.mp4.video.mp4 -i /tmp/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart /tmp/${{ inputs.ad }}.mp4
+          ffmpeg -loglevel error -y -i /tmp/${{ inputs.ad }}.mp4 -vf scale=540:-2 -c:v libx264 -preset veryfast -crf 26 -c:a aac -b:a 128k -movflags +faststart /tmp/onizleme_${{ inputs.ad }}.mp4
+          ls -la /tmp/*.mp4; cat /tmp/vo/zaman.json
+      - name: Sunucuya
+        if: ${{ inputs.sunucu == '1' }}
+        env: {ANAHTAR: "${{ secrets.SUNUCU_SSH }}", ADRES: "${{ secrets.SUNUCU_ADRES }}"}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s' "$ANAHTAR" | python3 -c "import sys,re; t=sys.stdin.read().replace(chr(13),''); m=re.search(r'-----BEGIN ([A-Z ]+)-----(.*?)-----END \\1-----', t, re.S); g=re.sub(r'\\s+','',m.group(2)); print('-----BEGIN '+m.group(1)+'-----'); [print(g[i:i+70]) for i in range(0,len(g),70)]; print('-----END '+m.group(1)+'-----')" > ~/.ssh/k
+          chmod 600 ~/.ssh/k; O="-i $HOME/.ssh/k -o StrictHostKeyChecking=accept-new -o BatchMode=yes -o ConnectTimeout=20"
+          ssh $O root@$ADRES "mkdir -p /opt/aesun/video_bekleyen"
+          scp $O /tmp/${{ inputs.ad }}.mp4 root@$ADRES:/opt/aesun/video_bekleyen/${{ inputs.ad }}.mp4 && echo "NOT: sunucuda"; rm -f ~/.ssh/k
+      - name: Önizleme dalı
+        run: |
+          cd /tmp && rm -rf o && mkdir o && cd o && git init -q && git config user.name "aesun-yayin" && git config user.email "yayin@aksarayenerji.net"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          if git fetch -q --depth 1 origin video-onizleme; then git checkout -q -b video-onizleme FETCH_HEAD; else git checkout -q --orphan video-onizleme; fi
+          cp /tmp/onizleme_${{ inputs.ad }}.mp4 ${{ inputs.ad }}.mp4 && git add -A && git commit -qm "önizleme: ${{ inputs.ad }}" && for i in 1 2 3; do git push -q origin HEAD:video-onizleme && break; git pull -q --rebase origin video-onizleme; done

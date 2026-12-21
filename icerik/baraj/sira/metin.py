@@ -16,7 +16,7 @@ SERI = {
   parcalar=[
    ('G', 'heyecan', "Dünyanın en yüksek beş barajı. Ölçü olarak Türkiye'nin en büyüğünü alalım: Atatürk Barajı, yüz altmış dokuz metre. Şimdi bunu çok aşanlara bakalım."),
    ('S5', 'anlatici', "Beşinci sırada Çin'deki Şiaovan Barajı. İki yüz doksan iki metre. Mekong Nehri'nin yukarı kesiminde, çift eğrilikli ince bir beton kemer. İki bin on yılında tamamlandı."),
-   ('S4', 'anlatici', "Dördüncü sırada yine Çin'den Liyang Hı Kou Barajı. İki yüz doksan beş metre. Yalong Nehri'ni kil çekirdekli taş dolguyla kesiyor ve üç bin megavat güç üretiyor."),
+   ('S4', 'anlatici', "Dördüncü sırada yine Çin'den, Yalong Nehri üzerindeki dev bir set. İki yüz doksan beş metre. Kil çekirdekli taş dolguyla yapıldı ve üç bin megavat güç üretiyor."),
    ('S3', 'gizem', "Üçüncü sırada Tacikistan'daki Nurek Barajı. Tam üç yüz metre. Bin dokuz yüz sekseninde bitti ve otuz yılı aşkın süre dünyanın en yüksek barajı olarak kaldı."),
    ('S2', 'anlatici', "İkinci sırada Cinping Bir Barajı. Üç yüz beş metre. Dünyanın en yüksek kemer barajı. Daracık kanyonun iki duvarına yaslanarak suyu tutuyor."),
    ('S1', 'vurgu', "Ve birinci sırada Şuangciangkou Barajı. Üç yüz on beş metre. Dadu Nehri üzerinde, Aralık iki bin yirmi altıda tam kapasiteyle çalışmaya başladı. Dünyanın yeni en yüksek barajı."),

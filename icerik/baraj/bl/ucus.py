@@ -37,10 +37,8 @@ sc.cycles.max_bounces = 3; sc.cycles.use_adaptive_sampling = True; sc.cycles.ada
 sc.render.use_persistent_data = True
 sc.render.resolution_x = RW; sc.render.resolution_y = int(RW * 16 / 9); sc.render.fps = FPS
 sc.render.image_settings.file_format = 'PNG'
-try: sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = -0.35
-except Exception:
-    try: sc.view_settings.look = 'AgX - High Contrast'
-    except Exception: pass
+try: sc.view_settings.view_transform = 'Standard'; sc.view_settings.exposure = -0.15; sc.view_settings.look = 'None'
+except Exception: pass
 
 # arazi ağı (50 m aralık), UV = uydu görüntüsü
 ST = max(1, int(round(30 / STEP))); Zs = Z[::ST, ::ST]; n = Zs.shape[0]
@@ -60,16 +58,22 @@ ob = bpy.data.objects.new('Arazi', me); sc.collection.objects.link(ob)
 # etek: kenarlardan aşağı sarkan perde (ufukta kesik görünmesin)
 m = bpy.data.materials.new('Uydu'); m.use_nodes = True; nt = m.node_tree; bs = nt.nodes['Principled BSDF']
 tex = nt.nodes.new('ShaderNodeTexImage'); tex.image = bpy.data.images.load(os.path.join(YER, 'uydu.jpg')); tex.interpolation = 'Cubic'
-nt.links.new(tex.outputs[0], bs.inputs['Base Color'])
+# uzaklık pusu: kenar/ufuk gökyüzüne karışsın
+cd = nt.nodes.new('ShaderNodeCameraData'); mr = nt.nodes.new('ShaderNodeMapRange')
+mr.inputs[1].default_value = 900.; mr.inputs[2].default_value = 2600.; mr.inputs[3].default_value = 0.; mr.inputs[4].default_value = .92
+nt.links.new(cd.outputs['View Distance'], mr.inputs[0])
+mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'
+nt.links.new(mr.outputs[0], mx.inputs['Factor']); nt.links.new(tex.outputs[0], mx.inputs['A']); mx.inputs['B'].default_value = (.62, .70, .80, 1)
+nt.links.new(mx.outputs['Result'], bs.inputs['Base Color'])
 # su: koyu-mavi pikseller parlak (yansıma), kara mat
 img = np.asarray(Image.open(os.path.join(YER, 'uydu.jpg')).convert('RGB'), np.float32)
 lum = img.mean(2); su = ((img[..., 2] > img[..., 0] + 4) & (lum < 95)) | (lum < 38)
 from PIL import ImageFilter
-rimg = Image.fromarray(np.where(su, 18, 235).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2))
+rimg = Image.fromarray(np.where(su, 60, 235).astype(np.uint8))
 rp = os.path.join(OUT, '_rough.png'); rimg.save(rp)
 rt = nt.nodes.new('ShaderNodeTexImage'); rt.image = bpy.data.images.load(rp); rt.image.colorspace_settings.name = 'Non-Color'
 nt.links.new(rt.outputs[0], bs.inputs['Roughness'])
-try: bs.inputs['Specular IOR Level'].default_value = .35
+try: bs.inputs['Specular IOR Level'].default_value = .22
 except Exception: pass
 ob.data.materials.append(m)
 
@@ -83,9 +87,9 @@ GUN = MANS + math.radians(140)   # güneş mansap kamerasının çaprazından: g
 for k, v in dict(sun_elevation=math.radians(34), sun_rotation=GUN, altitude=500., air_density=1.0, dust_density=1.6, sun_intensity=.7).items():
     try: setattr(sky, k, v)
     except Exception: pass
-bg.inputs['Strength'].default_value = .35
+bg.inputs['Strength'].default_value = .28
 wn.links.new(sky.outputs[0], bg.inputs[0]); wn.links.new(bg.outputs[0], wo.inputs[0])
-sl = bpy.data.lights.new('Gunes', 'SUN'); sl.energy = 3.6; sl.angle = math.radians(1.2); sl.color = (1, .96, .9)
+sl = bpy.data.lights.new('Gunes', 'SUN'); sl.energy = 2.9; sl.angle = math.radians(1.2); sl.color = (1, .96, .9)
 so = bpy.data.objects.new('Gunes', sl); sc.collection.objects.link(so)
 so.rotation_euler = (math.radians(90 - 34), 0, GUN + math.pi / 2)
 
@@ -104,8 +108,8 @@ def kamera(u):
     """u 0..1: yüksekten iniş + mansaptan yay"""
     k = ez(min(1, u / .35))                   # ilk %35: iniş
     az = MANS + math.radians(-28 + 56 * ez(u))
-    r = 520 - 300 * k - 40 * ez(max(0, (u - .35) / .65))
-    hgt = 620 - 430 * k - 30 * ez(max(0, (u - .35) / .65))
+    r = 600 - 260 * k - 40 * ez(max(0, (u - .35) / .65))
+    hgt = 680 - 360 * k - 40 * ez(max(0, (u - .35) / .65))
     p = np.array([r * math.cos(az), r * math.sin(az), hgt])
     p[2] = max(p[2], h_at(p[0], p[1]) + 45)
     hedef = np.array([-35 * math.cos(MANS), -35 * math.sin(MANS), 0.])   # barajın biraz membası: göl de kadraja girsin

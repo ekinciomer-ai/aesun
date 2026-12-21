@@ -74,7 +74,7 @@ def ciz(c, f):
         a = 1-cl((u-.30)/.06) if i == 0 else 0
         if a > 0: yaz(c, 'MEYVESİNİ', W/2, 262, 104, (1, 1, 1), 20, a); yaz(c, 'TOPRAĞA GÖMEN BİTKİ', W/2, 360, 78, SARI, 18, a)
     if i == 1:
-        etiket(c, 'KÖK', *P['kok'], P['kok'][0]+260, P['kok'][1]+130, anim(.20, .50), KIR); a = anim(.48, .98)
+        etiket(c, 'KÖK', P['kok'][0]+10, P['kok'][1]+190, P['kok'][0]+270, P['kok'][1]+270, anim(.20, .50), KIR); a = anim(.48, .98)
         if a: k = pop(a); c.save(); c.translate(W/2, 330); c.scale(k, k); yaz(c, 'BAKLAGİL', 0, 0, 112, YES, 20); yaz(c, 'nohut · fasulye · yer fıstığı', 0, 74, 46, (1, 1, 1), 12); c.restore()
     if i == 2:
         a = anim(.04, .62, .3); b = anim(.70, .99, .3)

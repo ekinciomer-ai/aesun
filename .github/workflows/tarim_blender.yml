@@ -1,0 +1,56 @@
+name: Tarım kanalı · Blender render
+# YAYINLAMAZ. icerik/tarim_kanal/<bolum>/sahne.py dosyasını Cycles ile parçalara bölüp render eder (ücretsiz GitHub makineleri).
+# Parça mp4'leri "tarim-<bolum>-parcalar" dalına konur; kurgu sohbet tarafında yapılır. En çok 16 makine: diğer işlere yer kalsın.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['icerik/tarim_kanal/*/RENDER']
+permissions: {contents: write}
+concurrency: {group: tarim-blender, cancel-in-progress: false}
+jobs:
+  hazirla:
+    runs-on: ubuntu-24.04
+    outputs: {bolum: "${{ steps.a.outputs.bolum }}", gen: "${{ steps.a.outputs.gen }}", orn: "${{ steps.a.outputs.orn }}", parca: "${{ steps.a.outputs.parca }}", n: "${{ steps.a.outputs.n }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: icerik/tarim_kanal}
+      - id: a
+        run: cat icerik/tarim_kanal/SON_RENDER.txt >> $GITHUB_OUTPUT
+  render:
+    needs: hazirla
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix: {parca: "${{ fromJSON(needs.hazirla.outputs.parca) }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: icerik/tarim_kanal}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - name: Kur
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libxi6 libxkbcommon0 libsm6 libgl1 libxrender1 libxxf86vm1 libxfixes3 >/dev/null
+          pip install -q bpy==5.3.1 numpy
+      - name: Render
+        run: |
+          cd icerik/tarim_kanal/${{ needs.hazirla.outputs.bolum }}
+          NF=$(python3 -c "import json;print(int(round(sum(json.load(open('dur.json')))*24)))"); P=${{ matrix.parca }}; S=${{ needs.hazirla.outputs.n }}
+          A=$(( P*NF/S + 1 )); B=$(( (P+1)*NF/S )); echo "kareler $A-$B / $NF"
+          python3 sahne.py dur.json $A $B /tmp/k ${{ needs.hazirla.outputs.gen }} ${{ needs.hazirla.outputs.orn }} 2>&1 | grep -E '^NOT:|Error|Traceback'
+          [ $(ls /tmp/k | wc -l) -eq $((B-A+1)) ]
+          ffmpeg -loglevel error -y -framerate 24 -start_number $A -i /tmp/k/f_%05d.png -c:v libx264 -preset slow -crf 11 -pix_fmt yuv420p /tmp/parca_$(printf %02d $P).mp4; ls -la /tmp/parca_*.mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: "tarim-parca-${{ matrix.parca }}", path: "/tmp/parca_*.mp4", retention-days: 5}
+  topla:
+    needs: [hazirla, render]
+    if: always() && needs.hazirla.result == 'success'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: "tarim-parca-*", path: /tmp/p, merge-multiple: true}
+      - run: |
+          cd /tmp/p && ls -la && git init -q && git config user.name aesun-yayin && git config user.email yayin@aksarayenerji.net
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"; git checkout -q --orphan c && git add -A && git commit -qm "Tarım parçaları" && git push -q -f origin HEAD:tarim-${{ needs.hazirla.outputs.bolum }}-parcalar

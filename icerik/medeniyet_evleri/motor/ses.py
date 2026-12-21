@@ -8,18 +8,16 @@ def koy(b,s,t,g=1.):
     if n>0:b[i:i+n]+=s[:n]*g
 def bant(n,a,b):
     f=np.fft.rfft(rng.standard_normal(n));q=np.fft.rfftfreq(n,1/R);f*=np.exp(-((np.log(q+1)-np.log((a*b)**.5))/(np.log(b/a)/1.6))**2);s=np.fft.irfft(f,n);return (s/np.abs(s).max()).astype(np.float32)
-def vin(d=.45,a=350,b=2600):
-    n=int(d*R);u=np.linspace(0,1,n);return bant(n,a,b)*np.sin(np.pi*u**.7)**2
+# Geçişlerde 'vışh' sesi yok (Ömer istemedi, 22 Ara 2026)
 def tik(f=520):
     n=int(.16*R);t=np.arange(n)/R;return ((np.sin(2*np.pi*f*t*(1+.6*np.exp(-t*60)))+.4*np.sin(2*np.pi*f*2.76*t)*np.exp(-t*40))*np.exp(-t*34)).astype(np.float32)
 def tas(d=1.7):
     n=int(d*R);u=np.linspace(0,1,n);g=np.repeat(rng.random(n//900+1),900)[:n];g=np.convolve(g,np.ones(700)/700,'same')
-    return (bant(n,60,420)*(.4+.9*g)+.35*bant(n,700,3000)*g)*np.minimum(1,u*8)*(1-u)**.8
+    return (bant(n,60,420)*(.4+.9*g))*np.minimum(1,u*8)*(1-u)**.8
 for s in T['ses']:
     p=f"{D}/ses/{s['ad']}.wav"
     if os.path.exists(p):koy(V,oku(p),s['b'])
 for i,c in enumerate(T['cekim']):
-    if i:koy(X,vin(),c['b']-.12,.16)
     if c.get('ozel')=='cati':koy(X,tas(),c['b']+.2,.55)
     if c.get('ozel')=='gece':
         n=int((c['s']-c['b'])*R);t=np.arange(n)/R;cr=np.sin(2*np.pi*4300*t)*(np.sin(2*np.pi*17*t)>.2)*(np.sin(2*np.pi*1.3*t)>-.1)*np.clip((t-1)/1.5,0,1);koy(X,cr.astype(np.float32),c['b'],.018)

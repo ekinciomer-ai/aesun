@@ -8,3 +8,4 @@
 Hattuşa (Hitit) · Göbeklitepe çevresi · Efes yamaç evleri (Roma) · Roma apartmanı (insula) · Göktürk/Oğuz otağı · Sümer evi · Mısır işçi köyü Deir el-Medine · Kapadokya yeraltı şehri · Osmanlı hayatlı evi
 
 Ses notu: Charon sesi 1.1 kat hızlandırılır (atempo). Müzik Üret sırası uzunsa `video/arac/muzik_sentez.py cikti.wav 7 <süre>` (hicaz dizisi, telifsiz).
+Geçişlerde 'vışh' (whoosh) efekti KULLANILMAZ (Ömer, 22 Ara 2026).

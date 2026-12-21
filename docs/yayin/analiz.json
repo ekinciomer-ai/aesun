@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-21T19:21+03:00",
+ "olusturma": "2026-12-21T19:31+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -1171,8 +1171,8 @@
    "seri": "Wild Path",
    "karar": "DURDUR",
    "neden": "son 3 videonun hiçbiri tutmadı, tutma oranı %0",
-   "olculen": 3,
-   "erken": 5,
+   "olculen": 4,
+   "erken": 4,
    "medyan_48sa": 0,
    "tutma_orani": 0,
    "izlenme_yuzde": null,
@@ -1487,15 +1487,15 @@
   }
  ],
  "esikler": {
-  "Ömür Dediğin": 285,
-  "Antik Stüdyo": 637,
-  "Wild Path": 50,
-  "Kozmos Lab TR": 258,
-  "Yolu Seç !": 75573,
-  "LVL MAX": 3315,
-  "Camino Salvaje": 50,
-  "Kozmos Lab": 103,
   "Ancient Studio": 219,
+  "Wild Path": 50,
+  "Camino Salvaje": 50,
+  "LVL MAX": 3315,
+  "Antik Stüdyo": 637,
+  "Yolu Seç !": 75573,
+  "Kozmos Lab": 103,
+  "Kozmos Lab TR": 258,
+  "Ömür Dediğin": 285,
   "Nasıl Yapıldı": 261,
   "Estudio Antiguo": 234
  },
@@ -1824,6 +1824,10 @@
   },
   "Wild Path": {
    "01:00": {
+    "n": 1,
+    "medyan": 0
+   },
+   "03:00": {
     "n": 1,
     "medyan": 0
    },
@@ -2454,7 +2458,7 @@
   "Kozmos Lab TR: son 6 Short'tan 3 tanesi tuttu (eşik 258 izlenme / 48 sa).",
   "LVL MAX: son 6 Short'tan 0 tanesi tuttu (eşik 3315 izlenme / 48 sa).",
   "Nasıl Yapıldı: son 6 Short'tan 6 tanesi tuttu (eşik 261 izlenme / 48 sa).",
-  "Wild Path: son 3 Short'tan 0 tanesi tuttu (eşik 50 izlenme / 48 sa).",
+  "Wild Path: son 4 Short'tan 0 tanesi tuttu (eşik 50 izlenme / 48 sa).",
   "Yolu Seç !: son 6 Short'tan 0 tanesi tuttu (eşik 75573 izlenme / 48 sa).",
   "Ömür Dediğin: son 6 Short'tan 3 tanesi tuttu (eşik 285 izlenme / 48 sa).",
   "Ancient Studio · Gündem + Tarih: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
@@ -2557,11 +2561,6 @@
  ],
  "en_zayif": [
   {
-   "kanal": "LVL MAX",
-   "baslik": "Emekli Polis Köpeğinin Minik Yavru Kedilere Nazikliği Kalpleri Eritti! #shorts",
-   "i48": 0
-  },
-  {
    "kanal": "Wild Path",
    "baslik": "GIANT GRIZZLY vs MOTHER GOAT — The cliff ledge collapsed #shorts",
    "i48": 0
@@ -2569,6 +2568,11 @@
   {
    "kanal": "Wild Path",
    "baslik": "THE CLIFF THAT STOPPED THE BEAR — The wolverine slipped through #shorts",
+   "i48": 0
+  },
+  {
+   "kanal": "Wild Path",
+   "baslik": "ONE PAIR OF SHORT HORNS — Face-off on the cliff #shorts",
    "i48": 0
   },
   {

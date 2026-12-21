@@ -10,7 +10,7 @@ import re as _re
 if _re.fullmatch(r"-?[0-9.]+,-?[0-9.]+", T):
     lat0, lon0 = map(float, T.split(','))
 else:
-    u = 'https://en.wikipedia.org/w/api.php?' + urllib.parse.urlencode({'action': 'query', 'prop': 'coordinates', 'titles': T, 'format': 'json'})
+    u = 'https://en.wikipedia.org/w/api.php?' + urllib.parse.urlencode({'action': 'query', 'prop': 'coordinates', 'titles': T, 'format': 'json', 'redirects': 1})
     d = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'aesun-baraj/1.0'})))
     c = list(d['query']['pages'].values())[0]['coordinates'][0]; lat0, lon0 = c['lat'], c['lon']
 print('NOT: koordinat', T, lat0, lon0)

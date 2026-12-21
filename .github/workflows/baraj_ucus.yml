@@ -32,10 +32,10 @@ jobs:
           python3 icerik/baraj/bl/ucus.py "$GITHUB_WORKSPACE/icerik/baraj/$Y" $S 1 $NF /tmp/k ${{ inputs.genislik }} ${{ inputs.ornek }} 2>&1 | grep -E '^NOT:|Error|Traceback|line [0-9]'
           mkdir -p /tmp/o && cd /tmp/o
           if [ -n "$UCUS_KARELER" ]; then
-            for f in /tmp/k/f_*.png; do ffmpeg -loglevel error -y -i $f -vf scale=360:-1 -q:v 3 $(basename $f .png).jpg; done
+            cp /tmp/k/baraj_ekran.json . ; for f in /tmp/k/f_*.png; do ffmpeg -loglevel error -y -i $f -vf scale=360:-1 -q:v 3 $(basename $f .png).jpg; done
           else
             ffmpeg -loglevel error -y -framerate 24 -i /tmp/k/f_%05d.png -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p ucus.mp4
-            ffmpeg -loglevel error -y -ss 4 -i ucus.mp4 -frames:v 1 -vf scale=360:-1 -q:v 3 orta.jpg
+            cp /tmp/k/baraj_ekran.json . ; ffmpeg -loglevel error -y -ss 4 -i ucus.mp4 -frames:v 1 -vf scale=360:-1 -q:v 3 orta.jpg
           fi
           git init -q && git config user.name aesun-yayin && git config user.email yayin@aksarayenerji.net
           git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"; git checkout -q --orphan "ucus-$AD"

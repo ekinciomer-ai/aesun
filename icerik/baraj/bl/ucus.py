@@ -73,7 +73,12 @@ rimg = Image.fromarray(np.where(su, 60, 235).astype(np.uint8))
 rp = os.path.join(OUT, '_rough.png'); rimg.save(rp)
 rt = nt.nodes.new('ShaderNodeTexImage'); rt.image = bpy.data.images.load(rp); rt.image.colorspace_settings.name = 'Non-Color'
 nt.links.new(rt.outputs[0], bs.inputs['Roughness'])
-try: bs.inputs['Specular IOR Level'].default_value = .22
+# parlaklık yalnız suda: speküler = (1 - pürüzlülük) * 0.4
+m1 = nt.nodes.new('ShaderNodeMath'); m1.operation = 'SUBTRACT'; m1.inputs[0].default_value = 1.
+nt.links.new(rt.outputs[0], m1.inputs[1])
+m2 = nt.nodes.new('ShaderNodeMath'); m2.operation = 'MULTIPLY'; m2.inputs[1].default_value = .4
+nt.links.new(m1.outputs[0], m2.inputs[0])
+try: nt.links.new(m2.outputs[0], bs.inputs['Specular IOR Level'])
 except Exception: pass
 ob.data.materials.append(m)
 
@@ -120,6 +125,9 @@ def bak(p, t):
     return (math.pi / 2 + pit, 0, yaw - math.pi / 2)
 
 KL = [int(x) for x in os.environ.get('UCUS_KARELER', '').split(',') if x.strip()]
+from bpy_extras.object_utils import world_to_camera_view
+from mathutils import Vector
+EKRAN = {}
 for f in (KL or range(F0, F1 + 1)):
     u = (f - 1) / max(1, NF - 1)
     p, t = kamera(u)
@@ -129,6 +137,8 @@ for f in (KL or range(F0, F1 + 1)):
         if ok: break
         p[2] += 8
     co.location = p.tolist(); co.rotation_euler = bak(p, t)
+    v = world_to_camera_view(sc, co, Vector((0, 0, h_at(0, 0) + 2))); EKRAN[f] = [round(v.x, 4), round(1 - v.y, 4)]
     sc.frame_set(f); sc.render.filepath = os.path.join(OUT, f'f_{f:05d}.png')
     bpy.ops.render.render(write_still=True)
+json.dump(EKRAN, open(os.path.join(OUT, 'baraj_ekran.json'), 'w'))
 print('NOT: ucus bitti', YER, F0, F1, 'mansap', round(math.degrees(MANS)))

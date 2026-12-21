@@ -172,6 +172,15 @@ def sira_kat(cr, t, d, i):
     altyazi(cr, ekran(PAR[ADLAR[i + 1]]), t - .1, VD[i + 1])
     yazi(cr, f"Görüntü: {UY.get(e['k'], 'Contains modified Copernicus Sentinel data')} · Arazi: Copernicus DEM GLO-30", W / 2, 1890, 19, GRI, .75, NW, 1, False)
 
+def isaret(cr, x, y, t, d):
+    a = seg(t, 2.2, 2.6) * (1 - seg(t, d - .8, d - .3))
+    if a <= 0 or not (40 < x < W - 40 and 700 < y < 1150): return
+    ph = (t * .9) % 1
+    cr.new_sub_path(); cr.arc(x, y, 12, 0, 7); cr.set_source_rgba(*ACC, a); cr.set_line_width(4); cr.stroke()
+    cr.new_sub_path(); cr.arc(x, y, 14 + 40 * ph, 0, 7); cr.set_source_rgba(*ACC, a * (1 - ph)); cr.set_line_width(3); cr.stroke()
+    cr.move_to(x, y - 16); cr.line_to(x, y - 70); cr.set_source_rgba(*ACC, a); cr.set_line_width(3); cr.stroke()
+    kutu(cr, x - 82, y - 116, 164, 46, 23, ACC, a); yazi(cr, 'BARAJ SETİ', x, y - 84, 24, KOY, a, hiza=1, golge=False)
+
 def kapanis(cr, t, d):
     cr.set_source_rgba(.03, .06, .11, .82 * seg(t, 0, .5)); cr.paint()
     a = seg(t, .2, .7)
@@ -202,6 +211,9 @@ class Kaynak:
     def __init__(s, e, d):
         s.e = e; s.d = d; s.p = None; f = os.path.join(UC, f"ucus-{e['k']}", 'ucus.mp4') if UC else ''
         s.n = 0
+        s.ek = {}
+        try: s.ek = json.load(open(os.path.join(UC, f"ucus-{e['k']}", 'baraj_ekran.json')))
+        except Exception: pass
         if f and os.path.exists(f):
             s.p = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-i', f, '-vf', f'scale={W}:{H}:flags=lanczos,eq=saturation=1.06', '-f', 'rawvideo', '-pix_fmt', 'bgra', '-'], stdout=subprocess.PIPE)
             s.son = None
@@ -237,7 +249,10 @@ def ciz(f):
         buf = kaynak[i].kare(min(tl + DUR[si - 1], DUR[si - 1] + 6))
     srf = cairo.ImageSurface.create_for_data(buf, cairo.FORMAT_RGB24, W, H, W * 4); cr = cairo.Context(srf)
     if si == 0: giris(cr, tl, DUR[0])
-    elif si <= len(L): sira_kat(cr, tl, DUR[si], si - 1)
+    elif si <= len(L):
+        ek = kaynak[si - 1].ek.get(str(int(tl * FPS) + 1))
+        if ek: isaret(cr, ek[0] * W, ek[1] * H, tl, DUR[si])
+        sira_kat(cr, tl, DUR[si], si - 1)
     else: kapanis(cr, tl, DUR[si])
     # bölüm geçişi: kısa beyaz parlama
     if si > 0 and tl < .12: cr.set_source_rgba(1, 1, 1, .55 * (1 - tl / .12)); cr.paint()

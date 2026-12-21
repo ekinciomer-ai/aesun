@@ -94,3 +94,8 @@ Yazım: `- [tarih verildi] konu · (varsa not)`
 - [20.12.2026] Motorine 3,19 TL zam (22 Aralık) ↔ Diesel motoru 1900 Paris'te yer fıstığı yağıyla · AS_GT_DIESEL1900 · önerilen 21.12 13:00 (gündem, otomatik, 2D)
 - [20.12.2026] Trabzonspor–Kocaelispor (21 Aralık) ↔ birleşmeyle doğan iki kulüp, 24.04.1966 ve 02.08.1967 · AS_SP_KOCAELI1966 · önerilen 21.12 16:30 (gündem, otomatik, eskiz)
 - [20.12.2026] Yılbaşı / Noel Baba ↔ Demre'li Aziz Nikolaos, 1087 Bari, 2024 lahit · AS_GT_NIKOLAOS · önerilen 21.12 19:30 (gündem, otomatik, 2D)
+
+- [21.12.2026] Evlilik kredisi 250 bin TL ↔ mecburi evlenme teklifi 22 Şubat 1921 · AS_GT_EVLENME1921 · önerilen 22.12 10:00 (gündem, otomatik, eskiz)
+- [21.12.2026] Ardahan −24 derece ↔ Celsius'un ters termometresi 1742 · AS_GT_CELSIUS1742 · önerilen 22.12 13:00 (gündem, otomatik, 2D)
+- [21.12.2026] AB'den TikTok'a 1,91 milyar avro ceza ↔ 18. yüzyılda "okuma vebası", 1737 roman yasağı girişimi, Werther 1774 · AS_GT_ROMAN1774 · önerilen 22.12 16:30 (gündem, otomatik, eskiz)
+- [21.12.2026] Yılbaşı geri sayımı ↔ takvim ve saat kanunları 26 Aralık 1925, 1341→1926 · AS_GT_TAKVIM1926 · önerilen 22.12 19:30 (gündem, otomatik, 2D)

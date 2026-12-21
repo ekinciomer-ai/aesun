@@ -28,7 +28,7 @@ Bu dosya, her gün çalışan zamanlanmış görevin adım adım tarifidir. Örn
 6. **Kurgu:** `kurgu_tr.json` = {toplam, dil, sahneler[{ad,bas,son,etiket,b1,b2}], kelimeler, anahtar}. Sahne başları tetik kelimelerin zamanından (sıralı eşleme).
 7. **Müzik:** numpy ile özgün sentez (`muzik.wav`, ~60 sn, sonda 3 sn kısılma). Her videoda farklı.
 8. **Ön kontrol:** puppeteer/playwright ile 9–12 kare kontak sayfası; çakışma (damga–altyazı, yazı–çizim) düzeltilir.
-9. **Render:** `video_render.yml` (dizin, kurgu_tr.json, 916, anlatim_tr.mp3, muzik.wav, ad `<KOD>_TR`, parca 8) → sunucuya `/opt/aesun/video_bekleyen/<KOD>_TR.mp4`, önizleme `video-onizleme` dalında. Ses -14/-15 LUFS kontrolü.
+9. **Render:** `video_render.yml` (dizin, kurgu_tr.json, 916, anlatim_tr.mp3, muzik.wav, ad `<KOD>_TR`, parca 8) → sunucuya `/opt/aesun/video_bekleyen/<KOD>_TR.mp4`, önizleme `video-onizleme` dalında. Ses -14/-15 LUFS kontrolü. Render öncesi `anlatim_tr.mp3` sonuna sessizlik eklenir (`ffmpeg -af apad=whole_dur=<toplam+0.1>`); yoksa video anlatımla birlikte biter ve kapanış kartı kesilir.
 10. **Teslim:** `sunucu/havuz/teslim/AS_GT_<KOD>.json` (örnek: AS_GT_CIFTBOZAN.json; `ekran_yazisi: "tasarim"`, `sentetik: true`, `platformlar: ["youtube"]`, `onerilen_yayin`, açıklamada kaynaklar) + `sunucu/islem_<kod>_teslim.sh` → `sunucu_islem.yml`. Sonuç "onay_bekliyor" olmalı; engel çıkarsa düzelt.
 
 ## Gün sonu

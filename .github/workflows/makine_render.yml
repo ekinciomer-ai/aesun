@@ -43,7 +43,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {pattern: "parca-*", path: /tmp/p, merge-multiple: true}
       - run: |
-          sudo apt-get install -y -qq ffmpeg >/dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           cd /tmp/p && for f in parca_*.mp4; do echo "file '$f'"; done > l.txt && ffmpeg -loglevel error -y -f concat -safe 0 -i l.txt -c copy /tmp/ham.mp4 && ls -la /tmp/ham.mp4
       - name: Önizleme dalına koy (makine-<konu>; ana dala dokunmaz)
         env: {KONU: "${{ inputs.konu }}", TOK: "${{ github.token }}"}

@@ -11,14 +11,45 @@ def fn(b,w=800):
 # metin: {ekranda|okunan}
 B=[('s01_kanca',"{2025 Nisan'ının|iki bin yirmi beş nisanının} iki gecesinde, Türkiye'de {36 ilin|otuz altı ilin} meyve bahçeleri dondu. O yıl kirazın {%70'i,|yüzde yetmişi,} elmanın neredeyse yarısı kayboldu. Bir yıl sonra ise tarihin en yüksek bitkisel üretimi bekleniyor. İki yıl arasında ne değişti? Bu videoda rakamlarla anlatıyoruz."),
 ('s02_giris',"Tarım Lab'a hoş geldin. Burada makineyi, yöntemi ve rakamı birlikte anlatıyoruz."),
-('s03_don',"{11 ve 12 Nisan 2025|on bir ve on iki nisan iki bin yirmi beş} gecesi. Ağaçlar çiçekte, yani en hassas dönemde. Sıcaklık Malatya merkezde {−6, −7 dereceye,|eksi altı, yedi dereceye,} Çorum'da {−11'e,|eksi on bire,} Kahramanmaraş'ın yüksek kesimlerinde {−13'e|eksi on üçe} kadar düştü. Tarım ve Orman Bakanı bunu {2014'ten|iki bin on dörtten} sonraki en büyük don olayı olarak tanımladı. Kayısı, kiraz, elma, fındık, ceviz, üzüm. Listede neredeyse her meyve vardı. Peki neden çiçek dönemi bu kadar kritik? Çünkü meyve, çiçeğin içindeki dişi organdan oluşur. Çiçek açıkken {−2 derece|eksi iki derece} bile bu dokuyu öldürmeye yetebilir. Ağaç yaşar ama o yıl ürün vermez."),
+('s03_don',"{11 ve 12 Nisan 2025|on bir ve on iki nisan iki bin yirmi beş} gecesi. Ağaçlar çiçekte, yani en hassas dönemde. Sıcaklık Malatya merkezde {−6, −7 dereceye|eksi altı, yedi dereceye} kadar düştü. Tarım ve Orman Bakanı bunu {2014'ten|iki bin on dörtten} sonraki en büyük don olayı olarak tanımladı. Kayısı, kiraz, elma, fındık, ceviz, üzüm. Peki neden çiçek dönemi bu kadar kritik? Çünkü meyve, çiçeğin içindeki dişi organdan oluşur. Çiçek açıkken {−2 derece|eksi iki derece} bile bu dokuyu öldürmeye yetebilir. Ağaç yaşar ama o yıl ürün vermez."),
 ('s04_fatura',"TÜİK'in {2025|iki bin yirmi beş} verileri kayıpları netleştirdi. Meyve, içecek ve baharat bitkileri {%30,9|yüzde otuz virgül dokuz} düşüşle {19,6 milyon|on dokuz virgül altı milyon} tona indi. Ürün bazında bakınca tablo daha sert. Kiraz {%70,6,|yüzde yetmiş virgül altı,} elma {%48,3,|yüzde kırk sekiz virgül üç,} fındık {%38,5,|yüzde otuz sekiz virgül beş,} zeytin {%34,7,|yüzde otuz dört virgül yedi,} üzüm {%27,5|yüzde yirmi yedi virgül beş} azaldı. Sorun yalnızca meyvede değildi. Kuraklık tarlayı da vurdu. Tahıl üretimi {%12,3|yüzde on iki virgül üç} düşüşle {34,2 milyon|otuz dört virgül iki milyon} tona geriledi. Buğday {17,9 milyon|on yedi virgül dokuz milyon} ton, arpa ise {%26'ya|yüzde yirmi altıya} yakın kayıpla {6 milyon|altı milyon} ton oldu. Tek istisna mısırdı. Sulu tarımla yetiştirildiği için {%4,9|yüzde dört virgül dokuz} arttı."),
-('s05_misir',"Buğday ve arpa çoğunlukla kuru tarımla, yani yalnızca yağmura bağlı yetişir. Mısır ise büyük oranda sulanır. Yağmur azaldığında, sulamanın olduğu yerde verim korunur. Bu, kanalda sık söyleyeceğimiz bir şey. Suyu kontrol eden, verimi de kontrol eder."),
+('s05_misir',"Buğday ve arpa çoğunlukla kuru tarımla, yani yalnızca yağmura bağlı yetişir. Mısır ise büyük oranda sulanır. Yağmur azaldığında, sulamanın olduğu yerde verim korunur. Suyu kontrol eden, verimi de kontrol eder."),
 ('s06_rekor',"{2026'ya|iki bin yirmi altıya} gelince tablo tersine döndü. TÜİK'in ikinci tahminine göre tahıl üretimi {%30,9|yüzde otuz virgül dokuz} artışla {44,8 milyon|kırk dört virgül sekiz milyon} tona çıkıyor. Buğday {%37,9|yüzde otuz yedi virgül dokuz} artışla {24,8 milyon|yirmi dört virgül sekiz milyon} ton, arpa {%66,7|yüzde altmış altı virgül yedi} artışla {10 milyon|on milyon} ton. Meyvede sıçrama daha büyük. {%60,8|yüzde altmış virgül sekiz} artışla {31,5 milyon|otuz bir virgül beş milyon} ton. Kiraz neredeyse dört katına çıkıyor, elma iki katına yaklaşıyor, fındık {%62,6|yüzde altmış iki virgül altı} artıyor. Bunun ana nedeni basit. Don olmadı ve yağış normale döndü. Bir de alternans etkisi var. Bir yıl ürün vermeyen ağaç enerjisini biriktirir ve ertesi yıl daha fazla meyve bağlar. Yani {2026|iki bin yirmi altı} rekoru bir mucizeden çok, kötü bir yılın ardından gelen doğal bir toparlanma."),
 ('s07_teknoloji',"Asıl soru şu. Bir sonraki don geldiğinde ne yapacağız? Dünyada ve Türkiye'de kullanılan dört yöntem var. {1.|Bir.} Rüzgâr makineleri. Don gecesi soğuk hava yere çöker, yaklaşık {10–15 metre|on, on beş metre} yukarıda ise daha sıcak bir katman kalır. Dev pervaneler bu sıcak havayı aşağı indirerek bahçeyi birkaç derece ısıtır. {2.|İki.} Üstten yağmurlama. Ağaca sürekli su püskürtülür. Su donarken ısı açığa çıkarır ve buzun içindeki çiçek sıfır derece civarında kalır. {3.|Üç.} Sensör ve erken uyarı. Bahçedeki sıcaklık ve nem sensörleri, kritik eşik geldiğinde telefona alarm gönderir. Önlem için saatler kazanılır. {4.|Dört.} Sigorta. TARSİM kapsamındaki don sigortası, teknolojinin yetmediği yerde geliri korur. Bu teknolojilerin bir kısmı, Kırsal Kalkınma Yatırımlarının Desteklenmesi programında {%50 ile %70|yüzde elli ile yetmiş} arası hibe kapsamında. Hangi şartlarda başvurulabileceğini ayrı bir videoda anlatacağız."),
 ('s08_cevap',"Özetleyelim. {2025'teki|iki bin yirmi beşteki} kayıp iki şeyden geldi. Çiçek dönemine denk gelen don ve kuraklık. {2026'daki|iki bin yirmi altıdaki} rekor ise büyük ölçüde hava koşullarının normale dönmesi ve ağaçların toparlanmasından geliyor. Yani rekor yıl, riskin geçtiği anlamına gelmiyor. Meyve bahçen varsa öncelik sırası şöyle."),
 ('s08b_cevap_son',"Önce sıcaklık sensörü ve sigorta. Sonra bahçenin büyüklüğüne göre rüzgâr makinesi ya da yağmurlama."),
 ('s09_kapanis',"Bir sonraki videoda biçerdöverin içine giriyoruz. Başak bıçağa değdikten sonra içeride neler oluyor? Üç boyutlu olarak parça parça göstereceğiz. Kaçırmamak için abone ol. Hangi makineyi ya da ürünü anlatmamızı istersin? Yorumlara yaz.")]
+# Vox'un cümle aralarına ürettiği uğultu/cızırtı: (başla, bitir) sn; yerine kısa es konur
+KES=dict(s01_kanca=[(14.95,23.13)],s03_don=[(7.30,8.46),(11.73,15.29,.05),(25.52,42.84),(54.49,56.15)],s04_fatura=[(26.40,27.52),(31.2,38.12)],s05_misir=[(11.37,15.98),(18.83,99)],
+ s07_teknoloji=[(16.70,28.28),(33.15,35.05),(71.36,75.03)],s08_cevap=[(3.84,5.86),(8.12,8.45)],s09_kapanis=[(5.66,14.28),(21.76,99)])
+ES=.42
+import difflib
+def temizle(a,ks):
+    P=[];p=0;f=int(.02*SR)
+    for x,y,*es in ks:
+        es=es[0] if es else ES;b=a[int(p*SR):int(x*SR)].copy();b[-f:]*=np.linspace(1,0,f)
+        if p:b[:f]*=np.linspace(0,1,f)
+        P+=[b,np.zeros(int(es*SR) if y<99 else 1)];p=y
+    b=a[int(p*SR):].copy()
+    if len(b)>f and p:b[:f]*=np.linspace(0,1,f)
+    return np.concatenate(P+[b]) if ks else a
+def ugultu(a):
+    # sessizlikler arasında kalan, 700 Hz üstü hiç olmayan mırıltı adalarını sustur
+    h=480;e=np.sqrt(np.convolve(a**2,np.ones(h)/h,'same'))[::h];on=e>.005;i=0;a=a.copy();f=int(.02*SR)
+    while i<len(on):
+        if not on[i]:i+=1;continue
+        j=i
+        while j<len(on) and on[j:j+6].any():j+=1
+        p,q=max(0,i-4)*h,min(len(a),(j+4)*h);F=np.abs(np.fft.rfft(a[p:q]))**2;fr=np.fft.rfftfreq(q-p,1/SR)
+        if j-i>=8 and F[(fr>700)].sum()/F[fr>60].sum()<.006 and e[i:j].max()<.05:print('uğultu silindi',round(p/SR,2),round(q/SR,2));a[p:q]=0
+        i=j
+    return a
+def tasi(z,ks):
+    d=0
+    for x,y,*es in ks:
+        if z>=y:d+=y-x-(es[0] if es else ES)
+        elif z>x:return x-d
+    return z-d
 def oku(f,ex=''):
     return np.frombuffer(subprocess.run(f'ffmpeg -v error -i {f} {ex} -ac 1 -ar {SR} -f f32le -',shell=True,capture_output=True).stdout,np.float32).copy()
 YENI=os.path.exists('ses/tl01_s02_giris.mp3') and os.path.exists('ses/tl01_s09_kapanis.mp3')
@@ -26,7 +57,10 @@ t=.4;SEC=[];V=[]
 for ad,m in B:
     f=f'ses/tt01b_{ad}.mp3'
     if YENI and ad[:3] in('s02','s09'):f=f'ses/tl01_{ad}.mp3'
-    a=oku(f,'-af highpass=f=65,loudnorm=I=-16:TP=-2:LRA=7');n=480
+    kj=f"/home/claude/aesun/icerik/tarim_teknik/kelimeler/{f[4:-4]}.json";KJ=json.load(open(kj)) if os.path.exists(kj) else []
+    a=temizle(oku(f),KES.get(ad,[]))
+    from scipy.signal import butter,sosfilt
+    a=ugultu(sosfilt(butter(2,65,'high',fs=SR,output='sos'),a));e=np.sqrt(np.convolve(a**2,np.ones(4800)/4800,'same'));a=a*(.115/np.sqrt(np.mean(a[e>.15*np.percentile(e,95)]**2)));a=np.where(np.abs(a)>.6,np.sign(a)*(.6+.35*np.tanh((np.abs(a)-.6)/.35)),a);n=480
     e=np.sqrt(np.convolve(a**2,np.ones(n)/n,'same'))[::n];s=e>.011;ix=np.where(s)[0];i0,i1=max(0,ix[0]-5),ix[-1]+12;a=a[i0*n:i1*n];s=s[i0:i1].copy()
     k=0
     while k<len(s):
@@ -43,6 +77,20 @@ for ad,m in B:
         tok.append((d,len(o)+1.5+(4 if o[-1] in '.?!' else 2 if o[-1]==',' else 0)*.0))
     ag=np.array([x[1] for x in tok]);c=np.r_[0,np.cumsum(ag)/ag.sum()];q=lambda v:np.searchsorted(cs,min(v,1))*n/SR
     ws=[dict(k=tok[i][0],a=t+q(c[i]+1e-4),b=t+q(c[i+1]-1e-4)) for i in range(len(tok))]
+    if KJ:
+        nz=lambda x:re.sub(r'[^0-9a-zçğıöşü]','',x.replace('İ','i').replace('I','ı').lower());A=[nz(x[0]) for x in tok];Z=[nz(x['k']) for x in KJ]
+        an={}
+        for i,j,L in difflib.SequenceMatcher(None,A,Z,autojunk=False).get_matching_blocks():
+            for q2 in range(L):an[i+q2]=j+q2
+        for x in list(an):
+            if len(A[x])<3 and not(x-1 in an or x+1 in an):del an[x]
+        z=[None]*(len(tok)+1)
+        for i,j in an.items():z[i]=max(0,tasi(KJ[j]['b'],KES.get(ad,[]))-i0*n/SR)
+        if z[0] is None:z[0]=0.
+        z[-1]=len(a)/SR-.1;ii=[i for i,x in enumerate(z) if x is not None]
+        for p1,p2 in zip(ii,ii[1:]):
+            for q2 in range(p1+1,p2):z[q2]=z[p1]+(z[p2]-z[p1])*(c[q2]-c[p1])/(c[p2]-c[p1])
+        z=np.maximum.accumulate(z);print(ad,'eşleşen',len(an),'/',len(tok));ws=[dict(k=tok[i][0],a=t+z[i],b=t+z[i+1]) for i in range(len(tok))]
     f0=int(.01*SR);a[:f0]*=np.linspace(0,1,f0);a[-f0:]*=np.linspace(1,0,f0)
     V.append((t,a));SEC.append(dict(ad=ad[:4].rstrip('_'),a=t,b=t+len(a)/SR,w=ws));t+=len(a)/SR+(.12 if ad=='s08_cevap' else .5)
 SURE=t+2.2;S={x['ad']:x for x in SEC}
@@ -53,9 +101,9 @@ cl=lambda x:min(1.,max(0.,x));sm=lambda x:(lambda k:k*k*(3-2*k))(cl(x));ot=lambd
 C=[];ek=lambda t,k,o=0,b=0:C.append([t,k,o,b])
 a=S['s01'];ek(0,'k01_10');ek(T('s01','Türkiye'),'k03_7');ek(T('s01','O',0) if 0 else T('s01','kirazın')-.4,'k03_4');ek(T('s01','elmanın'),'k03_12');ek(T('s01','Bir'),'k07_4');ek(T('s01','tarihin')+1.2,'k05_2');ek(T('s01','Bu'),'k13_10')
 ek(S['s02']['a']-.25,'k13_1')
-ek(S['s03']['a']-.25,'k01_0');ek(T('s03','Ağaçlar'),'k01_6');ek(T('s03','Sıcaklık'),'k02_3',0,1);ek(T('s03','Tarım'),'k02_4');ek(T('s03','Kayısı,'),'k08_12');ek(T('s03','elma'),'k08_2');ek(T('s03','fındık'),'k09_0');ek(T('s03','Listede'),'k03_7',3);ek(T('s03','Çünkü'),'k01_6',3.5);ek(T('s03','Çiçek',2),'k01_10',.2);ek(T('s03','Ağaç',1),'k01_0',4)
+ek(S['s03']['a']-.25,'k01_0');ek(T('s03','Ağaçlar'),'k01_6');ek(T('s03','Sıcaklık'),'k02_3',0,1);ek(T('s03','Tarım'),'k02_4');ek(T('s03','Kayısı,'),'k08_12');ek(T('s03','elma'),'k08_2');ek(T('s03','fındık'),'k09_0');ek(T('s03','Çünkü'),'k01_6',3.5);ek(T('s03','Çiçek',2),'k01_10',.2);ek(T('s03','Ağaç',1),'k01_0',4)
 ek(S['s04']['a']-.25,'k08_10');ek(T('s04','Meyve,'),'k02_3',2);ek(T('s04','Ürün'),'k08_12',3,1);ek(T('s04','Sorun'),'k04_3');ek(T('s04','Tahıl'),'k04_1');ek(T('s04','Buğday'),'k05_8');ek(T('s04','arpa'),'k05_2',3);ek(T('s04','Tek'),'k06_1')
-ek(S['s05']['a']-.25,'k12_9');ek(T('s05','Mısır'),'k06_1',4);ek(T('s05','Yağmur'),'k06_9');ek(T('s05','Bu,'),'k10_1')
+ek(S['s05']['a']-.25,'k12_9');ek(T('s05','Mısır'),'k06_1',4);ek(T('s05','Yağmur'),'k06_9');ek(T('s05','Suyu'),'k10_1')
 ek(S['s06']['a']-.25,'k07_2');ek(T('s06',"TÜİK'in"),'k05_8',4,1);ek(T('s06','Meyvede'),'k08_2',3,1);ek(T('s06','Bunun'),'k13_10',3);ek(T('s06','Bir',0),'k02_4',3);ek(T('s06','ertesi'),'k03_12',4);ek(T('s06','Yani'),'k07_4',3)
 ek(S['s07']['a']-.25,'k13_1',3);ek(T('s07','Dünyada'),'k02_3',4);ek(T('s07','1.'),'RUZ');ek(T('s07','2.'),'k10_1',2);ek(T('s07','Su',1),'BUZ');ek(T('s07','3.'),'SEN');ek(T('s07','Önlem'),'k11_2');ek(T('s07','4.'),'k08_10',4);ek(T('s07','Bu',9),'k12_6',0,1)
 ek(S['s08']['a']-.2,'k04_1',4);ek(T('s08',"2026'daki"),'k07_2',4);ek(T('s08','Yani'),'k01_0',2);ek(T('s08','Meyve'),'k03_7',1,1)
@@ -160,14 +208,14 @@ def katman(d,t):
     r(d,t,Z('s03','11'),Z('s03','Ağaçlar')-.1,110,110,'11–12 NİSAN','2025, gece',MAV)
     b,e=Z('s03','Sıcaklık'),Z('s03','Tarım')-.05
     if b<t<e:
-        for i,(ad,v,ti) in enumerate([('Malatya merkez','−6/−7°',Z('s03','−6')),('Çorum','−11°',Z('s03','−11')),('K.Maraş yüksek','−13°',Z('s03','−13'))]):
+        for i,(ad,v,ti) in enumerate([('Malatya merkez','−6/−7°',Z('s03','−6'))]):
             k=ot((t-ti)/.4)
-            if k>0:kutu(d,180+i*530,300+40*(1-k),500,300,26,(14,26,48,int(230*k)));yz(d,430+i*530,420+40*(1-k),v,112,MAV,900,'mm');yz(d,430+i*530,535+40*(1-k),ad,42,w=700,an='mm')
+            if k>0:kutu(d,710+i*530,300+40*(1-k),500,300,26,(14,26,48,int(230*k)));yz(d,960+i*530,420+40*(1-k),v,112,MAV,900,'mm');yz(d,960+i*530,535+40*(1-k),ad,42,w=700,an='mm')
     r(d,t,Z('s03','−2'),Z('s03','Ağaç',1)-.1,110,110,'−2 °C','çiçek için kritik eşik',MAV)
     r(d,t,Z('s04','%30'),Z('s04','Ürün')-.15,110,110,'−%30,9','meyve, içecek, baharat',KIR)
     cubuk(d,t,Z('s04','Ürün'),Z('s04','Sorun')-.1,'2025 ÜRETİM KAYBI',[(n,v,Z('s04',q)) for n,v,q in[('Kiraz',70.6,'%70'),('Elma',48.3,'%48'),('Fındık',38.5,'%38'),('Zeytin',34.7,'%34'),('Üzüm',27.5,'%27')]],75,'Kaynak: TÜİK, bir önceki yıla göre',lambda v:'−%'+tr(v),KIR)
     r(d,t,Z('s04','%12'),Z('s04','Buğday')-.1,110,110,'34,2 M ton','tahıl · −%12,3',KIR);r(d,t,Z('s04','17,9'),Z('s04','arpa')-.1,110,110,'17,9 M ton','buğday',KIR);r(d,t,Z('s04',"%26"),Z('s04','Tek')-.1,110,110,'6 M ton','arpa · yaklaşık −%26',KIR);r(d,t,Z('s04','%4,9'),S['s04']['b']+.2,110,110,'+%4,9','mısır, sulu tarım',YES)
-    r(d,t,Z('s05','kuru'),Z('s05','Mısır')-.1,110,110,'KURU TARIM','yalnızca yağmur',SARI);r(d,t,Z('s05','sulanır'),Z('s05','Bu,')-.2,110,110,'SULU TARIM','verim korunur',MAV)
+    r(d,t,Z('s05','kuru'),Z('s05','Mısır')-.1,110,110,'KURU TARIM','yalnızca yağmur',SARI);r(d,t,Z('s05','sulanır'),S['s05']['b']-.1,110,110,'SULU TARIM','verim korunur',MAV)
     k=ot((t-Z('s05','Suyu'))/.4)*(1-sm((t-S['s05']['b']-.1)/.3))
     if k>0:d.rectangle([0,0,W,H],fill=(6,14,24,int(120*k)));yz(d,960,400,'SUYU KONTROL EDEN',104,(255,255,255,int(255*k)),900,'mm',7);
     if k>0 and t>Z('s05','verimi'):yz(d,960,540,'VERİMİ KONTROL EDER',104,SARI,900,'mm',7)
@@ -215,7 +263,7 @@ def ses():
     n=int(.5*SR);wh=sum(bant(r.standard_normal(n),250+k*330,700+k*520)*np.exp(-((np.arange(n)/n-(k+.8)/6)/.16)**2) for k in range(6));wh/=np.abs(wh).max();uu=np.arange(int(.14*SR))/SR;po=np.sin(2*np.pi*(600*uu+900*uu*uu))*np.exp(-uu*34)
     def koy(t,x,g):i=int(max(0,t)*SR);x=x[:max(0,N-i)];fx[i:i+len(x)]+=x*g
     for x in SEC[1:]:koy(x['a']-.4,wh,.26)
-    for s,k in[('s01','36'),('s01','%70'),('s01','elmanın'),('s01','tarihin'),('s03','−6'),('s03','−11'),('s03','−13'),('s03','−2'),('s04','%30'),('s04','%70'),('s04','%48'),('s04','%38'),('s04','%34'),('s04','%27'),('s04','%12'),('s04','17,9'),('s04','%26'),('s04','%4,9'),('s05','kuru'),('s05','sulanır'),('s06','44,8'),('s06','24,8'),('s06','10'),('s06','31,5'),('s06','alternans'),('s07','1.'),('s07','2.'),('s07','3.'),('s07','4.'),('s07','%50'),('s08b','sıcaklık'),('s08b','sigorta'),('s08b','rüzgâr')]:koy(T(s,k),po,.3)
+    for s,k in[('s01','36'),('s01','%70'),('s01','elmanın'),('s01','tarihin'),('s03','−6'),('s03','−2'),('s04','%30'),('s04','%70'),('s04','%48'),('s04','%38'),('s04','%34'),('s04','%27'),('s04','%12'),('s04','17,9'),('s04','%26'),('s04','%4,9'),('s05','kuru'),('s05','sulanır'),('s06','44,8'),('s06','24,8'),('s06','10'),('s06','31,5'),('s06','alternans'),('s07','1.'),('s07','2.'),('s07','3.'),('s07','4.'),('s07','%50'),('s08b','sıcaklık'),('s08b','sigorta'),('s08b','rüzgâr')]:koy(T(s,k),po,.3)
     n=int((T('s07','2.')-T('s07','Dev'))*SR);uz=np.arange(n)/SR;w=bant(r.standard_normal(n),60,900);w*=(.6+.4*np.sin(2*np.pi*3.2*uz))*np.minimum(1,uz/1.5)*np.minimum(1,(n/SR-uz)/.6);koy(T('s07','Dev'),w/np.abs(w).max(),.22)
     n=int((T('s07','3.')-T('s07','2.'))*SR);w=bant(r.standard_normal(n),2200,9000);w*=np.minimum(1,np.minimum(np.linspace(0,14,n),np.linspace(14,0,n)));koy(T('s07','2.'),w/np.abs(w).max(),.09)
     for i in range(6):q=np.arange(int(.16*SR))/SR;koy(T('s07','telefona')+i*.3,np.sin(2*np.pi*(1250 if i%2 else 980)*q)*np.minimum(1,(.16-q)*40),.13)

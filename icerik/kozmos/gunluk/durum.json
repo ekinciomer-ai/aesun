@@ -342,12 +342,12 @@
  "KZEN_NASIL_03_TERMOSIFON": {
   "seri": "nasil",
   "konu": "termosifon",
-  "asama": "sorun",
+  "asama": "kuyrukta",
   "tarih": "2026-12-20",
-  "not": "eski bölümün EN'i (boş zaman); ses işi kozmos_termosifon_en push edildi 20.12 14:3x. Blender kareleri yok (konteyner sıfırlandı): render yeniden gerek, sahne.py + kurgu.json hat/nasil altında; TR videoda altyazı gömülü, yeniden kullanılamaz. | 21.12: EN mp3 geldi (20261220_112420_*); Blender render bekliyor. | ASR: 97.6 sn sonrası tekrar eden cümle (So that's how yerine) — kuyruk kesilecek, imza yeniden okunmalı | 21.12 14:13: EN ses kuruldu (tekrar eden kuyruk + 'Chest' çöpü atıldı, 'So that's how.' gaz_kokusu EN sesinden eklendi; termosifon/ses_kur.py en → sahne [7.42,6.47,11.17,19.45,9.06,10.3,14.47], 78,3 sn). Render: kurgu.json t3-t7 adim 8; ~39 sn/kare; kareler yedeği /mnt/project-files/so-thats-how/kodla_3d/termosifon_kareler. Bitince: python3 termosifon/montaj.py en KZEN_NASIL_03_TERMOSIFON (ham ses: ffmpeg ile termosifon_en 0-85.15 + 0.8 sn + gaz_kokusu_en 60.70-61.80). | 21.12 16:40: render (t5 kurgu_omur geniş açı, ornek 16) + montaj + kare kontrolü tamam, 78 sn, başlık 'The rod that / saves your tank'. Video dalda (tam/). Sunucuya gönderim BAŞARISIZ: sunucuda yer yok (343 MB boş, 800 MB pay gerekiyor). Yer açılınca: orman_video.yml adim=sunucuya planlar=kozmos-gunluk-20261221c:KZEN_NASIL_03_TERMOSIFON, sonra icerik/kozmos/gunluk/bekleyen_kart/KZEN_NASIL_03_TERMOSIFON.json → sunucu/yt_kuyruk/.",
+  "not": "eski bölümün EN'i (boş zaman); ses işi kozmos_termosifon_en push edildi 20.12 14:3x. Blender kareleri yok (konteyner sıfırlandı): render yeniden gerek, sahne.py + kurgu.json hat/nasil altında; TR videoda altyazı gömülü, yeniden kullanılamaz. | 21.12: EN mp3 geldi (20261220_112420_*); Blender render bekliyor. | ASR: 97.6 sn sonrası tekrar eden cümle (So that's how yerine) — kuyruk kesilecek, imza yeniden okunmalı | 21.12 14:13: EN ses kuruldu (tekrar eden kuyruk + 'Chest' çöpü atıldı, 'So that's how.' gaz_kokusu EN sesinden eklendi; termosifon/ses_kur.py en → sahne [7.42,6.47,11.17,19.45,9.06,10.3,14.47], 78,3 sn). Render: kurgu.json t3-t7 adim 8; ~39 sn/kare; kareler yedeği /mnt/project-files/so-thats-how/kodla_3d/termosifon_kareler. Bitince: python3 termosifon/montaj.py en KZEN_NASIL_03_TERMOSIFON (ham ses: ffmpeg ile termosifon_en 0-85.15 + 0.8 sn + gaz_kokusu_en 60.70-61.80). | 21.12 16:40: render (t5 kurgu_omur geniş açı, ornek 16) + montaj + kare kontrolü tamam, 78 sn, başlık 'The rod that / saves your tank'. Video dalda (tam/). Sunucuya gönderim BAŞARISIZ: sunucuda yer yok (343 MB boş, 800 MB pay gerekiyor). Yer açılınca: orman_video.yml adim=sunucuya planlar=kozmos-gunluk-20261221c:KZEN_NASIL_03_TERMOSIFON, sonra icerik/kozmos/gunluk/bekleyen_kart/KZEN_NASIL_03_TERMOSIFON.json → sunucu/yt_kuyruk/. | 21.12 23:10: sunucuda yer açıldı (Drive taşıma, 72 GB boş), video sunucuya gönderildi, kart yt_kuyruk'ta.",
   "dil": "en",
   "dal": "kozmos-gunluk-20261221c",
-  "yayin": "2027-01-05T21:30:00+03:00 (planlı)"
+  "yayin": "2027-01-05T21:30:00+03:00"
  },
  "KZ_CIZIM_17_BIYOGAZ": {
   "seri": "cizim",

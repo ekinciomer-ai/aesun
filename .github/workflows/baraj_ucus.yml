@@ -1,0 +1,42 @@
+name: Baraj uydu uçuşu render
+# Sıralama videoları: gerçek arazi + Sentinel-2 uydu dokusu üzerinde uçuş (Blender Cycles, ücretsiz makineler). Her yer ayrı iş.
+on:
+  workflow_dispatch:
+    inputs:
+      yerler: {description: 'JSON klasör listesi (icerik/baraj altında), ör. ["sira/nurek"]', required: true}
+      sure: {description: "saniye", required: false, default: "8"}
+      kareler: {description: "test kareleri (ör. 1,96,192); boş = tam render", required: false, default: ""}
+      genislik: {description: "render genişliği", required: false, default: "720"}
+      ornek: {description: "örnek sayısı", required: false, default: "16"}
+permissions: {contents: write}
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix: {yer: "${{ fromJSON(inputs.yerler) }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: icerik/baraj}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - name: Kur
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libxi6 libxkbcommon0 libsm6 libgl1 libxrender1 libxxf86vm1 libxfixes3 >/dev/null
+          pip install -q bpy==5.3.1 numpy pillow
+      - name: Render
+        run: |
+          Y="${{ matrix.yer }}"; AD=$(basename "$Y"); S=${{ inputs.sure }}; NF=$(python3 -c "print(int(round($S*24)))")
+          export UCUS_KARELER="${{ inputs.kareler }}"
+          python3 icerik/baraj/bl/ucus.py "$GITHUB_WORKSPACE/icerik/baraj/$Y" $S 1 $NF /tmp/k ${{ inputs.genislik }} ${{ inputs.ornek }} 2>&1 | grep -E '^NOT:|Error|Traceback|line [0-9]'
+          mkdir -p /tmp/o && cd /tmp/o
+          if [ -n "$UCUS_KARELER" ]; then
+            for f in /tmp/k/f_*.png; do ffmpeg -loglevel error -y -i $f -vf scale=360:-1 -q:v 3 $(basename $f .png).jpg; done
+          else
+            ffmpeg -loglevel error -y -framerate 24 -i /tmp/k/f_%05d.png -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p ucus.mp4
+            ffmpeg -loglevel error -y -ss 4 -i ucus.mp4 -frames:v 1 -vf scale=360:-1 -q:v 3 orta.jpg
+          fi
+          git init -q && git config user.name aesun-yayin && git config user.email yayin@aksarayenerji.net
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"; git checkout -q --orphan "ucus-$AD"
+          git add -A && git commit -qm "uçuş $AD" && git push -q -f origin "HEAD:ucus-$AD"

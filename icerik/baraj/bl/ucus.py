@@ -43,7 +43,7 @@ except Exception:
     except Exception: pass
 
 # arazi ağı (50 m aralık), UV = uydu görüntüsü
-ST = 2; Zs = Z[::ST, ::ST]; n = Zs.shape[0]
+ST = max(1, int(round(30 / STEP))); Zs = Z[::ST, ::ST]; n = Zs.shape[0]
 xs = (np.arange(n) - n // 2) * STEP * ST / 10.; ys = (n // 2 - np.arange(n)) * STEP * ST / 10.
 XX, YY = np.meshgrid(xs, ys); HH = (Zs - hc) / 10.
 verts = np.stack([XX.ravel(), YY.ravel(), HH.ravel()], 1).astype(np.float32)
@@ -115,7 +115,8 @@ def bak(p, t):
     d = t - p; yaw = math.atan2(d[1], d[0]); pit = math.atan2(d[2], math.hypot(d[0], d[1]))
     return (math.pi / 2 + pit, 0, yaw - math.pi / 2)
 
-for f in range(F0, F1 + 1):
+KL = [int(x) for x in os.environ.get('UCUS_KARELER', '').split(',') if x.strip()]
+for f in (KL or range(F0, F1 + 1)):
     u = (f - 1) / max(1, NF - 1)
     p, t = kamera(u)
     # görüş hattı: tepe arada kalırsa yüksel

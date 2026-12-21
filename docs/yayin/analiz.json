@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-21T19:10+03:00",
+ "olusturma": "2026-12-21T19:21+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -1220,12 +1220,12 @@
    "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 2,
    "erken": 1,
-   "medyan_48sa": 447,
+   "medyan_48sa": 448,
    "tutma_orani": 0,
    "izlenme_yuzde": 89,
    "en_iyi": {
     "baslik": "Bu İnce Buz Kutup Ayısını Taşır mı? #shorts",
-    "i48": 511
+    "i48": 513
    },
    "kaydirmadan_izleme_yuzde": 46
   },
@@ -1487,17 +1487,17 @@
   }
  ],
  "esikler": {
-  "LVL MAX": 3315,
-  "Estudio Antiguo": 234,
-  "Nasıl Yapıldı": 261,
-  "Camino Salvaje": 50,
-  "Ancient Studio": 219,
-  "Wild Path": 50,
-  "Yolu Seç !": 75573,
-  "Kozmos Lab TR": 258,
+  "Ömür Dediğin": 285,
   "Antik Stüdyo": 637,
+  "Wild Path": 50,
+  "Kozmos Lab TR": 258,
+  "Yolu Seç !": 75573,
+  "LVL MAX": 3315,
+  "Camino Salvaje": 50,
   "Kozmos Lab": 103,
-  "Ömür Dediğin": 285
+  "Ancient Studio": 219,
+  "Nasıl Yapıldı": 261,
+  "Estudio Antiguo": 234
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1871,9 +1871,9 @@
   {
    "kanal": "Antik Stüdyo",
    "tarih": "2026-12-23",
-   "planli_short": 0,
+   "planli_short": 1,
    "hedef_kota": 4,
-   "eksik": 4,
+   "eksik": 3,
    "uyari": "19:00 Gündem+Tarih slotu BOŞ"
   },
   {
@@ -1895,9 +1895,9 @@
   {
    "kanal": "Ancient Studio",
    "tarih": "2026-12-23",
-   "planli_short": 0,
+   "planli_short": 2,
    "hedef_kota": 3,
-   "eksik": 3,
+   "eksik": 1,
    "uyari": "00:00/23:00 ana slot BOŞ"
   },
   {
@@ -1925,14 +1925,6 @@
    "uyari": "3 Short slotu boş"
   },
   {
-   "kanal": "Kozmos Lab",
-   "tarih": "2026-12-23",
-   "planli_short": 1,
-   "hedef_kota": 2,
-   "eksik": 1,
-   "uyari": "1 Short slotu boş"
-  },
-  {
    "kanal": "Yolu Seç !",
    "tarih": "2026-12-21",
    "planli_short": 1,
@@ -1951,10 +1943,10 @@
   {
    "kanal": "Yolu Seç !",
    "tarih": "2026-12-23",
-   "planli_short": 0,
+   "planli_short": 1,
    "hedef_kota": 4,
-   "eksik": 4,
-   "uyari": "4 Short slotu boş"
+   "eksik": 3,
+   "uyari": "3 Short slotu boş"
   }
  ],
  "kopru_onerileri": [
@@ -1986,13 +1978,13 @@
     {
      "vid": "8N2PHEMklC8",
      "baslik": "Why Did Van Gogh Paint Sunflowers With a Paint That Slowly Turns Brown? 🌻🎨 #shorts",
-     "izlenme": 328,
+     "izlenme": 329,
      "durum": "Yayında"
     },
     {
      "vid": "f9KZDGxZ1t4",
      "baslik": "How One Mocked Painting Accidentally Named the Entire Impressionist Movement! 🌅🎨 #shorts",
-     "izlenme": 244,
+     "izlenme": 247,
      "durum": "Yayında"
     }
    ],
@@ -2099,12 +2091,12 @@
    "uzun_vid": "2Ks6oA8xFyk",
    "uzun_baslik": "Doğduğu Yerde Kaybolan Nehir: Tuna'nın 2.850 km'lik Yolculuğu",
    "uzun_durum": "Yayında",
-   "uzun_izlenme": 583,
+   "uzun_izlenme": 596,
    "baglanacak_shortlar": [
     {
      "vid": "68_OnlgGztU",
      "baslik": "Tuna Nehri Akmam Diyor: Gazi Osman Paşa ve Plevne'nin 5 Ayı",
-     "izlenme": 39,
+     "izlenme": 40,
      "durum": "Yayında"
     }
    ],
@@ -2188,7 +2180,7 @@
     {
      "vid": "wjPmU9N2eAQ",
      "baslik": "Çığlık'taki adam aslında çığlık atmıyor 😱 #shorts",
-     "izlenme": 3099,
+     "izlenme": 3100,
      "durum": "Yayında"
     },
     {
@@ -2274,7 +2266,7 @@
     {
      "vid": "tLHoe8G8Hxk",
      "baslik": "¿Por qué se llama Las Lanzas al cuadro más famoso de Velázquez sobre la guerra? ⚔️🎨 #shorts",
-     "izlenme": 140,
+     "izlenme": 142,
      "durum": "Yayında"
     },
     {
@@ -2336,6 +2328,12 @@
      "baslik": "One blade longer than a football pitch: the 26 MW wind turbine 🌀 #shorts",
      "izlenme": 25,
      "durum": "Yayında"
+    },
+    {
+     "vid": "6n9r5dzgbJM",
+     "baslik": "Inside a Wind Turbine 📐 #shorts",
+     "izlenme": 0,
+     "durum": "Planlı"
     }
    ],
    "etki": "YouTube Studio → Shorts → 'İlgili Video (Related Video)' alanından bu uzun videoya bağlayın"
@@ -2356,7 +2354,7 @@
     {
      "vid": "9O8ln1Q8wqg",
      "baslik": "Bir cam şişe kum, soda ve kireçtir #shorts",
-     "izlenme": 421,
+     "izlenme": 459,
      "durum": "Yayında"
     },
     {
@@ -2388,15 +2386,15 @@
    "uzun_izlenme": 7,
    "baglanacak_shortlar": [
     {
-     "vid": "ej1fKZjxuUk",
-     "baslik": "Yangından sadece o eski ceviz sandığı kurtaran ninenin sırrı! 📦😢",
-     "izlenme": 973,
+     "vid": "kPTI9BRTA-s",
+     "baslik": "Tahta Sandalyeler, Gazoz ve Yıldızların Altındaki Eski Yazlık Sinemalar 🎬✨",
+     "izlenme": 1015,
      "durum": "Yayında"
     },
     {
-     "vid": "kPTI9BRTA-s",
-     "baslik": "Tahta Sandalyeler, Gazoz ve Yıldızların Altındaki Eski Yazlık Sinemalar 🎬✨",
-     "izlenme": 912,
+     "vid": "ej1fKZjxuUk",
+     "baslik": "Yangından sadece o eski ceviz sandığı kurtaran ninenin sırrı! 📦😢",
+     "izlenme": 973,
      "durum": "Yayında"
     },
     {
@@ -2406,22 +2404,30 @@
      "durum": "Yayında"
     },
     {
+     "vid": "M4BapNSeq98",
+     "baslik": "Cebinde Her Zaman Ütülü Kumaş Mendil Taşıyan Eski Beyefendi Babalarımız 🤍👔",
+     "izlenme": 402,
+     "durum": "Yayında"
+    },
+    {
      "vid": "IKx9CImq_nw",
      "baslik": "Ceviz sandıktaki 2. satırda ne vardı? 😨",
      "izlenme": 246,
      "durum": "Yayında"
-    },
-    {
-     "vid": "M4BapNSeq98",
-     "baslik": "Cebinde Her Zaman Ütülü Kumaş Mendil Taşıyan Eski Beyefendi Babalarımız 🤍👔",
-     "izlenme": 0,
-     "durum": "Planlı"
     }
    ],
    "etki": "YouTube Studio → Shorts → 'İlgili Video (Related Video)' alanından bu uzun videoya bağlayın"
   }
  ],
  "eylemler": [
+  {
+   "tur": "GİZLE",
+   "kanal": "LVL MAX",
+   "vid": "GpSv51y2BAE",
+   "kalan": "BlkhWKDkfC0",
+   "baslik": "Masada Kadını İten Zorba Adam, Arkadaşından Hayatının Dersini Aldı! #shorts",
+   "neden": "tekrar: asıl video BlkhWKDkfC0 (0 izl) kalır, bu kopya Gizli'ye alınır (silme yok)"
+  },
   {
    "tur": "KONTROL",
    "kanal": "Antik Stüdyo (@antikstudyo)",
@@ -2432,31 +2438,10 @@
   },
   {
    "tur": "ERTELE",
-   "kanal": "Estudio Antiguo",
-   "vid": "2iMag04lR3A",
-   "baslik": "¿Por Qué Este Simple Cordero de Zurbarán Deja Sin Palabras en el Prado? 🐑🎨 #shorts",
-   "neden": "'Tablo Serisi' serisi durduruldu; bu slotu Gündem + Tarih, İnanç & Kültür Tarihi, Frase del Día kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "Estudio Antiguo",
-   "vid": "1I_l_Gaa9Y4",
-   "baslik": "El Secreto de Luz Que Esconde 'El Sueño de Jacob' de Ribera en 1639! ✨🎨 #shorts",
-   "neden": "'Tablo Serisi' serisi durduruldu; bu slotu Gündem + Tarih, İnanç & Kültür Tarihi, Frase del Día kullanır"
-  },
-  {
-   "tur": "ERTELE",
    "kanal": "LVL MAX",
-   "vid": "zbytP9x4OcE",
-   "baslik": "Vivaldi Winter Storm Freezes Crystal Glass Keys ❄️ | 3D Piano #shorts",
-   "neden": "'Sheet Bounce 3D' serisi durduruldu; bu slotu Tarihin Patileri kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "LVL MAX",
-   "vid": "RnxZuo78DeA",
-   "baslik": "Chopin Nocturne Glowing in Crimson Velvet 3D 🌹 | 3D Piano #shorts",
-   "neden": "'Sheet Bounce 3D' serisi durduruldu; bu slotu Tarihin Patileri kullanır"
+   "vid": "GaIB4xaqJp0",
+   "baslik": "Stadyum Öpücük Kamerasında Telefonu Bırakmayan Sevgiliye Anında Karma! #shorts",
+   "neden": "'Tablo Serisi' serisi durduruldu; bu slotu Tarihin Patileri kullanır"
   }
  ],
  "bulgular": [
@@ -2540,7 +2525,7 @@
   "Yolu Seç !: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %39 (hedef ≥%70).",
   "Ömür Dediğin: tutan Short'lar ortalama %57 izleniyor, tutmayanlar %45 → sorun ilk saniyelerde (kanca/kapak); izleyici videoyu bırakıyor.",
   "Ömür Dediğin: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %38 (hedef ≥%70).",
-  "Uzun videolar (26 yayında): medyan 16 izlenme → özel kapak (telefon doğrulaması) ve Shorts 'İlgili Video' köprüsü (15 eşleşme hazır) kritik.",
+  "Uzun videolar (26 yayında): medyan 17 izlenme → özel kapak (telefon doğrulaması) ve Shorts 'İlgili Video' köprüsü (15 eşleşme hazır) kritik.",
   "TAKViM UYARISI · Antik Stüdyo 19:00 Gündem+Tarih slotu şu günlerde boş: 2026-12-21, 2026-12-22, 2026-12-23."
  ],
  "en_iyi": [

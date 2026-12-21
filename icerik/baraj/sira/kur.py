@@ -19,10 +19,11 @@ seri = sys.argv[1]; VO = sys.argv[2]; OUT = sys.argv[3]; UC = sys.argv[4] if len
 TEST = [int(x) for x in sys.argv[5].split(',')] if len(sys.argv) > 5 and sys.argv[5] else []
 S = M.SERI[seri]; L = S['liste']; REF = S['ref']; OL = S['olcu']
 PAR = {a: m for a, t, m in S['parcalar']}
-for e in L:
+REFE = S.get('refe')
+for e in L + ([REFE] if REFE else []):
     try: mj = json.load(open(os.path.join(KOK, e['k'], 'meta.json'))); e['lat'], e['lon'] = mj['lat'], mj['lon']
     except Exception: e['lat'], e['lon'] = 30., 100.
-REFLL = (37.4817, 38.3175)
+REFLL = (REFE['lat'], REFE['lon']) if REFE else (37.4817, 38.3175)
 ON = S.get('ondalik', 0)
 def fmt(v, son=False):
     """Türkçe sayı: binlik nokta, ondalık virgül"""
@@ -31,7 +32,10 @@ def fmt(v, son=False):
 GIR = S.get('giris', ('DÜNYANIN', 'EN YÜKSEK', '5 BARAJI')); KIY = S.get('kiyas', 'YÜKSEKLİK KIYASI')
 
 def sure(f): return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]))
-ADLAR = ['G'] + [f'S{5 - i}' for i in range(len(L))] + ['K']
+ADLAR = [p[0] for p in S['parcalar']]
+# bölüm → kayıt: G/K: None, Y: Türkiye referansı (-1), S#: L indeksi
+IDX = {a: (-1 if a == 'Y' else len(L) - int(a[1:]) if a.startswith('S') else None) for a in ADLAR}
+def kayit(i): return REFE if i == -1 else L[i]
 VD = [sure(os.path.join(VO, a + '.wav')) for a in ADLAR]
 DUR = [round(v + .7, 2) for v in VD]; DUR[0] += .3; DUR[-1] += 1.6
 SEGS = np.concatenate([[0], np.cumsum(DUR)]); T = float(SEGS[-1]); NF = int(round(T * FPS))
@@ -104,10 +108,10 @@ def altyazi(cr, metin_, t, d):
 def ekran(m):
     for a, b in S.get('ekran', {}).items(): m = m.replace(a, b)
     return m
-MAXD = max(e['d'] for e in L)
+MAXD = max([e['d'] for e in L] + ([S['gelecek'][1]] if S.get('gelecek') else []))
 def cubuklar(cr, t, aktif, acilan, a=1.):
     """kıyas: Atatürk + açılan barajlar, yatay çubuk"""
-    satir = [(REF[0], REF[1], GRI, False)] + [(L[i]['ad'].replace(' Barajı', ''), L[i]['d'], ACC if i == aktif else (.95, .95, .95), i == aktif) for i in acilan]
+    satir = [(REF[0], REF[1], MAV if aktif == -1 else GRI, aktif == -1)] + [(L[i]['ad'].replace(' Barajı', ''), L[i]['d'], ACC if i == aktif else (.95, .95, .95), i == aktif) for i in acilan]
     n = len(satir); x0, y0, w = 60, 1170, 960; rh = 46; h = 64 + n * rh
     kutu(cr, x0 - 20, y0 - 50, w + 40, h, 22, KOY, .62 * a)
     yazi(cr, KIY, x0, y0 - 10, 26, GRI, a, golge=False)
@@ -141,7 +145,7 @@ def giris(cr, t, d):
     if g > 0:
         cr.set_source_rgba(*MAV, g); cr.new_sub_path(); cr.arc(rx, ry, 9, 0, 7); cr.fill()
         cr.set_source_rgba(*MAV, g * (1 - (t * 1.2 % 1))); cr.set_line_width(3); cr.new_sub_path(); cr.arc(rx, ry, 10 + 30 * (t * 1.2 % 1), 0, 7); cr.stroke()
-        yazi(cr, 'Atatürk Barajı', rx + 18, ry - 14, 32, BEY, g); yazi(cr, f'{fmt(REF[1])} {OL}', rx + 18, ry + 26, 32, MAV, g)
+        yazi(cr, REF[0], rx + 18, ry - 14, 32, BEY, g); yazi(cr, f'{fmt(REF[1])} {OL}', rx + 18, ry + 26, 32, MAV, g)
     for i, e in enumerate(L):
         g = seg(t, d * .55 + i * .22, d * .55 + i * .22 + .3)
         if g <= 0: continue
@@ -152,12 +156,14 @@ def giris(cr, t, d):
     yazi(cr, 'Kaynak: resmî proje verileri · Harita: Natural Earth', W / 2, 1880, 20, GRI, .7, NW, 1, False)
 
 def sira_kat(cr, t, d, i):
-    e = L[i]; rank = len(L) - i
+    e = kayit(i); rank = len(L) - i
     gradyan(cr)
     kutu(cr, W / 2 - 300, 120, 600, 56, 28, KOY, .72); yazi(cr, S['baslik'], W / 2, 158, 26, BEY, 1, hiza=1, golge=False)
     g = bk(seg(t, 0, .45)); a = seg(t, 0, .2)
     cr.save(); cr.translate(60, 400); cr.scale(.6 + .4 * g, .6 + .4 * g)
-    yazi(cr, f'#{rank}', 0, 0, 190, ACC, a); cr.restore()
+    if i == -1: yazi(cr, 'TR', 0, 0, 190, MAV, a)
+    else: yazi(cr, f'#{rank}', 0, 0, 190, ACC, a)
+    cr.restore()
     yazi(cr, e['ad'], 345, 300, 58 if len(e['ad']) < 18 else 50, BEY, seg(t, .2, .5))
     yazi(cr, e['yer'], 345, 356, 32, GRI, seg(t, .3, .6), NW)
     v = e['d'] * seg(t, .5, 1.8)
@@ -173,10 +179,11 @@ def sira_kat(cr, t, d, i):
             kutu(cr, x, 625, ww, 50, 25, ACC if n else KOY, (.9 if n else .7) * ca)
             yazi(cr, s, x + 18, 660, 28, KOY if n else BEY, ca, golge=False)
     konum(cr, e, seg(t, .6, 1.0))
-    kat = round(e['d'] / REF[1], 1)
-    cubuklar(cr, t, i, list(range(0, i + 1)), seg(t, .2, .6))
-    yazi(cr, f'Atatürk Barajı\'nın {kat:.1f} katı'.replace('.', ','), W / 2, 1100, 40, ACC, seg(t, 1.6, 2.0), hiza=1)
-    altyazi(cr, ekran(PAR[ADLAR[i + 1]]), t - .1, VD[i + 1])
+    cubuklar(cr, t, i, list(range(0, i + 1)) if i >= 0 else [], seg(t, .2, .6))
+    if i >= 0: yazi(cr, S.get('fark', '+{f}').format(f=fmt(e['d'] - REF[1])), W / 2, 1100, 40, ACC, seg(t, 1.6, 2.0), hiza=1)
+    else: yazi(cr, "TÜRKİYE'NİN EN YÜKSEĞİ", W / 2, 1100, 40, MAV, seg(t, 1.0, 1.4), hiza=1)
+    j = ADLAR.index('Y') if i == -1 else ADLAR.index(f'S{rank}')
+    altyazi(cr, ekran(PAR[ADLAR[j]]), t - .1, VD[j])
     yazi(cr, f"Görüntü: {UY.get(e['k'], 'Contains modified Copernicus Sentinel data')} · Arazi: Copernicus DEM GLO-30", W / 2, 1890, 19, GRI, .75, NW, 1, False)
 
 def isaret(cr, x, y, t, d):
@@ -193,6 +200,7 @@ def kapanis(cr, t, d):
     a = seg(t, .2, .7)
     yazi(cr, 'SON SIRALAMA', W / 2, 250, 44, GRI, a, hiza=1)
     satir = [(REF[0].replace(' Barajı', ''), REF[1], MAV)] + [(e['ad'].replace(' Barajı', ''), e['d'], ACC if n == len(L) - 1 else BEY) for n, e in enumerate(L)]
+    if S.get('gelecek'): satir.append((S['gelecek'][0], S['gelecek'][1], GRI))
     n = len(satir); x0 = 90; bw = (W - 2 * x0) / n; zemin = 1250; olc = 820 / MAXD
     for k, (ad, dd, col) in enumerate(satir):
         g = seg(t, .3 + k * .15, 1.1 + k * .15); hh = dd * olc * g; x = x0 + k * bw + 12; ww = bw - 24
@@ -202,7 +210,7 @@ def kapanis(cr, t, d):
         cr.save(); cr.translate(x + ww / 2 + 11, zemin - 24); cr.rotate(-math.pi / 2)
         cr.rectangle(0, -40, max(0, hh - 34), 60); cr.clip()
         yazi(cr, ad, 0, 0, 30, KOY, g, golge=False); cr.restore()
-    yazi(cr, f'#1 ≈ Atatürk Barajı x{L[-1]["d"] / REF[1]:.1f}'.replace('.', ','), W / 2, 1375, 52, ACC, seg(t, 1.6, 2.1), hiza=1)
+    yazi(cr, S['kapanis'].get('baslik', ''), W / 2, 1375, 52, ACC, seg(t, 1.6, 2.1), hiza=1)
     altyazi(cr, ekran(PAR['K']), t - .1, VD[-1])
     yazi(cr, S['kapanis']['cta'], W / 2, 1700, 44, BEY, seg(t, VD[-1] * .55, VD[-1] * .55 + .5), hiza=1)
     yazi(cr, 'Yorumlara yaz!', W / 2, 1770, 48, ACC, seg(t, VD[-1] * .7, VD[-1] * .7 + .5), hiza=1)
@@ -246,9 +254,9 @@ def ciz(f):
     t = f / FPS; si = int(np.searchsorted(SEGS, t, 'right') - 1); si = min(si, len(DUR) - 1); tl = t - SEGS[si]
     if si == 0:
         buf = bytearray(W * H * 4)
-    elif si <= len(L):
-        i = si - 1
-        if i not in kaynak: kaynak[i] = Kaynak(L[i], DUR[si])
+    elif IDX[ADLAR[si]] is not None:
+        i = IDX[ADLAR[si]]
+        if i not in kaynak: kaynak[i] = Kaynak(kayit(i), DUR[si])
         buf = kaynak[i].kare(tl)
     else:
         i = len(L) - 1
@@ -256,10 +264,10 @@ def ciz(f):
         buf = kaynak[i].kare(min(tl + DUR[si - 1], DUR[si - 1] + 6))
     srf = cairo.ImageSurface.create_for_data(buf, cairo.FORMAT_RGB24, W, H, W * 4); cr = cairo.Context(srf)
     if si == 0: giris(cr, tl, DUR[0])
-    elif si <= len(L):
-        ek = kaynak[si - 1].ek.get(str(int(tl * FPS) + 1))
+    elif IDX[ADLAR[si]] is not None:
+        i = IDX[ADLAR[si]]; ek = kaynak[i].ek.get(str(int(tl * FPS) + 1))
         if ek: isaret(cr, ek[0] * W, ek[1] * H, tl, DUR[si])
-        sira_kat(cr, tl, DUR[si], si - 1)
+        sira_kat(cr, tl, DUR[si], i)
     else: kapanis(cr, tl, DUR[si])
     # bölüm geçişi: kısa beyaz parlama
     if si > 0 and tl < .12: cr.set_source_rgba(1, 1, 1, .55 * (1 - tl / .12)); cr.paint()

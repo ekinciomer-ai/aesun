@@ -7,6 +7,8 @@ on:
       ad: {description: "çıktı adı", required: true, default: "NY_SIRA_YUKSEK"}
       kod: {description: "seslendirme kodu (ses_cikti/<kod>__<parça>.mp3)", required: true, default: "NY_SIRA_YUKSEK"}
       sunucu: {description: "sunucuya da gönder (1/0)", required: false, default: "1"}
+      ses_kok: {description: "seslendirme klasörü", required: false, default: "icerik/dugum/ses_cikti"}
+      tempo: {description: "anlatım hızı çarpanı", required: false, default: "1.08"}
 permissions: {contents: write}
 jobs:
   kur:
@@ -14,7 +16,7 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-        with: {sparse-checkout: "icerik/baraj\nicerik/dugum/ses_cikti"}
+        with: {sparse-checkout: "icerik/baraj\nicerik/dugum/ses_cikti\nsunucu/tts_kuyruk/cikti"}
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - name: Kur
@@ -29,9 +31,9 @@ jobs:
       - name: Anlatım
         run: |
           cd icerik/baraj/sira && mkdir -p /tmp/vo
-          AF="silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,atempo=1.08,loudnorm=I=-16:TP=-1.5"
+          AF="silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,atempo=${{ inputs.tempo }},loudnorm=I=-16:TP=-1.5"
           for a in $(python3 -c "import metin;print(' '.join(p[0] for p in metin.SERI['${{ inputs.seri }}']['parcalar']))"); do
-            S=$GITHUB_WORKSPACE/icerik/dugum/ses_cikti/${{ inputs.kod }}__$a.mp3; [ -f "$GITHUB_WORKSPACE/icerik/dugum/ses_cikti/${{ inputs.kod }}_FIX__$a.mp3" ] && S=$GITHUB_WORKSPACE/icerik/dugum/ses_cikti/${{ inputs.kod }}_FIX__$a.mp3
+            S=$GITHUB_WORKSPACE/${{ inputs.ses_kok }}/${{ inputs.kod }}__$a.mp3; [ -f "$GITHUB_WORKSPACE/${{ inputs.ses_kok }}/${{ inputs.kod }}_FIX__$a.mp3" ] && S=$GITHUB_WORKSPACE/${{ inputs.ses_kok }}/${{ inputs.kod }}_FIX__$a.mp3
             ffmpeg -loglevel error -y -i $S -af "$AF" -ar 44100 -ac 1 /tmp/vo/$a.wav
           done
       - name: Kurgu

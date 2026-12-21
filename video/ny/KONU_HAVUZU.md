@@ -261,3 +261,11 @@ Her parti: 3 konu kartı + 3 TTS metni + 3 önizleme isteği tek commit. Ömer �
 - Not: İl bazında yaşam süresi (dönem 2021-2023 / 2023-2025 karışık, Trabzon/Tunceli sıralaması çelişkili), "Türkiye'nin en yüksek saat kulesi" (Adana 32 m / Bursa 33 m), etli ekmeğin boyu (70-80 / 85-90 cm) ve perde pilavı tescil tarihi çelişkili, kullanılmadı.
 - Not: EN_21 ilk okumada Gemini 8 sn döndü (sınır 1 yok); kanca sadeleştirilip yeniden okutuldu. YM_20 havuzda "14 gün içinde aynı konu" engeline takıldı (baslik_bant YM_19 ile aynıydı: "HANGİ İLİN MEŞHURU?"); bant değiştirilip yeniden render edildi. Bant başlıklarını 14 gün içinde tekrar etme.
 - Not: Süreler 50/64/56 sn (Charon/Puck/Puck); havuza teslim, plan 03.02 13:00 (SQ_22) · 03.02 19:30 (EN_21) · 04.02 13:00 (YM_20) (onay bekliyor). SQ_22 (90 kelime) hedefin üstünde.
+
+## Parti 38 — Karışık formatlar (2026-12-21)
+- [x] NY_BL_21_AD · Adını hükümdardan alan 4 il: Bursa (Prusa, Kral Prusias), Antalya (Attaleia, II. Attalos), Edirne (Hadrianopolis, Hadrianus) → Kayseri (Kaisareia, Augustus'un anısına) — kanca: "Bir ilin adı Sezar'dan geliyor"
+- [x] NY_SQ_23_BURUN · Bilgi şıklı soru "Bu burun hangi ilde?": İnceburun (Sinop, Anadolu'nun en kuzeyi), Anamur Burnu (Mersin, Anadolu Yarımadası'nın en güneyi), Baba Burnu (Çanakkale, Asya ana karasının en batısı) — kanca: "Asya'nın en batı ucu bizde"
+- [x] NY_HF_23_YAKALA · Görsel hafıza "Renkleri yakala, ili bul": Siirt, Sakarya, Artvin (+Kastamonu, Kütahya) — mavi/mor/sarı soruldu; bilgiler Tillo ışık hadisesi, Acarlar Longozu, Yusufeli (en yüksek baraj)
+- Not: Kayseri adını kimin, hangi yılda verdiği (Arkhelaos / Tiberius), Antalya'nın kuruluş yılı, "Türkiye'nin en kuzeyi/en güneyi" (Kırklareli / Hatay), Tillo düzeneğinin yaşı ve Yusufeli yüksekliği çelişkili, kullanılmadı. HF'de Adana sayaç dairesinin altında kaldığı için Artvin'le değiştirildi (doğrulanmış yedek bilgi: Varda Köprüsü, Skyfall sahnesi).
+- Not: BL_21 ilk okumada Gemini 11 sn kısa ses döndürdü (sınır 1 yok); kanca sadeleştirilip yeniden okutuldu, ikinci denemede tam.
+- Not: Süreler 51/58/61 sn (Gemini Charon/Puck/Puck); havuza teslim, plan 08.02 13:00 (HF_23) · 08.02 19:30 (SQ_23) · 09.02 13:00 (BL_21) (onay bekliyor).

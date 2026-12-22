@@ -31,13 +31,13 @@ def katman(L, f, k):
         etiket(L, N('reg'), 560, 96, 'Hız regülatörü', '', B(.15), b=40); etiket(L, N('kamas'), 30, a['kamas'][1] + 190, 'Çelik kamalar', '', B(d * .42)); etiket(L, N('raya'), 660, a['raya'][1] + 130, 'Kılavuz ray', '', B(d * .74))
     elif i == 4:
         v = 1. if u < .42 else 1 + .15 * cl((u - .42) / .3); q = B(0, .35); L.ciz(lambda c: panel(c, 60, 1290, 960, 150, q, KIR if v > 1.1 else SARI)); L.yazi('HIZ', 110, 1366, 54, BEY, q, 700); L.yazi(f'%{v * 100:.0f}', 270, 1366, 112, KIR if v > 1.1 else SARI, q); L.yazi('normal' if v < 1.02 else 'hızlanıyor!', 620, 1366, 50, BEY, q, 700)
-        etiket(L, N('agir'), 60, 90, 'Ağırlık dışa savrulur', '', B(d * .62), SARI, 44) if u > .62 else None
+        _k, _p = N('kurt'), N('agir'); etiket(L, min((_p, (2 * _k[0] - _p[0], 2 * _k[1] - _p[1])), key=lambda q: q[1]), 60, 90, 'Ağırlık dışa savrulur', '', B(d * .62), SARI, 44) if u > .62 else None
     elif i == 5:
         kt = u > .50; q = B(0, .35); L.ciz(lambda c: panel(c, 60, 1290, 960, 150, q, KIR)); L.yazi('SINIR', 110, 1366, 54, BEY, q, 700); L.yazi('+%15', 330, 1366, 112, KIR, q); L.yazi('KİLİTLENDİ' if kt else 'aşıldı', 650, 1366, 48, KIR if kt else BEY, q)
-        etiket(L, N('cene'), 60, 1090, 'Çene halatı tutar', '', B(d * .62), YES, 42); 
+        etiket(L, N('cene'), 600, 1130, 'Çene halatı tutar', '', B(d * .62), YES, 42); 
         if kt: patlama(L, 'TAK!', 770, 250, s - d * .5, 110)
     elif i == 6:
-        etiket(L, N('klp'), 560, a['klp'][1] - 330, 'İnce halat DURDU', '', B(.3), KIR, 40); etiket(L, N('kama'), 60, 130, 'Kamalar yukarı', '', B(d * .55), YES, 44)
+        etiket(L, N('klp'), 560, a['klp'][1] + 150, 'İnce halat DURDU', '', B(.3), KIR, 40); etiket(L, N('kama'), 60, 130, 'Kamalar yukarı', '', B(d * .55), YES, 44)
         L.ciz(lambda c: ok_(c, 120, 560 + 40 * math.sin(s * 5), 80, SARI, B(.2))); L.yazi('KABİN', 40, 510, 44, SARI, B(.2), 900, 'lm', 6)
     elif i == 7:
         p = N('kama'); g_ = k['vur']

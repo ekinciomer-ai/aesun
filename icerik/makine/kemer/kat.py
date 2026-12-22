@@ -24,7 +24,7 @@ def katman(L, f, k):
         q = eo(.2, .6, s) * cik; L.ciz(lambda c: (panel(c, 60, 130, 960, 150, q, KIR), None)); L.yazi('ELEKTRONİK', 110, 205, 84, (.62, .68, .76), q)
         z = eo(1.1, 1.5, s)
         if z > 0: L.ciz(lambda c: (c.set_source_rgba(*KIR, cik), c.set_line_width(14), c.set_line_cap(1), c.move_to(100, 208), c.line_to(100 + (F(84).getlength('ELEKTRONİK') + 20) * z, 200), c.stroke()))
-        L.yazi('YOK', 850, 205, 84, KIR, B(1.3, .3))
+        L.yazi('YOK', 790, 205, 80, KIR, B(1.3, .3))
     elif i == 3:
         etiket(L, N('makara'), 60, a['makara'][1] - 190, 'Makara', 'kemer buna sarılı', B(.15))
         etiket(L, N('cark'), 40, a['cark'][1] - 210, 'Dişli çark', '', B(d * .36)); etiket(L, N('bilye'), 40, a['bilye'][1] + 170, 'Çelik bilye', '', B(d * .55))
@@ -42,10 +42,10 @@ def katman(L, f, k):
             e = .75 * math.pi + 1.5 * math.pi * v / 60; c.set_source_rgba(*SARI, q); c.arc(cx, cy, r, .75 * math.pi, e + .001); c.stroke(); c.set_line_width(8); c.set_source_rgba(1, 1, 1, q); c.move_to(cx, cy); c.line_to(cx + 80 * math.cos(e), cy + 80 * math.sin(e)); c.stroke(); c.arc(cx, cy, 13, 0, 7); c.fill()
             c.set_source_rgba(.25, .30, .38, q); rr(c, 640, 1376, 340, 26, 13); c.fill(); c.set_source_rgba(*KIR, q); rr(c, 640, 1376, 26 + 314 * T_, 26, 13); c.fill()
         L.ciz(g); L.yazi(f'{v:.0f}', 330, 1296, 116, BEY, q); L.yazi('km/saat', 336, 1392, 36, (.75, .8, .88), q, 700); L.yazi(f'{tr(3 * T_)} sn', 640, 1300, 92, SARI, q)
-        etiket(L, N('mandal'), 560, 90, 'Kilit eşiği 0,45 g', 'sert fren yeter', B(1.2), KIR, 42)
+        q2 = B(1.2); L.ciz(lambda c: panel(c, 60, 90, 960, 110, q2, KIR)); L.yazi('KİLİT EŞİĞİ', 110, 146, 50, BEY, q2, 700); L.yazi('0,45 g', 560, 146, 76, SARI, q2); L.yazi('fren', 850, 146, 40, BEY, q2, 700)
     elif i == 7:
         etiket(L, N('savuc'), 60, 100, 'Savrulan mandal', 'hız artınca dışa açılır', B(d * .42), SARI, 44) if k['fl'] > .02 else None
-        etiket(L, N('halka'), 90, 1250, 'Sabit dişli halka', '', B(.35), SARI, 38); etiket(L, N('savuc'), 640, 1250, 'KİLİT', '', B(d * .80, .35), KIR, 50) if u > .8 else None
+        etiket(L, N('halka'), 90, 1250, 'Sabit dişli halka', '', B(.35) * (1 - cl((s - d * .36) / .2)), SARI, 38); etiket(L, N('savuc'), 640, 1250, 'KİLİT', '', B(d * .80, .35), KIR, 50) if u > .8 else None
     elif i == 8:
         p0, p5 = N('ser0'), N('ser5'); z = eo(d * .30, d * .62, s) * cik; x = min(p0[0], p5[0]) + 135; y1 = p0[1] + (p5[1] - p0[1]) * max(.02, z)
         L.ciz(lambda c: (c.set_source_rgba(*SARI, cik), c.set_line_width(8), c.move_to(x, p0[1]), c.line_to(x, y1), c.move_to(x - 28, p0[1]), c.line_to(x + 28, p0[1]), c.move_to(x - 28, y1), c.line_to(x + 28, y1), c.stroke()))

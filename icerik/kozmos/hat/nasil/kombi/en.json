@@ -1,0 +1,202 @@
+{
+ "kod": "KZEN_NASIL_02_KOMBI",
+ "ham": "KZGD1221_EN_kombi",
+ "baslik": [
+  "Condensing",
+  "Boiler"
+ ],
+ "bolumler": [
+  [
+   "If water is dripping from under your boiler, it might not be broken.",
+   "That water came out of the natural gas."
+  ],
+  [
+   "By the end, you'll also see which setting lowers your bill.",
+   "Here's how."
+  ],
+  [
+   "When natural gas burns, it makes two things: carbon dioxide and water vapor.",
+   "Yes, fire makes water."
+  ],
+  [
+   "In old boilers, that hot vapor goes straight up the flue and takes its heat with it.",
+   "A condensing boiler doesn't let it escape."
+  ],
+  [
+   "It sends the cool water coming back from the radiators past the hot exhaust.",
+   "The vapor cools, turns back into water, and gives up its heat as it does.",
+   "Heat that would have gone up the flue is recovered.",
+   "That dripping water is exactly this."
+  ],
+  [
+   "Here's the strange part.",
+   "Your boiler heats both the radiators and your tap water, but the two never mix.",
+   "Radiator water circles in a closed loop, the same water for years.",
+   "Tap water warms up on the other side of thin metal plates."
+  ],
+  [
+   "And the weirdest thing?",
+   "Your boiler forces the water around with a pump.",
+   "For that, it needs pressure inside.",
+   "If the gauge drops below one and a half bar, the boiler shuts itself down.",
+   "It didn't break, it ran out of water."
+  ],
+  [
+   "So don't turn the heating water all the way up.",
+   "The cooler the returning water, the more vapor condenses, and the more heat comes back.",
+   "In most homes, a medium setting is enough."
+  ],
+  [
+   "At the start of winter, bleed your radiators and check the gauge.",
+   "That dripping water isn't a fault, it's the trace of recovered heat.",
+   "So that's how."
+  ]
+ ],
+ "yama": {},
+ "plan": [
+  {
+   "kod": "k1_dis",
+   "ilk": 0,
+   "son": 3
+  },
+  {
+   "kod": "k2_brulor",
+   "ilk": 4,
+   "son": 6
+  },
+  {
+   "kod": "k3_xray",
+   "ilk": 7,
+   "son": 8
+  },
+  {
+   "kod": "k4_yogusma",
+   "ilk": 9,
+   "son": 11
+  },
+  {
+   "kod": "k5_plaka",
+   "ilk": 12,
+   "son": 15
+  },
+  {
+   "kod": "k6_gosterge",
+   "ilk": 16,
+   "son": 20
+  },
+  {
+   "kod": "k7_ayar",
+   "ilk": 21,
+   "son": 23
+  },
+  {
+   "kod": "k6_gosterge",
+   "ilk": 24,
+   "son": 24
+  },
+  {
+   "kod": "k1_dis",
+   "ilk": 25,
+   "son": 26,
+   "ters": true
+  }
+ ],
+ "kartlar": [
+  [
+   "Etiket",
+   "BURNING NATURAL GAS",
+   4,
+   5
+  ],
+  [
+   "Kart",
+   "CO2 *+ water",
+   4,
+   5
+  ],
+  [
+   "Etiket",
+   "OLD BOILER",
+   6,
+   6
+  ],
+  [
+   "Kart",
+   "Heat lost*\\Nup the flue.",
+   6,
+   6
+  ],
+  [
+   "Etiket",
+   "CONDENSING HEAT EXCHANGER",
+   7,
+   8
+  ],
+  [
+   "Etiket",
+   "VAPOR → WATER",
+   9,
+   11
+  ],
+  [
+   "Kart",
+   "Heat *back.",
+   10,
+   11
+  ],
+  [
+   "Etiket",
+   "PLATE HEAT EXCHANGER",
+   13,
+   15
+  ],
+  [
+   "Kart",
+   "Two loops,\\N*never mixed.",
+   14,
+   15
+  ],
+  [
+   "Etiket",
+   "PRESSURE",
+   18,
+   19
+  ],
+  [
+   "Kart",
+   "1–1.5 *bar",
+   19,
+   19
+  ],
+  [
+   "Kart",
+   "Out of*\\Nwater.",
+   20,
+   20
+  ],
+  [
+   "Etiket",
+   "SETTING",
+   21,
+   22
+  ],
+  [
+   "Kart",
+   "Medium *is enough.",
+   23,
+   23
+  ],
+  [
+   "Etiket",
+   "START OF WINTER",
+   24,
+   24
+  ],
+  [
+   "Kart",
+   "Bleed them,\\N*check the gauge.",
+   24,
+   24
+  ]
+ ]
+}

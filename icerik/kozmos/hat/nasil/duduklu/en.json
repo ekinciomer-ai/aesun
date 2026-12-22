@@ -1,0 +1,187 @@
+{
+ "kod": "KZEN_NASIL_01_DUDUKLU",
+ "ham": "KZGD1221_EN_duduklu",
+ "baslik": [
+  "Pressure",
+  "Cooker"
+ ],
+ "bolumler": [
+  [
+   "A pressure cooker doesn't cook with a stronger flame.",
+   "It cooks by stopping water from boiling at one hundred degrees."
+  ],
+  [
+   "By the end, you'll see why you should never force the lid open.",
+   "Here's how."
+  ],
+  [
+   "In a normal pot, water boils at one hundred degrees and gets stuck there.",
+   "Turn the flame up all you want, the water won't get any hotter.",
+   "The extra energy just flies off as steam."
+  ],
+  [
+   "In a pressure cooker, the lid locks shut with a rubber gasket.",
+   "Steam can't escape, so it builds up and presses down on the water.",
+   "Now the water needs more heat to boil.",
+   "It stays liquid up to about one hundred twenty degrees."
+  ],
+  [
+   "Twenty degrees doesn't sound like much.",
+   "But heat gets into the food much faster.",
+   "Chickpeas that take an hour are done in twenty minutes."
+  ],
+  [
+   "Here's the strange part.",
+   "In a high city like Erzurum, the air pressure is lower, so water boils at around ninety four degrees.",
+   "Beans there can cook for hours and stay hard.",
+   "Up there, a pressure cooker isn't a luxury, it's a necessity."
+  ],
+  [
+   "And the weirdest thing?",
+   "That whistle isn't an alarm.",
+   "It's a valve.",
+   "When the pressure rises, it lifts the weight and lets the extra steam out.",
+   "If it clogs, the safety valve next to it takes over."
+  ],
+  [
+   "That's why you never force the lid open.",
+   "Turn off the heat first, let the whistle go quiet, and let the lock release on its own.",
+   "Check the whistle hole every time."
+  ],
+  [
+   "Not more fire, more pressure.",
+   "So that's how."
+  ]
+ ],
+ "yama": {},
+ "plan": [
+  {
+   "kod": "s1_ocak",
+   "ilk": 0,
+   "son": 1
+  },
+  {
+   "kod": "s7_kilit",
+   "ilk": 2,
+   "son": 3
+  },
+  {
+   "kod": "s2_acik",
+   "ilk": 4,
+   "son": 6
+  },
+  {
+   "kod": "s3_kesit",
+   "ilk": 7,
+   "son": 10
+  },
+  {
+   "kod": "s4_nohut",
+   "ilk": 11,
+   "son": 13
+  },
+  {
+   "kod": "s1_ocak",
+   "ilk": 14,
+   "son": 17,
+   "koyu": true
+  },
+  {
+   "kod": "s6_dudu",
+   "ilk": 18,
+   "son": 22
+  },
+  {
+   "kod": "s7_kilit",
+   "ilk": 23,
+   "son": 25
+  },
+  {
+   "kod": "s1_ocak",
+   "ilk": 26,
+   "son": 27,
+   "ters": true
+  }
+ ],
+ "kartlar": [
+  [
+   "Etiket",
+   "WATER BOILS",
+   4,
+   6
+  ],
+  [
+   "Kart",
+   "100*°C",
+   4,
+   6
+  ],
+  [
+   "Etiket",
+   "LID LOCKED · PRESSURE UP",
+   8,
+   10
+  ],
+  [
+   "Kart",
+   "~120*°C",
+   10,
+   10
+  ],
+  [
+   "Etiket",
+   "COOKING TIME",
+   13,
+   13
+  ],
+  [
+   "Kart",
+   "60 → 20* min",
+   13,
+   13
+  ],
+  [
+   "Etiket",
+   "ERZURUM, TURKEY · ~1,900 m",
+   15,
+   17
+  ],
+  [
+   "Kart",
+   "Water boils\\N*at ~94°C.",
+   15,
+   17
+  ],
+  [
+   "Etiket",
+   "THE WHISTLE",
+   18,
+   19
+  ],
+  [
+   "Kart",
+   "A valve*.",
+   20,
+   22
+  ],
+  [
+   "Etiket",
+   "+ SAFETY VALVE",
+   22,
+   22,
+   520
+  ],
+  [
+   "Etiket",
+   "THE RULE",
+   23,
+   24
+  ],
+  [
+   "Kart",
+   "Never\\Nforce it*.",
+   23,
+   24
+  ]
+ ]
+}

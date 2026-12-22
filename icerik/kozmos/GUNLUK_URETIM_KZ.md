@@ -40,6 +40,7 @@ Başlangıç konuları (sırayla, rakamlar kaynaktan doğrulanır):
 - Çizim, dijital: milyonlarca kişi aynı anda girince site neden çökmez (yük dağıtma); veri merkezi (güç + soğutma); denizaltı internet kablosu; videonun yakındaki sunucudan gelmesi (CDN); kartla ödemenin banka yolculuğu (08 temassız kart bölümünü tekrar etme).
 - Nasıl, dijital: yapay zekâ sohbeti cümleyi nasıl kurar; tarayıcıdaki kilit simgesi ne söyler, ne söylemez (kriptografi videosu var, asal sayıları tekrar etme). Nasıl, makine: V8 motor; otomatik vites; hava yastığı.
 - Devre, robot: servo motor; mesafe (park) sensörü. ASCII, algoritma: sıralama; ikili arama.
+- **Hazır senaryolar (22.12):** `icerik/kozmos/gunluk/hazir/<konu>.json`, TR+EN metin, sahne/pafta planı, başlık ve kaynaklar. Çizim: `site_cokmez`, `veri_merkezi`, `denizalti_kablo`; Nasıl: `v8_motor` (makine), `yz_sohbet`; Devre: `servo_motor`; ASCII: `siralama`. Konu türü uygun günde önce bunları kullan; `NN` yerine sıradaki bölüm numarasını yaz, Çizim'de `cikti` alanını ekle. `isaret` numaraları `paftalar` planındaki etiketlerdir. Sayılar kaynaktan doğrulandı.
 - Kanalda zaten var, yapma: navigasyonda en kısa yol, GPS, QR kod, Wi-Fi, HGS, kripto şifreleme.
 
 DNA kartları: `hat/<seri>/dna_karti.md`. Konu listeleri: `hat/cizim/buyuk_sistemler.md`, `hat/cizim/icerik_fikirleri.md`, `hat/nasil/icerik_fikirleri.md`. Liste biterse aynı tarza uyan yeni konu bul (web araması, rakamları kaynaktan doğrula).

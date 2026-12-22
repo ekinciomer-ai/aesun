@@ -1,0 +1,208 @@
+{
+ "konu": "veri_merkezi",
+ "seri": "cizim",
+ "tur": "dijital",
+ "kaynaklar": [
+  "https://phoenixnap.com/blog/data-center-power-and-cooling",
+  "https://blog.se.com/datacenter/2020/07/20/design-considerations-deployment-ups-systems-in-data-centers",
+  "https://www.slashgear.com/2333610/why-data-centers-use-diesel-generators/",
+  "https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/UptimeInstitute.GlobalDataCenterSurvey.2026.pdf?version=0"
+ ],
+ "baslik": {
+  "tr": "Bulut dediğin şey aslında bir bina! 📐 #shorts",
+  "en": "The Cloud Is Actually a Building 📐 #shorts"
+ },
+ "paftalar": {
+  "kapak": "İzometrik bina: 1 şebeke girişi, 2 akü odası (UPS), 3 jeneratörler, 4 sunucu salonu, 5 soğutma üniteleri",
+  "koridor": "Salon kesiti: 1 soğuk koridor, 2 sunucu rafı, 3 sıcak koridor, 4 geri dönen hava",
+  "kesinti": "Gece paftası, kesinti anı: 1 şebeke (kesik), 2 aküler, 3 jeneratör"
+ },
+ "tr": {
+  "onek": "KZ_VERIMERKEZI",
+  "son": [
+   "Bulut aslında bir bina.",
+   "İşte böyle."
+  ],
+  "bloklar": [
+   {
+    "kare": "kapak",
+    "sure": 4.2,
+    "z": 1.0,
+    "yazi": "Bulut dediğin şey, <sunucu dolu bir binadır>.",
+    "ses": "Bulut dediğin şey, sunucu dolu bir binadır."
+   },
+   {
+    "kare": "kapak",
+    "sure": 4.2,
+    "z": 2.0,
+    "isaret": [
+     4
+    ],
+    "yazi": "Fotoğrafların bu raflardaki <disklerde> durur.",
+    "ses": "Fotoğrafların bu raflardaki disklerde durur."
+   },
+   {
+    "kare": "kapak",
+    "sure": 4.2,
+    "z": 2.0,
+    "isaret": [
+     4,
+     5
+    ],
+    "yazi": "Sunucular elektriği <ısıya> çevirir. Isı sürekli dışarı atılmalıdır.",
+    "ses": "Sunucular elektriği ısıya çevirir. Isı sürekli dışarı atılmalıdır."
+   },
+   {
+    "kare": "koridor",
+    "sure": 4.2,
+    "z": 1.0,
+    "yazi": "Raflar yüz yüze dizilir. Arada bir <soğuk koridor> oluşur.",
+    "ses": "Raflar yüz yüze dizilir. Arada bir soğuk koridor oluşur."
+   },
+   {
+    "kare": "koridor",
+    "sure": 4.2,
+    "z": 1.8,
+    "isaret": [
+     1,
+     2,
+     3
+    ],
+    "yazi": "Sunucu soğuk havayı önden çeker, sıcak havayı <arkadan> verir.",
+    "ses": "Sunucu soğuk havayı önden çeker, sıcak havayı arkadan verir."
+   },
+   {
+    "kare": "koridor",
+    "sure": 4.2,
+    "z": 1.6,
+    "isaret": [
+     4
+    ],
+    "yazi": "Sıcak hava soğutucuya döner. İki havanın <karışmaması> enerji kazandırır.",
+    "ses": "Sıcak hava soğutucuya döner. İki havanın karışmaması enerji kazandırır."
+   },
+   {
+    "kare": "kesinti",
+    "sure": 4.2,
+    "z": 1.0,
+    "isaret": [
+     1,
+     2
+    ],
+    "yazi": "Elektrik kesilirse <aküler> anında devreye girer.",
+    "ses": "Elektrik kesilirse aküler anında devreye girer."
+   },
+   {
+    "kare": "kesinti",
+    "sure": 4.2,
+    "z": 1.6,
+    "isaret": [
+     3
+    ],
+    "yazi": "Aküler, <jeneratörler> çalışana kadar yükü taşır.",
+    "ses": "Aküler, jeneratörler çalışana kadar yükü taşır."
+   },
+   {
+    "kare": "kapak",
+    "sure": 7.3,
+    "z": 1.0,
+    "yazi": "Ortalama bir merkezde sunuculara giden her iki birim elektriğe karşılık, <yaklaşık bir birim> de soğutma ve diğer işlere gider.",
+    "ses": "Ortalama bir merkezde sunuculara giden her iki birim elektriğe karşılık, yaklaşık bir birim de soğutma ve diğer işlere gider."
+   }
+  ]
+ },
+ "en": {
+  "onek": "KZEN_VERIMERKEZI",
+  "son": [
+   "The cloud is a building.",
+   "And that's how."
+  ],
+  "bloklar": [
+   {
+    "kare": "kapak",
+    "sure": 4.2,
+    "z": 1.0,
+    "yazi": "The cloud is really <a building full of servers>.",
+    "ses": "The cloud is really a building full of servers."
+   },
+   {
+    "kare": "kapak",
+    "sure": 4.2,
+    "z": 2.0,
+    "isaret": [
+     4
+    ],
+    "yazi": "Your photos sit on <drives> in these racks.",
+    "ses": "Your photos sit on drives in these racks."
+   },
+   {
+    "kare": "kapak",
+    "sure": 4.6,
+    "z": 2.0,
+    "isaret": [
+     4,
+     5
+    ],
+    "yazi": "Servers turn electricity into <heat>. That heat has to be removed nonstop.",
+    "ses": "Servers turn electricity into heat. That heat has to be removed nonstop."
+   },
+   {
+    "kare": "koridor",
+    "sure": 4.2,
+    "z": 1.0,
+    "yazi": "Racks stand face to face. Between them runs a <cold aisle>.",
+    "ses": "Racks stand face to face. Between them runs a cold aisle."
+   },
+   {
+    "kare": "koridor",
+    "sure": 6.2,
+    "z": 1.8,
+    "isaret": [
+     1,
+     2,
+     3
+    ],
+    "yazi": "A server pulls cold air in at the front and blows hot air <out the back>.",
+    "ses": "A server pulls cold air in at the front and blows hot air out the back."
+   },
+   {
+    "kare": "koridor",
+    "sure": 4.6,
+    "z": 1.6,
+    "isaret": [
+     4
+    ],
+    "yazi": "Hot air returns to the coolers. Keeping the two <apart> saves energy.",
+    "ses": "Hot air returns to the coolers. Keeping the two apart saves energy."
+   },
+   {
+    "kare": "kesinti",
+    "sure": 4.2,
+    "z": 1.0,
+    "isaret": [
+     1,
+     2
+    ],
+    "yazi": "If the power fails, <batteries> take over instantly.",
+    "ses": "If the power fails, batteries take over instantly."
+   },
+   {
+    "kare": "kesinti",
+    "sure": 4.2,
+    "z": 1.6,
+    "isaret": [
+     3
+    ],
+    "yazi": "They carry the load until the <generators> are running.",
+    "ses": "They carry the load until the generators are running."
+   },
+   {
+    "kare": "kapak",
+    "sure": 7.7,
+    "z": 1.0,
+    "yazi": "On average, for every two units of power the servers use, <about one more> goes to cooling and everything else.",
+    "ses": "On average, for every two units of power the servers use, about one more goes to cooling and everything else."
+   }
+  ]
+ }
+}

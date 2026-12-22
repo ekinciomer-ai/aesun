@@ -1,0 +1,40 @@
+{
+ "konu": "yz_sohbet",
+ "seri": "nasil",
+ "tur": "dijital",
+ "kaynaklar": [
+  "https://arxiv.org/pdf/2501.09223",
+  "https://dev.to/micheal_angelo_41cea4e81a/how-large-language-models-llms-actually-generate-text-24e4"
+ ],
+ "baslik": {
+  "tr": "Yapay zekâ cevabını önceden bilmiyor! 🤖 #shorts",
+  "en": "AI Writes One Piece at a Time 🤖 #shorts"
+ },
+ "sahneler": [
+  "Telefon, üstünde harf taşları tek tek diziliyor",
+  "Cümle taşlara bölünüyor",
+  "Aday taşlar, altlarında farklı boyda sütunlar",
+  "Seçilen taş diziye ekleniyor, makine başa dönüyor",
+  "Çok sayıda düğme ayarlanıyor (eğitim)",
+  "Yanlış taş da düzgün oturuyor, büyüteç"
+ ],
+ "not": "Belirli bir ürün adı/logosu kullanma. Görüntüde yazı olmaz: taşlar renkli, metin kurguda eklenir.",
+ "ses": {
+  "tr": {
+   "ad": "kozmos_nasil_NN_yz_sohbet_tr",
+   "ses": "cb_charon",
+   "hiz": 1.0,
+   "oto_ton": false,
+   "dil": "tr",
+   "metin": "[anlatici] Yapay zekâ sana cevap yazarken cümlenin tamamı önünde hazır durmaz. Onu parça parça üretir. İşte nasıl. [dur 1.2] Önce yazdıkların küçük parçalara bölünür. Bir parça bazen bütün bir kelime, bazen kelimenin bir bölümüdür. [dur 1.2] Model bütün metne bakar ve sıradaki parça için olasılık hesaplar. Gökyüzü kelimesinden sonra mavi olası, sandalye pek değil. [dur 1.2] İşin garip tarafı burada. Bir parça seçilir, metnin sonuna eklenir. Sonra model yeni metne bakıp aynı hesabı baştan yapar. Cevap bitene kadar bu döner. [dur 1.2] Bu olasılıkları eğitimde öğrenir. Çok büyük miktarda metinde sıradaki parçayı tahmin eder, yanıldıkça iç ayarları azar azar değişir. [dur 1.2] En önemlisi şu. Kulağa doğru gelen cümle, doğru olmak zorunda değildir. Model yanlış bir bilgiyi de akıcı yazabilir. Önemli bilgiyi mutlaka kaynağından kontrol et. İşte böyle."
+  },
+  "en": {
+   "ad": "kozmos_nasil_NN_yz_sohbet_en",
+   "ses": "cb_charon",
+   "hiz": 1.0,
+   "oto_ton": false,
+   "dil": "en",
+   "metin": "[anlatici] When an AI answers you, the full sentence isn't sitting there ready. It builds it piece by piece. Here's how. [dur 1.2] First, your words are cut into small pieces. A piece can be a whole word, or just part of one. [dur 1.2] The model looks at all the text and works out the odds for the next piece. After the words the sky is, blue is likely. Chair, not so much. [dur 1.2] Here's the weird part. One piece is picked and added to the end. Then the model looks at the new text and does the whole calculation again. It loops until the answer is done. [dur 1.2] It learns those odds in training. It guesses the next piece across a huge amount of text, and each miss nudges its internal settings a little. [dur 1.2] Most important of all, a sentence that sounds right doesn't have to be right. The model can write a wrong fact just as smoothly. Always check what matters at the source. So that's how."
+  }
+ }
+}

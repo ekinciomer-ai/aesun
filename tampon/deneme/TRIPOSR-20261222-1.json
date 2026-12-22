@@ -1,0 +1,8 @@
+{
+ "id": "TRIPOSR-20261222-1",
+ "repo": "https://github.com/VAST-AI-Research/TripoSR",
+ "ref": "main",
+ "kurulum": "python3 -m venv v && . v/bin/activate && pip install -q torch==2.3.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q numpy==1.26.4 scipy==1.11.4 scikit-image==0.22.0 Pillow==10.4.0 omegaconf==2.3.0 einops==0.7.0 transformers==4.36.2 trimesh==4.0.5 imageio==2.34.2 && cp /tmp/girdi/*.py .",
+ "duman": ". v/bin/activate && /usr/bin/time -f 'en yuksek bellek %M KB, sure %e sn' python uret.py /tmp/girdi/png /tmp/cikti && ls -la /tmp/cikti && ls /tmp/cikti/robot.glb",
+ "sure_dk": 20
+}

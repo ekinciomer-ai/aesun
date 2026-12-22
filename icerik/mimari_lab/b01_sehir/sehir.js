@@ -28,25 +28,27 @@ const yol=new Parca();
 for(const s of[1,-1]){yol.k3(8,.08,120,0,0,s*72,K.asf,18);yol.k3(120,.08,8,s*72,0,0,K.asf,18);}
 for(const s of[1,-1])for(const e of[1,-1]){yol.k3(7,.08,270,s*76,.0,e*0-0,K.asf,18);yol.k3(270,.08,7,0,.0,s*76,K.asf,18);break;}
 const yolM=yol.ag(0,.02,0);
-const ser=new Parca();for(const s of[1,-1]){for(let i=22;i<130;i+=5){if(Math.abs(i-76)<7)continue;ser.k3(.2,.02,2.4,0,0,s*i,K.cizgi);ser.k3(2.4,.02,.2,s*i,0,0,K.cizgi);}for(let j=-3.5;j<=3.6;j+=1)if(1){ser.k3(.55,.02,3,j,0,s*18.6,K.cizgi);ser.k3(3,.02,.55,s*18.6,0,j,K.cizgi);}}
+const ser=new Parca();for(const s of[1,-1]){for(let i=26;i<130;i+=5){if(Math.abs(i-76)<7)continue;ser.k3(.2,.02,2.4,0,0,s*i,K.cizgi);ser.k3(2.4,.02,.2,s*i,0,0,K.cizgi);}for(let j=-3.5;j<=3.6;j+=1)if(1){ser.k3(.55,.02,3,j,0,s*21.8,K.cizgi);ser.k3(3,.02,.55,s*21.8,0,j,K.cizgi);}}
 const serM=ser.ag(0,.12,0);
-const halkaY=new Parca().halka(0,13.4,.1,0,0,0,K.asf,3).halka(9.62,9.82,.03,0,.1,0,0x8b909b,0).ag(0,.03,0);
+const YAY=(cx,cz,R_,a,b,n)=>Array.from({length:n+1},(_,i)=>[cx+R_*Math.cos(a+(b-a)*i/n),cz+R_*Math.sin(a+(b-a)*i/n)]);
+const DONEL=(xe,ze,R_,f)=>{const h=Math.sqrt((R_+f)**2-(xe+f)**2),p1=Math.atan2(h,xe+f),p2=Math.atan2(ze+f,h),I=Math.PI;return[...YAY(xe+f,h,f,I,I+p1,8),...YAY(0,0,R_,p1,p2,14),...YAY(h,ze+f,f,I+p2,I*1.5,8)];};
+const halkaY=(()=>{const Q=DONEL(4.3,4.3,17,7.6),t=[[1,1,1],[-1,1,0],[-1,-1,1],[1,-1,0]].flatMap(([a,b,y])=>{const q=Q.map(e=>[e[0]*a,-e[1]*b]);return y?q.reverse():q;});return new Parca().sekil(t,.1,0,0,0,K.asf,3,{rx:-Math.PI/2}).ag(0,.03,0);})();const KOSE_=[];
 const ada=new Parca();ada.halka(5.6,6.9,.28,0,0,0,0xd8b49a,4).halka(0,5.6,.5,0,0,0,K.ot,2).halka(2.2,3.1,.72,0,0,0,K.pembe,14);
 for(let i=0;i<14;i++){const a=i/14*6.283;ada.top(.42,Math.cos(a)*2.65,.85,Math.sin(a)*2.65,[0xf25f6b,0xffd34d,0xffffff][i%3],0,{d:1});}
 ada.sil(.9,1.2,.9,0,.4,0,K.beyaz,10).sil(.16,.5,6.2,0,1.2,0,0xd8dbe0,0,{s:12}).halka(1.15,1.55,.35,0,5.6,0,K.sari,0).top(.62,0,7.9,0,K.kiremit);
 const adaM=ada.ag();
-const refuj=new Parca();for(const s of[1,-1]){refuj.sekil([[-.9,0],[.9,0],[0,3.6]],.22,0,.05,s*13.6,K.ot,2,{rx:s>0?Math.PI/2:-Math.PI/2});refuj.sekil([[-.9,0],[.9,0],[0,3.6]],.22,s*13.6,.05,0,K.ot,2,{rx:-Math.PI/2,ry:s>0?-Math.PI/2:Math.PI/2});}
+const refuj=new Parca();for(const s of[1,-1]){refuj.sekil([[-.9,0],[.9,0],[0,3.6]],.22,0,.05,s*17.6,K.ot,2,{rx:s>0?Math.PI/2:-Math.PI/2});refuj.sekil([[-.9,0],[.9,0],[0,3.6]],.22,s*17.6,.05,0,K.ot,2,{rx:-Math.PI/2,ry:s>0?-Math.PI/2:Math.PI/2});}
 const refM=refuj.ag(0,.12,0);
 // şeritler: ağaç bandı, bisiklet, kaldırım
 const bant=(a,b,h,renk,pat,r0)=>{const p=new Parca(),w=b-a,o=(a+b)/2;for(const s of[1,-1])for(const t of[1,-1]){p.k3(w,h,73-r0,s*o,0,t*(r0+73)/2,renk,pat);p.k3(73-r0,h,w,t*(r0+73)/2,0,s*o,renk,pat);}return p;};
-const serit=bant(4.0,5.7,.26,K.ot,2,19).ag();
-const bis=bant(5.7,7.7,.16,K.bis,13,17);for(const s of[1,-1])for(let i=24;i<70;i+=9){for(const e of[1,-1]){bis.k3(.12,.02,1.2,e*6.7,.16,s*i,K.cizgi).k3(1.2,.02,.12,s*i,.16,e*6.7,K.cizgi);}}
+const serit=bant(4.0,5.7,.26,K.ot,2,23).ag();
+const bis=bant(5.7,7.7,.16,K.bis,13,23);for(const s of[1,-1])for(let i=24;i<70;i+=9){for(const e of[1,-1]){bis.k3(.12,.02,1.2,e*6.7,.16,s*i,K.cizgi).k3(1.2,.02,.12,s*i,.16,e*6.7,K.cizgi);}}
 const bisM=bis.ag();
-const kal=bant(7.7,11,.24,K.kald,4,14);
-for(const [sx,sz] of[[1,1],[1,-1],[-1,1],[-1,-1]]){const n=14,P=[];for(let i=0;i<=n;i++){const a=.29+(Math.PI/2-.58)*i/n;P.push([Math.cos(a)*13.5,Math.sin(a)*13.5]);}P.push([4.1,19],[7.7,19],[11,19],[19,11],[19,7.7],[19,4.1]);const Q=P.map(p=>[sx*p[0],-sz*p[1]]);if(sx*sz>0)Q.reverse();kal.sekil(Q,.2,0,0,0,K.kald,4,{rx:-Math.PI/2});}
+const kal=bant(7.7,11,.24,K.kald,4,19);
+for(const [sx,sz] of[[1,1],[1,-1],[-1,1],[-1,-1]]){const P=[...DONEL(4,4,16.6,8),[23,4],[23,11],[11,23],[4,23]];KOSE_.push(P.map(p=>[sx*p[0],sz*p[1]]));const Q=P.map(p=>[sx*p[0],-sz*p[1]]);if(sx*sz>0)Q.reverse();kal.sekil(Q,.2,0,0,0,K.kald,4,{rx:-Math.PI/2});}
 const kalM=kal.ag();
 // ada zeminleri (parseller)
-const par=new Parca();for(const s of[1,-1])for(const t of[1,-1])par.k3(62,.2,62,s*42,0,t*42,(s>0&&t>0)?K.ot2:(s<0&&t>0)?K.ot:0xe3d5bb,(t>0)?2:4);
+const par=new Parca();for(const s of[1,-1])for(const t of[1,-1])par.k3(60.5,.2,60.5,s*42.75,0,t*42.75,(s>0&&t>0)?K.ot2:(s<0&&t>0)?K.ot:0xe3d5bb,(t>0)?2:4);
 const parM=par.ag(0,.02,0);
 // ---------- AĞAÇ
 const agac=(r1,r2,h=1)=>{const p=new Parca();p.sil(.16,.26,2.3*h,0,0,0,0x7a5236,5,{s:9});p.top(1.55,0,3.5*h,0,r1,14).top(1.12,1.0,2.95*h,.35,r2,14).top(1.05,-.85,3.0*h,-.45,r1,14).top(.95,.15,4.6*h,-.2,r2,14);return p.geo();};
@@ -164,9 +166,9 @@ const araba=(renk,tip=0)=>{const p=new Parca(),L=tip==2?9.5:tip?5.2:4.3,g=tip==2
  for(const s of[1,-1])for(const z of[-L/2+.85,L/2-.85])p.sil(.38,.38,.28,s*(g/2-.06),.38,z,0x20242e,0,{rz:Math.PI/2,yat:1,s:14}).sil(.18,.18,.3,s*(g/2-.05),.38,z,0xd4dae2,0,{rz:Math.PI/2,yat:1,s:10});
  for(const s of[1,-1])p.k3(.38,.2,.06,s*(g/2-.35),.7,-L/2-.02,0xfff3c0,15).k3(.38,.18,.06,s*(g/2-.35),.75,L/2+.02,0xe23a2e,15);return p.geo();};
 const AR=[araba(0xe24b3c),araba(0xf6b93b),araba(0x3f8fd0),araba(0xfaf6ee),araba(0x3f9d6b),araba(0xf6f3ea,1),araba(0xe9836e,2),araba(0x7a6ab8)];
-const yolE=(()=>{const P=[[2,130],[2,90],[2,45],[2,24],[2.4,17],[4.4,12.2]];for(let a=52;a>=-52;a-=13){const r=a/57.3;P.push([Math.cos(r)*9.7,Math.sin(r)*9.7]);}P.push([4.4,-12.2],[2.4,-17],[2,-24],[2,-45],[2,-90],[2,-130]);const c=new T.CatmullRomCurve3(P.map(p=>new T.Vector3(p[0],0,p[1])),false,'centripetal');c.arcLengthDivisions=600;return c;})();
-const Lg=yolE.getLength(),v1=new T.Vector3(),v2=new T.Vector3();let na=0;
-for(let r=0;r<4;r++)for(let k=0;k<7;k++){if((r*3+k*5)%4==1)continue;const m=klon(AR[(na*5+r)%8],0,-50,0);const of=k*Lg/7;na++;B.push(t=>{const b=Z.arac;const s=((t-60)*7.6+of+Lg*40)%Lg;yolE.getPointAt(s/Lg,v1);yolE.getPointAt(Math.min(1,(s+.6)/Lg),v2);const a=r*Math.PI/2,c=Math.cos(a),q=Math.sin(a);const x=v1.x*c+v1.z*q,z=-v1.x*q+v1.z*c,x2=v2.x*c+v2.z*q,z2=-v2.x*q+v2.z*c;m.position.set(x,.13,z);m.rotation.y=Math.atan2(-(x2-x),-(z2-z));const kk=t<Z.bitis?1:zip((t-b-(of/Lg)*.5)/.4);m.visible=kk>.01;m.scale.setScalar(Math.max(.01,kk));});}
+const yolE=(()=>{const P=[[2,130],[2,90],[2,45],[2,27]];for(let z=20;z>=-20;z-=2)P.push([2+9*Math.cos(Math.PI*z/40)**2,z]);P.push([2,-27],[2,-45],[2,-90],[2,-130]);const c=new T.CatmullRomCurve3(P.map(p=>new T.Vector3(p[0],0,p[1])),false,'centripetal');c.arcLengthDivisions=600;return c;})();
+const ARC=[];window.ARABALAR=ARC;window.ADALAR=KOSE_;const Lg=yolE.getLength(),v1=new T.Vector3(),v2=new T.Vector3();let na=0;
+for(let r=0;r<4;r++)for(let k=0;k<7;k++){if((r*3+k*5)%4==1)continue;const m=klon(AR[(na*5+r)%8],0,-50,0);ARC.push(m);const of=k*Lg/7;na++;B.push(t=>{const b=Z.arac;const s=((t-60)*7.6+of+Lg*40)%Lg;yolE.getPointAt(s/Lg,v1);yolE.getPointAt(Math.min(1,(s+.6)/Lg),v2);const a=r*Math.PI/2,c=Math.cos(a),q=Math.sin(a);const x=v1.x*c+v1.z*q,z=-v1.x*q+v1.z*c,x2=v2.x*c+v2.z*q,z2=-v2.x*q+v2.z*c;m.position.set(x,.13,z);m.rotation.y=Math.atan2(-(x2-x),-(z2-z));const kk=t<Z.bitis?1:zip((t-b-(of/Lg)*.5)/.4);m.visible=kk>.01;m.scale.setScalar(Math.max(.01,kk));});}
 // park etmiş araçlar yok; bisikletli + yayalar
 const insan=(g,p2,ten=0xe9b48c,sac=0x3a2a22)=>{const p=new Parca();p.k3(.2,.75,.24,-.13,0,0,p2).k3(.2,.75,.24,.13,0,0,p2).k3(.56,.68,.32,0,.72,0,g).k3(.14,.6,.18,-.36,.76,0,g).k3(.14,.6,.18,.36,.76,0,g).top(.23,0,1.62,0,ten,0).k3(.44,.2,.42,0,1.68,.04,sac);return p.geo();};
 const IN=[insan(0xe24b3c,0x35506a),insan(0xf6b93b,0x343844,0xc98a62),insan(0x3f9d6b,0x7a5236),insan(0xfaf6ee,0x3f6fa0),insan(0x7a6ab8,0x343844,0xf0c4a0,0xb5653a),insan(0x3f8fd0,0xe9dcc3)];
@@ -179,7 +181,7 @@ for(let i=0;i<9;i++)yuru(42+(rs()-.5)*40,42+(rs()-.5)*40,42+(rs()-.5)*44,42+(rs(
 for(let i=0;i<5;i++)yuru(-38+i*4.6,-12.9,-36+i*4.4,-11.8,.35,Z.ap+1.2,IN[(i+2)%6],rs());
 // yürüme halkası
 const hal=new Parca().halka(.985,1,.35,0,0,0,K.sari,15).ag(0,.5,0);
-const nok=[];for(let k=0;k<4;k++)for(const d of[-.52,.52]){const a=k*Math.PI/2+d;nok.push(new Parca().sil(.95,.95,.16,0,0,0,K.sari,15).halka(.95,1.25,.2,0,0,0,0x20242e).ag(Math.cos(a)*11.2,.2,Math.sin(a)*11.2));}
+const nok=[];for(let k=0;k<4;k++)for(const d of[-.52,.52]){const a=k*Math.PI/2+d;nok.push(new Parca().sil(.95,.95,.16,0,0,0,K.sari,15).halka(.95,1.25,.2,0,0,0,0x20242e).ag(Math.cos(a)*13,.2,Math.sin(a)*13));}
 const ok=[];for(const x of[-35.5,-22.5]){const p=new Parca();p.k3(.75,.2,6.5,0,0,1.2,K.sari,15).sekil([[-1.3,0],[1.3,0],[0,2.3]],.2,0,0,-2.0,K.sari,15,{rx:-Math.PI/2});const m=p.ag(x,14.5,-12);m.rotation.x=.42;ok.push(m);}
 // ---------- KAMERA: [zaman, hedefx,y,z, uzaklık, açı°, yükseklik°]
 KAM=Z.kam;

@@ -10,7 +10,7 @@ def bilgi(I):
     R_=lambda a,b,q=12:cv2.line(m,P(*a),P(*b),(196,190,184),int(q*S),cv2.LINE_AA)
     for z in(0,-84,-168):R_((-420,z),(420,z))
     for x in(-168,-84,84,168):R_((x,-250),(x,72))
-    R_((0,-340),(0,420));cv2.circle(m,P(0,0),int(17*S),(196,190,184),-1,cv2.LINE_AA);cv2.circle(m,P(0,0),int(6*S),(78,122,70),-1,cv2.LINE_AA)
+    R_((0,-340),(0,420));cv2.circle(m,P(0,0),int(18*S),(196,190,184),-1,cv2.LINE_AA);cv2.circle(m,P(0,0),int(6*S),(78,122,70),-1,cv2.LINE_AA)
     INF['ham']=m;INF['P']=P;INF['SS']=S
     INF['yp']=np.array([[x*S+w/2,z*S+w/2+160] for x,z in I['yol']],np.float32)
 def parla(f,x0,y0,x1,y1,r,renk=(38,24,16),o=.62):

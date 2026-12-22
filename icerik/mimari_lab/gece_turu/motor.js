@@ -64,7 +64,7 @@ void main(){
  if(gece>.01){vec3 L=vec3(0);for(int i=0;i<${NL};i++){vec3 d=lamba[i].xyz-vW;float r2=dot(d,d);L+=lamba[i].w*vec3(1.,.72,.38)*max(0.,dot(N,normalize(d))*.7+.3)/(1.+r2*.045);}gi+=L*1.15;
   if(sokak>.01){LS=vec3(0);LX=0.;nn=N;vv=normalize(gozu-vW);float a=clamp(floor(vW.x/84.+.5),-2.,2.)*84.,b=clamp(floor(vW.z/84.+.5),-2.,0.)*84.;
    if(vW.z>-250.&&(vW.z<72.||a==0.))hat(vW.x,vW.z,a,true);if(abs(vW.x)<336.)hat(vW.z,vW.x,b,false);
-   if(abs(a)+abs(b)>1.)lam(vec3(a+4.2,7.4,b+4.2),1.);else{lam(vec3(0.,9.,0.),1.6);}
+   if(abs(a)+abs(b)>1.)lam(vec3(a+6.2,7.4,b+6.2),1.);else{lam(vec3(0.,9.,0.),1.6);}
    gi+=LS*sokak;if(P==3)gi+=LX*vec3(1.,.74,.40)*2.6*sokak*(.55+.9*fb(vW.xz*.35));}
   if(farP.w>0.){vec3 d=vW-farP.xyz;float r=length(d);d/=r;float a2=dot(d,farD);float yu=1.-smoothstep(-.01,.10,d.y);float g2=smoothstep(.72,.96,a2)*(.12+.88*yu)*farP.w*(1.-smoothstep(45.,120.,r))*smoothstep(1.5,9.,r)*2.25/(1.+r*r*.0032);gi+=vec3(1.,.95,.82)*g2*(max(0.,dot(N,-d))*.6+.42);}
  }

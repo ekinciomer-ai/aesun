@@ -8,3 +8,8 @@ Kural (Ömer, 22 Ara 2026): ÜCRETLİ ARAÇ YOK. Görsel üretimi yalnız kodla.
 - `sehir.js`: yer altı boruları, yol katmanları, dönel kavşak, katları açılan apartman, okul, market, park, araç, yaya, bisiklet. Yeni bölümler bu parçaları kullanır.
 - Zamanlama kelimeden gelir: `bolum.py` içinde `w(sahne,'kelime')`.
 - `b00_safranbolu`: ücretli çizimle başlanıp durdurulan deneme; çizimler hazır, yeni kredi gerekmez.
+
+## Yayın öncesi zorunlu denetim (Ömer'in düzeltmeleri, 22 Aralık 2026)
+1. Hiçbir yapı yola, kaldırıma ya da başka bir yapıya değmez. `atca/denet.py` saçak dahil bütün tabanları sayar; sonuç 0 olmalı.
+2. Kavşak köşeleri kavisli, dönel kavşak geniş olur. Hiçbir araç dönüşte kaldırıma ya da çime çıkmaz. `gece_turu/denet.py` ve `b01_sehir/denet.py` araç izlerini sayar; sonuç 0 olmalı.
+3. Taşkın ve benzeri sahnelerde insanlar suyun içinde kalmaz.

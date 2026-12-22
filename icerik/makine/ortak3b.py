@@ -173,7 +173,7 @@ def kamera(d, dof=.95, sars=0.):
     cam.location = pos; cam.rotation_euler = (hed - pos).to_track_quat('-Z', 'Y').to_euler(); cam.data.angle = math.radians(lerp(K[7], K[8], a))
     cam.data.dof.use_dof = True; cam.data.dof.focus_distance = (hed - pos).length * dof; cam.data.dof.aperture_fstop = K[9] * .16
 def dunya(o, v=(0, 0, 0)): return tuple(o.matrix_world @ Vector(v))
-def calistir(kur, stilli=None, alan=()):
+def calistir(kur, stilli=None, alan=(), atla=None):
     """kur(f) sahneyi kurar, durum sözlüğünü döndürür; alan: nokta dosyasına yazılacak durum adları; stilli(d): True ise kare çizim stiliyle kaplanır, düşük çözünürlük yeter"""
     if NOKTA:
         R = []
@@ -185,7 +185,10 @@ def calistir(kur, stilli=None, alan=()):
     F0, F1, OUT = int(A[1]), int(A[2]), A[3]; os.makedirs(OUT, exist_ok=True)
     KL = [int(x) for x in os.environ['KARELER'].split(',')] if os.environ.get('KARELER') else range(F0, min(F1, NF) + 1)
     for f in KL:
-        t = time.time(); d = kur(f - 1); kucuk = bool(stilli and stilli(d)) and RW >= 1000; w_ = 648 if kucuk else RW
+        t = time.time(); d = kur(f - 1)
+        if atla and atla(d):   # bu kare başka sahneden gelecek (ek.py): siyah kare, süre harcanmaz
+            subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-f', 'lavfi', '-i', f'color=black:s={RW}x{RW * 16 // 9}', '-frames:v', '1', f'{OUT}/f_{f:05d}.png'], check=True); continue
+        kucuk = bool(stilli and stilli(d)) and RW >= 1000; w_ = 648 if kucuk else RW
         sc.render.resolution_x = w_; sc.render.resolution_y = w_ * 16 // 9; sc.cycles.seed = f; p = f'{OUT}/f_{f:05d}.png'; sc.render.filepath = p; bpy.ops.render.render(write_still=True)
         if kucuk: subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', p, '-vf', f'scale={RW}:{RW * 16 // 9}:flags=lanczos', p + '.b.png'], check=True); os.replace(p + '.b.png', p)
         print('NOT: kare', f, 'küçük' if kucuk else '', round(time.time() - t, 1), flush=True)

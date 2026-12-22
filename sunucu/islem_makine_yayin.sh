@@ -5,6 +5,22 @@
 set -e
 install -m 755 sunucu/havuz/yonetici.py /opt/aesun/havuz/yonetici.py
 Y=$(date +%Y%m%d_%H%M%S); for f in sinirlar.json plan.json; do cp -a /opt/aesun/havuz/$f /opt/aesun/havuz/$f.yedek_$Y 2>/dev/null || true; done
+# Kartın "surum" alanı değişmişse ve video henüz yayına yüklenmemişse eski kopya yenisiyle değiştirilir (yedek kalır)
+python3 - <<'PY'
+import sys, json, glob, os
+sys.path.insert(0, "/opt/aesun/havuz")
+import yonetici as Y
+idx = Y.yukle(); yuk = {}
+try: yuk = json.load(open("/opt/aesun/youtube/kuyruk_kayit.json", encoding="utf-8"))
+except Exception: pass
+for f in glob.glob("sunucu/havuz/teslim/NY_MAKINE_*.json"):
+    k = json.load(open(f, encoding="utf-8")); it = idx.get(k["kod"])
+    if it and it.get("durum") in ("onay_bekliyor", "kuyrukta", "onaylandi") and it["kart"].get("surum") != k.get("surum") and k["kod"] not in yuk:
+        it["durum"] = "kontrol_hatasi"; Y.olay(it, f"yeni sürüm bekleniyor: {k.get('surum')}")
+        if os.path.exists(k["kaynak_dosya"]): os.replace(k["kaynak_dosya"], k["kaynak_dosya"] + ".eski")
+        print(f"NOT: {k['kod']} yeni sürümle değiştirilecek")
+Y.kaydet(idx)
+PY
 for k in sunucu/havuz/teslim/NY_MAKINE_*.json; do python3 /opt/aesun/havuz/yonetici.py teslim "$k" || true; done
 python3 - <<'PY'
 import sys, json, os, glob, shutil

@@ -22,7 +22,7 @@ def ham(t):
     else: d.update(L=4, e=1 - eo(.02, .6, u), kapak=0)
     return d
 S = [ham(f / FPS) for f in range(NF)]
-KUM = mat('kumas', (.30, .32, .36), 0, .75, bump=.5, bs=9, aniso=(1, 6, 6))[0]; DIKIS = mat('dikis', (.95, .55, .05), 0, .6)[0]; PLS = mat('plastik', (.03, .034, .042), 0, .45, .2, bump=.08, bs=20)[0]; TUR = mat('turuncu', (.95, .22, .02), 0, .35, .6)[0]
+KUM = mat('kumas', (.95, .33, .02), 0, .6, bump=.5, bs=9, aniso=(1, 6, 6))[0]; DIKIS = mat('dikis', (.99, .78, .35), 0, .6)[0]; PLS = mat('plastik', (.03, .034, .042), 0, .45, .2, bump=.08, bs=20)[0]; TUR = mat('turuncu', (.72, .025, .03), 0, .35, .6)[0]
 YES = mat('yesil', (.03, .42, .16), 0, .35, .6)[0]
 kutu('ayak', (-6.2, -3.4, 0), (6.8, 7.4, H0 - 7.7), KOYU, 'mak', .5)
 def daire(r, a0=0, a1=2 * PI, n=40): return [(r * math.cos(lerp(a0, a1, k / n)), r * math.sin(lerp(a0, a1, k / n))) for k in range(n + (1 if a1 - a0 < 6.2 else 0))]
@@ -103,4 +103,4 @@ def kur(f):
 def stilli(d):
     i, s, dd = d['i'], d['s'], D[d['i']]
     return (i == 3 and s > 1.7) or (i == 4 and 1.8 < s < dd - .8) or (i == 5 and 1.75 < s < dd - .85) or (i == 7 and 1.5 < s < dd - .6) or (i == 9 and s > 1.2) or (i == 10 and s > 1.2) or (i == 12 and s < 1.9)
-calistir(kur, stilli, ('L', 'b', 'e', 'g', 'fl', 'tm', 'kap'))
+calistir(kur, stilli, ('L', 'b', 'e', 'g', 'fl', 'tm', 'kap'), atla=lambda d: d['i'] in (0, 1, 6, 11))   # bu bölümler kemer_arac sahnesinden

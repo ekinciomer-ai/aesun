@@ -4,6 +4,7 @@ Format: dikey 1080×1920, 24 kare/sn, 65–70 sn, 13 bölüm. Gerçekçi Blender
 
 ## Bölüm iskeleti (K00–K12)
 0 kanca (ilk 2 saniyede olay + patlama yazısı) · 1 yanlış bilineni çürüt · 2 "içini açalım" (ASCII tarama) · 3 parça adları (mavi kopya) · 4–8 çalışma adım adım, her adım ayrı stil · 9 şaşırtan sayı ya da tarih · 10 günlük hayattaki karşılığı · 11 güvenlik uyarısı · 12 "Sırada hangi makineyi açalım? Yorumlara yaz!" (stil geçidi + Fourier soru işareti; ses hazır: `ortak_kapanis.mp3`).
+**Önce günlük hayattaki hâli (Ömer, 22.12.2026):** Ömer kemer bölümünde "kemer deyince ne olduğunu anlamadım, araba içinde gösterilseydi" dedi. İlk 2 bölüm (K00–K01) nesneyi kullanıldığı yerde, kullanan kişiyle gösterir (araba içi, mutfak, şantiye…); parça ancak ondan sonra açılır. Ortada bir kez daha günlük sahneye dönülür. Örnek: `kemer_arac/` + `ek.py`. Konu adı ilk karede yazıyla da görünür.
 Kurallar: her çizim stilinin bir görevi olur; kilitlenme/çarpma gibi asıl olay 3D'de ya da neonda net görünür. Sayılar kaynaktan doğrulanır, kaynağı karta yazılır. Marka, logo, gerçek kişi yüzü yok. Altyazı bandı y≈1460–1640: etiket koyma.
 
 ## Adımlar (yeni konu = `icerik/makine/<konu>/`)

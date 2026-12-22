@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-22T19:23+03:00",
+ "olusturma": "2026-12-22T19:33+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -344,6 +344,18 @@
     "i48": 1698
    },
    "kaydirmadan_izleme_yuzde": 47
+  },
+  {
+   "kanal": "Antik Stüdyo",
+   "seri": "Medeniyet Evleri",
+   "karar": "DENE",
+   "neden": "0 ölçülmüş video var, karar için en az 3 gerekli",
+   "olculen": 0,
+   "erken": 1,
+   "medyan_48sa": null,
+   "tutma_orani": null,
+   "izlenme_yuzde": null,
+   "en_iyi": null
   },
   {
    "kanal": "Antik Stüdyo",
@@ -894,6 +906,18 @@
     "i48": 963
    },
    "kaydirmadan_izleme_yuzde": 41
+  },
+  {
+   "kanal": "Kozmos Lab TR",
+   "seri": "Kozmos Lab · Çizim Seti",
+   "karar": "DENE",
+   "neden": "0 ölçülmüş video var, karar için en az 3 gerekli",
+   "olculen": 0,
+   "erken": 1,
+   "medyan_48sa": null,
+   "tutma_orani": null,
+   "izlenme_yuzde": null,
+   "en_iyi": null
   },
   {
    "kanal": "Kozmos Lab TR",
@@ -1469,7 +1493,7 @@
    "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 2,
    "erken": 0,
-   "medyan_48sa": 57740,
+   "medyan_48sa": 57776,
    "tutma_orani": 0,
    "izlenme_yuzde": 66,
    "en_iyi": {
@@ -1528,17 +1552,17 @@
   }
  ],
  "esikler": {
-  "Kozmos Lab TR": 258,
-  "Yolu Seç !": 75573,
-  "Nasıl Yapıldı": 261,
-  "LVL MAX": 3315,
-  "Ancient Studio": 219,
-  "Wild Path": 50,
   "Ömür Dediğin": 285,
-  "Antik Stüdyo": 637,
-  "TL_TR": 50,
-  "Camino Salvaje": 50,
+  "Ancient Studio": 219,
   "Estudio Antiguo": 238,
+  "Antik Stüdyo": 637,
+  "Yolu Seç !": 75573,
+  "Camino Salvaje": 50,
+  "Wild Path": 50,
+  "Kozmos Lab TR": 258,
+  "Nasıl Yapıldı": 261,
+  "TL_TR": 50,
+  "LVL MAX": 3315,
   "Kozmos Lab": 103
  },
  "saatler": {
@@ -1755,7 +1779,7 @@
    },
    "19:00": {
     "n": 15,
-    "medyan": 552
+    "medyan": 553
    },
    "22:00": {
     "n": 1,
@@ -2624,7 +2648,7 @@
   {
    "kanal": "Yolu Seç !",
    "baslik": "Bahçe Duvarının Dibinden Onlarca Yavru Kobra Çıkardı: Sonundaki İki Dev Şok Etti! 🐍😱 #shorts",
-   "i48": 46677
+   "i48": 46748
   }
  ],
  "en_zayif": [

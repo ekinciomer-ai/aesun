@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-22T21:58+03:00",
+ "olusturma": "2026-12-22T22:09+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -586,7 +586,7 @@
    "karar": "SÜRDÜR",
    "neden": "tutma oranı %45",
    "olculen": 20,
-   "erken": 3,
+   "erken": 4,
    "medyan_48sa": 196,
    "tutma_orani": 45,
    "izlenme_yuzde": 72,
@@ -1020,8 +1020,8 @@
    "seri": "Gündem + Tarih",
    "karar": "SÜRDÜR",
    "neden": "kanalın ana izlenme/saat lokomotifi (son 3 video eşik altında, en yüksek izlenmeli konular öncelikli)",
-   "olculen": 31,
-   "erken": 7,
+   "olculen": 32,
+   "erken": 6,
    "medyan_48sa": 6,
    "tutma_orani": 6,
    "izlenme_yuzde": 63,
@@ -1493,7 +1493,7 @@
    "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 2,
    "erken": 0,
-   "medyan_48sa": 58648,
+   "medyan_48sa": 58738,
    "tutma_orani": 0,
    "izlenme_yuzde": 66,
    "en_iyi": {
@@ -1552,18 +1552,18 @@
   }
  ],
  "esikler": {
-  "Wild Path": 50,
-  "Kozmos Lab": 103,
-  "Estudio Antiguo": 238,
-  "LVL MAX": 3315,
   "Ancient Studio": 219,
-  "Camino Salvaje": 50,
   "Ömür Dediğin": 285,
-  "Antik Stüdyo": 637,
-  "Yolu Seç !": 75573,
-  "Kozmos Lab TR": 258,
   "TL_TR": 50,
-  "Nasıl Yapıldı": 261
+  "Antik Stüdyo": 637,
+  "Kozmos Lab TR": 258,
+  "Estudio Antiguo": 238,
+  "Nasıl Yapıldı": 261,
+  "Wild Path": 50,
+  "Yolu Seç !": 75573,
+  "LVL MAX": 3315,
+  "Camino Salvaje": 50,
+  "Kozmos Lab": 103
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1868,7 +1868,7 @@
     "medyan": 8
    },
    "06:00": {
-    "n": 9,
+    "n": 10,
     "medyan": 6
    },
    "12:00": {
@@ -2650,7 +2650,7 @@
   {
    "kanal": "Yolu Seç !",
    "baslik": "Bahçe Duvarının Dibinden Onlarca Yavru Kobra Çıkardı: Sonundaki İki Dev Şok Etti! 🐍😱 #shorts",
-   "i48": 48494
+   "i48": 48672
   }
  ],
  "en_zayif": [

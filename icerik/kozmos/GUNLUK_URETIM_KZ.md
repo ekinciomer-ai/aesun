@@ -48,13 +48,13 @@ Her çalışmada:
 - Metin: TR `hat/cizim/video/<konu>.json`, EN `hat/cizim/video/en/<konu>.json` (alanlar: `onek, cikti, son, bloklar[kare,sure,z,isaret,yazi,ses], kareler_dir, cikti_dir, marka`). EN `marka`: "Kozmos Lab · Drawing Set", imza "And that's how.".
 - Kurgu: `python3 kurgu.py <json> --parcalar <blok mp3 klasörü>` (b00.mp3…b99.mp3 + kelime json'ları).
 - Örnek: 12 tesis (GES…doğalgaz) TR+EN hazır; EN ses işleri `kozmos_cizimen_NN_<konu>_bKK_en`.
-- 19.12: 13 jeotermal santral, 14 şeker fabrikası (sayfa + kareler + TR/EN metin). Sıradaki: rafineri, biyogaz, tuğla, lastik, amonyak/gübre.
+- 19.12: 13 jeotermal santral, 14 şeker fabrikası (sayfa + kareler + TR/EN metin). Sonra: 15 rafineri, 16 tuğla, 17 biyogaz, 18 lastik, 19 gübre/amonyak, 20 deniz suyu arıtma (22.12). Sıradaki önerilen: cam şişe, kâğıt, veri merkezi soğutma, tuz fabrikası.
 
 ### ASCII Sistem Turu (TR + EN)
 - `hat/ascii/<seri>/{engine,scenes_*,render_*,audio_*}.py`, ortak `hat/ascii/ortak/{dil,altyazi,duzelt}.py`.
 - EN: `DIL=en` ortam değişkeni + `<seri>/ceviri_en.json` (başlıklar, HUD, etiketler). Yeni bölümde ekrana yazılan her metni `t("...")` ile sar.
 - Ses → ASR → `ortak/duzelt.py vox.json ham.mp3 asr.json çıkış` → `SURELER`, `ALTYAZI` env ile render.
-- Yapılan: dönme dolap, hız treni, atlıkarınca (EN ses işleri `kozmos_ascii_0N_*_en`), 19.12 salıncaklı kule (`salincak/`). Sıradaki önerilen: çarpışan otolar, gondol, vinç, asansör…
+- Yapılan: dönme dolap, hız treni, atlıkarınca (EN ses işleri `kozmos_ascii_0N_*_en`), 19.12 salıncaklı kule (`salincak/`). Sonra: çarpışan otolar, gondol (korsan gemisi), düşme kulesi (22.12, `dusme/`). Sıradaki önerilen: vinç, su kaydırağı, teleferik.
 - Çöp ses aralığı: `ortak/kes.py in.mp3 in.json out.mp3 out.json a:b` aralığı hem sesten hem ASR kelimelerinden çıkarır, sonra duzelt.py.
 - Tuzak: `labels(self, t)` içinde `t("...")` çeviri fonksiyonunu gölgeler (EN'de çöker). Sahnelerde `_t("...")` kullan (19.12'de dolap/tren/karusel düzeltildi).
 
@@ -62,13 +62,13 @@ Her çalışmada:
 - `hat/devre/<konu>.html` + `motor.js` + `stil.css`; kareler `kareler.mjs`; ses `ses_v3.py`; karışım `mix.py`.
 - EN: sayfanın `<konu>_en.html` kopyası (metinler çevrilmiş), `altyazi_<konu>_en.json`, `zaman_<konu>_en.json`.
 - Yeni konu karışımı: `devre_ses.py zaman_<konu>.json ses.wav çıkış.wav` (OLD zaman çizelgesi sayfadakiyle aynı olmalı).
-- Yapılan: el feneri, saç kurutma (EN'leri henüz yok: boş günde tamamla), 19.12 telefon şarj aleti (metin + ses işi). Sıradaki: uzatma kablosu/sigorta, kaçak akım rölesi, merdiven otomatiği…
+- Yapılan: el feneri, saç kurutma (EN'leri henüz yok: boş günde tamamla), 19.12 telefon şarj aleti (metin + ses işi). Sonra: su ısıtıcısı, kablo makarası, kapı kilidi (22.12, `kapi_kilidi.html` + `kapi_ses.py`). Sıradaki (videoda duyuruldu): sensörlü musluk; sonra kaçak akım rölesi, merdiven otomatiği.
 
 ### Aslında Nasıl Çalışır? (TR + EN)
 - Blender: `hat/nasil/<konu>/sahne.py` (bpy, Cycles CPU). Görüntüde yazı yok → **render bir kez**, iki dile aynı kareler.
 - Yazı/altyazı kurguda eklenir (ASS). EN: aynı kurgu, EN ses + EN altyazı. İmza TR "İşte böyle." / EN "So that's how."
 - Render yavaş (~3 sa): önce ses, sonra render (çekim süreleri cümlelere göre). Konteyner yeniden başlarsa `cek.py` kaldığı yerden devam eder.
-- Yapılan: düdüklü tencere, yoğuşmalı kombi, termosifon (EN'leri henüz yok), 19.12 termos (metin + ses işi).
+- Yapılan: düdüklü tencere, yoğuşmalı kombi, termosifon (EN'leri henüz yok), 19.12 termos (metin + ses işi). Sonra: 05 asansör, 06 gaz kokusu, 07 deprem izolatörü (başka sohbet), 08 temassız kart (22.12, `temassiz_kart/`). Düdüklü ve kombinin EN'i eksik.
 - Termos devam (19.12): `python3 termos/termos_ses.py tr|en` (iki okumadan iyisini seçer → /tmp/kz/termos/<dil>/ses.wav, altyazi.ass, plan.json), kareler bitince `python3 termos/termos_montaj.py tr KZ_NASIL_04_TERMOS` ve `en KZEN_NASIL_04_TERMOS`. Kareler: `KZ_KURGU=kurgu_r.json python3 cek.py $PWD/blender_shim.sh 32` (yarım kalanlar /mnt/project-files/so-thats-how/kodla_3d/termos_kareler yedeğinden kareler/ altına kopyalanır). Sıradaki: `hat/nasil/icerik_fikirleri.md` (4: doğalgaz kokusu …).
 
 - Eski bölümlerin EN'i (20.12): ses işleri `kozmos_duduklu_en`, `kozmos_kombi_en`, `kozmos_termosifon_en` push edildi. Eski Blender kareleri yok, TR videolarda altyazı gömülü → kareler yeniden render edilir (~31 sn/kare, ornek 32). Termosifon başladı: `cd hat/nasil/termosifon && python3 cek.py $PWD/blender_shim.sh 32`; önce `/mnt/project-files/so-thats-how/kodla_3d/termosifon_kareler/` yedeğini `kareler/` altına kopyala (biten kareler atlanır). Kareler bitince montaj asansor/termos kalıbıyla (EN ses → ASR → sahne süreleri → `-framerate n/(D+0.6)` + EN ASS). Sonra düdüklü (`duduklu_sahne.py` + `kurgu_render.json`), kombi (`kombi/`).

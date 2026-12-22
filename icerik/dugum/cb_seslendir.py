@@ -73,6 +73,13 @@ def norm(t, dil="tr"):
             t = re.sub(rf"\b{rakam}\b", yazi, t)
         t = t.replace("atp", "a t p").replace("cosmos", "kozmos").replace("3d", "three d")
         return re.sub(r"[^a-z0-9 ]", " ", t).split()
+    if dil == "es":
+        t = t.replace("-", " ").replace(",", "")
+        es_nums = {"300": "trescientos", "160": "ciento sesenta", "100": "cien", "40": "cuarenta", "37": "treinta y siete", "30": "treinta", "20": "veinte", "8": "ocho", "7": "siete", "6": "seis", "5": "cinco", "4": "cuatro", "3": "tres", "2": "dos", "1": "uno"}
+        for rakam, yazi in sorted(es_nums.items(), key=lambda x: -len(x[0])):
+            t = re.sub(rf"\b{rakam}\b", yazi, t)
+        t = t.replace("cosmos", "kozmos")
+        return re.sub(r"[^a-záéíóúüñ0-9 ]", " ", t).split()
     t = t.replace("i̇", "i").replace("â", "a").replace("î", "i").replace("û", "u")
     for rakam, yazi in sorted(SAYI_SOZLUK.items(), key=lambda x: -len(x[0])):
         t = re.sub(rf"\b{rakam}\b", yazi, t)
@@ -93,7 +100,7 @@ def denetle(wav, sr, metin, yol, dil="tr"):
             kw = "".join(norm(kel[idx_w].word, dil))
             if kw == son_hedef or difflib.SequenceMatcher(None, kw, son_hedef).ratio() > 0.72:
                 kes_sn = kel[idx_w].end + 0.28
-    elif dil == "en" and kel:
+    elif dil in ("en", "es") and kel:
         # İngilizce kliplerde konuşma bittikten >0.26 sn sonraki olası nefes/uğultu kuyruğunu temizle
         if wav.shape[1] / sr > kel[-1].end + 0.34:
             kes_sn = kel[-1].end + 0.26
@@ -115,7 +122,7 @@ for f in isler:
     js = json.load(open(os.path.join(KUY, f), encoding="utf-8"))
     kod = js["kod"]
     dil = js.get("dil", "tr")
-    ton_harita = TON_EN if dil == "en" else TON
+    ton_harita = TON_EN if dil in ("en", "es") else TON
     max_try = int(js.get("max_deneme", 5))
     full_chunks = []
     zamanlar = []

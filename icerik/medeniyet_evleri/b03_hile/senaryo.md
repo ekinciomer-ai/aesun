@@ -1,5 +1,7 @@
 # Medeniyet Evleri · Bölüm 3: Cephe seni kandırıyor (B videosu)
 
+DURUM: YAYINLANMADI. Ömer 22.12 23:01: Celsus zaten Efes bölümünde anlatıldı, başka eser anlat.
+
 Ses: Charon, üç okumadan c; `perde_duzelt.py` ile cümle perdesi 117–128 Hz.
 
 ## Metin

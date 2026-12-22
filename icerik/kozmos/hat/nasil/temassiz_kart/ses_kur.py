@@ -50,7 +50,7 @@ json.dump({'sahne': sahne, 'toplam': round(toplam, 3)}, open(f'{O}/plan.json', '
 ust = open(f'{N}/denetim/ass_ust.txt').read()
 def ts(x): x = max(0, x); return f"{int(x//3600)}:{int(x%3600//60):02d}:{x%60:05.2f}"
 TUR = "&H0028A0FF&"; sat = []
-b1, b2 = ("Pilsiz kart", "nasıl çalışır") if dil == "tr" else ("How does a card", "work with no battery")
+b1, b2 = ("Pilsiz kart", "nasıl çalışır") if dil == "tr" else ("A card with", "no battery")
 ust_y = "ASLINDA NASIL ÇALIŞIR" if dil == 'tr' else "SO THAT'S HOW"
 sat.append(f"Dialogue: 1,{ts(0.15)},{ts(3.2)},Ust,,0,0,0,,{{\\fad(200,250)}}{ust_y}")
 sat.append(f"Dialogue: 1,{ts(0.15)},{ts(3.2)},Baslik,,0,0,0,,{{\\fad(200,250)\\pos(62,215)\\an7}}{b1}\\N{b2}{{\\c{TUR}}}?")

@@ -2,6 +2,7 @@
 <html lang="tr"><head><meta charset="utf-8"><title>Kozmos Lab · Devre Atölyesi · Kapı kilidi</title>
 <link rel="stylesheet" href="stil.css">
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<style>.sub{background:none}.sub:not(:empty){width:max-content;max-width:1000px;left:50%!important;right:auto!important;translate:-50% 0;background:rgba(249,242,229,.94);border:3px solid #18213d;border-radius:18px;padding:8px 26px}</style>
 </head><body>
 <canvas id="c"></canvas><svg id="leaders"></svg><div id="ov"></div>
 <div class="hdr"><div class="logo"><svg width="56" height="56" viewBox="0 0 40 40"><circle cx="20" cy="20" r="7" fill="#e8842a"/><ellipse cx="20" cy="20" rx="17" ry="7" fill="none" stroke="#18213d" stroke-width="3" transform="rotate(-25 20 20)"/></svg></div>
@@ -165,12 +166,12 @@ window.kare = async (tr)=>{
   T.yer('kapi', P(XK+16,25,0), [30,-120], pop(t,1.8,2.4)*end*az);
   T.yer('v230', P(XT-13,Y,-9), [-10,-330], G(8.6,13)*az);
   T.yer('v12', P(XK-10,Y,10), [90,110], G(6.8,13)*az);
-  T.yer('bobin', R(2.6,3.4,4.5), [250,110], G(15,21));
-  T.yer('demir', R(-.6,10.2+pim.position.y,3.9), [-300,-20], G(16.6,24));
+  T.yer('bobin', R(2.6,4.4,4.5), [270,-10], G(15,21));
+  T.yer('demir', R(-.6,10.2+pim.position.y,3.9), [-300,-60], G(16.6,24));
   T.yer('mandal', R(-2.6,KY,1.8), [-240,-190], G(21.6,30));
   T.yer('serbest', R(3,KY+1.6,1.8), [60,-230], G(23,26.4));
-  T.yer('yay', R(-1.4,9.4,3.4), [-270,110], G(26.2,30));
-  T.yer('yavas', R(-5,2.5,4), [-190,140], G(31.2,36.6));
+  T.yer('yay', R(-1.4,9.4,3.4), [-270,30], G(26.2,30));
+  T.yer('yavas', R(-5,2.5,4), [-230,-90], G(31.2,36.6));
   T.yer('vizilti', R(2.4,7,4.5), [280+6*Math.sin(tr*70),-60+6*Math.cos(tr*83)], G(30.8,36.6));
   T.yer('tik', R(2.4,7,4.5), [270,-60], G(36.8,38.6));
   let bi=-1; for (let i=0;i<4;i++) if (t>=OLD[i+1]) bi=i; if (t>=OLD[5]) bi=-1;

@@ -5,7 +5,7 @@ Durum: boş → üretimde → onay bekliyor (video Ömer'e gönderildi) → plan
 
 | Yayın | Kod | Konu | Doğrulanacak ana bilgi | Durum |
 |---|---|---|---|---|
-| 24.12 12:30 | AS_ME_03_HILE | B · Celsus Kütüphanesi'nin göz aldatmacası ve altındaki mezar | sütun farkı, kaidenin bombesi, heykel kopyaları | üretimde |
+| 24.12 12:30 | AS_ME_03_HILE | B · Celsus Kütüphanesi'nin göz aldatmacası ve altındaki mezar | sütun farkı, kaidenin bombesi, heykel kopyaları | SAHİPLİ: başka oturumda bitiriliyor (22.12 20:40), dokunma; sıradaki AS_ME_04 |
 | 24.12 21:30 | AS_ME_04_YAMAC_EV | A · Efes Yamaç Evler: bugünkü koruma çatısının altından avlulu eve | akan su, yerden ısıtma, mozaik | boş |
 | 25.12 12:30 | AS_ME_05_GOBEKLITEPE | A · Göbeklitepe: bugünkü çatıdan dikilitaşların dikildiği güne | tarih aralığı, taş ağırlığı, çember planı | boş |
 | 25.12 21:30 | AS_ME_06_GOBEKLITEPE_TAS | B · T biçimli taş nasıl kesilip taşındı | ocak, bitmemiş taş; yöntem "tahmin ediliyor" diye verilir | boş |

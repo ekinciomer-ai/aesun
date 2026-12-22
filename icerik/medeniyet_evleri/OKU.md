@@ -19,3 +19,7 @@ Zincir: Blender (`pip install bpy`, ekran kartı gerekmez) → `boya.py` mürekk
 4. `film.py` hareketleri: `boya` (eskiz suluboyaya döner), `kur` (parçalar inip oturur), `kaldir` (cephe/çatı kalkar), `yikil` (deprem), `gece`, `olcu`, `cizgi`.
 5. Çıkışta renk: `eq=saturation=1.32:contrast=1.05` (pastel kalmasın).
 Kontrol: bugünü gösteren karede dönem insanı ve olmayan çatı bulunmaz; abartılı çizim etikette söylenir.
+
+## Ömer'in 22.12 düzeltmeleri (her bölümde geçerli)
+- **Genel görünüm şart:** bölüm, yapıyı çevresiyle gösteren kuş bakışı çizimle açılır (`motor_hibrit/genel.py`, sahne `U` durağan, `UF` uçuş); yer adları etiketlenir. Yakın sahnelerin arka planı genel görünümle aynı dokuda olur.
+- **Tek tip ses:** metnin tamamı TEK istekte okutulur (`"tek_istek": true`, tek ton, duygu etiketi yok). Sahne sahne okutma yasak: model ve ton değişince ses değişiyor. Kelime zamanları `ses_hizala.yml` ile alınır, kurgu `zaman_tek_ses.py` ile kurulur.

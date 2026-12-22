@@ -13,7 +13,7 @@ def gurultu(h,w,s,t,okt=4):
 def kagit(h,w,t=9):
     g=gurultu(h,w,420,t+1,2)*.6;lif=cv2.GaussianBlur(np.random.default_rng(t).standard_normal((h,w)).astype(np.float32),(0,0),1.1)
     return (np.float32([.955,.915,.835])[None,None]*(1+.018*g[...,None]+.030*lif[...,None]))   # RGB
-def boya(yol,gece=False,sic=1.0,t=1,gok=True):
+def boya(yol,gece=False,sic=1.0,t=1,gok=True,uz0=3.75,kal=4.,pus=0):
     C,Z,N,I=oku(yol);h,w=Z.shape;k=w/1530;a=C[...,3:4].copy();rgb=np.clip(C[...,:3]/np.maximum(a,1e-3),0,None)
     # ton: hafif S eğrisi, sRGB
     rgb=np.clip(rgb,0,None)*1.02;rgb=rgb/(1+.18*rgb);s=np.clip(np.where(rgb<.0031308,rgb*12.92,1.055*np.power(np.maximum(rgb,1e-6),1/2.4)-.055),0,1).astype(np.float32)
@@ -33,6 +33,8 @@ def boya(yol,gece=False,sic=1.0,t=1,gok=True):
         yy=np.linspace(0,1,h,dtype=np.float32)[:,None,None];G=KG*(np.float32([.10,.15,.33])*(1-yy)+np.float32([.30,.28,.42])*np.clip(yy*1.6,0,1))*(1+.10*gurultu(h,w,300*k,t+20,4)[...,None]);rs=np.random.default_rng(3);yl=np.zeros((h,w),np.float32)
         for _ in range(260):cv2.circle(yl,(int(rs.random()*w),int(rs.random()**1.4*h*.5)),max(1,int(round((.8+2*rs.random()**4)*k))),float(.5+.5*rs.random()),-1,cv2.LINE_AA)
         G=G+(cv2.GaussianBlur(yl,(0,0),.7*k)+.6*cv2.GaussianBlur(yl,(0,0),4*k))[...,None]*np.float32([1,.95,.8])
+    if pus:
+        hz=(np.clip((np.log(np.clip(Z,1,9000))-np.log(pus))/2.2,0,1)*.78)[...,None];s2=s2*(1-hz)+(KG*np.float32([.86,.93,.98]))*hz
     R=s2*a+G*(1-a)
     # pigment dokusu: büyük leke + tanecik + kâğıt lifi (çarpan)
     lek=gurultu(h,w,170*k,t+3,5);tan=gurultu(h,w,4*k+1,t+4,2);R*=(1+.050*lek+.016*tan)[...,None];R=R*(KG/np.float32([.955,.915,.835]))**1.2
@@ -47,10 +49,10 @@ def boya(yol,gece=False,sic=1.0,t=1,gok=True):
     en=np.zeros_like(ez)
     for ax in(0,1):en=np.maximum(en,1-np.clip((N*np.roll(N,1,ax)).sum(2),-1,1))
     ei=(kay(I,1)>.5).astype(np.float32)
-    uz=np.clip(1-(Zl-3.75)/1.25,.14,1)      # uzakta çizgi hafifler
+    uz=np.clip(1-(Zl-uz0)/1.25,.14,1)      # uzakta çizgi hafifler
     dis=np.clip(ez*34/(1+0*uz)-.25,0,1);ic=np.clip(en*2.0-.22,0,1)
     ci=np.maximum(dis,ei*.9);r1=max(1,1.45*k)
-    ci=cv2.dilate(ci,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(max(1,int(round(4*k))),)*2));ci=cv2.GaussianBlur(ci,(0,0),.75*k+.15);ic=cv2.GaussianBlur(ic,(0,0),.62*k+.12)
+    ci=cv2.dilate(ci,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(max(1,int(round(kal*k))),)*2));ci=cv2.GaussianBlur(ci,(0,0),.75*k+.15);ic=cv2.GaussianBlur(ic,(0,0),.62*k+.12)
     # el titremesi + baskı değişimi + taşan ikinci çizgi
     X,Y=np.meshgrid(np.arange(w,dtype=np.float32),np.arange(h,dtype=np.float32))
     def titre(x,q,t2):return cv2.remap(x,X+gurultu(h,w,70*k,t2,2)*q*k,Y+gurultu(h,w,70*k,t2+1,2)*q*k,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
@@ -66,4 +68,4 @@ def boya(yol,gece=False,sic=1.0,t=1,gok=True):
     return f(R),f(ciz),I
 if __name__=='__main__':
     for ad in sys.argv[1:]:
-        r,c,i=boya(f'exr/{ad}.exr',ad in('N','Y'));cv2.imwrite(f'{ad}.png',r,[16,1]);cv2.imwrite(f'{ad}_c.png',c,[16,1]);np.save(f'{ad}_id.npy',np.rint(i).astype(np.uint8))
+        r,c,i=boya(f'exr/{ad}.exr',ad in('N','Y'),**(dict(uz0=5.15,kal=2.6,pus=230) if ad=='U' else {}));cv2.imwrite(f'{ad}.png',r,[16,1]);cv2.imwrite(f'{ad}_c.png',c,[16,1]);np.save(f'{ad}_id.npy',np.rint(i).astype(np.uint8))

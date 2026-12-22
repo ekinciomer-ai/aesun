@@ -19,7 +19,7 @@ def tas(d=1.7):
     n=int(d*R);u=np.linspace(0,1,n);g=np.repeat(rng.random(n//900+1),900)[:n];g=np.convolve(g,np.ones(700)/700,'same')
     return (bant(n,60,420)*(.4+.9*g))*np.minimum(1,u*8)*(1-u)**.8
 for s in T['ses']:
-    p=f"{D}/ses/{s['ad']}.wav"
+    p=f"{D}/tek/{s['ad']}.wav"
     if os.path.exists(p):koy(V,oku(p),s['b'])
 for i,c in enumerate(T['cekim']):
     if c.get('ozel')=='kaldir':koy(X,tas(1.9),c['b']+.2,.5)

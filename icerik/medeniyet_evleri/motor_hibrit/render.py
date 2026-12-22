@@ -27,6 +27,12 @@ if ad in('A1','W1','A2','W2','A3','N','M1'):
         for x in(-10.,10.):isik((x,-6.6,3.2),260,.2)
         isik((-4.1,-8.6,2.6),120,.2)
     if ad=='M1':YOL=lambda u:((-3.5-10*u,-17.5-15.5*u**.9,1.9+11.1*u**1.25),(.2+.7*u,-.2,7.6+.4*u),24+23*u)
+elif ad in('U','UF'):
+    from genel import *
+    sehir();basamak();cephe();heykeller();ust();dis_duvar();cati();halk_genel()
+    UP=lambda u:((24-37.5*u,-112+79*u,63-50*u**.9),(5-4.1*u,14-14.2*u,1.5+6.5*u),38+9*u)
+    p,h,f=UP(0);kam(p,h,f);S.camera.data.clip_end=9000;gunes=(-.55,-.50,.62)
+    if ad=='UF':YOL=UP
 elif ad in('Z1','Z2','Z3','Z4'):
     kam(**A);cevre();basamak();n=int(ad[1]);cephe(n>=2,True);heykeller()
     if n>=3:ust(n>=4,True)
@@ -82,7 +88,7 @@ os.makedirs('/home/claude/c/exr',exist_ok=True)
 print('yuz',sum(len(o.data.polygons) for o in OB))
 import json
 from bpy_extras.object_utils import world_to_camera_view as wc
-NK=dict(orta_u=(1.7,-1.75,ZL),orta_a=(1.7,-1.75,Z0+.95),kenar_u=(8.7,-1.75,ZL),kenar_a=(8.7,-1.75,Z0+.95),kapi=(0,-.3,Z0+2),heykel=(-2.6,.1,Z0+3.6),hey1=(-7.8,.1,Z0+3.),hey2=(-2.6,.1,Z0+3.),hey3=(2.6,.1,Z0+3.),hey4=(7.8,.1,Z0+3.),nis=(4.2,12,Z0+2.2),nis2=(-4.2,12,Z0+6),galeri=(6.0,10.9,Z0+4.5),apsis=(0,12.9,Z0+4.6),bosluk=(9.75,9.0,HZ),bosluk2=(5.5,13.2,HZ),arka=(5.0,14.05,HZ),dis=(10.6,8.0,HZ),lahit=(0,9.6+1.2,-2.6),kitap=(5.6,12,Z0+2),bas1=(-10,-6,.2),bas9=(-7.4,-2.8,Z0),alin=(0,-2.4,ZU+HU+1.6),ruloN=(4.2,12,Z0+2),sut=(-6.9,-2.1,Z0+3),tel=(.75,-15.2,2.),yikik=(-3.5,-2.1,Z0+4),yeryer=(0,-8,.3),**{f'pod{i}':(-10.6+21.2*i/12,-2.7,Z0+bomb(-10.6+21.2*i/12)) for i in range(13)})
+NK=dict(orta_u=(1.7,-1.75,ZL),orta_a=(1.7,-1.75,Z0+.95),kenar_u=(8.7,-1.75,ZL),kenar_a=(8.7,-1.75,Z0+.95),kapi=(0,-.3,Z0+2),heykel=(-2.6,.1,Z0+3.6),hey1=(-7.8,.1,Z0+3.),hey2=(-2.6,.1,Z0+3.),hey3=(2.6,.1,Z0+3.),hey4=(7.8,.1,Z0+3.),nis=(4.2,12,Z0+2.2),nis2=(-4.2,12,Z0+6),galeri=(6.0,10.9,Z0+4.5),apsis=(0,12.9,Z0+4.6),bosluk=(9.75,9.0,HZ),bosluk2=(5.5,13.2,HZ),arka=(5.0,14.05,HZ),dis=(10.6,8.0,HZ),lahit=(0,9.6+1.2,-2.6),kitap=(5.6,12,Z0+2),bas1=(-10,-6,.2),bas9=(-7.4,-2.8,Z0),alin=(0,-2.4,ZU+HU+1.6),ruloN=(4.2,12,Z0+2),sut=(-6.9,-2.1,Z0+3),tel=(.75,-15.2,2.),yikik=(-3.5,-2.1,Z0+4),yeryer=(0,-8,.3),g_kut=(0,-2,18),g_agora=(74,31,6),g_yamac=(-62,-60,34),g_cadde=(-28,-96,6),g_liman=(135,470,0),g_kapi=(15,-12,10.6),**{f'pod{i}':(-10.6+21.2*i/12,-2.7,Z0+bomb(-10.6+21.2*i/12)) for i in range(13)})
 bpy.context.view_layer.update()
 def izd():
     o={}

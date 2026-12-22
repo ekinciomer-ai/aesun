@@ -366,9 +366,23 @@ def cevre():
         for i in range(nx):x=-130+i*260/(nx-1);y=14+j*4.2;v.append((x,y,yuk(x,y)-.2))
     for j in range(ny-1):
         for i in range(nx-1):b=j*nx+i;f.append((b,b+1,b+nx+1,b+nx))
-    ob('tepe',v,f,'tepe',6,False);t=T()
+    ob('tepe',v,f,'tepe',6,False)
+    # yamaçtaki mahalle (genel görünümle aynı doku)
+    r2=random.Random(21);EV=[];dv=T();dv2=T();kr=T();ko=T()
+    for _ in range(900):
+        x,y=r2.uniform(-80,80),r2.uniform(25,84);w,d,h=r2.uniform(7.5,10.5),r2.uniform(6,7.5),r2.uniform(4.5,7)
+        if any(abs(x-p)<11 and abs(y-q)<9.5 for p,q in EV):continue
+        EV.append((x,y));z=min(yuk(x-w/2,y-d/2),yuk(x+w/2,y-d/2))-.2;H=z+h+max(0,yuk(x,y)-z)*.4;(dv if len(EV)%2 else dv2).kutu(x-w/2,x+w/2,y-d/2,y+d/2,z-4,H)
+        for q in range(int((w-1)/2.1)):ko.kutu(x-w/2+1+q*2.1,x-w/2+1.75+q*2.1,y-d/2-.04,y-d/2,H-2.1,H-.95)
+        k=len(kr.v);kr.v+=[(x-w/2-.45,y-d/2-.45,H),(x+w/2+.45,y-d/2-.45,H),(x+w/2+.45,y+d/2+.45,H),(x-w/2-.45,y+d/2+.45,H),(x-w/2-.45,y,H+1.7),(x+w/2+.45,y,H+1.7)];kr.f+=[(k,k+1,k+5,k+4),(k+3,k+4,k+5,k+2),(k,k+4,k+3),(k+1,k+2,k+5)]
+        n=int((w+.9)/.7)
+        for i in range(n+1):
+            q=x-w/2-.45+i*(w+.9)/n;k=len(kr.v);kr.v+=[(q-.1,y-d/2-.47,H+.02),(q,y-d/2-.47,H+.15),(q+.1,y-d/2-.47,H+.02),(q-.1,y,H+1.72),(q,y,H+1.85),(q+.1,y,H+1.72)];kr.f+=[(k,k+1,k+4,k+3),(k+1,k+2,k+5,k+4)]
+    M.setdefault('siva',mat('siva',(.86,.74,.56),o=.3));dv.ob('siva',4);dv2.ob('duvar',4);kr.ob('kiremit',5);ko.ob('koyu',4);t=T()
     for i in range(150):
-        x,y=r.uniform(-75,75),r.uniform(27,95);z=yuk(x,y)-.3;h=r.uniform(3.5,8.5)
+        x,y=r.uniform(-75,75),r.uniform(27,95)
+        if any(abs(x-p)<6.3 and abs(y-q)<5.3 for p,q in EV):[r.random() for _ in range(1)];continue
+        z=yuk(x,y)-.3;h=r.uniform(3.5,8.5)
         if i%3:t.torna([(.12,z),(.55,z+h*.12),(.8,z+h*.3),(.62,z+h*.6),(.3,z+h*.85),(.02,z+h)],x,y,9,lambda a,zz:1+.14*sin(5*a+zz*2))
         else:t.torna([(.15,z),(.15,z+h*.25),(1.5,z+h*.3),(2.0,z+h*.45),(1.5,z+h*.62),(.2,z+h*.72)],x,y,10,lambda a,zz:1+.13*sin(4*a+zz*3))
     for x,y,h in((-13.6,1.5,11),(-15.2,3.4,9.5),(13.6,9,12),(15.4,12,10)):t.torna([(.15,0),(.7,h*.08),(1.05,h*.3),(.8,h*.6),(.38,h*.86),(.02,h)],x,y,14,lambda a,zz:1+.13*sin(6*a+zz*2.2))

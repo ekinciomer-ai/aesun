@@ -11,7 +11,7 @@ import sys, json, glob, os
 sys.path.insert(0, "/opt/aesun/havuz")
 import yonetici as Y
 idx = Y.yukle(); yuk = {}
-try: yuk = json.load(open("/opt/aesun/youtube/kuyruk_kayit.json", encoding="utf-8"))
+try: yuk = json.load(open("/opt/aesun/youtube/yuklenen_kuyruk.json", encoding="utf-8"))
 except Exception: pass
 for f in glob.glob("sunucu/havuz/teslim/NY_MAKINE_*.json"):
     k = json.load(open(f, encoding="utf-8")); it = idx.get(k["kod"])

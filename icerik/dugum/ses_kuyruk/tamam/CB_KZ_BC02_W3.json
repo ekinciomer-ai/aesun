@@ -1,17 +1,22 @@
 {
   "kod": "CB_KZ_BC02_W3",
   "dil": "tr",
-  "referans": "icerik/dugum/ses_ref/charon_ref.mp3",
-  "abartma": 0.36,
-  "cfg": 0.5,
-  "satirlar": [
+  "ref": "icerik/dugum/ses_ref/charon_ref.mp3",
+  "birlestir": true,
+  "yalniz_tam": true,
+  "max_deneme": 4,
+  "parcalar": [
     {
       "ad": "P01",
-      "metin": "Alkubiyer motoru gemiyi hareket ettirmez; geminin önündeki uzay ağını sıkıştırıp arkasındaki uzayı şişirir."
+      "ton": "vurgu",
+      "metin": "Alkubiyer motoru gemiyi hareket ettirmez; geminin önündeki uzay ağını sıkıştırıp arkasındaki uzayı şişirir.",
+      "es": 0.25
     },
     {
       "ad": "P02",
-      "metin": "Böylece uzay gemisi dev bir dalganın üstündeki sörf tahtası gibi uzay dokusuyla birlikte kayar."
+      "ton": "vurgu",
+      "metin": "Böylece uzay gemisi dev bir dalganın üstündeki sörf tahtası gibi uzay dokusuyla birlikte kayar.",
+      "es": 0.28
     }
   ]
 }

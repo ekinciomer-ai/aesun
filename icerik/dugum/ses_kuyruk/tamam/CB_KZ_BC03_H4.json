@@ -1,17 +1,22 @@
 {
   "kod": "CB_KZ_BC03_H4",
   "dil": "tr",
-  "referans": "icerik/dugum/ses_ref/charon_ref.mp3",
-  "abartma": 0.36,
-  "cfg": 0.5,
-  "satirlar": [
+  "ref": "icerik/dugum/ses_ref/charon_ref.mp3",
+  "birlestir": true,
+  "yalniz_tam": true,
+  "max_deneme": 4,
+  "parcalar": [
     {
       "ad": "P01",
-      "metin": "Peki Dünya bu baş döndürücü yarışta neden Güneş'in içine düşmez ya da uzaya savrulmaz?"
+      "ton": "anlatici",
+      "metin": "Peki Dünya bu baş döndürücü yarışta neden Güneş'in içine düşmez ya da uzaya savrulmaz?",
+      "es": 0.25
     },
     {
       "ad": "P02",
-      "metin": "Sırrı her bir saniyede gerçekleşen kusursuz geometrik dengede gizlidir."
+      "ton": "anlatici",
+      "metin": "Sırrı her bir saniyede gerçekleşen kusursuz geometrik dengede gizlidir.",
+      "es": 0.28
     }
   ]
 }

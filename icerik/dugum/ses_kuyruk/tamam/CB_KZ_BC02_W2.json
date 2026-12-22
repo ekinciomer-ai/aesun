@@ -1,17 +1,22 @@
 {
   "kod": "CB_KZ_BC02_W2",
   "dil": "tr",
-  "referans": "icerik/dugum/ses_ref/charon_ref.mp3",
-  "abartma": 0.36,
-  "cfg": 0.5,
-  "satirlar": [
+  "ref": "icerik/dugum/ses_ref/charon_ref.mp3",
+  "birlestir": true,
+  "yalniz_tam": true,
+  "max_deneme": 4,
+  "parcalar": [
     {
       "ad": "P01",
-      "metin": "Sıradan bir roket uzayın içinde motor yakarak hızlanır ve saniyede üç yüz bin kilometre duvarına çarpar."
+      "ton": "anlatici",
+      "metin": "Sıradan bir roket uzayın içinde motor yakarak hızlanır ve saniyede üç yüz bin kilometre duvarına çarpar.",
+      "es": 0.25
     },
     {
       "ad": "P02",
-      "metin": "Fakat bu hız sınırını koyan Aynştayn denklemi, uzay dokusunun kendisi için hiçbir hız sınırı koymaz."
+      "ton": "anlatici",
+      "metin": "Fakat bu hız sınırını koyan Aynştayn denklemi, uzay dokusunun kendisi için hiçbir hız sınırı koymaz.",
+      "es": 0.28
     }
   ]
 }

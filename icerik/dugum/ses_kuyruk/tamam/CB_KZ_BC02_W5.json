@@ -1,17 +1,22 @@
 {
   "kod": "CB_KZ_BC02_W5",
   "dil": "tr",
-  "referans": "icerik/dugum/ses_ref/charon_ref.mp3",
-  "abartma": 0.36,
-  "cfg": 0.5,
-  "satirlar": [
+  "ref": "icerik/dugum/ses_ref/charon_ref.mp3",
+  "birlestir": true,
+  "yalniz_tam": true,
+  "max_deneme": 4,
+  "parcalar": [
     {
       "ad": "P01",
-      "metin": "Bu sayede dört ışık yılı uzaktaki en yakın yıldıza binlerce yılda değil, yalnızca birkaç günde varılabilir."
+      "ton": "heyecan",
+      "metin": "Bu sayede dört ışık yılı uzaktaki en yakın yıldıza binlerce yılda değil, yalnızca birkaç günde varılabilir.",
+      "es": 0.25
     },
     {
       "ad": "P02",
-      "metin": "Peki bu motoru bugün neden inşa edemiyoruz?"
+      "ton": "heyecan",
+      "metin": "Peki bu motoru bugün neden inşa edemiyoruz?",
+      "es": 0.28
     }
   ]
 }

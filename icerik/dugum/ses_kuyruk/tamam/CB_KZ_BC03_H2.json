@@ -1,17 +1,22 @@
 {
   "kod": "CB_KZ_BC03_H2",
   "dil": "tr",
-  "referans": "icerik/dugum/ses_ref/charon_ref.mp3",
-  "abartma": 0.36,
-  "cfg": 0.5,
-  "satirlar": [
+  "ref": "icerik/dugum/ses_ref/charon_ref.mp3",
+  "birlestir": true,
+  "yalniz_tam": true,
+  "max_deneme": 4,
+  "parcalar": [
     {
       "ad": "P01",
-      "metin": "Güneş, Samanyolu Galaksisi'nin merkezi etrafında saniyede tam iki yüz otuz kilometre hızla uçar."
+      "ton": "anlatici",
+      "metin": "Güneş, Samanyolu Galaksisi'nin merkezi etrafında saniyede tam iki yüz otuz kilometre hızla uçar.",
+      "es": 0.25
     },
     {
       "ad": "P02",
-      "metin": "Dünya ve diğer yedi gezegen ise kaçan Güneş'i yakalamak için uzayda dev bir tirbuşon sarmalı çizer."
+      "ton": "anlatici",
+      "metin": "Dünya ve diğer yedi gezegen ise kaçan Güneş'i yakalamak için uzayda dev bir tirbuşon sarmalı çizer.",
+      "es": 0.28
     }
   ]
 }

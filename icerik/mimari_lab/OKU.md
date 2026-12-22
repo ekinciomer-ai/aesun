@@ -22,3 +22,6 @@ Kural (Ömer, 22 Ara 2026): ÜCRETLİ ARAÇ YOK. Görsel üretimi yalnız kodla.
 
 ## Uydudan Model (`urla/`)
 - `hazirla.py` harita ve yükseklik verisinden `veri.js` üretir; bina-yol ve bina-bina çakışması 0 olmadan devam edilmez. Arazi deseni 27 izohipsleri çizer (5 m ince, 25 m kalın).
+
+## Ses kuralı (Ömer, 22 Aralık 2026)
+"Çın", tık, patlama, cırcır böceği efekti YOK. Ses yalnız `temiz.py` ile karıştırılır: seslendirme + baştan sona akan müzik + geçişte çok hafif rüzgâr. Müzik konuya göre seçilir: ev → `mimarilab_ev_sicak_1`, Ege → `mimarilab_ege_1`, şehir → `mimarilab_sehir_1`.

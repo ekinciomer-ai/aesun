@@ -314,7 +314,7 @@ const S={
  baslangic(ts){return dagK(540,1220,0.85)+karZemin(1250)+takvimE(780,830,0.62*belir(ts,0.05),'22 ARALIK','1914',230701)+[0,1,2,3,4].map(i=>asker(120+i*150,1400+(i%2)*10,1.1*belir(ts,0.4+i*0.12),{kol:Math.sin(ts*5+i)*16})).join('')+karY(ts,50)},
  dag(ts){const k=cl(ts/5);return dagK(540,1400,1.35)+[0,1,2,3,4,5,6].map(i=>{const p=cl(0.15+k*0.55+i*0.09);return asker(120+p*430,1390-p*470,0.42,{kol:Math.sin(ts*6+i)*12})}).join('')+g(880,860,0.75*belir(ts,0.4),kumSaati(cl(ts/4)))+sayac2(880,1060,'14','saat',RED,110)+karY(ts,60,1.2,1)},
  tipi(ts){return dagK(540,1300,0.95)+karZemin(1300)+[0,1,2].map(i=>asker(250+i*170,1410,1.05,{kol:-30})).join('')+termometre(860,1120,1.0*belir(ts,0.1),cl(ts/2.5))+tabela(560,820,0.8*belir(ts,0.6),'tipi · açlık · soğuk',230801,CREAM)+karY(ts,120,2.2,3)},
- doksan(ts){return karZemin(1360)+sayac2(540,1150,'90.000','sık duyulan rakam',INK,190)+carpi(540,1090,(ts-1.6)/0.6)+damga(540,1300,'DOĞRU DEĞİL',(ts-2.0)/0.4,-8)+karY(ts,25)},
+ doksan(ts){return karZemin(1360)+sayac2(540,1150,'90.000','sık duyulan rakam',INK,190)+carpi(540,1090,(ts-0.7)/0.5)+damga(540,1300,'DOĞRU DEĞİL',(ts-1.1)/0.4,-8)+karY(ts,25)},
  kayit(ts){const v=Math.round(23000*ease((ts-0.6)/1.6));return kayitDefter(540,1060,1.2*belir(ts,0.05),ts)+sayac2(540,1350,v.toLocaleString('tr-TR'),'Rus kayıtlarında defnedilen',RED,130)+tabela(540,780,0.75*belir(ts,0.4),'TDV İslâm Ansiklopedisi',230901,YEL)},
  toplam(ts){return dagK(540,1300,0.9)+karZemin(1300)+sayac2(540,1100,'≈ 30.000','toplam kayıp',RED,180)+karY(ts,30)},
  anma2(ts){return karZemin(1340)+[0,1,2,3,4].map(i=>mumE(260+i*140,1330,0.9*belir(ts,0.1+i*0.15),ts+i,230950+i*5)).join('')+tabela(540,900,0.9*belir(ts,1.2),'tarih doğru rakamla anılır',231001,YEL)+karY(ts,25,0.6)},

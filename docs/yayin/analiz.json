@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-22T17:41+03:00",
+ "olusturma": "2026-12-22T17:51+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -1457,7 +1457,7 @@
    "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 2,
    "erken": 0,
-   "medyan_48sa": 57328,
+   "medyan_48sa": 57312,
    "tutma_orani": 0,
    "izlenme_yuzde": 66,
    "en_iyi": {
@@ -1517,16 +1517,16 @@
  ],
  "esikler": {
   "Antik Stüdyo": 637,
-  "Nasıl Yapıldı": 261,
-  "Ömür Dediğin": 285,
-  "Kozmos Lab": 103,
-  "Yolu Seç !": 75573,
   "Wild Path": 50,
-  "Estudio Antiguo": 238,
-  "Kozmos Lab TR": 258,
-  "Ancient Studio": 219,
   "Camino Salvaje": 50,
-  "LVL MAX": 3315
+  "Yolu Seç !": 75573,
+  "LVL MAX": 3315,
+  "Kozmos Lab": 103,
+  "Estudio Antiguo": 238,
+  "Nasıl Yapıldı": 261,
+  "Ancient Studio": 219,
+  "Kozmos Lab TR": 258,
+  "Ömür Dediğin": 285
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1920,18 +1920,18 @@
   {
    "kanal": "Antik Stüdyo",
    "tarih": "2026-12-22",
-   "planli_short": 2,
+   "planli_short": 3,
    "hedef_kota": 4,
-   "eksik": 2,
-   "uyari": "19:00 Gündem+Tarih slotu BOŞ"
+   "eksik": 1,
+   "uyari": "1 Short slotu boş"
   },
   {
    "kanal": "Antik Stüdyo",
    "tarih": "2026-12-23",
-   "planli_short": 1,
+   "planli_short": 2,
    "hedef_kota": 4,
-   "eksik": 3,
-   "uyari": "19:00 Gündem+Tarih slotu BOŞ"
+   "eksik": 2,
+   "uyari": "2 Short slotu boş"
   },
   {
    "kanal": "Antik Stüdyo",
@@ -2037,7 +2037,7 @@
     {
      "vid": "VlU0pBHIq1w",
      "baslik": "Zoom Into the Mirror in This 1434 Painting — Who Else Is in the Room? 🪞🖼️ #shorts",
-     "izlenme": 375,
+     "izlenme": 376,
      "durum": "Yayında"
     },
     {
@@ -2156,7 +2156,7 @@
    "uzun_vid": "2Ks6oA8xFyk",
    "uzun_baslik": "Doğduğu Yerde Kaybolan Nehir: Tuna'nın 2.850 km'lik Yolculuğu",
    "uzun_durum": "Yayında",
-   "uzun_izlenme": 605,
+   "uzun_izlenme": 612,
    "baglanacak_shortlar": [
     {
      "vid": "68_OnlgGztU",
@@ -2245,7 +2245,7 @@
     {
      "vid": "wjPmU9N2eAQ",
      "baslik": "Çığlık'taki adam aslında çığlık atmıyor 😱 #shorts",
-     "izlenme": 3101,
+     "izlenme": 3102,
      "durum": "Yayında"
     },
     {
@@ -2453,7 +2453,7 @@
     {
      "vid": "kPTI9BRTA-s",
      "baslik": "Tahta Sandalyeler, Gazoz ve Yıldızların Altındaki Eski Yazlık Sinemalar 🎬✨",
-     "izlenme": 1049,
+     "izlenme": 1063,
      "durum": "Yayında"
     },
     {
@@ -2465,7 +2465,7 @@
     {
      "vid": "M4BapNSeq98",
      "baslik": "Cebinde Her Zaman Ütülü Kumaş Mendil Taşıyan Eski Beyefendi Babalarımız 🤍👔",
-     "izlenme": 929,
+     "izlenme": 939,
      "durum": "Yayında"
     },
     {
@@ -2500,13 +2500,6 @@
    "vid": "",
    "baslik": "Yüzlerine GLADYATÖR TERİ süren zengin kadınlar?! ⚔️🏺 (Antik Roma Kremi)",
    "neden": "2026-11-05 20:00 planlıydı, hâlâ yayında görünmüyor"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "LVL MAX",
-   "vid": "eb7QHLNjpYk",
-   "baslik": "Warm Candlelight Piano Ballad for Silent Nights 🕯️ | 3D Piano #shorts",
-   "neden": "'Sheet Bounce 3D' serisi durduruldu; bu slotu Tarihin Patileri kullanır"
   }
  ],
  "bulgular": [
@@ -2591,8 +2584,8 @@
   "Yolu Seç !: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %39 (hedef ≥%70).",
   "Ömür Dediğin: tutan Short'lar ortalama %57 izleniyor, tutmayanlar %47 → sorun ilk saniyelerde (kanca/kapak); izleyici videoyu bırakıyor.",
   "Ömür Dediğin: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %36 (hedef ≥%70).",
-  "Uzun videolar (27 yayında): medyan 17 izlenme → özel kapak (telefon doğrulaması) ve Shorts 'İlgili Video' köprüsü (15 eşleşme hazır) kritik.",
-  "TAKViM UYARISI · Antik Stüdyo 19:00 Gündem+Tarih slotu şu günlerde boş: 2026-12-22, 2026-12-23, 2026-12-24."
+  "Uzun videolar (28 yayında): medyan 19 izlenme → özel kapak (telefon doğrulaması) ve Shorts 'İlgili Video' köprüsü (15 eşleşme hazır) kritik.",
+  "TAKViM UYARISI · Antik Stüdyo 19:00 Gündem+Tarih slotu şu günlerde boş: 2026-12-24."
  ],
  "en_iyi": [
   {
@@ -2618,7 +2611,7 @@
   {
    "kanal": "Yolu Seç !",
    "baslik": "Bahçe Duvarının Dibinden Onlarca Yavru Kobra Çıkardı: Sonundaki İki Dev Şok Etti! 🐍😱 #shorts",
-   "i48": 45854
+   "i48": 45820
   }
  ],
  "en_zayif": [

@@ -1,0 +1,20 @@
+name: Nasıl Yapıldı · Makine parçalarını dala koy
+# Bitmiş bir makine_render çalışmasının parçalarını makine-<konu> dalına koyar (render tekrarlanmaz). Tek dosya 100 MB sınırına takıldığı için parça parça.
+on:
+  workflow_dispatch:
+    inputs:
+      konu: {description: "konu klasörü", required: true}
+      calisma: {description: "makine_render çalışma numarası", required: true}
+permissions: {contents: write, actions: read}
+jobs:
+  koy:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: "parca-*", path: /tmp/p, merge-multiple: true, run-id: "${{ inputs.calisma }}", github-token: "${{ github.token }}"}
+      - name: Önizleme dalına koy (makine-<konu>; ana dala dokunmaz)
+        env: {KONU: "${{ inputs.konu }}", TOK: "${{ github.token }}"}
+        run: |
+          mkdir /tmp/b && cd /tmp/b && git init -q && git config user.name aesun-yayin && git config user.email yayin@users.noreply.github.com
+          cp /tmp/p/parca_*.mp4 . && git checkout -q --orphan x && git add parca_*.mp4 && git commit -qm "makine $KONU ham render"
+          git push -q -f "https://x-access-token:${TOK}@github.com/${{ github.repository }}" "HEAD:refs/heads/makine-$KONU"

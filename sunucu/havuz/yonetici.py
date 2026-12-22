@@ -47,8 +47,9 @@ YENI_HESAP_GUN = 30          # hesap açılışından bu kadar gün "yeni hesap"
 SINIR_YENI = 1               # yeni hesapta günlük en fazla video (platform başına)
 SINIR_NORMAL = 4             # sonrasında bir kanalda günlük en fazla video (platform başına) · Ömer 16.11.2026
 SINIR_KANAL_UST = 4          # ayar dosyası ne derse desin bir kanalda günde 4'ü geçmez · Ömer 16.11.2026
-SINIR_TOPLAM = 400            # bütün kanallar toplamı: günde en fazla 8 video (platform başına) · Ömer 16.11.2026 · Ömer 10.12.2026: kanal başına 6-8, toplam sınır 96'ya açıldı
+SINIR_TOPLAM = 200            # bütün kanallar toplamı: günde en fazla 8 video (platform başına) · Ömer 16.11.2026 · Ömer 10.12.2026: kanal başına 6-8, toplam sınır 96'ya açıldı
 SERI_GUNLUK = 2              # aynı kanalda her seri günde en fazla 2 video · Ömer 22.12.2026 ("tüm limitleri artır, her seri için günde 2"); sinirlar.json "seri_gunluk" ile değişir
+SERI_KANAL = 4               # bir kanalda aynı gün en fazla 4 ayrı seri (4 × 2 = günde 8) · Ömer 22.12.2026 14:35
 SERI_ARA_SAAT = 4            # aynı serinin iki videosu arası en az saat (arka arkaya düşmesin)
 MIN_ARA_SAAT = 3             # aynı kanal + platformda iki yayın arası en az saat
 SINIR_DOSYA = f"{KOK}/sinirlar.json"   # {"kanal": {"acilis": "YYYY-MM-DD", "gunluk": n, "ara_saat": n, "saatler": ["19:30"]}, "varsayilan": {...}}
@@ -293,6 +294,17 @@ def ayar_al(kanal):
         return {}
 
 
+def seri_adi(s):
+    """"8-Bit Bilim: ..." gibi alt başlıklar aynı seri sayılır"""
+    return str(s or "").split(":")[0].strip()
+
+
+def seri_kapali(k):
+    """sinirlar.json'da kanala "seriler" listesi verilmişse listede olmayan seri plana girmez"""
+    sr = ayar_al(k.get("kanal")).get("seriler")
+    return bool(sr) and seri_adi(k.get("seri")) not in [seri_adi(x) for x in sr]
+
+
 def saat_sirasi(kanal):
     """"oncelikli": true ise saatler yazıldığı sırayla denenir (önce iyi saatler dolar), yoksa günün sırasıyla."""
     st = saatler_al(kanal)
@@ -319,6 +331,8 @@ def planla(sessiz=False):
     plan = []
     for kod, it in bekleyen:
         k = it["kart"]; secilen = None
+        if seri_kapali(k):
+            k.pop("plan_zamani", None); continue
         bas = yarin
         if k.get("kanal") in ("TR", "EN", "ES") and k.get("seri") not in ODAK_SERI:
             odak_sonu = datetime.fromisoformat(ODAK_SON).replace(tzinfo=IST) + timedelta(days=1)
@@ -366,8 +380,8 @@ def kilit_kontrol(kod, k, platform, planli):
     # planli satırı: (kanal, platform, zaman[, seri]); eski betikler seri vermeyebilir
     ayni = [q[2] for q in planli if q[0] == k["kanal"] and q[1] == platform and q[2]]
     hepsi = [q[2] for q in planli if q[1] == platform and q[2]]
-    seri = k.get("seri"); s_gun = int(ay.get("seri_gunluk", SERI_GUNLUK)); s_ara = float(ay.get("seri_ara_saat", SERI_ARA_SAAT))
-    seridekiler = [q[2] for q in planli if len(q) > 3 and seri and q[3] == seri and q[0] == k["kanal"] and q[1] == platform and q[2]]
+    seri = seri_adi(k.get("seri")); s_gun = int(ay.get("seri_gunluk", SERI_GUNLUK)); s_ara = float(ay.get("seri_ara_saat", SERI_ARA_SAAT))
+    seridekiler = [q[2] for q in planli if len(q) > 3 and seri and seri_adi(q[3]) == seri and q[0] == k["kanal"] and q[1] == platform and q[2]]
     try:
         toplam = int(json.load(open(SINIR_DOSYA, encoding="utf-8")).get("varsayilan", {}).get("toplam_gunluk", SINIR_TOPLAM))
     except Exception:
@@ -382,6 +396,9 @@ def kilit_kontrol(kod, k, platform, planli):
             return f"{x:%d.%m} günü {platform} toplam sınırı dolu (tüm kanallar {toplam}/gün)"
         if sum(1 for z in seridekiler if z.date() == x.date()) >= s_gun:
             return f"{x:%d.%m} günü '{seri}' serisinin sınırı dolu ({s_gun}/gün)"
+        gun_seri = {seri_adi(q[3]) for q in planli if len(q) > 3 and q[3] and q[0] == k["kanal"] and q[1] == platform and q[2] and q[2].date() == x.date()}
+        if seri and seri not in gun_seri and len(gun_seri) >= int(ay.get("seri_kanal", SERI_KANAL)):
+            return f"{x:%d.%m} günü kanalın seri sınırı dolu ({len(gun_seri)} ayrı seri)"
         for z in seridekiler:
             if abs((x - z).total_seconds()) < s_ara * 3600:
                 return f"aynı serinin {z:%d.%m %H:%M} yayınına {s_ara:g} saatten yakın"

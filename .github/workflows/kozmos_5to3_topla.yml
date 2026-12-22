@@ -14,7 +14,7 @@ jobs:
       - run: |
           set -e
           sudo apt-get -qq update; sudo apt-get -qq install -y ffmpeg >/dev/null; mkdir -p cikti; ls kare/*.jpg | wc -l
-          for s in ${{ steps.is.outputs.sahneler }}; do ffmpeg -v error -y -framerate 30 -i kare/${s}_%04d.jpg -vf scale=1440:2560:flags=lanczos -c:v libx264 -preset medium -crf 13 -pix_fmt yuv420p cikti/$s.mp4; done
+          for s in ${{ steps.is.outputs.sahneler }}; do for q in 13 15 17 19; do ffmpeg -v error -y -framerate 30 -i kare/${s}_%04d.jpg -vf scale=1440:2560:flags=lanczos -c:v libx264 -preset medium -crf $q -pix_fmt yuv420p cikti/$s.mp4; [ $(stat -c %s cikti/$s.mp4) -lt 95000000 ] && break; done; done  # GitHub dosya siniri 100 MB
           python3 -c "
           import json,glob,os
           d={}

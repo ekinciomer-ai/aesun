@@ -1,0 +1,199 @@
+{
+ "kod": "KZ_MRK_79_BUHAR",
+ "no": "MERAK #79",
+ "tema": "acik",
+ "ses": "charon",
+ "ses_modu": "enerji",
+ "soru": {
+  "ust": "MERAK LAB",
+  "t": "SU ISITICISI KAPANMASA<br><i>KAÇ DAKİKADA BİTER?</i>"
+ },
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "buhar",
+   "p": {
+    "mod": "soru"
+   },
+   "metin": "Su ısıtıcısı kaynayınca kapanmasa, bir litre suyun hepsini buhar yapması kaç dakika sürer? Tahminini aklında tut.",
+   "ekran": []
+  },
+  {
+   "id": "s02",
+   "sahne": "buhar",
+   "p": {
+    "mod": "isit",
+    "kart": 57
+   },
+   "metin": "Önce kaynatma: bir litre suyu yirmi dereceden yüze çıkarmak yaklaşık doksan üç vatsaat ister.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "1 kg × 4,19 kJ × 80 °C",
+     "k": "yirmi"
+    },
+    {
+     "tip": "sayi",
+     "ust": "KAYNATMA",
+     "say": 93,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": " Wh",
+     "k": "doksan"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "sahne": "buhar",
+   "p": {
+    "mod": "sure",
+    "kart": 61
+   },
+   "metin": "İki bin vatlık bir ısıtıcı bunu üç dakikadan kısa sürede yapar.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "≈ 2 dk 47 sn ⏱",
+     "k": "üç"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "sahne": "buhar",
+   "p": {
+    "mod": "buhar",
+    "kart": 57
+   },
+   "metin": "Şimdi kaynayan suyu buhara çevirelim. Bunun için kilogram başına iki bin iki yüz elli altı kilojul gerekir.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "BUHARLAŞMA · 1 KG",
+     "say": 2256,
+     "dec": 0,
+     "on": "",
+     "ek": " kJ",
+     "k": "iki"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "sahne": "buhar",
+   "p": {
+    "mod": "telefon",
+    "kart": 57
+   },
+   "metin": "Bu da altı yüz yirmi yedi vatsaat eder: otuz üç telefon şarjı.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "BUHAR YAPMAK",
+     "say": 627,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": " Wh",
+     "k": "altı"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ 33 telefon 📱",
+     "k": "otuz"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "sahne": "buhar",
+   "p": {
+    "mod": "kat",
+    "kart": 57
+   },
+   "metin": "Yani suyu buhar yapmak, kaynatmaktan yaklaşık yedi kat fazla enerji ister.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "627 <em>÷</em> 93 ≈ 6,7",
+     "k": "yedi"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "sahne": "buhar",
+   "p": {
+    "mod": "sabit",
+    "kart": 57
+   },
+   "metin": "İşin garibi: bu sırada su hiç ısınmaz, termometre yüz derecede kalır. Enerji, su moleküllerini birbirinden koparmaya gider.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "🌡 100 °C sabit",
+     "k": "yüz"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "sahne": "buhar",
+   "p": {
+    "mod": "buz",
+    "kart": 57
+   },
+   "metin": "Buzda da aynısı olur: bir kilo buzu eritmek, suyu sıfırdan seksen dereceye ısıtmak kadar enerji ister.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "334 kJ ≈ 0 → 80 °C",
+     "k": "sıfırdan"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "sahne": "buhar",
+   "p": {
+    "mod": "son",
+    "kart": 61
+   },
+   "metin": "Cevap: kayıpsız bir ısıtıcıda yaklaşık on dokuz dakika. Sen ne tahmin ettin? Yorumlara yaz.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "⏱ ≈ 19 dakika",
+     "k": "Cevap:"
+    },
+    {
+     "tip": "etiket",
+     "y": "Yorumlara yaz 👇",
+     "k": "Yorumlara"
+    }
+   ]
+  }
+ ],
+ "yayin": {
+  "baslik": "Su ısıtıcısı kapanmasa suyu kaç dakikada bitirir? ♨️ #shorts",
+  "aciklama": "1 litre suyu 20 °C'den 100 °C'ye çıkarmak ≈ 93 Wh ister (4,19 kJ/kg·°C × 80 °C). 2.000 W'lık ısıtıcı bunu ≈ 2 dk 47 sn'de yapar. Kaynayan suyu buhara çevirmek ise kilogram başına 2.256 kJ ≈ 627 Wh ister: ≈ 6,7 kat fazla, ≈ 33 telefon şarjı (19 Wh). Aynı ısıtıcıyla ≈ 19 dakika.\n\nKaynama sırasında sıcaklık 100 °C'de sabit kalır; enerji molekülleri birbirinden ayırmaya gider (gizli ısı). Buzu eritmek de (334 kJ/kg) suyu 0 °C'den ≈ 80 °C'ye ısıtmak kadar enerji ister (OpenStax).\n\nHesap kayıpsız ısıtıcı ve deniz seviyesi için yaklaşıktır; gerçek ısıtıcılar kaynayınca kendiliğinden kapanır.\n\nSen ne tahmin ettin? Yorumlara yaz 👇\n\nAnimasyon şematiktir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: OpenStax College Physics 2e, 14.3 Phase Change and Latent Heat; suyun özgül ısısı 4.186 J/kg·°C.\n\n#kozmoslab #fizik #enerji #buhar #suısıtıcısı #bilim #merak #shorts",
+  "etiketler": [
+   "gizli ısı",
+   "buharlaşma",
+   "su ısıtıcısı",
+   "enerji",
+   "fizik",
+   "kaynama",
+   "bilim",
+   "merak lab",
+   "kozmos lab",
+   "shorts"
+  ]
+ },
+ "kaynaklar": [
+  "OpenStax College Physics 2e, 14.3 Phase Change and Latent Heat: 'it would take 2256 kJ to change 1 kg of liquid water at the normal boiling point (100ºC at atmospheric pressure) to steam'; Lf (water) 334 kJ/kg, 'the same amount of energy needed to raise the temperature of 1 kg of liquid water from 0ºC to 79.8ºC'; 'the energy for a phase change is enormous compared to energy associated with temperature changes'",
+  "OpenStax College Physics 2e, 14.2: suyun özgül ısısı 4.186 J/kg·°C (#24'teki 4.184 ile uyumlu)",
+  "Hesap: 4.186 × 80 = 334.880 J ≈ 93,0 Wh; 93 Wh ÷ 2.000 W ≈ 167 sn ≈ 2 dk 47 sn; 2.256.000 J ÷ 3.600 ≈ 626,7 Wh; 627 ÷ 93 ≈ 6,7; 627 ÷ 19 ≈ 33 telefon; 627 Wh ÷ 2.000 W ≈ 1.128 sn ≈ 18,8 dk",
+  "Not: Kaynama sırasında sıcaklık sabit kalır (faz değişimi, OpenStax 14.3); hesap kayıpsız ısıtıcı varsayar."
+ ]
+}

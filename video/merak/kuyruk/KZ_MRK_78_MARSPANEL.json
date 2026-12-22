@@ -1,0 +1,234 @@
+{
+ "kod": "KZ_MRK_78_MARSPANEL",
+ "no": "MERAK #78",
+ "tema": "acik",
+ "ses": "charon",
+ "ses_modu": "uzay",
+ "soru": {
+  "ust": "MERAK LAB",
+  "t": "GÜNEŞ PANELİ<br><i>MARS'TA KAÇ VAT?</i>"
+ },
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "marspanel",
+   "p": {
+    "mod": "soru"
+   },
+   "metin": "Dünya'da bin sekiz yüz vat üreten güneş panellerini Mars'a götürsen, kaç vat üretir? Tahminini aklında tut.",
+   "ekran": []
+  },
+  {
+   "id": "s02",
+   "sahne": "marspanel",
+   "p": {
+    "mod": "uzak",
+    "kart": 57
+   },
+   "metin": "Mars, Güneş'e Dünya'dan bir buçuk kat daha uzak.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "GÜNEŞ'E UZAKLIK",
+     "say": 1.52,
+     "dec": 2,
+     "on": "≈ ",
+     "ek": " ×",
+     "k": "bir"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ 228 milyon km",
+     "k": "daha"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "sahne": "marspanel",
+   "p": {
+    "mod": "kare",
+    "kart": 57
+   },
+   "metin": "Işık, uzaklığın karesiyle zayıflar. Bir buçuğun karesi yaklaşık iki virgül üç.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "1,52² ≈ 2,3",
+     "k": "karesi"
+    },
+    {
+     "tip": "etiket",
+     "y": "Aynı ışık 2,3 kat alana yayılır",
+     "k": "iki"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "sahne": "marspanel",
+   "p": {
+    "mod": "dunya",
+    "kart": 57
+   },
+   "metin": "Uzayda, Dünya hizasında her metrekareye bin üç yüz altmış bir vat güneş düşer. Bir su ısıtıcısının üçte ikisi kadar.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "DÜNYA HİZASI",
+     "say": 1361,
+     "dec": 0,
+     "on": "",
+     "ek": " W/m²",
+     "k": "bin"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ ⅔ su ısıtıcısı (2.000 W)",
+     "k": "üçte"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "sahne": "marspanel",
+   "p": {
+    "mod": "mars",
+    "kart": 57
+   },
+   "metin": "Mars hizasında ise yalnız beş yüz seksen altı vat. Yüzde kırk üç: yarısından az.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "MARS HİZASI",
+     "say": 586,
+     "dec": 0,
+     "on": "",
+     "ek": " W/m²",
+     "k": "beş"
+    },
+    {
+     "tip": "etiket",
+     "y": "%43 · yarısından az",
+     "k": "Yüzde"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "sahne": "marspanel",
+   "p": {
+    "mod": "insight",
+    "kart": 57
+   },
+   "metin": "Gerçek örnek: NASA'nın InSight aracı. Panelleri Mars'ta açık bir günde altı yüz ile yedi yüz vat verdi. Bir mutfak blenderı kadar.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "600–700 W ☀️",
+     "k": "altı"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ 1 mutfak blenderı",
+     "k": "mutfak"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "sahne": "marspanel",
+   "p": {
+    "mod": "gun",
+    "kart": 57
+   },
+   "metin": "İnişten sonra bir Mars gününde yaklaşık beş bin vatsaat topladı. İki yüz altmış telefon şarjı.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "1 MARS GÜNÜ",
+     "say": 5000,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": " Wh",
+     "k": "beş"
+    },
+    {
+     "tip": "formul",
+     "y": "5.000 <em>÷</em> 19 ≈ 260 📱",
+     "k": "İki"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "sahne": "marspanel",
+   "p": {
+    "mod": "toz",
+    "kart": 57
+   },
+   "metin": "Ama panellere toz yağdı. Üç yılı aşkın sürede günde beş yüz vatsaat kaldı: on kat düşüş.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "TOZLU PANEL",
+     "say": 500,
+     "dec": 0,
+     "on": "",
+     "ek": " Wh",
+     "k": "beş",
+     "den": 5000
+    },
+    {
+     "tip": "etiket",
+     "y": "÷ 10 · ≈ 26 telefon",
+     "k": "on"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "sahne": "marspanel",
+   "p": {
+    "mod": "son",
+    "kart": 57
+   },
+   "metin": "Cevap: bin sekiz yüz vatlık panel, Mars'ta altı yüz ile yedi yüz vat verir; üçte biri kadar. Sen ne tahmin ettin? Yorumlara yaz.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "☀️ 600–700 W ≈ ⅓",
+     "k": "Cevap:"
+    },
+    {
+     "tip": "etiket",
+     "y": "Yorumlara yaz 👇",
+     "k": "Yorumlara"
+    }
+   ]
+  }
+ ],
+ "yayin": {
+  "baslik": "Güneş paneli Mars'ta kaç vat üretir? ☀️🔴 #shorts",
+  "aciklama": "Mars, Güneş'e Dünya'dan 1,52 kat uzak. Işık uzaklığın karesiyle zayıfladığı için (1,52² ≈ 2,3) Mars hizasında metrekareye 586 W güneş düşer; Dünya hizasında 1.361 W (NASA NSSDC). Oran ≈ %43.\n\nNASA'nın InSight aracının iki güneş paneli Dünya'da açık bir günde ≈ 1.800 W, Mars'ta 600–700 W verdi (NASA/JPL: 'bir mutfak blenderını çalıştıracak kadar'). İnişten sonra bir Mars gününde ≈ 5.000 Wh topladı; 2022 baharında toz yüzünden ≈ 500 Wh'e düştü. 19 Wh'lik telefonla: 5.000 ÷ 19 ≈ 260, 500 ÷ 19 ≈ 26 şarj. Su ısıtıcısı 2.000 W kabul edildi.\n\nSen ne tahmin ettin? Yorumlara yaz 👇\n\nAnimasyon şematiktir, ölçekli değildir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: NASA NSSDC Mars Fact Sheet; NASA/JPL InSight basın kiti ve 'InSight Is Catching Rays on Mars'; NASA InSight'ın güç üretimi (2022).\n\n#kozmoslab #mars #güneşpaneli #nasa #insight #uzay #bilim #merak #shorts",
+  "etiketler": [
+   "mars",
+   "güneş paneli",
+   "mars güneş enerjisi",
+   "nasa insight",
+   "uzay",
+   "güneş enerjisi",
+   "bilim",
+   "merak lab",
+   "kozmos lab",
+   "shorts"
+  ]
+ },
+ "kaynaklar": [
+  "NASA NSSDC Mars Fact Sheet (nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html): Solar irradiance (W/m²) Mars 586.2, Earth 1361.0, ratio 0.431; Semimajor axis Mars 227.956 / Earth 149.598 (10⁶ km), ratio 1.524",
+  "NASA/JPL InSight Launch Press Kit, Quick Facts: 'the two solar array panels together provide about 1,800 watts on Earth on a clear day'; 'On Mars, they provide 600-700 watts on a clear day, or just enough to power a household blender.'",
+  "NASA/JPL, InSight Is Catching Rays on Mars (2018): 'The panels provide 600 to 700 watts on a clear day, enough to power a household blender'",
+  "NASA Photojournal, InSight's Power Generation After Landing and Spring 2022: 'produced roughly 5,000 watt-hours each Martian day, or sol, after the spacecraft touched down'; 'by spring 2022 ... only producing about 500 watt-hours each sol.' (İniş 26.11.2018 → 2022 baharı ≈ 3,4 yıl)",
+  "Hesap: 1,524² ≈ 2,32; 586,2 ÷ 1.361 ≈ 0,431; 1.361 ÷ 2.000 W ≈ 0,68 (≈ ⅔); 650 ÷ 1.800 ≈ 0,36 (≈ ⅓); telefon 19 Wh (#01–#77 ile aynı kabul): 5.000 ÷ 19 ≈ 263, 500 ÷ 19 ≈ 26"
+ ]
+}

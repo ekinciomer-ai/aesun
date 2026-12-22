@@ -1,8 +1,24 @@
-# Nasıl Yapıldı · Makinenin İçinde (ilk bölüm: hidrolik kriko)
-Hibrit üretim: Blender (Cycles) 3D + teardown patlatma + kesit + ASCII tarama geçişi + canlı göstergeler. Tamamen kod, ücretsiz.
-1. `icerik/dugum/ses_kuyruk/NY_MAKINE_<KONU>.json` · Chatterbox seslendirme. Çıkan sesleri spektrumdan kontrol et; model araya/sona anlamsız ses ekleyebiliyor, kes.
-2. `altyazi.py` · kırpma, bölüm süreleri (dur.json), kelime zamanlı altyazı.
-3. `<konu>/<konu>.py` · sahne. Tek girdi (kol konumu) her şeyi sürer; ölçüler gerçek. `nokta` kipi etiket konumlarını verir.
-4. Actions: "Makine render (Blender)" · 20 parça, 1080x1920, 16 örnek; sonuç `makine-<konu>` dalında ham.mp4.
-5. `miks.py` · olaylara bağlı efekt + müzik + anlatım (-14 LUFS). `ust.py` · ASCII, etiket, gösterge, altyazı.
-6. `cizim.py` · hibrit çizim: mavi kopya, suluboya, neon, hologram, piksel, kara tahta, sessiz film, kâğıt kesik, çizgi roman, risograf, ukiyo-e, vitray + ASCII + yumurta adam + Fourier çemberleri. Hepsi 3D karenin üstüne kodla çizilir; ücretli kredi yok. Her stilin bir görevi olur (ör. neon = yağın yolu), süs için kullanılmaz. `kriko/son.sh` son birleştirme.
+# Nasıl Yapıldı · Makinenin İçinde — format ve üretim tarifi
+Ömer 22.12.2026: "Bu formatı kaydet, böyle devam et, içerik üret ve yayınla, günde 2 video." Ücretli kredi hiç kullanılmaz.
+Format: dikey 1080×1920, 24 kare/sn, 65–70 sn, 13 bölüm. Gerçekçi Blender 3D + parçalarına ayırma + kesit; üstüne kodla çizim stilleri, canlı göstergeler, kelime vurgulu altyazı. Örnek bölümler: `kriko/`, `kemer/`, `asansor/`.
+
+## Bölüm iskeleti (K00–K12)
+0 kanca (ilk 2 saniyede olay + patlama yazısı) · 1 yanlış bilineni çürüt · 2 "içini açalım" (ASCII tarama) · 3 parça adları (mavi kopya) · 4–8 çalışma adım adım, her adım ayrı stil · 9 şaşırtan sayı ya da tarih · 10 günlük hayattaki karşılığı · 11 güvenlik uyarısı · 12 "Sırada hangi makineyi açalım? Yorumlara yaz!" (stil geçidi + Fourier soru işareti; ses hazır: `ortak_kapanis.mp3`).
+Kurallar: her çizim stilinin bir görevi olur; kilitlenme/çarpma gibi asıl olay 3D'de ya da neonda net görünür. Sayılar kaynaktan doğrulanır, kaynağı karta yazılır. Marka, logo, gerçek kişi yüzü yok. Altyazı bandı y≈1460–1640: etiket koyma.
+
+## Adımlar (yeni konu = `icerik/makine/<konu>/`)
+1. Konu `KONULAR.md`'den. Sayıları web'den doğrula. 12 satır metin (her satır 1–2 kısa cümle, sayılar yazıyla).
+2. `icerik/dugum/ses_kuyruk/NY_MAKINE_<KONU>.json` → push → `dugum_ses.yml` (iki iş ≈35–40 dk). Çıktı `icerik/dugum/ses_cikti/`; `gunluk.txt` dinleme metnini verir.
+3. Spektrum resmi çıkar; Chatterbox'ın eklediği düz "uğultu" çizgilerini `kes.py` ile kes. Kapanış K12 = `ortak_kapanis.mp3`.
+4. `is.json` (13 satır) + `rakam.json` (yazıyla sayı → rakam). `altyazi.py <ses>/ is.json 1.06 dur.json alt.json an.wav rakam.json`; anlatımı `anlatim.m4a` yap.
+5. Sahne `<konu>.py`: `from ortak3b import *`; `ham(t)` tek girdiyle her şeyi sürer, `KAM` kamera, `ANK` etiket noktaları, `stilli(d)` çizimle kaplanan kareleri küçük render ettirir. Önce `KARELER=…` ile 15–18 kare küçük boy bak, düzelt. Olay anlarını cümle zamanına oturt (altyazi.py çıktısındaki sınırlar).
+6. `python3 <konu>.py dur.json nokta nokta.json`; `kat.py` (hibrit + katman) ve `efekt.py`; `deneme_ust.py` ile test karelerinde etiketleri gör.
+7. Commit + push; `makine_render.yml` (konu=<konu>). 20 parça, boş kuyrukta ≈1–2 saat, yoğunken 6 saate kadar.
+8. `son.sh <konu> <iş> <müzik> <KOD>` → kontak sayfasına bak (her bölümden 2 kare + geçişler) → `yayin_dali.sh`.
+9. Havuz kartı `sunucu/havuz/teslim/<KOD>.json`, karar `sunucu/havuz/karar/<KOD>.json` (evet + yayin_zamani) → push → `sunucu_islem.yml` islem=makine_yayin. Kalite kapısından geçmeyen yayınlanmaz.
+10. İş günlüğündeki `===KARTLAR===…===SON===` arasındaki kartları `sunucu/yt_kuyruk/<KOD>.json` yap, push → `yt_kuyruk.yml` yükler ve saatine planlar. `docs/yayin/yayin.json`'da "Planlı" görmeden bitti deme.
+Müzik: `ny_makine_teknik_fon.mp3` (Müzik Üret); 5–6 bölümde bir yeni müzik üret.
+Yayın saatleri 13:00 ve 19:00. Depo herkese açık: e-posta, hesap/kanal kimliği, şirket bilgisi yazma.
+
+## Araçlar
+`ortak3b.py` 3B motor (malzeme, torna, ekst, boru, ışık, kamera, render) · `cizim.py` 12 stil + yumurta adam + Fourier · `ust.py` ASCII, etiket, altyazı · `miks.py` efekt + müzik + anlatım −14 LUFS · `altyazi.py` · `kes.py` · `deneme_ust.py`.

@@ -64,3 +64,13 @@ Gerçek bir yer seçilir: kıyı, sokak ve binalar OpenStreetMap'ten, yükseklik
 - Atça sokakları: © OpenStreetMap katkıcıları. Video açıklamasına bu satır eklenir.
 - Atça'nın 1926 öncesi sokakları elde olmadığı için o sahne temsilîdir ve videoda öyle yazar. Ev konumları da sokak boyunca üretilmiştir.
 - Urla: harita © OpenStreetMap katkıcıları (açıklamaya eklenir); yükseklik Terrain Tiles (SRTM/EU-DEM). İşlik MÖ 6. yy: Ege Üniversitesi tezi (acikerisim.ege.edu.tr). Limantepe MÖ 4000 ve 12 İon kenti: izmir.ktb.gov.tr, goturkiye.com. Karantina 1865: Ege Üniversitesi açık erişim. İskender'in yolu: Wikipedia, Klazomenai. Antik yapılar temsilîdir.
+
+## Proje 5 — Türk Devletlerinin Başkentleri
+Kalıp: şehrin bugünkü hâli → geri sarma → başkent olduğu dönemin en ünlü eseri özgün boyuyla → mimari değeri. Yeniden kurulan kısımlarda "temsilî" etiketi.
+
+- S11 (tanıtım): Ötüken'den Ankara'ya, 13 başkent
+- Tek tek bölümler, sırayla: Ordu-Balık · Balasagun · Gazne · Nişabur · Rey · İsfahan · Merv · İznik · Konya · Bursa · Edirne · İstanbul · Ankara
+- Ek adaylar: Semerkant (Timurlu), Saray (Altın Orda)
+
+Ölçüler: sur 420×340 m · Burana 45 m (bugün 25) · Gazne 44 m (bugün ~21) · Tuğrul Kulesi 20 m · Sencer Türbesi 27×27 m, 38 m · Ulu Cami 20 kubbe · Selimiye kubbe 31,25 m · Süleymaniye kubbe 53 m yükseklik
+Not: Selimiye, Edirne başkent olmaktan çıktıktan sonra yapıldı (1568–1575). Edirne bölümünde başkent dönemi eserleri Eski Cami ve Üç Şerefeli de anlatılacak.

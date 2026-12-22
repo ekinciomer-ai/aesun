@@ -10,7 +10,7 @@ for q in json.load(open(f'{D}/tek/kelime.json',encoding='utf-8')):
     for i,h in enumerate(w):K.append(h);KZ.append((q['b']+(q['s']-q['b'])*i/len(w),q['b']+(q['s']-q['b'])*(i+1)/len(w)))
 TW=[(si,w) for si,s in enumerate(B['sahne']) for w in s['metin'].split()];M=[];MI=[]
 for i,(si,w) in enumerate(TW):
-    for h in dz(w.replace('12.000','12bin')):M.append(h);MI.append(i)
+    for h in dz(re.sub(r'(\d)\.000',r'\1bin',w)):M.append(h);MI.append(i)
 Z=[None]*len(TW)
 for bl in difflib.SequenceMatcher(None,M,K,False).get_matching_blocks():
     for q in range(bl.size):

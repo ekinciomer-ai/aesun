@@ -252,7 +252,7 @@ def kare(n):
     f=cv2.multiply(f,_v,scale=1/255)
     for e in c.get('etiket',[]):etiket(f,M,e,t-c['b'])
     if t>=T['yer']:
-        k=kutu(c.get('yer',B['yer']),'t');blit(f,k,W/2-k.shape[1]/2,168,min(1,(t-T['yer'])/.3))
+        k=kutu(c.get('yer',B['yer']),'t');blit(f,k,W/2-k.shape[1]/2,126,min(1,(t-T['yer'])/.3))
     if c.get('not'):
         y0,b0=c['not'][:2];q=min(1,max(0,(t-c['b']-b0)/.3))
         if q>0:k=kutu(y0,c['not'][2] if len(c['not'])>2 else 't');blit(f,k,W/2-k.shape[1]/2,1575,q)

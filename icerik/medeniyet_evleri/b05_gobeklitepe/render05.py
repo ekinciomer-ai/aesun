@@ -2,7 +2,7 @@
 from sahne import *
 RR=random.Random(505)
 M['kirec']=mat('kirec',(.80,.70,.52),.9,o=.7);M['kirec2']=mat('kirec2',(.72,.60,.42),.9,o=.9);M['kabart']=mat('kabart',(.88,.79,.61),.9,o=.8);M['bozkir']=mat('bozkir',(.66,.56,.27),.95,o=.05);M['ot']=mat('ot',(.44,.48,.19),.95,o=.05);M['kir']=mat('kir',(.62,.46,.28),.95,o=.08)
-M['deri1']=mat('deri1',(.50,.29,.14),o=2);M['deri2']=mat('deri2',(.68,.47,.26),o=2);M['deri3']=mat('deri3',(.30,.19,.12),o=2);M['beyaz']=mat('beyaz',(.95,.95,.92),.5,o=.05);M['celik']=mat('celik',(.45,.48,.50),.4,o=.05);M['saz']=mat('saz',(.70,.55,.28),o=3);M['yol']=mat('yol',(.60,.42,.26),o=1);M['kor']=mat('kor',(.98,.42,.08),.6);M['asfalt']=mat('asfalt',(.42,.42,.42),o=.05)
+M['deri1']=mat('deri1',(.50,.29,.14),o=2);M['deri2']=mat('deri2',(.44,.33,.22),o=2);M['deri3']=mat('deri3',(.30,.19,.12),o=2);M['beyaz']=mat('beyaz',(.95,.95,.92),.5,o=.05);M['celik']=mat('celik',(.45,.48,.50),.4,o=.05);M['saz']=mat('saz',(.70,.55,.28),o=3);M['yol']=mat('yol',(.60,.42,.26),o=1);M['kor']=mat('kor',(.98,.42,.08),.6);M['asfalt']=mat('asfalt',(.42,.42,.42),o=.05)
 def karis(ad_,c1,c2,olcek):   # iki toprak renginin yumuşak karışımı
     m=mat(ad_,c1,.95,o=1);n=m.node_tree.nodes
     for x in n:
@@ -39,14 +39,14 @@ def ttas(x,y,z,rot,h,d,w,pid,tip='',kirik=0,r=RR):
     if tip=='insan':
         for i2 in(-1,1):
             X=i2*w/2
-            serit(g,[(d*.06,sh*.95),(d*.12,sh*.72),(d*.10,sh*.60),(-d*.10,sh*.50),(-d*.34,sh*.455),(-d*.5,sh*.45)],d*.135,X,.05,i2)
-            serit(g,[(-d*.5,sh*.335),(d*.5,sh*.335)],h*.030,X,.035,i2)
-            for q in range(5):serit(g,[(-d*.40+q*d*.2,sh*.322),(-d*.40+q*d*.2,sh*.348)],.045,X,.05,i2)
+            serit(g,[(d*.06,sh*.95),(d*.12,sh*.72),(d*.10,sh*.60),(-d*.10,sh*.50),(-d*.34,sh*.455),(-d*.5,sh*.45)],d*.135,X,.10,i2)
+            serit(g,[(-d*.5,sh*.335),(d*.5,sh*.335)],h*.030,X,.07,i2)
+            for q in range(5):serit(g,[(-d*.40+q*d*.2,sh*.322),(-d*.40+q*d*.2,sh*.348)],.045,X,.095,i2)
             for q in range(4):   # ön yüze dönen parmaklar
-                zf=sh*(.475-.017*q);x0,x1=sorted((i2*w/2,i2*(w*.10+.02*q)));g.kutu(x0,x1,-d/2-.05,-d/2+.01,zf-.030,zf+.030)
+                zf=sh*(.475-.017*q);x0,x1=sorted((i2*w/2,i2*(w*.10+.02*q)));g.kutu(x0,x1,-d/2-.10,-d/2+.01,zf-.030,zf+.030)
         poli(g,TILKI,w/2,.04,1,d*.02,sh*.66,.0,1) if 0 else None
         g.kutu(-w/2,w/2,-d/2-.035,-d/2,sh*.335-h*.015,sh*.335+h*.015).kutu(-.07,.07,-d/2-.06,-d/2,sh*.335-h*.022,sh*.335+h*.022)
-        k=len(g.v);P=[(-.13,sh*.318),(.13,sh*.318),(.11,sh*.25),(.055,sh*.20),(.075,sh*.12),(0,sh*.055),(-.075,sh*.12),(-.055,sh*.20),(-.11,sh*.25)];m=len(P);g.v+=[(p,-d/2,q) for p,q in P]+[(p,-d/2-.05,q) for p,q in P];g.f+=[tuple(k+m+i for i in range(m))]+[(k+i,k+(i+1)%m,k+m+(i+1)%m,k+m+i) for i in range(m)]
+        k=len(g.v);P=[(-.13,sh*.318),(.13,sh*.318),(.11,sh*.25),(.055,sh*.20),(.075,sh*.12),(0,sh*.055),(-.075,sh*.12),(-.055,sh*.20),(-.11,sh*.25)];m=len(P);g.v+=[(p,-d/2,q) for p,q in P]+[(p,-d/2-.09,q) for p,q in P];g.f+=[tuple(k+m+i for i in range(m))]+[(k+i,k+(i+1)%m,k+m+(i+1)%m,k+m+i) for i in range(m)]
         g.kutu(-w*.22,-w*.10,-d/2-.03,-d/2,sh*.62,sh*.90).kutu(w*.10,w*.22,-d/2-.03,-d/2,sh*.62,sh*.90)
     elif tip and not kirik:
         for i2 in(-1,1):
@@ -177,7 +177,7 @@ if ad in('R5','B5','D5','C5'):
         def YD(u):a=radians(-118+52*u);R=27.5-6.5*u;return ((R*cos(a),R*sin(a),17-6.5*u),(0,0,1.6+.4*u),42+3*u)
         bitir(NKD,**G5,YOL=YD if len(sys.argv)>4 else None)
 elif ad=='K5':
-    kam((4.5,-5.3,1.75),(1.2,0,2.95),35);r=random.Random(12);cukur();taslar();disari(2.45,'bozkir3',r=r);otlar(900,2.45,35,r);grup([(2.95,-1.9,0,-2.7,'isaret'),(-3.4,2.4,0,1.2,'dur')])
+    kam((4.5,-5.3,1.75),(1.2,0,2.95),35);r=random.Random(12);cukur();taslar();disari(2.45,'bozkir3',r=r);otlar(900,2.45,35,r);grup([(3.55,-1.35,0,-2.1,'isaret'),(-3.4,2.4,0,1.2,'dur')])
     sh=5.5*(1-.215);y=-.75;z=.2;bitir(dict(kol=(1.99,.08,z+sh*.66),el=(1.75,y,z+sh*.45),kemer=(1.99,-.4,z+sh*.335),post=(1.75,y,z+sh*.2),bas=(1.99,0,5.2)),gunes=(.72,-.60,.55),guc=4.4,gg=.9)
 elif ad=='O5':
     kam((7.,-17.,8.2),(-.4,4.5,1.9),35);r=random.Random(31)

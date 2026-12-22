@@ -1,5 +1,5 @@
 #!/bin/bash
-# Makinenin İçinde (NY_MAKINE_*): teslim → kalite kapısı → onay → YouTube kuyruk kartı. Yalnız NY_MAKINE kodlarına dokunur.
+# Makinenin İçinde (NY_MAKINE_*): teslim → kalite kapısı → onay → YouTube kuyruk kartı (seri günde 2: 13:00, 19:00). Yalnız NY_MAKINE kodlarına dokunur.
 # Dayanak: Ömer 22.12.2026 12:09 "bu formatı kaydet, böyle devam et, içerik üret ve yayınla, günde 2 video".
 # Kalite kapısından geçmeyen (kontrol_hatasi) video yayına gitmez. Karar dosyası: sunucu/havuz/karar/<KOD>.json (yayin_zamani isteğe bağlı).
 set -e
@@ -14,9 +14,9 @@ import yonetici as Y
 S = Y.SINIR_DOSYA
 d = json.load(open(S, encoding="utf-8")) if os.path.exists(S) else {}
 print("NOT: NY sınırı önce", Y.sinir_al("NY"), Y.saatler_al("NY"))
-ny = d.setdefault("NY", {})
-if int(ny.get("gunluk", 0)) < 2:
-    ny["gunluk"] = 2; ny["ara_saat"] = min(float(ny.get("ara_saat", 5)), 5); ny["saatler"] = ["13:00", "19:00"]
+# 22.12: ilk sürüm kanal sınırını 4'ten 2'ye düşürmüştü; günde 2 yalnız bu serinin hedefidir, kanalın genel ayarı geri alınır.
+if d.get("NY") == {"gunluk": 2, "ara_saat": 5, "saatler": ["13:00", "19:00"]}:
+    del d["NY"]
     json.dump(d, open(S + ".tmp", "w", encoding="utf-8"), ensure_ascii=False, indent=1); os.replace(S + ".tmp", S)
 print("NOT: NY sınırı sonra", Y.sinir_al("NY"), Y.saatler_al("NY"))
 idx = Y.yukle(); planli = []

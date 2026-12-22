@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-22T17:20+03:00",
+ "olusturma": "2026-12-22T17:30+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -494,8 +494,8 @@
    "seri": "Camino Salvaje",
    "karar": "DURDUR",
    "neden": "son 3 videonun hiçbiri tutmadı, tutma oranı %0",
-   "olculen": 6,
-   "erken": 2,
+   "olculen": 7,
+   "erken": 1,
    "medyan_48sa": 0,
    "tutma_orani": 0,
    "izlenme_yuzde": null,
@@ -1254,7 +1254,7 @@
    "izlenme_yuzde": 87,
    "en_iyi": {
     "baslik": "Tilki Kar Baykuşunu Böyle Kandırdı! #shorts",
-    "i48": 833
+    "i48": 831
    },
    "kaydirmadan_izleme_yuzde": 46
   },
@@ -1457,7 +1457,7 @@
    "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 2,
    "erken": 0,
-   "medyan_48sa": 57252,
+   "medyan_48sa": 57314,
    "tutma_orani": 0,
    "izlenme_yuzde": 66,
    "en_iyi": {
@@ -1516,17 +1516,17 @@
   }
  ],
  "esikler": {
+  "Yolu Seç !": 75573,
   "Ömür Dediğin": 285,
-  "Kozmos Lab TR": 258,
   "Estudio Antiguo": 238,
   "Ancient Studio": 219,
-  "Nasıl Yapıldı": 261,
   "Antik Stüdyo": 637,
-  "LVL MAX": 3315,
-  "Wild Path": 50,
-  "Camino Salvaje": 50,
   "Kozmos Lab": 103,
-  "Yolu Seç !": 75573
+  "Kozmos Lab TR": 258,
+  "LVL MAX": 3315,
+  "Camino Salvaje": 50,
+  "Wild Path": 50,
+  "Nasıl Yapıldı": 261
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1886,6 +1886,10 @@
    }
   },
   "Camino Salvaje": {
+   "01:00": {
+    "n": 1,
+    "medyan": 0
+   },
    "02:00": {
     "n": 1,
     "medyan": 1
@@ -2614,15 +2618,10 @@
   {
    "kanal": "Yolu Seç !",
    "baslik": "Bahçe Duvarının Dibinden Onlarca Yavru Kobra Çıkardı: Sonundaki İki Dev Şok Etti! 🐍😱 #shorts",
-   "i48": 45700
+   "i48": 45824
   }
  ],
  "en_zayif": [
-  {
-   "kanal": "Camino Salvaje",
-   "baslik": "OSO GIGANTE vs CABRA MADRE — Se derrumbó la roca #shorts",
-   "i48": 0
-  },
   {
    "kanal": "Camino Salvaje",
    "baslik": "ÁGUILA REAL vs CABRA MADRE — Lucha en el abismo por su cría #shorts",
@@ -2641,6 +2640,11 @@
   {
    "kanal": "Camino Salvaje",
    "baslik": "EL LOBO SIN ESCALERA — La columna de roca #shorts",
+   "i48": 0
+  },
+  {
+   "kanal": "Camino Salvaje",
+   "baslik": "LA MONTAÑA ELIGIÓ BANDO — Final en el río glaciar #shorts",
    "i48": 0
   }
  ]

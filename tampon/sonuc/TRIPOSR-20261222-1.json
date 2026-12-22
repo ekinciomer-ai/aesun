@@ -1,0 +1,14 @@
+{
+ "id": "TRIPOSR-20261222-1",
+ "durum": "basarisiz",
+ "klon": 0,
+ "kurulum": 0,
+ "duman": 0,
+ "sure_sn": 98,
+ "guvenlik_bulgusu": [
+  "/tmp/arac/v/lib/python3.12/site-packages/torch/hub.py",
+  "/tmp/arac/v/lib/python3.12/site-packages/numpy/lib/utils.py"
+ ],
+ "kurulum_sonu": "",
+ "duman_sonu": "/tmp/arac/v/lib/python3.12/site-packages/transformers/utils/generic.py:441: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.\n  _torch_pytree._register_pytree_node(\nThe cache for model files in Transformers v4.22.0 has been updated. Migrating your old cache. This is a one-time only operation. You can interrupt this and resume the migration later on by calling `transformers.utils.move_cache()`.\n\n0it [00:00, ?it/s]\n0it [00:00, ?it/s]\n/tmp/arac/v/lib/python3.12/site-packages/transformers/utils/generic.py:309: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.\n  _torch_pytree._register_pytree_node(\nNOT: model yüklendi (16 sn)\nNOT: chair: 84160 yüzey, 23 sn\nNOT: robot: 156034 yüzey, 23 sn\nen yuksek bellek 3609360 KB, sure 63.95 sn\ntotal 4708\ndrwxr-xr-x  2 runner runner    4096 Dec 22 02:53 .\ndrwxrwxrwt 17 root   root      4096 Dec 22 02:53 ..\n-rw-r--r--  1 runner runner 1684192 Dec 22 02:53 chair.glb\n-rw-r--r--  1 runner runner 3121768 Dec 22 02:53 robot.glb\n/tmp/cikti/robot.glb\n"
+}

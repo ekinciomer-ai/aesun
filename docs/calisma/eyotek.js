@@ -147,6 +147,6 @@
       if (ev.data.tip === 'eyotek-hata') { bitti = true; yaz('Kaydedilemedi: ' + ev.data.hata); btn.disabled = false; btn.textContent = 'Tekrar dene'; window.removeEventListener('message', dinle); }
     }
     window.addEventListener('message', dinle);
-    setTimeout(function () { if (!bitti) { yaz('Portal yanıt vermedi. Portalda oturum açık mı? Açıp tekrar dene.'); btn.disabled = false; btn.textContent = 'Tekrar dene'; } }, 45000);
+    setTimeout(function () { if (!bitti) { yaz('Portal henüz yanıt vermedi (sunucu yavaş olabilir); bekliyorum…'); btn.disabled = false; btn.textContent = 'Tekrar dene (bekliyor)'; } }, 180000);
   };
 })();

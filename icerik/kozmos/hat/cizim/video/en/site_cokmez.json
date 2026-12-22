@@ -1,0 +1,87 @@
+{
+ "onek": "KZEN_SITECOKMEZ",
+ "son": [
+  "The load is shared.",
+  "And that's how."
+ ],
+ "bloklar": [
+  {
+   "kare": "kapak",
+   "sure": 5.8,
+   "z": 1.0,
+   "yazi": "When you open a big website, there isn't <just one computer> on the other end.",
+   "ses": "When you open a big website, there isn't just one computer on the other end."
+  },
+  {
+   "kare": "kapak",
+   "sure": 4.2,
+   "z": 2.0,
+   "isaret": [
+    1,
+    2
+   ],
+   "yazi": "Your request first reaches a <load balancer>.",
+   "ses": "Your request first reaches a load balancer."
+  },
+  {
+   "kare": "kapak",
+   "sure": 6.2,
+   "z": 2.0,
+   "isaret": [
+    3
+   ],
+   "yazi": "It sends you to <one> of many servers. The person next to you may get another.",
+   "ses": "It sends you to one of many servers. The person next to you may get another."
+  },
+  {
+   "kare": "dagitici",
+   "sure": 4.2,
+   "z": 1.0,
+   "yazi": "The balancer keeps asking every server, <are you okay>?",
+   "ses": "The balancer keeps asking every server, are you okay?"
+  },
+  {
+   "kare": "dagitici",
+   "sure": 5.0,
+   "z": 1.8,
+   "isaret": [
+    3,
+    4
+   ],
+   "yazi": "If one stops answering, <new requests> skip it. The rest share the work.",
+   "ses": "If one stops answering, new requests skip it. The rest share the work."
+  },
+  {
+   "kare": "onbellek",
+   "sure": 5.4,
+   "z": 1.3,
+   "isaret": [
+    1,
+    2
+   ],
+   "yazi": "Popular pages wait ready in a <cache>. No trip to the database each time.",
+   "ses": "Popular pages wait ready in a cache. No trip to the database each time."
+  },
+  {
+   "kare": "onbellek",
+   "sure": 4.2,
+   "z": 1.6,
+   "isaret": [
+    3
+   ],
+   "yazi": "When the crowd grows, <more servers> can be switched on.",
+   "ses": "When the crowd grows, more servers can be switched on."
+  },
+  {
+   "kare": "onbellek",
+   "sure": 5.4,
+   "z": 1.0,
+   "yazi": "There's still a limit. Too many requests, and the site <slows down or crashes>.",
+   "ses": "There's still a limit. Too many requests, and the site slows down or crashes."
+  }
+ ],
+ "cikti": "KozmosLab_DrawingSet_22_LoadBalancing_EN",
+ "kareler_dir": "/mnt/project-files/testit3d/kareler_en",
+ "cikti_dir": "/mnt/project-files/testit3d/video/en",
+ "marka": "Kozmos Lab · Drawing Set"
+}

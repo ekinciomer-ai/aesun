@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-22T04:01+03:00",
+ "olusturma": "2026-12-22T04:11+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -1488,17 +1488,17 @@
   }
  ],
  "esikler": {
-  "Kozmos Lab TR": 258,
-  "Antik Stüdyo": 637,
-  "Ömür Dediğin": 285,
-  "Camino Salvaje": 50,
+  "Estudio Antiguo": 234,
   "Kozmos Lab": 103,
+  "Ömür Dediğin": 285,
   "Yolu Seç !": 75573,
-  "Nasıl Yapıldı": 261,
-  "Ancient Studio": 219,
   "LVL MAX": 3315,
+  "Antik Stüdyo": 637,
+  "Kozmos Lab TR": 258,
   "Wild Path": 50,
-  "Estudio Antiguo": 234
+  "Camino Salvaje": 50,
+  "Nasıl Yapıldı": 261,
+  "Ancient Studio": 219
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1936,10 +1936,10 @@
   {
    "kanal": "Estudio Antiguo",
    "tarih": "2026-12-24",
-   "planli_short": 2,
+   "planli_short": 0,
    "hedef_kota": 3,
-   "eksik": 1,
-   "uyari": "1 Short slotu boş"
+   "eksik": 3,
+   "uyari": "3 Short slotu boş"
   },
   {
    "kanal": "Yolu Seç !",
@@ -2108,7 +2108,7 @@
    "uzun_vid": "2Ks6oA8xFyk",
    "uzun_baslik": "Doğduğu Yerde Kaybolan Nehir: Tuna'nın 2.850 km'lik Yolculuğu",
    "uzun_durum": "Yayında",
-   "uzun_izlenme": 600,
+   "uzun_izlenme": 605,
    "baglanacak_shortlar": [
     {
      "vid": "68_OnlgGztU",
@@ -2197,7 +2197,7 @@
     {
      "vid": "wjPmU9N2eAQ",
      "baslik": "Çığlık'taki adam aslında çığlık atmıyor 😱 #shorts",
-     "izlenme": 3100,
+     "izlenme": 3101,
      "durum": "Yayında"
     },
     {
@@ -2291,12 +2291,6 @@
      "baslik": "¿Por qué hay una mujer sin cara en este cuadro del Prado? 🤔 #shorts",
      "izlenme": 14,
      "durum": "Yayında"
-    },
-    {
-     "vid": "0vAAFuDmdVY",
-     "baslik": "El Gran Misterio del Prado: ¿Realmente Pintó Goya 'El Coloso'? 🗿🔍 #shorts",
-     "izlenme": 0,
-     "durum": "Planlı"
     }
    ],
    "etki": "YouTube Studio → Shorts → 'İlgili Video (Related Video)' alanından bu uzun videoya bağlayın"
@@ -2371,7 +2365,7 @@
     {
      "vid": "MSOsi_wK55Q",
      "baslik": "Bir avuç kum güneş paneline nasıl dönüşür? ☀️ #shorts",
-     "izlenme": 990,
+     "izlenme": 991,
      "durum": "Yayında"
     },
     {
@@ -2411,7 +2405,7 @@
     {
      "vid": "kPTI9BRTA-s",
      "baslik": "Tahta Sandalyeler, Gazoz ve Yıldızların Altındaki Eski Yazlık Sinemalar 🎬✨",
-     "izlenme": 1030,
+     "izlenme": 1049,
      "durum": "Yayında"
     },
     {
@@ -2423,7 +2417,7 @@
     {
      "vid": "M4BapNSeq98",
      "baslik": "Cebinde Her Zaman Ütülü Kumaş Mendil Taşıyan Eski Beyefendi Babalarımız 🤍👔",
-     "izlenme": 735,
+     "izlenme": 929,
      "durum": "Yayında"
     },
     {
@@ -2458,27 +2452,6 @@
    "vid": "",
    "baslik": "Yüzlerine GLADYATÖR TERİ süren zengin kadınlar?! ⚔️🏺 (Antik Roma Kremi)",
    "neden": "2026-11-05 20:00 planlıydı, hâlâ yayında görünmüyor"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "Estudio Antiguo",
-   "vid": "0vAAFuDmdVY",
-   "baslik": "El Gran Misterio del Prado: ¿Realmente Pintó Goya 'El Coloso'? 🗿🔍 #shorts",
-   "neden": "'Tablo Serisi' serisi durduruldu; bu slotu Gündem + Tarih, İnanç & Kültür Tarihi, Frase del Día kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "Estudio Antiguo",
-   "vid": "KzT-1SVm0rY",
-   "baslik": "Cuando Velázquez Pintó a los Dioses Griegos Como Herreros de Sevilla! 🔥🔨 #shorts",
-   "neden": "'Tablo Serisi' serisi durduruldu; bu slotu Gündem + Tarih, İnanç & Kültür Tarihi, Frase del Día kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "LVL MAX",
-   "vid": "UoOELe2LpH8",
-   "baslik": "Fur Elise Virtuoso Under Winter Starlight 🌠 | 3D Piano #shorts",
-   "neden": "'Sheet Bounce 3D' serisi durduruldu; bu slotu Tarihin Patileri kullanır"
   }
  ],
  "bulgular": [

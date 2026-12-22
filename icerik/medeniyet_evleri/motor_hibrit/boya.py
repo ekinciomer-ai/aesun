@@ -68,4 +68,4 @@ def boya(yol,gece=False,sic=1.0,t=1,gok=True,uz0=3.75,kal=4.,pus=0):
     return f(R),f(ciz),I
 if __name__=='__main__':
     for ad in sys.argv[1:]:
-        r,c,i=boya(f'exr/{ad}.exr',ad in('N','Y'),**(dict(uz0=5.15,kal=2.6,pus=230) if ad=='U' else {}));cv2.imwrite(f'{ad}.png',r,[16,1]);cv2.imwrite(f'{ad}_c.png',c,[16,1]);np.save(f'{ad}_id.npy',np.rint(i).astype(np.uint8))
+        r,c,i=boya(f'exr/{ad}.exr',ad in('N','Y'),**(dict(uz0=5.15,kal=2.6,pus=230) if ad in('U','V') else dict(uz0=3.9,pus=230) if ad[0]=='Q' else {}));cv2.imwrite(f'{ad}.png',r,[16,1]);cv2.imwrite(f'{ad}_c.png',c,[16,1]);np.save(f'{ad}_id.npy',np.rint(i).astype(np.uint8))

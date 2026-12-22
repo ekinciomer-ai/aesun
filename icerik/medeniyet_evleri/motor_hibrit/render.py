@@ -33,6 +33,23 @@ elif ad in('U','UF'):
     UP=lambda u:((24-37.5*u,-112+79*u,63-50*u**.9),(5-4.1*u,14-14.2*u,1.5+6.5*u),38+9*u)
     p,h,f=UP(0);kam(p,h,f);S.camera.data.clip_end=9000;gunes=(-.55,-.50,.62)
     if ad=='UF':YOL=UP
+elif ad in('V','VF','QT','QZ1','QZ2','QZ4','QR'):
+    from bugun import *
+    UP=lambda u:((24-37.5*u,-112+79*u,63-50*u**.9),(5-4.1*u,14-14.2*u,1.5+6.5*u),38+9*u)
+    p,h,f=UP(0 if ad[0]=='V' else 1);kam(p,h,f);S.camera.data.clip_end=12000;gunes=(-.55,-.50,.62) if ad[0]=='V' else gunes
+    sehir_bugun(ad in('V','VF','QT'));basamak()
+    if ad=='VF':YOL=UP
+    if ad!='QR':n=int(ad[2]) if ad[1:2]=='Z' else 4;cephe(n>=2,True);heykeller();(ust(True,True) if n>=4 else 0)
+    else:
+        t=T();r=random.Random(5)
+        for i in range(16):
+            x,y=r.uniform(-10,9),r.uniform(-12,-3) if i%2 else r.uniform(1,9);z=(0 if y<-6 else 2.2) ;w,d,h=r.uniform(.5,1.6),r.uniform(.4,.9),r.uniform(.3,.8);t.kutu(x,x+w,y,y+d,z-.1,z+h)
+        t.ob('mermer',84)
+        for i in range(7):
+            x,y=r.uniform(-9,8),r.uniform(-11,-7);v=T().torna([(.36,0),(.35,r.uniform(1.2,3.6))],0,0,22)
+            o=v.ob('bal',85+i%3,False,(x,y,.36));o.rotation_euler=(pi/2,0,r.uniform(0,3))
+        T().duvar(-9.9,-1,Z0,Z0+2.2,[(-6.1,-4.3,Z0,Z0+2.2)],0,.9).duvar(1,9.9,Z0,Z0+1.3,[(4.3,6.1,Z0,Z0+1.3)],0,.9).ob('duvar',30)
+        T().torna([(.38,Z0),(.36,Z0+2.4)],XS[5],-1.75).ob('bal',15,False)
 elif ad in('Z1','Z2','Z3','Z4'):
     kam(**A);cevre();basamak();n=int(ad[1]);cephe(n>=2,True);heykeller()
     if n>=3:ust(n>=4,True)
@@ -83,7 +100,7 @@ I=S.render.image_settings
 try:I.media_type='MULTI_LAYER_IMAGE'
 except Exception as e:print(e)
 I.file_format='OPEN_EXR_MULTILAYER';I.color_depth='16'
-S.render.filepath=f'/home/claude/c/exr/{ad}.exr';S.render.use_file_extension=False
+EX=os.environ.get('EX','/home/claude/c/exr');S.render.filepath=f'{EX}/{ad}.exr';S.render.use_file_extension=False
 os.makedirs('/home/claude/c/exr',exist_ok=True)
 print('yuz',sum(len(o.data.polygons) for o in OB))
 import json

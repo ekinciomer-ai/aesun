@@ -23,3 +23,5 @@ Kontrol: bugünü gösteren karede dönem insanı ve olmayan çatı bulunmaz; ab
 ## Ömer'in 22.12 düzeltmeleri (her bölümde geçerli)
 - **Genel görünüm şart:** bölüm, yapıyı çevresiyle gösteren kuş bakışı çizimle açılır (`motor_hibrit/genel.py`, sahne `U` durağan, `UF` uçuş); yer adları etiketlenir. Yakın sahnelerin arka planı genel görünümle aynı dokuda olur.
 - **Tek tip ses:** metnin tamamı TEK istekte okutulur (`"tek_istek": true`, tek ton, duygu etiketi yok). Sahne sahne okutma yasak: model ve ton değişince ses değişiyor. Kelime zamanları `ses_hizala.yml` ile alınır, kurgu `zaman_tek_ses.py` ile kurulur.
+- **Kurgu yönü (Ömer, 22.12):** önce BUGÜNKÜ hal gösterilir, sonra zaman geriye sarılır ve yapının en parlak dönemine varılır. `motor_hibrit/bugun.py` (harabe), film.py `yuksel` (şehir yükselir), `geri` (sahne tersine akar), `yil` (yıl sayacı).
+- Ses metninde ünlem kullanma: perde sıçrıyor. Okumayı `perde` ölçümüyle karşılaştır, en düzünü seç.

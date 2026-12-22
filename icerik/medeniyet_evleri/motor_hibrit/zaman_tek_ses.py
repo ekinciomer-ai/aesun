@@ -1,7 +1,7 @@
 """Ses parçalarından (yoksa tahminden) çekim ve altyazı zamanlarını kurar."""
 import json,re,os,subprocess,sys
 D=os.path.dirname(os.path.abspath(__file__));B=json.load(open(f'{D}/bolum.json',encoding='utf-8'))
-HIZ=1.06;t=.0;C=[];A=[]   # tek parça, tek ses: kelime zamanları whisper'dan
+HIZ=1.0;t=.0;C=[];A=[]   # tek parça, tek ses: kelime zamanları whisper'dan
 import difflib
 dz=lambda w:re.sub(r"[^0-9a-zçğıöşü]","",w.replace('I','ı').replace('İ','i').lower())
 K=[];KZ=[]
@@ -10,7 +10,7 @@ for q in json.load(open(f'{D}/tek/kelime.json',encoding='utf-8')):
     for i,h in enumerate(w):K.append(h);KZ.append((q['b']+(q['s']-q['b'])*i/len(w),q['b']+(q['s']-q['b'])*(i+1)/len(w)))
 TW=[(si,w) for si,s in enumerate(B['sahne']) for w in s['metin'].split()];M=[];MI=[]
 for i,(si,w) in enumerate(TW):
-    for h in dz(('dokuz' if w=='9' else w).replace('12.000','12bin').replace('1.900','1900')):M.append(h);MI.append(i)
+    for h in dz(w.replace('12.000','12bin')):M.append(h);MI.append(i)
 Z=[None]*len(TW)
 for bl in difflib.SequenceMatcher(None,M,K,False).get_matching_blocks():
     for q in range(bl.size):

@@ -59,7 +59,7 @@ def parcalar(g,gruplar):
     if key not in _pa:
         I=np.load(f'{D}/{g}_id.npy');a=im(g);L=[]
         for ids in gruplar:
-            m=np.isin(I,ids).astype(np.uint8)*255;m=cv2.dilate(m,np.ones((5,5),np.uint8))
+            m=np.isin(I,ids).astype(np.uint8)*255;m=cv2.morphologyEx(m,cv2.MORPH_OPEN,np.ones((5,5),np.uint8)) if any(q in(32,33) for q in ids) else m;m=cv2.dilate(m,np.ones((5,5),np.uint8))
             if not m.any():L.append(None);continue
             x,y,w,h=cv2.boundingRect(m);x=max(0,x-2);y=max(0,y-2);w=min(1530-x,w+4);h=min(2720-y,h+4)
             L.append((np.dstack([a[y:y+h,x:x+w],cv2.GaussianBlur(m[y:y+h,x:x+w],(0,0),.8)]),x,y))
@@ -79,6 +79,21 @@ def dus(u):   # düşüp hafif sekerek oturma
     if u>=1:return 0.
     if u<.62:return 1-(u/.62)**2
     v=(u-.62)/.38;return .045*4*v*(1-v)
+_bh={}
+def buyume(g,mx,my):
+    """her yapı kendi tabanından yukarı yükselir; dalga kütüphaneden dışarı yayılır -> piksel başına açılış anı (0-1)"""
+    if g not in _bh:
+        I=np.load(f'{D}/{g}_id.npy');h,w=I.shape;y,x=np.mgrid[0:h,0:w].astype(np.float32);T0=np.hypot((x-mx)/1300,(y-my)/1900)*.62+.02
+        o=T0.copy()
+        for v in np.unique(I):
+            if v<20 or v in range(90,97):continue
+            n,lb,st,ce=cv2.connectedComponentsWithStats((I==v).astype(np.uint8),connectivity=4)
+            for i in range(1,n):
+                x0,y0,ww,hh,al=st[i]
+                if al<60:continue
+                cx,cy=ce[i];d=math.hypot((cx-mx)/1300,(y0+hh-my)/1900)*.62+.02;s0=np.s_[y0:y0+hh,x0:x0+ww];m=lb[s0]==i;q=o[s0];q[m]=(d+.03+.16*(y0+hh-y[s0])/max(hh,60))[m]
+        _bh[g]=cv2.GaussianBlur(o,(0,0),1.2)/max(1e-3,o.max())
+    return _bh[g]
 _leke=None
 def leke():
     global _leke
@@ -107,10 +122,10 @@ def duman(f,M,noktalar,t):
                 g=np.mgrid[-R:R+1,-R:R+1].astype(np.float32);q=np.exp(-(g[0]**2+g[1]**2)/(2*(R/2.4)**2))*150
                 s=np.full((2*R+1,2*R+1,4),240,np.uint8);s[...,3]=q.astype(np.uint8);_sp[key]=s
             blit(f,_sp[key],X-R,Y-R,.42*math.sin(math.pi*u))
-def ates(f,M,noktalar,t):
+def ates(f,M,noktalar,t,gu=1.):
     z=M[0,0]
     for j,(x,y,r) in enumerate(noktalar):
-        R=int(r*z);X,Y=int(x*z+M[0,2]),int(y*z+M[1,2]);g=.30+.10*math.sin(t*11+j)+.07*math.sin(t*23.7+j*2)
+        R=int(r*z);X,Y=int(x*z+M[0,2]),int(y*z+M[1,2]);g=.30+.10*math.sin(t*11+j)+.07*math.sin(t*23.7+j*2);g*=gu
         x0,y0,x1,y1=max(0,X-R),max(0,Y-R),min(W,X+R),min(H,Y+R)
         if x1<=x0 or y1<=y0: continue
         key=('a',R)
@@ -137,6 +152,14 @@ def etiket(f,M,e,t):
     if p>0:
         if p!=1:k=cv2.resize(k,(max(2,int(w*p)),max(2,int(h*p))),interpolation=cv2.INTER_AREA)
         blit(f,k,cx-k.shape[1]/2,cy-k.shape[0]/2,o)
+def yil(f,c,t):
+    a,b,b0,sur=c['yil'];u=ease((t-c['b']-b0)/sur) if sur else 1;y=int(round(a+(b-a)*u));don=0<u<1
+    p=yazi(str(y) if y>=1000 or don else f'MS {y}',104,(255,212,59),12,900);h,w=p[0].shape[:2];X=W/2-w/2;blit(f,p[0],X,1330)
+    if don:
+        ge=b<a
+        for k in range(2):
+            x=(X-26-k*40+6*math.sin(t*18)) if ge else (X+w+14+k*40+6*math.sin(t*18));s2=-1 if ge else 1
+            for g,rn in((8,(20,22,30)),(0,(59,212,255))):cv2.fillPoly(f,[np.int32([[x-s2*g*.6,1408-24-g],[x-s2*g*.6,1408+24+g],[x+s2*(28+g),1408]])],rn,cv2.LINE_AA)
 def altyazi(f,t):
     for g in T['altyazi']:
         if g['b']<=t<g['s']:
@@ -159,8 +182,9 @@ def kare(n):
     def ciz(c,t):
         u=(t-c['b'])/(c['s']-c['b']);M=kam(c['kam'],u);tt=t-c['b'];a=im(c['g'])
         oz=c.get('ozel')
+        if c.get('geri'):tt=max(0,min(c['geri'],(c['s']-c['b'])-tt-c.get('bek',0)))
         if c.get('anim'):
-            n,nf=c['anim'];q=min(nf-1,int(min(1,tt/(c['s']-c['b']))*nf));f=cv2.imread(f'{D}/anim/{n}_{q:03d}.jpg');M=np.float32([[W/1530,0,0],[0,H/2720,0]])
+            n,nf=c['anim'];q=min(nf-1,int(min(1,tt/(c['s']-c['b']-c.get('dur',0)))*nf));q=nf-1-q if c.get('ters') else q;f=cv2.imread(f'{D}/anim/{n}_{q:03d}.jpg');M=np.float32([[W/1530,0,0],[0,H/2720,0]])
         elif oz=='kur':   # adımlar: [kare, sonraki, gruplar, başlangıç, aralık]
             f=None
             for on,so,gr,b0,ar in c['adim']:
@@ -185,6 +209,14 @@ def kare(n):
                 for k2,p in enumerate(parcalar(c['g'],c['gr'])):
                     r1,r2=g.random(2);v=max(0,tt-.35-r1*.45);parca_ciz(f,M,p,(r2-.5)*420*v,1500*v*v,(r2-.5)*1.5*v,1-ease((v-.75)/.3))
             f=np.roll(f,int(7*math.sin(tt*70)*max(0,1-abs(tt-.5)/.9)),1)
+        elif oz=='yuksel':
+            q=ease((tt-c.get('b0',.3))/c.get('sur',3.))
+            if q<=0:f=cek(a,M)
+            elif q>=1:f=cek(im(c['alt']),M)
+            else:
+                bh=cv2.warpAffine(buyume(c['alt'],*c['mer']),M,(W,H),flags=cv2.INTER_LINEAR);e=np.clip((q*1.04-bh)/.012,0,1);k=np.clip(1-np.abs(q*1.04-bh-.006)/.012,0,1)
+                e8=(e*255).astype(np.uint8);e3=cv2.merge([e8]*3);f=cv2.add(cv2.multiply(cek(im(c['alt']),M),e3,scale=1/255),cv2.multiply(cek(a,M),255-e3,scale=1/255))
+                f=cv2.add(f,cv2.merge([(k*z).astype(np.uint8) for z in(40,120,170)]))
         elif oz=='gece':
             q=ease((tt-.5)/1.9);f=cek(a,M)
             if q>0:f=cv2.addWeighted(cek(im(c['alt']),M),q,f,1-q,0)
@@ -204,7 +236,7 @@ def kare(n):
                 n=len(pts);L2=[(x*M[0,0]+M[0,2],(y-buk*(1-((i-(n-1)/2)/((n-1)/2))**2))*M[0,0]+M[1,2]) for i,(x,y) in enumerate(pts)];L2=L2[:max(2,int(q*n+.99))]
                 for kl,rn in((15,(20,22,30)),(7,(40,205,255))):cv2.polylines(f,[np.int32([[x*8,y*8] for x,y in L2])],False,rn,kl,cv2.LINE_AA,3)
         if c.get('duman'):duman(f,M,c['duman'],t)
-        if c.get('ates'):ates(f,M,c['ates'],t)
+        if c.get('ates'):ates(f,M,c['ates'],t,1-ease(tt/c['sonme']) if c.get('sonme') else 1.)
         if c.get('toz'):toz(f,t)
         return f,M
     c=L[i];f,M=ciz(c,t)
@@ -216,6 +248,7 @@ def kare(n):
     for e in c.get('etiket',[]):etiket(f,M,e,t-c['b'])
     if t>=T['yer']:
         k=kutu(c.get('yer',B['yer']),'t');blit(f,k,W/2-k.shape[1]/2,168,min(1,(t-T['yer'])/.3))
+    if c.get('yil'):yil(f,c,t)
     altyazi(f,t);cv2.rectangle(f,(0,0),(int(W*t/T['sure']),9),(59,212,255),-1)
     return f
 def parca(a):

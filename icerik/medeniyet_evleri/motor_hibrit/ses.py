@@ -22,13 +22,17 @@ for s in T['ses']:
     p=f"{D}/tek/{s['ad']}.wav"
     if os.path.exists(p):koy(V,oku(p),s['b'])
 for i,c in enumerate(T['cekim']):
+    TT=lambda q:c['b']+(((c['s']-c['b'])-c.get('bek',0)-q) if c.get('geri') else q)   # geri akan sahnede an
     if c.get('ozel')=='kaldir':koy(X,tas(1.9),c['b']+.2,.5)
     if c.get('ozel')=='yikil':
-        koy(X,tas(2.4),c['b']+.3,.85)
-        for k in range(9):koy(X,gum(),c['b']+.7+k*.13+rng.random()*.08,.30)
+        koy(X,tas(2.4),c['b']+(.7 if c.get('geri') else .3),.75)
+        for k in range(9):koy(X,gum(),TT(.6+k*.13+rng.random()*.08),.30)
     if c.get('ozel')=='kur':
         for on,so,gr,b0,ar in c['adim']:
-            for k in range(len(gr)):koy(X,gum(),c['b']+b0+ar*k+.38,.30)
+            for k in range(len(gr)):koy(X,gum(),TT(b0+ar*k+(.62 if c.get('geri') else .38)),.24 if c.get('geri') else .30)
+    if c.get('ozel')=='yuksel':
+        d=c.get('sur',3.);koy(X,tas(d),c['b']+c.get('b0',0),.42)
+        for k in range(int(d*7)):koy(X,gum(),c['b']+c.get('b0',0)+.15+k/7+rng.random()*.09,.16)
     if c.get('ates'):
         n=int((c['s']-c['b'])*R);z=np.zeros(n,np.float32)
         for k in rng.integers(0,max(1,n-900),int(n/R*14)):z[k:k+500]+=(rng.standard_normal(500)*np.exp(-np.arange(500)/70)*rng.random()).astype(np.float32)

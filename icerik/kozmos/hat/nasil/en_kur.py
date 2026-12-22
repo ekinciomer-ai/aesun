@@ -1,16 +1,20 @@
-# en_kur.py <duduklu|kombi> [ses|video] : eski bölümlerin (01, 02) EN sürümü. Cümle cümle ses kurgusu + altyazı + kartlar + montaj.
+# en_kur.py <duduklu|kombi> [ses|video] [en|tr] : eski bölümlerin (01, 02) EN sürümü (tr: aynı kareler + TR ses, <bolum>/tr.json). Cümle cümle ses kurgusu + altyazı + kartlar + montaj.
 # Girdi: <bolum>/en.json (cumleler, yama, plan, kartlar), ham ses + kelime zamanları (ses_hizala.yml çıktısı), <bolum>/kareler/
 # Çıktı: /tmp/kz/<bolum>_en/{ses.wav, altyazi.ass, plan.json}; video: /tmp/kz/yay/tam/<KOD>.mp4
 import difflib, glob, json, os, re, subprocess, sys
 bolum = sys.argv[1]; is_ = sys.argv[2] if len(sys.argv) > 2 else "ses"
 N = os.path.dirname(os.path.abspath(__file__)); DEPO = os.path.abspath(f"{N}/../../../..")
-A = json.load(open(f"{N}/{bolum}/en.json", encoding="utf-8")); O = f"/tmp/kz/{bolum}_en"
+dil = sys.argv[3] if len(sys.argv) > 3 else "en"
+A = json.load(open(f"{N}/{bolum}/{dil}.json", encoding="utf-8")); O = f"/tmp/kz/{bolum}_{dil}"
 os.makedirs(O, exist_ok=True); os.makedirs("/tmp/kz/yay/tam", exist_ok=True)
-HIZ, LEAD, ARA_C, ARA_B, SONP = 1.08, 0.5, 0.38, 0.75, 1.6
+HIZ, LEAD, ARA_C, ARA_B, SONP = A.get("hiz", 1.08), 0.5, 0.38, 0.75, 1.6
+UST = A.get("ust", "SO THAT'S HOW")
 TUR, BEYAZ = "{\\c&H0028A0FF&}", "{\\c&H00FFFFFF&}"
 def ff(*a): subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *a], check=True)
-def nm(w): return re.sub(r"[^a-z0-9']", "", w.lower())
-def sesyolu(ad): return f"{DEPO}/sunucu/ses_kuyruk/cikti/{ad}.mp3", json.load(open(f"{DEPO}/icerik/kozmos/nasil/kelimeler/kelimeler/{ad}.json"))
+def nm(w): return re.sub(r"[^a-zçğıöşü0-9']", "", (w.replace("İ", "i").replace("I", "ı") if dil == "tr" else w).lower())
+def sesyolu(ad):
+    k = next(y for y in (f"{DEPO}/icerik/kozmos/nasil/kelimeler/{x}{ad}.json" for x in ("kelimeler/", "")) if os.path.exists(y))
+    return f"{DEPO}/sunucu/ses_kuyruk/cikti/{ad}.mp3", json.load(open(k))
 
 def zamanla(kelimeler, H):
     """Metin kelimelerini konuşma tanıma kelimelerine eşler; (başlangıç, bitiş) listesi."""
@@ -59,7 +63,7 @@ print("toplam", round(T, 2))
 
 def ts(x): x = max(0, x); return f"{int(x // 3600)}:{int(x % 3600 // 60):02d}:{x % 60:05.2f}"
 sat = []; bb = CS[1] + 0.2
-sat.append(f"Dialogue: 1,{ts(0.15)},{ts(bb)},Ust,,0,0,0,,{{\\fad(200,250)}}SO THAT'S HOW")
+sat.append(f"Dialogue: 1,{ts(0.15)},{ts(bb)},Ust,,0,0,0,,{{\\fad(200,250)}}{UST}")
 sat.append(f"Dialogue: 1,{ts(0.15)},{ts(bb)},Baslik,,0,0,0,,{{\\fad(200,250)\\pos(62,215)\\an7}}{A['baslik'][0]}\\N{A['baslik'][1]}{TUR}.")
 for ci in range(len(C)):
     G, g = [], []

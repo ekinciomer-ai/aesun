@@ -1,0 +1,213 @@
+{
+ "kod": "KZ_NASIL_02_KOMBI",
+ "ham": "KZV3_TR_kombi",
+ "hiz": 1.0,
+ "ust": "ASLINDA NASIL ÇALIŞIR",
+ "baslik": [
+  "Yoğuşmalı",
+  "Kombi"
+ ],
+ "bolumler": [
+  [
+   "Kombinin altından su damlıyorsa bozuk olmayabilir.",
+   "O su, doğalgazın içinden çıktı."
+  ],
+  [
+   "Sonunda kombini nasıl ayarlarsan faturan düşer, onu da göreceksin.",
+   "İşte nasıl."
+  ],
+  [
+   "Doğalgaz yanınca iki şey çıkar: karbondioksit ve su buharı.",
+   "Evet, ateş su üretir.",
+   "Eski kombilerde bu sıcak buhar bacadan çıkıp gider ve ısısını da yanında götürür."
+  ],
+  [
+   "Yoğuşmalı kombi o buharı kaçırmaz.",
+   "Peteklerden dönen serin suyu, bacaya giden gazın yanından geçirir."
+  ],
+  [
+   "Buhar soğuyup tekrar suya döner ve dönerken içindeki ısıyı bırakır.",
+   "Bacadan kaçacak ısı geri kazanılır.",
+   "İşte o damlayan su bu."
+  ],
+  [
+   "İşin garip tarafı şu.",
+   "Kombin hem peteklerini hem musluk suyunu ısıtır, ama bu iki su hiç karışmaz.",
+   "Petek suyu kapalı bir halkada yıllarca aynı su olarak döner.",
+   "Musluk suyu ise ince plakaların öbür yüzünden geçip ısınır."
+  ],
+  [
+   "En tuhafı, kombin suyu bir pompayla zorla dolaştırır.",
+   "Bunun için içeride basınç lazım.",
+   "Göstergedeki ibre bir buçuğun altına düşerse kombi kendini durdurur.",
+   "Bozulmadı, susuz kaldı."
+  ],
+  [
+   "O yüzden kalorifer suyunu sonuna kadar açma.",
+   "Dönen su ne kadar serin olursa, o kadar çok buhar yoğuşur, o kadar çok ısı geri gelir.",
+   "Çoğu evde orta bir ayar yeter."
+  ],
+  [
+   "Kış başında peteklerin havasını al, göstergeyi kontrol et."
+  ],
+  [
+   "Damlayan su bir arıza değil, geri kazanılmış ısının izi.",
+   "İşte böyle."
+  ]
+ ],
+ "yama": {
+  "18": {
+   "ses": "KZGF1222_TR_kombi_duz1",
+   "metin": "Bunun için içeride basınç lazım. Soğukken göstergede bir ile bir buçuk bar arası yeterli. Basınç çok düşerse kombi kendini durdurur.",
+   "goster": "Soğukken göstergede bir ile bir buçuk bar arası yeterli. Basınç çok düşerse kombi kendini durdurur.",
+   "ilk": 5
+  }
+ },
+ "plan": [
+  {
+   "kod": "k1_dis",
+   "ilk": 0,
+   "son": 3
+  },
+  {
+   "kod": "k2_brulor",
+   "ilk": 4,
+   "son": 6
+  },
+  {
+   "kod": "k3_xray",
+   "ilk": 7,
+   "son": 8
+  },
+  {
+   "kod": "k4_yogusma",
+   "ilk": 9,
+   "son": 11
+  },
+  {
+   "kod": "k5_plaka",
+   "ilk": 12,
+   "son": 15
+  },
+  {
+   "kod": "k6_gosterge",
+   "ilk": 16,
+   "son": 19
+  },
+  {
+   "kod": "k7_ayar",
+   "ilk": 20,
+   "son": 22
+  },
+  {
+   "kod": "k6_gosterge",
+   "ilk": 23,
+   "son": 23,
+   "ters": true
+  },
+  {
+   "kod": "k1_dis",
+   "ilk": 24,
+   "son": 25,
+   "ters": true
+  }
+ ],
+ "kartlar": [
+  [
+   "Etiket",
+   "DOĞALGAZ YANINCA",
+   4,
+   5
+  ],
+  [
+   "Kart",
+   "CO2 *+ su",
+   4,
+   5
+  ],
+  [
+   "Etiket",
+   "ESKİ KOMBİ",
+   6,
+   6
+  ],
+  [
+   "Kart",
+   "Isı bacadan*\\Nkaçar.",
+   6,
+   6
+  ],
+  [
+   "Etiket",
+   "YOĞUŞMA EŞANJÖRÜ",
+   7,
+   8
+  ],
+  [
+   "Etiket",
+   "BUHAR → SU",
+   9,
+   11
+  ],
+  [
+   "Kart",
+   "Isı *geri.",
+   10,
+   11
+  ],
+  [
+   "Etiket",
+   "PLAKALI EŞANJÖR",
+   13,
+   15
+  ],
+  [
+   "Kart",
+   "İki devre,\\N*karışmaz.",
+   14,
+   15
+  ],
+  [
+   "Etiket",
+   "BASINÇ",
+   17,
+   18
+  ],
+  [
+   "Kart",
+   "1–1,5 *bar",
+   18,
+   18
+  ],
+  [
+   "Kart",
+   "Susuz*\\Nkaldı.",
+   19,
+   19
+  ],
+  [
+   "Etiket",
+   "AYAR",
+   20,
+   21
+  ],
+  [
+   "Kart",
+   "Orta *ayar.",
+   22,
+   22
+  ],
+  [
+   "Etiket",
+   "KIŞ BAŞINDA",
+   23,
+   23
+  ],
+  [
+   "Kart",
+   "Hava al,\\N*göstergeye bak.",
+   23,
+   23
+  ]
+ ]
+}

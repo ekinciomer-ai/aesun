@@ -1,0 +1,8 @@
+{
+ "ad": "Kozmos kozmos_ascii_10_siralama en",
+ "ses": "cb_charon",
+ "hiz": 1.05,
+ "oto_ton": false,
+ "dil": "en",
+ "metin": "[anlatici] A thousand columns, all mixed up. The computer has to line them up by height. But it can't see them all at once. It compares just two at a time. [dur 1.2] The simplest way goes like this. Look at two neighbors. If the left one is taller, swap them. Then move one step over. [dur 1.2] Each pass drops the tallest one left into place at the end. It works, but it takes a lot of effort. A thousand columns can need close to half a million comparisons. [dur 1.2] There's a smarter way. Split the list in half. Split the halves again. Keep going until each piece is a single column. One column is already sorted. [dur 1.2] Now merge them back. Look only at the front of two sorted groups and take the shorter one. The groups grow, but they always stay sorted. [dur 1.2] The same thousand columns, and now at most nine thousand comparisons. Same computer. The only difference is the method. And that's how."
+}

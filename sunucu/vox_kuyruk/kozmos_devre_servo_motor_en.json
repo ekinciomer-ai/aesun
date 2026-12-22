@@ -1,0 +1,8 @@
+{
+ "ad": "Kozmos kozmos_devre_servo_motor en",
+ "ses": "cb_charon",
+ "hiz": 1.0,
+ "oto_ton": false,
+ "dil": "en",
+ "metin": "[anlatici] A robot arm stops exactly where it should. But how does it know where it is? The answer is in the small box at its joint. It's called a servo motor. [dur 1.2] Inside are a small motor and a set of gears. The gears trade speed for strength. A position sensor is attached to the output shaft. As the shaft turns, the sensor's resistance changes. [dur 1.2] Three wires go in. Two bring power and one brings the signal. Fifty times a second, a short pulse arrives. A pulse of about one millisecond sends the arm to one end, two milliseconds to the other. One and a half means dead center. [dur 1.2] The circuit compares two things. Where the arm should be, and where it is. If they differ, it runs the motor. When they match, it stops. [dur 1.2] Push the arm by hand and the sensor notices right away. The motor drives the other way and tries to bring it back. That's why you feel a servo push back. [dur 1.2] So a servo never turns blindly. It keeps measuring and correcting. And that's how."
+}

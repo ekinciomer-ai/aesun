@@ -1,0 +1,55 @@
+name: 3D Üret (TripoSR, işlemci)
+# sunucu/ucboyut_kuyruk/<ad>.png|jpg|webp eklenince çalışır; GitHub'ın ayrı makinesinde üretir, sunucuya dokunmaz. Sır kullanmaz.
+on:
+  push:
+    branches: [main]
+    paths: ['sunucu/ucboyut_kuyruk/*.png', 'sunucu/ucboyut_kuyruk/*.jpg', 'sunucu/ucboyut_kuyruk/*.jpeg', 'sunucu/ucboyut_kuyruk/*.webp']
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: ucboyut-uret, cancel-in-progress: false }
+jobs:
+  uret:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env: { HF_HOME: /tmp/hf, U2NET_HOME: /tmp/u2, HF_HUB_DISABLE_TELEMETRY: '1' }
+    steps:
+      # jeton üretim sırasında diskte durmaz; yalnız son adıma verilir
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, sparse-checkout: sunucu/ucboyut_kuyruk }
+      - id: k
+        run: echo "n=$(find sunucu/ucboyut_kuyruk -maxdepth 1 -type f \( -name '*.png' -o -name '*.jpg' -o -name '*.jpeg' -o -name '*.webp' \) | wc -l)" >> $GITHUB_OUTPUT
+      - name: Motor + model önbelleği
+        if: steps.k.outputs.n != '0'
+        id: on
+        uses: actions/cache@v4
+        with: { path: "/tmp/v\n/tmp/hf\n/tmp/u2\n/tmp/tsr", key: ucboyut-triposr-107cefdc-v1 }
+      - name: Motoru kur (yalnız ilk sefer)
+        if: steps.k.outputs.n != '0' && steps.on.outputs.cache-hit != 'true'
+        run: |
+          set -e
+          python3 -m venv /tmp/v && . /tmp/v/bin/activate
+          pip install -q torch==2.3.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q numpy==1.26.4 scipy==1.11.4 scikit-image==0.22.0 Pillow==10.4.0 omegaconf==2.3.0 einops==0.7.0 transformers==4.36.2 trimesh==4.0.5 imageio==2.34.2 fast-simplification==0.1.7 rembg==2.0.59 onnxruntime==1.18.1
+          mkdir -p /tmp/tsr && curl -sfL https://github.com/VAST-AI-Research/TripoSR/archive/107cefdc244c39106fa830359024f6a2f1c78871.tar.gz | tar xz -C /tmp/tsr --strip-components=1
+      - name: Üret
+        if: steps.k.outputs.n != '0'
+        run: |
+          K=$PWD/sunucu/ucboyut_kuyruk; mkdir -p /tmp/g /tmp/c
+          find $K -maxdepth 1 -type f \( -name '*.png' -o -name '*.jpg' -o -name '*.jpeg' -o -name '*.webp' \) -exec cp {} /tmp/g/ \;
+          . /tmp/v/bin/activate; cp $K/torchmcubes.py /tmp/tsr/; cd /tmp/tsr
+          PYTHONPATH=/tmp/tsr python $K/uret.py /tmp/g /tmp/c 2>/tmp/hata.log | tee /tmp/cikti.txt || true
+          grep '^NOT:' /tmp/cikti.txt | sed 's/^NOT: *//' | while IFS= read -r l; do echo "::notice::$l"; done
+          [ -n "$(ls /tmp/c)" ] || tail -15 /tmp/hata.log
+      - name: Sonuçları depoya yaz
+        if: steps.k.outputs.n != '0'
+        env: { JETON: '${{ github.token }}' }
+        run: |
+          K=sunucu/ucboyut_kuyruk; mkdir -p $K/cikti $K/tamam
+          cp /tmp/c/* $K/cikti/ 2>/dev/null || true
+          for f in /tmp/g/*; do mv -f "$K/$(basename "$f")" $K/tamam/; done
+          git config user.name "aesun-3d"; git config user.email "ucboyut@users.noreply.github.com"
+          git add -A $K && git commit -qm "3D Üret: çıktılar"
+          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$JETON" | base64 -w0)"
+          ok=0; for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && ok=1 && break; sleep 5; done
+          git config --unset http.https://github.com/.extraheader; [ $ok = 1 ]
+          ! grep -q 'NOT: HATA' /tmp/cikti.txt && [ -n "$(ls /tmp/c)" ]

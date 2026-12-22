@@ -1,0 +1,52 @@
+name: Mimari Lab render (kod, paralel)
+# "mimari-is" dalına itilen paketi (film/<AD>/) ücretsiz bulut makinelerinde parça parça işler; sonuç "mimari-cikti" dalına konur. Ana dala dokunmaz.
+on: {push: {branches: [mimari-is]}}
+permissions: {contents: write}
+concurrency: {group: mimari-render, cancel-in-progress: true}
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs: {l: "${{ steps.p.outputs.l }}", f: "${{ steps.p.outputs.f }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          echo "l=$(cat liste.json | tr -d '\n')" >> $GITHUB_OUTPUT
+          echo "f=$(python3 -c "import json;print(json.dumps(sorted({x['ad'] for x in json.load(open('liste.json'))})))")" >> $GITHUB_OUTPUT
+  parca:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy: {fail-fast: false, max-parallel: 14, matrix: {p: "${{ fromJSON(needs.plan.outputs.l) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg mesa-vulkan-drivers >/dev/null
+          pip install -q playwright numpy opencv-python-headless pillow && python3 -m playwright install --with-deps chromium >/dev/null
+      - name: İşle
+        env: {A: "${{ matrix.p.a }}", B: "${{ matrix.p.b }}", AD: zaman, SS: "1.25"}
+        run: |
+          cd film/${{ matrix.p.ad }}; export SM=$(cat sm); M=$(( (A+B)/2 ))
+          (python3 film.py ara $A $M x0.mp4 & P1=$!; python3 film.py ara $M $B x1.mp4 & P2=$!; wait $P1 && wait $P2) 2>&1 | grep -v "GL Driver"
+          printf "file x0.mp4\nfile x1.mp4\n" > l.txt; ffmpeg -y -v error -f concat -i l.txt -c copy /tmp/${{ matrix.p.ad }}_${{ matrix.p.no }}.mp4
+          n=$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 /tmp/${{ matrix.p.ad }}_${{ matrix.p.no }}.mp4 | tr -d ,); echo kare $n; [ "$n" = "$((B-A))" ]
+      - uses: actions/upload-artifact@v4
+        with: {name: "${{ matrix.p.ad }}_${{ matrix.p.no }}", path: "/tmp/${{ matrix.p.ad }}_${{ matrix.p.no }}.mp4", retention-days: 3}
+  birlestir:
+    needs: [plan, parca]
+    if: always()
+    runs-on: ubuntu-24.04
+    strategy: {fail-fast: false, max-parallel: 1, matrix: {f: "${{ fromJSON(needs.plan.outputs.f) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: "${{ matrix.f }}_*", path: /tmp/p, merge-multiple: true}
+      - env: {F: "${{ matrix.f }}", TOK: "${{ github.token }}"}
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+          s=$(python3 -c "import json;print(sum(x['ad']=='$F' for x in json.load(open('liste.json'))))"); [ "$(ls /tmp/p/${F}_*.mp4 | wc -l)" = "$s" ]
+          for f in $(ls /tmp/p/${F}_*.mp4 | sort); do echo "file $f"; done > /tmp/l.txt
+          D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 film/$F/ses.m4a); K=$(python3 -c "print(min(12000,int(92*8000/$D-260)))")
+          ffmpeg -y -v error -f concat -safe 0 -i /tmp/l.txt -i film/$F/ses.m4a -map 0:v -map 1:a -c:v libx264 -preset slow -crf 18 -maxrate ${K}k -bufsize $((K*2))k -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:a copy -movflags +faststart /tmp/$F.mp4; ls -la /tmp/$F.mp4
+          R="https://x-access-token:${TOK}@github.com/${{ github.repository }}"; mkdir /tmp/b; cd /tmp/b; git init -q; git config user.name aesun-yayin; git config user.email yayin@users.noreply.github.com
+          cp /tmp/$F.mp4 .; git checkout -q --orphan x; git add .; git commit -qm "$F"; git push -q -f $R HEAD:refs/heads/mimari-cikti-$F

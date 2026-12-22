@@ -2,9 +2,9 @@
 Yayınlanan ya da üretilen bölüm "Durum" sütununa yazılır. Aynı mekanizma iki kez anlatılmaz. Kozmos Lab serisinde işlenenler alınmaz: düdüklü tencere, kombi, termosifon, el feneri, saç kurutma, kilit.
 | # | Konu | Kanca | Durum |
 |---|---|---|---|
-| 1 | Hidrolik kriko | Tek elle 2 ton | yayın 22.12.2026 19:00 |
-| 2 | Emniyet kemeri | Sert çekince neden kilitlenir | üretimde, 23.12 13:00 |
-| 3 | Asansör freni | Halat koparsa ne olur | üretimde, 23.12 19:00 |
+| 1 | Hidrolik kriko | Tek elle 2 ton | yayında 22.12.2026 19:00 |
+| 2 | Emniyet kemeri | Sert çekince neden kilitlenir | üretimde (v2, araç içi; başka oturum bitiriyor, dokunma), 23.12 13:00 |
+| 3 | Asansör freni | Halat koparsa ne olur | bitti, yükleme sırasında, 23.12 19:00 |
 | 4 | Ekskavatör kolu | Parmak ucuyla 20 ton nasıl kalkar | |
 | 5 | Kule vinç | Kendi kendini nasıl yükseltir | |
 | 6 | Dikiş makinesi | İğne ipi alttan nasıl bağlar | |

@@ -326,10 +326,12 @@
  "KZEN_NASIL_01_DUDUKLU": {
   "seri": "nasil",
   "konu": "düdüklü tencere",
-  "asama": "ses_hazir",
+  "asama": "kuyrukta",
   "tarih": "2026-12-20",
-  "not": "eski bölümün EN'i (boş zaman); ses işi kozmos_duduklu_en push edildi 20.12 14:3x. Blender kareleri yok (konteyner sıfırlandı): render yeniden gerek, sahne.py + kurgu.json hat/nasil altında; TR videoda altyazı gömülü, yeniden kullanılamaz. | 21.12: EN mp3 geldi (20261220_112420_*); Blender render bekliyor. | 21.12 ASR: uyum 0.96, 'chickpeas' → whisper 'shit peas' (kontrol et); metin 9 bölüm, kurgu_render 5 sahne + s1 → denetim/yeniden.py plan eşlemesi gerekli.",
-  "dil": "en"
+  "not": "eski bölümün EN'i (boş zaman); ses işi kozmos_duduklu_en push edildi 20.12 14:3x. Blender kareleri yok (konteyner sıfırlandı): render yeniden gerek, sahne.py + kurgu.json hat/nasil altında; TR videoda altyazı gömülü, yeniden kullanılamaz. | 21.12: EN mp3 geldi (20261220_112420_*); Blender render bekliyor. | 21.12 ASR: uyum 0.96, 'chickpeas' → whisper 'shit peas' (kontrol et); metin 9 bölüm, kurgu_render 5 sahne + s1 → denetim/yeniden.py plan eşlemesi gerekli. | 22.12 öğleden sonra: bozuk cümle yeniden okundu, kareler yeniden render edildi, en_kur.py ile montaj + ASR + kare kontrolü tamam, sunucuda, yt kartı yazıldı",
+  "dil": "en",
+  "yayin": "2027-01-09T02:30:00+03:00",
+  "dal": "kozmos-gunluk-20261222d"
  },
  "KZEN_NASIL_02_KOMBI": {
   "seri": "nasil",

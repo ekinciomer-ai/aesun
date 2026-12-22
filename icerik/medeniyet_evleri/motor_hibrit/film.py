@@ -59,7 +59,7 @@ def parcalar(g,gruplar):
     if key not in _pa:
         I=np.load(f'{D}/{g}_id.npy');a=im(g);L=[]
         for ids in gruplar:
-            m=np.isin(I,ids).astype(np.uint8)*255;m=cv2.morphologyEx(m,cv2.MORPH_OPEN,np.ones((5,5),np.uint8)) if any(q in(32,33) for q in ids) else m;m=cv2.dilate(m,np.ones((5,5),np.uint8))
+            m=np.isin(I,ids).astype(np.uint8)*255;m=cv2.morphologyEx(m,cv2.MORPH_OPEN,np.ones((5,5),np.uint8)) if any(q in(32,33) for q in ids) else cv2.morphologyEx(m,cv2.MORPH_OPEN,np.ones((4,4),np.uint8));m=cv2.dilate(m,np.ones((5,5),np.uint8))
             if not m.any():L.append(None);continue
             x,y,w,h=cv2.boundingRect(m);x=max(0,x-2);y=max(0,y-2);w=min(1530-x,w+4);h=min(2720-y,h+4)
             L.append((np.dstack([a[y:y+h,x:x+w],cv2.GaussianBlur(m[y:y+h,x:x+w],(0,0),.8)]),x,y))

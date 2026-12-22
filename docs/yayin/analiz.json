@@ -8,13 +8,13 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-22T14:25+03:00",
+ "olusturma": "2026-12-22T14:34+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
   "Aynı konu bir kanalda 14 gün içinde ikinci kez işlenmez (ör. Mimar Sinan 6 günde 5 kez işlenince 5.191 → 17 izlenmeye düştü).",
   "Shorts başlığı kısa tek soru olur (≤55 karakter, '|' ile ikinci başlık yok); en iyi örnekler: 'Mona Lisa'nın kaşları neden yok?', 'İnci Küpeli Kız'ın incisi gerçek mi?'.",
-  "Günlük Short kotası aşılmaz; seri dağılımı 'plan' alanındaki gibidir.",
+  "Yayın sınırı (Ömer, 22.12.2026): her seri günde en fazla 2 video; kesin sınırı havuz (yonetici.py) uygular. 'plan' alanındaki kota ve seri dağılımı öneridir, sınır değildir.",
   "DURDUR kararındaki seriden yeni video üretilmez/planlanmaz; ERTELE eylemindeki planlar bu seriden çıkarılır, slota dağılımdaki ilk seri konur.",
   "DEĞİŞTİR kararındaki seride sıradaki videolar yeni kanca ve daha tanınmış konu ile üretilir (en iyi giden başlık örnek alınır).",
   "Aynı içerik bir kanalda iki kez açık kalmaz (GİZLE eylemi: silme yok, Gizli'ye alınır).",
@@ -922,7 +922,7 @@
    "neden": "videoların %75'i tuttu (eşik 258 izlenme / 48 sa)",
    "olculen": 4,
    "erken": 0,
-   "medyan_48sa": 822,
+   "medyan_48sa": 821,
    "tutma_orani": 75,
    "izlenme_yuzde": 62,
    "en_iyi": {
@@ -1050,7 +1050,7 @@
    "neden": "videoların %100'i tuttu (eşik 261 izlenme / 48 sa)",
    "olculen": 18,
    "erken": 2,
-   "medyan_48sa": 1004,
+   "medyan_48sa": 1006,
    "tutma_orani": 100,
    "izlenme_yuzde": 45,
    "en_iyi": {
@@ -1230,7 +1230,7 @@
    "izlenme_yuzde": 87,
    "en_iyi": {
     "baslik": "Tilki Kar Baykuşunu Böyle Kandırdı! #shorts",
-    "i48": 797
+    "i48": 818
    },
    "kaydirmadan_izleme_yuzde": 46
   },
@@ -1433,7 +1433,7 @@
    "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 2,
    "erken": 0,
-   "medyan_48sa": 55862,
+   "medyan_48sa": 55897,
    "tutma_orani": 0,
    "izlenme_yuzde": 66,
    "en_iyi": {
@@ -1492,17 +1492,17 @@
   }
  ],
  "esikler": {
-  "Kozmos Lab TR": 258,
+  "Ancient Studio": 219,
   "Antik Stüdyo": 637,
   "Wild Path": 50,
-  "Kozmos Lab": 103,
-  "Estudio Antiguo": 238,
+  "Nasıl Yapıldı": 261,
+  "LVL MAX": 3315,
   "Ömür Dediğin": 285,
   "Yolu Seç !": 75573,
-  "LVL MAX": 3315,
   "Camino Salvaje": 50,
-  "Ancient Studio": 219,
-  "Nasıl Yapıldı": 261
+  "Kozmos Lab TR": 258,
+  "Estudio Antiguo": 238,
+  "Kozmos Lab": 103
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1718,7 +1718,7 @@
    },
    "19:00": {
     "n": 15,
-    "medyan": 548
+    "medyan": 550
    },
    "22:00": {
     "n": 1,
@@ -1786,7 +1786,7 @@
    },
    "19:00": {
     "n": 15,
-    "medyan": 1008
+    "medyan": 1010
    }
   },
   "LVL MAX": {
@@ -2586,7 +2586,7 @@
   {
    "kanal": "Yolu Seç !",
    "baslik": "Bahçe Duvarının Dibinden Onlarca Yavru Kobra Çıkardı: Sonundaki İki Dev Şok Etti! 🐍😱 #shorts",
-   "i48": 42922
+   "i48": 42991
   }
  ],
  "en_zayif": [

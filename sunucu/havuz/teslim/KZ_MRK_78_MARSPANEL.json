@@ -1,0 +1,46 @@
+{
+ "kod": "KZ_MRK_78_MARSPANEL",
+ "kanal": "KZ_TR",
+ "platformlar": [
+  "youtube"
+ ],
+ "format": "Short",
+ "seri": "Merak Lab",
+ "dil": "tr",
+ "kategori": "27",
+ "sentetik": true,
+ "ekran_yazisi": "tasarim",
+ "ureten": "Claude",
+ "hedef_kitle": "Türkiye, 16-45, bilim/teknoloji/enerji meraklıları",
+ "konu": "Güneş paneli Mars'ta kaç vat üretir? ☀️🔴 #shorts",
+ "grup": "KZ_MRK",
+ "amac": "Merak Lab serisi: soru kancası + 3D mekanizma + adım adım hesap + net cevap (chionglab formatının Kozmos Lab uyarlaması). Ölçüt: izlemeyi seçme ≥%55, ortalama izleme ≥%70, yorum sayısı.",
+ "baslik": "Güneş paneli Mars'ta kaç vat üretir? ☀️🔴 #shorts",
+ "aciklama": "Mars, Güneş'e Dünya'dan 1,52 kat uzak. Işık uzaklığın karesiyle zayıfladığı için (1,52² ≈ 2,3) Mars hizasında metrekareye 586 W güneş düşer; Dünya hizasında 1.361 W (NASA NSSDC). Oran ≈ %43.\n\nNASA'nın InSight aracının iki güneş paneli Dünya'da açık bir günde ≈ 1.800 W, Mars'ta 600–700 W verdi (NASA/JPL: 'bir mutfak blenderını çalıştıracak kadar'). İnişten sonra bir Mars gününde ≈ 5.000 Wh topladı; 2022 baharında toz yüzünden ≈ 500 Wh'e düştü. 19 Wh'lik telefonla: 5.000 ÷ 19 ≈ 260, 500 ÷ 19 ≈ 26 şarj. Su ısıtıcısı 2.000 W kabul edildi.\n\nSen ne tahmin ettin? Yorumlara yaz 👇\n\nAnimasyon şematiktir, ölçekli değildir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: NASA NSSDC Mars Fact Sheet; NASA/JPL InSight basın kiti ve 'InSight Is Catching Rays on Mars'; NASA InSight'ın güç üretimi (2022).\n\n#kozmoslab #mars #güneşpaneli #nasa #insight #uzay #bilim #merak #shorts",
+ "etiketler": [
+  "mars",
+  "güneş paneli",
+  "mars güneş enerjisi",
+  "nasa insight",
+  "uzay",
+  "güneş enerjisi",
+  "bilim",
+  "merak lab",
+  "kozmos lab",
+  "shorts"
+ ],
+ "kaynaklar": [
+  "NASA NSSDC Mars Fact Sheet (nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html): Solar irradiance (W/m²) Mars 586.2, Earth 1361.0, ratio 0.431; Semimajor axis Mars 227.956 / Earth 149.598 (10⁶ km), ratio 1.524",
+  "NASA/JPL InSight Launch Press Kit, Quick Facts: 'the two solar array panels together provide about 1,800 watts on Earth on a clear day'; 'On Mars, they provide 600-700 watts on a clear day, or just enough to power a household blender.'",
+  "NASA/JPL, InSight Is Catching Rays on Mars (2018): 'The panels provide 600 to 700 watts on a clear day, enough to power a household blender'",
+  "NASA Photojournal, InSight's Power Generation After Landing and Spring 2022: 'produced roughly 5,000 watt-hours each Martian day, or sol, after the spacecraft touched down'; 'by spring 2022 ... only producing about 500 watt-hours each sol.' (İniş 26.11.2018 → 2022 baharı ≈ 3,4 yıl)",
+  "Hesap: 1,524² ≈ 2,32; 586,2 ÷ 1.361 ≈ 0,431; 1.361 ÷ 2.000 W ≈ 0,68 (≈ ⅔); 650 ÷ 1.800 ≈ 0,36 (≈ ⅓); telefon 19 Wh (#01–#77 ile aynı kabul): 5.000 ÷ 19 ≈ 263, 500 ÷ 19 ≈ 26"
+ ],
+ "lisans": {
+  "muzik": "özgün, kodla sentez (numpy) atmosfer + efektler, telif yok",
+  "gorsel": "kodla üretilmiş özgün 3D animasyon (three.js); gezegen dokuları kodla üretildi (kara maskesi: global-land-mask/GLOBE, kamu malı veri)",
+  "ses": "Google Gemini TTS (onaylı ses kütüphanesi), yapay zekâ sesi"
+ },
+ "kaynak_dosya": "/opt/aesun/video_bekleyen/KZ_MRK_78_MARSPANEL.mp4",
+ "kaynak_url": "https://raw.githubusercontent.com/ekinciomer-ai/aesun/video-onizleme/KZ_MRK_78_MARSPANEL.mp4"
+}

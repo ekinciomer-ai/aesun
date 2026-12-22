@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-22T13:54+03:00",
+ "olusturma": "2026-12-22T14:04+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -572,11 +572,11 @@
    "kanal": "Estudio Antiguo",
    "seri": "İnanç & Kültür Tarihi",
    "karar": "SÜRDÜR",
-   "neden": "tutma oranı %42",
-   "olculen": 19,
-   "erken": 3,
-   "medyan_48sa": 172,
-   "tutma_orani": 42,
+   "neden": "tutma oranı %45",
+   "olculen": 20,
+   "erken": 2,
+   "medyan_48sa": 196,
+   "tutma_orani": 45,
    "izlenme_yuzde": 72,
    "en_iyi": {
     "baslik": "El 'Ojo Turco' ya estaba en España hace 2.500 años 🧿 (De Mesopotamia a Ibiza) #historia",
@@ -1433,7 +1433,7 @@
    "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 2,
    "erken": 0,
-   "medyan_48sa": 55696,
+   "medyan_48sa": 55736,
    "tutma_orani": 0,
    "izlenme_yuzde": 66,
    "en_iyi": {
@@ -1492,17 +1492,17 @@
   }
  ],
  "esikler": {
+  "Kozmos Lab": 103,
   "LVL MAX": 3315,
-  "Wild Path": 50,
   "Kozmos Lab TR": 258,
   "Nasıl Yapıldı": 261,
-  "Kozmos Lab": 103,
-  "Estudio Antiguo": 238,
   "Yolu Seç !": 75573,
-  "Camino Salvaje": 50,
   "Ancient Studio": 219,
+  "Wild Path": 50,
+  "Camino Salvaje": 50,
+  "Antik Stüdyo": 637,
   "Ömür Dediğin": 285,
-  "Antik Stüdyo": 637
+  "Estudio Antiguo": 238
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1619,8 +1619,8 @@
     "medyan": 0
    },
    "22:00": {
-    "n": 10,
-    "medyan": 156
+    "n": 11,
+    "medyan": 157
    },
    "23:00": {
     "n": 7,
@@ -2478,7 +2478,7 @@
   "Ancient Studio: son 6 Short'tan 1 tanesi tuttu (eşik 219 izlenme / 48 sa).",
   "Antik Stüdyo: son 6 Short'tan 3 tanesi tuttu (eşik 637 izlenme / 48 sa).",
   "Camino Salvaje: son 5 Short'tan 0 tanesi tuttu (eşik 50 izlenme / 48 sa).",
-  "Estudio Antiguo: son 6 Short'tan 3 tanesi tuttu (eşik 238 izlenme / 48 sa).",
+  "Estudio Antiguo: son 6 Short'tan 4 tanesi tuttu (eşik 238 izlenme / 48 sa).",
   "Kozmos Lab: son 6 Short'tan 1 tanesi tuttu (eşik 103 izlenme / 48 sa).",
   "Kozmos Lab TR: son 6 Short'tan 3 tanesi tuttu (eşik 258 izlenme / 48 sa).",
   "LVL MAX: son 6 Short'tan 0 tanesi tuttu (eşik 3315 izlenme / 48 sa).",
@@ -2582,7 +2582,7 @@
   {
    "kanal": "Yolu Seç !",
    "baslik": "Bahçe Duvarının Dibinden Onlarca Yavru Kobra Çıkardı: Sonundaki İki Dev Şok Etti! 🐍😱 #shorts",
-   "i48": 42589
+   "i48": 42668
   }
  ],
  "en_zayif": [

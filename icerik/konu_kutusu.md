@@ -99,3 +99,7 @@ Yazım: `- [tarih verildi] konu · (varsa not)`
 - [21.12.2026] Ardahan −24 derece ↔ Celsius'un ters termometresi 1742 · AS_GT_CELSIUS1742 · önerilen 22.12 13:00 (gündem, otomatik, 2D)
 - [21.12.2026] AB'den TikTok'a 1,91 milyar avro ceza ↔ 18. yüzyılda "okuma vebası", 1737 roman yasağı girişimi, Werther 1774 · AS_GT_ROMAN1774 · önerilen 22.12 16:30 (gündem, otomatik, eskiz)
 - [21.12.2026] Yılbaşı geri sayımı ↔ takvim ve saat kanunları 26 Aralık 1925, 1341→1926 · AS_GT_TAKVIM1926 · önerilen 22.12 19:30 (gündem, otomatik, 2D)
+- [22.12.2026] Sarıkamış Harekâtı 112. yıl anması ↔ 22 Aralık 1914, kayıp rakamları (TDV) · AS_GT_SARIKAMIS1914 · önerilen 23.12 10:00 (gündem, otomatik, eskiz)
+- [22.12.2026] Kayıtsız telefonlara 1 Ocak'ta sinyal, IMEI ücreti ↔ 1881 ilk hat, 1886 söküm, 1911 imtiyaz · AS_GT_TELEFON1881 · önerilen 23.12 13:00 (gündem, otomatik, 2D)
+- [22.12.2026] Yağlı Güreş Ligi ödül töreni ↔ Kırkpınar efsanesi (rivayete göre 1346) · AS_SP_KIRKPINAR · önerilen 23.12 16:30 (gündem, otomatik, eskiz)
+- [22.12.2026] Üniversitelerarası Kurul 80. yıl ↔ Darülfünun'un ilk dersi 13 Ocak 1863 · AS_GT_DARULFUNUN1863 · önerilen 23.12 19:30 (gündem, otomatik, 2D)

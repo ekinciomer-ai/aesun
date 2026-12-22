@@ -78,8 +78,8 @@ except Exception as _e:
 # Sınır dolarsa iş silinmez: yükleme sırada kalır (kuyruk 4 saatte bir yeniden dener), yayın günü dolu ise
 # publishAt aynı saatle ilk boş güne kaydırılır. Sayaç: /opt/aesun/youtube/hesap_sayac.json (anahtar "YYYY-MM-DD|KANAL")
 from datetime import datetime as _dt, timezone as _tz, timedelta as _td
-HESAP_GUNLUK = 6  # Ömer 10.12.2026: kanal başına günde 6 (önce 4)
-KANAL_GUNLUK = {"YR": 3, "YR_EN": 5, "YR_ES": 5}  # Ömer 18.12.2026: Yolu Seç 3; Wild Path + Camino Salvaje günde 5
+HESAP_GUNLUK = 8  # Ömer 22.12.2026: her kanalda en fazla 4 seri × seri başına günde 2 = 8 (önce 6)
+KANAL_GUNLUK = {}  # kanala özel sınır; Ömer 22.12.2026 "tüm limitleri artır" (önce YR 3, YR_EN/YR_ES 5)
 # Tek seferlik istisna (Ömer, 15 Kas 2026 02:04): "15.11'e özel 6 video olsun" — yalnız listedeki maç günü videoları ek hakkı kullanır.
 HESAP_ISTISNA = {"2026-12-09": {"limit": 10, "kodlar": {"YS_D01_BOLUM_4A", "YS_D01_BOLUM_4B", "YS_D01_BOLUM_4C", "YS_D01_FINAL_5A", "YS_D01_FINAL_5B", "YS_D01_FINAL_5C"}}, "2026-11-15": {"limit": 6, "kodlar": {"SPT_FRA_TUR_KALMA_TR", "SPT_FRA_TUR_KALMA_FR"}}, "2026-11-27": {"limit": 8, "kodlar": {"YS_VIRAL_01", "YS_VIRAL_02", "YS_VIRAL_03", "YS_VIRAL_04"}}, "2026-11-28": {"limit": 11, "kodlar": {"YS_B2_DESTEK_01", "YS_B2_DESTEK_02", "YS_B2_DESTEK_03", "YS_B3_DESTEK_01", "YS_B3_DESTEK_02", "YS_B3_DESTEK_03"}}}
 _IST = _tz(_td(hours=3))
@@ -112,7 +112,11 @@ def _plan_sayim():
         except Exception as _e:
             print(f"NOT: hesap sayımı {_d} okunamadı: {type(_e).__name__}")
     return _plan
-for jf in sorted(glob.glob(os.path.join(KQ, "*.json"))):
+def _yayin_sirasi(jf):
+    """yayın saati yakın olan önce yüklenir (alfabe sırası bugünün videosunu bekletiyordu)"""
+    try: return (str(json.load(open(jf, encoding="utf-8")).get("publishAt") or "")[:16], jf)
+    except Exception: return ("9", jf)
+for jf in sorted(glob.glob(os.path.join(KQ, "*.json")), key=_yayin_sirasi):
     it = json.load(open(jf, encoding="utf-8")); kod = it["kod"]; dil = it["kanal"]
     mp4 = jf[:-5] + ".mp4"
     if not os.path.exists(mp4) and it.get("sunucu_video"): mp4 = "/opt/aesun/video_bekleyen/" + os.path.basename(it["sunucu_video"])
@@ -232,6 +236,12 @@ for jf in sorted(glob.glob(os.path.join(KQ, "*.json"))):
         if not it.get("yerine") and it["baslik"] in mevcut[dil]:  # "yerine" verilmişse aynı başlık bilerek yeniden yüklenir
             vid = mevcut[dil][it["baslik"]]; kayit[kod] = {"vid": vid}
             sonuc.append({"kod": kod, "durum": "zaten yüklü (başlık)", "vid": vid, **{k: it.get(k) for k in ("kanal", "baslik", "publishAt", "seri", "ureten", "tur")}}); continue
+        _bugun = _dt.now(_IST).strftime("%Y-%m-%d")
+        _ist = HESAP_ISTISNA.get(_bugun, {})
+        _lim = _ist["limit"] if kod in _ist.get("kodlar", ()) else KANAL_GUNLUK.get(dil, HESAP_GUNLUK)
+        if not it.get("yerine") and _sayac.get(f"{_bugun}|{dil}", 0) >= _lim:
+            print(f"NOT: {kod} KANAL SINIRI ({dil}): bugün bu kanala {_lim} yükleme yapıldı; sırada kaldı, sonraki günde yüklenecek")
+            sonuc.append({"kod": kod, "durum": "hesap sınırı: sırada", **{k: it.get(k) for k in ("kanal", "baslik", "publishAt", "seri", "ureten", "tur")}}); continue
         # Yayın öncesi kalite kapısı (ae-sistem-standartlari): engel varsa yüklenmez; uyarılar rapora girer
         if os.path.exists("/opt/aesun/kalite_kapisi.py"):
             import subprocess
@@ -246,12 +256,6 @@ for jf in sorted(glob.glob(os.path.join(KQ, "*.json"))):
                 print(f"NOT: {kod} kalite kapısından geçemedi: {'; '.join(kq.get('engel') or [])}"); continue
             if kq.get("uyari"):
                 print(f"NOT: {kod} kalite uyarısı: {'; '.join(kq['uyari'])}")
-        _bugun = _dt.now(_IST).strftime("%Y-%m-%d")
-        _ist = HESAP_ISTISNA.get(_bugun, {})
-        _lim = _ist["limit"] if kod in _ist.get("kodlar", ()) else KANAL_GUNLUK.get(dil, HESAP_GUNLUK)
-        if not it.get("yerine") and _sayac.get(f"{_bugun}|{dil}", 0) >= _lim:
-            print(f"NOT: {kod} KANAL SINIRI ({dil}): bugün bu kanala {_lim} yükleme yapıldı; sırada kaldı, sonraki günde yüklenecek")
-            sonuc.append({"kod": kod, "durum": "hesap sınırı: sırada", **{k: it.get(k) for k in ("kanal", "baslik", "publishAt", "seri", "ureten", "tur")}}); continue
         _pl = _plan_sayim()
         _t = _dt.fromisoformat(it["publishAt"]).astimezone(_IST)
         if not it.get("hemen_yayin") and _t < _dt.now(_IST):

@@ -4,7 +4,7 @@ import numpy as np, cv2, cairocffi as cairo
 from scipy.signal import butter, sosfilt
 HAM, SES, FON, KON, OUT = sys.argv[1:6]; TEST = [int(x) for x in sys.argv[6].split(',')] if len(sys.argv) > 6 else None
 FPS = 24; W, H = 1080, 1920; SR = 48000
-D = json.load(open('dur.json')); T0 = np.r_[0, np.cumsum(D)]; TOT = T0[-1]; NF = int(round(TOT*FPS)); PT = json.load(open(KON))
+D = json.load(open('dur.json')); KD = list(D); K0 = np.r_[0, np.cumsum(KD)]; PT = json.load(open(KON))
 CEV = {'MEYVESİNİ': ('THIS PLANT', 'ESTA PLANTA'), 'TOPRAĞA GÖMEN BİTKİ': ('BURIES ITS FRUIT', 'ENTIERRA SU FRUTO'), 'KÖK': ('ROOT', 'RAÍZ'), 'BAKLAGİL': ('LEGUME', 'LEGUMBRE'), 'nohut · fasulye · yer fıstığı': ('beans · chickpeas · peanuts', 'frijol · garbanzo · cacahuate'), 'SABAH: AÇAR': ('MORNING: OPENS', 'MAÑANA: ABRE'), 'KISA SÜREDE: SOLAR': ('SOON: FADES', 'PRONTO: SE MARCHITA'), 'GİNOFOR': ('PEG', 'GINÓFORO'), '2 cm': ('1 in', '2 cm'), '8 cm': ('3 in', '8 cm'), 'KARANLIKTA DURUR': ('STOPS IN THE DARK', 'DEJA DE BAJAR'), 'KABUK': ('SHELL', 'CÁSCARA'), 'FISTIK': ('PEANUT', 'CACAHUATE'), 'KURUR': ('DRIES UP', 'SE SECA'), 'KALSİYUM': ('CALCIUM', 'CALCIO'), 'topraktan doğrudan kabuğa': ('from soil straight to shell', 'del suelo a la cáscara'), 'BOŞ KABUK': ('EMPTY SHELL', 'CÁSCARA VACÍA'), 'TOPRAĞI GEVŞET': ('LOOSEN THE SOIL', 'AFLOJA LA TIERRA'), 'YOLU AÇILIR': ('PATH IS CLEAR', 'CAMINO LIBRE')}
 DIL = os.environ.get('DIL', 'tr'); L_ = lambda x: x if DIL == 'tr' else CEV[x][DIL == 'es']
 ON = .12                                         # ses, bölüm başından bu kadar sonra
@@ -14,6 +14,9 @@ def oku(p):
 def kirp(x):
     e = np.convolve(np.abs(x), np.ones(480)/480, 'same'); k = np.where(e > .012)[0]; return x[max(0, k[0]-960):k[-1]+2400] if len(k) else x
 SESL = [kirp(oku(f'{SES}/S{i+1:02d}.mp3')) for i in range(10)] if SES != 'yok' else [np.zeros(int((d-.35)*SR)) for d in D]
+if DIL != 'tr': D = [round(max(len(x)/SR+.38, .8*k)*FPS)/FPS for x, k in zip(SESL, KD)]; D[9] = max(D[9], 5.); print('süreler', [round(d, 2) for d in D])   # diğer dillerde 3D sahne süresi sese uyar
+T0 = np.r_[0, np.cumsum(D)]; TOT = T0[-1]; NF = int(round(TOT*FPS))
+def kaynak_kare(f): t = (f-1)/FPS; i = min(9, int(np.searchsorted(T0, t+1e-6, 'right')-1)); return min((K0[i]+(t-T0[i])/D[i]*KD[i])*FPS+1, len(PT))   # çıktı karesi -> 3D film karesi (kesirli)
 # ses bölümden uzunsa hafif hızlandır; başlangıç, önceki cümle bitmeden gelmesin
 def hizla(x, k):
     x.astype(np.float32).tofile('/tmp/h.f32'); q = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '/tmp/h.f32', '-af', f'atempo={k:.4f}', '-f', 'f32le', '-'], capture_output=True).stdout; return np.frombuffer(q, np.float32).copy()
@@ -70,7 +73,7 @@ def etiket(c, s, px, py, tx, ty, a, col=SARI, sz=58):          # noktadan çizgi
     if a > .45:
         k = pop((a-.45)/.55); c.save(); c.translate(tx, ty+(-22 if ty < py else 62)); c.scale(k, k); yaz(c, s, 0, 0, sz, col, 14); c.restore()
 def ciz(c, f):
-    t = (f-1)/FPS; i = min(9, int(np.searchsorted(T0, t, 'right')-1)); u = (t-T0[i])/D[i]; lt = t-T0[i]; P = {k: (v[0]*W, v[1]*H) for k, v in PT[min(f, len(PT))-1].items()}
+    t = (f-1)/FPS; i = min(9, int(np.searchsorted(T0, t, 'right')-1)); u = (t-T0[i])/D[i]; lt = t-T0[i]; P = {k: (v[0]*W, v[1]*H) for k, v in PT[min(int(round(kaynak_kare(f))), len(PT))-1].items()}
     def anim(a, b, d=.45): return cl((u*D[i]-a*D[i])/d)*cl((b*D[i]-u*D[i])/.2)
     if i == 0 or (i == 9 and u > .93):
         a = 1-cl((u-.30)/.06) if i == 0 else 0
@@ -157,9 +160,17 @@ fade = np.clip((TOT-np.arange(N)/SR)/.9, 0, 1); mix = v+fx*.42+m*.040*duck*fade+
 mix.astype(np.float32).tofile('/tmp/mix.f32'); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '/tmp/mix.f32', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=9', '-ar', str(SR), '-ac', '2', '/tmp/mix.wav'], check=True)
 r = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', HAM, '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], stdout=subprocess.PIPE)
 w = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', '/tmp/mix.wav', '-vf', 'unsharp=3:3:0.35,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '15', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', '-t', str(TOT), OUT], stdin=subprocess.PIPE)
-f = 0
-while True:
-    b = r.stdout.read(W*H*3)
-    if len(b) < W*H*3: break
-    f += 1; w.stdin.write(kare(np.frombuffer(b, np.uint8).reshape(H, W, 3), f).tobytes())
-w.stdin.close(); w.wait(); print('kare', f, '/', NF)
+def al():
+    b = r.stdout.read(W*H*3); return np.frombuffer(b, np.uint8).reshape(H, W, 3) if len(b) == W*H*3 else None
+A = al(); B = al(); ia = 1; akis = None; DIS = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_FAST); GX, GY = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
+for f in range(1, NF+1):                         # ara kareler hareket akışıyla üretilir (yavaşlatınca takılma olmasın)
+    q = kaynak_kare(f)
+    while q >= ia+1-1e-6 and B is not None: A, B, ia, akis = B, al(), ia+1, None
+    k = float(q-ia)
+    if k < .04 or B is None: im = A
+    elif k > .96: im = B
+    else:
+        if akis is None: g = [cv2.resize(cv2.cvtColor(z, cv2.COLOR_BGR2GRAY), (W//3, H//3), interpolation=cv2.INTER_AREA) for z in (A, B)]; akis = cv2.resize(DIS.calc(g[0], g[1], None), (W, H))*3
+        im = cv2.addWeighted(cv2.remap(A, GX-k*akis[..., 0], GY-k*akis[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE), 1-k, cv2.remap(B, GX+(1-k)*akis[..., 0], GY+(1-k)*akis[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE), k, 0)
+    w.stdin.write(kare(im, f).tobytes())
+r.kill(); w.stdin.close(); w.wait(); print('kare', f, '/', NF)

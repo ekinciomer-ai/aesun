@@ -82,12 +82,12 @@ def s_mineral(c, t, d):
         y = 262+i*142; q = an(t, d*t0, .9); col = (KIR, TUR, MAV, (.55, .30, .16), YES)[i]; yaz(c, ad, 90, y+48, 50); yaz(c, mg, 90, y+90, 30, INK, f=NRM, a=.7); cubuk(c, 440, y+10, 1180, 66, v/50*q, col); yaz(c, f'%{v*q:.0f}', 1800, y+64, 66, col, 'r')
 def u_alerji(c, t, d): serit(c, 'Alerji uyarısı', t, 'Yer fıstığı ciddi alerjik tepki yapabilir')
 def u_sicak(c, t, d):
-    serit(c, 'Sıcak iklim bitkisi', t); kaynak(c, 'Kaynak: BATEM', (1, 1, 1)); x, y0, hh = 1060, 860, 560; kutu(c, x-150, y0-hh-90, 300, hh+190, (.10, .07, .04), 26, .72); q = an(t, d*.3, 1.); v = 8+10*q+13*an(t, d*.68, 1.); f = lambda s: y0-(s-0)/40*hh
+    serit(c, 'Sıcak iklim bitkisi', t); kaynak(c, 'Kaynak: BATEM', (1, 1, 1)); x, y0, hh = 1060, 860, 560; kutu(c, x-150, y0-hh-90, 300, hh+190, (.10, .07, .04), 26, .72); q = an(t, d*.3, 1.); v = 8+10*q+13*an(t, d*.6, 1.); f = lambda s: y0-(s-0)/40*hh
     kutu(c, x-22, y0-hh, 44, hh+20, (.95, .92, .86), 22); kutu(c, x-14, f(v), 28, y0-f(v)+20, KIR, 14); c.arc(x, y0+34, 42, 0, 7); c.set_source_rgb(*KIR); c.fill()
-    if t > d*.68: c.rectangle(x-22, f(33), 44, f(28)-f(33)); c.set_source_rgba(*YES, .75); c.fill()
+    if t > d*.6: c.rectangle(x-22, f(33), 44, f(28)-f(33)); c.set_source_rgba(*YES, .75); c.fill()
     yaz(c, f'{v:.0f}°C', x, y0-hh-28, 60, (1, 1, 1), 'c')
     if t > d*.3: sayac(c, '18°C', 'ekim için en az, toprakta', 560, 520, t, d*.3, sz=140)
-    if t > d*.68: sayac(c, '28–33°C', 'en iyi gelişme', 560, 780, t, d*.68, (.62, .95, .35), 120)
+    if t > d*.6: sayac(c, '28–33°C', 'en iyi gelişme', 560, 780, t, d*.6, (.62, .95, .35), 120)
 def u_toprak(c, t, d, r):
     yaz(c, 'Nasıl toprak?', 700+140, 250, 80, SAR, a=an(t, .2))
     for i, (ok, s, q) in enumerate(((1, 'Kumlu tınlı, gevşek', .15), (1, 'Kil oranı %7\'nin altında', .3), (1, 'pH 6,0–6,4', .4), (0, 'Ağır killi toprak', .52), (0, 'Su göllenen tarla', .7))):
@@ -99,7 +99,7 @@ def u_toprak(c, t, d, r):
             yaz(c, s, 930, y, 54, (1, 1, 1), a=a)
 def u_kalsiyum(c, t, d, r):
     yaz(c, '1  Kalsiyum', 120, 280, 92, SAR, a=an(t, .3)); a = an(t, d*.45, 1.); x, y = 460, 620; c.set_line_width(64); c.set_source_rgba(1, 1, 1, .18*an(t, .5)); c.arc(x, y, 190, 0, 7); c.stroke(); c.set_source_rgb(.35, .78, 1); c.arc(x, y, 190, -math.pi/2, -math.pi/2+2*math.pi*.70*a); a > 0 and c.stroke(); yaz(c, f'%{70*a:.0f}', x, y+36, 110, (1, 1, 1), 'c'); yaz(c, 'topraktan, ginoforlarla', x, y+290, 40, (1, 1, 1), 'c', an(t, d*.6), NRM)
-def u_jips(c, t, d): serit(c, 'Jips, çiçeklenme döneminde', t, 'Miktarı toprak analizi belirler'); kaynak(c, 'Kaynak: BATEM', (1, 1, 1))
+def u_jips(c, t, d): serit(c, 'Tarım alçısı (jips)', t, 'Çiçeklenme döneminde, toprak analizine göre'); kaynak(c, 'Kaynak: BATEM', (1, 1, 1))
 def u_bakteri(c, t, d, r):
     yaz(c, '2  Doğru bakteri', 840, 280, 84, SAR, a=an(t, .2)); yaz(c, 'Köklerdeki yumrular havanın azotunu bağlar', 840, 340, 36, (1, 1, 1), a=an(t, .6), f=NRM); q = an(t, d*.72, .8)
     if t > d*.72: yaz(c, f'+%{30*q:.0f}', 840, 620, 210, (.62, .95, .35)); yaz(c, 'verim, ilk kez fıstık ekilen tarlada', 850, 690, 40, (1, 1, 1), f=NRM)

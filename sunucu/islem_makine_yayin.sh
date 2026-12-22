@@ -1,0 +1,54 @@
+#!/bin/bash
+# Makinenin İçinde (NY_MAKINE_*): teslim → kalite kapısı → onay → YouTube kuyruk kartı. Yalnız NY_MAKINE kodlarına dokunur.
+# Dayanak: Ömer 22.12.2026 12:09 "bu formatı kaydet, böyle devam et, içerik üret ve yayınla, günde 2 video".
+# Kalite kapısından geçmeyen (kontrol_hatasi) video yayına gitmez. Karar dosyası: sunucu/havuz/karar/<KOD>.json (yayin_zamani isteğe bağlı).
+set -e
+install -m 755 sunucu/havuz/yonetici.py /opt/aesun/havuz/yonetici.py
+Y=$(date +%Y%m%d_%H%M%S); for f in sinirlar.json plan.json; do cp -a /opt/aesun/havuz/$f /opt/aesun/havuz/$f.yedek_$Y 2>/dev/null || true; done
+for k in sunucu/havuz/teslim/NY_MAKINE_*.json; do python3 /opt/aesun/havuz/yonetici.py teslim "$k" || true; done
+python3 - <<'PY'
+import sys, json, os, glob, shutil
+from datetime import datetime, timedelta
+sys.path.insert(0, "/opt/aesun/havuz")
+import yonetici as Y
+S = Y.SINIR_DOSYA
+d = json.load(open(S, encoding="utf-8")) if os.path.exists(S) else {}
+print("NOT: NY sınırı önce", Y.sinir_al("NY"), Y.saatler_al("NY"))
+ny = d.setdefault("NY", {})
+if int(ny.get("gunluk", 0)) < 2:
+    ny["gunluk"] = 2; ny["ara_saat"] = min(float(ny.get("ara_saat", 5)), 5); ny["saatler"] = ["13:00", "19:00"]
+    json.dump(d, open(S + ".tmp", "w", encoding="utf-8"), ensure_ascii=False, indent=1); os.replace(S + ".tmp", S)
+print("NOT: NY sınırı sonra", Y.sinir_al("NY"), Y.saatler_al("NY"))
+idx = Y.yukle(); planli = []
+for it in idx.values():
+    z = Y.zaman_oku(it["kart"].get("yayin_zamani")) if it.get("durum") in ("kuyrukta", "yayinda", "onaylandi") else None
+    if z:
+        for p in it["kart"].get("platformlar", []): planli.append((it["kart"].get("kanal"), p, z))
+simdi = datetime.now(Y.IST); cikti = []
+for kod in sorted(k for k in idx if k.startswith("NY_MAKINE_")):
+    it = idx[kod]; kf = f"sunucu/havuz/karar/{kod}.json"
+    if it.get("durum") != "onay_bekliyor" or not os.path.isfile(kf): print(f"NOT: {kod} {it.get('durum')}"); continue
+    kr = json.load(open(kf, encoding="utf-8"))
+    if kr.get("karar") != "evet": continue
+    aday = []
+    if kr.get("yayin_zamani"): aday.append(Y.zaman_oku(kr["yayin_zamani"]))
+    g0 = simdi.replace(hour=0, minute=0, second=0, microsecond=0)
+    for g in range(45):
+        for hm in ("13:00", "19:00"): h, m = map(int, hm.split(":")); aday.append((g0 + timedelta(days=g)).replace(hour=h, minute=m))
+    for z in aday:
+        if not z or z < simdi + timedelta(minutes=90): continue
+        k = dict(it["kart"], yayin_zamani=z.isoformat(timespec="minutes"))
+        neden = Y.kilit_kontrol(kod, k, "youtube", planli)
+        if neden is None: break
+        print(f"NOT: {kod} {z:%d.%m %H:%M} uygun değil: {neden[0]}")
+    else: print(f"NOT: HATA {kod} zamanlanamadı"); continue
+    kk = it["kart"]; kk["yayin_zamani"] = k["yayin_zamani"]; it["durum"] = "kuyrukta"; it["onay"] = {"karar": "evet", "zaman": Y.simdi(), "not": kr.get("not", "")}
+    Y.olay(it, f"Ömer kararı: evet · {kr.get('not','')} · yayın {z:%d.%m %H:%M}"); planli.append((kk["kanal"], "youtube", z))
+    os.makedirs("/opt/aesun/video_bekleyen", exist_ok=True); shutil.copy2(it["dosya"], f"/opt/aesun/video_bekleyen/{kod}.mp4")
+    cikti.append({"kod": kod, "kanal": kk["kanal"], "baslik": kk["baslik"], "aciklama": kk["aciklama"], "etiketler": kk.get("etiketler", []), "kategori": kk.get("kategori", "27"),
+                  "publishAt": kk["yayin_zamani"], "sentetik": bool(kk["sentetik"]), "seri": kk["seri"], "tur": kk["format"], "sunucu_video": f"{kod}.mp4",
+                  "ureten": "Claude", "havuz": True, "ust_bant_izinli": True})
+    print(f"NOT: {kod} -> {z:%d.%m %H:%M}")
+Y.kaydet(idx); print("===KARTLAR===" + json.dumps(cikti, ensure_ascii=False) + "===SON===")
+PY
+python3 /opt/aesun/havuz/yonetici.py planla >/dev/null 2>&1 && echo "NOT: plan yenilendi"

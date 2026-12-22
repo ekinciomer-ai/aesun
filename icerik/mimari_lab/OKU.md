@@ -13,3 +13,4 @@ Kural (Ömer, 22 Ara 2026): ÜCRETLİ ARAÇ YOK. Görsel üretimi yalnız kodla.
 1. Hiçbir yapı yola, kaldırıma ya da başka bir yapıya değmez. `atca/denet.py` saçak dahil bütün tabanları sayar; sonuç 0 olmalı.
 2. Kavşak köşeleri kavisli, dönel kavşak geniş olur. Hiçbir araç dönüşte kaldırıma ya da çime çıkmaz. `gece_turu/denet.py` ve `b01_sehir/denet.py` araç izlerini sayar; sonuç 0 olmalı.
 3. Taşkın ve benzeri sahnelerde insanlar suyun içinde kalmaz.
+4. Ağaç yola, raya, suya dikilmez; yaya havuzun ve göletin içinden geçmez (YASAK ve ITE kuralları).

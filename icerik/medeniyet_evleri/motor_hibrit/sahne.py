@@ -17,7 +17,7 @@ def kapsul(t,p,q,r0,r1,K=10):
     for j in range(4):
         for i in range(K):i2=(i+1)%K;t.f.append((n+j*K+i,n+j*K+i2,n+(j+1)*K+i2,n+(j+1)*K+i))
     t.f+=[tuple(n+i for i in reversed(range(K))),tuple(n+4*K+i for i in range(K))]
-def insan(x,y,z,rot,renk,pid,kol=((.1,-.5),(.1,-.5)),b=1.66,egik=0,adim=.10,etek=.40):
+def insan(x,y,z,rot,renk,pid,kol=((.1,-.5),(.1,-.5)),b=1.66,egik=0,adim=.10,etek=.72):
     """deri giysili insan; kol: her kol için (ileri, yukarı) el yönü (boyun katı); egik: öne eğilme"""
     def eg(P):   # belden öne eğ
         o=[]
@@ -27,7 +27,7 @@ def insan(x,y,z,rot,renk,pid,kol=((.1,-.5),(.1,-.5)),b=1.66,egik=0,adim=.10,etek
         return o
     ten=L();giy=L();sac=L()
     for s2 in(-1,1):kapsul(ten,(s2*b*.055,0,b*.48),(s2*b*.06,s2*adim*b,b*.02),b*.045,b*.026);ten.kutu(s2*b*.06-.045,s2*b*.06+.045,s2*adim*b-.16,s2*adim*b+.06,0,.07)
-    giy.torna([(b*.115,b*(.48-.48*etek*.9)),(b*.108,b*.42),(b*.095,b*.55),(b*.088,b*.60),(b*.115,b*.74),(b*.10,b*.80),(b*.04,b*.825)],0,0,20,lambda a,q:(1-.30*abs(sin(a)))*(1+.05*sin(9*a+x*3)))
+    giy.torna([(b*.135,b*(.48-.40*etek*.9)),(b*.125,b*.36),(b*.118,b*.44),(b*.095,b*.55),(b*.088,b*.60),(b*.115,b*.74),(b*.10,b*.80),(b*.04,b*.825)],0,0,20,lambda a,q:(1-.30*abs(sin(a)))*(1+.05*sin(9*a+x*3)))
     giy.torna([(b*.093,b*.585),(b*.097,b*.60),(b*.093,b*.615)],0,0,20,lambda a,q:1-.28*abs(sin(a)))
     for s2,(i,u) in zip((-1,1),kol):
         om=(s2*b*.125,0,b*.775);el=(s2*b*(.13-.02*abs(i)),-b*i*.62-.02,b*(.775+u*.62));di=(s2*b*.19,-b*i*.28,b*(.775+u*.36)-.02)

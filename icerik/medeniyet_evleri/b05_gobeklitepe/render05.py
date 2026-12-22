@@ -2,7 +2,7 @@
 from sahne import *
 RR=random.Random(505)
 M['kirec']=mat('kirec',(.80,.70,.52),.9,o=.7);M['kirec2']=mat('kirec2',(.72,.60,.42),.9,o=.9);M['kabart']=mat('kabart',(.88,.79,.61),.9,o=.8);M['bozkir']=mat('bozkir',(.66,.56,.27),.95,o=.05);M['ot']=mat('ot',(.44,.48,.19),.95,o=.05);M['kir']=mat('kir',(.62,.46,.28),.95,o=.08)
-M['deri1']=mat('deri1',(.50,.29,.14),o=2);M['deri2']=mat('deri2',(.44,.33,.22),o=2);M['deri3']=mat('deri3',(.30,.19,.12),o=2);M['beyaz']=mat('beyaz',(.95,.95,.92),.5,o=.05);M['celik']=mat('celik',(.45,.48,.50),.4,o=.05);M['saz']=mat('saz',(.70,.55,.28),o=3);M['yol']=mat('yol',(.60,.42,.26),o=1);M['kor']=mat('kor',(.98,.42,.08),.6);M['asfalt']=mat('asfalt',(.42,.42,.42),o=.05)
+M['deri1']=mat('deri1',(.50,.29,.14),o=2);M['deri2']=mat('deri2',(.82,.74,.56),o=2);M['deri3']=mat('deri3',(.17,.13,.10),o=2);M['beyaz']=mat('beyaz',(.95,.95,.92),.5,o=.05);M['celik']=mat('celik',(.45,.48,.50),.4,o=.05);M['saz']=mat('saz',(.70,.55,.28),o=3);M['yol']=mat('yol',(.60,.42,.26),o=1);M['kor']=mat('kor',(.98,.42,.08),.6);M['asfalt']=mat('asfalt',(.42,.42,.42),o=.05)
 def karis(ad_,c1,c2,olcek):   # iki toprak renginin yumuşak karışımı
     m=mat(ad_,c1,.95,o=1);n=m.node_tree.nodes
     for x in n:

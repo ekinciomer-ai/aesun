@@ -16,7 +16,7 @@ def hibrit(im, f, k):
 def katman(L, f, k):
     i, u, s, a = k['i'], k['u'], k['s'], k['a']; N = lambda q: tuple(a[q]); d = D[i]; cik = 1 - cl((s - d + .18) / .15); B = lambda t_, sr=.55: cl((s - t_) / sr) * cik
     if i == 0:
-        ks = .665 * d
+        ks = .52 * d
         if s < ks: etiket(L, N('kemer'), 60, 150, 'YAVAŞ', 'gelir', B(.35), YES, 64)
         elif s < ks + 1.0: patlama(L, 'TAK!', 400, 470, s - ks)
         else: etiket(L, N('kemer'), 60, 150, 'KİLİTLİ', '', B(ks + .95, .3), KIR, 64)
@@ -34,7 +34,7 @@ def katman(L, f, k):
     elif i == 5:
         kt = k['b'] > .85; q = B(.25, .4); x0 = 560; L.ciz(lambda c: (panel(c, 60, 90, 960, 110, q, KIR), c.set_source_rgba(*KIR, q), c.set_line_width(12), c.set_line_cap(1), c.set_line_join(1), [(c.move_to(200 - 46 * j - 20 * ((s * 2.4) % 1), 118), c.line_to(172 - 46 * j - 20 * ((s * 2.4) % 1), 145), c.line_to(200 - 46 * j - 20 * ((s * 2.4) % 1), 172), c.stroke()) for j in range(2)]))
         L.yazi('ANİ FREN', 230, 146, 64, BEY, q); L.yazi('bilye öne kayar', 620, 146, 40, SARI, q, 700)
-        etiket(L, N('bilye'), 90, 1260, 'Bilye yokuşu tırmanır', '', B(d * .32), SARI, 38); etiket(L, N('uc'), 640, 1140, 'KİLİTLENDİ', '', B(d * .47, .4), KIR, 44)
+        etiket(L, N('bilye'), 90, 1260, 'Bilye yokuşu tırmanır', '', B(d * .32), SARI, 38); etiket(L, N('uc'), 640, 1140, 'KİLİTLENDİ', '', B(d * .59, .35), KIR, 44)
     elif i == 6:
         q = eo(0, .4, s) * cik; T_ = cl((s - .9) / 3.0) if d > 4.4 else cl((s - .7) / max(1, d - 1.6)); v = 50 * (1 - T_)
         def g(c):
@@ -44,8 +44,8 @@ def katman(L, f, k):
         L.ciz(g); L.yazi(f'{v:.0f}', 330, 1296, 116, BEY, q); L.yazi('km/saat', 336, 1392, 36, (.75, .8, .88), q, 700); L.yazi(f'{tr(3 * T_)} sn', 640, 1300, 92, SARI, q)
         q2 = B(1.2); L.ciz(lambda c: panel(c, 60, 90, 960, 110, q2, KIR)); L.yazi('KİLİT EŞİĞİ', 110, 146, 50, BEY, q2, 700); L.yazi('0,45 g', 560, 146, 76, SARI, q2); L.yazi('fren', 850, 146, 40, BEY, q2, 700)
     elif i == 7:
-        etiket(L, N('savuc'), 60, 100, 'Savrulan mandal', 'hız artınca dışa açılır', B(d * .42), SARI, 44) if k['fl'] > .02 else None
-        etiket(L, N('halka'), 90, 1250, 'Sabit dişli halka', '', B(.35) * (1 - cl((s - d * .36) / .2)), SARI, 38); etiket(L, N('savuc'), 640, 1250, 'KİLİT', '', B(d * .80, .35), KIR, 50) if u > .8 else None
+        etiket(L, N('savuc'), 60, 100, 'Savrulan mandal', 'hız artınca dışa açılır', B(d * .52), SARI, 44) if k['fl'] > .02 else None
+        etiket(L, N('halka'), 90, 1250, 'Sabit dişli halka', '', B(.35) * (1 - cl((s - d * .47) / .2)), SARI, 38); etiket(L, N('savuc'), 640, 1250, 'KİLİT', '', B(d * .80, .35), KIR, 50) if u > .8 else None
     elif i == 8:
         p0, p5 = N('ser0'), N('ser5'); z = eo(d * .30, d * .62, s) * cik; x = min(p0[0], p5[0]) + 135; y1 = p0[1] + (p5[1] - p0[1]) * max(.02, z)
         L.ciz(lambda c: (c.set_source_rgba(*SARI, cik), c.set_line_width(8), c.move_to(x, p0[1]), c.line_to(x, y1), c.move_to(x - 28, p0[1]), c.line_to(x + 28, p0[1]), c.move_to(x - 28, y1), c.line_to(x + 28, y1), c.stroke()))

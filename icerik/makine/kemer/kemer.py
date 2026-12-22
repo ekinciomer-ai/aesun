@@ -6,15 +6,15 @@ RW_, RO, RI, ND = 2.6, 3.4, 2.85, 20; EGIM = math.radians(20); BM = 1.0; PX, PZ 
 def ham(t):
     i, u, s = seg(t); d = dict(i=i, u=u, s=s, L=0., b=0., e=0., kap=0., g=0., fl=0., ic=0, sars=0., yuk=0, kapak=0)
     if i == 0:
-        a = eo(0, .5, u) * 0 + 7 * sm(.02, .52, u); d.update(L=2 + a + (1.1 * eo(.62, .67, u)), kapak=1, b=eo(.60, .64, u) * BM, sars=.25 * max(0, 1 - (s - .665 * D[0]) / .35) if u > .665 else 0)
+        a = 7 * sm(.02, .36, u); d.update(L=2 + a + (1.1 * eo(.47, .52, u)), kapak=1, b=eo(.46, .50, u) * BM, sars=.25 * max(0, 1 - (s - .52 * D[0]) / .35) if u > .52 else 0)
     elif i == 1: d.update(L=5, kapak=1, kap=0)
     elif i == 2: d.update(L=4, kapak=1, kap=sm(.10, .55, u), e=eo(.55, 1, u))
     elif i == 3: d.update(L=4, e=1)
     elif i == 4: d.update(L=1 + 9 * u)
     elif i == 5:
-        k = eo(.30, .46, u); d.update(L=2 + 5 * min(u, .47), b=k * BM, sars=.18 * math.exp(-((u - .30) / .08) ** 2) + .15 * math.exp(-((u - .48) / .03) ** 2))
+        k = sm(.27, .58, u); d.update(L=2 + 5 * min(u, .58), b=k * BM, sars=.18 * math.exp(-((u - .30) / .08) ** 2) + .15 * math.exp(-((u - .585) / .03) ** 2))
     elif i == 6: k = eo(.05, .25, u); d.update(L=4 + .5 * min(u, .26), b=k * BM)
-    elif i == 7: d.update(ic=1, L=1 + 1.6 * min(u, .25) / .25 + 6 * sm(.25, .46, u), fl=eo(.27, .42, u), sars=.2 * math.exp(-((u - .465) / .02) ** 2))
+    elif i == 7: d.update(ic=1, L=1 + 1.6 * min(u, .40) / .40 + 6 * sm(.40, .74, u), fl=eo(.50, .66, u), sars=.2 * math.exp(-((u - .745) / .02) ** 2))
     elif i == 8: d.update(L=3 + 5 * eo(.12, .55, u), b=eo(.42, .54, u) * BM)
     elif i == 9: d.update(yuk=1)
     elif i == 10: g = 26 * sm(.10, .60, u); d.update(L=4, g=g, b=BM * eo(.42, .58, u))

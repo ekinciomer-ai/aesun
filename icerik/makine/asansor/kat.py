@@ -30,8 +30,8 @@ def katman(L, f, k):
     elif i == 3:
         etiket(L, N('reg'), 560, 96, 'Hız regülatörü', '', B(.15), b=40); etiket(L, N('kamas'), 30, a['kamas'][1] + 190, 'Çelik kamalar', '', B(d * .42)); etiket(L, N('raya'), 660, a['raya'][1] + 130, 'Kılavuz ray', '', B(d * .74))
     elif i == 4:
-        v = 1. if u < .42 else 1 + .15 * cl((u - .42) / .3); q = B(0, .35); L.ciz(lambda c: panel(c, 60, 1290, 960, 150, q, KIR if v > 1.1 else SARI)); L.yazi('HIZ', 110, 1366, 54, BEY, q, 700); L.yazi(f'%{v * 100:.0f}', 270, 1366, 112, KIR if v > 1.1 else SARI, q); L.yazi('normal' if v < 1.02 else 'hızlanıyor!', 620, 1366, 50, BEY, q, 700)
-        _k, _p = N('kurt'), N('agir'); etiket(L, min((_p, (2 * _k[0] - _p[0], 2 * _k[1] - _p[1])), key=lambda q: q[1]), 60, 90, 'Ağırlık dışa savrulur', '', B(d * .62), SARI, 44) if u > .62 else None
+        v = 1. if u < .50 else 1 + .15 * cl((u - .50) / .28); q = B(0, .35); L.ciz(lambda c: panel(c, 60, 1290, 960, 150, q, KIR if v > 1.1 else SARI)); L.yazi('HIZ', 110, 1366, 54, BEY, q, 700); L.yazi(f'%{v * 100:.0f}', 270, 1366, 112, KIR if v > 1.1 else SARI, q); L.yazi('normal' if v < 1.02 else 'hızlanıyor!', 620, 1366, 50, BEY, q, 700)
+        _k, _p = N('kurt'), N('agir'); etiket(L, min((_p, (2 * _k[0] - _p[0], 2 * _k[1] - _p[1])), key=lambda q: q[1]), 60, 90, 'Ağırlık dışa savrulur', '', B(d * .70), SARI, 44) if u > .70 else None
     elif i == 5:
         kt = u > .50; q = B(0, .35); L.ciz(lambda c: panel(c, 60, 1290, 960, 150, q, KIR)); L.yazi('SINIR', 110, 1366, 54, BEY, q, 700); L.yazi('+%15', 330, 1366, 112, KIR, q); L.yazi('KİLİTLENDİ' if kt else 'aşıldı', 650, 1366, 48, KIR if kt else BEY, q)
         etiket(L, N('cene'), 600, 1130, 'Çene halatı tutar', '', B(d * .62), YES, 42); 
@@ -56,7 +56,7 @@ def katman(L, f, k):
         p = N('kabin'); L.ciz(lambda c: ok_(c, p[0], p[1] - 120 + 26 * math.sin(s * 5), 170, KIR, B(d * .45))); etiket(L, N('tavan'), 60, 110, 'Kabinin ağırlığı', 'freni o sıkar', B(d * .5), KIR, 48)
         q = B(.2, .4); L.ciz(lambda c: panel(c, 210, 1310, 660, 120, q)); L.yazi('ELEKTRİK: 0', 540, 1370, 68, SARI, q, 900, 'mm')
     elif i == 9:
-        q = B(.15, .3); L.ciz(lambda c: panel(c, 330, 70, 420, 130, q, (.9, .85, .7))); L.yazi('1854', 540, 137, 104, (1, .95, .8), q, 900, 'mm'); ks = d * .6
+        q = B(.15, .3); L.ciz(lambda c: panel(c, 330, 70, 420, 130, q, (.9, .85, .7))); L.yazi('1854', 540, 137, 104, (1, .95, .8), q, 900, 'mm'); ks = d * .64
         if s > ks: patlama(L, 'KES!', 810, 420, s - ks, 110)
         etiket(L, N('oyay'), 60, 260, 'Yay açılır', 'dişlere takılır', B(ks + .9), (1, .92, .7), 44)
     elif i == 10: etiket(L, N('tampon'), 60, 1290, 'Tampon', 'kuyunun dibinde', B(d * .35), SARI, 50)

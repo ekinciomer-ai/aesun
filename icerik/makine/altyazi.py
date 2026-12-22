@@ -20,11 +20,23 @@ for n, p in enumerate(P):
             if j2 - j >= 7 and j > 5 and j2 < len(e) - 5: sl.append((j / 100, j2 / 100))
             j = j2
         else: j += 1
-    ag = [len(re.sub(r'\W', '', c)) for c in HC]; be = np.cumsum(ag)[:-1] / sum(ag) * L; sinir = []; kul = set()
-    for b in be:
-        ad = [(abs((x + y) / 2 - b) - (y - x) * 1.5, z) for z, (x, y) in enumerate(sl) if z not in kul and abs((x + y) / 2 - b) < 1.1 and (not sinir or x > sinir[-1][1])]
-        if ad: z = min(ad)[1]; kul.add(z); sinir.append(sl[z])
-        else: sinir.append((b, b))
+    ag = [len(re.sub(r'\W', '', c)) for c in HC]
+    # önce cümle sonları (uzun sessizlik), sonra cümle içindeki virgüller
+    from itertools import combinations
+    def boluk(gl, x0, x1, sl, enaz):
+        n_ = len(gl) - 1; ic = [q for q in sl if q[0] > x0 + .1 and q[1] < x1 - .1 and q[1] - q[0] >= enaz]
+        def mal(q):
+            u = [x0] + [x[1] for x in q]; v = [x[0] for x in q] + [x1]; du = [y - x for x, y in zip(u, v)]; s_ = sum(du); return sum((d_ - s_ * g_ / sum(gl)) ** 2 / (s_ * g_ / sum(gl)) for d_, g_ in zip(du, gl)) - .3 * sum(min(.6, y - x) for x, y in q)
+        if n_ and len(ic) >= n_: return list(min(combinations(ic, n_), key=mal))
+        return [(b_, b_) for b_ in x0 + np.cumsum(gl)[:-1] / sum(gl) * (x1 - x0)]
+    cm = [[]]
+    for c, g_ in zip(HC, ag):
+        cm[-1].append(g_)
+        if c[-1] in '.!?': cm.append([])
+    cm = [c for c in cm if c]; dis = boluk([sum(c) for c in cm], 0, L, sl, .18); sinir = []; x0 = 0
+    for z, c in enumerate(cm):
+        x1 = dis[z][0] if z < len(dis) else L; sinir += [tuple(map(float, q)) for q in boluk(c, x0, x1, sl, .07)]
+        if z < len(dis): sinir.append(tuple(map(float, dis[z]))); x0 = dis[z][1]
     A = [0] + [s[1] for s in sinir]; B = [s[0] for s in sinir] + [L]
     for c, x, y in zip(C, A, B):
         ws = c.split(); g = [max(2, len(re.sub(r'\W', '', w)) * (2.6 if re.search(r'\d', w) else 1)) + .8 for w in ws]; q = np.concatenate([[0], np.cumsum(g)]) / sum(g) * (y - x) + x + t0 + bas

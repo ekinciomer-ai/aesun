@@ -10,7 +10,7 @@ def ham(t):
     elif i == 1: d.update(z=31 - .5 * s)
     elif i == 2: d.update(z=30)
     elif i == 3: d.update(z=36 - .8 * s)
-    elif i == 4: h = sm(.42, .62, u); d.update(z=40, ac=1.1 * s + (0 if u < .42 else 4.2 * (s - .42 * D[4]) * h), w=eo(.60, .75, u) * .62)
+    elif i == 4: h = sm(.50, .70, u); d.update(z=40, ac=1.1 * s + (0 if u < .50 else 4.2 * (s - .50 * D[4]) * h), w=sm(.62, .80, u) * .62)
     elif i == 5:
         sk = D[5] * .50; d.update(z=36, ac=5.2 * min(s, sk), w=lerp(.62, 1, eo(.44, .50, u)), cn=eo(.52, .62, u), sars=.22 * math.exp(-max(0, s - sk) * 9) if s > sk else 0)
     elif i == 6:
@@ -19,7 +19,7 @@ def ham(t):
         q = eo(.0, .42, u); d.update(z=27 - 7 * q, w=1, cn=1, k=1, kop=9, sars=.16 * (1 - q), vur=1 - q)
     elif i == 8: d.update(z=20, w=1, cn=1, k=1, kop=9)
     elif i == 9:
-        sk = D[9] * .60; a = max(0, s - sk); y = eo(0, .12, a); d.update(otis=1, oz=-1.6 * min(1, a * a / .035), oy=y, kop=a, sars=.3 * math.exp(-max(0, a - .19) * 7) if a > .19 else 0)
+        sk = D[9] * .64; a = max(0, s - sk); y = eo(0, .12, a); d.update(otis=1, oz=-1.6 * min(1, a * a / .035), oy=y, kop=a, sars=.3 * math.exp(-max(0, a - .19) * 7) if a > .19 else 0)
     elif i == 10: q = eo(.08, .42, u); z = 24 - 14.6 * q + .7 * math.exp(-max(0, s - .4 * D[10]) * 3) * math.sin(max(0, s - .4 * D[10]) * 13) * (u > .4); d.update(z=z, kop=9)
     elif i == 11: d.update(z=31, k=1, w=1, cn=1, kat=1)
     else: d.update(z=34 - .8 * s)
@@ -132,7 +132,7 @@ def kur(f):
     oz = 13.55 + d['oz']; OTI.location = (0, 0, oz)
     for p_, q in zip(OY.data.splines[0].points, yayk(d['oy'])): p_.co = (*q, 1)
     ot = oz + 30.9 if not kp else lerp(52, 57, eo(0, .4, d['kop'])); OIP.location = (0, 0, ot); OIP.scale.z = 64 - ot
-    sk = D[9] * .60; v = cl((s - sk + .30) / .30); g_ = sm(0, .5, cl((s - sk + 1.1) / .7)); BAL.location = (lerp(14, 6.4, v) + 6 * (1 - g_) + (0 if s < sk + .5 else 14 * eo(.5, 1.2, s - sk)), -1.5, 52); BAL.rotation_euler = (0, lerp(1.1, -.1, v * v), 0)
+    sk = D[9] * .64; v = cl((s - sk + .30) / .30); g_ = sm(0, .5, cl((s - sk + 1.1) / .7)); BAL.location = (lerp(14, 6.4, v) + 6 * (1 - g_) + (0 if s < sk + .5 else 14 * eo(.5, 1.2, s - sk)), -1.5, 52); BAL.rotation_euler = (0, lerp(1.1, -.1, v * v), 0)
     O.kamera(d, .97, d['sars'])
     M = lambda x, y, z: (x, y, Z + z)
     ANK.clear(); ANK.update(reg=(GX - 3, -2.6, GZ + 3), agir=(GX + 1.3 * (1.55 * math.cos(aci + .4) + 2.2 * math.cos(aci - .15 + lerp(-.8, .235, d['w']))), -2.6, GZ + 1.3 * (1.55 * math.sin(aci + .4) + 2.2 * math.sin(aci - .15 + lerp(-.8, .235, d['w'])))), cene=(GX - 1.3 * 3.5, -1.3, GZ - 1.3 * 5.4), ince=(GX - GR, -.2, GZ - 13), ray=(-XR, -1.6, Z - 16), rayu=(-XR, -1.6, 60), raya=(XR, -1.6, Z - 11), kama=M(XR + 1.6, -1.8, ZB + 2.2 + KAL * k), kamas=M(-XR - 1.6, -1.8, ZB + 2.2), kol=M(16.5, -3.3, ZB - 1.3 + 7 * math.sin(ph)), klp=(GX - GR, -.6, ku), h0=M(HX[0], -.6, 36), h1=M(HX[1], -.6, 36), h2=M(HX[2], -.6, 36), h3=M(HX[3], -.6, 36), h4=M(HX[4], -.6, 36), kabin=M(0, -8.5, 12), tavan=M(0, -1.5, 27), tab=M(0, -2, -2), tampon=(-5, -1.8, 4), oyay=(6, -.4, oz + 29.4), odis=(14, -1.2, oz + 27.2), oip=(0, -.4, 54), opl=(0, -8, oz), panel=M(9.6, 7.9, 14), esik=(-16, -14, 15), kurt=(GX, -2.7, GZ))

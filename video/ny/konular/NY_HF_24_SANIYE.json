@@ -1,0 +1,141 @@
+{
+ "kanal": "NY",
+ "seri": "Görsel Hafıza",
+ "dil": "tr",
+ "kod": "NY_HF_24_SANIYE",
+ "baslik_bant": "5 SANİYELİK HAFIZA TESTİ",
+ "tip": "quiz",
+ "abartma": 11,
+ "tema": "illustre",
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "3 SORU",
+   "ust": "5 SANİYE BAK",
+   "alt": "SONRA CEVAPLA",
+   "alt_kelime": "cevapla"
+  },
+  {
+   "id": "s02",
+   "sahne": "h_goster",
+   "iller": [
+    {
+     "ad": "Kars",
+     "renk": "#ff8a1f"
+    },
+    {
+     "ad": "Bolu",
+     "renk": "#3f8cff"
+    },
+    {
+     "ad": "Amasya",
+     "renk": "#b45cff"
+    },
+    {
+     "ad": "Bingöl",
+     "renk": "#ffd23f"
+    },
+    {
+     "ad": "Denizli",
+     "renk": "#2fe05a"
+    }
+   ],
+   "bekle": 5
+  },
+  {
+   "id": "s03",
+   "sahne": "h_sor",
+   "soru": "MAVİ OLAN İL HANGİSİYDİ?",
+   "siklar": [
+    "Düzce",
+    "Bolu",
+    "Zonguldak",
+    "Karabük"
+   ],
+   "dogru": 1,
+   "bekle": 3
+  },
+  {
+   "id": "s04",
+   "sahne": "q_cevap",
+   "il": "Bolu"
+  },
+  {
+   "id": "s05",
+   "sahne": "h_sor",
+   "soru": "MOR OLAN İL HANGİSİYDİ?",
+   "siklar": [
+    "Tokat",
+    "Çorum",
+    "Amasya",
+    "Samsun"
+   ],
+   "dogru": 2,
+   "bekle": 3
+  },
+  {
+   "id": "s06",
+   "sahne": "q_cevap",
+   "il": "Amasya"
+  },
+  {
+   "id": "s07",
+   "sahne": "h_sor",
+   "soru": "YEŞİL OLAN İL HANGİSİYDİ?",
+   "siklar": [
+    "Aydın",
+    "Muğla",
+    "Burdur",
+    "Denizli"
+   ],
+   "dogru": 3,
+   "bekle": 3
+  },
+  {
+   "id": "s08",
+   "sahne": "q_cevap",
+   "il": "Denizli"
+  },
+  {
+   "id": "s09",
+   "sahne": "kapanis",
+   "cta": "KAÇINI BİLDİN?",
+   "cta_alt": "PUANINI YORUMA YAZ ↓"
+  }
+ ],
+ "kaynaklar": [
+  "Sabah (05.11.2017) – Yedigöller: Büyükgöl, Seringöl, Deringöl, Nazlıgöl, Küçükgöl, İncegöl, Sazlıgöl; 1965'te milli park; Bolu'nun 42 km kuzeyi https://www.sabah.com.tr/turizm/2017/11/05/yedi-gol-yedisi-de-birbirinden-guzel-gol",
+  "Küre Ansiklopedi – Yedigöller Milli Parkı: göller büyük toprak kaymalarıyla vadilerin önünün kapanmasıyla oluştu https://kureansiklopedi.com/cocuk-detay/yedigoller-milli-parki-7afbb",
+  "Hürriyet (08.08.2016) – Yedigöller: heyelan sonucu derelerin önünün kapanmasıyla oluşmuş https://www.hurriyet.com.tr/seyahat/yemyesil-bir-cennet-yedigoller-40185080",
+  "Küre Ansiklopedi – Kral Kaya Mezarları: Pontus kralları için Harşena Dağı yamaçlarına oyulmuş, Helenistik dönem; 2015'te UNESCO Geçici Listesi https://kureansiklopedi.com/tr/detay/kral-kaya-mezarlari-2",
+  "Hürriyet (23.08.2018) – Kral kaya mezarları Harşena Dağı eteklerinde; 2015 UNESCO Geçici Listesi https://www.hurriyet.com.tr/seyahat/kral-kaya-mezarlarina-ziyaretci-akini-40935404",
+  "Kültür Envanteri – Harşena Dağı ve Pontus Kralları Kaya Mezarları https://kulturenvanteri.com/en/yer/amasya-pontus-kral-mezarlari/",
+  "UNESCO – Hierapolis-Pamukkale, Denizli; listeye giriş 1988; sıcak su kaynaklarından gelen kalsiyum karbonat beyaz travertenleri oluşturur https://whc.unesco.org/en/list/485",
+  "IUCN World Heritage Outlook – Hierapolis-Pamukkale, 1988, karma (doğal+kültürel) alan https://worldheritageoutlook.iucn.org/node/1111",
+  "Habertürk (07.12.2020) – Türkiye'nin dünya mirası: Hierapolis-Pamukkale, Denizli, kayıt 1988 https://www.haberturk.com/turkiye-nin-dunya-mirasi-xiv-2894031",
+  "Not: Mezar sayısı (21 / 5 kral mezarı), Amasya'nın başkentlik başlangıcı (MÖ 333/302) ve Pamukkale su sıcaklığı çelişkili/hatalı, kullanılmadı. Aksaray (Ihlara) sayaç dairesinin altında kaldığı için Denizli ile değiştirildi.",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "5 saniye bak, 3 soruyu bil! Mor olan ili hatırlayabilir misin?",
+  "aciklama": "Haritada 5 il, 5 renk. Sadece 5 saniye bak, sonra 3 soruyu cevapla! Cevaplarda heyelanların yarattığı yedi göl, kayalara oyulmuş kral mezarları ve bembeyaz travertenler var.\n\n💬 Kaçını bildin? Puanını yorumlara yaz.",
+  "etiketler": [
+   "hafıza testi",
+   "harita",
+   "türkiye haritası",
+   "iller",
+   "bolu",
+   "amasya",
+   "denizli",
+   "yedigöller",
+   "pamukkale",
+   "shorts"
+  ],
+  "tiktok_metin": "5 saniye bak, 3 soruyu bil 🧠 Kaçını bildin? #türkiye #hafızatesti #harita",
+  "amac": "Görsel Hafıza serisi; izleyici katılımı + puan yorumu",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

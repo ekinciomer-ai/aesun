@@ -1,0 +1,117 @@
+{
+ "kanal": "NY",
+ "seri": "İllere Göre Yemekler",
+ "dil": "tr",
+ "kod": "NY_YM_21_KUMRU",
+ "baslik_bant": "3 LEZZET, 3 İL: BİLEBİLİR MİSİN?",
+ "tip": "quiz",
+ "abartma": 11,
+ "tema": "illustre",
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "BİR KUŞ",
+   "ust": "BU SANDVİÇİN ADI",
+   "alt": "HANGİ İL? CEVAP SONDA",
+   "alt_kelime": "kuştan"
+  },
+  {
+   "id": "s02",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU TATLI HANGİ İLİN?",
+   "siklar": [
+    "Hatay",
+    "Gaziantep",
+    "Kilis",
+    "Adana"
+   ],
+   "dogru": 1,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/sobiyet.jpg"
+  },
+  {
+   "id": "s03",
+   "sahne": "q_cevap",
+   "il": "Gaziantep"
+  },
+  {
+   "id": "s04",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU LEZZET HANGİ İLDE?",
+   "siklar": [
+    "Trabzon",
+    "Samsun",
+    "İstanbul",
+    "Çanakkale"
+   ],
+   "dogru": 2,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/balik_ekmek.jpg"
+  },
+  {
+   "id": "s05",
+   "sahne": "q_cevap",
+   "il": "İstanbul"
+  },
+  {
+   "id": "s06",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU SANDVİÇ HANGİ İLİN?",
+   "siklar": [
+    "Manisa",
+    "Aydın",
+    "Balıkesir",
+    "İzmir"
+   ],
+   "dogru": 3,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/izmir_kumru.jpg"
+  },
+  {
+   "id": "s07",
+   "sahne": "q_cevap",
+   "il": "İzmir"
+  },
+  {
+   "id": "s08",
+   "sahne": "kapanis",
+   "cta": "KAÇ DOĞRU YAPTIN?",
+   "cta_alt": "PUANINI YORUMA YAZ ↓"
+  }
+ ],
+ "kaynaklar": [
+  "TÜRKPATENT – Gaziantep Şöbiyeti / Antep Şöbiyeti, mahreç işareti, tescil no 1062, 06.04.2022; 12 kat yufka, irmikli kaymak, Antep fıstığı, üçgen şeklinde https://ci.turkpatent.gov.tr/Files/GeographicalSigns/46e1c9b4-021c-4b7b-b709-d5a13387c2fa.pdf",
+  "Küre Ansiklopedi – Gaziantep Şöbiyeti (tescil 2022, kaymak, Antep fıstığı, üçgen) https://kureansiklopedi.com/tr/detay/gaziantep-sobiyeti-07a7a",
+  "TRT Haber (08.04.2019) – Eminönü'nde balık ekmek özel yapım teknelerde satılıyor https://www.trthaber.com/haber/yasam/istanbulun-unu-dunyaya-yayilan-lezzeti-balik-ekmek-411209.html",
+  "İstiklal (01.08.2025) – Eminönü'ndeki balık ekmek neden teknede satılır https://www.istiklal.com.tr/gundem/eminonundeki-balik-ekmek-neden-hep-teknede-satilir-cogu-kisinin-bilmedigi-o-895283h",
+  "İzmir İl Kültür ve Turizm Müdürlüğü – İzmir Kumrusu, mahreç işareti, Aralık 2017; yaklaşık 150 yıldır İzmir'de https://izmir.ktb.gov.tr/EN-243146/izmir-kumru.html",
+  "NTV / AA (02.08.2022) – Tescilli İzmir kumrusu: ekmeği kuş gövdesine benzediği için kumru adı, 2017 tescil https://www.ntv.com.tr/n-life/n-lezzetler/galeri-tescilli-izmir-kumrusu-lezzet-tutkunlarinin-vazgecilmezi-tarihi-150-yil-onceye-dayaniyor,CVo-rIK3IUmEx4X_t9-VCg",
+  "Not: Balık ekmeğin kökeni (İstanbul / Karadeniz) çelişkili; soru yalnız Eminönü'nde teknede satılmasına göre soruldu. Kumrunun Çeşme kökeni tek (yapay zekâ destekli) kaynakta, kullanılmadı.",
+  "Fotoğraflar: Wikimedia Commons (lisanslar açıklamada)",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Bu sandviç adını bir kuştan alıyor! Hangi ilin biliyor musun?",
+  "aciklama": "3 lezzet, 3 soru: fıstıklı ve kaymaklı üçgen bir tatlı, teknede pişen bir sokak lezzeti ve adını bir kuştan alan sandviç. Hangisi hangi ilin? Cevaplar videoda.\n\n💬 Kaç doğru yaptın? Puanını yorumlara yaz.",
+  "etiketler": [
+   "bu yemek hangi ilin",
+   "izmir kumrusu",
+   "şöbiyet",
+   "balık ekmek",
+   "coğrafi işaret",
+   "yöresel lezzetler",
+   "türk mutfağı",
+   "quiz",
+   "shorts"
+  ],
+  "tiktok_metin": "Bu sandviç adını bir kuştan alıyor 🥪 Hangi ilin biliyor musun? #yemek #türkiye #quiz",
+  "amac": "İllere göre yemekler serisi; tahmin + yorum etkileşimi",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

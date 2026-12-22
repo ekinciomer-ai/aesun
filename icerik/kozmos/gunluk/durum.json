@@ -336,9 +336,9 @@
  "KZEN_NASIL_02_KOMBI": {
   "seri": "nasil",
   "konu": "yoğuşmalı kombi",
-  "asama": "ses_hazir",
+  "asama": "ses_bekliyor",
   "tarih": "2026-12-20",
-  "not": "eski bölümün EN'i (boş zaman); ses işi kozmos_kombi_en push edildi 20.12 14:3x. Blender kareleri yok (konteyner sıfırlandı): render yeniden gerek, sahne.py + kurgu.json hat/nasil altında; TR videoda altyazı gömülü, yeniden kullanılamaz. | 21.12: EN mp3 geldi (20261220_112420_*); Blender render bekliyor. | 21.12 ASR: uyum 0.99, 56.5-62.5 sn arası 6 sn boşluk (ses_kur kısaltır); metin 9 bölüm / kombi/kurgu.json 7 sahne → eşleme gerekli.",
+  "not": "eski bölümün EN'i (boş zaman); ses işi kozmos_kombi_en push edildi 20.12 14:3x. Blender kareleri yok (konteyner sıfırlandı): render yeniden gerek, sahne.py + kurgu.json hat/nasil altında; TR videoda altyazı gömülü, yeniden kullanılamaz. | 21.12: EN mp3 geldi (20261220_112420_*); Blender render bekliyor. | 21.12 ASR: uyum 0.99, 56.5-62.5 sn arası 6 sn boşluk (ses_kur kısaltır); metin 9 bölüm / kombi/kurgu.json 7 sahne → eşleme gerekli. | 22.12 17:40: Blender kareleri tamam (329), yedek /mnt/project-files/so-thats-how/kodla_3d/en_kareler/kombi_*.tar (hat/nasil/kombi/kareler altına aç). 'below one and a half bar' cümlesi yanlış bilgiydi (ideal 1-1,5 bar) → kozmos_kombi_duz1_en / duz2_en yeniden okunuyor. mp3 gelince: sunucu/ses_kuyruk/cikti/KZGF1222_EN_kombi_duz1.mp3 olarak koy, ses_hizala onek=KZGF1222 klasor=icerik/kozmos/nasil/kelimeler, sonra python3 en_kur.py kombi video → dal + sunucuya → bekleyen_kart/KZEN_NASIL_02_KOMBI.json yt_kuyruk'a (09.01 21:30).",
   "dil": "en"
  },
  "KZEN_NASIL_03_TERMOSIFON": {

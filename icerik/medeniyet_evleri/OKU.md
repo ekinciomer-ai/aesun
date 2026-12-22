@@ -10,3 +10,12 @@ Hattuşa (Hitit) · Göbeklitepe çevresi · Efes yamaç evleri (Roma) · Roma a
 Ses notu: Charon sesi 1.1 kat hızlandırılır (atempo).
 Geçişlerde 'vışh' (whoosh) efekti KULLANILMAZ (Ömer, 22 Ara 2026).
 Oyun gibi duyulan düz tonlar (din-don etiket sesi, `muzik_sentez.py` müziği) KULLANILMAZ. Yedek fon: `motor/muzik_saz.py cikti.wav <süre>` (bağlama + def). Etiketlerde yalnız çok hafif ahşap dokunuşu (Ömer, 22 Ara 2026).
+
+## Hibrit çizim yöntemi (2. bölümden itibaren, tamamen ücretsiz · Ömer 22 Ara 2026: "ücretsiz araçlarla hibrit çizim, farklı ol")
+Zincir: Blender (`pip install bpy`, ekran kartı gerekmez) → `boya.py` mürekkep + suluboya + kâğıt → `film.py` kurgu.
+1. `model.py`: yapıyı parça parça kurar; her parçanın kimlik numarası vardır. `render.py <sahne> 100 24` kareyi (1530x2720) işler, ~90 sn. Etiket noktaları `exr/<sahne>.json` dosyasına kendiliğinden yazılır.
+2. `boya.py <sahne>`: renkli resim, yalnız çizgi hali (`_c`) ve kimlik haritası üretir.
+3. Gerçek 3B kamera: `render.py M1 70.6 4 0 82 82` (15 kare/sn), sonra `anim.py`.
+4. `film.py` hareketleri: `boya` (eskiz suluboyaya döner), `kur` (parçalar inip oturur), `kaldir` (cephe/çatı kalkar), `yikil` (deprem), `gece`, `olcu`, `cizgi`.
+5. Çıkışta renk: `eq=saturation=1.32:contrast=1.05` (pastel kalmasın).
+Kontrol: bugünü gösteren karede dönem insanı ve olmayan çatı bulunmaz; abartılı çizim etikette söylenir.

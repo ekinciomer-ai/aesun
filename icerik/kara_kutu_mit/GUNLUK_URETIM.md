@@ -61,3 +61,4 @@ Playwright `/opt/npm-tools`, Chrome `/usr/bin/google-chrome` ortamda hazırdır.
 ## Notlar
 - 21.12: `bolumler_*.json`'da isteğe bağlı `v3pre` alanı: V3 başlangıcı ile çarpma arasındaki sahne saniyesi (varsayılan 2). Sahnesi uzun süren kazalarda (yaya geçişi vb.) artırılır. `camRest` içinde `T<N>._starts[2]` ile V2/V3 arasında kamera kesmesi yapılabilir.
 - 21.12: Seslendirme işi "başarılı" bitip hiç mp3 üretmezse sunucu diski dolu olabilir (`sunucu_tani.yml`, bolum=1). İş dosyasını `tamam/`'dan `tts_kuyruk/`'a geri taşıyıp yeniden gönder.
+- 22.12: Bu ortamda tek Chrome render süreci ~4-5 GB bellek kullanıyor; iki süreç (ya da render + test karesi) OOM ile öldürülüyor, uzun tek parça render da takılıyor. Render'ı `./render_parca.sh <N> <END>` ile 6 sn'lik parçalarla (her parça yeni tarayıcı, eksik kareden devam) yap; ses/miks `bitir.sh`'in ilk kısmıyla, mp4'ler aynı ffmpeg komutlarıyla. Render sırasında test karesi çekme.

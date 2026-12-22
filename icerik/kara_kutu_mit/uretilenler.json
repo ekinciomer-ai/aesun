@@ -1,6 +1,6 @@
 {
- "son_mit_no": 93,
- "son_render_no": 94,
+ "son_mit_no": 96,
+ "son_render_no": 97,
  "not": "Yeni bölüm: mit_no=son_mit_no+1 (ekrandaki MİT #), render_no=son_render_no+1 (renderMit<N>, tl/mit<N>_tl.json), TTS kodu KK_MIT_<mit_no 2 hane> | 24.11.2026: MİT #15-17 için render_no 16-18 kullanıldı (iptal edilen eski #15/#16'nın render 16/17 numaraları sahnede hiç kullanılmamıştı); TTS kodları KK_MIT_15/16/17 (tamam/ içindeki eski KK_MIT_15.json üzerine yazıldı).",
  "bolumler": [
   {
@@ -877,11 +877,41 @@
    "sahne": "S[44].upd (21.12 yeni buildS45: gündüz bölünmüş karayolu, asfalt bakım çalışması, yola dökülmüş mıcır, silindir + kamyon; kırmızı otomobil mıcırda kayıp orta refüje çarpar; siyah ekran)",
    "ses": "KK_MIT_93__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 7/7)",
    "teslim": "2026-12-21 (islem_havuz_kk_gunluk_20261221)"
+  },
+  {
+   "kaynak": "Yargıtay 12. Ceza Dairesi, E. 2025/7526, K. 2026/2450 (T. 10.03.2026) — bozma üzerine hükmün onanması (gece, sollama yasağı, sınır 50 / ~115-120 km/s, kaldırımdaki 2 yayaya çarpma, 1 ölü; asli ve tam kusur; iki ayrı bilinçli taksir; 6 yıl hapis) — https://lexara.com.tr/karar/21314430",
+   "kod": "KK_MIT_94_SOLLAMA_HIZ",
+   "mit": "Sollama yaparken hız sınırını aşmak serbesttir",
+   "mit_no": 94,
+   "render_no": 95,
+   "sahne": "S[16].upd3 (22.12 yeni: gece aydınlatmalı iki yönlü şehir yolu, DEVAMLI orta çizgi, 50 levhası; gri otomobil öndeki yeşil aracı sollar, sağa dönerken sol yanına çarpar, savrulup sağ kaldırıma çıkar; kaldırımda 2 yaya; çarpma siyah ekran)",
+   "ses": "KK_MIT_94__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 7/7)",
+   "teslim": "2026-12-22 (islem_havuz_kk_gunluk_20261222)"
+  },
+  {
+   "kaynak": "Yargıtay 4. Hukuk Dairesi, E. 2024/8694, K. 2024/10579 (T. 06.11.2024) — vekalet ücreti yönünden düzelterek onama (yaya ev hanımı, ZMSS; sigorta 32.972 TL ödemişti; net asgari ücret üzerinden 156.404,39 TL sürekli + 6.311,94 TL geçici iş göremezlik + 4.414,50 TL bakıcı gideri) — https://lexara.com.tr/karar/428629",
+   "kod": "KK_MIT_95_EV_HANIMI",
+   "mit": "Ev hanımı çalışmadığı için kazada iş göremezlik tazminatı alamaz",
+   "mit_no": 95,
+   "render_no": 96,
+   "sahne": "S[42].upd2 (22.12 yeni: buildS43 caddesi; otobüs yerine gri otomobil, yaya geçidinde karşıya geçen yayaya çarpar; kazanın biçimi kararda yok, TEMSİLİ; siyah ekran)",
+   "ses": "KK_MIT_95__V1,V3..V7 + KK_MIT_95_B__V2 (kararda olmayan 'karşıya geçiyor' ifadesi çıkarıldı; hepsi gemini-3.1-flash-tts-preview/charon, model kilitli)",
+   "teslim": "2026-12-22 (islem_havuz_kk_gunluk_20261222)"
+  },
+  {
+   "kaynak": "Danıştay 15. Daire, E. 2014/635, K. 2017/1166 (T. 14.03.2017) — onama (gece, aydınlatmasız, korkuluksuz sert viraj çıkışında kapalı yol; levhalar zamanında fark edilemiyor; idare %75, sürücü %25; 3.713 TL hasar + 5.000 TL manevi) — https://lexara.com.tr/karar/18748317",
+   "kod": "KK_MIT_96_VIRAJ_LEVHA",
+   "mit": "Yolda uyarı levhası varsa idare kazadan sorumlu olmaz",
+   "mit_no": 96,
+   "render_no": 97,
+   "sahne": "S[45].upd (22.12 yeni buildS46: gece, aydınlatmasız yerleşim dışı iki yönlü yol, korkuluksuz sert sola viraj; viraj çıkışında yol kapalı, bariyer + levhalar kapanışın dibinde; farları açık gri otomobil fark edip fren yapar, geç kalır; siyah ekran; TEMSİLİ)",
+   "ses": "KK_MIT_96__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 7/7)",
+   "teslim": "2026-12-22 (islem_havuz_kk_gunluk_20261222)"
   }
  ],
  "ertelenen": [],
  "ertelenen_not": "10.12.2026: #55-#57 tamamlandı ve teslim edildi.",
- "son_gun": "2026-12-21: 3 yeni bölüm (#91-#93) teslim edildi.",
+ "son_gun": "2026-12-22: 3 yeni bölüm (#94-#96) teslim edildi.",
  "iptal": [
   {
    "kod": "KK_MIT_15_KACMAK",

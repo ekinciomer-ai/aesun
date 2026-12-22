@@ -125,21 +125,22 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 97. Arabanı satıp teslim ettiysen yaptığı kazadan sorumlu olmazsın — KK_MIT_92 · teslim 21.12 (Yargıtay 17. HD E.2018/3934 K.2019/1183, onama: noterde resmi satış ispatlanamadı, kayıtlı malik sürücüyle birlikte 17.643 TL) https://lexara.com.tr/karar/2262606
 98. Yol çalışmasını özel şirket yaptıysa kazadan idare sorumlu olmaz — KK_MIT_93 · teslim 21.12 (Danıştay 15. D E.2018/1449 K.2018/6978, onama: şirket %75, idare %25 ama tamamı idareden, 40.299 TL) https://lexara.com.tr/karar/18752325
 
+99. Sollama yaparken hız sınırını aşmak serbesttir — KK_MIT_94 · teslim 22.12 (Yargıtay 12. CD E.2025/7526 K.2026/2450, onama: sınır 50'de ~115-120 km/s, sollama yasağı, kaldırımdaki yayalar, iki ayrı bilinçli taksir, 6 yıl hapis) https://lexara.com.tr/karar/21314430
+100. Ev hanımı çalışmadığı için kazada iş göremezlik tazminatı alamaz — KK_MIT_95 · teslim 22.12 (Yargıtay 4. HD E.2024/8694 K.2024/10579, düzelterek onama: net asgari ücret üzerinden 156.404 TL ek sürekli iş göremezlik) https://lexara.com.tr/karar/428629
+101. Yolda uyarı levhası varsa idare kazadan sorumlu olmaz — KK_MIT_96 · teslim 22.12 (Danıştay 15. D E.2014/635 K.2017/1166, onama: levhalar viraj çıkışında geç fark ediliyor, idare %75, 3.713 TL + 5.000 TL manevi) https://lexara.com.tr/karar/18748317
+
 ## Bekleyen (öncelik sırası)
 6. Park halindeki araca çarpıp gitmek önemsizdir — park halindeki araca çarpıp kaçma, tazminat/ceza (not 15.12: #79 KK_MIT_74 rücu açısını yaptı; bu konu yalnız ceza/KTK 81-e not bırakma açısıyla yapılmalı)
 7. Ambulansa yol verirken kırmızıda geçen cezalandırılır — geçiş üstünlüğü olan araç, kusur
 8. Kış lastiği yoksa sadece para cezası yersin — yazlık lastikle karlı yolda kaza, kusur (not 07.12: Yargıtay 12. CD E.2015/152 K.2015/5275 bilinçli taksir onaması uygun ama ceza miktarı metinde yok; miktarı net başka dava ara)
 14. Aracı kazadan sonra kenara çekersen haksız duruma düşersin — maddi hasarlı kaza, aracı kaldırma yükümlülüğü
-15. Sollama yaparken hız sınırını aşmak serbesttir — sollama, hız, kusur
 31. Yolda çalışan işçiye çarpan sürücü tek başına kusurludur — yol çalışması, işaretleme, kusur paylaşımı (01.12 eklendi; not 19.12: 17. HD'de kusur oranı net, işçi + yol çalışması kararı bulunamadı; 17. HD E.2015/4935 stabilize yol/sigorta açısıyla #86'da kullanıldı)
 35. Kasko ödediyse karşı taraftan başka hiçbir şey istenemez — kasko rücu, değer kaybı, tazminat (03.12 eklendi; not 14.12: değer kaybı kararları #32 KK_MIT_27 ile aynı sonucu veriyor, farklı açı (ör. kasko muafiyeti/ikame) bul)
-38. Kırmızı ışıkta sağa dönmek serbesttir — kırmızıda sağa dönüş, kavşak, kusur (06.12 eklendi; not 11.12: Yargıtay 12. CD E.2013/9772 K.2014/2367 onama uygun ama ceza miktarı metinde yok, miktarı net başka dava ara)
+38. Kırmızı ışıkta sağa dönmek serbesttir — kırmızıda sağa dönüş, kavşak, kusur (06.12 eklendi; not 22.12: yeni aramada da miktarı net sağa dönüş kararı çıkmadı; not 11.12: Yargıtay 12. CD E.2013/9772 K.2014/2367 onama uygun ama ceza miktarı metinde yok, miktarı net başka dava ara)
 43. İşaretsiz hız kesiciye (kasis) hızlı giren tek suçludur — kasis, işaretleme, idare kusuru (07.12 eklendi; not 11.12: Lexara Danıştay'da 'kasis' araması sonuç vermedi)
 46. Kaza yerinde üçgen reflektör koymamak önemsizdir — reflektör, ikinci kaza, kusur (08.12 eklendi; not 16.12: #82 KK_MIT_77 'reflektörsüz = otomatik suçlu' tersini yaptı; bu konu reflektör koymayanın kusurlu bulunduğu bir davayla yapılmalı)
 47. Kırmızıda yaya geçidinde bekleyen araca arkadan çarpan tek suçludur — yaya geçidi, duran araç, zincirleme kaza (09.12 eklendi; not 14.12: Yargıtay 17. HD E.2016/3728 K.2016/6514 uygun ama #39 KK_MIT_34'e çok benziyor)
 54. Rüzgârla yola devrilen ağaca çarptıysan kimse ödemez — devrilen ağaç, idare, yolun açık tutulması (18.12 eklendi; not: Danıştay 15. D E.2014/440 K.2017/76 bozma, kesin sonuç yok; onama kararı ara; 20.12: Danıştay 15. D'de araca ağaç devrilmesi onama kararı yine bulunamadı)
 59. Park halindeki araca çarpan sürücünün kasko şirketi her zaman öder — park halindeki araç, kasko/trafik sigortası, rücu (20.12 eklendi)
-60. Yanlış park edilmiş araç yüzünden kaza olursa park eden sorumlu olmaz — görüşü kapatan park, kusur paylaşımı (20.12 eklendi)
-61. Yolda uyarı levhası varsa idare kazadan sorumlu olmaz — levha geç fark ediliyor, viraj çıkışı kapalı yol (21.12 eklendi; hazır aday: Danıştay 15. D E.2014/635 K.2017/1166 onama: idare %75, sürücü %25; 3.713 TL + 5.000 TL manevi, https://lexara.com.tr/karar/18748317; sahne: gece virajlı yol S[11])
-62. Ev hanımı çalışmadığı için kazada iş göremezlik tazminatı alamaz — ev hanımı, asgari ücret (21.12 eklendi; hazır adaylar: Yargıtay 4. HD E.2024/8694 K.2024/10579 düzelterek onama, yaya, ek 167 bin TL, https://lexara.com.tr/karar/428629; 17. HD E.2019/4281 K.2020/690 onama, yolcu, 80.000 TL, https://lexara.com.tr/karar/1911409)
+60. Yanlış park edilmiş araç yüzünden kaza olursa park eden sorumlu olmaz — görüşü kapatan park, kusur paylaşımı (20.12 eklendi; not 22.12: aday Yargıtay 12. CD E.2024/2257 K.2024/3200 onama: otoyolda sağ şeride taşarak duraklayan sürücü, ilk derece beraatine rağmen istinafta 12.000 TL adli para cezası, https://lexara.com.tr/karar/215873; #19 KK3_SERIT'e benzediği için farklı açıyla kurgulanmalı)
 63. Sigortadan parayı alıp ibraname imzaladıysan bir daha bir şey isteyemezsin — ibraname, KTK 111, yetersiz ödeme (21.12 eklendi; Yargıtay 4. HD'de çok aday var, tam metin okunmalı)

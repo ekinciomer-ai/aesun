@@ -1,0 +1,198 @@
+[
+ {
+  "N": 95,
+  "kod": "KK_MIT_94",
+  "havuz": "KK_MIT_94_SOLLAMA_HIZ",
+  "hookNo": "MİT #94",
+  "src": "Yargıtay",
+  "sahne": "S[16].upd3 (22.12 yeni: gece aydınlatmalı iki yönlü şehir yolu, DEVAMLI orta çizgi, 50 levhası; gri otomobil öndeki yeşil aracı sollar, sağa dönerken sol yanına çarpar, savrulup sağ kaldırıma çıkar; kaldırımda 2 yaya; çarpma siyah ekran)",
+  "pollQ": "SÜRÜCÜYE NE OLDU?",
+  "opts": [
+   [
+    "A",
+    "Sadece trafik cezası"
+   ],
+   [
+    "B",
+    "Kusur öndekinde, beraat"
+   ],
+   [
+    "C",
+    "Bilinçli taksir, 6 yıl hapis"
+   ]
+  ],
+  "dogru": "Doğru şık: C",
+  "sonuc": "SONUÇ: 6 YIL HAPİS",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Hız, sınırın 2 katından fazla"
+   ],
+   [
+    "İkinci ipucu",
+    "Sollama yasağı olan yerde"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Asli ve tam kusurlu"
+   ]
+  ],
+  "reasons": [
+   [
+    "iki ayrı bilinçli taksir",
+    "İki ayrı bilinçli taksir"
+   ],
+   [
+    "aşırı hız",
+    "Aşırı hız + yasak yerde sollama"
+   ]
+  ],
+  "hukumKey": "altı yıl hapis",
+  "ders1": "Sollamak <b style=\"color:#ffb15c\">hız sınırını kaldırmaz.</b>",
+  "ders2": "⚠️ Sollarken de sınırı aşma,<br><b style=\"color:#34c759\">çizgi devamlıysa hiç sollama.</b>",
+  "black": "ARAÇ SAVRULDU,<br><span style=\"color:#ff453a\">YAYALARA ÇARPTI</span>",
+  "sc": 16,
+  "upd": "upd3",
+  "tiL": 6.6,
+  "v3pre": 1.9,
+  "impKey": "öndeki araca çarpıyor",
+  "camKaza": "{const cz=st.car.position.z;P=new THREE.Vector3(1.2,9,cz-18);L=new THREE.Vector3(-1.5,0,cz+10);f=50;}",
+  "camRest": "{const cz=st.car.position.z;P=new THREE.Vector3(1.2,9,cz-18);L=new THREE.Vector3(-1.5,0,cz+10);f=50;}",
+  "camKarar": "P=new THREE.Vector3(2.5,12,50);L=new THREE.Vector3(-2.5,0,72);f=50;",
+  "chips": "",
+  "tagsK": "if(st.car.position.x<0)tg+=tag3(st.car,1.9,'115-120 KM/S · SINIR 50','#ff453a');else tg+=tag3(st.car,1.9,'DEVAMLI ÇİZGİDE SOLLAMA','#ff453a');tg+=tag3(st.peds,2.3,'KALDIRIMDA YAYALAR','#ffd60a','#111')",
+  "tagsS": "tg+=tag3(st.car,1.9,'KUSUR KİMDE?','#ffd60a','#111')",
+  "hookMain": "“SOLLARKEN<br>HIZ SINIRINI<br><span style=\"color:#ffb15c;font-size:1.25em\">AŞMAK</span><br>SERBESTTİR”"
+ },
+ {
+  "N": 96,
+  "kod": "KK_MIT_95",
+  "havuz": "KK_MIT_95_EV_HANIMI",
+  "hookNo": "MİT #95",
+  "src": "Yargıtay",
+  "sahne": "S[42].upd2 (22.12 yeni: buildS43 caddesi; otobüs yerine gri otomobil, yaya geçidinde karşıya geçen yayaya çarpar; kazanın biçimi kararda yok, TEMSİLİ; siyah ekran)",
+  "pollQ": "EV HANIMI TAZMİNAT ALDI MI?",
+  "opts": [
+   [
+    "A",
+    "Hayır, geliri yok"
+   ],
+   [
+    "B",
+    "Evet, 156 bin TL ek tazminat"
+   ],
+   [
+    "C",
+    "Sadece ilk ödenen 33 bin TL"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: +156.404 TL EK TAZMİNAT",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Kalıcı olarak malul kaldı"
+   ],
+   [
+    "İkinci ipucu",
+    "Sigorta düşük hesap istedi"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Hesap: net asgari ücret"
+   ]
+  ],
+  "reasons": [
+   [
+    "net asgari ücret üzerinden hesapladı",
+    "Kayıp, net asgari ücretle hesaplandı"
+   ],
+   [
+    "Sadece sürekli",
+    "Ev hanımı olmak engel değil"
+   ]
+  ],
+  "hukumKey": "yüz elli altı bin dört yüz dört lira",
+  "ders1": "Maaşın yoksa da <b style=\"color:#ffb15c\">emeğin var.</b>",
+  "ders2": "⚠️ Sigorta az ödediyse<br><b style=\"color:#34c759\">yetinmek zorunda değilsin.</b>",
+  "black": "OTOMOBİL<br><span style=\"color:#ff453a\">YAYAYA ÇARPTI</span>",
+  "sc": 42,
+  "upd": "upd2",
+  "tiL": 11.0,
+  "v3pre": 3.0,
+  "impKey": "kadına çarpıyor",
+  "camKaza": "{const k=sm((t-T96.kaza)/1.5);P=new THREE.Vector3(3.5,lerp(10,12,k),lerp(26,19,k));L=new THREE.Vector3(-4.2,0,-7);f=52;}",
+  "camRest": "{const k=sm((t-T96.kaza)/1.5);P=new THREE.Vector3(3.5,lerp(10,12,k),lerp(26,19,k));L=new THREE.Vector3(-4.2,0,-7);f=52;}",
+  "camKarar": "P=new THREE.Vector3(3.5,12,19);L=new THREE.Vector3(-4.2,0,-7);f=52;",
+  "chips": "",
+  "tagsK": "tg+=tag3(st.ped,2.1,'EV HANIMI · YAYA','#ffd60a','#111')",
+  "tagsS": "tg+=tag3(st.ped,2.1,'TAZMİNAT ALIR MI?','#ff453a')",
+  "hookMain": "“EV HANIMI<br>ÇALIŞMIYOR,<br><span style=\"color:#ffb15c;font-size:1.25em\">TAZMİNAT</span><br>ALAMAZ”"
+ },
+ {
+  "N": 97,
+  "kod": "KK_MIT_96",
+  "havuz": "KK_MIT_96_VIRAJ_LEVHA",
+  "hookNo": "MİT #96",
+  "src": "Danıştay",
+  "stamp": "'<span style=\"display:block;background:rgba(0,0,0,.72);padding:.1em .25em\">DANIŞTAY<br>ONADI</span>'",
+  "sahne": "S[45].upd (22.12 yeni buildS46: gece, aydınlatmasız yerleşim dışı iki yönlü yol, korkuluksuz sert sola viraj; viraj çıkışında yol kapalı, bariyer + levhalar kapanışın dibinde; farları açık gri otomobil fark edip fren yapar, geç kalır; siyah ekran; TEMSİLİ)",
+  "pollQ": "İDARE SORUMLU TUTULDU MU?",
+  "opts": [
+   [
+    "A",
+    "Hayır, levha vardı"
+   ],
+   [
+    "B",
+    "Evet, idare %75 kusurlu"
+   ],
+   [
+    "C",
+    "Kusur tamamen sürücüde"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: İDARE %75 KUSURLU",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Sürücü hızını ayarlamadı"
+   ],
+   [
+    "İkinci ipucu",
+    "Levhalar geç fark ediliyordu"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Gece, aydınlatma yok"
+   ]
+  ],
+  "reasons": [
+   [
+    "işaretleme eksikliği",
+    "Asıl neden: işaretleme eksikliği"
+   ],
+   [
+    "İdare yüzde yetmiş beş",
+    "İdare %75, sürücü %25 kusurlu"
+   ]
+  ],
+  "hukumKey": "beş bin lira manevi",
+  "ders1": "Levha koymak yetmez, <b style=\"color:#ffb15c\">zamanında görülmeli.</b>",
+  "ders2": "⚠️ Gece virajda yavaşla,<br><b style=\"color:#34c759\">görebildiğin mesafede durabil.</b>",
+  "black": "TEDBİR İÇİN<br><span style=\"color:#ff453a\">GEÇ KALDI</span>",
+  "sc": 45,
+  "upd": "upd",
+  "tiL": 9.0,
+  "v3pre": 2.6,
+  "impKey": "geç kalıyor",
+  "camKaza": "{const c=st.car.position,h=st.hd,fw=new THREE.Vector3(Math.sin(h),0,Math.cos(h)),lf=new THREE.Vector3(Math.cos(h),0,-Math.sin(h));P=c.clone().addScaledVector(fw,-12).addScaledVector(lf,-3);P.y=10;L=c.clone().addScaledVector(fw,8);f=50;}",
+  "camRest": "{const c=st.car.position,h=st.hd,fw=new THREE.Vector3(Math.sin(h),0,Math.cos(h)),lf=new THREE.Vector3(Math.cos(h),0,-Math.sin(h));P=c.clone().addScaledVector(fw,-12).addScaledVector(lf,-3);P.y=10;L=c.clone().addScaledVector(fw,8);f=50;}",
+  "camKarar": "{const b=st.bar.position,h=st.hd,fw=new THREE.Vector3(Math.sin(h),0,Math.cos(h)),lf=new THREE.Vector3(Math.cos(h),0,-Math.sin(h));P=b.clone().addScaledVector(fw,-16).addScaledVector(lf,-5);P.y=10;L=b.clone().addScaledVector(fw,5);f=50;}",
+  "chips": "",
+  "tagsK": "if(st.q<st.qX-18)tg+=tag3(st.car,1.9,'AYDINLATMA YOK · SERT VİRAJ','#ffd60a','#111');else tg+=tag3(st.bar,2.2,'LEVHALAR KAPANIŞIN DİBİNDE','#ff453a')",
+  "tagsS": "tg+=tag3(st.car,1.9,'KİM KUSURLU?','#ff453a')",
+  "hookMain": "“YOLDA<br>UYARI LEVHASI VARSA<br><span style=\"color:#ffb15c;font-size:1.25em\">İDARE</span><br>SORUMLU OLMAZ”"
+ }
+]

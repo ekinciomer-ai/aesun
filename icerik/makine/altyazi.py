@@ -1,7 +1,7 @@
 """altyazi.py <ses_klasoru_onek> <is.json> <hiz> <dur.json> <altyazi.json> <anlatim.wav> : sesleri kırpar, süreleri ve kelime zamanlarını çıkarır"""
 import sys, json, subprocess, numpy as np, re, wave
 ON, IS, HIZ, DUR, ALT, CIK = sys.argv[1:7]; HIZ = float(HIZ); SR = 48000; P = json.load(open(IS))['parcalar']; D = []; G = []; mix = []; t0 = 0
-RAK = {'on dört kilo': '14 kilo', 'iki yüz yetmiş sekiz': '278', 'yüz yirmi': '120', 'yüz kırk dört': '144', 'on altıyla': "16'yla", 'otuz santim': '30 santim', 'iki milim': '2 milim', 'iki ton': '2 ton', 'dokuz kat ': '9 kat ', 'dokuz katına': '9 katına'}
+RAK = json.load(open(sys.argv[7])) if len(sys.argv) > 7 else {}
 for n, p in enumerate(P):
     r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', f"{ON}{p['ad']}.mp3", '-af', f'atempo={HIZ}', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
     a = np.frombuffer(r, np.float32); k = SR // 100; e = np.sqrt(np.mean(a[:len(a) // k * k].reshape(-1, k) ** 2, 1)); es = max(.006, e.max() * .035); on = np.where(e > es)[0]

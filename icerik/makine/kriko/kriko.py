@@ -259,7 +259,7 @@ PED = [torna('ped', [(0, 0), (3.6, 0), (3.6, 1.2), (2.6, 1.6), (2.6, 13.4), (4.6
 BLK = kutu('blok', (-31.5, -31.5, 15), (31.5, 31.5, 78), DOKUM, 'yuk', 1.6)
 def yazi(t, size, loc, g, mt, font='M900.ttf', ex=.12, off=.0):
     c = bpy.data.curves.new(t, 'FONT'); c.body = t; c.size = size; c.align_x = 'CENTER'; c.align_y = 'CENTER'; c.extrude = ex; c.offset = off * size
-    fp = os.path.join(os.path.dirname(os.path.abspath(__file__)), font)
+    fp = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'font', font)
     if os.path.exists(fp): c.font = bpy.data.fonts.load(fp)
     c.materials.append(mt); o = bpy.data.objects.new(t, c); o.location = loc; o.rotation_euler = (PI / 2, 0, 0); return ekle(o, g)
 Y_ = [yazi('2 TON', 13, (4, -31.55, 41), 'yuk', BEYAZ), yazi('ÇELİK BLOK', 4.6, (4, -31.55, 31.5), 'yuk', BEYAZ)]

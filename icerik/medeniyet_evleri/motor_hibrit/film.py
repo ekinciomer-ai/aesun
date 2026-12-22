@@ -202,6 +202,11 @@ def kare(n):
         elif oz=='kaldir':
             q=ease((tt-.2)/1.7);f=cek(im(c['alt']),M) if q>0 else cek(a,M)
             if 0<q<1:parca_ciz(f,M,parcalar(c['g'],[c['ids']])[0],0,-2300*q**1.3)
+        elif oz=='genis':   # göz yanılması: cephenin hayali iki yana açılır
+            p=parcalar(c['g'],[c['ids']])[0];f=cek(a,M);q=ease((tt-c.get('b0',.4))/1.3)
+            if q>0 and p is not None:
+                sp,x,y=p;h,w=sp.shape[:2];z=float(M[0,0]);w2=int(w*z*(1+c['oran']*q));S=cv2.resize(sp,(w2,int(h*z)),interpolation=cv2.INTER_AREA);cx,X0=(x+w/2)*z+M[0,2],y*z+M[1,2];f=cv2.convertScaleAbs(f,alpha=1-.25*q)
+                kn=cv2.morphologyEx((S[...,3]>127).astype(np.uint8),cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(23,23)));blit(f,S,cx-w2/2,X0,.55*q);kk=np.zeros((*S.shape[:2],4),np.uint8);cv2.drawContours(kk,cv2.findContours(kn,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)[0],-1,(40,205,255,255),5,cv2.LINE_AA);G2=[(sp,x,y)];parca_ciz(f,M,G2[0]);blit(f,kk,cx-w2/2,X0,q)
         elif oz=='yikil':
             f=cek(im(c['alt']),M) if tt>.35 else cek(a,M)
             if tt>.35:
@@ -248,6 +253,9 @@ def kare(n):
     for e in c.get('etiket',[]):etiket(f,M,e,t-c['b'])
     if t>=T['yer']:
         k=kutu(c.get('yer',B['yer']),'t');blit(f,k,W/2-k.shape[1]/2,168,min(1,(t-T['yer'])/.3))
+    if c.get('not'):
+        y0,b0=c['not'][:2];q=min(1,max(0,(t-c['b']-b0)/.3))
+        if q>0:k=kutu(y0,c['not'][2] if len(c['not'])>2 else 't');blit(f,k,W/2-k.shape[1]/2,1575,q)
     if c.get('yil'):yil(f,c,t)
     altyazi(f,t);cv2.rectangle(f,(0,0),(int(W*t/T['sure']),9),(59,212,255),-1)
     return f

@@ -5,6 +5,8 @@ from scipy.signal import butter, sosfilt
 HAM, SES, FON, KON, OUT = sys.argv[1:6]; TEST = [int(x) for x in sys.argv[6].split(',')] if len(sys.argv) > 6 else None
 FPS = 24; W, H = 1080, 1920; SR = 48000
 D = json.load(open('dur.json')); T0 = np.r_[0, np.cumsum(D)]; TOT = T0[-1]; NF = int(round(TOT*FPS)); PT = json.load(open(KON))
+CEV = {'MEYVESİNİ': ('THIS PLANT', 'ESTA PLANTA'), 'TOPRAĞA GÖMEN BİTKİ': ('BURIES ITS FRUIT', 'ENTIERRA SU FRUTO'), 'KÖK': ('ROOT', 'RAÍZ'), 'BAKLAGİL': ('LEGUME', 'LEGUMBRE'), 'nohut · fasulye · yer fıstığı': ('beans · chickpeas · peanuts', 'frijol · garbanzo · cacahuate'), 'SABAH: AÇAR': ('MORNING: OPENS', 'MAÑANA: ABRE'), 'KISA SÜREDE: SOLAR': ('SOON: FADES', 'PRONTO: SE MARCHITA'), 'GİNOFOR': ('PEG', 'GINÓFORO'), '2 cm': ('1 in', L_('2 cm')), '8 cm': ('3 in', L_('8 cm')), 'KARANLIKTA DURUR': ('STOPS IN THE DARK', 'SE DETIENE EN LO OSCURO'), 'KABUK': ('SHELL', 'CÁSCARA'), 'FISTIK': ('PEANUT', 'CACAHUATE'), 'KURUR': ('DRIES UP', 'SE SECA'), 'KALSİYUM': ('CALCIUM', 'CALCIO'), 'topraktan doğrudan kabuğa': ('from soil straight to shell', 'del suelo a la cáscara'), 'BOŞ KABUK': ('EMPTY SHELL', 'CÁSCARA VACÍA'), 'TOPRAĞI GEVŞET': ('LOOSEN THE SOIL', 'AFLOJA LA TIERRA'), 'YOLU AÇILIR': ('PATH IS CLEAR', 'CAMINO LIBRE')}
+DIL = os.environ.get('DIL', 'tr'); L_ = lambda x: x if DIL == 'tr' else CEV[x][DIL == 'es']
 ON = .12                                         # ses, bölüm başından bu kadar sonra
 IS = json.load(open(os.environ.get('METIN', 'metin.json')))
 def oku(p):
@@ -53,7 +55,7 @@ for i, m in enumerate(IS):
 flat = [(t0+g[0][1], g, t0) for t0, g in CAP]
 # ---- yazı
 FT = cairo.ToyFontFace('Montserrat', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); FP = cairo.ToyFontFace('Poppins ExtraBold', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
-def up(s): return s.replace('i', 'İ').replace('ı', 'I').upper()
+def up(s): return s.replace('i', 'İ').replace('ı', 'I').upper() if DIL == 'tr' else s.upper()
 def yaz(c, s, x, y, sz, col=(1, 1, 1), out=12, a=1, ank='c'):
     c.set_font_face(FP); c.set_font_size(sz); e = c.text_extents(s); x0 = x-(e[4]/2 if ank == 'c' else e[4] if ank == 'r' else 0)
     c.move_to(x0, y); c.text_path(s); c.set_line_join(cairo.LINE_JOIN_ROUND); c.set_source_rgba(0.05, .03, .02, .92*a); c.set_line_width(out); c.stroke_preserve(); c.set_source_rgba(*col, a); c.fill(); return e[4]
@@ -72,44 +74,44 @@ def ciz(c, f):
     def anim(a, b, d=.45): return cl((u*D[i]-a*D[i])/d)*cl((b*D[i]-u*D[i])/.2)
     if i == 0 or (i == 9 and u > .93):
         a = 1-cl((u-.30)/.06) if i == 0 else 0
-        if a > 0: yaz(c, 'MEYVESİNİ', W/2, 262, 104, (1, 1, 1), 20, a); yaz(c, 'TOPRAĞA GÖMEN BİTKİ', W/2, 360, 78, SARI, 18, a)
+        if a > 0: yaz(c, L_('MEYVESİNİ'), W/2, 262, 104, (1, 1, 1), 20, a); yaz(c, L_('TOPRAĞA GÖMEN BİTKİ'), W/2, 360, 78, SARI, 18, a)
     if i == 1:
-        etiket(c, 'KÖK', P['kok'][0]+10, P['kok'][1]+190, P['kok'][0]+270, P['kok'][1]+270, anim(.20, .50), KIR); a = anim(.48, .98)
-        if a: k = pop(a); c.save(); c.translate(W/2, 330); c.scale(k, k); yaz(c, 'BAKLAGİL', 0, 0, 112, YES, 20); yaz(c, 'nohut · fasulye · yer fıstığı', 0, 74, 46, (1, 1, 1), 12); c.restore()
+        etiket(c, L_('KÖK'), P['kok'][0]+10, P['kok'][1]+190, P['kok'][0]+270, P['kok'][1]+270, anim(.20, .50), KIR); a = anim(.48, .98)
+        if a: k = pop(a); c.save(); c.translate(W/2, 330); c.scale(k, k); yaz(c, L_('BAKLAGİL'), 0, 0, 112, YES, 20); yaz(c, L_('nohut · fasulye · yer fıstığı'), 0, 74, 46, (1, 1, 1), 12); c.restore()
     if i == 2:
         a = anim(.04, .62, .3); b = anim(.70, .99, .3)
-        if a: yaz(c, 'SABAH: AÇAR', W/2, 330, 84, SARI, 18, a)
-        if b: yaz(c, 'KISA SÜREDE: SOLAR', W/2, 330, 76, (1, .62, .3), 18, b)
-    if i == 3: etiket(c, 'GİNOFOR', *P['uc'], min(P['uc'][0]+190, 800), P['uc'][1]-250, anim(.70, 1.0), SARI, 74)
+        if a: yaz(c, L_('SABAH: AÇAR'), W/2, 330, 84, SARI, 18, a)
+        if b: yaz(c, L_('KISA SÜREDE: SOLAR'), W/2, 330, 76, (1, .62, .3), 18, b)
+    if i == 3: etiket(c, L_('GİNOFOR'), *P['uc'], min(P['uc'][0]+190, 800), P['uc'][1]-250, anim(.70, 1.0), SARI, 74)
     if i == 4:
         a = anim(.50, 1., .5)
         if a:
-            x = P['z0'][0]-60; x = max(150, min(x, 300)); y0, y2, y8 = P['z0'][1], P['z2'][1], P['z8'][1]; ye = y0+(y8-y0)*a
+            x = P['z0'][0]-60; x = max(150, min(x, 300)); y0, y2, y8 = P['z0'][1], P['z2'][1], P['z8'][1]; y2, y8 = (y2, y8) if DIL != 'en' else (y0+(y8-y0)*.3175, y0+(y8-y0)*.9525); ye = y0+(y8-y0)*a
             for lw, cc in ((14, (.05, .03, .02, .8)), (6, (1, 1, 1, 1))): c.set_line_width(lw); c.set_source_rgba(*cc); c.move_to(x, y0); c.line_to(x, ye); c.stroke()
-            for j in range(9):
-                y = y0+(y8-y0)*j/8
-                if y <= ye: L = 34 if j in (0, 2, 8) else 18; c.set_line_width(6); c.set_source_rgba(1, 1, 1, 1); c.move_to(x-L/2, y); c.line_to(x+L/2, y); c.stroke()
-            yaz(c, '2 cm', x+40, y2+18, 56, SARI, 13, cl((a-.3)*4), 'l'); yaz(c, '8 cm', x+40, y8+18, 56, SARI, 13, cl((a-.95)*20), 'l')
+            for j in range(9 if DIL != 'en' else 7):
+                y = y0+(y8-y0)*j/(8 if DIL != 'en' else 6)
+                if y <= ye: L = 34 if j in (0, 2, 8 if DIL != 'en' else 4, 6 if DIL == 'en' else 0) else 18; c.set_line_width(6); c.set_source_rgba(1, 1, 1, 1); c.move_to(x-L/2, y); c.line_to(x+L/2, y); c.stroke()
+            yaz(c, L_('2 cm'), x+40, y2+18, 56, SARI, 13, cl((a-.3)*4), 'l'); yaz(c, L_('8 cm'), x+40, y8+18, 56, SARI, 13, cl((a-.95)*20), 'l')
     if i == 5:
         a = anim(.08, .34, .3)
-        if a: yaz(c, 'KARANLIKTA DURUR', W/2, 330, 80, (1, 1, 1), 18, a)
-        etiket(c, 'KABUK', P['kapsul'][0]+60, P['kapsul'][1]-20, P['kapsul'][0]+150, P['kapsul'][1]-330, anim(.44, .68), SARI, 66)
-        etiket(c, 'FISTIK', P['kapsul'][0]+130, P['kapsul'][1]-10, P['kapsul'][0]+190, P['kapsul'][1]-330, anim(.80, .99), YES, 66)
-    if i == 6: etiket(c, 'KURUR', *P['kuru'], P['kuru'][0]+210, P['kuru'][1]-420, anim(.50, .98), KIR, 78)
+        if a: yaz(c, L_('KARANLIKTA DURUR'), W/2, 330, 80, (1, 1, 1), 18, a)
+        etiket(c, L_('KABUK'), P['kapsul'][0]+60, P['kapsul'][1]-20, P['kapsul'][0]+150, P['kapsul'][1]-330, anim(.44, .68), SARI, 66)
+        etiket(c, L_('FISTIK'), P['kapsul'][0]+130, P['kapsul'][1]-10, P['kapsul'][0]+190, P['kapsul'][1]-330, anim(.80, .99), YES, 66)
+    if i == 6: etiket(c, L_('KURUR'), *P['kuru'], P['kuru'][0]+210, P['kuru'][1]-420, anim(.50, .98), KIR, 78)
     if i == 7:
         a = anim(.14, .58, .4)
-        if a: k = pop(a); c.save(); c.translate(W/2, 330); c.scale(k, k); yaz(c, 'KALSİYUM', 0, 0, 104, MAV, 20); yaz(c, 'topraktan doğrudan kabuğa', 0, 74, 48, (1, 1, 1), 12); c.restore()
-        etiket(c, 'BOŞ KABUK', P['zayif'][0], P['zayif'][1], W/2, 330, anim(.74, .99), KIR, 84)
+        if a: k = pop(a); c.save(); c.translate(W/2, 330); c.scale(k, k); yaz(c, L_('KALSİYUM'), 0, 0, 104, MAV, 20); yaz(c, L_('topraktan doğrudan kabuğa'), 0, 74, 48, (1, 1, 1), 12); c.restore()
+        etiket(c, L_('BOŞ KABUK'), P['zayif'][0], P['zayif'][1], W/2, 330, anim(.74, .99), KIR, 84)
     if i == 8:
         a = anim(.22, .66, .3); b = anim(.72, .99, .3)
-        if a: yaz(c, 'TOPRAĞI GEVŞET', W/2, 330, 86, SARI, 18, a)
-        if b: yaz(c, 'YOLU AÇILIR', W/2, 330, 92, YES, 18, b)
+        if a: yaz(c, L_('TOPRAĞI GEVŞET'), W/2, 330, 86, SARI, 18, a)
+        if b: yaz(c, L_('YOLU AÇILIR'), W/2, 330, 92, YES, 18, b)
     # altyazı
     k = [j for j, q in enumerate(flat) if q[0] <= t+.02]
     if k and SES != 'yok' or k and TEST:
         s, g, t0 = flat[k[-1]]; son = t0+g[-1][2]
         if t < son+.35 and (k[-1]+1 == len(flat) or t < flat[k[-1]+1][0]):
-            sz = 82; c.set_font_face(FP); c.set_font_size(sz); ws = [up(re.sub(r'[,.…]', '', q[0])) for q in g]; adv = [c.text_extents(z)[4] for z in ws]; bos = 26; tw = sum(adv)+bos*(len(ws)-1)
+            sz = 82; c.set_font_face(FP); c.set_font_size(sz); ws = [up(re.sub(r'[,.…¡]', '', q[0])) for q in g]; adv = [c.text_extents(z)[4] for z in ws]; bos = 26; tw = sum(adv)+bos*(len(ws)-1)
             if tw > 940: sz *= 940/tw; adv = [a*940/tw for a in adv]; tw = 940-bos*0
             sc = .86+.14*pop((t-s)/.14); c.save(); c.translate(W/2, 1430); c.scale(sc, sc); x = -tw/2
             for q, z, a in zip(g, ws, adv): ak = t0+q[1] <= t+.03; ak = ak and t < t0+q[2]+.03; yaz(c, z, x, 0, sz, SARI if ak else (1, 1, 1), 17, 1, 'l'); x += a+bos

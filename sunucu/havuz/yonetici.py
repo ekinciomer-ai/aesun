@@ -47,7 +47,9 @@ YENI_HESAP_GUN = 30          # hesap açılışından bu kadar gün "yeni hesap"
 SINIR_YENI = 1               # yeni hesapta günlük en fazla video (platform başına)
 SINIR_NORMAL = 4             # sonrasında bir kanalda günlük en fazla video (platform başına) · Ömer 16.11.2026
 SINIR_KANAL_UST = 4          # ayar dosyası ne derse desin bir kanalda günde 4'ü geçmez · Ömer 16.11.2026
-SINIR_TOPLAM = 96             # bütün kanallar toplamı: günde en fazla 8 video (platform başına) · Ömer 16.11.2026 · Ömer 10.12.2026: kanal başına 6-8, toplam sınır 96'ya açıldı
+SINIR_TOPLAM = 400            # bütün kanallar toplamı: günde en fazla 8 video (platform başına) · Ömer 16.11.2026 · Ömer 10.12.2026: kanal başına 6-8, toplam sınır 96'ya açıldı
+SERI_GUNLUK = 2              # aynı kanalda her seri günde en fazla 2 video · Ömer 22.12.2026 ("tüm limitleri artır, her seri için günde 2"); sinirlar.json "seri_gunluk" ile değişir
+SERI_ARA_SAAT = 4            # aynı serinin iki videosu arası en az saat (arka arkaya düşmesin)
 MIN_ARA_SAAT = 3             # aynı kanal + platformda iki yayın arası en az saat
 SINIR_DOSYA = f"{KOK}/sinirlar.json"   # {"kanal": {"acilis": "YYYY-MM-DD", "gunluk": n, "ara_saat": n, "saatler": ["19:30"]}, "varsayilan": {...}}
 # Plan saatleri (Türkiye saati): kitleye göre varsayılan yayın saatleri; sinirlar.json "saatler" ile değiştirilebilir.
@@ -219,10 +221,10 @@ def tetik_onay(kod, notu=""):
     for v in idx.values():
         z = zaman_oku(v.get("kart", {}).get("yayin_zamani")) if v.get("durum") in ("kuyrukta", "yayinda", "onaylandi") else None
         if z:
-            for p in v["kart"].get("platformlar", []): planli.append((v["kart"].get("kanal"), p, z))
+            for p in v["kart"].get("platformlar", []): planli.append((v["kart"].get("kanal"), p, z, v["kart"].get("seri")))
     bas = datetime.now(IST) + timedelta(minutes=90); secilen = None
     for gun in range(8):
-        for hm in sorted(saatler_al(k["kanal"])):
+        for hm in saat_sirasi(k["kanal"]):
             h, m = map(int, hm.split(":"))
             aday = (bas.replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=gun)).replace(hour=h, minute=m)
             if aday < bas: continue
@@ -283,6 +285,20 @@ def saatler_al(kanal):
     return PLAN_SAAT.get(kanal, ["19:30"])
 
 
+def ayar_al(kanal):
+    try:
+        d = json.load(open(SINIR_DOSYA, encoding="utf-8"))
+        return {**d.get("varsayilan", {}), **d.get(kanal, {})}
+    except Exception:
+        return {}
+
+
+def saat_sirasi(kanal):
+    """"oncelikli": true ise saatler yazıldığı sırayla denenir (önce iyi saatler dolar), yoksa günün sırasıyla."""
+    st = saatler_al(kanal)
+    return st if ayar_al(kanal).get("oncelikli") else sorted(st)
+
+
 def planla(sessiz=False):
     """Yayın planını yönetici yapar. Zamanı olmayan onay_bekliyor/onaylandi işlere ilk uygun saati verir.
     onay_bekliyor → kart.plan_zamani (öneri; Ömer 'evet' derse yayın zamanı olur); onaylandi → yayin_zamani.
@@ -292,7 +308,7 @@ def planla(sessiz=False):
         k = it.get("kart", {})
         z = zaman_oku(k.get("yayin_zamani")) if it.get("durum") in ("kuyrukta", "yayinda", "onaylandi") else None
         if z:
-            for p in k.get("platformlar", []): planli.append((k.get("kanal"), p, z))
+            for p in k.get("platformlar", []): planli.append((k.get("kanal"), p, z, k.get("seri")))
     bekleyen = [(kod, it) for kod, it in idx.items() if it.get("durum") in ("onay_bekliyor", "onaylandi")
                 and not it["kart"].get("yayin_zamani") and not it["kart"].get("bekletme")]
     for it in idx.values():  # bekletilen işlerin eski önerisi silinir (plana girmez)
@@ -308,7 +324,7 @@ def planla(sessiz=False):
             odak_sonu = datetime.fromisoformat(ODAK_SON).replace(tzinfo=IST) + timedelta(days=1)
             bas = max(bas, odak_sonu)  # odak dönemi dışı seri: odak bitince
         for gun in range(90):
-            for hm in sorted(saatler_al(k["kanal"])):
+            for hm in saat_sirasi(k["kanal"]):
                 h, m = map(int, hm.split(":"))
                 aday = (bas + timedelta(days=gun)).replace(hour=h, minute=m)
                 dene = dict(k, yayin_zamani=aday.isoformat(timespec="minutes"))
@@ -318,7 +334,7 @@ def planla(sessiz=False):
         if not secilen:
             continue
         zs = secilen.isoformat(timespec="minutes")
-        for p in k.get("platformlar", []): planli.append((k["kanal"], p, secilen))
+        for p in k.get("platformlar", []): planli.append((k["kanal"], p, secilen, k.get("seri")))
         if it["durum"] == "onaylandi":
             k["yayin_zamani"] = zs; olay(it, f"yönetici planı: yayın {secilen:%d.%m %H:%M}")
         else:
@@ -344,8 +360,14 @@ def kilit_kontrol(kod, k, platform, planli):
     if not t:
         return ("yayın zamanı okunamadı", None)
     gunluk, ara, tur = sinir_al(k["kanal"])
-    ayni = [z for (kn, p, z) in planli if kn == k["kanal"] and p == platform and z]
-    hepsi = [z for (kn, p, z) in planli if p == platform and z]
+    ay = ayar_al(k["kanal"])
+    if platform != "youtube":  # YouTube dışı platformların sınırı ayrıdır, YouTube artışından etkilenmez
+        gunluk, ara = min(gunluk, int(ay.get("diger_gunluk", gunluk))), max(ara, float(ay.get("diger_ara_saat", ara)))
+    # planli satırı: (kanal, platform, zaman[, seri]); eski betikler seri vermeyebilir
+    ayni = [q[2] for q in planli if q[0] == k["kanal"] and q[1] == platform and q[2]]
+    hepsi = [q[2] for q in planli if q[1] == platform and q[2]]
+    seri = k.get("seri"); s_gun = int(ay.get("seri_gunluk", SERI_GUNLUK)); s_ara = float(ay.get("seri_ara_saat", SERI_ARA_SAAT))
+    seridekiler = [q[2] for q in planli if len(q) > 3 and seri and q[3] == seri and q[0] == k["kanal"] and q[1] == platform and q[2]]
     try:
         toplam = int(json.load(open(SINIR_DOSYA, encoding="utf-8")).get("varsayilan", {}).get("toplam_gunluk", SINIR_TOPLAM))
     except Exception:
@@ -358,6 +380,11 @@ def kilit_kontrol(kod, k, platform, planli):
         # Ömer'in tek seferlik istisnası (kartta "toplam_sinir_istisna": "YYYY-MM-DD"): yalnız o gün, yalnız toplam sınır atlanır
         if sum(1 for z in hepsi if z.date() == x.date()) >= toplam and k.get("toplam_sinir_istisna") != x.strftime("%Y-%m-%d"):
             return f"{x:%d.%m} günü {platform} toplam sınırı dolu (tüm kanallar {toplam}/gün)"
+        if sum(1 for z in seridekiler if z.date() == x.date()) >= s_gun:
+            return f"{x:%d.%m} günü '{seri}' serisinin sınırı dolu ({s_gun}/gün)"
+        for z in seridekiler:
+            if abs((x - z).total_seconds()) < s_ara * 3600:
+                return f"aynı serinin {z:%d.%m %H:%M} yayınına {s_ara:g} saatten yakın"
         for z in ayni:
             if abs((x - z).total_seconds()) < ara * 3600:
                 return f"{z:%d.%m %H:%M} yayınına {ara:g} saatten yakın"
@@ -384,7 +411,7 @@ def yonlendir():
     for it in idx.values():
         if it.get("durum") in ("kuyrukta", "yayinda"):
             for p in it["kart"].get("platformlar", []):
-                planli.append((it["kart"].get("kanal"), p, zaman_oku(it["kart"].get("yayin_zamani"))))
+                planli.append((it["kart"].get("kanal"), p, zaman_oku(it["kart"].get("yayin_zamani")), it["kart"].get("seri")))
     for kod, it in sorted(idx.items(), key=lambda x: str(x[1].get("kart", {}).get("yayin_zamani") or "")):
         if it.get("durum") != "onaylandi":
             continue
@@ -400,7 +427,7 @@ def yonlendir():
             print(f"NOT: KİLİT {kod} bekletildi · {metin}"); continue
         it.pop("kilit", None)
         for p in pl:
-            planli.append((k["kanal"], p, zaman_oku(k["yayin_zamani"])))
+            planli.append((k["kanal"], p, zaman_oku(k["yayin_zamani"]), k.get("seri")))
         if "youtube" in pl:
             os.makedirs("/opt/aesun/video_bekleyen", exist_ok=True)
             shutil.copy2(it["dosya"], f"/opt/aesun/video_bekleyen/{kod}.mp4")

@@ -23,7 +23,7 @@ idx = Y.yukle(); planli = []
 for it in idx.values():
     z = Y.zaman_oku(it["kart"].get("yayin_zamani")) if it.get("durum") in ("kuyrukta", "yayinda", "onaylandi") else None
     if z:
-        for p in it["kart"].get("platformlar", []): planli.append((it["kart"].get("kanal"), p, z))
+        for p in it["kart"].get("platformlar", []): planli.append((it["kart"].get("kanal"), p, z, it["kart"].get("seri")))
 simdi = datetime.now(Y.IST); cikti = []
 for kod in sorted(k for k in idx if k.startswith("NY_MAKINE_")):
     it = idx[kod]; kf = f"sunucu/havuz/karar/{kod}.json"
@@ -43,7 +43,7 @@ for kod in sorted(k for k in idx if k.startswith("NY_MAKINE_")):
         print(f"NOT: {kod} {z:%d.%m %H:%M} uygun değil: {neden[0]}")
     else: print(f"NOT: HATA {kod} zamanlanamadı"); continue
     kk = it["kart"]; kk["yayin_zamani"] = k["yayin_zamani"]; it["durum"] = "kuyrukta"; it["onay"] = {"karar": "evet", "zaman": Y.simdi(), "not": kr.get("not", "")}
-    Y.olay(it, f"Ömer kararı: evet · {kr.get('not','')} · yayın {z:%d.%m %H:%M}"); planli.append((kk["kanal"], "youtube", z))
+    Y.olay(it, f"Ömer kararı: evet · {kr.get('not','')} · yayın {z:%d.%m %H:%M}"); planli.append((kk["kanal"], "youtube", z, kk["seri"]))
     os.makedirs("/opt/aesun/video_bekleyen", exist_ok=True); shutil.copy2(it["dosya"], f"/opt/aesun/video_bekleyen/{kod}.mp4")
     cikti.append({"kod": kod, "kanal": kk["kanal"], "baslik": kk["baslik"], "aciklama": kk["aciklama"], "etiketler": kk.get("etiketler", []), "kategori": kk.get("kategori", "27"),
                   "publishAt": kk["yayin_zamani"], "sentetik": bool(kk["sentetik"]), "seri": kk["seri"], "tur": kk["format"], "sunucu_video": f"{kod}.mp4",

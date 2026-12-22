@@ -19,3 +19,26 @@ Bugün on iki bin kitap, cebindeki telefona sığıyor. Peki senden geriye, hang
 - https://en.wikipedia.org/wiki/Library_of_Celsus (çift duvar, nişler, 1970–1978 yeniden kurulum)
 - https://freidok.uni-freiburg.de/fedora/objects/freidok:4986/datastreams/FILE1/content (V. M. Strocka: apsis altındaki mezar odası, bal rengi mermer sütunlar)
 Not: Babanın bıraktığı para kaynaklarda çelişkili (23.000 / 25.000), kullanılmadı.
+
+
+## v3 (yayınlanan metin: bugünden geriye)
+
+Burası bugünkü Efes. Otlar, kırık taşlar ve ayakta tek bir cephe. Hadi, zamanı geri saralım.
+
+Elli yıl önce, bu cephe de yerdeydi. Arkeologlar taşları tek tek yerine koydu.
+
+Bin yıl önce. Onu yere seren, büyük bir depremdi.
+
+İki yüz altmış iki yılı. Yangın, içerideki kitapları kül etti. Biraz daha geri gidelim. Raflar yeniden doluyor.
+
+Şimdi bütün şehri geri saralım. Evler yükseliyor, sokaklar doluyor. Ve işte, Efes'in en medeni çağı. Yaklaşık bin dokuz yüz yıl önce.
+
+Limanda gemiler, sağda büyük çarşı, solda zenginlerin yamaç evleri. Bu evlerde akan su, hatta yerden ısıtma vardı.
+
+Ve tam ortada, Celsus Kütüphanesi.
+
+Cepheyi kaldıralım. İçeride, yaklaşık on iki bin rulo kitap. Salonun altında ise, Celsus'un mezarı.
+
+Bugün o cephenin önünde durursan, unutma: arkasında koca bir şehir vardı. Peki sen, hangi güne gitmek isterdin?
+
+Kaynaklar: https://www.worldhistory.org/Library_of_Celsus/, https://en.wikipedia.org/wiki/Library_of_Celsus, https://www.world-archaeology.com/features/ephesus-4/

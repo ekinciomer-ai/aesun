@@ -1,0 +1,16 @@
+import glob,os,cv2,math
+from multiprocessing import Pool
+# sahne: (kamera yolu, hedef, kal, pus)
+Y={'V4':(lambda u:((66-34*u,-104+44*u,72-36*u),(-40,-44,14)),2.6,230),'V5':(lambda u:((36-20*u,-80+36*u,58-31*u),(1.5,0,9)),2.6,260),'D5':(None,3.4,0),'S4':(None,4.,0)}
+def f(p):
+    cv2.setNumThreads(1);from boya import boya
+    n=os.path.basename(p)[:-4];o=f'anim/{n}.jpg'
+    if os.path.exists(o):return
+    ad,q=n.split('_');u=int(q)/(NF-1);u=u*u*(3-2*u)*.6+u*.4;yol,kal,pus=Y[ad]
+    if yol:a,b=yol(u);uz=math.log(math.dist(a,b))+.15;kal+=1.0*u
+    else:uz=3.4 if ad=='D5' else 2.2
+    r,_,_=boya(p,uz0=uz,kal=kal,pus=pus);cv2.imwrite(o,cv2.resize(r,(1080,1920),interpolation=cv2.INTER_AREA),[1,95])
+NF=60
+if __name__=='__main__':
+    os.makedirs('anim',exist_ok=True)
+    with Pool(2) as q:q.map(f,sorted(glob.glob('exr/*_0??.exr')),1)

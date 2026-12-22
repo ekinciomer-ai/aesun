@@ -19,6 +19,6 @@ for sh in kurgu["sahneler"]:
     if sh.get("kam_bas"): env["KZ_KAM_BAS"] = sh["kam_bas"]
     if sh.get("hedef_bas"): env["KZ_HEDEF_BAS"] = sh["hedef_bas"]
     print(">>", sh["kod"], sh["kare"], toplam, "kare", flush=True)
-    subprocess.run([blender, "-b", "--factory-startup", "-P", os.path.join(BURADA, "sahne.py"), "--",
+    subprocess.run([blender, "-b", "--factory-startup", "-P", os.path.join(BURADA, os.environ.get("KZ_SAHNE", "sahne.py")), "--",
                     sh["kare"], os.path.join(klasor, "f_"), sh.get("olcek", "1.0"), ornek], env=env, check=True)
 print("HEPSI BITTI")

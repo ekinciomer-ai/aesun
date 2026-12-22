@@ -211,9 +211,18 @@ elif ad=='A6':
         for i in range(5):c.torna([(.05,.72),(.15,.80),(.18,.90)],x-1.2+i*.6,y+.1*(i%2),10)
         c.torna([(.12,.72),(.22,.95),(.10,1.2),(.13,1.28)],x+.3,y-.25,12)
     t.ob('ahsap',63);c.ob('altin',63,False);isik((0,-27,5.4),500,.5,(1,.5,.18));bitir(dict(NK,ates=(0,-27,3.9)),**G6)
+elif ad=='H6':
+    kam((5.2,-24.5,4.3),(.2,-8,4.0),27);teras(True,random.Random(1),False);tepe(True,random.Random(2));heykeller6('tam',random.Random(4));t=T();c=T();c2=T();P=[]
+    for j,(x,y) in enumerate(((-4.6,-13.2),(1.6,-13.6),(-1.4,-18.2),(6.6,-14.6))):
+        t.kutu(x-1.9,x+1.9,y-.5,y+.5,.72,.82);[t.kutu(x+a*1.65-.06,x+a*1.65+.06,y+b*.38-.06,y+b*.38+.06,0,.72) for a in(-1,1) for b in(-1,1)]
+        for i in range(6):c.torna([(.05,.82),(.15,.90),(.18,1.0)],x-1.5+i*.6,y+.12*(-1)**i,12)
+        c2.torna([(.12,.82),(.24,1.05),(.10,1.32),(.13,1.42)],x+.3,y+.05,14);c2.torna([(.10,.82),(.20,1.0),(.08,1.2),(.11,1.28)],x-1.0,y,14)
+        for i in range(3):P.append((x-1.2+i*1.2,y+.95,.03,.15*(i-1),((.75,.2),(.5,.5),(.8,-.1))[(i+j)%3]))
+        for i in range(2):P.append((x-.7+i*1.5,y-1.0,.03,pi+.2*(i-.5),((.6,.4),(.8,.0))[(i+j)%2]))
+    halk6(P+[(-8.5,-10.5,.03,.4),(8.9,-10.8,.03,-.5),(-7.8,-10.2,.03,-.8)]);t.ob('ahsap',63);c.ob('altin',63,False);c2.ob('kiremit',63,False);bitir(NK,**G6)
 elif ad=='C6':
     # tepenin kesiti: y=84 düzlemi; kamera önden
-    kam((0,-62,20),(0,84,15.5),46);r=random.Random(5);cy=84;v=[];f=[];N=60;H=50;R0=74
+    kam((0,-62,20),(0,84,21),50);r=random.Random(5);cy=84;v=[];f=[];N=60;H=50;R0=74
     pr=[(-R0+2*R0*i/N,H*max(0,1-abs(-1+2*i/N))) for i in range(N+1)]
     v=[(x,cy,z) for x,z in pr]+[(x,cy,-.01) for x,_ in pr];f=[(i,i+1,N+2+i,N+1+i) for i in range(N)];ob('kesit',v,f,'cakil2',80);T().kutu(-160,160,cy-.0,cy+40,-90,-.02).ob('kaya2',81);t=T();t2=T()
     for _ in range(4200):
@@ -223,7 +232,7 @@ elif ad=='C6':
     t.ob('cakil',82);t2.ob('tas',82);t=T()
     for _ in range(420):x,z=r.uniform(-60,60),r.uniform(-60,-2);s=r.uniform(.5,2.2);tirtik(t,x-s,x+s,cy-.2,cy+.2,z-s*.35,z+s*.35,r,s*.2)
     t.ob('kaya',83);T().kutu(-4.6,4.6,cy-.3,cy+.1,.0,5.2).ob('koyu',84);t=T()   # varsayılan oda: yalnız boş karanlık bir çerçeve
-    for a in((-5.2,-4.6,0,5.8),(4.6,5.2,0,5.8),(-5.2,5.2,5.2,5.8)):t.kutu(a[0],a[1],cy-.4,cy+.1,a[2],a[3])
+    for a in((-5.2,-4.61,0,5.2),(4.61,5.2,0,5.2),(-5.35,5.35,5.21,5.95)):t.kutu(a[0],a[1],cy-.4,cy+.1,a[2],a[3])
     t.ob('mermer',84);v=[];f=[]
     for i in range(41):
         x=-R0+2*R0*i/40;v+=[(x,cy,H*(1-abs(x)/R0)),(x*.0 if 0 else x*(1-.0),cy+30,H*max(0,(1-math.hypot(x,30)/R0)))]

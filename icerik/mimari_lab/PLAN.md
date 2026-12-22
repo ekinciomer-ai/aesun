@@ -51,6 +51,11 @@ Kendi tasarımımız olan evler: gerçek ölçülü plan, duvarlar yükselir, ç
 11. Köy evi yenileme: taş duvar kalır, içi değişir
 12. Yaşlılar için ev: basamaksız, geniş kapılı
 
+## Proje 4 — Uydudan Model (gerçek yer serisi)
+Gerçek bir yer seçilir: kıyı, sokak ve binalar OpenStreetMap'ten, yükseklik arazi verisinden gelir. 5 metrede bir izohips çizilir, tepelerin kotu yazılır.
+1. **İzmir, Urla İskele ve Karantina Adası:** 2.903 gerçek bina, 173 m'ye çıkan tepeler; Limantepe, zeytinyağı işliği, antik yol, 1865 karantina (önizleme hazır)
+2. Adaylar: Kaş, Amasra, Mardin, Uçhisar, Hasankeyf, Sığacık. Seçimi Ömer ve izleyici yapar.
+
 ## Kaynaklar
 - İlkokul 500 m, ortaokul 1000 m: Mekânsal Planlar Yapım Yönetmeliği m. 12 (dergipark 465677)
 - Yeşil alan 300 m içinde en az 0,5 hektar: Dünya Sağlık Örgütü önerisi (isglobalranking.org)
@@ -58,3 +63,4 @@ Kendi tasarımımız olan evler: gerçek ölçülü plan, duvarlar yükselir, ç
 - Atça: 1926'ya kadar organik doku (dergipark 4662974); plan 3 Ağustos 1926, 8 cadde, 45 derece (ekonomim.com, dergipark 514755); nüfus 7.563, 2022 (Wikipedia)
 - Atça sokakları: © OpenStreetMap katkıcıları. Video açıklamasına bu satır eklenir.
 - Atça'nın 1926 öncesi sokakları elde olmadığı için o sahne temsilîdir ve videoda öyle yazar. Ev konumları da sokak boyunca üretilmiştir.
+- Urla: harita © OpenStreetMap katkıcıları (açıklamaya eklenir); yükseklik Terrain Tiles (SRTM/EU-DEM). İşlik MÖ 6. yy: Ege Üniversitesi tezi (acikerisim.ege.edu.tr). Limantepe MÖ 4000 ve 12 İon kenti: izmir.ktb.gov.tr, goturkiye.com. Karantina 1865: Ege Üniversitesi açık erişim. İskender'in yolu: Wikipedia, Klazomenai. Antik yapılar temsilîdir.

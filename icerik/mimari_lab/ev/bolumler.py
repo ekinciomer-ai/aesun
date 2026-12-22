@@ -71,4 +71,4 @@ else:
     Z['sil']['kolt'].append([w(3,'açılınca')-.1,s[4]-.4]);Z['sil']['kyat']=[[-9,w(3,'açılınca')],[s[4]-.5,0]]
     q=s[2]-.2;Z['sil']['isk']=[[-9,q],[s[3]-.3,0]];Z['sil']['yal']=[[-9,w(2,'yalıtımla')-.3],[s[3]-.5,0]]
     Z['kaldir']={'cati':[[0,0],[s[3]+.15,0],[s[3]+1.2,14],[r-.2,14],[r+.8,0]],'asma':[[0,0],[s[5],1.5],[w(5,'Yatak')-.3,1.5],[w(5,'Yatak')+.9,0]]}
-Z['ef']=[];T.update(Z=Z,yatay=0);json.dump(T,open(f'{D}/{ad}.json','w'),ensure_ascii=False,indent=1);print(ad,T['sure'],[round(x,1) for x in s])
+Z['ef']={'avlu':lambda:[[s[1]+.1,5,.2],[s[2]+.1,8,.16],[w(2,'avluya')-.2,4,.12],[s[3]-.5,7,.14],[s[5],4,.14]],'dar':lambda:[[s[1]+.1,6,.13],[s[1]+.9,6,.13],[s[1]+1.7,7,.13],[s[3]+.4,6,.12],[s[6]-.2,4,.12]],'mini':lambda:[[s[1]+.1,4,.2],[s[2]-.1,9,.1],[w(2,'yalıtımla')-.2,8,.1],[s[3],4,.14],[w(4,'aslında')-.1,7,.09],[r,6,.15]]}[ad]();Z['gum']={'avlu':lambda:[s[3]+.2],'dar':lambda:[s[4]+.1],'mini':lambda:[s[3]+.15]}[ad]();T.update(Z=Z,yatay=0);json.dump(T,open(f'{D}/{ad}.json','w'),ensure_ascii=False,indent=1);print(ad,T['sure'],[round(x,1) for x in s])

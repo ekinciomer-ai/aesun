@@ -19,3 +19,6 @@ Kural (Ömer, 22 Ara 2026): ÜCRETLİ ARAÇ YOK. Görsel üretimi yalnız kodla.
 ## Ev Tasarımları (`ev/`)
 - `kit.js`: kapı ve pencere boşluklu duvar, doğrama, 25 mobilya, insan, araç, panel, katman zamanlaması. Her ev ayrı dosyadır (`avlu.js`, `dar.js`, `mini.js`).
 - `metin.py` seslendirme işini yazar; `bolumler.py <ev>` etiket, kamera ve zamanlamayı sesten kurar; `bak.sh <ev> 1 5 9` seçili kareleri çizer.
+
+## Uydudan Model (`urla/`)
+- `hazirla.py` harita ve yükseklik verisinden `veri.js` üretir; bina-yol ve bina-bina çakışması 0 olmadan devam edilmez. Arazi deseni 27 izohipsleri çizer (5 m ince, 25 m kalın).

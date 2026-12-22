@@ -1,0 +1,41 @@
+name: Kozmos bobrek render (Blender, 5to3 tarzi)
+# Ucretsiz bulut makinesinde paralel render; cikti kozmos-5to3d-cikti dalina sahne basina mp4 olarak yazilir.
+on: {push: {branches: [kozmos-5to3d-render]}}
+permissions: {contents: write}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy: {fail-fast: false, max-parallel: 12, matrix: {i: [0,1,2,3,4,5,6,7,8,9,10,11,12,13]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: sudo apt-get -qq update; sudo apt-get -qq install -y libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 >/dev/null; pip install -q bpy numpy scipy scikit-image
+      - name: Render
+        env: {SEK: "1"}
+        run: |
+          set -o pipefail
+          for s in k1 k2 k3 k4 k5 k6 k7 k8 k9; do n=$(python -c "import json;print(json.load(open('kareler4.json'))['$s'])")
+            python sahne4.py $s ${{ matrix.i }} $n 14 $n 1.3334 kare 4 2>&1 | grep -E "^(k[0-9]|kur)|Error|error"; done
+          ls kare/*.jpg | wc -l
+      - uses: actions/upload-artifact@v4
+        with: {name: "k${{ matrix.i }}", path: kare, retention-days: 2}
+  topla:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: kare, merge-multiple: true}
+      - run: |
+          sudo apt-get -qq update; sudo apt-get -qq install -y ffmpeg >/dev/null; mkdir -p cikti; ls kare/*.jpg | wc -l
+          for s in k1 k2 k3 k4 k5 k6 k7 k8 k9; do for q in 13 15 17 19; do ffmpeg -v error -y -framerate 30 -i kare/${s}_%04d.jpg -vf scale=1440:2560:flags=lanczos -c:v libx264 -preset slow -crf $q -pix_fmt yuv420p cikti/$s.mp4; [ $(stat -c %s cikti/$s.mp4) -lt 95000000 ] && break; done; done
+          python3 -c "
+          import json,glob,os
+          d={}
+          for p in glob.glob('kare/*.json'):
+              s,f=os.path.basename(p)[:-5].split('_');d.setdefault(s,{})[int(f)]=json.load(open(p))
+          json.dump(d,open('cikti/etiket.json','w'))"
+          ls -la cikti; cd cikti; git init -q -b kozmos-5to3d-cikti; git add -A; git -c user.name=kozmos-bot -c user.email=bot@users.noreply.github.com commit -q -m "bobrek sahneleri"
+          git push -q -f https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} kozmos-5to3d-cikti

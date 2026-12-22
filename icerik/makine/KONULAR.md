@@ -5,8 +5,8 @@ Yayınlanan ya da üretilen bölüm "Durum" sütununa yazılır. Aynı mekanizma
 | # | Konu | Kanca | Durum |
 |---|---|---|---|
 | 1 | Hidrolik kriko | Tek elle 2 ton | yayında 22.12.2026 19:00 |
-| 2 | Emniyet kemeri | Sert çekince neden kilitlenir | v2 (araç içi açılış) bitti, yükleme sırasında, 23.12 13:00; dokunma |
-| 3 | Asansör freni | Halat koparsa ne olur | bitti, yükleme sırasında, 23.12 19:00 |
+| 2 | Emniyet kemeri | Sert çekince neden kilitlenir | planlı 23.12.2026 13:00 (v2, araç içi açılış) |
+| 3 | Asansör freni | Halat koparsa ne olur | planlı 23.12.2026 19:00 |
 | 4 | Benzin pompası tabancası | Depo dolunca kendi kendine nasıl durur | |
 | 5 | Ofis koltuğu gazlı silindiri | Kolu çekince neden iner, bırakınca neden durur | |
 | 6 | Dikiş makinesi | İğne ipi alttan nasıl bağlar | |

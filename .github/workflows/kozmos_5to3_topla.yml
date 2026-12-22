@@ -1,0 +1,25 @@
+name: Kozmos 5to3 kareleri topla
+# is.json: {"run": render calismasi, "sahneler": [...], "cikti": dal adi}. Kareleri 1440x2560 mp4 yapar.
+on: {push: {branches: [kozmos-5to3-topla]}}
+permissions: {contents: write, actions: read}
+jobs:
+  topla:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: is
+        run: jq -r '"run=\(.run)\nsahneler=\(.sahneler|join(" "))\ncikti=\(.cikti)"' is.json >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with: {path: kare, pattern: "k*", merge-multiple: true, run-id: "${{ steps.is.outputs.run }}", github-token: "${{ github.token }}"}
+      - run: |
+          set -e
+          sudo apt-get -qq update; sudo apt-get -qq install -y ffmpeg >/dev/null; mkdir -p cikti; ls kare/*.jpg | wc -l
+          for s in ${{ steps.is.outputs.sahneler }}; do ffmpeg -v error -y -framerate 30 -i kare/${s}_%04d.jpg -vf scale=1440:2560:flags=lanczos -c:v libx264 -preset medium -crf 13 -pix_fmt yuv420p cikti/$s.mp4; done
+          python3 -c "
+          import json,glob,os
+          d={}
+          for p in glob.glob('kare/*.json'):
+              s,f=os.path.basename(p)[:-5].split('_');d.setdefault(s,{})[int(f)]=json.load(open(p))
+          json.dump(d,open('cikti/etiket.json','w'))"
+          ls -la cikti; cd cikti; git init -q -b ${{ steps.is.outputs.cikti }}; git add -A; git -c user.name=kozmos-bot -c user.email=bot@users.noreply.github.com commit -q -m "sahneler"
+          git push -q -f https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} ${{ steps.is.outputs.cikti }}

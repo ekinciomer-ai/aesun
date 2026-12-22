@@ -21,6 +21,27 @@ Yani günde 10 yükleme. Bu dosya günlük görevin iş tarifidir; harfiyen uygu
 | 4 | Devre Atölyesi | how-its-wired 3B devre dersi | `hat/devre/` |
 | 5 | Aslında Nasıl Çalışır? | Blender (bpy) gerçekçi kesit, so.thats.how | `hat/nasil/` |
 
+### Konu dağılımı (Ömer onayladı, 22.12.2026; 23.12.2026 partisinden itibaren)
+Seriler, tarzlar ve günlük 5 video aynı kalır; yalnız konu türü haftanın gününe göre seçilir (İstanbul günü). "Dijital" = internet, yazılım, yapay zekâ.
+
+| Gün | Çizim 1 | Çizim 2 | ASCII | Devre | Nasıl |
+|---|---|---|---|---|---|
+| Pzt | tesis | dijital | algoritma | elektrik | makine |
+| Sal | tesis | dijital | mekanik | elektrik | dijital |
+| Çar | tesis | dijital | mekanik | robot | makine |
+| Per | tesis | dijital | mekanik | elektrik | dijital |
+| Cum | tesis | dijital | algoritma | elektrik | makine |
+| Cmt | tesis | dijital | mekanik | robot | dijital |
+| Paz | tesis | dijital | mekanik | elektrik | makine |
+
+Haftalık toplam 35: dijital 12 (7 Çizim, 3 Nasıl, 2 ASCII algoritma), makine/mekanik 9, tesis 7, elektrik 5, robot 2.
+Hazırlığı başlamış ya da önceki videoda duyurulmuş konu önce biter; sonraki uygun günde tür dengelenir. Oyun tanıtımı, site listesi ve telefon ipucu konusu yapılmaz.
+Başlangıç konuları (sırayla, rakamlar kaynaktan doğrulanır):
+- Çizim, dijital: milyonlarca kişi aynı anda girince site neden çökmez (yük dağıtma); veri merkezi (güç + soğutma); denizaltı internet kablosu; videonun yakındaki sunucudan gelmesi (CDN); kartla ödemenin banka yolculuğu (08 temassız kart bölümünü tekrar etme).
+- Nasıl, dijital: yapay zekâ sohbeti cümleyi nasıl kurar; tarayıcıdaki kilit simgesi ne söyler, ne söylemez (kriptografi videosu var, asal sayıları tekrar etme). Nasıl, makine: V8 motor; otomatik vites; hava yastığı.
+- Devre, robot: servo motor; mesafe (park) sensörü. ASCII, algoritma: sıralama; ikili arama.
+- Kanalda zaten var, yapma: navigasyonda en kısa yol, GPS, QR kod, Wi-Fi, HGS, kripto şifreleme.
+
 DNA kartları: `hat/<seri>/dna_karti.md`. Konu listeleri: `hat/cizim/buyuk_sistemler.md`, `hat/cizim/icerik_fikirleri.md`, `hat/nasil/icerik_fikirleri.md`. Liste biterse aynı tarza uyan yeni konu bul (web araması, rakamları kaynaktan doğrula).
 
 ## İki aşamalı akış (ses kuyruğu saatler sürer)
@@ -48,7 +69,7 @@ Her çalışmada:
 - Metin: TR `hat/cizim/video/<konu>.json`, EN `hat/cizim/video/en/<konu>.json` (alanlar: `onek, cikti, son, bloklar[kare,sure,z,isaret,yazi,ses], kareler_dir, cikti_dir, marka`). EN `marka`: "Kozmos Lab · Drawing Set", imza "And that's how.".
 - Kurgu: `python3 kurgu.py <json> --parcalar <blok mp3 klasörü>` (b00.mp3…b99.mp3 + kelime json'ları).
 - Örnek: 12 tesis (GES…doğalgaz) TR+EN hazır; EN ses işleri `kozmos_cizimen_NN_<konu>_bKK_en`.
-- 19.12: 13 jeotermal santral, 14 şeker fabrikası (sayfa + kareler + TR/EN metin). Sonra: 15 rafineri, 16 tuğla, 17 biyogaz, 18 lastik, 19 gübre/amonyak, 20 deniz suyu arıtma (22.12). Sıradaki önerilen: cam şişe, kâğıt, veri merkezi soğutma, tuz fabrikası.
+- 19.12: 13 jeotermal santral, 14 şeker fabrikası (sayfa + kareler + TR/EN metin). Sonra: 15 rafineri, 16 tuğla, 17 biyogaz, 18 lastik, 19 gübre/amonyak, 20 deniz suyu arıtma (22.12). Sıradaki tesis önerisi: tuz fabrikası (cam şişe 06 ve kâğıt 09 yapıldı). Dijital konular yukarıdaki dağılımda.
 
 ### ASCII Sistem Turu (TR + EN)
 - `hat/ascii/<seri>/{engine,scenes_*,render_*,audio_*}.py`, ortak `hat/ascii/ortak/{dil,altyazi,duzelt}.py`.
@@ -62,7 +83,7 @@ Her çalışmada:
 - `hat/devre/<konu>.html` + `motor.js` + `stil.css`; kareler `kareler.mjs`; ses `ses_v3.py`; karışım `mix.py`.
 - EN: sayfanın `<konu>_en.html` kopyası (metinler çevrilmiş), `altyazi_<konu>_en.json`, `zaman_<konu>_en.json`.
 - Yeni konu karışımı: `devre_ses.py zaman_<konu>.json ses.wav çıkış.wav` (OLD zaman çizelgesi sayfadakiyle aynı olmalı).
-- Yapılan: el feneri, saç kurutma (EN'leri henüz yok: boş günde tamamla), 19.12 telefon şarj aleti (metin + ses işi). Sonra: su ısıtıcısı, kablo makarası, kapı kilidi (22.12, `kapi_kilidi.html` + `kapi_ses.py`). Sıradaki (videoda duyuruldu): sensörlü musluk; sonra kaçak akım rölesi, merdiven otomatiği.
+- Yapılan: el feneri, saç kurutma (EN'leri henüz yok: boş günde tamamla), 19.12 telefon şarj aleti (metin + ses işi). Sonra: su ısıtıcısı, kablo makarası, kapı kilidi (22.12, `kapi_kilidi.html` + `kapi_ses.py`). Sıradaki (videoda duyuruldu): sensörlü musluk; sonra el mikseri hız kademesi, elektrikli araç şarj kablosu (kaçak akım ve merdiven otomatiği referans sitede var, yapma).
 
 ### Aslında Nasıl Çalışır? (TR + EN)
 - Blender: `hat/nasil/<konu>/sahne.py` (bpy, Cycles CPU). Görüntüde yazı yok → **render bir kez**, iki dile aynı kareler.

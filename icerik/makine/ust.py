@@ -134,7 +134,7 @@ def katman(L, f, k):
     elif i == 4:
         etiket(L, N('yag'), 60, 130, 'Yağ haznesi', '', bas(u, s, 3.0) * cik) if 0 < a['yag'][0] < W else None
         etiket(L, N('ppalt'), 640, 560 if False else a['ppalt'][1] - 470, 'Emiyor', 'küçük piston yukarı', bas(u, s, .7) * cik)
-        ac = k['b1'] > .5; etiket(L, N('b1'), 120, a['b1'][1] + 185, '1. bilye ' + ('AÇIK' if ac else 'KAPALI'), 'yağ geçer' if ac else 'yağ geçmez', bas(u, s, 1.6) * cik, YES if ac else KIR)
+        ac = k['b1'] > .5; etiket(L, N('b1'), 250, a['b1'][1] + 58, '1. bilye ' + ('AÇIK' if ac else 'KAPALI'), '', bas(u, s, 1.6) * cik, YES if ac else KIR, 36)
     elif i == 5:
         etiket(L, N('b1'), 640, a['b1'][1] - 230, '1. bilye KAPALI', '', bas(u, s, .5) * cik, KIR, 36)
         ac = k['b2'] > .5; etiket(L, N('b2'), 330, a['b2'][1] + 105, '2. bilye ' + ('AÇIK' if ac else 'KAPALI'), '', bas(u, s, 1.9) * cik, YES if ac else KIR, 38)
@@ -177,7 +177,7 @@ def katman(L, f, k):
                 c.set_source_rgba(.25, .3, .38, q); rr(c, 90, y_, 580, 34, 17); c.fill(); c.set_source_rgba(*c_, q); rr(c, 90, y_, max(8, 580 * o), 34, min(17, max(4, 290 * o))); c.fill()
         L.ciz(g); L.yazi('ELİN İNER', 90, 1230, 32, SARI, q); L.yazi(f'{el:.0f} cm', 990, 1262, 66, SARI, q, 900, 'rm'); L.yazi('YÜK KALKAR', 90, 1350, 32, KIR, q); L.yazi(f'{tr(yk)} mm', 990, 1384, 66, KIR, q, 900, 'rm')
     elif i == 10:
-        etiket(L, (max(40, a['vidauc'][0]), a['vidauc'][1]), 60, a['vidauc'][1] + 72, 'Vida ' + ('GEVŞEK' if k['v'] > .4 else 'SIKILI'), '', bas(u, s, .25) * cik, YES if k['v'] > .4 else SARI)
+        etiket(L, (max(40, a['vidauc'][0]), a['vidauc'][1]), 40, a['vidauc'][1] - 150, 'Vida ' + ('GEVŞEK' if k['v'] > .4 else 'SIKILI'), '', bas(u, s, .25) * cik, YES if k['v'] > .4 else SARI)
         etiket(L, N('yagram'), 640, a['yagram'][1] - 330, 'Yük iner', '', bas(u, s, d * .55) * cik, b=44)
     elif i == 11:
         z = s - d * .245

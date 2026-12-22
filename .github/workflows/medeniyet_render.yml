@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: false
-      max-parallel: 10
+      max-parallel: 6
       matrix: {is: "${{ fromJSON(inputs.isler) }}"}
     steps:
       - uses: actions/checkout@v4

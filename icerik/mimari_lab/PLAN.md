@@ -68,7 +68,7 @@ Gerçek bir yer seçilir: kıyı, sokak ve binalar OpenStreetMap'ten, yükseklik
 ## Proje 5 — Türk Devletlerinin Başkentleri
 Kalıp: şehrin bugünkü hâli → geri sarma → başkent olduğu dönemin en ünlü eseri özgün boyuyla → mimari değeri. Yeniden kurulan kısımlarda "temsilî" etiketi.
 
-- S11 (tanıtım): Ötüken'den Ankara'ya, 13 başkent
+- S11 (tanıtım): Ötüken'den Ankara'ya, 13 başkent (önizleme hazır, 1 dk 56 sn)
 - Tek tek bölümler, sırayla: Ordu-Balık · Balasagun · Gazne · Nişabur · Rey · İsfahan · Merv · İznik · Konya · Bursa · Edirne · İstanbul · Ankara
 - Ek adaylar: Semerkant (Timurlu), Saray (Altın Orda)
 

@@ -28,8 +28,8 @@ A=9e3
 def gel(k,*L):sil[k]=[[-9 if L[0][0]>0 else A,L[0][0]]] if L[0][0]>0 else [];[sil[k].append([L[j-1][1],L[j][0]]) for j in range(1,len(L))];(L[-1][1]<A) and sil[k].append([L[-1][1],0])
 h0=s[1]+1.2
 B=s[1]-.6 # kanca sonu: hepsi ayakta
-gel('g1',(w(1,'Uygurların')-.5,A));gel('g2',(w(2,'45')-.9,A));gel('g3',(w(3,'sekiz')-1.0,A) if 0 else (w(3,'44')-1.2,w(3,'Üst')-.1));gel('g4',(w(4,'Tuğrul')+.3,w(4,'Külahı')+.3));gel('g5',(s[5]-.1,A));gel('g6',(w(6,'Kubbesi')-.4,A));sil['r6']=[[w(6,'Kubbesi')-.4,0]]
-gel('g7',(s[7]+.2,A));gel('g8',(w(8,'iki')-1.0,w(8,'yıldırım')+.2));gel('g9',(s[9]-.1,A));gel('d9',(w(9,'20')-.7,A));gel('g10',(s[10]-.1,A));gel('d10',(w(10,'tek')-.4,A));gel('g11',(s[11]-.1,w(11,'Onu')-.3),(s[12]-.1,A));gel('d11',(w(11,'kubbesi')-.3,w(11,'Onu')-.2),(s[12]-.1,A));gel('f11',(w(11,'Onu')+.1,s[12]-.2));gel('g12',(w(12,'Anıtkabir')-.9,A));gel('d12',(w(12,'Anıtkabir')+.5,A))
+gel('g1',(w(1,'Uygurların')-.5,A));gel('g2',(w(2,'45')-.9,A));gel('g3',(w(3,'sekiz')-1.0,A) if 0 else (w(3,'44')-1.2,w(3,'Üst')-.1),(s[12],A));gel('g4',(w(4,'Tuğrul')+.3,w(4,'Külahı')+.3));gel('g5',(s[5]-.1,A));gel('g6',(w(6,'Kubbesi')-.4,A));sil['r6']=[[w(6,'Kubbesi')-.4,0]]
+gel('g7',(s[7]+.2,A));gel('g8',(w(8,'iki')-1.0,w(8,'yıldırım')+.2));gel('g9',(s[9]-.1,A));gel('d9',(w(9,'Ulu')-.2,A));gel('g10',(s[10]-.1,A));gel('d10',(w(10,'tek')-.4,A));gel('g11',(s[11]-.1,w(11,'Onu')-.3),(s[12]-.1,A));gel('d11',(w(11,'kubbesi')-.3,w(11,'Onu')-.2),(s[12]-.1,A));gel('f11',(w(11,'Onu')+.1,s[12]-.2));gel('g12',(w(12,'Anıtkabir')-.9,A));gel('d12',(w(12,'Anıtkabir')+.5,A))
 for k in('g10','d10','g11','d11','g6'):sil[k][0][0]=h0
 sil['r6']=[[-9,h0],[w(6,'Kubbesi')-.4,0]]
 kam=[]

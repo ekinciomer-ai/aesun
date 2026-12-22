@@ -27,7 +27,7 @@ def katman(L, f, k):
         L.yazi('YOK', 790, 205, 80, KIR, B(1.3, .3))
     elif i == 3:
         etiket(L, N('makara'), 60, a['makara'][1] - 190, 'Makara', 'kemer buna sarılı', B(.15))
-        etiket(L, N('cark'), 40, a['cark'][1] - 210, 'Dişli çark', '', B(d * .36)); etiket(L, N('bilye'), 40, a['bilye'][1] + 170, 'Çelik bilye', '', B(d * .55))
+        etiket(L, N('cark'), 40, a['cark'][1] - 210, 'Dişli çark', '', B(d * .36)); etiket(L, N('bilye'), 40, min(1370, a['bilye'][1] + 130), 'Çelik bilye', '', B(d * .55))
         etiket(L, N('mandal'), 640, a['mandal'][1] + 90, 'Mandal', '', B(d * .74))
     elif i == 4:
         etiket(L, N('cark'), 60, 110, 'Serbest döner', '', B(d * .55), YES); etiket(L, N('bilye'), 90, 1240, 'Bilye yuvada', '', B(.3), SARI, 40); etiket(L, N('mandal'), 620, 1240, 'Mandal aşağıda', '', B(d * .33), SARI, 36)

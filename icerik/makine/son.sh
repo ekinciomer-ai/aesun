@@ -1,7 +1,7 @@
 #!/bin/bash
 # son.sh <konu> <iş klasörü> <müzik.mp3> <KOD> : makine-<konu> dalındaki parçaları alır; miks, üst katman ve son birleştirmeyi yapar. <iş>/<KOD>.mp4 (≈55 MB) çıkar.
 set -e; K=$1; W=$2; M=$3; KOD=$4; B=$(cd "$(dirname "$0")" && pwd); cd "$B"; mkdir -p "$W"
-git fetch -q origin "makine-$K"; rm -rf "$W/p"; mkdir -p "$W/p"; git archive FETCH_HEAD | tar x -C "$W/p"
+git fetch -q origin "makine-$K"; rm -rf "$W/p"; mkdir -p "$W/p"; git -C "$(git rev-parse --show-toplevel)" archive FETCH_HEAD | tar x -C "$W/p"
 for f in "$W"/p/parca_*.mp4; do echo "file '$f'"; done > "$W/l.txt"; ffmpeg -nostdin -loglevel error -y -f concat -safe 0 -i "$W/l.txt" -c copy "$W/ham.mp4"
 ffmpeg -nostdin -loglevel error -y -i $K/anlatim.m4a -ac 1 -ar 48000 "$W/an.wav"; python3 miks.py $K/nokta.json "$W/an.wav" "$M" "$W/ses.wav"
 N=$(python3 -c "import json;print(len(json.load(open('$K/nokta.json'))['K']))"); H=$((N / 2)); [ "$(ffprobe -v error -count_packets -show_entries stream=nb_read_packets -of csv=p=0 "$W/ham.mp4")" = "$N" ]

@@ -1,87 +1,51 @@
-model hazır (11 sn)
-NY_MAKINE_ASANSOR/K00 (tr) d1: puan=0.74 skor=0.74 fark=+1 | asansörün hala atı koparsa ne olur filmlerdeki gibi dişen mi
-NY_MAKINE_ASANSOR/K00 (tr) d2: puan=0.74 skor=0.74 fark=+1 | asansörün hala atı koparsa ne olur pilinlerdeki gibi düşer mi
-NY_MAKINE_ASANSOR/K00 (tr) d3: puan=0.89 skor=0.89 fark=+0 | asansörün halat koparsa ne olur filmlerdeki gibi düşer mi
-NY_MAKINE_ASANSOR/K00 tamam puan 0.89 (4.3 sn, 97 sn)
-NY_MAKINE_ASANSOR/K01 (tr) d1: puan=0.88 skor=0.88 fark=+0 | hayır çünkü asansör tek bir halata aslı değildir
-NY_MAKINE_ASANSOR/K01 (tr) d2: puan=1.00 skor=1.00 fark=+0 | hayır çünkü asansör tek bir halata asılı değildir
-NY_MAKINE_ASANSOR/K01 tamam puan 1.00 (4.2 sn, 56 sn)
-NY_MAKINE_ASANSOR/K02 (tr) d1: puan=1.00 skor=1.00 fark=+0 | kuyunun içine bakalım kabini kurtaran parça başka yerde
-NY_MAKINE_ASANSOR/K02 tamam puan 1.00 (6.7 sn, 35 sn)
-NY_MAKINE_ASANSOR/K03 (tr) d1: puan=0.85 skor=0.85 fark=+0 | üste bir hız regulatörü var kabinin altında çelik kamalar iki yanda da raylar
-NY_MAKINE_ASANSOR/K03 (tr) d2: puan=0.92 skor=0.92 fark=+0 | yüste bir hız regülatörü var kabinin altında çelik kamalar iki yanda da raylar
-NY_MAKINE_ASANSOR/K03 (tr) d3: puan=0.77 skor=0.77 fark=+0 | üste bir hız regulatörü var kabinin altında çerik kamalar iki yanda da raylar
-NY_MAKINE_ASANSOR/K03 tamam puan 0.92 (8.5 sn, 113 sn)
-NY_MAKINE_ASANSOR/K04 (tr) d1: puan=0.75 skor=0.75 fark=+0 | regulator kabinli birlikte dönen bir çaktır hız artınca içindeki ağırlıklar dışa savrulur
-NY_MAKINE_ASANSOR/K04 (tr) d2: puan=0.92 skor=0.92 fark=+0 | regülatör kabinle birlikte dönen bir çarptır hız artınca içindeki ağırlıklar dışa savrulur
-NY_MAKINE_ASANSOR/K04 (tr) d3: puan=0.83 skor=0.83 fark=+0 | regulatör kabinle birlikte dönen bir çaktır hız artınca içindeki ağırlıklar dışa savrulur
-NY_MAKINE_ASANSOR/K04 tamam puan 0.92 (10.3 sn, 134 sn)
-NY_MAKINE_ASANSOR/K05 (tr) d1: puan=0.80 skor=0.80 fark=-1 | hız sınırı on beş yaşılınca regulatör kilitlenir ve kendi ince halatını tutar
-NY_MAKINE_ASANSOR/K05 (tr) d2: puan=0.72 skor=0.72 fark=-1 | hız sınları on beş aşılınca legületör kitlenir ve kendi ince halatını tutar
-NY_MAKINE_ASANSOR/K05 (tr) d3: puan=0.88 skor=0.88 fark=-1 | hız sınırı on beş aşılınca legülatör kilitlenir ve kendi ince halatını tutar
-NY_MAKINE_ASANSOR/K05 tamam puan 0.88 (6.5 sn, 101 sn)
-NY_MAKINE_ASANSOR/K06 (tr) d1: puan=0.76 skor=0.36 fark=-5 | kabin inmeye devam eder ama ince halat durmuştur
-NY_MAKINE_ASANSOR/K06 (tr) d2: puan=0.92 skor=0.92 fark=+0 | kabin inmeye devam eder ama ince halat duymuştur bu halat kamaları yukarı çeker
-NY_MAKINE_ASANSOR/K06 (tr) d3: puan=0.85 skor=0.85 fark=+0 | kabin inmeye devam eder ama inci halat durmuştu bu halat kamaları yukarı çeker
-NY_MAKINE_ASANSOR/K06 tamam puan 0.92 (5.7 sn, 109 sn)
-NY_MAKINE_ASANSOR/K07 (tr) d1: puan=0.87 skor=0.87 fark=+1 | kama lar raya sıkışır kabin ne kadar bastırırsa kama o kadar sıkar
-NY_MAKINE_ASANSOR/K07 (tr) d2: puan=1.00 skor=1.00 fark=+0 | kamalar raya sıkışır kabin ne kadar bastırırsa kama o kadar sıkar
-NY_MAKINE_ASANSOR/K07 tamam puan 1.00 (5.6 sn, 68 sn)
-NY_MAKINE_ASANSOR/K08 (tr) d1: puan=1.00 skor=1.00 fark=+0 | elektrik gerekmez freni sıkan kabinin kendi ağırlığıdır
-NY_MAKINE_ASANSOR/K08 tamam puan 1.00 (4.8 sn, 30 sn)
-NY_MAKINE_ASANSOR/K09 (tr) d1: puan=0.75 skor=0.43 fark=-4 | 1854 muhendis otis kalabalığın önünde halatı baltayla kestirdi platform çok az düştü ve durdu
-NY_MAKINE_ASANSOR/K09 (tr) d2: puan=0.69 skor=0.37 fark=-4 | 1854 mühendis otiz kalabalığın önümde halatı baltayla kestirdi platform çok az düştü ve durdu
-NY_MAKINE_ASANSOR/K09 (tr) d3: puan=0.81 skor=0.49 fark=-4 | 1854 mühendis otis kalabalığın önünde halatı baltayla kestirdi platform çok az düştü ve durdu
-NY_MAKINE_ASANSOR/K09 KONTROL puan 0.81 (8.6 sn, 128 sn)
-NY_MAKINE_ASANSOR/K10 (tr) d1: puan=1.00 skor=1.00 fark=+0 | en altta bir de tampon bekler son güvenlik odur
-NY_MAKINE_ASANSOR/K10 tamam puan 1.00 (4.2 sn, 28 sn)
-NY_MAKINE_ASANSOR/K11 (tr) d1: puan=0.92 skor=0.92 fark=+0 | dikkat kabin iki kat arasında kalımsa kapıyı zorlama alarma bas ve ekibi bekle
-NY_MAKINE_ASANSOR/K11 (tr) d2: puan=1.00 skor=1.00 fark=+0 | dikkat kabin iki kat arasında kalırsa kapıyı zorlama alarma bas ve ekibi bekle
-NY_MAKINE_ASANSOR/K11 tamam puan 1.00 (6.4 sn, 70 sn)
-toplam 979 sn
 model hazır (12 sn)
-NY_MAKINE_KEMER/K00 (tr) d1: puan=1.00 skor=1.00 fark=+0 | kemeri yavaş çek gelir sert çek anında kilitlenir peki nasıl
-NY_MAKINE_KEMER/K00 tamam puan 1.00 (9.3 sn, 98 sn)
-NY_MAKINE_KEMER/K01 (tr) d1: puan=0.82 skor=0.82 fark=+0 | onu kilitleyen elektronik değil bir çelik biliye ve dişli bir çak
-NY_MAKINE_KEMER/K01 (tr) d2: puan=0.87 skor=0.87 fark=+1 | onu kilitleyen elektronik değil bir çelik bir ye ve dişli bir çark
-NY_MAKINE_KEMER/K01 (tr) d3: puan=0.91 skor=0.91 fark=+0 | onu kilitleyen elektronik değil bir çelik bilgiye ve dişli bir çark
-NY_MAKINE_KEMER/K01 tamam puan 0.91 (5.2 sn, 172 sn)
-NY_MAKINE_KEMER/K02 (tr) d1: puan=0.83 skor=0.83 fark=+0 | kapalı açalım bakalım içeride ne var
-NY_MAKINE_KEMER/K02 (tr) d2: puan=1.00 skor=1.00 fark=+0 | kapağı açalım bakalım içeride ne var
-NY_MAKINE_KEMER/K02 tamam puan 1.00 (4.0 sn, 94 sn)
-NY_MAKINE_KEMER/K03 (tr) d1: puan=0.93 skor=0.93 fark=+0 | kemer bir makaraya sarılı makaranın ucunda dişli çak altında bilye arada küçük bir mandal
-NY_MAKINE_KEMER/K03 (tr) d2: puan=0.90 skor=0.90 fark=+1 | kemer bir makaraya sarılı makaranın ucunda dişli çark altında bir ye arada küçük bir mandal
-NY_MAKINE_KEMER/K03 (tr) d3: puan=0.69 skor=0.69 fark=+1 | kemher bir makarya sarılı makaranın ucunda dişli çak altında bir ye arada küçük bir mandal
-NY_MAKINE_KEMER/K03 tamam puan 0.93 (7.2 sn, 198 sn)
-NY_MAKINE_KEMER/K04 (tr) d1: puan=0.78 skor=0.78 fark=+0 | normalde bilyayı yuvasında durur mandal aşağıdadır makara serbest döneş
-NY_MAKINE_KEMER/K04 (tr) d2: puan=0.78 skor=0.78 fark=+0 | normalde biliye yuvasında durur mandal aşağıdır makara serbest döner
-NY_MAKINE_KEMER/K04 (tr) d3: puan=0.78 skor=0.78 fark=+0 | normalde bilya yuvasında durur vandal aşağıdadır makara serbest döner
-NY_MAKINE_KEMER/K04 KONTROL puan 0.78 (6.0 sn, 184 sn)
-NY_MAKINE_KEMER/K05 (tr) d1: puan=0.81 skor=0.81 fark=-1 | araba anifren yapınca biciye öne yuvarlanır mandalı yukarı iter ve mandal dişe takılır
-NY_MAKINE_KEMER/K05 (tr) d2: puan=0.86 skor=0.86 fark=+0 | araba ani flen yapınca biriye öne yuvarlanır mandalı yukarı iter ve mandal dişe takılır
-NY_MAKINE_KEMER/K05 (tr) d3: puan=0.79 skor=0.79 fark=+0 | araba anifran yapınca bir diye öne yuvarlanır mandalı yukarı iter ve mandal dişe takılır
-NY_MAKINE_KEMER/K05 KONTROL puan 0.86 (7.7 sn, 203 sn)
-NY_MAKINE_KEMER/K06 (tr) d1: puan=0.82 skor=0.82 fark=+0 | bunun için kaza gerekmez 50 km hızdan üç saniyede durmak yeter
-NY_MAKINE_KEMER/K06 (tr) d2: puan=0.91 skor=0.91 fark=+0 | bunun için kaza gerekmez 50 kilometre hızdan üç saniyede durmak yeter
-NY_MAKINE_KEMER/K06 (tr) d3: puan=0.73 skor=0.73 fark=+0 | bunun için kaza gerekmez 50 km hızdan üç saniyede duymak yeter
-NY_MAKINE_KEMER/K06 tamam puan 0.91 (6.2 sn, 229 sn)
-NY_MAKINE_KEMER/K07 (tr) d1: puan=0.86 skor=0.86 fark=+0 | kemeri elinle hıllı çekince ikinci sistem çalışır çarkın içindeki mandal savruluğu ve dişe takılır
-NY_MAKINE_KEMER/K07 (tr) d2: puan=0.93 skor=0.93 fark=+0 | kemeri elini hızlı çekince ikinci sistem çalışır çarkın içindeki mandal savrulur ve dişe takılır
-NY_MAKINE_KEMER/K07 (tr) d3: puan=1.00 skor=1.00 fark=+0 | kemeri elinle hızlı çekince ikinci sistem çalışır çarkın içindeki mandal savrulur ve dişe takılır
-NY_MAKINE_KEMER/K07 tamam puan 1.00 (7.6 sn, 205 sn)
-NY_MAKINE_KEMER/K08 (tr) d1: puan=0.75 skor=0.75 fark=+0 | kilitlenene kadar kemel en fazla 5 santim uzar
-NY_MAKINE_KEMER/K08 (tr) d2: puan=0.75 skor=0.75 fark=+0 | gelitlenene kadar kemer en fazla 5 santim uzar
-NY_MAKINE_KEMER/K08 (tr) d3: puan=0.88 skor=0.88 fark=+0 | kilitlenene kadar kemer en fazla 5 santim uzar
-NY_MAKINE_KEMER/K08 KONTROL puan 0.88 (4.0 sn, 142 sn)
-NY_MAKINE_KEMER/K09 (tr) d1: puan=0.92 skor=0.92 fark=+0 | kumaş deyip geçme bu şirit en az bir buçuk ton yük taşır
-NY_MAKINE_KEMER/K09 (tr) d2: puan=1.00 skor=1.00 fark=+0 | kumaş deyip geçme bu şerit en az bir buçuk ton yük taşır
-NY_MAKINE_KEMER/K09 tamam puan 1.00 (4.6 sn, 101 sn)
-NY_MAKINE_KEMER/K10 (tr) d1: puan=0.89 skor=0.89 fark=+0 | dik yokuşta kemerin kilitlenmesi de bundan biriye eğimi hisseder
-NY_MAKINE_KEMER/K10 (tr) d2: puan=0.74 skor=0.74 fark=+1 | dik yokuşta kemerin kilitlenmesi de bundan biliye iyi mi hisseder
-NY_MAKINE_KEMER/K10 (tr) d3: puan=1.00 skor=1.00 fark=+0 | dik yokuşta kemerin kilitlenmesi de bundan bilye eğimi hisseder
-NY_MAKINE_KEMER/K10 tamam puan 1.00 (5.0 sn, 159 sn)
-NY_MAKINE_KEMER/K11 (tr) d1: puan=0.75 skor=0.75 fark=+0 | dikkat ağır bir kazadan sonra kemeri muplaka değiştir
-NY_MAKINE_KEMER/K11 (tr) d2: puan=0.88 skor=0.88 fark=+0 | dikkat ağır bir kazadan sonra kemeri mutlaka değiştir
-NY_MAKINE_KEMER/K11 (tr) d3: puan=0.88 skor=0.88 fark=+0 | dikkat ağır bir kazadan sonra kemeri mutlaka değiştir
-NY_MAKINE_KEMER/K11 KONTROL puan 0.88 (4.1 sn, 153 sn)
-toplam 1949 sn
+KK_CIBALI1633/K00 (tr) d1: puan=1.00 skor=1.00 fark=+0 | istanbul yanıyor suçlu kim tütün mü
+KK_CIBALI1633/K00 tamam puan 1.00 (4.6 sn, 64 sn)
+KK_CIBALI1633/K01 (tr) d1: puan=0.82 skor=0.82 fark=+1 | yıl bin altı yüz otuz üç ağustos un sonu
+KK_CIBALI1633/K01 (tr) d2: puan=0.33 skor=0.01 fark=-4 | yev 1633 ağustosun sonu
+KK_CIBALI1633/K01 (tr) d3: puan=0.88 skor=0.88 fark=+0 | yıl bin altı yüze otuz üç ağustosun sonu
+KK_CIBALI1633/K01 (tr) d4: puan=0.31 skor=0.07 fark=-3 | yıl 1633 ağustos un sonu
+KK_CIBALI1633/K01 (tr) d5: puan=0.17 skor=-0.15 fark=-4 | yil 1633 austosu sonu
+KK_CIBALI1633/K01 KONTROL puan 0.88 (4.2 sn, 228 sn)
+KK_CIBALI1633/K02 (tr) d1: puan=0.83 skor=0.83 fark=+0 | cibali de bir kaykanede ateş çıkıyor
+KK_CIBALI1633/K02 (tr) d2: puan=0.46 skor=0.46 fark=+1 | çibalede bir kayı kane de ateş çıkıyor
+KK_CIBALI1633/K02 (tr) d3: puan=0.57 skor=0.57 fark=+2 | cibaali de bir kayı kane de ateş çıkıyor
+KK_CIBALI1633/K02 (tr) d4: puan=0.77 skor=0.77 fark=+1 | cibali de bir kayı kainede ateş çıkıyor
+KK_CIBALI1633/K02 (tr) d5: puan=0.83 skor=0.83 fark=+0 | cibali de bir kaykanede ateş çıkıyor
+KK_CIBALI1633/K02 KONTROL puan 0.83 (4.4 sn, 213 sn)
+KK_CIBALI1633/K03 (tr) d1: puan=0.59 skor=0.59 fark=-1 | alevler unkapı nına zehreke oradan saraçhane ye yürüyor
+KK_CIBALI1633/K03 (tr) d2: puan=0.38 skor=0.21 fark=-2 | alevler un kapanına zeireke oradan saraçhaneye yürüyor
+KK_CIBALI1633/K03 (tr) d3: puan=0.47 skor=0.47 fark=-1 | alevlerin kapının zeyrek i oradan saracane ye yürüyor
+KK_CIBALI1633/K03 (tr) d4: puan=0.50 skor=0.34 fark=-2 | alevlerun kapanına zeyrek e oradan saracaniye yürüyor
+KK_CIBALI1633/K03 (tr) d5: puan=0.67 skor=0.67 fark=+0 | alevler un kapanına zeyrek e oradan saracani ye yürüyor
+KK_CIBALI1633/K03 KONTROL puan 0.67 (5.3 sn, 257 sn)
+KK_CIBALI1633/K04 (tr) d1: puan=1.00 skor=1.00 fark=+0 | şehrin beşte biri kül oluyor
+KK_CIBALI1633/K04 tamam puan 1.00 (3.6 sn, 43 sn)
+KK_CIBALI1633/K05 (tr) d1: puan=0.77 skor=0.77 fark=+1 | suçlu hemen bulunuyor kahvehane de tütün içenler
+KK_CIBALI1633/K05 (tr) d2: puan=1.00 skor=1.00 fark=+0 | suçlu hemen bulunuyor kahvehanede tütün içenler
+KK_CIBALI1633/K05 tamam puan 1.00 (3.7 sn, 94 sn)
+KK_CIBALI1633/K06 (tr) d1: puan=0.83 skor=0.83 fark=+2 | şeyhul islam dan fetva alınıyor kahve de tütün de kötü bir yenilik sayılıyor
+KK_CIBALI1633/K06 (tr) d2: puan=0.61 skor=0.61 fark=+1 | şehir islam dan fetfa alınıyor kahvede tütün de kötü bir yenilik sayılıyor
+KK_CIBALI1633/K06 (tr) d3: puan=0.70 skor=0.70 fark=+1 | şehür islam da fetva alınıyor kahvede tütün de kötü bir yenilik sayılıyor
+KK_CIBALI1633/K06 (tr) d4: puan=0.73 skor=0.73 fark=+0 | şeyhulistan dan fetva alınıyor kahvede tütün de kötü bir yenilik sayılıyor
+KK_CIBALI1633/K06 (tr) d5: puan=0.87 skor=0.87 fark=+1 | şeyhulistan dan fetva alınıyor kahve de tütün de kötü bir yenilik sayılıyor
+KK_CIBALI1633/K06 KONTROL puan 0.87 (6.3 sn, 295 sn)
+KK_CIBALI1633/K07 (tr) d1: puan=1.00 skor=1.00 fark=+0 | iki eylül de ferman çıkıyor kahvehaneler kapatılacak
+KK_CIBALI1633/K07 tamam puan 1.00 (3.7 sn, 45 sn)
+KK_CIBALI1633/K08 (tr) d1: puan=0.61 skor=0.61 fark=-1 | eyyip ten yedi kuleye yaklaşık 120 dükkan kapanıyor ocakları bile yıkılıyor
+KK_CIBALI1633/K08 (tr) d2: puan=0.75 skor=0.75 fark=+0 | eyyup ten yedi kuleye yaklaşık yüz yirmi dükkan kapanıyor ocakları bile yıkılıyor
+KK_CIBALI1633/K08 (tr) d3: puan=0.52 skor=0.52 fark=-1 | eyyup den 7 kuleye yaklaşık 120 dükkan kapanıyor ocakları bile yıkılıyor
+KK_CIBALI1633/K08 (tr) d4: puan=0.61 skor=0.61 fark=-1 | eyyup ten 7 kuleye yaklaşık 220 dükkan kapanıyor ocakları bile yıkılıyor
+KK_CIBALI1633/K08 (tr) d5: puan=0.64 skor=0.64 fark=+1 | eyyüp ten yedi kuleye yaklaşık yüz yirmi dükkan kapanıyor ocakları bir de yıkılıyor
+KK_CIBALI1633/K08 KONTROL puan 0.75 (6.5 sn, 307 sn)
+KK_CIBALI1633/K09 (tr) d1: puan=0.74 skor=0.74 fark=-1 | tarihçin aymaya göre tütün içene ölüm cezası bile geliyor
+KK_CIBALI1633/K09 (tr) d2: puan=0.63 skor=0.63 fark=-1 | tarihçin aymaya göre tütün içene örüm cezası bile geliyor
+KK_CIBALI1633/K09 (tr) d3: puan=0.70 skor=0.70 fark=+0 | tarihçi naime ye göre tütün içine ölüm cezası bile geliyor
+KK_CIBALI1633/K09 (tr) d4: puan=0.74 skor=0.74 fark=-1 | tarihçin aymaya göre tütün içene ölüm cezası bile geliyor
+KK_CIBALI1633/K09 (tr) d5: puan=0.70 skor=0.70 fark=+0 | tarih çinayma ya göre tütün içine ölüm cezası bile geliyor
+KK_CIBALI1633/K09 KONTROL puan 0.74 (5.2 sn, 257 sn)
+KK_CIBALI1633/K10 (tr) d1: puan=1.00 skor=1.00 fark=+0 | ama aynı naima yangının başladığı yeri de yazıyor kahvehane değil kayıkhane
+KK_CIBALI1633/K10 tamam puan 1.00 (6.3 sn, 61 sn)
+KK_CIBALI1633/K11 (tr) d1: puan=1.00 skor=1.00 fark=+0 | sence gerçek suçlu bulundu mu yorumlara yaz
+KK_CIBALI1633/K11 tamam puan 1.00 (3.8 sn, 45 sn)
+toplam 1921 sn

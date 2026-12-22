@@ -37,6 +37,8 @@ for kanal in Y.KANALLAR:
     k.setdefault("diger_gunluk", g0); k.setdefault("diger_ara_saat", a0)
     k.update({"gunluk": 8, "ust": 8, "ara_saat": 1.2, "saatler": izgara(on, 930, 1770) if en or es else izgara(on, 450, 1395), "oncelikli": True, "not": "Ömer 22.12.2026: her seri günde 2; kanalda en fazla 4 seri = günde 8"}); d[kanal] = k
     print(f"NOT: {kanal}: {g0}/gün -> seri başına 2, kanal üst 8, {len(k['saatler'])} saat")
+# Ömer 22.12.2026 14:48: Nasıl Yapıldı'da devam eden 4 seri (diğerleri durdu, videoları havuzda kalır). "Nasıl Yapıldı" = Barajlar; "Sistem Nasıl Çalışır?" eski adı.
+d.setdefault("NY", {})["seriler"] = ["Makinenin İçinde", "Aslında Nasıl Çalışır?", "Sistem Nasıl Çalışır?", "Düğüm Nasıl Atılır?", "Nasıl Yapıldı"]
 v = d.setdefault("varsayilan", {}); v["seri_gunluk"] = 2; v["toplam_gunluk"] = 200
 json.dump(d, open(S + ".tmp", "w", encoding="utf-8"), ensure_ascii=False, indent=1); os.replace(S + ".tmp", S)
 PY

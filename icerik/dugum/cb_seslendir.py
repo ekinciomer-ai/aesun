@@ -1,8 +1,8 @@
-"""Düğüm serisi & genel Türkçe seslendirme · Chatterbox Multilingual (resemble-ai, MIT), işlemcide.
+"""Düğüm serisi & çok dilli seslendirme · Chatterbox Multilingual (resemble-ai, MIT), işlemcide.
 Kullanım: python cb_seslendir.py <kuyruk_klasoru> <cikti_klasoru>
 Tam ve eksiksiz okuma koruması:
-- Sayı/yazı eşitlemeli Whisper denetimi (1972 <-> bin dokuz yüz yetmiş iki vb.)
-- Cümle sonu ASLA erken kırpılmaz; yalnızca sonda >=2 fazladan uydurma kelime varsa güvenli payla (+0.32 sn) temizlenir.
+- Sayı/yazı eşitlemeli Whisper denetimi (dil="tr" varsayılan, dil="en" İngilizce destekli)
+- Cümle sonu erken kırpılmaz; konuşma bitiminden sonraki Chatterbox uğultusu/fazla uydurma kelime temizlenir.
 - En çok max_deneme (varsayılan 5) deneme yapılır, hem benzerliği yüksek hem eksik kelimesi olmayan en tam okuma seçilir.
 """
 import json, os, sys, time, gc, shutil
@@ -11,6 +11,7 @@ from faster_whisper import WhisperModel
 from chatterbox.mtl_tts import ChatterboxMultilingualTTS
 
 TON = {"heyecan": (0.68, 0.38), "vurgu": (0.62, 0.42), "anlatici": (0.48, 0.52), "sakin": (0.42, 0.52)}
+TON_EN = {"heyecan": (0.60, 0.44), "vurgu": (0.55, 0.47), "anlatici": (0.46, 0.52), "sakin": (0.40, 0.54)}
 KUY, CIK = sys.argv[1], sys.argv[2]
 os.makedirs(CIK, exist_ok=True)
 os.makedirs(os.path.join(KUY, "tamam"), exist_ok=True)
@@ -41,34 +42,68 @@ SAYI_SOZLUK = {
     "1": "bir",
 }
 
-def norm(t):
-    t = unicodedata.normalize("NFC", t.lower()).replace("i̇", "i").replace("â", "a").replace("î", "i").replace("û", "u")
+EN_NUM_SOZLUK = {
+    "300000": "three hundred thousand",
+    "9000": "nine thousand",
+    "618": "six eighteen",
+    "600": "six hundred",
+    "590": "five hundred and ninety",
+    "100": "one hundred",
+    "98": "ninety eight",
+    "87": "eighty seven",
+    "38": "thirty eight",
+    "24": "twenty four",
+    "22": "twenty two",
+    "18": "eighteen",
+    "11": "eleven",
+    "8": "eight",
+    "6": "six",
+    "5": "five",
+    "4": "four",
+    "3": "three",
+    "2": "two",
+    "1": "one",
+}
+
+def norm(t, dil="tr"):
+    t = unicodedata.normalize("NFC", t.lower())
+    if dil == "en":
+        t = t.replace("-", " ").replace(",", "")
+        for rakam, yazi in sorted(EN_NUM_SOZLUK.items(), key=lambda x: -len(x[0])):
+            t = re.sub(rf"\b{rakam}\b", yazi, t)
+        t = t.replace("atp", "a t p").replace("cosmos", "kozmos").replace("3d", "three d")
+        return re.sub(r"[^a-z0-9 ]", " ", t).split()
+    t = t.replace("i̇", "i").replace("â", "a").replace("î", "i").replace("û", "u")
     for rakam, yazi in sorted(SAYI_SOZLUK.items(), key=lambda x: -len(x[0])):
         t = re.sub(rf"\b{rakam}\b", yazi, t)
     return re.sub(r"[^a-zçğıöşü0-9 ]", " ", t).split()
 
-def denetle(wav, sr, metin, yol):
+def denetle(wav, sr, metin, yol, dil="tr"):
     torchaudio.save(yol, wav, sr)
-    seg, _ = ASR.transcribe(yol, language="tr", word_timestamps=True, beam_size=5)
+    seg, _ = ASR.transcribe(yol, language=dil, word_timestamps=True, beam_size=5)
     kel = [w for s in seg for w in (s.words or [])]
-    hedef = norm(metin)
-    duyulan = norm(" ".join(w.word for w in kel))
+    hedef = norm(metin, dil)
+    duyulan = norm(" ".join(w.word for w in kel), dil)
     puan = difflib.SequenceMatcher(None, hedef, duyulan).ratio()
     fazla = len(duyulan) - len(hedef)
-    # YALNIZCA sonda 2 veya daha fazla fazladan uydurma kelime varsa son hedef kelimesinden +0.32 sn sonrasını kes
     kes_sn = None
     if fazla >= 2 and hedef and len(kel) > len(hedef):
         son_hedef = hedef[-1]
         for idx_w in range(max(0, len(hedef) - 2), min(len(kel), len(hedef) + 2)):
-            kw = "".join(norm(kel[idx_w].word))
+            kw = "".join(norm(kel[idx_w].word, dil))
             if kw == son_hedef or difflib.SequenceMatcher(None, kw, son_hedef).ratio() > 0.72:
-                kes_sn = kel[idx_w].end + 0.32
+                kes_sn = kel[idx_w].end + 0.28
+    elif dil == "en" and kel:
+        # İngilizce kliplerde konuşma bittikten >0.26 sn sonraki olası nefes/uğultu kuyruğunu temizle
+        if wav.shape[1] / sr > kel[-1].end + 0.34:
+            kes_sn = kel[-1].end + 0.26
     return puan, kes_sn, " ".join(duyulan), fazla
 
-def tr_hazirla(metin, js):
-    """Türkçe telaffuz düzeltmesi. Model metni Python lower() ile küçültüyor: 'I'->'i', 'İ'->'i̇' olur
-    (Irak->irak, Ilısu->ilısu) ve özel adlar yabancı gibi okunur. Önce Türkçe kuralla küçült,
-    özel ad eklerindeki kesme işaretini kaldır (Elazığ'da -> elazığda), iş dosyasındaki 'telaffuz' sözlüğünü uygula."""
+def metin_hazirla(metin, js, dil="tr"):
+    if dil != "tr":
+        for k, v in (js.get("telaffuz") or {}).items():
+            metin = re.sub(rf"(?<!\w){re.escape(k)}", v, metin)
+        return metin
     if js.get("tr_duzelt", True) is False:
         return metin
     for k, v in (js.get("telaffuz") or {}).items():
@@ -79,6 +114,8 @@ def tr_hazirla(metin, js):
 for f in isler:
     js = json.load(open(os.path.join(KUY, f), encoding="utf-8"))
     kod = js["kod"]
+    dil = js.get("dil", "tr")
+    ton_harita = TON_EN if dil == "en" else TON
     max_try = int(js.get("max_deneme", 5))
     full_chunks = []
     zamanlar = []
@@ -86,26 +123,28 @@ for f in isler:
     default_gap = float(js.get("ara_sn", 0.28))
 
     for idx_p, p in enumerate(js["parcalar"]):
-        ex, cw = TON.get(p.get("ton"), (0.48, 0.52))
+        ex, cw = ton_harita.get(p.get("ton"), (0.48, 0.52))
         t = time.time()
         en = None
         for d in range(max_try):
             torch.manual_seed(1200 + d * 137 + idx_p * 17)
             with torch.inference_mode():
                 wav = model.generate(
-                    tr_hazirla(p["metin"], js),
-                    language_id="tr",
+                    metin_hazirla(p["metin"], js, dil),
+                    language_id=dil,
                     audio_prompt_path=js["ref"],
                     exaggeration=ex if d < 2 else max(0.36, ex - 0.10),
                     cfg_weight=cw if d < 3 else min(0.62, cw + 0.08),
                 )
-            puan, kes_sn, duy, fazla = denetle(wav, model.sr, p["metin"], "/tmp/_d.wav")
+            puan, kes_sn, duy, fazla = denetle(wav, model.sr, p["metin"], "/tmp/_d.wav", dil)
             if kes_sn is not None:
-                wav = wav[:, :min(wav.shape[1], int(kes_sn * model.sr))]
-            # Eksik okumalara (-2 veya daha fazla eksik kelime) ceza ver ki tam okuma seçilsin
+                wav = wav[:, :min(wav.shape[1], int(kes_sn * model.sr))].clone()
+                fade_n = min(wav.shape[1], int(0.04 * model.sr))
+                if fade_n > 8:
+                    wav[:, -fade_n:] *= torch.linspace(1.0, 0.0, fade_n)
             eksik_ceza = 0.08 * abs(fazla) if fazla <= -2 else (0.04 * fazla if fazla >= 3 else 0.0)
             skor = puan - eksik_ceza
-            print(f"NOT:   {kod}/{p['ad']} d{d+1}: puan={puan:.2f} skor={skor:.2f} fark={fazla:+d} | {duy}", flush=True)
+            print(f"NOT:   {kod}/{p['ad']} ({dil}) d{d+1}: puan={puan:.2f} skor={skor:.2f} fark={fazla:+d} | {duy}", flush=True)
             if en is None or skor > en[0]:
                 en = (skor, puan, wav, duy)
             if puan >= 0.93 and -1 <= fazla <= 1:

@@ -36,6 +36,21 @@ Tek model; uzun video ve bütün Shorts buradan çıkar. Şehirde olanlar:
 1. **Atça, Aydın — Türkiye'nin yıldız kasabası.** Gerçek sokak haritası; eski doku, yangın, 1926 planı, 8 cadde, bugüne kadar büyüme.
 2. Sonraki adaylar: Ankara'nın ilk planlı yılları, Karabük (fabrika şehri), Safranbolu (12 çizim hazır), Eskişehir ve Porsuk, Aksaray
 
+## Proje 3 — Ev Tasarımları (kesit serisi)
+Kendi tasarımımız olan evler: gerçek ölçülü plan, duvarlar yükselir, çatı ya da katlar kalkar, içi eşyasıyla görünür, gece ve soru ile biter. 35–45 sn dikey.
+1. Ortası boş ev: avlulu, tek kat, 155 m² (model hazır)
+2. 6 metrelik arsaya 3 katlı ev: ışık boşluğu (model hazır)
+3. Otobüsten küçük tekerlekli ev: 2,5 × 7 m (model hazır)
+4. Yamaca kurulan ev: çatısı bahçe
+5. Toprağa gömülü ev: yazın serin, kışın ılık
+6. İki aile tek çatı: dede ve torun evi
+7. Ahşap ev kaç günde kurulur?
+8. Konteynerden ev: ne olur, ne olmaz?
+9. Faturası sıfıra yakın ev: güneş paneli, yalıtım, gölge
+10. 60 m² daireye 4 kişi nasıl sığar?
+11. Köy evi yenileme: taş duvar kalır, içi değişir
+12. Yaşlılar için ev: basamaksız, geniş kapılı
+
 ## Kaynaklar
 - İlkokul 500 m, ortaokul 1000 m: Mekânsal Planlar Yapım Yönetmeliği m. 12 (dergipark 465677)
 - Yeşil alan 300 m içinde en az 0,5 hektar: Dünya Sağlık Örgütü önerisi (isglobalranking.org)

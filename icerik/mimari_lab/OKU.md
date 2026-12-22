@@ -14,3 +14,8 @@ Kural (Ömer, 22 Ara 2026): ÜCRETLİ ARAÇ YOK. Görsel üretimi yalnız kodla.
 2. Kavşak köşeleri kavisli, dönel kavşak geniş olur. Hiçbir araç dönüşte kaldırıma ya da çime çıkmaz. `gece_turu/denet.py` ve `b01_sehir/denet.py` araç izlerini sayar; sonuç 0 olmalı.
 3. Taşkın ve benzeri sahnelerde insanlar suyun içinde kalmaz.
 4. Ağaç yola, raya, suya dikilmez; yaya havuzun ve göletin içinden geçmez (YASAK ve ITE kuralları).
+5. Ev bölümlerinde `ev/tepe.py` ile her kat tepeden bakılıp denetlenir: eşya duvara girmez, kapı önü ve merdiven başı boş kalır.
+
+## Ev Tasarımları (`ev/`)
+- `kit.js`: kapı ve pencere boşluklu duvar, doğrama, 25 mobilya, insan, araç, panel, katman zamanlaması. Her ev ayrı dosyadır (`avlu.js`, `dar.js`, `mini.js`).
+- `metin.py` seslendirme işini yazar; `bolumler.py <ev>` etiket, kamera ve zamanlamayı sesten kurar; `bak.sh <ev> 1 5 9` seçili kareleri çizer.

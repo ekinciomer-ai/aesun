@@ -10,7 +10,7 @@ def hibrit(im, f, k):
     elif i == 6: return ara(im, 'suluboya', f, s, .65, 1.3, 'capraz', d - .75, d - .15)
     elif i == 8: return ara(im, 'tahta', f, s, .5, 1.1, 'capraz')
     elif i == 9: return ara(im, 'sessizfilm', f, s, -2, -1, 'yan')
-    elif i == 10: return ara(im, 'vitray', f, s, max(.3, d * .5 - .6), d * .5 - .02, 'daire', mer=(540, 1000))
+    elif i == 10: return ara(im, 'riso', f, s, max(.3, d * .5 - .6), d * .5 - .02, 'daire', mer=(540, 1000))
     elif i == 12: return montaj(im, f, s, d)
     return im
 def ok_(c, x, y, b, r, a=1, yon=1):
@@ -18,7 +18,8 @@ def ok_(c, x, y, b, r, a=1, yon=1):
 def katman(L, f, k):
     i, u, s, a = k['i'], k['u'], k['s'], k['a']; N = lambda q: tuple(a[q]); d = D[i]; cik = 1 - cl((s - d + .18) / .15); B = lambda t_, sr=.55: cl((s - t_) / sr) * cik
     if i == 0:
-        ks = d * .46
+        ks = d * .46; q = B(0, .25) if s < ks else 0
+        if q: L.ciz(lambda c: panel(c, 60, 70, F(58).getlength('ASANSÖR') + 56, 96, q, SARI)); L.yazi('ASANSÖR', 88, 119, 58, SARI, q)
         if s > ks: patlama(L, 'ÇAT!', 330, 420, s - ks); L.ciz(lambda c: [ok_(c, 70 + 0 * j, 760 + 130 * j + 130 * ((s * 3) % 1), 60, KIR, cik * (.4 + .3 * j)) for j in range(3)])
         if s > ks + 1.0: L.yazi('DÜŞER Mİ?', 540, 1290, 100, SARI, B(ks + 1.0, .3), 900, 'mm', 10)
     elif i == 1:
@@ -28,13 +29,13 @@ def katman(L, f, k):
             if z > 0: L.ciz(lambda c, z=z, p=p: (c.set_source_rgba(*SARI, 1), c.arc(p[0], p[1], 30 * z, 0, 7), c.fill())); L.yazi(str(j + 1), p[0], p[1], 36, (.03, .05, .08), z, 900, 'mm')
         if n: L.yazi(f'{n} HALAT', 540, 1290, 116, SARI, cik, 900, 'mm', 10)
     elif i == 3:
-        etiket(L, N('reg'), 560, 96, 'Hız regülatörü', '', B(.15), b=40); etiket(L, N('kamas'), 30, a['kamas'][1] + 190, 'Çelik kamalar', '', B(d * .42)); etiket(L, N('raya'), 660, a['raya'][1] + 130, 'Kılavuz ray', '', B(d * .74))
+        etiket(L, N('reg'), 560, 96, 'Hız regülatörü', '', B(.15), b=40); etiket(L, N('kamas'), 30, a['kamas'][1] + 190, 'Çelik kamalar', '', B(d * .42)); etiket(L, N('raya'), 660, min(1365, a['raya'][1] + 130), 'Kılavuz ray', '', B(d * .74))
     elif i == 4:
         v = 1. if u < .50 else 1 + .15 * cl((u - .50) / .28); q = B(0, .35); L.ciz(lambda c: panel(c, 60, 1290, 960, 150, q, KIR if v > 1.1 else SARI)); L.yazi('HIZ', 110, 1366, 54, BEY, q, 700); L.yazi(f'%{v * 100:.0f}', 270, 1366, 112, KIR if v > 1.1 else SARI, q); L.yazi('normal' if v < 1.02 else 'hızlanıyor!', 620, 1366, 50, BEY, q, 700)
         _k, _p = N('kurt'), N('agir'); etiket(L, min((_p, (2 * _k[0] - _p[0], 2 * _k[1] - _p[1])), key=lambda q: q[1]), 60, 90, 'Ağırlık dışa savrulur', '', B(d * .70), SARI, 44) if u > .70 else None
     elif i == 5:
         kt = u > .50; q = B(0, .35); L.ciz(lambda c: panel(c, 60, 1290, 960, 150, q, KIR)); L.yazi('SINIR', 110, 1366, 54, BEY, q, 700); L.yazi('+%15', 330, 1366, 112, KIR, q); L.yazi('KİLİTLENDİ' if kt else 'aşıldı', 650, 1366, 48, KIR if kt else BEY, q)
-        etiket(L, N('cene'), 600, 1130, 'Çene halatı tutar', '', B(d * .62), YES, 42); 
+        etiket(L, N('cene'), 600, 1130, 'Çene halatı tutar', '', B(d * .53), YES, 42); 
         if kt: patlama(L, 'TAK!', 770, 250, s - d * .5, 110)
     elif i == 6:
         etiket(L, N('klp'), 560, a['klp'][1] + 150, 'İnce halat DURDU', '', B(.3), KIR, 40); etiket(L, N('kama'), 60, 130, 'Kamalar yukarı', '', B(d * .55), YES, 44)

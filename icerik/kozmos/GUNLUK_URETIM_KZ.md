@@ -70,7 +70,7 @@ Her çalışmada:
 - Metin: TR `hat/cizim/video/<konu>.json`, EN `hat/cizim/video/en/<konu>.json` (alanlar: `onek, cikti, son, bloklar[kare,sure,z,isaret,yazi,ses], kareler_dir, cikti_dir, marka`). EN `marka`: "Kozmos Lab · Drawing Set", imza "And that's how.".
 - Kurgu: `python3 kurgu.py <json> --parcalar <blok mp3 klasörü>` (b00.mp3…b99.mp3 + kelime json'ları).
 - Örnek: 12 tesis (GES…doğalgaz) TR+EN hazır; EN ses işleri `kozmos_cizimen_NN_<konu>_bKK_en`.
-- 19.12: 13 jeotermal santral, 14 şeker fabrikası (sayfa + kareler + TR/EN metin). Sonra: 15 rafineri, 16 tuğla, 17 biyogaz, 18 lastik, 19 gübre/amonyak, 20 deniz suyu arıtma (22.12). Sıradaki tesis önerisi: tuz fabrikası (cam şişe 06 ve kâğıt 09 yapıldı). Dijital konular yukarıdaki dağılımda.
+- 19.12: 13 jeotermal santral, 14 şeker fabrikası (sayfa + kareler + TR/EN metin). Sonra: 15 rafineri, 16 tuğla, 17 biyogaz, 18 lastik, 19 gübre/amonyak, 20 deniz suyu arıtma (22.12), 21 tuz fabrikası (23.12), 22 site neden çökmez (23.12). Sıradaki tesis önerisi: kahve kavurma tesisi (cam şişe 06 ve kâğıt 09 yapıldı). Dijital konular yukarıdaki dağılımda.
 
 ### ASCII Sistem Turu (TR + EN)
 - `hat/ascii/<seri>/{engine,scenes_*,render_*,audio_*}.py`, ortak `hat/ascii/ortak/{dil,altyazi,duzelt}.py`.

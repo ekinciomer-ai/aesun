@@ -154,7 +154,7 @@ def etiket(f,M,e,t):
         blit(f,k,cx-k.shape[1]/2,cy-k.shape[0]/2,o)
 def yil(f,c,t):
     a,b,b0,sur=c['yil'];u=ease((t-c['b']-b0)/sur) if sur else 1;y=int(round(a+(b-a)*u));don=0<u<1
-    p=yazi(str(y) if y>=1000 or don else f'MS {y}',104,(255,212,59),12,900);h,w=p[0].shape[:2];X=W/2-w/2;blit(f,p[0],X,1330)
+    p=yazi(f'MÖ {-y}' if y<0 else str(y) if y>=1000 or don else f'MS {y}',104,(255,212,59),12,900);h,w=p[0].shape[:2];X=W/2-w/2;blit(f,p[0],X,1330)
     if don:
         ge=b<a
         for k in range(2):

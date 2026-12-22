@@ -1,0 +1,56 @@
+name: Medeniyet Evleri · Blender render
+# YAYINLAMAZ. icerik/medeniyet_evleri/<bolum>/render*.py sahnelerini ücretsiz GitHub makinelerinde işler ve boyar.
+# isler: JSON liste. "S D6 3.75,3.4,1,0" durağan sahne · "A V6 60 0 15" uçuş (toplam kare, ilk, son).
+# Çıktı ana dala değil "medeniyet-<bolum>-<çalışma no>" önizleme dalına konur; kurgu sohbet tarafında yapılır.
+on:
+  workflow_dispatch:
+    inputs:
+      bolum: {description: "klasör (ör. b04_nemrut)", required: true}
+      isler: {description: "iş listesi (JSON)", required: true}
+      ornek: {description: "durağan örnek sayısı", required: false, default: "16"}
+permissions: {contents: write}
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix: {is: "${{ fromJSON(inputs.isler) }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: icerik/medeniyet_evleri}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - name: Kur
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxkbcommon0 libsm6 libgl1 libxrender1 libxxf86vm1 libxfixes3 >/dev/null
+          pip install -q bpy==5.3.1 numpy OpenEXR opencv-python-headless
+          sudo mkdir -p /home/claude/c && sudo chown -R $USER /home/claude
+      - name: Render
+        env: {BOLUM: "${{ inputs.bolum }}", IS: "${{ matrix.is }}", ORN: "${{ inputs.ornek }}"}
+        run: |
+          case "$BOLUM$IS$ORN" in *[!a-zA-Z0-9_\ .,]*) echo "::error::geçersiz girdi"; exit 1;; esac
+          cp icerik/medeniyet_evleri/motor_hibrit/*.py icerik/medeniyet_evleri/$BOLUM/*.py /home/claude/c/; cd /home/claude/c; export EX=/home/claude/c/exr; mkdir -p exr anim cikti; R=$(ls render0*.py | head -1)
+          set -- $IS
+          if [ "$1" = S ]; then
+            python3 $R $2 100 $ORN | tail -2; python3 boya_is.py . "$2=$3"
+            python3 -c "import cv2,numpy as np,sys;a=sys.argv[1];[cv2.imwrite(f'cikti/{a}{k}.jpg',cv2.imread(f'{a}{k}.png'),[1,96]) for k in('','_c')];np.savez_compressed(f'cikti/{a}_id.npz',i=np.load(f'{a}_id.npy'))" $2; cp exr/$2.json cikti/
+          else
+            python3 $R $2 70.6 4 $4 $5 $3 | tail -2; python3 anim2.py; cp anim/$2_*.jpg cikti/; [ "$(ls cikti/*.jpg | wc -l)" = "$(( $5 - $4 ))" ]
+          fi
+          ls -la cikti
+      - uses: actions/upload-artifact@v4
+        with: {name: "me-${{ strategy.job-index }}", path: /home/claude/c/cikti/*, retention-days: 3}
+  topla:
+    needs: render
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: "me-*", path: /tmp/p, merge-multiple: true}
+      - name: Önizleme dalına koy
+        env: {TOK: "${{ github.token }}", DAL: "medeniyet-${{ inputs.bolum }}-${{ github.run_number }}"}
+        run: |
+          cd /tmp/p && ls && git init -q && git config user.name aesun-yayin && git config user.email yayin@users.noreply.github.com
+          git checkout -q --orphan x && git add . && git commit -qm "$DAL ham kareler" && git push -q "https://x-access-token:${TOK}@github.com/${{ github.repository }}" "HEAD:refs/heads/$DAL"

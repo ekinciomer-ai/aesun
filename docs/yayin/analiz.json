@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-22T16:49+03:00",
+ "olusturma": "2026-12-22T16:59+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -590,7 +590,7 @@
    "karar": "SÜRDÜR",
    "neden": "kanalın ana izlenme/saat lokomotifi (son 3 video eşik altında, en yüksek izlenmeli konular öncelikli)",
    "olculen": 12,
-   "erken": 3,
+   "erken": 4,
    "medyan_48sa": 24,
    "tutma_orani": 8,
    "izlenme_yuzde": 40,
@@ -1109,6 +1109,18 @@
   },
   {
    "kanal": "Nasıl Yapıldı",
+   "seri": "Gündem + Tarih",
+   "karar": "DENE",
+   "neden": "0 ölçülmüş video var, karar için en az 3 gerekli",
+   "olculen": 0,
+   "erken": 1,
+   "medyan_48sa": null,
+   "tutma_orani": null,
+   "izlenme_yuzde": null,
+   "en_iyi": null
+  },
+  {
+   "kanal": "Nasıl Yapıldı",
    "seri": "Kodla ASCII",
    "karar": "DENE",
    "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
@@ -1176,8 +1188,8 @@
    "seri": "Wild Path",
    "karar": "DURDUR",
    "neden": "son 3 videonun hiçbiri tutmadı, tutma oranı %0",
-   "olculen": 6,
-   "erken": 2,
+   "olculen": 7,
+   "erken": 1,
    "medyan_48sa": 0,
    "tutma_orani": 0,
    "izlenme_yuzde": null,
@@ -1433,7 +1445,7 @@
    "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 2,
    "erken": 0,
-   "medyan_48sa": 56898,
+   "medyan_48sa": 57033,
    "tutma_orani": 0,
    "izlenme_yuzde": 66,
    "en_iyi": {
@@ -1492,17 +1504,17 @@
   }
  ],
  "esikler": {
-  "LVL MAX": 3315,
-  "Antik Stüdyo": 637,
-  "Nasıl Yapıldı": 261,
-  "Wild Path": 50,
-  "Kozmos Lab TR": 258,
-  "Ömür Dediğin": 285,
-  "Ancient Studio": 219,
   "Estudio Antiguo": 238,
+  "Nasıl Yapıldı": 261,
+  "Kozmos Lab": 103,
+  "LVL MAX": 3315,
+  "Wild Path": 50,
   "Yolu Seç !": 75573,
+  "Kozmos Lab TR": 258,
   "Camino Salvaje": 50,
-  "Kozmos Lab": 103
+  "Ömür Dediğin": 285,
+  "Antik Stüdyo": 637,
+  "Ancient Studio": 219
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1832,6 +1844,10 @@
    }
   },
   "Wild Path": {
+   "00:00": {
+    "n": 1,
+    "medyan": 0
+   },
    "01:00": {
     "n": 1,
     "medyan": 0
@@ -2586,15 +2602,10 @@
   {
    "kanal": "Yolu Seç !",
    "baslik": "Bahçe Duvarının Dibinden Onlarca Yavru Kobra Çıkardı: Sonundaki İki Dev Şok Etti! 🐍😱 #shorts",
-   "i48": 44992
+   "i48": 45263
   }
  ],
  "en_zayif": [
-  {
-   "kanal": "Wild Path",
-   "baslik": "GOLDEN EAGLE vs MOTHER GOAT — A cliffside fight for her baby #shorts",
-   "i48": 0
-  },
   {
    "kanal": "Camino Salvaje",
    "baslik": "OSO GIGANTE vs CABRA MADRE — Se derrumbó la roca #shorts",
@@ -2608,6 +2619,11 @@
   {
    "kanal": "Wild Path",
    "baslik": "THE WOLF WITHOUT A LADDER — The rock pillar on the cliff #shorts",
+   "i48": 0
+  },
+  {
+   "kanal": "Wild Path",
+   "baslik": "THE MOUNTAIN CHOSE A SIDE — Glacier river finale #shorts",
    "i48": 0
   },
   {

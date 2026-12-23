@@ -90,8 +90,8 @@ def kapi8(yeni,r):
             t=T();t.kutu(a+.12,b-.12,-4.45,5.4,4.18,11.6);[t.kutu(a+.05,b-.05,-4.52,5.47,zz,zz+.16) for zz in(7.2,11.45)];mazgal(t,a+.02,b-.02,-4.55,5.5,11.6,1.3);t.ob('kerpic',40+(s>0));t=T();[t.kutu(a+1.2+i*1.25,a+1.45+i*1.25,-4.85,-4.4,11.0,11.22) for i in range(7)];t.ob('ahsap',42);t=T();[t.kutu(a+q-.35,a+q+.35,-4.5,-4.40,8.6,9.8) for q in(2.7,7.3)];t.ob('koyu',42)
             t=T();t.kutu(a2,b2,-1.05,2.8,3.58,8.2);mazgal(t,a2,b2,-1.1,2.85,8.2,1.2);[t.kutu(a2,b2,-1.12,2.8,zz,zz+.14) for zz in(6.,8.05)];t.ob('kerpic',44+(s>0));X=s*32;t=T().kutu(X-4.5,X+4.5,-4.2,5,3.4,11.);mazgal(t,X-4.6,X+4.6,-4.3,5.1,11.,1.3);t.ob('kerpic',46+(s>0));t=T();orgu(t,X-4.6,X+4.6,-4.3,-.8,3.6,r,.9,(1.1,2.3),.06);t.kutu(X-4.5,X+4.5,-3.6,1,-1,3.5).ob('bazalt',48+(s>0))
     if yeni:t=T().kutu(-3.25,3.25,-.85,5.4,6.58,10.2);mazgal(t,-3.25,3.25,-.9,5.45,10.2,1.25);t.kutu(-3.25,3.25,-.92,5.4,8.3,8.46).ob('kerpic',50);t=T();[t.kutu(-2.9+i*.9,-2.7+i*.9,-1.25,-.8,9.6,9.82) for i in range(7)];t.ob('ahsap',42)
-if ad in('R8','D8','K8'):
-    yeni=ad!='R8';r=random.Random(8)
+if ad in('R8','T8','D8','K8'):
+    yeni=ad in('D8','K8');r=random.Random(8)
     if ad=='K8':kam((.3,-7.4,2.25),(2.05,-.9,2.2),43)
     else:kam((-7.5,-24.5,6.2),(.3,0,3.5),33)
     kapi8(yeni,r);zemin8('sokak8' if yeni else 'bozkir9',r,hk)
@@ -124,7 +124,12 @@ if ad in('R8','D8','K8'):
         for s in(-1,1):
             for _ in range(70):x=s*r.uniform(3.6,45);y=r.uniform(-3.5,4.8) if abs(x)<13 else r.uniform(-.7,2.6);q=r.uniform(.3,.9);z=1.45 if abs(x)<13 else 1.15;tirtik(t,x-q*.7,x+q*.7,y,y+q,z-.1,z+q*.5,r,.06)
         t.ob('bazalt',35);agac([(r.uniform(-60,60),r.uniform(34,80),1,r.uniform(4,7)) for _ in range(16)])
-        for i,(x,y,g) in enumerate(((-1.0,-7.5,pi+.1),(.2,-8.2,pi-.2),(4.6,-9.3,pi+.4),(5.5,-9.8,pi),(-6.2,-11,2.7),(.7,3.5,.1),(1.5,-13,pi))):bb.turist(x,y,hk(x+4,y)+.05,i,g)
+        if ad=='T8':   # 1834: gezgin, iki yerli rehber ve yük katırı
+            for x,y,g,m_,k in((-.6,-8.2,pi+.1,'k3',((.85,.25),(.5,-.1))),(.9,-9.4,pi-.2,'k1',((.1,-.5),(.1,-.5))),(3.2,-11.2,pi+.4,'k4',((.2,-.5),(.6,-.2)))):
+                z=hk(x+4,y)+.05;insan(x,y,z,g,m_,92,k,1.7,0,.08,1.0);t=L();t.torna([(.17,1.62),(.17,1.64),(.095,1.65),(.09,1.80),(.02,1.82)],0,0,14);t.tasi(x,y,z,g).ob('ahsap',92,False)
+            t=L();kapsul(t,(0,.6,1.05),(0,-.6,1.08),.27,.25,12);kapsul(t,(0,-.6,1.2),(0,-1.05,1.55),.15,.11,10);kapsul(t,(0,-1.0,1.55),(0,-1.42,1.38),.12,.08,10);[kapsul(t,(a,-1.02,1.62),(a*1.5,-1.0,1.88),.04,.02,6) for a in(-.07,.07)];[kapsul(t,(a,b,.95),(a,b,.04),.08,.05,7) for a in(-.14,.14) for b in(-.52,.52)];t.tasi(4.6,-12.,hk(8,-12)+.03,pi+.3).ob('ahsap',93,False);t=L();[t.kutu(*sorted((q*.26,q*.60)),-.35,.4,.75,1.25) for q in(-1,1)];t.tasi(4.6,-12.,hk(8,-12)+.03,pi+.3).ob('k1',93)
+        else:
+            for i,(x,y,g) in enumerate(((-1.0,-7.5,pi+.1),(.2,-8.2,pi-.2),(4.6,-9.3,pi+.4),(5.5,-9.8,pi),(-6.2,-11,2.7),(.7,3.5,.1),(1.5,-13,pi))):bb.turist(x,y,hk(x+4,y)+.05,i,g)
     NK8=dict(aslansol=(-2.44,-1.9,2.5),aslansag=(2.44,-1.9,2.5),kemer=(0,-.9,5.3),mer=(0,-1,.2),kule=(8,-4.5,10),tepe=(0,0,9),yel=(1.75,-1.3,2.9),agiz=(2.44,-2.0,2.1),duvar=(8,-4.6,2.2),kerpic=(-8,-4.5,8))
     def YD(u):a=rad(-112+34*u);R=25.5-5*u;return ((R*cos(a),R*sin(a),6.8-3.0*u),(.0,0,3.6),33)
     bitir(NK8,**(dict(gunes=(-.62,-.55,.56),guc=4.0 if ad!='K8' else 3.0,gg=.85 if ad!='K8' else .7)),YOL=YD if len(sys.argv)>4 else None)

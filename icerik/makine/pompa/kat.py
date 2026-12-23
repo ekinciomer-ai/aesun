@@ -39,7 +39,7 @@ def katman(L, f, k):
     elif i == 7:
         kt = u > .70
         if not kt: etiket(L, N('zar'), 60, 130, 'Zar yükselir', '', B(d * .10), KIR, 50); etiket(L, N('bilye'), 560, 1250, 'Kilit bilyeleri', '', B(d * .42), SARI, 44)
-        else: patlama(L, 'ÇAT!', 740, 330, s - d * .70); etiket(L, N('valf'), 560, 150, 'VALF KAPALI', '', B(d * .70 + .75, .3), KIR, 50) if s > d * .70 + .75 else None
+        else: patlama(L, 'ÇAT!', 740, 330, s - d * .70); etiket(L, N('valf'), 560, 150, 'VALF KAPALI', '', B(d * .70 + 1.0, .3), KIR, 50) if s > d * .70 + 1.0 else None
     elif i == 8:
         etiket(L, N('kol'), 560, 1130, 'Kol boşta', 'sıksan da itmez', B(d * .50), SARI, 50); q = B(.2, .4); L.ciz(lambda c: panel(c, 210, 1310, 660, 120, q)); L.yazi('AKIŞ: 0', 540, 1370, 76, SARI, q, 900, 'mm')
     elif i == 9:

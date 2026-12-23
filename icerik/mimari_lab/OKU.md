@@ -25,3 +25,6 @@ Kural (Ömer, 22 Ara 2026): ÜCRETLİ ARAÇ YOK. Görsel üretimi yalnız kodla.
 
 ## Ses kuralı (Ömer, 22 Aralık 2026)
 "Çın", tık, patlama, cırcır böceği efekti YOK. Ses yalnız `temiz.py` ile karıştırılır: seslendirme + baştan sona akan müzik + geçişte çok hafif rüzgâr. Müzik konuya göre seçilir: ev → `mimarilab_ev_sicak_1`, Ege → `mimarilab_ege_1`, şehir → `mimarilab_sehir_1`.
+
+## Harita (icerik/mimari_lab/harita)
+Konturlu kabartmalı harita motoru. Veri: npm world-atlas + pip basemap-data (Natural Earth, kamu malı; `bd/` içine açılır, `node cikar.cjs` ile veri.json). `harita.py` ciz/rota/pin/etiket, `film_harita.py film` bitmiş sessiz filme şehirler arası harita uçuşu ekler, `pafta.py` tek sayfa harita.

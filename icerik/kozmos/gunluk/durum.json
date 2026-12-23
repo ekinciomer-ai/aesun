@@ -656,7 +656,7 @@
   "dil": "en",
   "asama": "ses_bekliyor",
   "tarih": "2026-12-24",
-  "not": "23.12: sahneler hazır (kozmos-yz-cikti dalı → /tmp/kz/yz/m). Ham sesin sonu eksik (60,2 sn sonrası), 6,05-11,6 arası çöp. Eksik bitiş vox_kuyruk/cikti/*yama24_yz_{a,b}_en.mp3 ile gelecek: araclar/ekle.py ile ekle, yz_sohbet/ses_kur.py + montaj.py. Ayrılan saat 13.01 02:30, kart kartlar_1224.py içinde hazır."
+  "not": "23.12: son cümleler yamalandı; açılıştaki \"AI\" \"eye\" okunmuş, yeni okuma yama24_yz_{c,d}_en işinde. araclar/ekle24.py ile yama + yz_sohbet/ses_kur.py + montaj.py. Ayrılan saat 13.01 02:30, kart kartlar_1224.py içinde."
  },
  "KZ_CIZIM_26_DENIZALTI_KABLO": {
   "seri": "cizim",
@@ -682,9 +682,11 @@
   "seri": "ascii",
   "konu": "siralama",
   "dil": "tr",
-  "asama": "ses_bekliyor",
+  "asama": "kuyrukta",
   "tarih": "2026-12-25",
-  "not": "23.12: sahneler hazır (hat/ascii/siralama). Ham seste 13,1-17,4 ve 52,05-59,05 çöp, \"Gruplar\" ve \"İşte böyle.\" eksik. Yama: vox_kuyruk/cikti/*yama24_siralama_{a,b}_tr.mp3 → araclar/ekle.py, ortak/kes.py, duzelt.py, araclar/ascii_sir.sh. Ayrılan saat 04.01 19:30, kart kartlar_1224.py içinde hazır."
+  "not": "23.12: ses yamalandı ve denetlendi, kare şeridine bakıldı, sunucuya aktarıldı.",
+  "yayin": "2027-01-04T19:30:00+03:00",
+  "dal": "kozmos-gunluk-20261224d"
  },
  "KZEN_ASCII_10_SIRALAMA": {
   "seri": "ascii",

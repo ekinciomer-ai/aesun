@@ -103,3 +103,7 @@ Yazım: `- [tarih verildi] konu · (varsa not)`
 - [22.12.2026] Kayıtsız telefonlara 1 Ocak'ta sinyal, IMEI ücreti ↔ 1881 ilk hat, 1886 söküm, 1911 imtiyaz · AS_GT_TELEFON1881 · önerilen 23.12 13:00 (gündem, otomatik, 2D)
 - [22.12.2026] Yağlı Güreş Ligi ödül töreni ↔ Kırkpınar efsanesi (rivayete göre 1346) · AS_SP_KIRKPINAR · önerilen 23.12 16:30 (gündem, otomatik, eskiz)
 - [22.12.2026] Üniversitelerarası Kurul 80. yıl ↔ Darülfünun'un ilk dersi 13 Ocak 1863 · AS_GT_DARULFUNUN1863 · önerilen 23.12 19:30 (gündem, otomatik, 2D)
+- [23.12.2026] Talim ve Terbiye Kurulu 100. yıl ↔ 789 sayılı kanun 22.03.1926, 1 başkan 10 üye · AS_GT_TALIM1926 · önerilen 24.12 10:00 (gündem, otomatik, eskiz)
+- [23.12.2026] Yeni asgari ücret ↔ tarihte kaydı tutulan ilk grev, Deir el-Medine MÖ ~1157 · AS_GT_GREV1157 · önerilen 24.12 13:00 (gündem, otomatik, 2D)
+- [23.12.2026] Satranç milli takımına yeni başantrenör ↔ Mekanik Türk 1770 · AS_SP_TURK1770 · önerilen 24.12 16:30 (gündem, otomatik, eskiz)
+- [23.12.2026] Trafik sigortasında 2027 teminatları ↔ Feridiye yangını 1870, ilk sigorta fetvası, Osmanlı Umum Sigorta 1893 · AS_GT_SIGORTA1870 · önerilen 24.12 19:30 (gündem, otomatik, 2D)

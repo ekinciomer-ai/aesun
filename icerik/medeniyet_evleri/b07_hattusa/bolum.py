@@ -27,7 +27,7 @@ s('s04','Burası, Hititlerin başkenti. Çevresinde 6 kilometreyi aşan bir sur.
   c('U8',P('U8','btap',1.0,-60,120),P('U8','kale',1.0,120,60),kelime='İçeride')),
 s('s05','Güneybatıda Aslanlı Kapı. İki aslan, dev kapı taşlarının içinden oyulmuş. Şehre geleni, onlar karşılıyor.',
   c('D8',TAM,TAM,anim=ANIM('D8')),
-  c('K8',(765,1330,.76),P('K8','aslansag',1.05,-60,130),[[ 'kapı taşı',N('K8','aslansag')[0]-150,N('K8','aslansag')[1]-560,-190,-60,'taşlarının',None,'n']],kelime='İki',boya=1.0),
+  c('K8',(765,1330,.76),P('K8','aslansag',1.05,-60,130),kelime='İki',boya=1.0),
   c('K8',P('K8','aslansag',1.05,-60,130),P('K8','aslansag',1.3,-40,60),kelime='Şehre',sert=1)),
 s('s06','Aşağı şehirde, Büyük Tapınak. Ortada bir avlu, çevresinde sıra sıra depolar.',
   c('A8',(765,1330,.74),(765,1330,.88),[E('A8','avlu','avlu',40,-330,'avlu')]),

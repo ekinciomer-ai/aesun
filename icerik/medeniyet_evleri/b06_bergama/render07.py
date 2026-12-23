@@ -171,9 +171,9 @@ def daglar(z0=-60):
     v=[];f=[]
     for j,(yy,hh) in enumerate(((1500,150),(2300,300))):
         n=len(v)
-        for i in range(90):x=-2300+i*52;q=max(0,noise.noise(Vector((i*.12,j*5.,7)))+.42)*hh;v+=[(x,yy,-400),(x,yy,z0+q)]
-        for i in range(89):b=n+2*i;f.append((b,b+2,b+3,b+1))
-    ob('dag',v,f,'tepe',9);ob('ova',[(-4000,120,z0-30),(4000,120,z0-30),(4000,2400,z0-20),(-4000,2400,z0-20)],[(0,1,2,3)],'ova',8)
+        for i in range(190):x=-4900+i*52;q=max(0,noise.noise(Vector((i*.12,j*5.,7)))+.42)*hh;v+=[(x,yy,-400),(x,yy,z0+q)]
+        for i in range(189):b=n+2*i;f.append((b,b+2,b+3,b+1))
+    ob('dag',v,f,'tepe',9);ob('ova',[(-9000,120,z0-30),(9000,120,z0-30),(9000,2400,z0-20),(-9000,2400,z0-20)],[(0,1,2,3)],'ova',8)
 def tapinak(o,rot=0,pid=60,k=16,yar=1.):   # 6x10 Dor tapınağı; yerel uzun eksen x; 13 x 22 m
     ox,oy,oz=o;A,B=10.9,6.2;t=L()
     for i in range(3):d=1.0-.33*i;t.kutu(-A-d,A+d,-B-d,B+d,i*.32,(i+1)*.32)

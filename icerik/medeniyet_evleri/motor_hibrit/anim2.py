@@ -1,7 +1,7 @@
 import glob,os,cv2,math
 from multiprocessing import Pool
 # sahne: (kamera yolu, hedef, kal, pus)
-Y={'V7':(lambda u:((-2+16*u,-158+92*u,70-44*u),(-9+30*u,16-12*u,-1+4*u)),2.6,230),'D7':(None,3.4,0),'V4':(lambda u:((66-34*u,-104+44*u,72-36*u),(-40,-44,14)),2.6,230),'V5':(lambda u:((36-20*u,-80+36*u,58-31*u),(1.5,0,9)),2.6,260),'D5':(None,3.4,0),'S4':(None,4.,0),'K6':(None,4.,0),'V6':(lambda u:((64-52*u,-112+77*u,60-49*u),(0,6,8)),2.6,420)}
+Y={'V8':(lambda u:((-26+30*u,-150+70*u,92-44*u),(4+4*u,62-8*u,2+4*u)),2.6,260),'D8':(None,3.2,0),'V7':(lambda u:((-2+16*u,-158+92*u,70-44*u),(-9+30*u,16-12*u,-1+4*u)),2.6,230),'D7':(None,3.4,0),'V4':(lambda u:((66-34*u,-104+44*u,72-36*u),(-40,-44,14)),2.6,230),'V5':(lambda u:((36-20*u,-80+36*u,58-31*u),(1.5,0,9)),2.6,260),'D5':(None,3.4,0),'S4':(None,4.,0),'K6':(None,4.,0),'V6':(lambda u:((64-52*u,-112+77*u,60-49*u),(0,6,8)),2.6,420)}
 NFM={'K6':80}
 def f(p):
     cv2.setNumThreads(1);from boya import boya
@@ -9,7 +9,7 @@ def f(p):
     if os.path.exists(o):return
     ad,q=n.split('_');u=int(q)/(NFM.get(ad,60)-1);u=u*u*(3-2*u)*.6+u*.4;yol,kal,pus=Y[ad]
     if yol:a,b=yol(u);uz=math.log(math.dist(a,b))+.15;kal+=1.0*u
-    else:uz={'D5':3.4,'D7':3.75}.get(ad,2.8)
+    else:uz={'D5':3.4,'D7':3.75,'D8':3.0}.get(ad,2.8)
     r,_,_=boya(p,uz0=uz,kal=kal,pus=pus);cv2.imwrite(o,cv2.resize(r,(1080,1920),interpolation=cv2.INTER_AREA),[1,95])
 if __name__=='__main__':
     os.makedirs('anim',exist_ok=True)

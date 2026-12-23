@@ -1,17 +1,12 @@
-# ses_kur.py <dil> <ham.mp3> <kelimeler.json> : V8 motor sesini sahnelere kurar (bölüm = sahne), ASS altyazı + plan yazar
-# Çıktı: /tmp/kz/v8/<dil>/{ses.wav, altyazi.ass, plan.json}
+# ses_kur.py <dil> <ham.mp3> <kelimeler.json> : YZ sohbeti sesini sahnelere kurar (bölüm = sahne), ASS altyazı + plan yazar
+# Çıktı: /tmp/kz/yz/<dil>/{ses.wav, altyazi.ass, plan.json}
 import json, re, difflib, subprocess, sys, os
 dil, mp, kel = sys.argv[1:4]
 B = os.path.dirname(os.path.abspath(__file__)); N = os.path.dirname(B)
-H = []
-for x in json.load(open(kel)):       # whisper "V8" -> "V" + "8"
-    r = re.match(r'^\W*[Vv]-?8(.*)$', x['k'].strip())
-    if r: o = (x['b']+x['s'])/2; H += [{'k': 'V', 'b': x['b'], 's': o}, {'k': '8', 'b': o, 's': x['s']}]
-    else: H.append(x)
+H = json.load(open(kel))
 m = json.load(open(f'{B}/ses_{dil}.json'))['metin']
 P = [re.sub(r'\[[^\]]*\]', '', x).strip() for x in m.split('[dur 1.2]') if x.strip()]
-SAY = {'2': 'iki', '4': 'dört', '8': 'sekiz'} if dil == 'tr' else {'2': 'two', '4': 'four', '8': 'eight'}
-def nm(w): w = SAY.get(w.strip('.,'), w); return re.sub(r"[^a-zçğıöşü0-9']", "", w.replace('İ','i').replace('I','ı').lower())
+def nm(w): return re.sub(r"[^a-zçğıöşü0-9']", "", w.replace('İ','i').replace('I','ı').lower())
 ref_w = [w for x in P for w in x.split()]
 ref = [(ti, nm(w)) for ti, x in enumerate(P) for w in x.split()]
 hyp = [nm(x['k']) for x in H]
@@ -47,21 +42,27 @@ for ti in range(len(P)):
     t += L+ARA
     sahne.append(round(t-ARA/2-s0, 3))
 toplam = t-ARA/2+SONP; sahne[-1] = round(sahne[-1]+SONP, 3)
-O = f'/tmp/kz/v8/{dil}'; os.makedirs(O, exist_ok=True)
+O = f'/tmp/kz/yz/{dil}'; os.makedirs(O, exist_ok=True)
 filt.append(f"{''.join(labs)}amix=inputs={len(labs)}:normalize=0,apad=whole_dur={toplam:.3f}[o]")
 subprocess.run(['ffmpeg','-y','-loglevel','error','-i',mp,'-filter_complex',';'.join(filt),'-map','[o]','-ac','1','-ar','44100',f'{O}/ses.wav'], check=True)
 json.dump({'sahne': sahne, 'toplam': round(toplam, 3)}, open(f'{O}/plan.json', 'w'))
 ust = open(f'{N}/denetim/ass_ust.txt').read()
 def ts(x): x = max(0, x); return f"{int(x//3600)}:{int(x%3600//60):02d}:{x%60:05.2f}"
 TUR = "&H0028A0FF&"; sat = []
-b1, b2 = ("V8 neden", "homurdanır") if dil == "tr" else ("Why does", "a V8 rumble")
+b1, b2 = ("Yapay zekâ cevabı", "nasıl yazar") if dil == "tr" else ("How does AI", "write an answer")
 ust_y = "ASLINDA NASIL ÇALIŞIR" if dil == 'tr' else "SO THAT'S HOW"
 sat.append(f"Dialogue: 1,{ts(0.15)},{ts(3.2)},Ust,,0,0,0,,{{\\fad(200,250)}}{ust_y}")
 sat.append(f"Dialogue: 1,{ts(0.15)},{ts(3.2)},Baslik,,0,0,0,,{{\\fad(200,250)\\pos(62,215)\\an7}}{b1}\\N{b2}{{\\c{TUR}}}?")
+# aday sahnesi (kamera sabit): sütun altı etiketleri, kelime okununca renklenir
+S2 = sum(sahne[:2]); E2 = S2+sahne[2]
+AD = [("mavi", 261, "mavi"), ("bulutlu", 528, None), ("sandalye", 801, "sandalye")] if dil == 'tr' else [("blue", 261, "blue"), ("cloudy", 528, None), ("chair", 801, "chair")]
+sat.append(f"Dialogue: 1,{ts(S2+0.6)},{ts(E2-0.2)},Etiket,,0,0,0,,{{\\fad(250,200)\\an5\\pos(540,235)\\fs46}}" + ("gökyüzü …" if dil == 'tr' else "the sky is …"))
+for ad, x, soz in AD:
+    an = next((w[2] for w in W if w[0] == 2 and soz and nm(w[1]) == nm(soz)), None)
+    vur = f"\\t({int((an-S2-0.9)*1000)},{int((an-S2-0.7)*1000)},\\c{TUR})" if an else ""
+    sat.append(f"Dialogue: 1,{ts(S2+0.9)},{ts(E2-0.2)},Etiket,,0,0,0,,{{\\fad(250,200)\\an5\\pos({x},1380)\\fs40{vur}}}{ad}")
 for ti in range(len(P)):
     ws = [x for x in W if x[0] == ti]; g = []; G = []
-    for k in range(len(ws)-1, 0, -1):      # altyazıda "V sekiz" -> "V8"
-        if ws[k-1][1] == 'V' and ws[k][1] in ('sekiz', 'eight'): ws[k-1:k+1] = [[ti, 'V8', ws[k-1][2], ws[k][3]]]
     for x in ws:
         g.append(x)
         if len(g) >= 3 or x[1].endswith((',', '.', '?', '!', ':')): G.append(g); g = []

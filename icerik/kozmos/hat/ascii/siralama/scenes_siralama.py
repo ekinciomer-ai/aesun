@@ -203,7 +203,7 @@ class S5(Scene):  # birleştir: iki sıralı grubun başına bak, kısa olanı a
 class S6(Scene):  # iki yöntem alt alta, sayaçlar + kapanış
     dur = 14.0; BOY = 2.5; YU = 3.9; h = boylar(16, 11); P = 0.5
     ADIM, SON = kabarcik_adimlari(h); YER = birlestirme(h)
-    def qk(self, t): return ease((t-0.5)/(self.dur*0.62))           # kabarcık ilerlemesi
+    def qk(self, t): return min(1.0, max(0.0, (t-0.5)/(self.dur-5.2)))**1.3           # kabarcık ilerlemesi
     def qb(self, t): return min(1.0, max(0.0, (t-0.5)/2.4))         # birleştirme çok önce biter
     def sdf(self, x, y, z, t):
         n = 16; XS = [(i-(n-1)/2)*self.P for i in range(n)]

@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-23T04:03+03:00",
+ "olusturma": "2026-12-23T05:05+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -1084,11 +1084,11 @@
    "kanal": "Nasıl Yapıldı",
    "seri": "Bilgi Şıklı Soru",
    "karar": "ARTIR",
-   "neden": "videoların %100'i tuttu (eşik 261 izlenme / 48 sa)",
-   "olculen": 18,
-   "erken": 2,
-   "medyan_48sa": 1006,
-   "tutma_orani": 100,
+   "neden": "videoların %95'i tuttu (eşik 261 izlenme / 48 sa)",
+   "olculen": 19,
+   "erken": 1,
+   "medyan_48sa": 1005,
+   "tutma_orani": 95,
    "izlenme_yuzde": 45,
    "en_iyi": {
     "baslik": "Dünyada İlk Merkezi Kalorifer Sistemine Sahip Saray Hangi İlimizde? 🏰🔥",
@@ -1101,9 +1101,9 @@
    "seri": "Düğüm Nasıl Atılır?",
    "karar": "ARTIR",
    "neden": "videoların %100'i tuttu (eşik 261 izlenme / 48 sa)",
-   "olculen": 4,
-   "erken": 2,
-   "medyan_48sa": 1061,
+   "olculen": 5,
+   "erken": 1,
+   "medyan_48sa": 1057,
    "tutma_orani": 100,
    "izlenme_yuzde": 51,
    "en_iyi": {
@@ -1553,18 +1553,18 @@
   }
  ],
  "esikler": {
-  "Wild Path": 50,
-  "TL_TR": 50,
-  "Ancient Studio": 219,
-  "Kozmos Lab": 103,
   "Camino Salvaje": 50,
   "Antik Stüdyo": 637,
-  "Kozmos Lab TR": 258,
-  "Yolu Seç !": 75573,
+  "Ancient Studio": 219,
   "LVL MAX": 3315,
   "Nasıl Yapıldı": 261,
+  "Estudio Antiguo": 238,
+  "TL_TR": 50,
+  "Kozmos Lab": 103,
   "Ömür Dediğin": 285,
-  "Estudio Antiguo": 238
+  "Wild Path": 50,
+  "Yolu Seç !": 75573,
+  "Kozmos Lab TR": 258
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1843,8 +1843,8 @@
   },
   "Nasıl Yapıldı": {
    "13:00": {
-    "n": 30,
-    "medyan": 1026
+    "n": 32,
+    "medyan": 1016
    },
    "19:00": {
     "n": 15,
@@ -2521,7 +2521,7 @@
   "Kozmos Lab: son 6 Short'tan 1 tanesi tuttu (eşik 103 izlenme / 48 sa).",
   "Kozmos Lab TR: son 6 Short'tan 3 tanesi tuttu (eşik 258 izlenme / 48 sa).",
   "LVL MAX: son 6 Short'tan 0 tanesi tuttu (eşik 3315 izlenme / 48 sa).",
-  "Nasıl Yapıldı: son 6 Short'tan 6 tanesi tuttu (eşik 261 izlenme / 48 sa).",
+  "Nasıl Yapıldı: son 6 Short'tan 5 tanesi tuttu (eşik 261 izlenme / 48 sa).",
   "Wild Path: son 6 Short'tan 0 tanesi tuttu (eşik 50 izlenme / 48 sa).",
   "Yolu Seç !: son 6 Short'tan 0 tanesi tuttu (eşik 75573 izlenme / 48 sa).",
   "Ömür Dediğin: son 6 Short'tan 5 tanesi tuttu (eşik 285 izlenme / 48 sa).",
@@ -2547,7 +2547,7 @@
   "Kozmos Lab TR · Uzay Akışı: ARTIR — videoların %100'i tuttu (eşik 258 izlenme / 48 sa).",
   "LVL MAX · Sheet Bounce 3D: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "LVL MAX · Tablo Serisi: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
-  "Nasıl Yapıldı · Bilgi Şıklı Soru: ARTIR — videoların %100'i tuttu (eşik 261 izlenme / 48 sa).",
+  "Nasıl Yapıldı · Bilgi Şıklı Soru: ARTIR — videoların %95'i tuttu (eşik 261 izlenme / 48 sa).",
   "Nasıl Yapıldı · Düğüm Nasıl Atılır?: ARTIR — videoların %100'i tuttu (eşik 261 izlenme / 48 sa).",
   "Nasıl Yapıldı · En İlginç Bilgiler: ARTIR — videoların %100'i tuttu (eşik 261 izlenme / 48 sa).",
   "Nasıl Yapıldı · Görsel Hafıza: ARTIR — videoların %100'i tuttu (eşik 261 izlenme / 48 sa).",
@@ -2574,7 +2574,7 @@
   "Kozmos Lab: en iyi yayın saati şimdilik 02:00 (medyan 31 izlenme, 13 video).",
   "Ömür Dediğin: en iyi yayın saati şimdilik 11:00 (medyan 966 izlenme, 15 video).",
   "Yolu Seç !: en iyi yayın saati şimdilik 18:00 (medyan 8780 izlenme, 8 video).",
-  "Nasıl Yapıldı: en iyi yayın saati şimdilik 13:00 (medyan 1026 izlenme, 30 video).",
+  "Nasıl Yapıldı: en iyi yayın saati şimdilik 13:00 (medyan 1016 izlenme, 32 video).",
   "LVL MAX: en iyi yayın saati şimdilik 05:00 (medyan 8 izlenme, 2 video).",
   "Wild Path: en iyi yayın saati şimdilik 03:00 (medyan 0 izlenme, 2 video).",
   "Camino Salvaje: en iyi yayın saati şimdilik 04:00 (medyan 0 izlenme, 2 video).",

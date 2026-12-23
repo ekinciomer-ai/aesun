@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-23T18:54+03:00",
+ "olusturma": "2026-12-23T19:05+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -808,12 +808,12 @@
    "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 1,
    "erken": 0,
-   "medyan_48sa": 1090,
+   "medyan_48sa": 1089,
    "tutma_orani": 100,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "Vücudundaki siyah, beyaz ve kırmızı noktalar neden çıkar? 🔬 #shorts",
-    "i48": 1090
+    "i48": 1089
    }
   },
   {
@@ -998,7 +998,7 @@
    "karar": "ARTIR",
    "neden": "videoların %75'i tuttu (eşik 258 izlenme / 48 sa)",
    "olculen": 4,
-   "erken": 0,
+   "erken": 1,
    "medyan_48sa": 822,
    "tutma_orani": 75,
    "izlenme_yuzde": 64,
@@ -1142,7 +1142,7 @@
    "karar": "ARTIR",
    "neden": "videoların %100'i tuttu (eşik 261 izlenme / 48 sa)",
    "olculen": 5,
-   "erken": 2,
+   "erken": 3,
    "medyan_48sa": 1057,
    "tutma_orani": 100,
    "izlenme_yuzde": 51,
@@ -1218,7 +1218,7 @@
    "karar": "DENE",
    "neden": "0 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 0,
-   "erken": 2,
+   "erken": 3,
    "medyan_48sa": null,
    "tutma_orani": null,
    "izlenme_yuzde": null,
@@ -1581,7 +1581,7 @@
    "karar": "ARTIR",
    "neden": "videoların %50'i tuttu (eşik 285 izlenme / 48 sa)",
    "olculen": 8,
-   "erken": 0,
+   "erken": 1,
    "medyan_48sa": 325,
    "tutma_orani": 50,
    "izlenme_yuzde": 45,
@@ -1594,17 +1594,17 @@
  ],
  "esikler": {
   "Kozmos Lab": 103,
+  "Ömür Dediğin": 285,
+  "Antik Stüdyo": 637,
+  "Kozmos Lab TR": 258,
+  "Yolu Seç !": 75573,
   "Nasıl Yapıldı": 261,
   "TL_TR": 50,
-  "Wild Path": 50,
-  "Estudio Antiguo": 238,
-  "Ömür Dediğin": 285,
-  "Kozmos Lab TR": 258,
-  "Antik Stüdyo": 637,
-  "Yolu Seç !": 75573,
-  "Ancient Studio": 219,
   "LVL MAX": 3315,
-  "Camino Salvaje": 50
+  "Wild Path": 50,
+  "Camino Salvaje": 50,
+  "Estudio Antiguo": 238,
+  "Ancient Studio": 219
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1798,7 +1798,7 @@
    },
    "18:00": {
     "n": 1,
-    "medyan": 68
+    "medyan": 69
    },
    "19:00": {
     "n": 1,

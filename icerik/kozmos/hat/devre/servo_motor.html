@@ -109,12 +109,13 @@ document.getElementById('chips').innerHTML=M.chips.map((c,i)=>`<div class="chip"
 // zaman çizgisi
 const ar=(t,a,b,g=.8,c=.8)=>E.inOutCubic(seg(t,a,a+g))*(1-E.inOutCubic(seg(t,b,b+c)));
 // kol açısı: [an, süre, hedef°]
-const YOL=[[0,.01,-55],[1.2,1.9,75],[7.2,3.6,-35],[Z_(2,.60),.9,-80],[Z_(2,.75),1.1,80],[Z_(2,.90),.9,0],[Z_(3,.52),2.2,45]];
+const U_=EN?[.565,.745,.87]:[.54,.685,.82];                       // darbe değişimi: sözle aynı an
+const YOL=[[0,.01,-55],[1.2,1.9,75],[7.2,3.6,-35],[Z_(2,U_[0]+.02),.9,-80],[Z_(2,U_[1]+.02),1.1,80],[Z_(2,U_[2]+.02),.9,0],[Z_(3,.52),2.2,45]];
 function Z_(k,u){ return OLD[k]+u*(OLD[k+1]-OLD[k]); }
 const itme=t=> 26*E.inOutCubic(seg(t,30.9,32.4))*(1-E.inOutCubic(seg(t,34.2,36.4)))+1.2*Math.sin(t*22)*seg(t,32.6,33)*(1-seg(t,35.6,36.2));
 const aci=t=>{ let a=YOL[0][2]; for (const [b,d,h] of YOL.slice(1)) a+=(h-a)*E.inOutCubic(seg(t,b,b+d)); return a+itme(t); };
 const istenen=t=> t<Z_(3,.12)? null : 45;
-const darbe=t=> t<Z_(2,.58)?1.5: t<Z_(2,.73)?1: t<Z_(2,.88)?2:1.5;     // ms
+const darbe=t=> t<Z_(2,U_[0])?1.5: t<Z_(2,U_[1])?1: t<Z_(2,U_[2])?2:1.5;     // ms
 const hizi=t=>Math.abs(aci(t+.03)-aci(t-.03))/.06;
 const motorda=t=> t>32&&t<36.3 ? 1 : seg(hizi(t),3,14);
 function sema(k, t){
@@ -165,7 +166,7 @@ window.kare = async (tr)=>{
   T.yer('kart', P(1,2,3.4), [-40,130], G(5.9,9.0)+G(21.4,24.6));
   T.yer('besleme', P(-11.5,1.6,6), [-60,-190], G(14.0,16.6));
   T.yer('sinyal', P(-11.5,1.6,4.6), [-60,-190], G(16.8,20.4));
-  T.yer('ms', KP(10,ph), [ph>30?20:-20,-160], G(Z_(2,.60),20.4), `${String(darbe(t)).replace('.',EN?'.':',')} ms`);
+  T.yer('ms', KP(10,ph), [ph>30?20:-20,-160], G(Z_(2,U_[0]+.02),20.4), `${String(darbe(t)).replace('.',EN?'.':',')} ms`);
   T.yer('hedef', KP(12,45), [110,-120], G(Z_(3,.16),30));
   T.yer('gercek', KP(12,ph), [-150,60], G(Z_(3,.3),Z_(3,.78)));
   T.yer('dur', KP(5,ph), [-60,-190], G(Z_(3,.80),30.2));

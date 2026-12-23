@@ -59,7 +59,9 @@ def sonkart(satirlar, dark=False):
     im=Image.new('RGB',(W,H),(244,247,251)); d=ImageDraw.Draw(im)
     for x in range(0,W,48): d.line([(x,0),(x,H)],fill=(228,234,243) if x%192 else (214,223,236))
     for y in range(0,H,48): d.line([(0,y),(W,y)],fill=(228,234,243) if y%192 else (214,223,236))
-    f1=ImageFont.truetype(FB,96)
+    bp=96
+    while max(ImageFont.truetype(FB,bp).getlength(s) for s in satirlar)>W-110: bp-=2   # uzun satır taşmasın
+    f1=ImageFont.truetype(FB,bp)
     for i,s in enumerate(satirlar):
         d.text(((W-f1.getlength(s))/2,800+i*120),s,font=f1,fill=ACCD if i==len(satirlar)-1 else INK)
     f2=ImageFont.truetype(FM,34); t=B.get('marka','Kozmos Lab · Çizim Seti')

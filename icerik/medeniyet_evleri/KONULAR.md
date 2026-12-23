@@ -8,7 +8,7 @@ Durum: boş → üretimde → onay bekliyor (video Ömer'e gönderildi) → plan
 | 24.12 12:30 | AS_ME_03_ASPENDOS | Aspendos Tiyatrosu: bugünden Roma gününe | yıl, kapasite, mimar yazıtı | SAHİPLİ: Ömer'in sohbetinde üretiliyor (22.12 23:10), dokunma |
 | 24.12 21:30 | AS_ME_04_NEMRUT | Nemrut Dağı: devrik başlardan tahtta oturan tanrılara | heykel boyu, Antiokhos, tümülüs yüksekliği | planlı (https://youtube.com/shorts/eK-izLC29DU) |
 | 25.12 12:30 | AS_ME_05_GOBEKLITEPE | Göbeklitepe: bugünkü çatıdan dikilitaşların dikildiği güne | tarih aralığı, taş ağırlığı, çember planı | planlı (https://youtube.com/shorts/aVQHRrkwPV4) |
-| 25.12 21:30 | AS_ME_06_BERGAMA | Bergama Akropolü: boş yamaçtan Zeus Sunağı'na | sunak ölçüsü, tiyatro eğimi, sunağın Berlin'de olması | üretimde (23.12 gece, günlük görev) |
+| 25.12 21:30 | AS_ME_06_BERGAMA | Bergama Akropolü: boş yamaçtan Zeus Sunağı'na | sunak ölçüsü, tiyatro eğimi, sunağın Berlin'de olması | planlı (https://youtube.com/shorts/eLzMbfdXem4) |
 | 26.12 12:30 | AS_ME_07_HATTUSA | Hattuşa: bugünkü temellerden Hitit başkentine | sur uzunluğu, tarih, Aslanlı Kapı | üretimde (23.12 gece, günlük görev) |
 | 26.12 21:30 | AS_ME_08_INSULA | Roma apartmanı (insula): Ostia'nın yıkıntısından beş katlı eve | kat sayısı, kira, ocak | boş |
 | 27.12 12:30 | AS_ME_09_ZEUGMA | Zeugma: baraj gölünün altından Fırat villasına | mozaikler, su altında kalan alan | boş |

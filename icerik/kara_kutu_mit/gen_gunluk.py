@@ -23,6 +23,7 @@ mk_tl.DISP.update({'elli bin altı yüz üç lira':'50.603 lira','yüzde otuzdan
 mk_tl.DISP.update({'altı bin lira':'6.000 lira','sıfır virgül doksan yedi promil':'0,97 promil','altmış yedi bin beş yüz seksen bir lira':'67.581 lira'})
 mk_tl.DISP.update({'üç yıl dört ay':'3 yıl 4 ay','yirmi üç bin beş yüz yirmi beş lira':'23.525 lira','On yedi bin altı yüz kırk üç lira':'17.643 lira','otuz sekiz bin lira':'38.000 lira','kırk bin iki yüz doksan dokuz lira':'40.299 lira','üç şeritli':'3 şeritli','da bir yıl el':'da 1 yıl el'})
 mk_tl.DISP.update({'altı yıl':'6 yıl','yüz on beş ile yüz yirmi kilometre':'115-120 km','iki kişiye':'2 kişiye','otuz iki bin dokuz yüz yetmiş iki lira':'32.972 lira','yüz elli altı bin dört yüz dört lira':'156.404 lira','üç bin yedi yüz on üç liralık':'3.713 liralık','beş bin lira manevi':'5.000 lira manevi'})
+mk_tl.DISP.update({'beş yüz on bin lira':'510.000 lira','yetmiş bin lira':'70.000 lira','onar bin liradan':"10.000'er liradan",'Yedi aile':'7 aile'})
 mk_tl.DISP=dict(sorted(mk_tl.DISP.items(),key=lambda kv:-len(kv[0])))
 def disp(x):
   for a,b in mk_tl.DISP.items(): x=x.replace(a,b)

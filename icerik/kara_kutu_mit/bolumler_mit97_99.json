@@ -1,0 +1,198 @@
+[
+ {
+  "N": 98,
+  "kod": "KK_MIT_97",
+  "havuz": "KK_MIT_97_DORTLU_DURMA",
+  "hookNo": "MİT #97",
+  "src": "Yargıtay",
+  "sahne": "S[3].upd10 (23.12 yeni: gece aydınlatmalı bölünmüş yol; yanlış yola giren gri otomobil emniyet şeridinde dörtlüler açık, sağ şeride taşarak duraklar; sağ şeritten gelen beyaz otomobil sağ önüyle sol arkasına çarpar; çarpma siyah ekran; TEMSİLİ)",
+  "pollQ": "DURAN SÜRÜCÜYE NE OLDU?",
+  "opts": [
+   [
+    "A",
+    "Beraat, suçlu çarpan"
+   ],
+   [
+    "B",
+    "12 bin TL adli para cezası"
+   ],
+   [
+    "C",
+    "Kusur yarı yarıya, ceza yok"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: 12.000 TL ADLİ PARA CEZASI",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Zorunlu bir neden yoktu"
+   ],
+   [
+    "İkinci ipucu",
+    "Araç sağ şeride taşıyordu"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Taşıt yolunda durmak yasak"
+   ]
+  ],
+  "reasons": [
+   [
+    "beraati kaldırdı",
+    "Üst mahkeme beraati kaldırdı"
+   ],
+   [
+    "zorunluluk yokken",
+    "Zorunluluk yokken şeride taşmak = kusur"
+   ]
+  ],
+  "hukumKey": "on iki bin lira adli",
+  "ders1": "Dörtlüler <b style=\"color:#ffb15c\">seni korumaz.</b>",
+  "ders2": "⚠️ Yanlış yola girdiysen durma,<br><b style=\"color:#34c759\">güvenli çıkışa kadar devam et.</b>",
+  "black": "ARAÇTAKİLER<br><span style=\"color:#ff453a\">YARALANDI</span>",
+  "sc": 3,
+  "upd": "upd10",
+  "tiL": 6.0,
+  "v3pre": 2.6,
+  "impKey": "sol arkasına çarpıyor",
+  "camKaza": "P=new THREE.Vector3(1.5,7.5,sc.M98.zP-17);L=new THREE.Vector3(-5.2,0,sc.M98.zP+1);f=50;",
+  "camRest": "if(t<T98._starts[2]){P=new THREE.Vector3(1.5,7.5,sc.M98.zP-17);L=new THREE.Vector3(-5.2,0,sc.M98.zP+1);f=50;}else{const cz=Math.min(st.car.position.z,sc.M98.zI-6);P=new THREE.Vector3(2,9,cz-15);L=new THREE.Vector3(-4,0,cz+10);f=50;}",
+  "camKarar": "P=new THREE.Vector3(3,9,sc.M98.zP-19);L=new THREE.Vector3(-5.5,0,sc.M98.zP);f=50;",
+  "chips": "",
+  "tagsK": "if(t<T98._starts[2])tg+=tag3(st.P,1.9,'DÖRTLÜLER AÇIK · ŞERİDE TAŞMIŞ','#ff453a');else if(st.dt<-2.5)tg+=tag3(st.car,1.9,'SAĞ ŞERİTTEN GELEN','#ffd60a','#111');else tg+=tag3(st.P,1.9,'ŞERİDE TAŞMIŞ','#ff453a')",
+  "tagsS": "tg+=tag3(st.car,1.9,'KUSUR KİMDE?','#ffd60a','#111')",
+  "hookMain": "“DÖRTLÜLERİ<br>YAKIP DURAN<br><span style=\"color:#ffb15c;font-size:1.25em\">SUÇLU</span><br>OLMAZ”"
+ },
+ {
+  "N": 99,
+  "kod": "KK_MIT_98",
+  "havuz": "KK_MIT_98_IBRANAME",
+  "hookNo": "MİT #98",
+  "src": "Yargıtay",
+  "sahne": "S[0].upd7 (#45 ile aynı TEMSİLİ sahne: gündüz ışıklı kavşak, kırmızıda bekleyen kaskolu otomobile arkadan çarpma; kararda kazanın biçimi yok; siyah ekran)",
+  "pollQ": "KALAN PARAYI ALABİLDİ Mİ?",
+  "opts": [
+   [
+    "A",
+    "Hayır, ibraname imzaladı"
+   ],
+   [
+    "B",
+    "Evet, 75 bin TL daha"
+   ],
+   [
+    "C",
+    "Ödeme iptal, sıfırdan hesap"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: +75.000 TL BAKİYE PERT BEDELİ",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Ödeme, araç değerinin altında"
+   ],
+   [
+    "İkinci ipucu",
+    "İbranamede itiraz kaydı var"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Bilirkişi değeri hesapladı"
+   ]
+  ],
+  "reasons": [
+   [
+    "sadece bir ödeme makbuzu",
+    "İbraname = ödeme makbuzu"
+   ],
+   [
+    "yetmiş beş bin lira eksik",
+    "75.000 TL eksik ödenmişti"
+   ]
+  ],
+  "hukumKey": "Bu fark sigortadan",
+  "ders1": "İmza <b style=\"color:#ffb15c\">her şeyi bitirmez.</b>",
+  "ders2": "⚠️ Az bulduysan itirazını<br><b style=\"color:#34c759\">imzaladığın belgeye yaz.</b>",
+  "black": "ARAÇ<br><span style=\"color:#ff453a\">PERT OLDU</span>",
+  "sc": 0,
+  "upd": "upd7",
+  "tiL": 6.4,
+  "v3pre": 2.0,
+  "impKey": "başka bir araçla çarpışıyor",
+  "camKaza": "P=new THREE.Vector3(2.5,13,sc.M42.zV-25);L=new THREE.Vector3(-1.5,0,sc.M42.zV-1);f=50;",
+  "camRest": "P=new THREE.Vector3(2.5,13,sc.M42.zV-25);L=new THREE.Vector3(-1.5,0,sc.M42.zV-1);f=50;",
+  "camKarar": "P=new THREE.Vector3(2.5,13,sc.M42.zV-17);L=new THREE.Vector3(-1.5,0,sc.M42.zV+1);f=50;",
+  "chips": "",
+  "tagsK": "tg+=tag3(st.V,1.9,'KASKOLU ARAÇ','#ffd60a','#111');tg+=tag3(st.car,1.9,'KARŞI ARAÇ','#ff453a')",
+  "tagsS": "tg+=tag3(st.V,1.9,'İBRANAME İMZALANDI','#ffd60a','#111')",
+  "hookMain": "“İBRANAMEYİ<br>İMZALADIYSAN<br><span style=\"color:#ffb15c;font-size:1.25em\">HAKKIN</span><br>BİTER”"
+ },
+ {
+  "N": 100,
+  "kod": "KK_MIT_99",
+  "havuz": "KK_MIT_99_KANAL_MANEVI",
+  "hookNo": "MİT #99",
+  "src": "Danıştay",
+  "stamp": "'<span style=\"display:block;background:rgba(0,0,0,.72);padding:.1em .25em\">DANIŞTAY<br>ONADI</span>'",
+  "sahne": "S[46].upd (23.12 yeni buildS47: gündüz kırsal iki yönlü köy yolu, sağında paralel beton kaplı açık sulama kanalı; gri otomobil sağa kayıp yoldan çıkar, kanala düşer; düşme siyah ekran; TEMSİLİ)",
+  "pollQ": "AİLE İDAREDEN NE ALDI?",
+  "opts": [
+   [
+    "A",
+    "Hiçbir şey, sigorta ödedi"
+   ],
+   [
+    "B",
+    "Maddi yok, 70 bin TL manevi"
+   ],
+   [
+    "C",
+    "Tüm zarar idareden"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: 70.000 TL MANEVİ TAZMİNAT",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Kanal idarenin, idare %20 kusurlu"
+   ],
+   [
+    "İkinci ipucu",
+    "Sürücü %80 kusurlu"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Maddi zarar sigortadan ödendi"
+   ]
+  ],
+  "reasons": [
+   [
+    "maddi tazminat reddedildi",
+    "Maddi zarar sigortadan: ret"
+   ],
+   [
+    "manevi tazminat ayrı",
+    "Manevi tazminat ayrıdır"
+   ]
+  ],
+  "hukumKey": "yetmiş bin lira manevi",
+  "ders1": "Sigorta maddi zararı öder, <b style=\"color:#ffb15c\">acının bedeli ayrıdır.</b>",
+  "ders2": "⚠️ Kanal kenarında yavaşla,<br><b style=\"color:#34c759\">ehliyetine uygun araç kullan.</b>",
+  "black": "SÜRÜCÜ<br><span style=\"color:#ff453a\">HAYATINI KAYBETTİ</span>",
+  "sc": 46,
+  "upd": "upd",
+  "tiL": 6.0,
+  "v3pre": 2.6,
+  "impKey": "kanala düşüyor",
+  "camKaza": "{const cz=Math.min(st.car.position.z,st.M.zI+2);P=new THREE.Vector3(1.2,9,cz-14);L=new THREE.Vector3(-6.2,-.5,cz+9);f=50;}",
+  "camRest": "{const cz=Math.min(st.car.position.z,st.M.zI+2);P=new THREE.Vector3(1.2,9,cz-14);L=new THREE.Vector3(-6.2,-.5,cz+9);f=50;}",
+  "camKarar": "P=new THREE.Vector3(1.5,10,st.M.zI-13);L=new THREE.Vector3(-8.5,-1,st.M.zI+4);f=52;",
+  "chips": "",
+  "tagsK": "if(st.dt<-1.2)tg+=tag3(st.car,1.9,'EHLİYETİ ARACA UYGUN DEĞİL','#ffd60a','#111');tg+=tag3(st.can,.6,'SULAMA KANALI','#ff453a')",
+  "tagsS": "tg+=tag3(st.can,.6,'İDARE DE KUSURLU MU?','#ffd60a','#111')",
+  "hookMain": "“SİGORTA<br>ÖDEDİYSE<br><span style=\"color:#ffb15c;font-size:1.25em\">İDARE</span><br>ÖDEMEZ”"
+ }
+]

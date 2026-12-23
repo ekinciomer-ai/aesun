@@ -1,0 +1,225 @@
+{
+ "kod": "KZ_MRK_81_SUDEPO",
+ "no": "MERAK #81",
+ "tema": "acik",
+ "ses": "charon",
+ "ses_modu": "enerji",
+ "soru": {
+  "ust": "MERAK LAB",
+  "t": "1 kWh SAKLAMAK İÇİN<br><i>KAÇ TON SU?</i>"
+ },
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "depo",
+   "p": {
+    "mod": "soru"
+   },
+   "metin": "Elektriği pil yerine suyla saklamak mümkün. Bir kilovatsaat için kaç ton suyu yüz metre yukarı çıkarman gerekir? Tahminini aklında tut.",
+   "ekran": []
+  },
+  {
+   "id": "s02",
+   "sahne": "depo",
+   "p": {
+    "mod": "sistem",
+    "kart": 57
+   },
+   "metin": "Fikir basit: elektrik ucuzken su aşağıdaki gölden yukarıdaki göle pompalanır, gerektiğinde geri bırakılır.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "⬆ ucuz elektrik · ⬇ gerektiğinde",
+     "k": "pompalanır"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "sahne": "depo",
+   "p": {
+    "mod": "kwh",
+    "kart": 57
+   },
+   "metin": "Bir kilovatsaat, yaklaşık elli iki telefon şarjı eder.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "1.000 Wh <em>÷</em> 19 Wh",
+     "k": "elli"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ 52 telefon 📱",
+     "k": "telefon"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "sahne": "depo",
+   "p": {
+    "mod": "formul",
+    "kart": 57
+   },
+   "metin": "Yukarı kaldırma enerjisi kütle çarpı yerçekimi çarpı yükseklik. Bir ton suyu yüz metre çıkarmak dokuz yüz seksen bir kilojul ister.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "1.000 kg × 9,81 × 100 m",
+     "k": "kütle"
+    },
+    {
+     "tip": "sayi",
+     "ust": "1 TON · 100 M",
+     "say": 981,
+     "dec": 0,
+     "on": "",
+     "ek": " kJ",
+     "k": "dokuz"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "sahne": "depo",
+   "p": {
+    "mod": "hesap",
+    "kart": 57
+   },
+   "metin": "Bir kilovatsaat üç bin altı yüz kilojul. Bölünce yaklaşık üç virgül yedi ton su çıkar.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "3.600 <em>÷</em> 981 ≈ 3,7",
+     "k": "Bölünce"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "sahne": "depo",
+   "p": {
+    "mod": "damacana",
+    "kart": 57
+   },
+   "metin": "Bu, yüz doksan üç damacana su demek!",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "19 LİTRELİK DAMACANA",
+     "say": 193,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": "",
+     "k": "yüz"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "sahne": "depo",
+   "p": {
+    "mod": "havuz",
+    "kart": 57
+   },
+   "metin": "Olimpik bir havuzu yüz metre yukarı taşırsan yaklaşık altı yüz seksen kilovatsaat saklarsın: bir buzdolabının neredeyse dört yıllık elektriği.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "2.500 TON · 100 M",
+     "say": 680,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": " kWh",
+     "k": "altı"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ 3,8 yıl buzdolabı 🧊",
+     "k": "buzdolabının"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "sahne": "depo",
+   "p": {
+    "mod": "verim",
+    "kart": 57
+   },
+   "metin": "Pompalar ve türbinler kusursuz değil: harcanan her on kilovatsaatin yaklaşık sekizi geri döner.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "10 → 8 · ≈ %80",
+     "k": "sekizi"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "sahne": "depo",
+   "p": {
+    "mod": "pay",
+    "kart": 57
+   },
+   "metin": "Yine de bu dev su pili, Amerika'daki büyük ölçekli enerji depolamanın yüzde seksen sekizini tek başına yapıyor.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "ABD · BÜYÜK DEPOLAMA",
+     "say": 88,
+     "dec": 0,
+     "on": "%",
+     "ek": "",
+     "k": "yüzde"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "sahne": "depo",
+   "p": {
+    "mod": "son",
+    "kart": 61
+   },
+   "metin": "Cevap: yaklaşık üç virgül yedi ton, yani yüz doksan üç damacana. Sen ne tahmin ettin? Yorumlara yaz.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "≈ 3,7 ton 💧",
+     "k": "Cevap:"
+    },
+    {
+     "tip": "etiket",
+     "y": "Yorumlara yaz 👇",
+     "k": "Yorumlara"
+    }
+   ]
+  }
+ ],
+ "yayin": {
+  "baslik": "1 kWh elektriği saklamak için kaç ton su gerekir? 💧⚡ #shorts",
+  "aciklama": "Pompaj depolamalı hidroelektrik santralde elektrik ucuzken su alt gölden üst göle pompalanır, gerektiğinde türbinden geri bırakılır; dev bir pil gibi çalışır (DOE, PNNL).\n\n1 ton suyu 100 m kaldırmak: 1.000 kg × 9,81 m/s² × 100 m = 981 kJ. 1 kWh = 3.600 kJ → ≈ 3,7 ton su ≈ 193 damacana (19 L). 1 kWh ≈ 52 telefon şarjı (19 Wh). Bir olimpik havuz (≈ 2.500 ton) 100 m yukarıda ≈ 680 kWh saklar: verimli bir buzdolabının (≈ 181 kWh/yıl) ≈ 3,8 yıllık elektriği.\n\nGidiş-dönüş verimi ≈ %80 (NREL ATB: %70–87 aralığı, merkez %80). DOE'ye göre ABD'deki şebeke ölçekli enerji depolamanın %88'i pompaj depolamadır.\n\nHesap kayıpsız kaldırma için yaklaşıktır.\n\nSen ne tahmin ettin? Yorumlara yaz 👇\n\nAnimasyon şematiktir, ölçek gerçek değildir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: U.S. DOE – Pumped Storage Hydropower; NREL Annual Technology Baseline 2024 – Pumped Storage Hydropower; PNNL – The World's Energy Storage Powerhouse (2019); potansiyel enerji E = mgh (OpenStax).\n\n#kozmoslab #enerji #depolama #hidroelektrik #fizik #bilim #merak #shorts",
+  "etiketler": [
+   "pompaj depolama",
+   "enerji depolama",
+   "hidroelektrik",
+   "potansiyel enerji",
+   "elektrik",
+   "fizik",
+   "bilim",
+   "merak lab",
+   "kozmos lab",
+   "shorts"
+  ]
+ },
+ "kaynaklar": [
+  "U.S. DOE, Pumped Storage Hydropower: 'two water reservoirs at different elevations'; 'requires power as it pumps water back into the upper reservoir'; 'acts similarly to a giant battery'; 'PSH currently accounts for 88% of all utility-scale energy storage in the United States' (2024 Hydropower Market Report)",
+  "NREL ATB 2024, Pumped Storage Hydropower: gidiş-dönüş verimi 'a range of 70%–87%'; 'The value of 80% is taken as a central estimate'",
+  "PNNL, The World's Energy Storage Powerhouse (31.10.2019): 'When energy costs are low, water is pumped and stored at a higher elevation'; 'an 80 percent round-trip efficiency'",
+  "Fizik: potansiyel enerji E = m·g·h (OpenStax College Physics 2e, 7.3), g = 9,81 m/s²; 1 kWh = 3,6 MJ",
+  "Hesap: 1.000 × 9,81 × 100 = 981.000 J = 981 kJ; 3.600 ÷ 981 = 3,67 ton = 3.670 L; ÷ 19 L = 193 damacana; 1.000 ÷ 19 Wh (telefon, #02/#24 ile aynı) = 52,6; olimpik havuz 50 × 25 × 2 m = 2.500 m³ (#14 ile aynı) → 2,5 × 10⁶ × 9,81 × 100 = 2,45 × 10⁹ J = 681 kWh; ÷ 181 kWh/yıl (buzdolabı, #26/#77 ile aynı) = 3,76 yıl"
+ ]
+}

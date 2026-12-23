@@ -125,8 +125,7 @@ if ad in('R8','T8','D8','K8'):
             for _ in range(70):x=s*r.uniform(3.6,45);y=r.uniform(-3.5,4.8) if abs(x)<13 else r.uniform(-.7,2.6);q=r.uniform(.3,.9);z=1.45 if abs(x)<13 else 1.15;tirtik(t,x-q*.7,x+q*.7,y,y+q,z-.1,z+q*.5,r,.06)
         t.ob('bazalt',35);agac([(r.uniform(-60,60),r.uniform(34,80),1,r.uniform(4,7)) for _ in range(16)])
         if ad=='T8':   # 1834: gezgin, iki yerli rehber ve yük katırı
-            for x,y,g,m_,k in((-.6,-8.2,pi+.1,'k3',((.85,.25),(.5,-.1))),(.9,-9.4,pi-.2,'k1',((.1,-.5),(.1,-.5))),(3.2,-11.2,pi+.4,'k4',((.2,-.5),(.6,-.2)))):
-                z=hk(x+4,y)+.05;insan(x,y,z,g,m_,92,k,1.7,0,.08,1.0);t=L();t.torna([(.17,1.62),(.17,1.64),(.095,1.65),(.09,1.80),(.02,1.82)],0,0,14);t.tasi(x,y,z,g).ob('ahsap',92,False)
+            for x,y,g,i in((-.6,-8.2,pi+.1,5),(.9,-9.4,pi-.2,19),(3.2,-11.2,pi+.4,13)):bb.turist(x,y,hk(x+4,y)+.05,i,g)
             t=L();kapsul(t,(0,.6,1.05),(0,-.6,1.08),.27,.25,12);kapsul(t,(0,-.6,1.2),(0,-1.05,1.55),.15,.11,10);kapsul(t,(0,-1.0,1.55),(0,-1.42,1.38),.12,.08,10);[kapsul(t,(a,-1.02,1.62),(a*1.5,-1.0,1.88),.04,.02,6) for a in(-.07,.07)];[kapsul(t,(a,b,.95),(a,b,.04),.08,.05,7) for a in(-.14,.14) for b in(-.52,.52)];t.tasi(4.6,-12.,hk(8,-12)+.03,pi+.3).ob('ahsap',93,False);t=L();[t.kutu(*sorted((q*.26,q*.60)),-.35,.4,.75,1.25) for q in(-1,1)];t.tasi(4.6,-12.,hk(8,-12)+.03,pi+.3).ob('k1',93)
         else:
             for i,(x,y,g) in enumerate(((-1.0,-7.5,pi+.1),(.2,-8.2,pi-.2),(4.6,-9.3,pi+.4),(5.5,-9.8,pi),(-6.2,-11,2.7),(.7,3.5,.1),(1.5,-13,pi))):bb.turist(x,y,hk(x+4,y)+.05,i,g)

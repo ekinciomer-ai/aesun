@@ -90,7 +90,7 @@ def sahne_bina():
                 ent.kutu(x-1.05,x+1.05,YW-1.75,YW,z+h,z+h+.6).kutu(x-1.25,x+1.25,YW-1.95,YW,z+h+.6,z+h+.8);[ent.kutu(x-1.0+q*.25,x-.87+q*.25,YW-1.86,YW-1.75,z+h+.48,z+h+.6) for q in range(8)]
             elif r.random()<.8:ent.kutu(x-.9,x+.9,YW-r.uniform(.55,1.0),YW+.03,z+h-.03,z+h+.56)   # kırık konsol
         kol.ob('bal',26+k,False)
-        L0=[(-XW+.02,XW-.02)] if DON==2 else [(a,a+r.uniform(3,7)) for a in(-23,-14,-5,3.5,12,18.)]
+        L0=[(-XW+.02,XW-.02)] if DON==2 else [(a,min(a+r.uniform(3,7),e-.4)) for a,e in((-23,-14),(-14,-5),(-5,3.5),(3.5,12),(12,18),(18.,24.4))]
         for a,b in L0:ent.kutu(a,min(b,XW-.02),YW-.32,YW+.01,z+h+.02,z+h+.5).kutu(a-.02,min(b,XW-.02)+.01,YW-.5,YW+.02,z+h+.49,z+h+.72)
     if DON==2:
         for j,x in enumerate(PX):

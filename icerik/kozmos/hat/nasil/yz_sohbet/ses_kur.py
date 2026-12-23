@@ -49,14 +49,14 @@ json.dump({'sahne': sahne, 'toplam': round(toplam, 3)}, open(f'{O}/plan.json', '
 ust = open(f'{N}/denetim/ass_ust.txt').read()
 def ts(x): x = max(0, x); return f"{int(x//3600)}:{int(x%3600//60):02d}:{x%60:05.2f}"
 TUR = "&H0028A0FF&"; sat = []
-b1, b2 = ("Yapay zekâ cevabı", "nasıl yazar") if dil == "tr" else ("How does AI", "write an answer")
+b1, b2 = ("Yapay zekâ", "nasıl yazar") if dil == "tr" else ("How does", "AI write")
 ust_y = "ASLINDA NASIL ÇALIŞIR" if dil == 'tr' else "SO THAT'S HOW"
 sat.append(f"Dialogue: 1,{ts(0.15)},{ts(3.2)},Ust,,0,0,0,,{{\\fad(200,250)}}{ust_y}")
 sat.append(f"Dialogue: 1,{ts(0.15)},{ts(3.2)},Baslik,,0,0,0,,{{\\fad(200,250)\\pos(62,215)\\an7}}{b1}\\N{b2}{{\\c{TUR}}}?")
 # aday sahnesi (kamera sabit): sütun altı etiketleri, kelime okununca renklenir
 S2 = sum(sahne[:2]); E2 = S2+sahne[2]
 AD = [("mavi", 261, "mavi"), ("bulutlu", 528, None), ("sandalye", 801, "sandalye")] if dil == 'tr' else [("blue", 261, "blue"), ("cloudy", 528, None), ("chair", 801, "chair")]
-sat.append(f"Dialogue: 1,{ts(S2+0.6)},{ts(E2-0.2)},Etiket,,0,0,0,,{{\\fad(250,200)\\an5\\pos(540,235)\\fs46}}" + ("gökyüzü …" if dil == 'tr' else "the sky is …"))
+sat.append(f"Dialogue: 1,{ts(S2+0.6)},{ts(E2-0.2)},Etiket,,0,0,0,,{{\\fad(250,200)\\an5\\pos(540,350)\\fs46}}" + ("gökyüzü …" if dil == 'tr' else "the sky is …"))
 for ad, x, soz in AD:
     an = next((w[2] for w in W if w[0] == 2 and soz and nm(w[1]) == nm(soz)), None)
     vur = f"\\t({int((an-S2-0.9)*1000)},{int((an-S2-0.7)*1000)},\\c{TUR})" if an else ""

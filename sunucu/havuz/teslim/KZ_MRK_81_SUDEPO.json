@@ -1,0 +1,46 @@
+{
+ "kod": "KZ_MRK_81_SUDEPO",
+ "kanal": "KZ_TR",
+ "platformlar": [
+  "youtube"
+ ],
+ "format": "Short",
+ "seri": "Merak Lab",
+ "dil": "tr",
+ "kategori": "27",
+ "sentetik": true,
+ "ekran_yazisi": "tasarim",
+ "ureten": "Claude",
+ "hedef_kitle": "Türkiye, 16-45, bilim/teknoloji/enerji meraklıları",
+ "konu": "1 kWh elektriği saklamak için kaç ton su gerekir? 💧⚡ #shorts",
+ "grup": "KZ_MRK",
+ "amac": "Merak Lab serisi: soru kancası + 3D mekanizma + adım adım hesap + net cevap (chionglab formatının Kozmos Lab uyarlaması). Ölçüt: izlemeyi seçme ≥%55, ortalama izleme ≥%70, yorum sayısı.",
+ "baslik": "1 kWh elektriği saklamak için kaç ton su gerekir? 💧⚡ #shorts",
+ "aciklama": "Pompaj depolamalı hidroelektrik santralde elektrik ucuzken su alt gölden üst göle pompalanır, gerektiğinde türbinden geri bırakılır; dev bir pil gibi çalışır (DOE, PNNL).\n\n1 ton suyu 100 m kaldırmak: 1.000 kg × 9,81 m/s² × 100 m = 981 kJ. 1 kWh = 3.600 kJ → ≈ 3,7 ton su ≈ 193 damacana (19 L). 1 kWh ≈ 52 telefon şarjı (19 Wh). Bir olimpik havuz (≈ 2.500 ton) 100 m yukarıda ≈ 680 kWh saklar: verimli bir buzdolabının (≈ 181 kWh/yıl) ≈ 3,8 yıllık elektriği.\n\nGidiş-dönüş verimi ≈ %80 (NREL ATB: %70–87 aralığı, merkez %80). DOE'ye göre ABD'deki şebeke ölçekli enerji depolamanın %88'i pompaj depolamadır.\n\nHesap kayıpsız kaldırma için yaklaşıktır.\n\nSen ne tahmin ettin? Yorumlara yaz 👇\n\nAnimasyon şematiktir, ölçek gerçek değildir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: U.S. DOE – Pumped Storage Hydropower; NREL Annual Technology Baseline 2024 – Pumped Storage Hydropower; PNNL – The World's Energy Storage Powerhouse (2019); potansiyel enerji E = mgh (OpenStax).\n\n#kozmoslab #enerji #depolama #hidroelektrik #fizik #bilim #merak #shorts",
+ "etiketler": [
+  "pompaj depolama",
+  "enerji depolama",
+  "hidroelektrik",
+  "potansiyel enerji",
+  "elektrik",
+  "fizik",
+  "bilim",
+  "merak lab",
+  "kozmos lab",
+  "shorts"
+ ],
+ "kaynaklar": [
+  "U.S. DOE, Pumped Storage Hydropower: 'two water reservoirs at different elevations'; 'requires power as it pumps water back into the upper reservoir'; 'acts similarly to a giant battery'; 'PSH currently accounts for 88% of all utility-scale energy storage in the United States' (2024 Hydropower Market Report)",
+  "NREL ATB 2024, Pumped Storage Hydropower: gidiş-dönüş verimi 'a range of 70%–87%'; 'The value of 80% is taken as a central estimate'",
+  "PNNL, The World's Energy Storage Powerhouse (31.10.2019): 'When energy costs are low, water is pumped and stored at a higher elevation'; 'an 80 percent round-trip efficiency'",
+  "Fizik: potansiyel enerji E = m·g·h (OpenStax College Physics 2e, 7.3), g = 9,81 m/s²; 1 kWh = 3,6 MJ",
+  "Hesap: 1.000 × 9,81 × 100 = 981.000 J = 981 kJ; 3.600 ÷ 981 = 3,67 ton = 3.670 L; ÷ 19 L = 193 damacana; 1.000 ÷ 19 Wh (telefon, #02/#24 ile aynı) = 52,6; olimpik havuz 50 × 25 × 2 m = 2.500 m³ (#14 ile aynı) → 2,5 × 10⁶ × 9,81 × 100 = 2,45 × 10⁹ J = 681 kWh; ÷ 181 kWh/yıl (buzdolabı, #26/#77 ile aynı) = 3,76 yıl"
+ ],
+ "lisans": {
+  "muzik": "özgün, kodla sentez (numpy) atmosfer + efektler, telif yok",
+  "gorsel": "kodla üretilmiş özgün 3D animasyon (three.js); gezegen dokuları kodla üretildi (kara maskesi: global-land-mask/GLOBE, kamu malı veri)",
+  "ses": "Google Gemini TTS (onaylı ses kütüphanesi), yapay zekâ sesi"
+ },
+ "kaynak_dosya": "/opt/aesun/video_bekleyen/KZ_MRK_81_SUDEPO.mp4",
+ "kaynak_url": "https://raw.githubusercontent.com/ekinciomer-ai/aesun/video-onizleme/KZ_MRK_81_SUDEPO.mp4"
+}

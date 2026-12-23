@@ -386,10 +386,10 @@ elif KARE == "bolme":
     HAREKET.append(h); IS0 = (0, 0, 1.6)
 elif KARE == "aday":
     x = -0.86
-    for i, w in enumerate((0.42, 0.30, 0.52)): o = tas(w, GRI, 0.32, 0.13, True, i+3); o.location = (x+w/2, 0.1, 2.75); x += w+0.06
-    b = levha("bosluk", 0.36, 0.32, 0.06, 0.07, (x+0.18, 0.12, 2.75), ISIK, 0.01); b.rotation_euler = (math.pi/2, 0, 0)
-    ic = levha("bosluk_ic", 0.32, 0.28, 0.08, 0.06, (x+0.18, 0.10, 2.75), BEYAZ, 0.01); ic.rotation_euler = (math.pi/2, 0, 0)
-    ADAY = [(-0.62, 1.55, 0), (0.0, 0.62, 2), (0.62, 0.10, 1)]; L = []
+    for i, w in enumerate((0.42, 0.30, 0.52)): o = tas(w, GRI, 0.32, 0.13, True, i+3); o.location = (x+w/2, 0.1, 2.42); x += w+0.06
+    b = levha("bosluk", 0.36, 0.32, 0.06, 0.07, (x+0.18, 0.12, 2.42), ISIK, 0.01); b.rotation_euler = (math.pi/2, 0, 0)
+    ic = levha("bosluk_ic", 0.32, 0.28, 0.08, 0.06, (x+0.18, 0.10, 2.42), BEYAZ, 0.01); ic.rotation_euler = (math.pi/2, 0, 0)
+    ADAY = [(-0.62, 1.40, 0), (0.0, 0.58, 2), (0.62, 0.10, 1)]; L = []
     for x_, y_, c in ADAY:
         s = kutu(f"sut{c}", (0.40, 0.40, 1.0), (x_, 0, 0.5), TAS[c], pah=0.02); o = tas(0.50, TAS[c], 0.32, 0.14, True, c); kutu(f"tb{c}", (0.52, 0.52, 0.06), (x_, 0, 0.03), METAL, pah=0.015); L.append((s, o, x_, y_, c))
     def h(t):
@@ -476,7 +476,7 @@ X, Y, Z = IS0
 alan_isik((X-3.2, Y-4.2, Z+3.2), IS0, 240, 2.4); alan_isik((X+3.8, Y-2.8, Z+1.4), IS0, 130, 2.0, (1.0, 0.92, 0.85)); alan_isik((X+0.5, Y+2.6, Z+3.6), IS0, 150, 2.0, (0.85, 0.92, 1.0))
 KAMERA = {
     "telefon": ((0.9, -4.9, 2.1), (0, 0, 1.38), 42, None), "bolme": ((0.7, -4.5, 2.3), (0, 0, 1.36), 42, None),
-    "aday": ((0.45, -5.2, 2.4), (0, 0, 1.42), 42, None), "dongu": ((0.6, -5.1, 2.3), (0, 0, 1.55), 42, None),
+    "aday": ((0.45, -5.0, 2.1), (0, 0, 0.80), 42, None), "dongu": ((0.6, -5.1, 2.3), (0, 0, 1.55), 42, None),
     "egitim": ((0.6, -5.3, 2.4), (0, 0, 1.75), 42, None), "yanlis": ((0.5, -4.7, 2.0), (0, 0, 1.36), 42, None),
 }
 kp, kh, ko, kf = KAMERA[KARE]

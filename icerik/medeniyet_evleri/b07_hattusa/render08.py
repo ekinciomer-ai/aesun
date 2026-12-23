@@ -21,21 +21,35 @@ def orgu(t,x0,x1,y,z0,z1,r,dep=.5,b=(.9,1.7),e=.05,ust=None):   # iri taş örg�
             if ust is None or z+h*.6<ust(x+w/2):tirtik(t,x+.02,x+w-.02,y-r.uniform(.0,.09),y+dep,z+.015,z+h-.015,r,e)
             x+=w
         z+=h
-def aslan8(x,y,z,s,ayna,pid,m='aslan',vx=.035,kirik=False):   # kapı taşından çıkan aslan önü; yüz -Y
-    t=T();J=lambda a,b,c:(x+ayna*a*s,y-b*s,z+c*s)
-    for a in(-.34,.34):   # ön ayaklar
-        tel(t,[J(a,.42,1.05),J(a,.50,.55),J(a,.52,.14)],.21*s,.17*s,12);kapsul(t,J(a,.48,.10),J(a,.86,.09),.17*s,.15*s,12);[kapsul(t,J(a+q*.09,.80,.09),J(a+q*.10,.98,.06),.055*s,.045*s,7) for q in(-1,0,1)]
-    tel(t,[J(0,-.3,.9),J(0,.18,1.05),J(0,.34,1.45),J(0,.30,1.85)],.42*s,.50*s,16);kapsul(t,J(0,.45,1.02),J(0,.56,1.55),.36*s,.36*s,14);kapsul(t,J(-.40,.10,1.0),J(-.40,.10,1.6),.26*s,.26*s,12);kapsul(t,J(.40,.10,1.0),J(.40,.10,1.6),.26*s,.26*s,12)
-    kapsul(t,J(0,.30,2.02),J(0,.60,2.08),.46*s,.36*s,18);kapsul(t,J(0,.80,2.02),J(0,1.12,1.99),.24*s,.20*s,14)   # kafa, burun üstü
-    for q in(-1,1):kapsul(t,J(q*.12,1.06,1.93),J(q*.15,1.16,1.90),.105*s,.095*s,12);kapsul(t,J(q*.10,.92,2.26),J(q*.32,.80,2.27),.075*s,.06*s,9);kapsul(t,J(q*.30,.78,1.95),J(q*.26,.92,1.86),.12*s,.10*s,10);kapsul(t,J(q*.33,.46,2.42),J(q*.40,.50,2.52),.12*s,.10*s,10)
-    kapsul(t,J(0,.72,1.62),J(0,1.04,1.60),.20*s,.15*s,14);kapsul(t,J(0,.60,2.38),J(0,1.02,2.14),.09*s,.08*s,10);kapsul(t,J(-.06,1.26,2.06),J(.06,1.26,2.06),.075*s,.075*s,9)   # alt çene, alın, burun ucu
-    for i in range(19):   # yele: yüzü çevreleyen iki sıra tutam
-        a=-1.15+i*(pi+2.3)/18
-        for R0,R1,b0 in((.42,.60,.52),(.54,.74,.26)):kapsul(t,J(R0*cos(a),b0,2.0+R0*.98*sin(a)),J(R1*cos(a+.10),b0-.12,2.0+R1*.96*sin(a+.10)),.085*s,.05*s,7)
-    g=T();e=T();[kapsul(g,J(q*.195,.905,2.135),J(q*.20,.935,2.13),.062*s,.055*s,10) for q in(-1,1)];kapsul(g,J(-.10,.93,1.765),J(.10,.93,1.765),.095*s,.095*s,10);g.ob('koyu',pid,False);[kapsul(e,J(q*.13,1.10,1.84),J(q*.13,1.10,1.73),.035*s,.012*s,7) for q in(-1,1)];e.ob('beyaz8',pid,False)
-    for j in range(4):   # göğüs yelesi
-        for i in range(-2,3):kapsul(t,J(i*.15+(j%2)*.07,.84-.04*abs(i)-.03*j,1.62-j*.19),J(i*.15+(j%2)*.07,.86-.05*abs(i)-.03*j,1.47-j*.19),.055*s,.02*s,6)
+def aslan8(x,y,z,s,ayna,pid,m='aslan',vx=.035,kirik=False):   # kapı taşından çıkan aslan önü; yüz -Y. Baş ve yele tek parça oyma yüzey
+    J=lambda a,b,c:(x+ayna*a*s,y-b*s,z+c*s);G=lambda u,q:math.exp(-(u/q)**2);t=T()
+    for a in(-.33,.33):   # ön ayaklar
+        tel(t,[J(a,.34,1.15),J(a,.46,.60),J(a,.48,.16)],.23*s,.17*s,14);kapsul(t,J(a,.44,.10),J(a,.78,.10),.18*s,.17*s,14);[kapsul(t,J(a+q*.10,.74,.10),J(a+q*.105,.93,.07),.066*s,.055*s,9) for q in(-1,0,1)]
     yontu(t,m,pid,vx*s)
+    def yuzey(f,NA,NB,mal,cx,cy,cz):   # f(kutupsal açı th, eksenden açı ph) -> yarıçap; eksen -Y
+        g=T()
+        for j in range(NB+1):
+            ph=.001+(pi*.80)*j/NB
+            for i in range(NA):
+                th=2*pi*i/NA;X,Z,Y=sin(ph)*cos(th),sin(ph)*sin(th),cos(ph);R=f(th,ph,X,Z);g.v.append(J(cx+R*X,cy+R*Y,cz+R*Z))
+        g.f=[(j*NA+i,j*NA+(i+1)%NA,(j+1)*NA+(i+1)%NA,(j+1)*NA+i) for j in range(NB) for i in range(NA)];g.ob(mal,pid,False)
+    def govde(th,ph,X,Z):   # göğüs: dikey tutamlarla oyulmuş blok
+        k=(abs(X/.60)**3+abs(Z/.72)**3+abs(cos(ph)/.62)**3)**(-1/3);sira=(Z*k*5.2)%1;kol=int(math.floor(Z*k*5.2));return k*(1+(.030*abs(sin(X*k*15+kol*1.57))-.028*G(sira,.16))*min(1,max(0,cos(ph)+.35)*2))
+    yuzey(govde,150,130,m,0,.02,1.42)
+    def yele(th,ph,X,Z):   # iki kat, ucu kıvrık tutamlı yele
+        kat_=0 if ph<1.12 else 1;u=(ph-(.62 if kat_==0 else 1.12))/.5;n=26 if kat_==0 else 30;d=abs(sin(n/2*th+(.5*pi if kat_ else 0)+.35*sin(u*3)));return (.60 if kat_==0 else .72)*(1+.035*u)*(1-.055*(1-d)**2-.05*G(u,.10))*(1 if Z>-.6 else 1-.10*(-.6-Z))
+    yuzey(yele,260,120,m,0,.22,2.06)
+    def yuz(th,ph,X,Z):   # X yana, Z yukarı: yüz düzlemi
+        r=.50-.05*G(ph-1.3,.4);on=1 if ph<1.5 else 0
+        r+=on*(.17*G(X,.36)*G(Z+.16,.30)+.055*G(X,.10)*G(Z-.02,.10)+.045*G(X,.10)*G(Z-.24,.20))
+        for q in(-1,1):r+=on*(.045*G(X-q*.15,.12)*G(Z+.12,.10)-.075*G(X-q*.36,.15)*G(Z-.22,.11)+.070*G(X-q*.36,.20)*G(Z-.41,.07)+.04*G(X-q*.60,.18)*G(Z+.10,.25)-.020*G(X-q*.055,.03)*G(Z-.02,.03))
+        ag=G(Z+.34+.10*X*X,.075)*(1 if abs(X)<.34 else G(abs(X)-.34,.06));r+=on*(-.24*ag+.10*G(X,.24)*G(Z+.52,.10))
+        for q in(-1,1):   # bıyık çizgileri
+            for e in(-.05,.02,.09):r-=on*.012*G(Z+.14+e-.15*(abs(X)-.25),.014)*(1 if .24<q*X<.46 else 0)
+        return r
+    yuzey(yuz,240,190,m,0,.40,2.06);k=T();w=T()
+    for q in(-1,1):kapsul(k,J(q*.215,.845,2.185),J(q*.215,.875,2.185),.058*s,.050*s,14);kapsul(w,J(q*.215,.80,2.185),J(q*.215,.852,2.185),.085*s,.080*s,16);kapsul(w,J(q*.105,.90,1.955),J(q*.108,.91,1.868),.026*s,.010*s,8);t=T();kapsul(t,J(q*.45,.34,2.50),J(q*.50,.40,2.60),.13*s,.12*s,14);t.ob(m,pid,False)
+    k.kutu(*sorted((x-.24*s,x+.24*s)),*sorted((y-.70*s,y-.60*s)),z+1.80*s,z+1.96*s);k.ob('koyu',pid,False);w.ob('beyaz8',pid,False)
 def asker(x,y,z,g,pid):   # sivri külahlı, mızraklı Hitit askeri
     insan(x,y,z,g,'k2',pid,((.7,.1),(.15,-.5)),1.68,0,.08,.62);t=L();t.torna([(.10,1.55),(.115,1.58),(.075,1.78),(.01,2.02)],0,0,12);kapsul(t,(-.32,-.36,.0),(-.32,-.36,2.35),.022,.022,6);t.torna([(.004,2.3),(.05,2.42),(.004,2.68)],-.32,-.36,7);t.tasi(x,y,z,g).ob('bronz',pid)
 REN=('k1','k4','ahsap','k3','k2','k1')
@@ -49,7 +63,7 @@ def kagni(x,y,z,g,pid=88):   # dolu tekerlekli öküz arabası
     for s in(-1,1):   # öküzler
         q=s*.62;kapsul(t,(q,-2.3,1.0),(q,-3.7,1.05),.36,.34,12);kapsul(t,(q,-3.7,1.2),(q,-4.35,1.35),.22,.17,10);[kapsul(t,(q+a,b,.9),(q+a,b,.05),.10,.07,7) for a in(-.18,.18) for b in(-2.45,-3.55)];[kapsul(t,(q+a*.12,-4.2,1.5),(q+a*.42,-4.3,1.75),.045,.02,6) for a in(-1,1)]
     t.tasi(x,y,z,g).ob('deri8',pid,False)
-M['beyaz8']=mat('beyaz8',(.90,.86,.76));M['saz8']=mat('saz8',(.78,.64,.34),o=3);M['deri8']=mat('deri8',(.46,.29,.17),o=1.5)
+M['beyaz8']=mat('beyaz8',(.72,.66,.54));M['saz8']=mat('saz8',(.78,.64,.34),o=3);M['deri8']=mat('deri8',(.46,.29,.17),o=1.5)
 def zemin8(m,r,hz,X=(-70,70),Y=(-60,90),n=100,mm=6):
     v=[];
     for j in range(n):
@@ -125,6 +139,7 @@ if ad in('R8','T8','D8','K8'):
             for _ in range(70):x=s*r.uniform(3.6,45);y=r.uniform(-3.5,4.8) if abs(x)<13 else r.uniform(-.7,2.6);q=r.uniform(.3,.9);z=1.45 if abs(x)<13 else 1.15;tirtik(t,x-q*.7,x+q*.7,y,y+q,z-.1,z+q*.5,r,.06)
         t.ob('bazalt',35);agac([(r.uniform(-60,60),r.uniform(34,80),1,r.uniform(4,7)) for _ in range(16)])
         if ad=='T8':   # 1834: gezgin, iki yerli rehber ve yük katırı
+            M['kot']=M['ahsap'];M['k1']=M['kir'];M['beyaz']=M['kerpic']   # 1834: kahverengi yün giysi
             for x,y,g,i in((-.6,-8.2,pi+.1,5),(.9,-9.4,pi-.2,19),(3.2,-11.2,pi+.4,13)):bb.turist(x,y,hk(x+4,y)+.05,i,g)
             t=L();kapsul(t,(0,.6,1.05),(0,-.6,1.08),.27,.25,12);kapsul(t,(0,-.6,1.2),(0,-1.05,1.55),.15,.11,10);kapsul(t,(0,-1.0,1.55),(0,-1.42,1.38),.12,.08,10);[kapsul(t,(a,-1.02,1.62),(a*1.5,-1.0,1.88),.04,.02,6) for a in(-.07,.07)];[kapsul(t,(a,b,.95),(a,b,.04),.08,.05,7) for a in(-.14,.14) for b in(-.52,.52)];t.tasi(4.6,-12.,hk(8,-12)+.03,pi+.3).ob('ahsap',93,False);t=L();[t.kutu(*sorted((q*.26,q*.60)),-.35,.4,.75,1.25) for q in(-1,1)];t.tasi(4.6,-12.,hk(8,-12)+.03,pi+.3).ob('k1',93)
         else:

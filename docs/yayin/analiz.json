@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-23T17:02+03:00",
+ "olusturma": "2026-12-23T17:22+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -1593,18 +1593,18 @@
   }
  ],
  "esikler": {
-  "TL_TR": 50,
-  "Estudio Antiguo": 238,
-  "Kozmos Lab": 103,
-  "Ancient Studio": 219,
-  "Kozmos Lab TR": 258,
   "Camino Salvaje": 50,
-  "Ömür Dediğin": 285,
   "LVL MAX": 3315,
-  "Antik Stüdyo": 637,
+  "Nasıl Yapıldı": 261,
+  "TL_TR": 50,
   "Yolu Seç !": 75573,
+  "Antik Stüdyo": 637,
+  "Ömür Dediğin": 285,
+  "Kozmos Lab TR": 258,
   "Wild Path": 50,
-  "Nasıl Yapıldı": 261
+  "Kozmos Lab": 103,
+  "Estudio Antiguo": 238,
+  "Ancient Studio": 219
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1768,7 +1768,7 @@
    },
    "18:00": {
     "n": 8,
-    "medyan": 180
+    "medyan": 182
    },
    "19:00": {
     "n": 29,
@@ -2018,9 +2018,9 @@
   {
    "kanal": "Antik Stüdyo",
    "tarih": "2026-12-25",
-   "planli_short": 2,
+   "planli_short": 3,
    "hedef_kota": 4,
-   "eksik": 2,
+   "eksik": 1,
    "uyari": "19:00 Gündem+Tarih slotu BOŞ"
   },
   {
@@ -2072,6 +2072,14 @@
    "uyari": "3 Short slotu boş"
   },
   {
+   "kanal": "Kozmos Lab",
+   "tarih": "2026-12-25",
+   "planli_short": 0,
+   "hedef_kota": 2,
+   "eksik": 2,
+   "uyari": "2 Short slotu boş"
+  },
+  {
    "kanal": "Yolu Seç !",
    "tarih": "2026-12-23",
    "planli_short": 1,
@@ -2113,13 +2121,13 @@
     {
      "vid": "Lcvm_LATwkc",
      "baslik": "The man in The Scream isn't screaming 😱 #shorts",
-     "izlenme": 397,
+     "izlenme": 396,
      "durum": "Yayında"
     },
     {
      "vid": "VlU0pBHIq1w",
      "baslik": "Zoom Into the Mirror in This 1434 Painting — Who Else Is in the Room? 🪞🖼️ #shorts",
-     "izlenme": 376,
+     "izlenme": 378,
      "durum": "Yayında"
     },
     {
@@ -2131,7 +2139,7 @@
     {
      "vid": "f9KZDGxZ1t4",
      "baslik": "How One Mocked Painting Accidentally Named the Entire Impressionist Movement! 🌅🎨 #shorts",
-     "izlenme": 247,
+     "izlenme": 248,
      "durum": "Yayında"
     }
    ],
@@ -2238,7 +2246,7 @@
    "uzun_vid": "2Ks6oA8xFyk",
    "uzun_baslik": "Doğduğu Yerde Kaybolan Nehir: Tuna'nın 2.850 km'lik Yolculuğu",
    "uzun_durum": "Yayında",
-   "uzun_izlenme": 620,
+   "uzun_izlenme": 628,
    "baglanacak_shortlar": [
     {
      "vid": "68_OnlgGztU",
@@ -2445,14 +2453,8 @@
     {
      "vid": "7naXMebQd70",
      "baslik": "One blade longer than a football pitch: the 26 MW wind turbine 🌀 #shorts",
-     "izlenme": 25,
+     "izlenme": 26,
      "durum": "Yayında"
-    },
-    {
-     "vid": "6n9r5dzgbJM",
-     "baslik": "Inside a Wind Turbine 📐 #shorts",
-     "izlenme": 0,
-     "durum": "Planlı"
     }
    ],
    "etki": "YouTube Studio → Shorts → 'İlgili Video (Related Video)' alanından bu uzun videoya bağlayın"
@@ -2502,24 +2504,24 @@
    "uzun_vid": "lz5vcyhLbUo",
    "uzun_baslik": "Bir Bayram Sabahı: İkinci Satırı Okumadı! | Toprak Uğruna – Dosya 1",
    "uzun_durum": "Yayında",
-   "uzun_izlenme": 7,
+   "uzun_izlenme": 8,
    "baglanacak_shortlar": [
     {
      "vid": "kPTI9BRTA-s",
      "baslik": "Tahta Sandalyeler, Gazoz ve Yıldızların Altındaki Eski Yazlık Sinemalar 🎬✨",
-     "izlenme": 1065,
-     "durum": "Yayında"
-    },
-    {
-     "vid": "ej1fKZjxuUk",
-     "baslik": "Yangından sadece o eski ceviz sandığı kurtaran ninenin sırrı! 📦😢",
-     "izlenme": 974,
+     "izlenme": 1066,
      "durum": "Yayında"
     },
     {
      "vid": "M4BapNSeq98",
      "baslik": "Cebinde Her Zaman Ütülü Kumaş Mendil Taşıyan Eski Beyefendi Babalarımız 🤍👔",
-     "izlenme": 956,
+     "izlenme": 1000,
+     "durum": "Yayında"
+    },
+    {
+     "vid": "ej1fKZjxuUk",
+     "baslik": "Yangından sadece o eski ceviz sandığı kurtaran ninenin sırrı! 📦😢",
+     "izlenme": 976,
      "durum": "Yayında"
     },
     {
@@ -2554,41 +2556,6 @@
    "vid": "",
    "baslik": "Yüzlerine GLADYATÖR TERİ süren zengin kadınlar?! ⚔️🏺 (Antik Roma Kremi)",
    "neden": "2026-11-05 20:00 planlıydı, hâlâ yayında görünmüyor"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "Kozmos Lab",
-   "vid": "6n9r5dzgbJM",
-   "baslik": "Inside a Wind Turbine 📐 #shorts",
-   "neden": "'Kozmos Lab · Drawing Set' serisi durduruldu; bu slotu Space Journeys, Did you know? kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "Kozmos Lab",
-   "vid": "5zU9NJNVr2Y",
-   "baslik": "How Scrap Cars Become Steel 📐 #shorts",
-   "neden": "'Kozmos Lab · Drawing Set' serisi durduruldu; bu slotu Space Journeys, Did you know? kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "Kozmos Lab",
-   "vid": "3zOCU0xrPFk",
-   "baslik": "How Paper Is Made From 99% Water 📐 #shorts",
-   "neden": "'Kozmos Lab · Drawing Set' serisi durduruldu; bu slotu Space Journeys, Did you know? kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "Kozmos Lab",
-   "vid": "mQTupMgPA9Q",
-   "baslik": "How a Flour Mill Works 📐 #shorts",
-   "neden": "'Kozmos Lab · Drawing Set' serisi durduruldu; bu slotu Space Journeys, Did you know? kullanır"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "Kozmos Lab",
-   "vid": "v6HVx7F0tBQ",
-   "baslik": "How UHT Milk Lasts for Months 📐 #shorts",
-   "neden": "'Kozmos Lab · Drawing Set' serisi durduruldu; bu slotu Space Journeys, Did you know? kullanır"
   },
   {
    "tur": "ERTELE",
@@ -2712,7 +2679,7 @@
   "Yolu Seç !: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %40 (hedef ≥%70).",
   "Ömür Dediğin: tutan Short'lar ortalama %55 izleniyor, tutmayanlar %46 → izleyen bitiriyor; sorun dağıtımda (konu/başlık ilgisi), kanca değil.",
   "Ömür Dediğin: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %37 (hedef ≥%70).",
-  "Uzun videolar (28 yayında): medyan 18 izlenme → özel kapak (telefon doğrulaması) ve Shorts 'İlgili Video' köprüsü (14 eşleşme hazır) kritik.",
+  "Uzun videolar (28 yayında): medyan 19 izlenme → özel kapak (telefon doğrulaması) ve Shorts 'İlgili Video' köprüsü (14 eşleşme hazır) kritik.",
   "TAKViM UYARISI · Antik Stüdyo 19:00 Gündem+Tarih slotu şu günlerde boş: 2026-12-24, 2026-12-25."
  ],
  "en_iyi": [

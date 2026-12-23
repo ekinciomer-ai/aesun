@@ -9,7 +9,7 @@
 MAAŞ GECİKTİ, İŞ BIRAKTILAR
 
 ## Metin (TR, seslendirme)
-Yeni asgari ücret belli oldu. Peki tarihte maaşı geciken işçiler ilk kez ne yaptı? Üç bin yıldan eski bir papirüs bunu anlatıyor. Mısır'da firavun Üçüncü Ramses'in yirmi dokuzuncu yılı, yani milattan önce bin yüz elli yedi civarı. Firavun mezarlarını yapan Deir el-Medine işçilerinin tahıl payı gecikti. Ayın on sekizinci günü işçiler işi bıraktı, Üçüncü Tutmosis'in tapınağının arkasına gidip oturdu. Sözleri yazıya geçti: Açız! Yetkililer tahılı ödedi, ama birkaç gün sonra işçiler yeniden iş bıraktı. Tarihte kaydı tutulan ilk grev buydu. Olayı katip Amennaht yazdı; papirüs bugün Torino'daki Mısır Müzesi'nde. Sence bugün bir maaşın gecikmesine kaç gün katlanılır?
+Yeni asgari ücret belli oldu. Peki tarihte maaşı geciken işçiler ilk kez ne yaptı? Üç bin yıldan eski bir papirüs bunu anlatıyor. Mısır'da firavun Üçüncü Ramses'in yirmi dokuzuncu yılı, yani milattan önce bin yüz elli yedi civarı. Firavun mezarlarını yapan Deir el-Medine işçilerinin tahıl payı gecikti. Ayın on sekiz günü geçmişti, tahıl hâlâ yoktu. İşçiler işi bıraktı, Üçüncü Tutmosis'in tapınağının arkasına gidip oturdu. Sözleri yazıya geçti: Açız! Yetkililer tahılı ödedi, ama birkaç gün sonra işçiler yeniden iş bıraktı. Tarihte kaydı tutulan ilk grev buydu. Olayı katip Amennaht yazdı; papirüs bugün Torino'daki Mısır Müzesi'nde. Sence bugün bir maaşın gecikmesine kaç gün katlanılır?
 
 ## Olgular ve kaynaklar
 | İddia | Kaynak |

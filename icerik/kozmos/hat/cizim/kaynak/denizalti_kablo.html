@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Kozmos Lab · Çizim Seti · Denizaltı kablosu</title>
+<link rel="stylesheet" href="lib/pafta.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head><body>
+<script type="module">
+import {pafta} from './lib/pafta.js';
+const KQ=new URLSearchParams(location.search).get('kare')||'kapak';
+const P = pafta({ad:'Denizaltı İnternet Kablosu', no:'KZ-DK-001', kart:'İNTERNET · KIYIDAN KIYIYA', golge:46, zemin:KQ==='kesit'?-60:-14,
+  fazlar:[['GÖNDER','--blue'],['TAŞI','--in'],['GÜÇLENDİR','--co'],['ONAR','--pw']], ticks:['kıyı','sığ su','derin deniz','yükseltici','karşı kıyı']}, {
+  kapak:{on:[0,1,2], ortho:50, cam:[14,24,60], look:[0,-1.5,0], sheet:'1 / 3', scale:'TEMSİLİ',
+    h1:'İnternet <em>deniz dibinde</em>.',
+    lede:'Kablo kıyı istasyonundan çıkar, sığ suda gömülüdür. Derinde deniz tabanına serilir ve karşı kıtaya kadar uzanır.',
+    figtag:'FIG. 01', figtxt:'İki kıta arası · deniz kesiti', figshow:'KESİT · GÜZERGÂH', pn:'01–05', pt:'Tüm hat', pq:'"göm, ser, güçlendir"'},
+  kesit:{on:[0,1], cam:[10.5,7,18.5], look:[1.1,.6,0], fov:36, sheet:'2 / 3', scale:'BÜYÜTÜLMÜŞ',
+    h1:'Veriyi <em>cam lif</em> taşır.',
+    lede:'Ortadaki lifler saç teli kadar incedir. Çelik teller onları korur, bakır tüp elektrik verir, dış kılıf hepsini sarar.',
+    figtag:'FIG. 02', figtxt:'Derin deniz kablosu · katmanlar', figshow:'KESİT · KATMAN', pn:'01–04', pt:'Kablonun içi', pq:'"ışık, güç, koruma"'},
+  onarim:{on:[3], dark:true, cam:[6,7,35], look:[.2,-.4,0], fov:36, sheet:'3 / 3', scale:'TEMSİLİ',
+    h1:'Çapa koparır, <em>gemi onarır</em>.',
+    lede:'Onarım gemisi kopuk uçları tek tek yukarı çeker, araya yeni bir parça ekler ve kabloyu yeniden tabana bırakır.',
+    figtag:'FIG. 03', figtxt:'Kopan kablonun onarımı · gece paftası', figshow:'KESİT · ONARIM', pn:'01–03', pt:'Arıza ve onarım', pq:'"bul, çek, ekle"'},
+});
+const {THREE, KARE, M, box, cyl, rod, pipe, ghost, arrow, heat, mat, add} = P;
+let LBL=[], NOTES=[];
+const isik=(c,k=.9)=>mat(c,{emissive:c,emissiveIntensity:k});
+const yol=(pts,m,n,top,{r=.11,b=.26}={})=>{ pipe(pts,r,m,60); const c=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)),false,'catmullrom',.1); for(let i=0;i<n;i++){ const p=c.getPointAt((i+.5)/n); add(new THREE.SphereGeometry(b,16,12),top,[p.x,p.y,p.z],{edge:0}); } };
+const kabloM=mat(0xf08a1c,{emissive:0xf08a1c,emissiveIntensity:.25}), kum=mat(0xe7d3ab,{roughness:.95}), kaya=mat(0xb99f78,{roughness:.95}), cim=mat(0x86b36b,{roughness:.9}), beyaz=mat(0xf1f5f9);
+const isikT=isik(0x22d3ee,.9);
+// xy profilini z boyunca uzat
+function profil(pts,z0,z1,m,o){ const s=new THREE.Shape(); pts.forEach((p,i)=>i?s.lineTo(...p):s.moveTo(...p)); s.closePath(); return add(new THREE.ExtrudeGeometry(s,{depth:z1-z0,bevelEnabled:false}),m,[0,0,z0],o); }
+function gemi(x,y,z,{s=1,g=0xd94f2b,ust=beyaz,parent}={}){ const G=new THREE.Group(); P.S.add(G); G.position.set(x,y,z); G.scale.setScalar(s);
+  const sh=new THREE.Shape(); sh.moveTo(-5,0); sh.lineTo(-4.2,-1.8); sh.lineTo(4,-1.8); sh.lineTo(5.6,.5); sh.lineTo(3,.1); sh.closePath();
+  add(new THREE.ExtrudeGeometry(sh,{depth:2.8,bevelEnabled:false}),mat(g),[0,0,-1.4],{edge:.9,parent:G});
+  const B=(a,b,c,m,p)=>add(new THREE.BoxGeometry(a,b,c),m,p,{edge:.8,parent:G}); B(2.4,1.7,2.2,ust,[1.9,.9,0]); B(1.6,1.1,1.9,ust,[2,2.3,0]); B(1.3,.4,.06,M.paint,[2,2.4,.98]); B(.5,1.3,.5,M.frame,[2,3.3,0]); return G; }
+
+if (KARE==='kapak'){
+  // deniz tabanı + iki kıta
+  profil([[-26,-14],[-26,4.6],[-19,4.6],[-16.5,3],[-13,-1],[-9.5,-6],[-6,-9.4],[0,-10.4],[7,-9.2],[10.5,-5.6],[13.6,-.8],[17,3],[19.4,4.6],[26,4.6],[26,-14]],-7,3.6,kum,{edge:.8});
+  for (const s of [-1,1]) box(7,.5,10.6,cim,[s*22.4,4.75,-1.7],{edge:.6});
+  // su kütlesi
+  const su=profil([[-16.3,2.8],[-13,-1],[-9.5,-6],[-6,-9.4],[0,-10.4],[7,-9.2],[10.5,-5.6],[13.6,-.8],[16.9,2.8]],-7,3.5,new THREE.MeshPhysicalMaterial({color:0x38bdf8,transparent:true,opacity:.3,roughness:.1,depthWrite:false}),{edge:.35,shadow:false});
+  // kıyı istasyonları
+  for (const s of [-1,1]){ box(4,2.6,3.4,beyaz,[s*22.6,6.3,0],{edge:.9}); box(4.5,.4,3.9,M.accent,[s*22.6,7.8,0],{edge:.8}); box(.9,1.5,.08,M.dark,[s*22.6,5.8,1.75],{edge:.4}); for(const q of [-1,1]) box(.7,.7,.08,M.paint,[s*22.6+q*1.2,6.5,1.75],{edge:.4}); rod([s*24,8,-.6],[s*24,11,-.6],.1,M.frame,{edge:0}); add(new THREE.SphereGeometry(.25,12,10),isikT,[s*24,11.1,-.6],{edge:0}); }
+  for (let i=0;i<4;i++) for (const s of [-1,1]) box(1.3,[3,4.6,2.4,3.6][i],1.3,mat(0xcbd5e1),[s*(20.6+i*1.5),5+[3,4.6,2.4,3.6][i]/2,-5+(i%2)*.6],{edge:.6});
+  // kablo (kesit önünde): gömülü kısım kesikli hendek
+  const z=3.9, kb=[[-22.6,5,z],[-20,4.2,z],[-17,2.4,z],[-13.4,-1.5,z],[-9.9,-6.2,z],[-6,-9.2,z],[0,-10.1,z],[7,-9,z],[10.9,-5.9,z],[14,-1.4,z],[17.4,2.3,z],[20.2,4.2,z],[22.6,5,z]];
+  yol(kb,kabloM,26,isikT,{r:.24,b:.34});
+  for (const [x,y] of [[-6.2,-9.1],[.4,-10.05],[7.2,-8.9]]) { rod([x-1,y+(x<0?.18:-.04),z+.1],[x+1,y+(x<0?-.18:.1),z+.1],.66,M.steel,{edge:.8}); for(const q of [-1,1]) rod([x+q*1,y,z+.1],[x+q*1.5,y,z+.1],.42,M.frame,{edge:.5}); }
+  NOTES=[{a:[0,-3,3.6],t:'DENİZ',c:'--in'}];
+  LBL=[{n:1,t:'Kıyı istasyonu',a:[-24,11,-.6]},{n:2,t:'Gömülü kısım',a:[-15.6,1,3.9]},{n:3,t:'Tabandaki kablo',a:[-3,-9.7,3.9]},{n:4,t:'Yükseltici',a:[7.2,-8.6,4.3]},{n:5,t:'Karşı kıyı',a:[24,11,-.6]}];
+}
+if (KARE==='kesit'){
+  // eksen x boyunca; katmanlar sağa doğru soyulur
+  const G=new THREE.Group(); P.S.add(G);
+  const R=(r,x0,x1,m,e=.8)=>{ const o=add(new THREE.CylinderGeometry(r,r,x1-x0,64),m,[(x0+x1)/2,.6,0],{rot:[0,0,Math.PI/2],edge:e,thr:40}); return o; };
+  R(3.1,-7,-2.6,mat(0x1f2937,{roughness:.6}));
+  R(2,-2.6,.2,M.copper); R(1.82,.2,.26,mat(0x7c4a10),.3);
+  for (let i=0;i<14;i++){ const a=i/14*Math.PI*2; rod([-2.6,.6+Math.cos(a)*1.45,Math.sin(a)*1.45],[2.8,.6+Math.cos(a)*1.45,Math.sin(a)*1.45],.32,M.steel,{edge:.6,seg:18}); }
+  R(1.08,-2.6,4.2,mat(0xe2e8f0));
+  const renk=[0xef4444,0x22c55e,0x3b82f6,0xf59e0b,0xa855f7,0x06b6d4];
+  for (let i=0;i<6;i++){ const a=i/6*Math.PI*2+.3, y=.6+Math.cos(a)*.5, z=Math.sin(a)*.5; const son=[8.4,.6+Math.cos(a)*1.5,Math.sin(a)*1.5]; pipe([[3.9,y,z],[5.4,y,z],[7,.6+Math.cos(a)*1,Math.sin(a)*1],son],.11,isik(renk[i],.45),60); add(new THREE.SphereGeometry(.24,16,12),isik(0xfef08a,1),son,{edge:0}); }
+  ghost(new THREE.CylinderGeometry(3.1,3.1,5.6,48),[.2,.6,0],[0,0,Math.PI/2],[.5,.4]);
+  LBL=[{n:1,t:'Cam lifler',a:[7,1.8,.5]},{n:2,t:'Bakır iletken',a:[-1.2,2.5,.8]},{n:3,t:'Çelik teller',a:[1.8,2.1,.9]},{n:4,t:'Dış kılıf',a:[-5,3.2,1.6]}];
+}
+if (KARE==='onarim'){
+  box(27,1,9,mat(0x3b3424,{roughness:.95}),[0,-7.6,0],{edge:.5});
+  for (let i=0;i<12;i++) add(new THREE.DodecahedronGeometry(.3+.25*((i*7)%5)/5),mat(0x57503c),[-12+i*2.2,-7,-3.4+((i*13)%7)],{edge:.4});
+  const su=box(27,9.6,8.6,new THREE.MeshPhysicalMaterial({color:0x0ea5e9,transparent:true,opacity:.13,depthWrite:false}),[0,-2.3,0],{edge:.4,shadow:false});
+  gemi(-6.4,3.3,0,{s:.95,g:0x475569}); gemi(5.8,3.3,0,{s:1.15,g:0xd94f2b});
+  // çapa
+  rod([-9.6,2.2,1.6],[-7.2,-4.6,1.6],.09,M.steel,{edge:0}); rod([-7.2,-4.4,1.6],[-6.7,-6.2,1.6],.22,M.steel,{edge:.4}); rod([-7.9,-4.8,1.6],[-6.3,-4.4,1.6],.14,M.steel,{edge:.3}); 
+  for (const s of [-1,1]) pipe([[-6.7,-6.2,1.6],[-6.7+s*.9,-6.1,1.6],[-6.7+s*1.5,-5.2,1.6]],.2,M.steel,30);
+  // kopuk kablo: sol uç tabanda, sağ uç gemiye çekiliyor
+  yol([[-13,-6.8,2],[-9.5,-6.8,2],[-7.4,-6.7,2],[-5.2,-6.4,2.2],[-4.4,-6,2.3]],kabloM,0,isikT,{r:.2});
+  yol([[13,-6.8,2],[9.6,-6.8,2],[6.4,-5.6,2],[3.4,-2,2],[1.6,1.4,1.8],[1.5,3.4,1.4]],kabloM,0,isikT,{r:.2});
+  for (const p of [[-4.4,-6,2.3]]) for (let i=0;i<5;i++){ const a=i*1.26; rod(p,[p[0]+.7,p[1]+.35*Math.cos(a)+.2,p[2]+.35*Math.sin(a)],.05,isik([0xef4444,0x22c55e,0x3b82f6,0xf59e0b,0x06b6d4][i],1),{edge:0}); }
+  // makara + yeni parça
+  add(new THREE.TorusGeometry(.75,.2,12,30),M.accent,[1.7,4.1,1.4],{edge:.4}); add(new THREE.TorusGeometry(.95,.32,14,36),isik(0x34d399,.5),[4.2,4.4,1.7],{edge:.4});
+  arrow([3.9,-1.2,2.4],[-.46,.88,0],0x34d399,.6);
+  NOTES=[{a:[-3.6,-6,2.4],t:'KOPUK UÇ',c:'--pw',dx:40,dy:-42},{a:[4.2,5.6,1.7],t:'YENİ PARÇA',c:'--in',dx:-60,dy:-26}];
+  LBL=[{n:1,t:'Gemi çapası',a:[-7.1,-4.6,1.8]},{n:2,t:'Kopuk kablo',a:[-5.2,-6.4,2.4]},{n:3,t:'Onarım gemisi',a:[8,4.8,1.4]}];
+}
+P.bitir(LBL, NOTES);
+</script>
+</body></html>

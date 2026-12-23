@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-23T13:05+03:00",
+ "olusturma": "2026-12-23T13:36+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -101,7 +101,8 @@
     "Did you know?": 1
    },
    "durdurulan": [
-    "Energy Sources"
+    "Energy Sources",
+    "Kozmos Lab · Drawing Set"
    ]
   },
   "Yolu Seç !": {
@@ -647,16 +648,16 @@
   {
    "kanal": "Kozmos Lab",
    "seri": "Kozmos Lab · Drawing Set",
-   "karar": "DENE",
-   "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
-   "olculen": 2,
-   "erken": 4,
-   "medyan_48sa": 4,
+   "karar": "DURDUR",
+   "neden": "son 3 videonun hiçbiri tutmadı, tutma oranı %0",
+   "olculen": 3,
+   "erken": 3,
+   "medyan_48sa": 6,
    "tutma_orani": 0,
    "izlenme_yuzde": 56,
    "en_iyi": {
-    "baslik": "How a Solar Power Plant Really Works 📐 #shorts",
-    "i48": 6
+    "baslik": "How a Cement Factory Works 📐 #shorts",
+    "i48": 28
    },
    "kaydirmadan_izleme_yuzde": 75
   },
@@ -1568,18 +1569,18 @@
   }
  ],
  "esikler": {
-  "Estudio Antiguo": 238,
   "Antik Stüdyo": 637,
-  "Ancient Studio": 219,
-  "Wild Path": 50,
-  "Yolu Seç !": 75573,
-  "TL_TR": 50,
-  "Kozmos Lab TR": 258,
-  "Nasıl Yapıldı": 261,
-  "LVL MAX": 3315,
-  "Camino Salvaje": 50,
   "Kozmos Lab": 103,
-  "Ömür Dediğin": 285
+  "Estudio Antiguo": 238,
+  "TL_TR": 50,
+  "Nasıl Yapıldı": 261,
+  "Yolu Seç !": 75573,
+  "Wild Path": 50,
+  "Camino Salvaje": 50,
+  "Ömür Dediğin": 285,
+  "LVL MAX": 3315,
+  "Ancient Studio": 219,
+  "Kozmos Lab TR": 258
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1780,8 +1781,8 @@
     "medyan": 2
    },
    "21:00": {
-    "n": 1,
-    "medyan": 6
+    "n": 2,
+    "medyan": 17
    },
    "22:00": {
     "n": 4,
@@ -2529,6 +2530,76 @@
    "vid": "",
    "baslik": "Yüzlerine GLADYATÖR TERİ süren zengin kadınlar?! ⚔️🏺 (Antik Roma Kremi)",
    "neden": "2026-11-05 20:00 planlıydı, hâlâ yayında görünmüyor"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Kozmos Lab",
+   "vid": "6n9r5dzgbJM",
+   "baslik": "Inside a Wind Turbine 📐 #shorts",
+   "neden": "'Kozmos Lab · Drawing Set' serisi durduruldu; bu slotu Space Journeys, Did you know? kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Kozmos Lab",
+   "vid": "5zU9NJNVr2Y",
+   "baslik": "How Scrap Cars Become Steel 📐 #shorts",
+   "neden": "'Kozmos Lab · Drawing Set' serisi durduruldu; bu slotu Space Journeys, Did you know? kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Kozmos Lab",
+   "vid": "3zOCU0xrPFk",
+   "baslik": "How Paper Is Made From 99% Water 📐 #shorts",
+   "neden": "'Kozmos Lab · Drawing Set' serisi durduruldu; bu slotu Space Journeys, Did you know? kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Kozmos Lab",
+   "vid": "mQTupMgPA9Q",
+   "baslik": "How a Flour Mill Works 📐 #shorts",
+   "neden": "'Kozmos Lab · Drawing Set' serisi durduruldu; bu slotu Space Journeys, Did you know? kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Kozmos Lab",
+   "vid": "v6HVx7F0tBQ",
+   "baslik": "How UHT Milk Lasts for Months 📐 #shorts",
+   "neden": "'Kozmos Lab · Drawing Set' serisi durduruldu; bu slotu Space Journeys, Did you know? kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Kozmos Lab",
+   "vid": "-XScBczNXyk",
+   "baslik": "How Natural Gas Is Pushed Across Countries 📐 #shorts",
+   "neden": "'Kozmos Lab · Drawing Set' serisi durduruldu; bu slotu Space Journeys, Did you know? kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Kozmos Lab",
+   "vid": "j2GILE4xqaI",
+   "baslik": "This Power Plant Burns No Fuel at All 📐 #shorts",
+   "neden": "'Kozmos Lab · Drawing Set' serisi durduruldu; bu slotu Space Journeys, Did you know? kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Kozmos Lab",
+   "vid": "u_JcH4H1mGQ",
+   "baslik": "How Sugar Beets Become Sugar 📐 #shorts",
+   "neden": "'Kozmos Lab · Drawing Set' serisi durduruldu; bu slotu Space Journeys, Did you know? kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Kozmos Lab",
+   "vid": "HNuKlMEsdpw",
+   "baslik": "How Crude Oil Becomes Gasoline: Refinery Blueprint 📐 #shorts",
+   "neden": "'Kozmos Lab · Drawing Set' serisi durduruldu; bu slotu Space Journeys, Did you know? kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Kozmos Lab",
+   "vid": "VY4UmJgabK8",
+   "baslik": "How Bricks Are Made: From Mud to Wall 📐 #shorts",
+   "neden": "'Kozmos Lab · Drawing Set' serisi durduruldu; bu slotu Space Journeys, Did you know? kullanır"
   }
  ],
  "bulgular": [
@@ -2554,6 +2625,7 @@
   "Camino Salvaje · Camino Salvaje: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Estudio Antiguo · Tablo Serisi: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %12.",
   "Kozmos Lab · Energy Sources: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
+  "Kozmos Lab · Kozmos Lab · Drawing Set: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Kozmos Lab TR · 8-Bit Bilim: Hayatımızdaki Sistemler: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
   "Kozmos Lab TR · 8-Bit Bilim: Vücudumuzda Ne Oluyor?: ARTIR — videoların %100'i tuttu (eşik 258 izlenme / 48 sa).",
   "Kozmos Lab TR · Ay'ın Halleri: ARTIR — videoların %67'i tuttu (eşik 258 izlenme / 48 sa).",

@@ -1,0 +1,177 @@
+{
+ "kanal": "NY",
+ "seri": "Türkiye'nin En'leri",
+ "dil": "tr",
+ "kod": "NY_EN_23_TASIT",
+ "baslik_bant": "EN ÇOK ARACI OLAN 5 İL",
+ "tip": "dag",
+ "birim": "TAŞIT",
+ "abartma": 11,
+ "tema": "illustre",
+ "ogeler": [
+  {
+   "id": "bursa",
+   "ad": "BURSA",
+   "ll": [
+    29.06,
+    40.19
+   ],
+   "sabit": 1,
+   "deger": 1391832,
+   "sira": 5,
+   "renk": "#3fd0ff",
+   "alt": "Marmara'nın sanayi kenti",
+   "etiket": []
+  },
+  {
+   "id": "antalya",
+   "ad": "ANTALYA",
+   "ll": [
+    30.71,
+    36.89
+   ],
+   "sabit": 1,
+   "deger": 1751229,
+   "sira": 4,
+   "renk": "#2fe0b0",
+   "alt": "Nüfusu Bursa'dan az, aracı çok",
+   "etiket": []
+  },
+  {
+   "id": "izmir",
+   "ad": "İZMİR",
+   "ll": [
+    27.14,
+    38.42
+   ],
+   "sabit": 1,
+   "deger": 2185457,
+   "sira": 3,
+   "renk": "#b6f04a",
+   "alt": "Ege'nin zirvesi",
+   "etiket": []
+  },
+  {
+   "id": "ankara",
+   "ad": "ANKARA",
+   "ll": [
+    32.85,
+    39.93
+   ],
+   "sabit": 1,
+   "deger": 3152567,
+   "sira": 2,
+   "renk": "#ffd23f",
+   "alt": "Başkent",
+   "etiket": []
+  },
+  {
+   "id": "istanbul",
+   "ad": "İSTANBUL",
+   "ll": [
+    28.98,
+    41.01
+   ],
+   "sabit": 1,
+   "deger": 6499506,
+   "sira": 1,
+   "renk": "#ff3b2f",
+   "alt": "Türkiye'nin zirvesi",
+   "etiket": []
+  }
+ ],
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "%18,5",
+   "ust": "TÜRKİYE'DEKİ ARAÇLARIN",
+   "alt": "TEK BİR İLDE · HANGİSİ?",
+   "alt_kelime": "tek"
+  },
+  {
+   "id": "s02",
+   "sahne": "soru",
+   "buyuk": "?"
+  },
+  {
+   "id": "s03",
+   "sahne": "sira",
+   "oge": "bursa"
+  },
+  {
+   "id": "s04",
+   "sahne": "sira",
+   "oge": "antalya"
+  },
+  {
+   "id": "s05",
+   "sahne": "sira",
+   "oge": "izmir"
+  },
+  {
+   "id": "s06",
+   "sahne": "sira",
+   "oge": "ankara"
+  },
+  {
+   "id": "s07",
+   "sahne": "bir_giris",
+   "oge": "istanbul"
+  },
+  {
+   "id": "s08",
+   "sahne": "sira",
+   "oge": "istanbul"
+  },
+  {
+   "id": "s09",
+   "sahne": "ek",
+   "oge": "istanbul",
+   "cipler": [
+    "TÜRKİYE: 35 MİLYON",
+    "HAKKARİ: 12.439"
+   ],
+   "cip_kelime": [
+    "otuz",
+    "Hakkari"
+   ]
+  },
+  {
+   "id": "s10",
+   "sahne": "kapanis",
+   "cta": "SENİN İLİNDE TRAFİK NASIL?"
+  }
+ ],
+ "kaynaklar": [
+  "Gazete Vatan (Ekim 2026) – TÜİK Motorlu Kara Taşıtları Eylül 2026: Türkiye 35.065.235 taşıt (18.115.875 otomobil); İstanbul 6.499.506, Ankara 3.152.567, İzmir 2.185.457, Antalya 1.751.229, Bursa 1.391.832; en az Hakkari 12.439 https://www.gazetevatan.com/galeri/turkiyede-tasit-sayisi-35-milyonu-asti-iste-il-il-arac-sayisi-istanbul-ankara-ve-izmirde-kac-tasit-var-iste-tuik-verileriyle-son-durum-2419434",
+  "Yeni Alanya (26.10.2026) – aynı il il liste (TÜİK Eylül 2026) https://www.yenialanya.com/turkiyede-arac-sayisi-35-milyonu-gecti-antalya-ilk-4te-iste-il-il-tasit-sayilari",
+  "Habertürk – TÜİK Eylül 2026, ilk 10 il ve 35.065.235 toplam https://www.haberturk.com/bilgi/foto/turkiye-nin-arac-haritasi-belli-oldu-hangi-ilde-kac-arac-var-i-ste-81-ilin-guncel-listesi-3926418",
+  "Milli Gazete – Türkiye 35.065.235, İstanbul 6.499.506, Hakkari en az https://www.milligazete.com.tr/turkiyenin-arac-haritasi-cikarildi-trafikteki-sayi-otuz-bes-milyonu-asti",
+  "Karar (09.02.2026) – TÜİK ADNKS 2025: Bursa 3.263.011, Antalya 2.777.677 kişi (Antalya nüfusu Bursa'dan az) https://www.karar.com/guncel-haberler/son-dakika-tuik-acikladi-turkiye-nufusu-86-milyon-92-bin-168e-yukseldi-2027851",
+  "Not: Sayılar tüm motorlu kara taşıtlarıdır (otomobil, motosiklet, kamyonet, traktör vb.); il bazında yalnız otomobil sayısı tek kaynakta (Mayıs 2026) bulunduğu için kullanılmadı. İstanbul payı 6.499.506 / 35.065.235 = %18,5; İstanbul/Hakkari ≈ 522 kat; İstanbul/Ankara ≈ 2,06 kat.",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Türkiye'deki her 5 araçtan 1'i tek bir ilde! Hangi il biliyor musun?",
+  "aciklama": "TÜİK Motorlu Kara Taşıtları verilerine göre (Eylül 2026) Türkiye'de 35 milyondan fazla taşıt var. En çok aracın kayıtlı olduğu 5 il hangileri? Dördüncü sıradaki il, nüfusu kendinden kalabalık bir ili geçiyor.\n\nKaynak: TÜİK Motorlu Kara Taşıtları, Eylül 2026.\n\n💬 Senin ilinde trafik nasıl? Yorumlara yaz.",
+  "etiketler": [
+   "araç sayısı",
+   "trafik",
+   "tüik",
+   "motorlu kara taşıtları",
+   "istanbul",
+   "ankara",
+   "izmir",
+   "antalya",
+   "bursa",
+   "türkiyenin en'leri",
+   "shorts"
+  ],
+  "tiktok_metin": "Türkiye'deki her 5 araçtan 1'i tek bir ilde 🚗 Hangi il? #türkiye #bilgi #trafik",
+  "amac": "Türkiye'nin En'leri sıralama serisi (illere göre taşıt sayısı); merak kancası + yorum etkileşimi",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

@@ -12,7 +12,7 @@ for k in('10m','50m'):
     for l in V[k]['kara']:
         x=[p[0] for p in l]
         if max(x)-min(x)>300:
-            for p in l:p[0]+=360 if p[0]<0 else 0
+            for p in l:p[0]+=360 if p[0]<-100 else 0
 for k in('10m','50m'):
     VR[k]={n:[(lambda a:(a,a.min(0),a.max(0)))(np.array([[x,my(y)] for x,y in l])) for l in V[k][n]] for n in('kara','sinir')}
 UL={k:[(lambda a:(a,a.min(0),a.max(0)))(np.array([[x,my(y)] for x,y in l])) for l in v] for k,v in V['ulke'].items()}

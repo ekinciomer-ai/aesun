@@ -58,7 +58,7 @@ def kare(t,al):
     if not j or o<1:f=al(te)
     if j:
         m=harita(j,t);bek=YB[j]-G[j]<=t<YB[j]
-        if not bek:m=altyazi(m,te)
+        if not bek:m=altyazi(m,te if t>=YB[j] else min(te,S[j]-.07))
         f=m if o>=1 else cv2.addWeighted(m,o,f,1-o,0)
     f=f.copy();h=FL.J(9);f[:h+1]=f[h+3];cv2.rectangle(f,(0,0),(int(W*t/SURE),h),(50,205,255),-1);return f
 class Oku:

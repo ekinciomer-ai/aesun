@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-23T11:27+03:00",
+ "olusturma": "2026-12-23T12:08+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -457,11 +457,11 @@
    "kanal": "Antik Stüdyo",
    "seri": "Tarihin Deneyleri",
    "karar": "SÜRDÜR",
-   "neden": "tutma oranı %40",
-   "olculen": 10,
-   "erken": 3,
-   "medyan_48sa": 575,
-   "tutma_orani": 40,
+   "neden": "tutma oranı %36",
+   "olculen": 11,
+   "erken": 2,
+   "medyan_48sa": 558,
+   "tutma_orani": 36,
    "izlenme_yuzde": 52,
    "en_iyi": {
     "baslik": "Uydu Yokken İstanbul'u Kuşbakışı Çizen Osmanlı Dehası: Matrakçı Nasuh! 🗺️🎨 #shorts",
@@ -992,9 +992,9 @@
    "seri": "Çalınan Dikkat",
    "karar": "SÜRDÜR",
    "neden": "kanalın ana izlenme/saat lokomotifi (son 3 video eşik altında, en yüksek izlenmeli konular öncelikli)",
-   "olculen": 21,
-   "erken": 3,
-   "medyan_48sa": 75,
+   "olculen": 22,
+   "erken": 2,
+   "medyan_48sa": 81,
    "tutma_orani": 14,
    "izlenme_yuzde": 48,
    "en_iyi": {
@@ -1025,7 +1025,7 @@
    "karar": "SÜRDÜR",
    "neden": "kanalın ana izlenme/saat lokomotifi (son 3 video eşik altında, en yüksek izlenmeli konular öncelikli)",
    "olculen": 34,
-   "erken": 6,
+   "erken": 7,
    "medyan_48sa": 6,
    "tutma_orani": 6,
    "izlenme_yuzde": 63,
@@ -1556,18 +1556,18 @@
   }
  ],
  "esikler": {
-  "LVL MAX": 3315,
-  "Yolu Seç !": 75573,
-  "Camino Salvaje": 50,
-  "TL_TR": 50,
-  "Ancient Studio": 219,
-  "Wild Path": 50,
-  "Estudio Antiguo": 238,
   "Ömür Dediğin": 285,
   "Kozmos Lab": 103,
-  "Antik Stüdyo": 637,
+  "Yolu Seç !": 75573,
+  "LVL MAX": 3315,
   "Kozmos Lab TR": 258,
-  "Nasıl Yapıldı": 261
+  "TL_TR": 50,
+  "Antik Stüdyo": 637,
+  "Wild Path": 50,
+  "Ancient Studio": 219,
+  "Nasıl Yapıldı": 261,
+  "Estudio Antiguo": 238,
+  "Camino Salvaje": 50
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1620,8 +1620,8 @@
     "medyan": 516
    },
    "20:00": {
-    "n": 14,
-    "medyan": 555
+    "n": 15,
+    "medyan": 518
    },
    "21:00": {
     "n": 2,
@@ -1738,8 +1738,8 @@
     "medyan": 448
    },
    "20:00": {
-    "n": 5,
-    "medyan": 22
+    "n": 6,
+    "medyan": 48
    },
    "21:00": {
     "n": 14,
@@ -1761,7 +1761,7 @@
    },
    "18:00": {
     "n": 1,
-    "medyan": 66
+    "medyan": 67
    },
    "19:00": {
     "n": 1,
@@ -2522,7 +2522,7 @@
  "bulgular": [
   "Dün (2026-12-22) 382499 izlenme geldi; bir önceki gün 422725.",
   "Ancient Studio: son 6 Short'tan 1 tanesi tuttu (eşik 219 izlenme / 48 sa).",
-  "Antik Stüdyo: son 6 Short'tan 4 tanesi tuttu (eşik 637 izlenme / 48 sa).",
+  "Antik Stüdyo: son 6 Short'tan 3 tanesi tuttu (eşik 637 izlenme / 48 sa).",
   "Camino Salvaje: son 6 Short'tan 0 tanesi tuttu (eşik 50 izlenme / 48 sa).",
   "Estudio Antiguo: son 6 Short'tan 4 tanesi tuttu (eşik 238 izlenme / 48 sa).",
   "Kozmos Lab: son 6 Short'tan 1 tanesi tuttu (eşik 103 izlenme / 48 sa).",

@@ -24,6 +24,7 @@ def malzeme_iyilestir(m, r=.10, asinma=.30, kir=.35):
     ao = N('ShaderNodeAmbientOcclusion'); ao.samples = 4; ao.inputs['Distance'].default_value = 1.1
     am = N('ShaderNodeMapRange'); am.inputs[3].default_value = 1 - kir; am.inputs[4].default_value = 1; _bag(nt, ao.outputs['AO'], am.inputs[0])
     hv = N('ShaderNodeMix'); hv.data_type = 'RGBA'; hv.blend_type = 'MULTIPLY'; hv.inputs[0].default_value = 1; _bag(nt, mx.outputs[2], hv.inputs[6]); _bag(nt, am.outputs[0], hv.inputs[7]); _bag(nt, hv.outputs[2], I['Base Color'])
+    if I['Coat Weight'].default_value >= .75: return   # vernikli boya (araba, gösterge gövdesi): pürüz lekesi kum gibi durur, eklenmez
     # pürüz: ince iz + geniş leke
     ro = I['Roughness'].default_value; f = N('ShaderNodeTexNoise'); mp = N('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1, 1, 22) if met > .5 else (1, 1, 1); f.inputs['Scale'].default_value = 7 if met > .5 else 26; f.inputs['Detail'].default_value = 4
     _bag(nt, tc.outputs['Object'], mp.inputs[0]); _bag(nt, mp.outputs[0], f.inputs['Vector']); o = N('ShaderNodeMath'); o.operation = 'MULTIPLY'; _bag(nt, f.outputs[0], o.inputs[0]); _bag(nt, ns.outputs[0], o.inputs[1])

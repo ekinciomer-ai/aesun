@@ -13,6 +13,7 @@ Kurallar: her çizim stilinin bir görevi olur; kilitlenme/çarpma gibi asıl ol
 3. Spektrum resmi çıkar; Chatterbox'ın eklediği düz "uğultu" çizgilerini `kes.py` ile kes. Kapanış K12 = `ortak_kapanis.mp3`.
 4. `is.json` (13 satır) + `rakam.json` (yazıyla sayı → rakam). `altyazi.py <ses>/ is.json 1.06 dur.json alt.json an.wav rakam.json`; anlatımı `anlatim.m4a` yap.
 5. Sahne `<konu>.py`: `from ortak3b import *`; `ham(t)` tek girdiyle her şeyi sürer, `KAM` kamera, `ANK` etiket noktaları, `stilli(d)` çizimle kaplanan kareleri küçük render ettirir. Önce `KARELER=…` ile 15–18 kare küçük boy bak, düzelt. Olay anlarını cümle zamanına oturt (altyazi.py çıktısındaki sınırlar).
+   **Yüzey (Ömer onayı, 24.12.2026; bölüm 8'den itibaren her bölümde):** başa `from yuzey import *`, bütün nesneler kurulduktan sonra, `calistir(...)`'dan hemen önce bir kez `yuzey_uygula()`. Pahlı kenar, net metal yansıması ve parçanın kendi renginde kesit yüzü verir; çizim süresi ≈%40 artar. `ekst`/`kutu` ile elle çizilen kesitte `KESIT` yerine `kesit_malz(MALZEME)` kullan. Eski bölümler (1–7) yeniden çizilirse çağrılmaz.
 6. `python3 <konu>.py dur.json nokta nokta.json`; `kat.py` (hibrit + katman) ve `efekt.py`; `deneme_ust.py` ile test karelerinde etiketleri gör.
 7. Commit + push; `makine_render.yml` (konu=<konu>). 20 parça, boş kuyrukta ≈1–2 saat, yoğunken 6 saate kadar.
 8. `son.sh <konu> <iş> <müzik> <KOD>` → kontak sayfasına bak (her bölümden 2 kare + geçişler) → `yayin_dali.sh`.
@@ -23,6 +24,7 @@ Yayın saatleri 13:00 ve 19:00. Depo herkese açık: e-posta, hesap/kanal kimli�
 
 ## Araçlar
 `ortak3b.py` 3B motor (malzeme, torna, ekst, boru, ışık, kamera, render) · `cizim.py` 12 stil + yumurta adam + Fourier · `ust.py` ASCII, etiket, altyazı · `miks.py` efekt + müzik + anlatım −14 LUFS · `altyazi.py` · `kes.py` · `deneme_ust.py`.
+`yuzey.py` malzeme/kenar/ışık kuralları (bölüm 8+) · `sayac_su/test.py` su sayacının hazır kesit modeli (gövde, çark, mıknatıslı kavrama, dişliler, rakamlar; ölçüler temsilî, bölümde sayılar kaynaktan doğrulanır).
 `gunluk3b.py` günlük hayat eşyaları: yumurta adam (ayakta/oturan), kol, arabanın arkası (bagaj kapağı açılır), kesitli yarım boru, akış yolu, gruba bağlı ışık. Örnek: `pompa/`, `koltuk/`.
 Yükleme hakkı: kanal başına günde 8 (İstanbul günü). Hak doluysa kart sırada kalır, gece yarısından sonra kendiliğinden yüklenir; yayın saati yakın olan önce gider.
 Chatterbox telaffuzu: "elle" kelimesi "elli" gibi duyuluyor; sayı geçen cümlede "elde" yaz. Sesler gelmeden sahneyi geçici `dur.json` ile kurup denemek zaman kazandırır.

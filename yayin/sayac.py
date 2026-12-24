@@ -12,7 +12,7 @@ def oku(y, v):
 def zaman(s):
     try: z = datetime.fromisoformat(s); return z if z.tzinfo else z.replace(tzinfo=IST)
     except Exception: return None
-def hesapla(kartlar, son, kayitlar, simdi):
+def hesapla(kartlar, son, kayitlar, simdi, canli=None):   # canli: {kanal adı: kanaldaki video kimlikleri} (analitik.json)
     bugun = simdi.strftime('%Y-%m-%d'); durum = son.get('durum', {}); gunluk = son.get('gunluk', {}).get(bugun, {}); eksik = set(son.get('video_yok', [])); sorun = []; bekletilen = 0; kn = {}
     for k in kartlar:
         kod, c = k['kod'], k.get('kanal', '?'); z = zaman(k.get('publishAt')); e = (k.get('en_erken_yukle') or '')[:10]
@@ -42,7 +42,7 @@ def hesapla(kartlar, son, kayitlar, simdi):
     for x in kayitlar:
         if x.get('platform') != 'YouTube' or x.get('durum') != 'Planlı' or not x.get('vid'): continue
         z = zaman(f"{x.get('tarih')}T{x.get('saat') or '00:00'}")
-        if z and z < simdi - timedelta(hours=1): sorun.append({'kod': x['vid'], 'kanal': x.get('kanal'), 'baslik': x.get('baslik'), 'yayin': z.isoformat(timespec='minutes'), 'neden': 'Yüklendi ama yayın saatinde açılmadı'})
+        if z and z < simdi - timedelta(hours=1): sorun.append({'kod': x['vid'], 'kanal': x.get('kanal'), 'baslik': x.get('baslik'), 'yayin': z.isoformat(timespec='minutes'), 'neden': 'Yüklenmişti ama kanalda artık yok (silinmiş görünüyor)' if (canli or {}).get(x.get('kanal')) and x['vid'] not in canli[x['kanal']] else 'Yüklendi ama yayın saatinde açılmadı'})
         else: hazir += 1
     sorun.sort(key=lambda s: s['yayin'] or '')
     return {'zaman': simdi.isoformat(timespec='minutes'), 'son_tur': son.get('zaman'), 'sirada': sum(k['sirada'] for k in kanallar), 'bugun': sum(gunluk.values()), 'hazir': hazir, 'bekletilen': bekletilen,
@@ -54,6 +54,7 @@ if __name__ == '__main__':
         if not isinstance(k, dict): K.append({'kod': os.path.basename(f)[:-5], 'baslik': 'Kart okunamadı', 'publishAt': None}); continue
         if k.get('islem'): continue   # başlık/tarih değiştirme gibi işler video değildir
         k['kod'] = os.path.basename(f)[:-5]; k['_dosya'] = os.path.exists(f[:-5] + '.mp4') or bool(k.get('sunucu_video')); K.append(k)
-    s = hesapla(K, oku('docs/yayin/kuyruk_son.json', {}), oku('docs/yayin/yayin.json', {}).get('kayitlar', []), datetime.now(IST))
+    an = oku('docs/yayin/analitik.json', {}); canli = {a: set(b.get('videolar', {})) for g in ('kanallar', 'salt_kanallar') for a, b in an.get(g, {}).items()}
+    s = hesapla(K, oku('docs/yayin/kuyruk_son.json', {}), oku('docs/yayin/yayin.json', {}).get('kayitlar', []), datetime.now(IST), canli)
     json.dump(s, open('docs/yayin/sayac.json.tmp', 'w', encoding='utf-8'), ensure_ascii=False, indent=1); os.replace('docs/yayin/sayac.json.tmp', 'docs/yayin/sayac.json')
     print(f"sayaç: sırada {s['sirada']}, bugün yüklenen {s['bugun']}, hazır {s['hazir']}, sorun {s['sorun_sayisi']}, bitiş {s['bitis']}")

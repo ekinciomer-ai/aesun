@@ -11,7 +11,7 @@ Yayınlanan ya da üretilen bölüm "Durum" sütununa yazılır. Aynı mekanizma
 | 5 | Ofis koltuğu gazlı silindiri | Kolu çekince neden iner, bırakınca neden durur | planlı 24.12.2026 19:00 |
 | 6 | Dikiş makinesi | İğne ipi alttan nasıl bağlar | planlı 25.12.2026 13:00 |
 | 7 | Araba camı mekanizması | Tek düğmeyle cam nasıl dümdüz çıkar | planlı 25.12.2026 19:00 |
-| 8 | Su sayacı | Suyu kim sayıyor | |
+| 8 | Su sayacı (kesit modeli hazır: `sayac_su/test.py`) | Suyu kim sayıyor | |
 | 9 | Bisiklet vitesi | Zincir nasıl atlar | |
 | 10 | Sabunluk pompası | Basınca sabun neden geri kaçmaz | |
 | 11 | Otomatik kapı kapatıcı | Kapı neden çarpmaz | |

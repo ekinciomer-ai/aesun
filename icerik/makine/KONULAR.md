@@ -9,7 +9,7 @@ Yayınlanan ya da üretilen bölüm "Durum" sütununa yazılır. Aynı mekanizma
 | 3 | Asansör freni | Halat koparsa ne olur | yayında 23.12.2026 19:00 |
 | 4 | Benzin pompası tabancası | Depo dolunca kendi kendine nasıl durur | planlı 24.12.2026 13:00 |
 | 5 | Ofis koltuğu gazlı silindiri | Kolu çekince neden iner, bırakınca neden durur | planlı 24.12.2026 19:00 |
-| 6 | Dikiş makinesi | İğne ipi alttan nasıl bağlar | üretimde (hedef 25.12.2026 13:00; klasör `dikis/`) |
+| 6 | Dikiş makinesi | İğne ipi alttan nasıl bağlar | planlı 25.12.2026 13:00 |
 | 7 | Araba camı mekanizması | Tek düğmeyle cam nasıl dümdüz çıkar | üretimde (hedef 25.12.2026 19:00; klasör `cam/`) |
 | 8 | Su sayacı | Suyu kim sayıyor | |
 | 9 | Bisiklet vitesi | Zincir nasıl atlar | |

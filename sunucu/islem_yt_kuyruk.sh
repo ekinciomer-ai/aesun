@@ -45,7 +45,7 @@ def basliklar(tok, cid):
         sayfa = d.get("nextPageToken")
         if not sayfa or len(ids) >= 500: return dict(ids)
 
-sonuc, toklar, mevcut = [], {}, {}
+sonuc, toklar, mevcut, _yt_dolu = [], {}, {}, set()
 
 # Kimliği açık depoya yazılmayan kanallar (Ömer 29.11 yasağı): kanal, sunucudaki yetki dosyaları arasından
 # YouTube @adresiyle bulunur; eşleşme yalnız sunucuda (kanal_tutamac.json) tutulur.
@@ -230,6 +230,8 @@ for jf in sorted(glob.glob(os.path.join(KQ, "*.json")), key=_yayin_sirasi):
             sonuc.append({"kod": kod, "durum": "tarih değişti", "vid": hv, "publishAt": it["publishAt"]}); continue
         if kod in kayit:
             sonuc.append({"kod": kod, "durum": "zaten yüklü", "vid": kayit[kod]["vid"], **{k: it.get(k) for k in ("kanal", "baslik", "publishAt", "seri", "ureten", "tur")}}); continue
+        if dil in _yt_dolu:  # YouTube bu çalışmada "günlük yükleme sınırı doldu" dedi: kalan videolar boşuna denenmez, sonraki çalışmada sıradan devam eder
+            sonuc.append({"kod": kod, "durum": "YouTube sınırı: sırada", **{k: it.get(k) for k in ("kanal", "baslik", "publishAt", "seri", "ureten", "tur")}}); continue
         cid = KANAL[dil]
         if dil not in toklar:
             toklar[dil] = token(cid); mevcut[dil] = basliklar(toklar[dil], cid)
@@ -340,7 +342,11 @@ for jf in sorted(glob.glob(os.path.join(KQ, "*.json")), key=_yayin_sirasi):
     except urllib.error.HTTPError as e:
         govde = e.read().decode("utf-8", "replace")[:300]
         sonuc.append({"kod": kod, "durum": f"HATA HTTP {e.code}", "detay": govde.replace("\n", " ")})
-        print(f"NOT: HATA {kod} HTTP {e.code}")
+        if "uploadLimitExceeded" in govde:
+            _yt_dolu.add(dil); sonuc[-1]["durum"] = "YouTube sınırı: sırada"
+            print(f"NOT: {kod} YOUTUBE SINIRI ({dil}): YouTube'un günlük yükleme sınırı doldu; kanalın kalanı sonraki çalışmada denenecek")
+        else:
+            print(f"NOT: HATA {kod} HTTP {e.code}")
     except Exception as e:
         sonuc.append({"kod": kod, "durum": f"HATA {type(e).__name__}"}); print(f"NOT: HATA {kod} {type(e).__name__}")
 json.dump(kayit, open(kayit_yol, "w", encoding="utf-8"), ensure_ascii=False)

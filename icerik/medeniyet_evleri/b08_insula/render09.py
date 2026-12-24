@@ -45,7 +45,7 @@ def on_duvar():   # kalkan ön yüz: kimlik 30-34
         for i,(a,b,z0,z1) in enumerate(PEN[k]):
             g=(b-a)/2
             for s in(-1,1):
-                if (i*3+k+(s>0))%4!=0:x=a-g*.92 if s<0 else b+g*.02;h.kutu(x,x+g*.9,-.09,-.02,z0+.02,z1-.05);[h.kutu(x+.03,x+g*.87,-.115,-.08,z0+q*(z1-z0),z0+q*(z1-z0)+.07) for q in(.1,.5,.88)]
+                if (i*3+k+(s>0))%4!=0:x=a-g*.92 if s<0 else b+g*.02;q_=-.034*(s>0);h.kutu(x,x+g*.9,-.09+q_,-.02+q_*.5,z0+.02+q_*.2,z1-.05+q_*.2);[h.kutu(x+.03,x+g*.87,-.115+q_,-.08+q_,z0+q*(z1-z0),z0+q*(z1-z0)+.07) for q in(.1,.5,.88)]
     h.ob('ahsap',33);b=T();p=T()   # birinci kat balkonu
     b.kutu(-8.6,-.4,-1.5,0,4.62,4.82);[b.kutu(x-.12,x+.12,-1.45,0,4.2,4.62) for x in(-8.4,-6.8,-4.5,-2.2,-.6)];[p.kutu(-8.55+i*.33,-8.48+i*.33,-1.46,-1.39,4.82,5.72) for i in range(25)];p.kutu(-8.6,-.4,-1.5,-1.36,5.72,5.82);b.ob('ahsap',34);p.ob('ahsap',34)
 def bez(x,w,renk):   # dükkân tentesi: ön duvarla kalkar
@@ -69,7 +69,7 @@ def govde(r):   # döşemeler, bölmeler, arka duvarlar, çatı, merdiven (kesit
         z0,z1=KT[k],KT[k+1];n=11;h=(z1-z0)/(2*n)
         if k==3:n=0
         for j in range(n):t.kutu(.2+j*.235,.2+(j+1)*.235,.5,1.9,z0+j*h-.12,z0+(j+1)*h);t.kutu(2.8-(j+1)*.235,2.8-j*.235,2.3,3.7,z0+(n+j)*h-.12,z0+(n+j+1)*h)
-        if k<3:t.kutu(.1,.45,.5,3.9,z1-.12,z1);t.kutu(2.6,2.9,.4,3.9,(z0+z1)/2-.12,(z0+z1)/2)
+        if k<3:t.kutu(.13,.43,.47,3.9,z1-.17,z1+.012);t.kutu(2.57,2.87,.44,3.93,(z0+z1)/2-.17,(z0+z1)/2+.012)
     t.ob('travert',64);T().kutu(0,3,4.2,4.4,0,17).ob('kirec',65);t=L();cati2(t,-W9,W9,0,12,17.3,2.7,.5,.6);t.ob('kiremit',66);T().kutu(-W9-.3,W9+.3,-.35,0,17.12,17.34).ob('ahsap',66)
 def yatakli(x,y,z,w,renk,pid,g=2.0):T().kutu(x,x+g,y,y+w,z+.38,z+.50).kutu(x,x+.09,y,y+.09,z,z+.75).kutu(x,x+.09,y+w-.09,y+w,z,z+.75).kutu(x+g-.09,x+g,y,y+.09,z,z+.5).ob('ahsap',pid);T().kutu(x+.08,x+g-.05,y+.03,y+w-.03,z+.50,z+.64).ob(renk,pid+1);t=T();kapsul(t,(x+.26,y+.12,z+.72),(x+.26,y+w-.12,z+.72),.11,.11,10);t.ob('kumas',pid+1,False)
 def ocak(x,y,z,s=1.):t=T();t.torna([(.30*s,z+.35*s),(.36*s,z+.50*s),(.33*s,z+.52*s),(.10*s,z+.44*s)],x,y,16);[kapsul(t,(x+.24*s*cos(a),y+.24*s*sin(a),z+.4*s),(x+.32*s*cos(a),y+.32*s*sin(a),z),.03,.025,6) for a in(.5,2.6,4.7)];t.ob('bronz',70);t=T();r=random.Random(3);[t.torna([(.02,z+.42*s),(.06,z+.50*s),(.01,z+.56*s)],x+.2*s*r.uniform(-1,1),y+.2*s*r.uniform(-1,1),6) for _ in range(14)];t.ob('kor',71)
@@ -105,7 +105,7 @@ def icler():
     kisi(-7.2,3.0,KT[3],.7,2,2,1.55);kisi(-3.9,2.4,KT[3],.2,5,0,1.6);kisi(-1.5,3.2,KT[3],-.4,3,2,1.55);kisi(4.6,2.3,KT[3],-.2,0,0,1.58);kisi(7.1,3.1,KT[3],.9,4,2)
     for k,j,y in((0,5,1.2),(1,6,1.2),(2,4,1.2)):   # merdivende su taşıyanlar
         h=(KT[k+1]-KT[k])/22;x=.2+(j+.5)*.235;z=KT[k]+(j+1)*h;kisi(x,y,z,pi/2,(0,3,1)[k],3,1.55);t=T();testi(t,x-.0+.30*0,y-.24,z+1.50,1.15);t.ob('kup',97,False)
-M['kiremit2']=mat('kiremit2',(.56,.22,.13));M['bazalt9']=mat('bazalt9',(.34,.32,.30),.9,o=1.5)
+M['kiremit2']=mat('kiremit2',(.56,.22,.13));M['alev']=mat('alev',(1.,.55,.10),.6);M['bazalt9']=mat('bazalt9',(.34,.32,.30),.9,o=1.5)
 def fistik(P,pid=7):   # şemsiye çamı
     t=T();g=T()
     for x,y,z,h in P:
@@ -161,11 +161,14 @@ if ad in SOK:
         t=T();t.kutu(-4.6,-.4,-18.4,-15.6,0,.95).kutu(-3.1,-1.9,-15.6,-14.9,0,2.3).kutu(-3.3,-1.7,-15.7,-14.8,2.3,2.5);t.ob('travert',16);T().kutu(-4.25,-.75,-18.05,-15.9,.95,.97).ob('su',17);t=T();kapsul(t,(-2.5,-15.6,1.7),(-2.5,-15.95,1.62),.09,.07,9);kapsul(t,(-2.5,-15.95,1.6),(-2.5,-16.15,.97),.05,.06,7);t.ob('su',17)
         T().kutu(-40,40,-21.5,-11.6,-.2,.05).ob('zemin',18)
         for i,(x,y,m) in enumerate(((-9.6,-15.5,'k4'),(5.2,-15.,'k2'),(10.2,-16.4,'k3'),(-12.8,-19,'k1'),(6.8,-20.2,'kumas'))):
-            t=T();[t.kutu(x+a*1.5-.06,x+a*1.5+.06,y+b*1.1-.06,y+b*1.1+.06,0,2.3) for a in(-1,1) for b in(-1,1)];t.kutu(x-1.4,x+1.4,y-.8,y+.3,.75,.9);t.ob('ahsap',19);ob('te',[(x-1.75,y-1.5,2.15),(x+1.75,y-1.5,2.15),(x+1.75,y+1.4,2.75),(x-1.75,y+1.4,2.75)],[(0,1,2,3)],m,19);t=T();[t.torna([(.05,.9),(.22,.98),(.25,1.12),(.02,1.2)],x-1.1+q*.55,y-.45+.35*(q%2),10) for q in range(5)];t.ob(('ekmek','yesil9','kup')[i%3],19,False)
+            t=T();[t.kutu(x+a*1.5-.06,x+a*1.5+.06,y+b*1.1-.06,y+b*1.1+.06,0,2.1) for a in(-1,1) for b in(-1,1)];t.kutu(x-1.4,x+1.4,y-.8,y+.3,.75,.9);t.ob('ahsap',19);ob('te',[(x-1.75,y-1.5,2.15),(x+1.75,y-1.5,2.15),(x+1.75,y+1.4,2.75),(x-1.75,y+1.4,2.75)],[(0,1,2,3)],m,19);t=T();[t.torna([(.05,.9),(.22,.98),(.25,1.12),(.02,1.2)],x-1.1+q*.55,y-.45+.35*(q%2),10) for q in range(5)];t.ob(('ekmek','yesil9','kup')[i%3],19,False)
         t=T();[amfora(t,-6.3+q*.42,-19.4+.3*(q%2),.05,1.1) for q in range(4)];t.ob('kup',19,False)
         for x,y,g,i,k in((-1.0,-19.,pi+.2,0,2),(-3.6,-19.1,pi-.2,3,1),(-5.4,-17.2,-pi/2-.2+pi,4,0),(.5,-17.,pi/2+pi,1,2),(-9.4,-13.7,0,5,1),(5.4,-13.4,0,2,2),(4.4,-17.4,pi,1,0),(9.4,-13.9,.2,0,0),(8.9,-18.7,2.8,4,0),(2.6,-14.6,1.,5,0),(-7.4,-18.,1.4,3,0)):kisi(x,y,.05,g,i,k)
         if ad in('S9',):kisi(-5.2,-.4,.05,pi+.3,1,1);kisi(-8.0,-.6,.05,pi-.4,3,0);kisi(-2.6,.1,.05,pi+.2,0,2)
-        if gece:
+        if gece:   # en üst odada yangın
+            t=T()
+            for i in range(16):x,y=7.5+1.1*cos(i*2.4)*(i/16),2.+1.3*sin(i*2.4)*(i/16);h=1.9*(1-i/22);t.torna([(.05,KT[3]),(.26,KT[3]+h*.2),(.20,KT[3]+h*.45),(.09,KT[3]+h*.75),(.005,KT[3]+h)],x,y,9,lambda a,q:1+.2*sin(3*a+q*4+i))
+            t.ob('alev',72,False)
             for x,y,z,e in((-6.7,2.,3.6,150),(-2.8,2.6,2.6,170),(6,2.2,3.6,120),(-4.6,2.4,7.6,210),(6.4,2.6,7.4,110),(-6.8,2.2,11.6,70),(-2.4,2.3,11.6,55),(5.,2.2,11.4,80),(-7.4,2,15.6,55),(7.4,2.6,14.6,420),(6.6,-2,17.2,260),(4.5,2.4,15.3,120),(1.5,1.6,7,40)):isik((x,y,z),e,.25,(1,.62,.28) if e<400 else (1,.45,.14))
     else:   # bugün
         t=T();hr=lambda s,a,b,c=1.:(lambda u:max(a,min(b,(a+b)/2+c*(b-a)*(.9*noise.noise(Vector((u*.22,s,2)))+.45*noise.noise(Vector((u*.7,s,7)))))))
@@ -178,15 +181,15 @@ if ad in SOK:
             elif pn and h>5.9:t.kutu(x,x+w,0,.5,-.3,5.9)
             else:t.kutu(x,x+w,0,.5,-.3,h)
             x+=w
-        for s in(-1,1):harabe_duvar(t,*sorted((s*W9,s*(W9-.5))),.5,12,hr(4+s,3.2,8.4,1.2),r)
+        for s in(-1,1):harabe_duvar(t,*sorted((s*W9,s*(W9-.5))),.5,11.57,hr(4+s,3.2,8.4,1.2),r)
         for q in(-4.5,0,3):harabe_duvar(t,q-.2,q+.2,.5,YB,hr(q,2.6,6.6,1.2),r)
-        harabe_duvar(t,-W9,W9,YB,YB+.4,hr(9,3.4,8.6,1.3),r);harabe_duvar(t,-W9,W9,11.6,12,hr(12,2.6,6.4,1.3),r);t.ob('harabe',30);t=T();[t.kutu(.2+j*.235,.2+(j+1)*.235,.55,1.9,-.1,(j+1)*.21) for j in range(11)];[t.kutu(a-.22,b+.22,-.10,.12,3.3,3.58) for a,b in DUK];t.ob('travert',64)
+        harabe_duvar(t,-W9+.03,W9-.03,YB,YB+.4,hr(9,3.4,8.6,1.3),r);harabe_duvar(t,-W9,W9,11.6,12,hr(12,2.6,6.4,1.3),r);t.ob('harabe',30);t=T();[t.kutu(.2+j*.235,.2+(j+1)*.235,.55,1.9,-.1,(j+1)*.21) for j in range(11)];[t.kutu(a-.22,b+.22,-.10,.12,3.3,3.58) for a,b in DUK];t.ob('travert',64)
         for x,w in((-20.5,17),(20.5,17)):
             t=T();s=x*.3
-            for k in range(5):q=x-w/2+k*w/4;harabe_duvar(t,q-.25,q+.25,0,12,hr(s+k,1.2,4.6,1.2),r)
+            for k in range(5):q=x-w/2+k*w/4;harabe_duvar(t,q-.25,q+.25,.03,11.97,hr(s+k,1.2,4.6,1.2),r)
             harabe_duvar(t,x-w/2,x+w/2,5.6,6,hr(s+7,1.5,5.2,1.2),r);harabe_duvar(t,x-w/2,x+w/2,11.6,12,hr(s+9,1.4,4.2),r);[harabe_duvar(t,x-w/2+k*w/4,x-w/2+k*w/4+1.1,0,.5,hr(s+k+20,1.6,4.4),r) for k in range(4)];t.ob('harabe',34)
-        t=T();[harabe_duvar(t,a,a+r.uniform(5,13),y,y+.5,hr(y+a,.8,4.2),r) for y in(20,27,36,46) for a in(-38,-20,-4,12,28)];[harabe_duvar(t,a,a+.5,y,y+7,hr(y-a,.8,3.6),r) for y in(20,36) for a in(-34,-26,-15,-6,3,12,21,31)];t.ob('harabe',35)
-        t=T();[harabe_duvar(t,a,a+w,y,y+.5,hr(a+y,.35,1.7),r) for a,w,y in((-13,6,-14),(-5,4,-14.4),(4,8,-14),(-12,9,-20),(2,10,-20.4))];[harabe_duvar(t,a,a+.5,y,y+6,hr(a-y,.35,1.6),r) for a,y in((-12.5,-20),(-3,-20),(4,-20),(11.5,-20))]
+        t=T();[harabe_duvar(t,a,a+r.uniform(5,13),y,y+.5,hr(y+a,.8,4.2),r) for y in(20,27,36,46) for a in(-38,-20,-4,12,28)];[harabe_duvar(t,a,a+.5,y+.03,y+7,hr(y-a,.8,3.6),r) for y in(20,36) for a in(-34,-26,-15,-6,3,12,21,31)];t.ob('harabe',35)
+        t=T();[harabe_duvar(t,a,a+w,y,y+.5,hr(a+y,.35,1.7),r) for a,w,y in((-13,6,-14),(-5,4,-14.4),(4,8,-14),(-12,9,-20),(2,10,-20.4))];[harabe_duvar(t,a,a+.5,y+.03,y+5.97,hr(a-y,.35,1.6),r) for a,y in((-12.5,-20),(-3,-20),(4,-20),(11.5,-20))]
         for _ in range(60):x,y,s=r.uniform(-15,15),r.uniform(-24,-12.4),r.uniform(.2,.7);tirtik(t,x,x+s*1.5,y,y+s,-.1,s*.5,r,.05)
         t.ob('harabe',19);T().kutu(6.5,9.7,-19.2,-16.6,0,.5).ob('travert',16);bb.turist(1.8,-17.2,.0,3,2.4);bb.turist(2.8,-17.6,.0,10,2.0)
         G=[]
@@ -196,7 +199,7 @@ if ad in SOK:
             G.append((x,y,h9(x,y)))
         otlar(G,r,.42);otlar([(r.uniform(-9,9),.25,yu(0)+0) for _ in range(0)],r);fistik([(-19,19,0,15),(-7,24,0,17),(11,21,0,16),(23,24,0,15),(1,40,0,18),(-30,34,0,17),(31,42,0,18),(-15,52,0,19),(17,55,0,19)]+[(r.uniform(-120,120),r.uniform(66,130),0,r.uniform(13,20)) for _ in range(46)]);daglar(-90)
         for i,(x,y,g) in enumerate(((-6.4,-5.6,pi+.2),(-5.3,-6.2,pi-.2),(1.6,-4.2,pi),(4.6,-6.6,1.7),(5.7,-6.3,1.5),(7.6,-3.8,2.4),(-8.6,-10.4,pi+.5),(-1.6,3.1,.4),(6.1,2.6,-.5))):bb.turist(x,y,.05,i,g)
-    n=dict(mer=(1.5,0,0),orta=(0,0,8.6),alt=(0,0,.1),t0=(9.6,-.1,.1),t20=(9.6,-.1,20.),ust=(0,0,17.3),d1=(-6.75,1.,1.2),d2=(-2.6,1.4,1.2),d3=(6.8,1.6,1.),k1=(-4.5,2.,KT[1]+1.4),k2=(-4.5,2,KT[2]+1.4),k3=(-4.5,2,KT[3]+1.4),k1s=(6,2,KT[1]+1.4),k3s=(7.5,2,KT[3]+1.2),mer1=(1.5,1.2,6.),mer2=(1.2,1.,KT[2]+2.),balkon=(-4.5,-1.5,5.3),pen=(-1.4,0,7.),kup=(-.5,4.7,KT[3]+.4),man=(-6.9,2.,KT[3]+.5),dolia=(-7.15,1.5,1.15),ekmek=(-3.6,1.4,1.05),firin=(-3.05,3.3,1.2),ates=(7.5,1.5,KT[3]+1.),catiates=(6.8,0,KT[4]+1.2),yatak=(-5.1,4.6,KT[3]+.15))
+    n=dict(mer=(1.5,0,0),orta=(0,0,8.6),alt=(0,0,.1),t0=(9.6,-.1,.1),t20=(9.6,-.1,20.),ust=(0,0,17.3),d1=(-6.75,1.,1.2),d2=(-2.6,1.4,1.2),d3=(6.8,1.6,1.),k1=(-4.5,2.,KT[1]+1.4),k2=(-4.5,2,KT[2]+1.4),k3=(-4.5,2,KT[3]+1.4),k2s=(6,2,KT[2]+1.4),k1s=(6,2,KT[1]+1.4),k3s=(7.5,2,KT[3]+1.2),mer1=(1.5,1.2,6.),mer2=(1.2,1.,KT[2]+2.),balkon=(-4.5,-1.5,5.3),pen=(-1.4,0,7.),kup=(-.5,4.7,KT[3]+.4),man=(-6.9,2.,KT[3]+.5),dolia=(-7.15,1.5,1.15),ekmek=(-3.6,1.4,1.05),firin=(-3.05,3.3,1.2),ates=(7.5,1.5,KT[3]+1.),catiates=(6.8,0,KT[4]+1.2),yatak=(-5.1,4.6,KT[3]+.15))
     bitir(n,**(dict(gunes=(-.42,-.72,.55),guc=4.0,gg=.85) if not gece else dict(gunes=(-.4,-.6,.6),guc=.30,gg=.16,gok=(.30,.38,.75))))
 else:
     yeni=ad=='U9';kam((-34,-130,82),(2,44,0),40);S.camera.data.clip_end=20000;r=random.Random(90);karis('cimg',(.44,.50,.20),(.60,.55,.27),.03)
@@ -243,7 +246,7 @@ else:
                 for k in range(nb+1):
                     X=x0+k*(w-.6)/nb
                     for s,(a,b) in enumerate(((y0,y0+d*.3),(y0+d*.7,y1))):
-                        if r.random()<.88:harabe_duvar(t,X,X+.6,a,b,lambda u,s=s:hu(u,s+9+k),r)
+                        if r.random()<.88:harabe_duvar(t,X+.02,X+.58,a+.03,b-.03,lambda u,s=s:hu(u,s+9+k),r)
                 t.ob('harabe',pid);[F.append((r.uniform(x0+2,x1-2),r.uniform(y0+2,y1-2),0,r.uniform(9,15))) for _ in range(r.choice((0,0,1,1,2)))]
     if yeni:
         for i in range(230):

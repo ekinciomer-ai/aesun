@@ -28,7 +28,7 @@ def katman(L, f, k):
     elif i == 3:
         etiket(L, N('motor'), 520, 1310, 'Motor', '', B(d * KZ['motor']), SARI, 46); etiket(L, N('sekt'), 40, 1310, 'Büyük dişli', '', B(d * KZ['disli']), YES, 46); etiket(L, N('mafsal'), 640, 560, 'Makas kollar', '', B(d * KZ['kol']), MAVI, 46); etiket(L, N('ray'), 40, 330, 'Cam rayı', '', B(d * KZ['ray']), (1, .55, .2), 46)
     elif i == 4: etiket(L, N('vida'), 60, 1300, 'Sonsuz vida', 'hızlı döner', B(d * .16), (1, .55, .2), 52); etiket(L, N('disli'), 60, 140, 'Dişli', 'yavaş ama güçlü', B(d * .60), YES, 52)
-    elif i == 5: etiket(L, N('ana'), 60, 1300, 'Uzun kol', '', B(d * .20), SARI, 50); etiket(L, N('ray'), 60, 130, 'Ray', 'camı taşır', B(d * .55), (1, .55, .2), 50)
+    elif i == 5: etiket(L, N('ana'), 60, 1300, 'Uzun kol', '', B(d * .20), SARI, 50); etiket(L, N('ray'), 60, 130, 'Ray', 'camı taşır', B(d * .47), (1, .55, .2), 50)
     elif i == 6:
         q = B(.1, .3); L.ciz(lambda c: panel(c, 60, 80, 960, 130, q, KIR)); L.yazi('TEK KOL OLSAYDI', 540, 147, 88, KIR, q, 900, 'mm')
         patlama(L, 'SIKIŞTI!', 760, 1240, s - d * .74, 92)
@@ -38,10 +38,10 @@ def katman(L, f, k):
         if u > .55:
             y = a['camu'][1]; q = B(d * .55, .3); L.ciz(lambda c: (c.set_source_rgba(*YES, .95 * q), c.set_line_width(7), c.set_dash([26, 16]), c.move_to(60, y - 12), c.line_to(1020, y - 12), c.stroke(), c.set_dash([])))
     elif i == 8:
-        if u < .48: L.ciz(lambda c: [ok_(c, x, 330 + 30 * math.sin(s * 9), 100, KIR, B(.25, .2)) for x in (90, 990)]); q = B(.5, .3); L.ciz(lambda c: panel(c, 210, 80, 660, 130, q, SARI)); L.yazi('İNMİYOR', 540, 147, 96, SARI, q, 900, 'mm')
+        if u < .40: L.ciz(lambda c: [ok_(c, x, 330 + 30 * math.sin(s * 9), 100, KIR, B(.25, .2)) for x in (90, 990)]); q = B(.5, .3); L.ciz(lambda c: panel(c, 210, 80, 660, 130, q, SARI)); L.yazi('İNMİYOR', 540, 147, 96, SARI, q, 900, 'mm')
         else:
-            q = B(d * .52, .3); L.ciz(lambda c: panel(c, 60, 80, 960, 130, q, YES)); L.yazi('vida  →  dişli', 110, 147, 72, YES, q); L.yazi('✓' if False else 'DÖNER', 970, 147, 60, YES, q, 900, 'rm')
-            q2 = B(d * .76, .3); L.ciz(lambda c: panel(c, 60, 1300, 960, 130, q2, KIR)); L.yazi('dişli  →  vida', 110, 1367, 72, KIR, q2); L.yazi('KİLİT', 970, 1367, 68, KIR, q2, 900, 'rm')
+            q = B(d * .44, .3); L.ciz(lambda c: panel(c, 60, 80, 960, 130, q, YES)); L.yazi('vida  →  dişli', 110, 147, 72, YES, q); L.yazi('✓' if False else 'DÖNER', 970, 147, 60, YES, q, 900, 'rm')
+            q2 = B(d * .68, .3); L.ciz(lambda c: panel(c, 60, 1300, 960, 130, q2, KIR)); L.yazi('dişli  →  vida', 110, 1367, 72, KIR, q2); L.yazi('KİLİT', 970, 1367, 68, KIR, q2, 900, 'rm')
     elif i == 9:
         if .31 < u < .60: patlama(L, 'DUR!', 300, 330, s - d * .31, 110)
         if u < .30: etiket(L, N('top'), 60, 130, 'Araya bir şey girerse', '', B(.2), SARI, 46)
@@ -51,4 +51,4 @@ def katman(L, f, k):
         q = B(.1, .3); L.ciz(lambda c: panel(c, 60, 80, 960, 130, q, KIR)); L.yazi('ÖNCE CAMA BAK', 540, 146, 92, KIR, q, 900, 'mm'); q = B(d * .55, .3); L.ciz(lambda c: panel(c, 60, 1300, 960, 120, q, KIR)); L.yazi('KOL · PARMAK SIKIŞIR', 540, 1361, 72, SARI, q, 900, 'mm')
         L.ciz(lambda c: (c.set_source_rgba(*KIR, max(0, .75 * math.sin(s * 9)) * max(0, 1 - s / 1.4)), c.set_line_width(46), c.rectangle(0, 0, W, H), c.stroke()))
     elif i == 12: kapanis(L, s)
-KZ = dict(K00soru=.55, motor=.05, disli=.25, kol=.48, ray=.78, yuz=.50, on=.76)
+KZ = dict(K00soru=.62, motor=.04, disli=.24, kol=.435, ray=.66, yuz=.46, on=.67)

@@ -10,7 +10,7 @@ def hibrit(im, f, k):
     elif i == 6: return ara(im, 'neon', f, s, .7, 1.3, 'daire', d - .75, d - .15, 'daire', (540, 960))
     elif i == 8: return ara(im, 'kagit', f, s, .7, 1.3, 'yan')
     elif i == 9: return ara(im, 'tahta', f, s, .6, 1.2, 'capraz')
-    elif i == 10: return ara(im, 'riso', f, s, .6, 1.2, 'yan', d * .5 - .5, d * .5)
+    elif i == 10: return ara(im, 'riso', f, s, .6, 1.2, 'yan', d * .44 - .5, d * .44)
     elif i == 12: return montaj(im, f, s, d)
     return im
 def katman(L, f, k):
@@ -37,11 +37,11 @@ def katman(L, f, k):
         q = B(.2, .3); z = eo(.3, d * .35, s); L.ciz(lambda c: panel(c, 60, 80, 960, 150, q, BEY)); L.yazi('ELLE', 110, 157, 64, BEY, q); L.yazi(f'≈{40 * z:.0f}', 560, 157, 104, SARI, q); L.yazi('/dk', 880, 160, 48, BEY, q, 700)
         q2 = B(d * KZ['bin'], .3); z2 = eo(d * KZ['bin'], d * KZ['bin'] + 1.1, s); v = f'{1100 * z2:.0f}'; v = v if len(v) < 4 else v[0] + '.' + v[1:]; L.ciz(lambda c: panel(c, 60, 1270, 960, 160, q2, YES)); L.yazi('MAKİNE', 110, 1352, 64, BEY, q2); L.yazi(v, 500, 1352, 116, YES, q2); L.yazi('/dk', 880, 1356, 48, BEY, q2, 700)
     elif i == 10:
-        if u < .52: etiket(L, N('gdik'), 60, 130, 'ÜST İP', '', B(d * .30), (1, .55, .2), 56)
-        elif u > .72: etiket(L, N('gdik'), 60, 130, 'ALT İP', '', B(d * .73), MAVI, 56)
+        if u < .46: etiket(L, N('gdik'), 60, 130, 'ÜST İP', '', B(d * .30), (1, .55, .2), 56)
+        elif u > .65: etiket(L, N('gdik'), 60, 130, 'ALT İP', '', B(d * .66), MAVI, 56)
     elif i == 11:
         q = B(.1, .3); L.ciz(lambda c: panel(c, 60, 80, 960, 130, q, KIR)); L.yazi('PARMAĞINI UZAK TUT', 540, 146, 78, KIR, q, 900, 'mm')
         q = B(d * .58, .3); L.ciz(lambda c: panel(c, 60, 1300, 960, 120, q, KIR)); L.yazi('İP TAKARKEN KAPAT', 540, 1361, 78, SARI, q, 900, 'mm')
         L.ciz(lambda c: (c.set_source_rgba(*KIR, max(0, .75 * math.sin(s * 9)) * max(0, 1 - s / 1.4)), c.set_line_width(46), c.rectangle(0, 0, W, H), c.stroke()))
     elif i == 12: kapanis(L, s)
-KZ = dict(K00soru=.52, ust=.12, masura=.42, cengel=.74, bin=.60)   # cümle zamanları (bölüm oranı)
+KZ = dict(K00soru=.60, ust=.26, masura=.40, cengel=.62, bin=.73)   # cümle zamanları (bölüm oranı)

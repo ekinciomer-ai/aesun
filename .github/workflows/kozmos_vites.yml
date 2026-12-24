@@ -1,0 +1,29 @@
+name: Kozmos vites render (Blender)
+# Ücretsiz bulut makinesinde paralel render; çıktı kozmos-vites-cikti dalına sahne başına mp4 olarak yazılır.
+on: {push: {branches: [kozmos-vites-render]}}
+permissions: {contents: write}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: {fail-fast: false, max-parallel: 12, matrix: {i: [0,1,2,3,4,5,6,7,8,9,10,11]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: sudo apt-get -qq update; sudo apt-get -qq install -y libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 >/dev/null; pip install -q bpy==5.3.1 numpy
+      - run: python parca.py ${{ matrix.i }} 12
+      - uses: actions/upload-artifact@v4
+        with: {name: "v${{ matrix.i }}", path: kareler, retention-days: 2}
+  topla:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: kareler, merge-multiple: true}
+      - run: |
+          sudo apt-get -qq update; sudo apt-get -qq install -y ffmpeg >/dev/null; mkdir -p cikti
+          for s in kareler/*/; do k=$(basename $s); ls $s | wc -l; for q in 6 10 14; do ffmpeg -v error -y -framerate 12 -pattern_type glob -i "$s/f_*.png" -c:v libx264 -preset slow -crf $q -pix_fmt yuv444p cikti/$k.mp4; [ $(stat -c %s cikti/$k.mp4) -lt 90000000 ] && break; done; done
+          ls -la cikti; cd cikti; git init -q -b kozmos-vites-cikti; git add -A; git -c user.name=kozmos-bot -c user.email=bot@users.noreply.github.com commit -q -m "vites sahneleri"
+          git push -q -f https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} kozmos-vites-cikti

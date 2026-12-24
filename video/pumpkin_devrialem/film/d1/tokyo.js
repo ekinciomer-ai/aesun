@@ -1,0 +1,20 @@
+import {THREE,hs,rng,sahne,M,kutu,std,puruz,doku,N,G1,G2,ayna,kam} from './kit.js';
+export function kur(R){
+  const {S}=sahne({alt:[96,60,130],orta:[50,40,100],ust:[14,16,48],guc:.5,isik:0x8fa0ff,gunes:[.3,.8,.5],sis:[0x3a2858,40,330],golge:70,hedef:[0,10,-40],cevre:.5,gr:[180,120,255],bulut:.6});
+  const yz=std({roughness:.55,map:doku(512,(x,y)=>{const q=40+26*N(G2,x,y);return[q,q,q+6];},{rep:[8,40]})}),Y=M(S,new THREE.PlaneGeometry(16,260),yz,0,0,-90);Y.rotation.x=-Math.PI/2;ayna(S,16,260,0,.01,-90,{k:.62,dal:.007,taban:0,fre:.35,sik:3});
+  for(const s of[1,-1]){kutu(S,5,.18,260,puruz([120,116,124],{rep:[2,60],b:1.5}),s*10.5,0,-90);}for(let i=0;i<9;i++){const o=M(S,new THREE.PlaneGeometry(1.0,6),std({color:0xe8e8ee,roughness:.5}),-6.4+i*1.6,.006,-8);o.rotation.x=-Math.PI/2;}
+  const kel=['ラーメン','ホテル','カフェ','さくら','花火','東京','寿司','お茶','本','夢','星','ゲーム'],rk=['#ff3a7a','#2ad8ff','#ffd23a','#7a5cff','#3affa0','#ff7a2a'];
+  const tab=(yz,dik,c,c2)=>{const k=document.createElement('canvas'),L=[...yz];k.width=dik?128:128*Math.max(2,L.length)*.9;k.height=dik?118*L.length+30:128;const g=k.getContext('2d');g.fillStyle=c2;g.fillRect(0,0,k.width,k.height);g.strokeStyle=c;g.lineWidth=8;g.strokeRect(7,7,k.width-14,k.height-14);g.font='900 92px "Noto Sans CJK JP","Noto Sans JP","IPAGothic","WenQuanYi Zen Hei",sans-serif';g.textAlign='center';g.textBaseline='middle';g.shadowColor=c;g.shadowBlur=18;g.fillStyle='#fff';if(dik)L.forEach((z,i)=>g.fillText(z,64,72+i*118));else g.fillText(yz,k.width/2,68);const T=new THREE.CanvasTexture(k);T.colorSpace=THREE.SRGBColorSpace;return[T,k.width/k.height];};
+  const r=rng(12);const cep=(a,b)=>std({roughness:.7,map:doku(256,(x,y)=>{const u=x%32,v=y%42,w=u>6&&u<27&&v>8&&v<32,l=hs((x/32|0)+a*9,(y/42|0)+b)<.5;return w?(l?[255,214,140]:[30,34,56]):[62+20*hs(a),58+18*hs(a,1),76+20*hs(a,2)];}),emissiveMap:doku(256,(x,y)=>{const u=x%32,v=y%42,w=u>6&&u<27&&v>8&&v<32,l=hs((x/32|0)+a*9,(y/42|0)+b)<.5;return w&&l?[255,190,110]:[0,0,0];}),emissive:0xffffff,emissiveIntensity:.8});
+  const VT=doku(512,(x,y)=>{const p=x%128,q=y;if(p<6||q<14||q>498)return[40,24,30];const r1=q%120;if(r1<8&&q>120)return[90,54,36];const u=(p-6)/24|0,b=hs(u+(x>>7)*7,(q/120)|0),h=40+b*60;if(q>120&&r1>120-h&&(p-6)%24>3){const c=[[220,90,60],[240,190,80],[90,160,150],[230,220,200],[170,70,110]][(b*50|0)%5];return c;}const g=.55+.35*Math.sin(p/128*3.14);return[255*g,214*g,150*g];},{rep:[3,1]});const C=[...Array(7)].map((_,i)=>cep(i,i*3));let nl=0;for(const s of[1,-1]){let z=2;for(let i=0;i<15;i++){const w=9+r()*7,h=16+r()*30+i*1.6,m=C[(r()*7)|0].clone();m.map=m.map.clone();m.emissiveMap=m.emissiveMap.clone();for(const t of[m.map,m.emissiveMap]){t.repeat.set(Math.round(w/7),Math.round(h/8));}kutu(S,13,h,w-.3,m,s*19.5,0,z-w/2);
+      // dukkan alti
+      const c=rk[(r()*6)|0];kutu(S,.3,3.4,w-1,new THREE.MeshBasicMaterial({map:VT,color:new THREE.Color(c).lerp(new THREE.Color('#ffd9a0'),.72)}),s*12.95,.3,z-w/2);kutu(S,1.9,.25,w-.6,std({color:c,roughness:.6}),s*12.2,3.8,z-w/2);
+      const kk=kel[(r()*12)|0],dik=r()<.62,[T,o]=tab(kk,dik,c,dik?'#1a1030':'#140c28'),mt=new THREE.MeshBasicMaterial({map:T,toneMapped:false,fog:true});if(dik){const H=5+r()*4,W=H*o;const y=6+r()*5;kutu(S,W,H,.35,std({color:0x181020}),s*(12.9-W/2-.2),y-.0,z-w*.35);for(const k of[1])M(S,new THREE.PlaneGeometry(W,H),mt,s*(12.9-W/2-.2),y+H/2,z-w*.35+.2);}else{const H=1.7,p=M(S,new THREE.PlaneGeometry(H*o,H),mt,s*12.85,5.2,z-w/2);p.rotation.y=-s*Math.PI/2;}
+      if(nl<8&&i<5){const l=new THREE.PointLight(c,60,26,1.7);l.position.set(s*9.5,5,z-w/2);S.add(l);nl++;}
+      z-=w;}}
+  // fenerler
+  for(let i=0;i<30;i++){const z=-6-Math.floor(i/6)*17,x=-5+(i%6)*2;M(S,new THREE.SphereGeometry(.42,16,14),std({color:0xff5a3a,emissive:0xff4a22,emissiveIntensity:1.5}),x,7.2-.6*Math.cos((x)/5*1.4)*1.5,z).scale.y=1.2;}
+  // yagmur birikintisi parlakligi + semsiye yok; uzak kule (genel)
+  M(S,new THREE.ConeGeometry(7,86,4,1,true),std({color:0xff6a3a,emissive:0xff5a2a,emissiveIntensity:.6,wireframe:true}),0,43,-250);
+  return{S,K:kam()};
+}

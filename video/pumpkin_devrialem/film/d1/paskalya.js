@@ -1,0 +1,12 @@
+import {THREE,hs,rng,sahne,M,kutu,std,puruz,tas,arazi,ince,nz,G1,G2,ss,su,kam} from './kit.js';
+export function kur(R){
+  const {S}=sahne({alt:[255,204,150],orta:[236,180,176],ust:[84,120,196],gunes:[-.75,.34,.45],isik:0xffcf96,guc:3.7,sis:[0xf0c8b0,200,1800],golge:42,hedef:[0,6,-16],cevre:.75,gr:[255,220,170]});
+  const h=(x,z)=>1.8*nz(G1,x*1.4+90,z*1.4+90)-1+.35*nz(G2,x*2+50,z*2+50)-14*ss(-34,-70,z)-.012*Math.max(0,Math.abs(x)-40)**1.6;
+  arazi(S,320,170,320,220,0,0,h,(x,z,y,n)=>{const k=.72+.5*nz(G2,x*5+50,z*5+50),g=nz(G1,x*3+50,z*3+50);return[(120+50*g)*k,(148+10*g)*k,(66+10*g)*k];},{doku:ince([80,42],.55,3)});su(S,6000,3000,0,-7,-1560,{renk:0x2a6f98,rep:[420,210],n:.32,r:.2});
+  const ta=puruz([134,122,110],{rep:[1.5,1.5],b:7,k:.75}),pl=tas([128,114,100],{sira:64,olcek:5,b:4,derz:.5});kutu(S,58,2.4,7,pl,0,-1.4,-17);
+  const yum=(p,w,hh,d,x,y,z,n=3.2,kis=1)=>{const g=new THREE.SphereGeometry(1,40,32),q=g.attributes.position,F=v=>Math.sign(v)*Math.pow(Math.abs(v),2/n);for(let i=0;i<q.count;i++){const X=F(q.getX(i)),Y=F(q.getY(i)),Z=F(q.getZ(i)),k=1+(kis-1)*(Y*.5+.5);q.setXYZ(i,X*w/2*k,Y*hh/2,Z*d/2*k);}g.computeVertexNormals();return M(p,g,ta,x,y,z);};
+  const moai=(x,z,s,ry,b)=>{const g=new THREE.Group();g.position.set(x,1,z);g.scale.setScalar(s);g.rotation.y=ry;S.add(g);yum(g,3.3,4.6,2.0,0,2.2,0,3.4,.84);for(const k of[1,-1]){yum(g,.7,3.6,1.1,k*1.62,2.3,.1,3);yum(g,.36,2.5,.75,k*1.2,6.8,-.1,3.4);}yum(g,2.35,5.0,2.2,0,6.6,.05,3.6,.92);yum(g,2.35,.62,.8,0,7.75,.95,3);yum(g,.66,2.1,.95,0,6.55,1.15,2.8,.62);yum(g,.95,.42,.6,0,5.62,1.28,2.6);yum(g,1.25,.28,.5,0,5.0,1.1,2.6);yum(g,1.2,.26,.5,0,4.74,1.08,2.6);yum(g,1.75,.7,.8,0,4.25,.85,2.8);const ko=std({color:0x241c1a,roughness:1});for(const k of[1,-1]){const o=M(g,new THREE.SphereGeometry(.34,18,14),ko,k*.6,7.18,1.0);o.scale.set(1.15,.62,.45);}if(b){const c=yum(g,2.3,1.5,2.2,0,9.75,0,4);c.material=puruz([150,72,56],{b:6});}};
+  [[-22,.92,.0,0],[-15,1.1,.03,1],[-7.6,1.0,-.04,0],[0,1.22,0,1],[7.8,1.02,.04,0],[15.2,1.12,-.03,1],[22.4,.9,.02,0]].forEach(([x,s,r,b])=>moai(x,-17,s,r,b));
+  const r=rng(4),ot=new THREE.InstancedMesh(new THREE.ConeGeometry(.035,.34,3),std({color:0x9ab04a,roughness:1}),16000),m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler();for(let i=0;i<16000;i++){const x=(r()-.5)*60,z=-12+r()*30;e.set((r()-.5)*.6,r()*6,(r()-.5)*.6);q.setFromEuler(e);const k=.5+r();m.compose(new THREE.Vector3(x,h(x,z)+.1,z),q,new THREE.Vector3(k,k,k));ot.setMatrixAt(i,m);}ot.castShadow=true;S.add(ot);
+  return{S,K:kam()};
+}

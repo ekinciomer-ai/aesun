@@ -1,0 +1,14 @@
+import * as THREE from 'three';
+export {THREE};
+export const hs=(i,k=0)=>{const x=Math.sin(i*12.9898+k*78.233)*43758.5453;return x-Math.floor(x);};
+export function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+// degerli gurultu (dokular icin, dikissiz)
+export function gurultu(n,okt=5,seed=1,f0=4){const r=rng(seed),o=new Float32Array(n*n);let a=1,s=0,f=f0;for(let k=0;k<okt;k++){const g=new Float32Array(f*f).map(()=>r());for(let y=0;y<n;y++)for(let x=0;x<n;x++){const u=x/n*f,v=y/n*f,i=u|0,j=v|0,p=u-i,q=v-j,pp=p*p*(3-2*p),qq=q*q*(3-2*q),G=(i,j)=>g[(j%f)*f+i%f];o[y*n+x]+=a*((G(i,j)*(1-pp)+G(i+1,j)*pp)*(1-qq)+(G(i,j+1)*(1-pp)+G(i+1,j+1)*pp)*qq);}s+=a;a*=.55;f*=2;}for(let i=0;i<o.length;i++)o[i]/=s;return o;}
+export function doku(n,fn,{rep=[1,1],srgb=true}={}){const c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d'),d=g.createImageData(n,n);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const q=fn(x,y),i=(y*n+x)*4;d.data[i]=q[0];d.data[i+1]=q[1];d.data[i+2]=q[2];d.data[i+3]=q[3]??255;}g.putImageData(d,0,0);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(...rep);t.anisotropy=8;if(srgb)t.colorSpace=THREE.SRGBColorSpace;return t;}
+export function gok(alt,orta,ust,gunes,gr=[255,232,190],bulut=1){ // esdikdortgen gok
+  const w=1024,h=512,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),d=g.createImageData(w,h),N=gurultu(512,6,9,4),M=gurultu(512,5,4,6);
+  const s=gunes.clone().normalize();for(let y=0;y<h;y++)for(let x=0;x<w;x++){const e=(.5-y/h)*Math.PI,a=(x/w-.5)*2*Math.PI,v=new THREE.Vector3(Math.cos(e)*Math.cos(a),Math.sin(e),Math.cos(e)*Math.sin(a));let k=Math.max(0,v.y),q=k<.18?k/.18:1,m=k<.18?0:Math.min(1,(k-.18)/.5);q=q*q*(3-2*q);
+    let C=[0,1,2].map(i=>(alt[i]*(1-q)+orta[i]*q)*(1-m)+ust[i]*m);const sd=Math.max(0,v.dot(s)),gl=.5*sd**10+.6*sd**90;C=C.map((z,i)=>z+(gr[i]-z)*Math.min(1,gl));
+    if(v.y>.015){const px=v.x/(v.y+.22)*90+700,pz=v.z/(v.y+.22)*90+700,n=N[((pz|0)%512)*512+(px|0)%512]*.7+M[((pz*2.3|0)%512)*512+((px*2.3)|0)%512]*.3;let cl=Math.max(0,Math.min(1,(n-.5)/.16))*bulut*Math.min(1,v.y*7);const sh=.86+.5*(n-.5);const cc=[255*sh+sd*14,250*sh+sd*4,246*sh];C=C.map((z,i)=>z+(Math.min(255,cc[i])-z)*cl*.9);}
+    const i=(y*w+x)*4;d.data[i]=C[0];d.data[i+1]=C[1];d.data[i+2]=C[2];d.data[i+3]=255;}g.putImageData(d,0,0);const t=new THREE.CanvasTexture(c);t.mapping=THREE.EquirectangularReflectionMapping;t.colorSpace=THREE.SRGBColorSpace;return t;}
+export function cizici(w,h,alfa=false){const r=new THREE.WebGLRenderer({antialias:true,alpha:alfa,preserveDrawingBuffer:true,powerPreference:'high-performance'});r.setSize(w,h,false);r.setPixelRatio(1);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1;return r;}

@@ -131,6 +131,16 @@ jobs:
               subprocess.run(['git', 'rm', '-q', '--ignore-unmatch', f'sunucu/yt_kuyruk/{kod}.mp4', f'sunucu/yt_kuyruk/{kod}.jpg', f'sunucu/yt_kuyruk/{kod}.png'], check=False)
               print(f'::notice::{kod}: {s["durum"]} → {s["vid"]}')
           json.dump(j, open(yol, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+          # Yükleme sayacı (yayin/sayac.py) için bu turun sonucu
+          from datetime import timezone, timedelta
+          sim = datetime.now(timezone(timedelta(hours=3))); gun = sim.strftime('%Y-%m-%d'); ky = 'docs/yayin/kuyruk_son.json'
+          try: son = json.load(open(ky, encoding='utf-8'))
+          except Exception: son = {}
+          G = {a: b for a, b in son.get('gunluk', {}).items() if a >= (sim - timedelta(days=14)).strftime('%Y-%m-%d')}
+          for s in sonuc:
+              if s.get('durum') == 'yüklendi ve planlandı': g = G.setdefault(gun, {}); g[s['kanal']] = g.get(s['kanal'], 0) + 1
+          json.dump({'zaman': sim.isoformat(timespec='minutes'), 'durum': {s['kod']: s['durum'][:80] for s in sonuc if not s.get('vid')}, 'video_yok': re.findall(r'NOT: (\S+) icin video bulunamadi', t), 'gunluk': G},
+                    open(ky, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
           PY
       - name: Kaydet
         if: steps.k.outputs.n != '0'
@@ -139,7 +149,8 @@ jobs:
           for i in 1 2 3 4 5; do
             git fetch -q origin main && git reset -q --hard origin/main
             python3 /tmp/kayit.py
-            git add -A sunucu/yt_kuyruk docs/yayin/yayin.json
+            python3 yayin/sayac.py || echo "::warning::yükleme sayacı hesaplanamadı (yükleme etkilenmez)"
+            git add -A sunucu/yt_kuyruk docs/yayin/yayin.json docs/yayin/kuyruk_son.json docs/yayin/sayac.json
             git diff --cached --quiet && exit 0
             git commit -qm "YouTube kuyruğu: yüklendi ve planlandı $(TZ=Europe/Istanbul date +'%d.%m %H:%M')"
             git push -q origin HEAD:main && exit 0

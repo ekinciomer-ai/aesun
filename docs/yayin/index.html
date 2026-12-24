@@ -130,6 +130,12 @@ section[data-s]{display:none}section[data-s].on{display:block}
 .ozk{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:14px}
 .ozk div{background:var(--y);border:1px solid var(--c);border-radius:12px;padding:10px 12px;border-left:4px solid var(--c);cursor:pointer}
 .ozk b{display:block;font-size:22px}.ozk span{font-size:12px;color:var(--s)}
+.yks-sy{background:var(--y);border:1px solid var(--c);border-left:5px solid var(--yes);border-radius:12px;padding:14px;margin-bottom:14px}.yks-sy.kot{border-left-color:var(--k)}
+.yks-sy h2{font-size:16px;margin-bottom:2px}.yks-sy .hal{font-size:14px;font-weight:600;color:var(--yes);margin-bottom:10px}.yks-sy.kot .hal{color:var(--k)}
+.yks-syk{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:10px}.yks-syk div{background:var(--z);border-radius:10px;padding:9px 11px}.yks-syk b{display:block;font-size:26px;line-height:1.15;font-variant-numeric:tabular-nums}.yks-syk span{font-size:12.5px;color:var(--s)}
+.yks-syc{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:8px}.yks-syc>div{border:1px solid var(--c);border-radius:10px;padding:9px 11px;font-size:12.5px;color:var(--s);min-width:0}.yks-syc p{display:flex;justify-content:space-between;gap:8px;color:var(--a);font-size:13.5px;font-weight:600;margin:0}
+.yks-syc i{display:block;height:6px;border-radius:3px;background:var(--c);margin:6px 0;overflow:hidden}.yks-syc i u{display:block;height:100%;background:var(--yes)}
+.yks-sys{list-style:none;padding:0;margin:0 0 10px}.yks-sys li{border-top:1px solid var(--c);padding:7px 0;font-size:13.5px;overflow-wrap:anywhere}.yks-sys small{display:block;color:var(--k);font-size:12.5px}.yks-sy summary{cursor:pointer;font-size:13.5px;font-weight:600;padding:4px 0}
 .mk{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-bottom:14px}
 .mk div{background:var(--y);border:1px solid var(--c);border-radius:12px;padding:9px 11px;display:flex;gap:9px;align-items:center;cursor:pointer;min-width:0}
 .mk img,.mk .lg{width:32px;height:32px;border-radius:50%;flex:0 0 32px;object-fit:cover;background:#EEE}
@@ -152,6 +158,7 @@ section[data-s]{display:none}section[data-s].on{display:block}
 </nav></header>
 <main><div id="ipucu"></div>
 <section data-s="ozet">
+<div class="yks-sy" id="sy" hidden></div>
 <div class="kpi" id="kpi"></div>
 <div class="graf" id="graf" hidden></div>
 <div class="bas2">İçerik Yöneticisi şu an</div><div class="ozk" id="ozk"></div>
@@ -425,7 +432,16 @@ function iyCiz(){const el=document.getElementById('akis');const L=iyIsler();cons
  document.getElementById('iya').innerHTML=(HV?'Yükleme Yöneticisi (sunucu) · '+(HV.zaman?'son okuma '+esc(fmt(new Date(HV.zaman))):'')+' · saatte bir yenilenir. ':'Yükleme Yöneticisi verisi henüz gelmedi (saatte bir yenilenir). ')+'Karta dokun → engel, uyarı, geçmiş. Onay vermek için: Claude\'a "onay bekleyenleri onayla" yaz.';
  const oz=document.getElementById('ozk');oz.innerHTML=AS.filter(a=>a[0]!=='reddedildi').map(([d,ad,r])=>'<div style="border-left-color:'+r+'" onclick="sekme(\'iy\')"><b>'+L.filter(i=>i.as===d).length+'</b><span>'+ad+'</span></div>').join('');}
 document.getElementById('iyk').onchange=iyCiz;document.getElementById('iyar').onchange=iyCiz;
+function sayacCiz(S){const el=document.getElementById('sy');if(!S){el.hidden=true;return}el.hidden=false;const ac=el.querySelector('details')&&el.querySelector('details').open;
+ const g=t=>t?new Date(t).toLocaleDateString('tr-TR',{day:'numeric',month:'short',timeZone:'Europe/Istanbul'}):'—',gs=t=>t?g(t)+' '+new Date(t).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Istanbul'}):'—';
+ const bayat=Date.now()-new Date(S.zaman)>9*36e5,kot=S.sorun_sayisi>0||bayat;el.className='yks-sy'+(kot?' kot':'');
+ el.innerHTML='<h2>Yükleme sayacı</h2><div class="hal">'+(bayat?'Sayaç '+gs(S.zaman)+' tarihinden beri yenilenmedi, rakamlar eski olabilir.':S.sorun_sayisi?S.sorun_sayisi+' video ilgi istiyor, kalanlar zamanında yüklenecek görünüyor.':S.sirada?'Sorun yok: sıradakilerin hepsi yayın saatinden önce yüklenecek görünüyor.':'Sırada bekleyen video kalmadı.')+'</div>'
+ +'<div class="yks-syk"><div><b>'+S.sirada+'</b><span>yüklenmeyi bekliyor</span></div><div><b>'+S.bugun+'</b><span>bugün yüklendi</span></div><div><b>'+S.hazir+'</b><span>YouTube\'da hazır, saatini bekliyor</span></div><div><b>'+(S.bitis?g(S.bitis+'T12:00+03:00'):'—')+'</b><span>sıranın tahmini bitişi</span></div></div>'
+ +(S.sorunlar.length?'<ul class="yks-sys">'+S.sorunlar.map(x=>'<li><b>'+esc(x.kanal||'')+'</b> · '+esc(x.baslik||x.kod)+' <span class="ince">('+gs(x.yayin)+')</span><small>'+esc(x.neden)+'</small></li>').join('')+'</ul>':'')
+ +'<details'+(ac?' open':'')+'><summary>Kanal kanal göster</summary><div class="yks-syc">'+S.kanallar.map(k=>'<div><p><span>'+esc(k.ad)+'</span><span>'+k.sirada+'</span></p><i><u style="width:'+Math.min(100,k.bugun/k.limit*100)+'%"></u></i>Bugün '+k.bugun+'/'+k.limit+(k.dolu?' · günlük hak doldu':'')+'<br>'+(k.ilk?'Sıradaki yayın '+gs(k.ilk)+'<br>Hepsi yüklenmiş olur: '+g(k.bitis+'T12:00+03:00'):'Bekleyen yok')+'</div>').join('')+'</div></details>'
+ +'<div class="ince">Son yükleme turu '+gs(S.son_tur)+' · hesap '+gs(S.zaman)+(S.bekletilen?' · bilerek durdurulan '+S.bekletilen+' video sayıya dahil değil':'')+'</div>';}
 async function ekYukle(){
+ fetch('sayac.json?'+Date.now()).then(r=>r.ok?r.json():null).then(sayacCiz).catch(()=>sayacCiz(null));
  const al=async f=>{try{return await (await fetch(f+'?'+Date.now())).json()}catch(e){return null}};
  [H,AN,HV]=await Promise.all([al('hesaplar.json'),al('analitik.json'),al('havuz.json')]);
  kanalCiz();iyCiz();ciz();}

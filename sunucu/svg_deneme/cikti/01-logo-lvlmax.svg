@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <filter id="letter-glow" x="-25%" y="-45%" width="150%" height="190%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="17"/>
+    </filter>
+  </defs>
+  <g id="background">
+    <path fill="#111020" d="M0 0H1024V1024H0Z"/>
+  </g>
+  <g id="crown">
+    <path fill="#ffc51b" d="M428 301V232C420 230 416 225 419 219 421 213 426 209 431 213 437 216 439 223 435 228L470 253 511 200 505 198C501 194 503 188 508 185 513 182 518 186 521 191 523 195 521 199 518 201L555 253 590 228C586 224 587 218 592 214 597 209 602 213 605 218 609 224 605 230 598 232V301Z"/>
+  </g>
+  <g id="second-place-podium">
+    <path fill="#9499a3" d="M195 448H407V641H195Z"/>
+    <path fill="#c5cbd8" d="M195 448H407V473H195Z"/>
+  </g>
+  <g id="first-place-podium">
+    <path fill="#b18b12" d="M406 352H618V641H406Z"/>
+    <path fill="#ffc51b" d="M406 352H618V394H406Z"/>
+  </g>
+  <g id="third-place-podium">
+    <path fill="#95582e" d="M618 506H829V641H618Z"/>
+    <path fill="#d47f3c" d="M618 506H829V525H618Z"/>
+  </g>
+  <g id="podium-numerals" fill="#fff">
+    <path d="M264 544C268 525 282 515 302 515 322 515 334 525 334 540 334 555 322 566 294 583H327L324 601H258L261 584 297 557C306 550 311 545 311 540 311 535 307 532 301 532 294 532 289 536 287 544Z"/>
+    <path d="M486 478 491 457 514 442H541L524 537H499L511 464Z"/>
+    <path d="M697 570C700 558 710 551 724 551 737 551 745 558 745 567 745 574 741 579 734 581 741 583 744 588 742 595 740 606 729 613 715 613 701 613 692 606 692 594H709C709 599 711 601 716 601 721 601 724 598 725 594 726 589 723 587 717 587H711L714 574H718C723 574 726 572 727 568 727 565 725 563 722 563 717 563 714 566 713 570Z"/>
+  </g>
+  <g id="text-glow" font-size="20">
+    <text x="154" y="819" fill="#ff9b24" opacity="0.65" filter="url(#letter-glow)" font-family="Arial, Helvetica, sans-serif" font-size="154" font-weight="900" font-style="italic" textLength="704" lengthAdjust="spacingAndGlyphs" data-ocr="LVM AX">LVM AX</text>
+  </g>
+  <g id="text" fill="#fff" font-size="20">
+    <text x="154" y="819" font-family="Arial, Helvetica, sans-serif" font-size="154" font-weight="900" font-style="italic" textLength="704" lengthAdjust="spacingAndGlyphs" data-ocr="LVM AX">LVM AX</text>
+  </g>
+</svg>

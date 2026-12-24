@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <g id="background">
+    <path fill="#fff" d="M0 183H1024V841H0Z"/>
+  </g>
+  <g id="chart-bars">
+    <path fill="#2e7d32" d="M147 617H235V755H147Z"/>
+    <path fill="#3da047" d="M285 576H374V755H285Z"/>
+    <path fill="#60bb65" d="M425 502H513V755H425Z"/>
+    <path fill="#ff8c00" d="M563 445H652V755H563Z"/>
+    <path fill="#fa4d1e" d="M702 374H791V755H702Z"/>
+    <path fill="#e93635" d="M841 332H930V755H841Z"/>
+  </g>
+  <g id="chart-axes">
+    <path fill="#262626" d="M102 300H105V752H981V755H102Z"/>
+  </g>
+  <g id="chart-title" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="8">
+    <text x="59" y="243" font-size="35" font-weight="700" data-ocr="Aylik Uretim (MWh)">Aylik Uretim (MWh)</text>
+  </g>
+  <g id="value-labels" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="25" text-anchor="middle">
+    <text x="191" y="604" data-ocr="42">42</text>
+    <text x="329" y="565" data-ocr="55">55</text>
+    <text x="468" y="489" data-ocr="78">78</text>
+    <text x="607" y="431" data-ocr="96">96</text>
+    <text x="745" y="360" data-ocr="118">118</text>
+    <text x="884" y="319" data-ocr="131">131</text>
+  </g>
+  <g id="country-labels" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="25" text-anchor="middle">
+    <text x="191" y="790" data-ocr="Ocak">Ocak</text>
+    <text x="329" y="790" data-ocr="Subat">Subat</text>
+    <text x="468" y="790" data-ocr="Mart">Mart</text>
+    <text x="607" y="790" data-ocr="Nisan">Nisan</text>
+    <text x="745" y="790" data-ocr="Mayıs">Mayıs</text>
+    <text x="884" y="790" data-ocr="Haziran">Haziran</text>
+  </g>
+</svg>

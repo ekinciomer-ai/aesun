@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <g id="background">
+    <path d="M0 183H1024V841H0Z" fill="#fff"/>
+  </g>
+  <g id="flow-arrows" fill="#37474f">
+    <path d="M285 495H388V482L410 498 388 513V501H285Z"/>
+    <path d="M622 495H725V482L747 498 725 513V501H622Z"/>
+  </g>
+  <g id="panel" font-size="12">
+    <path d="M96 427H257C268 427 277 436 277 447V548C277 560 268 569 257 569H96C84 569 76 560 76 548V447C76 436 84 427 96 427Z" fill="#fff3e0" stroke="#37474f" stroke-width="5"/>
+    <text x="176" y="507" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="31" font-weight="700" fill="#263238" data-ocr="Panel">Panel</text>
+  </g>
+  <g id="inverter" font-size="12">
+    <path d="M433 427H593C605 427 614 436 614 447V548C614 560 605 569 593 569H433C421 569 412 560 412 548V447C412 436 421 427 433 427Z" fill="#e3f2fd" stroke="#37474f" stroke-width="5"/>
+    <text x="513" y="507" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="31" font-weight="700" fill="#263238" data-ocr="Inverter">Inverter</text>
+  </g>
+  <g id="sbekke" font-size="12">
+    <path d="M769 427H930C941 427 949 436 949 447V548C949 560 941 569 930 569H769C757 569 749 560 749 548V447C749 436 757 427 769 427Z" fill="#e8f5e9" stroke="#37474f" stroke-width="5"/>
+    <text x="849" y="507" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="31" font-weight="700" fill="#263238" data-ocr="Sbekke">Sbekke</text>
+  </g>
+  <g id="device-labels" font-family="DejaVu Sans Mono, monospace" font-size="31" font-weight="700">
+    <text x="152" y="639" fill="#df5100" data-ocr="DC">DC</text>
+    <text x="490" y="639" fill="#1c65bd" data-ocr="AC">AC</text>
+  </g>
+  <g id="title" font-size="12">
+    <text x="512" y="306" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="42" font-weight="700" fill="#263238" data-ocr="GES Enerji Akışı">GES Enerji Akışı</text>
+  </g>
+</svg>

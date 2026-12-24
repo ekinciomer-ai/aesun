@@ -70,13 +70,13 @@ Her çalışmada:
 - Metin: TR `hat/cizim/video/<konu>.json`, EN `hat/cizim/video/en/<konu>.json` (alanlar: `onek, cikti, son, bloklar[kare,sure,z,isaret,yazi,ses], kareler_dir, cikti_dir, marka`). EN `marka`: "Kozmos Lab · Drawing Set", imza "And that's how.".
 - Kurgu: `python3 kurgu.py <json> --parcalar <blok mp3 klasörü>` (b00.mp3…b99.mp3 + kelime json'ları).
 - Örnek: 12 tesis (GES…doğalgaz) TR+EN hazır; EN ses işleri `kozmos_cizimen_NN_<konu>_bKK_en`.
-- 19.12: 13 jeotermal santral, 14 şeker fabrikası (sayfa + kareler + TR/EN metin). Sonra: 15 rafineri, 16 tuğla, 17 biyogaz, 18 lastik, 19 gübre/amonyak, 20 deniz suyu arıtma (22.12), 21 tuz fabrikası (23.12), 22 site neden çökmez (23.12), 24 veri merkezi, 26 denizaltı kablosu (23.12 öğleden sonra; 23 ve 25 tesis konuları boş). Sıradaki tesis önerisi: kahve kavurma tesisi (cam şişe 06 ve kâğıt 09 yapıldı). Dijital konular yukarıdaki dağılımda.
+- 19.12: 13 jeotermal santral, 14 şeker fabrikası (sayfa + kareler + TR/EN metin). Sonra: 15 rafineri, 16 tuğla, 17 biyogaz, 18 lastik, 19 gübre/amonyak, 20 deniz suyu arıtma (22.12), 21 tuz fabrikası (23.12), 22 site neden çökmez (23.12), 24 veri merkezi, 26 denizaltı kablosu (23.12 öğleden sonra), 23 kahve kavurma tesisi (24.12, `kahve.html`; 25 tesis konusu boş). Cam şişe 06 ve kâğıt 09 yapıldı. Dijital konular yukarıdaki dağılımda.
 
 ### ASCII Sistem Turu (TR + EN)
 - `hat/ascii/<seri>/{engine,scenes_*,render_*,audio_*}.py`, ortak `hat/ascii/ortak/{dil,altyazi,duzelt}.py`.
 - EN: `DIL=en` ortam değişkeni + `<seri>/ceviri_en.json` (başlıklar, HUD, etiketler). Yeni bölümde ekrana yazılan her metni `t("...")` ile sar.
 - Ses → ASR → `ortak/duzelt.py vox.json ham.mp3 asr.json çıkış` → `SURELER`, `ALTYAZI` env ile render.
-- Yapılan: dönme dolap, hız treni, atlıkarınca (EN ses işleri `kozmos_ascii_0N_*_en`), 19.12 salıncaklı kule (`salincak/`). Sonra: çarpışan otolar, gondol (korsan gemisi), düşme kulesi (22.12, `dusme/`), kule vinç (23.12, `vinc/`), 10 sıralama (`siralama/`, EN bitti; 09 mekanik boş). Sıradaki önerilen: su kaydırağı, teleferik.
+- Yapılan: dönme dolap, hız treni, atlıkarınca (EN ses işleri `kozmos_ascii_0N_*_en`), 19.12 salıncaklı kule (`salincak/`). Sonra: çarpışan otolar, gondol (korsan gemisi), düşme kulesi (22.12, `dusme/`), kule vinç (23.12, `vinc/`), 10 sıralama (`siralama/`, EN bitti), 09 teleferik (24.12, `teleferik/`; ses sahne başına ayrı iş). Sıradaki önerilen: su kaydırağı.
 - Çöp ses aralığı: `ortak/kes.py in.mp3 in.json out.mp3 out.json a:b` aralığı hem sesten hem ASR kelimelerinden çıkarır, sonra duzelt.py.
 - Tuzak: `labels(self, t)` içinde `t("...")` çeviri fonksiyonunu gölgeler (EN'de çöker). Sahnelerde `_t("...")` kullan (19.12'de dolap/tren/karusel düzeltildi).
 
@@ -84,7 +84,7 @@ Her çalışmada:
 - `hat/devre/<konu>.html` + `motor.js` + `stil.css`; kareler `kareler.mjs`; ses `ses_v3.py`; karışım `mix.py`.
 - EN: sayfanın `<konu>_en.html` kopyası (metinler çevrilmiş), `altyazi_<konu>_en.json`, `zaman_<konu>_en.json`.
 - Yeni konu karışımı: `devre_ses.py zaman_<konu>.json ses.wav çıkış.wav` (OLD zaman çizelgesi sayfadakiyle aynı olmalı).
-- Yapılan: el feneri, saç kurutma (EN'leri henüz yok: boş günde tamamla), 19.12 telefon şarj aleti (metin + ses işi). Sonra: su ısıtıcısı, kablo makarası, kapı kilidi (22.12, `kapi_kilidi.html` + `kapi_ses.py`), sensörlü musluk (23.12, `sensorlu_musluk.html` + `musluk_ses.py`). 10 servo motor (`servo_motor.html` + `servo_ses.py`; 08, 09 boş). Sıradaki: el mikseri hız kademesi, elektrikli araç şarj kablosu (kaçak akım ve merdiven otomatiği referans sitede var, yapma).
+- Yapılan: el feneri, saç kurutma (EN'leri henüz yok: boş günde tamamla), 19.12 telefon şarj aleti (metin + ses işi). Sonra: su ısıtıcısı, kablo makarası, kapı kilidi (22.12, `kapi_kilidi.html` + `kapi_ses.py`), sensörlü musluk (23.12, `sensorlu_musluk.html` + `musluk_ses.py`). 10 servo motor (`servo_motor.html` + `servo_ses.py`), 08 elektrikli araç şarj kablosu (24.12, `arac_sarj.html` + `arac_ses.py`; ses sahne başına ayrı iş; 09 boş). Sıradaki: el mikseri hız kademesi (kaçak akım ve merdiven otomatiği referans sitede var, yapma).
 
 ### Aslında Nasıl Çalışır? (TR + EN)
 - Blender: `hat/nasil/<konu>/sahne.py` (bpy, Cycles CPU). Görüntüde yazı yok → **render bir kez**, iki dile aynı kareler.

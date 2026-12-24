@@ -1,6 +1,6 @@
 # Nasıl Yapıldı · Makinenin İçinde — format ve üretim tarifi
 Ömer 22.12.2026: "Bu formatı kaydet, böyle devam et, içerik üret ve yayınla, günde 2 video." Ücretli kredi hiç kullanılmaz.
-Format: dikey 1080×1920, 24 kare/sn, 65–70 sn, 13 bölüm. Gerçekçi Blender 3D + parçalarına ayırma + kesit; üstüne kodla çizim stilleri, canlı göstergeler, kelime vurgulu altyazı. Örnek bölümler: `kriko/`, `kemer/`, `asansor/`, `pompa/`, `koltuk/`.
+Format: dikey 1080×1920, 24 kare/sn, 65–70 sn, 13 bölüm. Gerçekçi Blender 3D + parçalarına ayırma + kesit; üstüne kodla çizim stilleri, canlı göstergeler, kelime vurgulu altyazı. Örnek bölümler: `kriko/`, `kemer/`, `asansor/`, `pompa/`, `koltuk/`, `dikis/`, `cam/`.
 
 ## Bölüm iskeleti (K00–K12)
 0 kanca (ilk 2 saniyede olay + patlama yazısı) · 1 yanlış bilineni çürüt · 2 "içini açalım" (ASCII tarama) · 3 parça adları (mavi kopya) · 4–8 çalışma adım adım, her adım ayrı stil · 9 şaşırtan sayı ya da tarih · 10 günlük hayattaki karşılığı · 11 güvenlik uyarısı · 12 "Sırada hangi makineyi açalım? Yorumlara yaz!" (stil geçidi + Fourier soru işareti; ses hazır: `ortak_kapanis.mp3`).
@@ -18,10 +18,11 @@ Kurallar: her çizim stilinin bir görevi olur; kilitlenme/çarpma gibi asıl ol
 8. `son.sh <konu> <iş> <müzik> <KOD>` → kontak sayfasına bak (her bölümden 2 kare + geçişler) → `yayin_dali.sh`.
 9. Havuz kartı `sunucu/havuz/teslim/<KOD>.json`, karar `sunucu/havuz/karar/<KOD>.json` (evet + yayin_zamani) → push → `sunucu_islem.yml` islem=makine_yayin. Kalite kapısından geçmeyen yayınlanmaz.
 10. İş günlüğündeki `===KARTLAR===…===SON===` arasındaki kartları `sunucu/yt_kuyruk/<KOD>.json` yap, push → `yt_kuyruk.yml` yükler ve saatine planlar. `docs/yayin/yayin.json`'da "Planlı" görmeden bitti deme.
-Müzik: `ny_makine_teknik_fon.mp3` (Müzik Üret); 5–6 bölümde bir yeni müzik üret.
+Müzik: `ny_makine_teknik_fon.mp3` (bölüm 1–5), `ny_makine_teknik_fon_2.mp3` (bölüm 6'dan itibaren) (Müzik Üret); 5–6 bölümde bir yeni müzik üret.
 Yayın saatleri 13:00 ve 19:00. Depo herkese açık: e-posta, hesap/kanal kimliği, şirket bilgisi yazma.
 
 ## Araçlar
 `ortak3b.py` 3B motor (malzeme, torna, ekst, boru, ışık, kamera, render) · `cizim.py` 12 stil + yumurta adam + Fourier · `ust.py` ASCII, etiket, altyazı · `miks.py` efekt + müzik + anlatım −14 LUFS · `altyazi.py` · `kes.py` · `deneme_ust.py`.
 `gunluk3b.py` günlük hayat eşyaları: yumurta adam (ayakta/oturan), kol, arabanın arkası (bagaj kapağı açılır), kesitli yarım boru, akış yolu, gruba bağlı ışık. Örnek: `pompa/`, `koltuk/`.
 Yükleme hakkı: kanal başına günde 8 (İstanbul günü). Hak doluysa kart sırada kalır, gece yarısından sonra kendiliğinden yüklenir; yayın saati yakın olan önce gider.
+Chatterbox telaffuzu: "elle" kelimesi "elli" gibi duyuluyor; sayı geçen cümlede "elde" yaz. Sesler gelmeden sahneyi geçici `dur.json` ile kurup denemek zaman kazandırır.

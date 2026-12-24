@@ -1,0 +1,120 @@
+{
+ "kanal": "NY",
+ "seri": "İllere Göre Yemekler",
+ "dil": "tr",
+ "kod": "NY_YM_22_ELLE",
+ "baslik_bant": "BU LEZZETLER NEREDEN?",
+ "tip": "quiz",
+ "abartma": 11,
+ "tema": "illustre",
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "ELLE",
+   "ust": "ÇATALSIZ, BIÇAKSIZ",
+   "alt": "HANGİ İL? CEVAP SONDA",
+   "alt_kelime": "elle"
+  },
+  {
+   "id": "s02",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU ZEYTİN HANGİ İLİN?",
+   "siklar": [
+    "Balıkesir",
+    "İzmir",
+    "Bursa",
+    "Aydın"
+   ],
+   "dogru": 2,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/gemlik_zeytini_b.jpg"
+  },
+  {
+   "id": "s03",
+   "sahne": "q_cevap",
+   "il": "Bursa"
+  },
+  {
+   "id": "s04",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU LEZZET HANGİ İLDE?",
+   "siklar": [
+    "Ankara",
+    "İstanbul",
+    "Eskişehir",
+    "Kocaeli"
+   ],
+   "dogru": 1,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/kumpir_b.jpg"
+  },
+  {
+   "id": "s05",
+   "sahne": "q_cevap",
+   "il": "İstanbul"
+  },
+  {
+   "id": "s06",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU KEBAP HANGİ İLİN?",
+   "siklar": [
+    "Denizli",
+    "Aydın",
+    "Afyonkarahisar",
+    "Uşak"
+   ],
+   "dogru": 0,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/denizli_kebabi.jpg"
+  },
+  {
+   "id": "s07",
+   "sahne": "q_cevap",
+   "il": "Denizli"
+  },
+  {
+   "id": "s08",
+   "sahne": "kapanis",
+   "cta": "KAÇ DOĞRU YAPTIN?",
+   "cta_alt": "PUANINI YORUMA YAZ ↓"
+  }
+ ],
+ "kaynaklar": [
+  "Bengü Türk (16.06.2023) – Bursa'nın Gemlik ilçesinin siyah sofralık zeytini AB'den coğrafi işaret tescili aldı; AB'den tescil alan 12. ürün https://www.benguturk.com/ekonomi/gemlik-zeytinine-ab-tescili-110065h",
+  "Bloomberg HT (16.06.2023) – 'Siyah inci' olarak nitelenen Gemlik zeytini AB'den coğrafi işaret tescili aldı https://www.bloomberght.com/gemlik-zeytini-ab-den-cografi-isaret-tescili-aldi-2333260",
+  "istanbul.com – Kumpir: tereyağı ve peynirle hazırlanan fırın patates; en bilinen adresi Ortaköy https://istanbul.com/blog/street-food/kumpir-potatoes-with-fillings",
+  "Time Out İstanbul – Ortaköy Kumpircileri: Ortaköy iskelesi yanında kumpir tezgâhları https://www.timeout.com/istanbul/restaurants/ortakoey-kumpircileri",
+  "Afar – Kumpir in Ortaköy, Boğaz köprüsü yakınında https://www.afar.com/places/kumpir-baked-potato-street-istanbul",
+  "İstiklal / AA (26.04.2022) – Denizli'nin tescilli lezzeti tandır kebabı: bir yaşını doldurmamış kuzu, tandırda; pide ile servis, çatal bıçak kullanılmadan elle yeniyor https://www.istiklal.com.tr/foto-galeri/denizlinin-tescilli-lezzeti-tandir-kebabi-929086h",
+  "CNN Türk / DHA (14.06.2020) – Denizli kebabı: kuzu eti, lavaş pide, elle yeniyor https://www.cnnturk.com/yasam/tadanlarin-vazgecemedigi-asirlik-lezzet-il-disindan-bile-gelen-var-1534941",
+  "Yeni Asır (03.09.2023) – Uzak Doğuluları Denizli'ye getiren lezzet: Denizli kebabı, pide, elle yeme https://www.yeniasir.com.tr/pazar/2023/09/03/uzak-dogululari-denizliye-getiren-lezzet",
+  "KÜRE Ansiklopedi – Denizli Kuyu Tandırı (Kuyu/Tandır Kebabı), kuzu eti https://kureansiklopedi.com/tr/detay/denizli-kuyu-tandiri-kuyutandir-kebabi-5a84e",
+  "Not: Denizli kebabının tescil yılı (2008 / ~2020), pişme süresi (1-4 saat), yakılan odun (meşe / sakız ağacı) ve geleneğin yaşı (1800'ler / 1920'ler); kumpirin kökeni (Balkan/Yugoslav anlatısı, tek kaynak) ve ilk kumpirci (1990/1991) çelişkili, kullanılmadı. Gemlik zeytini etiketindeki ve kumpir ambalajındaki yazılar (cevabı/başka il adını gösterdiği için) bulanıklaştırıldı.",
+  "Fotoğraflar: Wikimedia Commons (lisanslar açıklamada)",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Bu kebap çatal bıçaksız, elle yeniyor! Hangi ilin biliyor musun?",
+  "aciklama": "3 lezzet, 3 soru: 'siyah inci' denen bir zeytin, dolu dolu bir patates ve elle yenen bir kebap. Hangisi hangi ilin? Cevaplar videoda.\n\n💬 Kaç doğru yaptın? Puanını yorumlara yaz.",
+  "etiketler": [
+   "bu yemek hangi ilin",
+   "denizli kebabı",
+   "gemlik zeytini",
+   "kumpir",
+   "coğrafi işaret",
+   "yöresel lezzetler",
+   "türk mutfağı",
+   "quiz",
+   "shorts"
+  ],
+  "tiktok_metin": "Bu kebap çatal bıçaksız, elle yeniyor 🍖 Hangi ilin biliyor musun? #yemek #türkiye #quiz",
+  "amac": "İllere göre yemekler serisi; tahmin + yorum etkileşimi",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

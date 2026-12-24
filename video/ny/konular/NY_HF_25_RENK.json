@@ -1,0 +1,139 @@
+{
+ "kanal": "NY",
+ "seri": "Görsel Hafıza",
+ "dil": "tr",
+ "kod": "NY_HF_25_RENK",
+ "baslik_bant": "RENKLİ İLLER TESTİ: 5 SANİYE",
+ "tip": "quiz",
+ "abartma": 11,
+ "tema": "illustre",
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "3 SORU",
+   "ust": "5 SANİYE BAK",
+   "alt": "SONRA CEVAPLA",
+   "alt_kelime": "cevapla"
+  },
+  {
+   "id": "s02",
+   "sahne": "h_goster",
+   "iller": [
+    {
+     "ad": "Tekirdağ",
+     "renk": "#ffd23f"
+    },
+    {
+     "ad": "Muğla",
+     "renk": "#3f8cff"
+    },
+    {
+     "ad": "Sinop",
+     "renk": "#b45cff"
+    },
+    {
+     "ad": "Erzurum",
+     "renk": "#2fe05a"
+    },
+    {
+     "ad": "Bitlis",
+     "renk": "#ff8a1f"
+    }
+   ],
+   "bekle": 5
+  },
+  {
+   "id": "s03",
+   "sahne": "h_sor",
+   "soru": "SARI OLAN İL HANGİSİYDİ?",
+   "siklar": [
+    "Kırklareli",
+    "Tekirdağ",
+    "Edirne",
+    "İstanbul"
+   ],
+   "dogru": 1,
+   "bekle": 3
+  },
+  {
+   "id": "s04",
+   "sahne": "q_cevap",
+   "il": "Tekirdağ"
+  },
+  {
+   "id": "s05",
+   "sahne": "h_sor",
+   "soru": "YEŞİL OLAN İL HANGİSİYDİ?",
+   "siklar": [
+    "Erzincan",
+    "Kars",
+    "Erzurum",
+    "Ağrı"
+   ],
+   "dogru": 2,
+   "bekle": 3
+  },
+  {
+   "id": "s06",
+   "sahne": "q_cevap",
+   "il": "Erzurum"
+  },
+  {
+   "id": "s07",
+   "sahne": "h_sor",
+   "soru": "TURUNCU OLAN İL HANGİSİYDİ?",
+   "siklar": [
+    "Van",
+    "Bitlis",
+    "Muş",
+    "Siirt"
+   ],
+   "dogru": 1,
+   "bekle": 3
+  },
+  {
+   "id": "s08",
+   "sahne": "q_cevap",
+   "il": "Bitlis"
+  },
+  {
+   "id": "s09",
+   "sahne": "kapanis",
+   "cta": "KAÇINI BİLDİN?",
+   "cta_alt": "PUANINI YORUMA YAZ ↓"
+  }
+ ],
+ "kaynaklar": [
+  "Wikipedia – Rákóczi Museum, Tekirdağ: II. Ferenc Rákóczi (1676–1735), Macar soylusu, Erdel prensi; 1720'de Tekirdağ'a (Rodostó) yerleşti, 8 Nisan 1735'te ölümüne dek burada yaşadı; ev 1982'de müze oldu https://en.wikipedia.org/wiki/R%C3%A1k%C3%B3czi_Museum,_Tekirda%C4%9F",
+  "Bengü Türk (24.05.2023) – Türk-Macar dostluğunun sembolü Rakoczi Müzesi: Rakoczi ölümüne dek Tekirdağ'daki evde kaldı; Barbaros Caddesi'ndeki ev müze https://www.benguturk.com/kultur-sanat/turk-macar-dostlugunun-sembolu-rakoczi-muzesi-106966h",
+  "TÜRKPATENT – Oltu Taşı coğrafi işaret belgesi https://ci.turkpatent.gov.tr/Files/GeographicalSigns/d1113636-b366-463c-b19c-1f032fc94e61.pdf",
+  "KÜRE Ansiklopedi – Oltu Taşı: Erzurum'un Oltu ilçesinde çıkarılan, genellikle siyah ('siyah kehribar'), özellikle tespih üretiminde kullanılan taş; 2015 mahreç işareti https://kureansiklopedi.com/tr/detay/oltu-tasi-fa320",
+  "DHA – Coğrafi işaret belgeli Oltu taşı https://www.dha.com.tr/foto-galeri/cografi-isaret-belgeli-oltu-tasi-kitlama-sekeri-ve-limonlu-cayin-rolyefini-yaptilar-2594485",
+  "NTV (29.10.2020) – Ahlat Selçuklu Meydan Mezarlığı: Bitlis'in Ahlat ilçesinde, UNESCO Dünya Mirası Geçici Listesi'nde https://www.ntv.com.tr/seyahat/galeri-dunyanin-en-buyuk-turk-islam-mezarligi-ahlat-selcuklu-meydan-mezarligi,wJ_MUiiXUEWNBzMtffwhpQ",
+  "Milliyet / AA (02.08.2026) – UNESCO Dünya Kültür Mirası Geçici Listesi'ndeki Selçuklu Meydan Mezarlığı, Ahlat (Bitlis) https://www.milliyet.com.tr/galeri/unesco-listesindeki-tarihi-mezarlik-geceleri-kapilarini-acti-selcuklu-meydan-mezarligindaki-asirlik-taslar-yogun-ilgi-goruyor-7633781",
+  "Not: Ahlat mezar taşı sayısı (8.200 / 118 anıtsal) ve alanı (201/210 dönüm), 'dünyanın en büyük Türk-İslam mezarlığı' iddiası ve geçici liste yılı; Rakoczi evinin Macaristan'a geçiş yılı (1931 / 1980'ler) çelişkili ya da doğrulanamadı, kullanılmadı.",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Sadece 5 saniye bak! Turuncu olan ili hatırlayabilir misin?",
+  "aciklama": "Haritada 5 il, 5 renk. 5 saniye bak, sonra 3 soruyu cevapla! Cevaplarda bir Macar prensinin müze olan evi, tespihleriyle ünlü siyah bir taş ve Selçuklu mezar taşları var.\n\n💬 Kaçını bildin? Puanını yorumlara yaz.",
+  "etiketler": [
+   "hafıza testi",
+   "harita",
+   "türkiye haritası",
+   "iller",
+   "tekirdağ",
+   "erzurum",
+   "bitlis",
+   "oltu taşı",
+   "ahlat",
+   "shorts"
+  ],
+  "tiktok_metin": "Sadece 5 saniye bak 🧠 Turuncu olan ili hatırlayabilir misin? #türkiye #hafızatesti #harita",
+  "amac": "Görsel Hafıza serisi; izleyici katılımı + puan yorumu",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

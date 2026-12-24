@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-24T11:50+03:00",
+ "olusturma": "2026-12-24T12:01+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -461,12 +461,12 @@
   {
    "kanal": "Antik Stüdyo",
    "seri": "Tarihin Deneyleri",
-   "karar": "SÜRDÜR",
-   "neden": "tutma oranı %33",
-   "olculen": 12,
-   "erken": 3,
-   "medyan_48sa": 432,
-   "tutma_orani": 33,
+   "karar": "DEĞİŞTİR",
+   "neden": "son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir",
+   "olculen": 13,
+   "erken": 2,
+   "medyan_48sa": 305,
+   "tutma_orani": 31,
    "izlenme_yuzde": 53,
    "en_iyi": {
     "baslik": "Uydu Yokken İstanbul'u Kuşbakışı Çizen Osmanlı Dehası: Matrakçı Nasuh! 🗺️🎨 #shorts",
@@ -975,12 +975,12 @@
    "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 1,
    "erken": 0,
-   "medyan_48sa": 191,
+   "medyan_48sa": 194,
    "tutma_orani": 0,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "İnek gübresinden elektrik: biyogaz tesisi 📐 #shorts",
-    "i48": 191
+    "i48": 194
    }
   },
   {
@@ -1052,10 +1052,10 @@
    "seri": "Çalınan Dikkat",
    "karar": "SÜRDÜR",
    "neden": "kanalın ana izlenme/saat lokomotifi (son 3 video eşik altında, en yüksek izlenmeli konular öncelikli)",
-   "olculen": 23,
-   "erken": 3,
-   "medyan_48sa": 75,
-   "tutma_orani": 13,
+   "olculen": 24,
+   "erken": 2,
+   "medyan_48sa": 64,
+   "tutma_orani": 12,
    "izlenme_yuzde": 48,
    "en_iyi": {
     "baslik": "Telefonuna 2 saniye bakmanın gerçek bedeli neden 23 dakika? 🧠📱 #shorts",
@@ -1085,7 +1085,7 @@
    "karar": "SÜRDÜR",
    "neden": "kanalın ana izlenme/saat lokomotifi (son 3 video eşik altında, en yüksek izlenmeli konular öncelikli)",
    "olculen": 38,
-   "erken": 5,
+   "erken": 6,
    "medyan_48sa": 5,
    "tutma_orani": 5,
    "izlenme_yuzde": 63,
@@ -1622,18 +1622,18 @@
   }
  ],
  "esikler": {
-  "Ancient Studio": 219,
-  "Ömür Dediğin": 285,
-  "Kozmos Lab TR": 258,
-  "Kozmos Lab": 190,
-  "Estudio Antiguo": 238,
-  "Nasıl Yapıldı": 261,
-  "LVL MAX": 3315,
-  "Camino Salvaje": 50,
-  "TL_TR": 50,
-  "Yolu Seç !": 75573,
   "Wild Path": 50,
-  "Antik Stüdyo": 637
+  "Camino Salvaje": 50,
+  "Ancient Studio": 219,
+  "Kozmos Lab": 190,
+  "Yolu Seç !": 75573,
+  "Estudio Antiguo": 238,
+  "LVL MAX": 3315,
+  "Kozmos Lab TR": 258,
+  "Antik Stüdyo": 637,
+  "TL_TR": 50,
+  "Ömür Dediğin": 285,
+  "Nasıl Yapıldı": 261
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1686,8 +1686,8 @@
     "medyan": 593
    },
    "20:00": {
-    "n": 15,
-    "medyan": 518
+    "n": 16,
+    "medyan": 412
    },
    "21:00": {
     "n": 2,
@@ -1804,8 +1804,8 @@
     "medyan": 440
    },
    "20:00": {
-    "n": 6,
-    "medyan": 48
+    "n": 7,
+    "medyan": 22
    },
    "21:00": {
     "n": 14,
@@ -2636,11 +2636,11 @@
  "bulgular": [
   "Dün (2026-12-23) 230515 izlenme geldi; bir önceki gün 382499.",
   "Ancient Studio: son 6 Short'tan 0 tanesi tuttu (eşik 219 izlenme / 48 sa).",
-  "Antik Stüdyo: son 6 Short'tan 4 tanesi tuttu (eşik 637 izlenme / 48 sa).",
+  "Antik Stüdyo: son 6 Short'tan 3 tanesi tuttu (eşik 637 izlenme / 48 sa).",
   "Camino Salvaje: son 6 Short'tan 0 tanesi tuttu (eşik 50 izlenme / 48 sa).",
   "Estudio Antiguo: son 6 Short'tan 3 tanesi tuttu (eşik 238 izlenme / 48 sa).",
   "Kozmos Lab: son 6 Short'tan 2 tanesi tuttu (eşik 190 izlenme / 48 sa).",
-  "Kozmos Lab TR: son 6 Short'tan 2 tanesi tuttu (eşik 258 izlenme / 48 sa).",
+  "Kozmos Lab TR: son 6 Short'tan 1 tanesi tuttu (eşik 258 izlenme / 48 sa).",
   "LVL MAX: son 6 Short'tan 0 tanesi tuttu (eşik 3315 izlenme / 48 sa).",
   "Nasıl Yapıldı: son 6 Short'tan 3 tanesi tuttu (eşik 261 izlenme / 48 sa).",
   "Wild Path: son 6 Short'tan 0 tanesi tuttu (eşik 50 izlenme / 48 sa).",
@@ -2652,6 +2652,7 @@
   "Antik Stüdyo · Gece Yasakları: ARTIR — videoların %60'i tuttu (eşik 637 izlenme / 48 sa).",
   "Antik Stüdyo · Spor + Tarih: ARTIR — videoların %67'i tuttu (eşik 637 izlenme / 48 sa).",
   "Antik Stüdyo · Tablo Serisi: ARTIR — videoların %61'i tuttu (eşik 637 izlenme / 48 sa).",
+  "Antik Stüdyo · Tarihin Deneyleri: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
   "Antik Stüdyo · Tarihin Patileri: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Camino Salvaje · Camino Salvaje: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Estudio Antiguo · Tablo Serisi: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %12.",

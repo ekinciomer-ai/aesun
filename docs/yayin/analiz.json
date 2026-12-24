@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-24T19:06+03:00",
+ "olusturma": "2026-12-24T19:16+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -354,12 +354,12 @@
    "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 1,
    "erken": 1,
-   "medyan_48sa": 1835,
+   "medyan_48sa": 1836,
    "tutma_orani": 100,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "Bu Evin Kapısı Çatıda! 🏠 9 Bin Yıllık Çatalhöyük Evi #shorts",
-    "i48": 1835
+    "i48": 1836
    }
   },
   {
@@ -605,11 +605,11 @@
    "kanal": "Kozmos Lab",
    "seri": "Did you know?",
    "karar": "SÜRDÜR",
-   "neden": "tutma oranı %13",
-   "olculen": 15,
-   "erken": 4,
-   "medyan_48sa": 31,
-   "tutma_orani": 13,
+   "neden": "tutma oranı %19",
+   "olculen": 16,
+   "erken": 3,
+   "medyan_48sa": 34,
+   "tutma_orani": 19,
    "izlenme_yuzde": 40,
    "en_iyi": {
     "baslik": "On Venus, a day is longer than a year ☀️ #shorts",
@@ -716,7 +716,7 @@
    "olculen": 1,
    "erken": 0,
    "medyan_48sa": 212,
-   "tutma_orani": 100,
+   "tutma_orani": 0,
    "izlenme_yuzde": 70,
    "en_iyi": {
     "baslik": "T-minus 5… Liftoff! From Earth to the Moon 🚀 #shorts",
@@ -987,12 +987,12 @@
    "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 1,
    "erken": 0,
-   "medyan_48sa": 202,
+   "medyan_48sa": 204,
    "tutma_orani": 0,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "İnek gübresinden elektrik: biyogaz tesisi 📐 #shorts",
-    "i48": 202
+    "i48": 204
    }
   },
   {
@@ -1635,17 +1635,17 @@
  ],
  "esikler": {
   "Kozmos Lab TR": 258,
-  "Ömür Dediğin": 285,
-  "TL_TR": 50,
-  "Yolu Seç !": 75573,
-  "Nasıl Yapıldı": 261,
-  "Camino Salvaje": 50,
-  "Kozmos Lab": 191,
-  "LVL MAX": 3315,
-  "Antik Stüdyo": 637,
-  "Wild Path": 50,
   "Estudio Antiguo": 238,
-  "Ancient Studio": 219
+  "Wild Path": 50,
+  "Camino Salvaje": 50,
+  "TL_TR": 50,
+  "Antik Stüdyo": 637,
+  "Nasıl Yapıldı": 261,
+  "Yolu Seç !": 75573,
+  "Ancient Studio": 219,
+  "Kozmos Lab": 226,
+  "LVL MAX": 3315,
+  "Ömür Dediğin": 285
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1830,8 +1830,8 @@
     "medyan": 31
    },
    "03:00": {
-    "n": 1,
-    "medyan": 6
+    "n": 2,
+    "medyan": 414
    },
    "14:00": {
     "n": 1,
@@ -1839,7 +1839,7 @@
    },
    "16:00": {
     "n": 1,
-    "medyan": 292
+    "medyan": 294
    },
    "17:00": {
     "n": 1,
@@ -2637,7 +2637,7 @@
   "Antik Stüdyo: son 6 Short'tan 3 tanesi tuttu (eşik 637 izlenme / 48 sa).",
   "Camino Salvaje: son 6 Short'tan 0 tanesi tuttu (eşik 50 izlenme / 48 sa).",
   "Estudio Antiguo: son 6 Short'tan 2 tanesi tuttu (eşik 238 izlenme / 48 sa).",
-  "Kozmos Lab: son 6 Short'tan 2 tanesi tuttu (eşik 191 izlenme / 48 sa).",
+  "Kozmos Lab: son 6 Short'tan 3 tanesi tuttu (eşik 226 izlenme / 48 sa).",
   "Kozmos Lab TR: son 6 Short'tan 1 tanesi tuttu (eşik 258 izlenme / 48 sa).",
   "LVL MAX: son 6 Short'tan 0 tanesi tuttu (eşik 3315 izlenme / 48 sa).",
   "Nasıl Yapıldı: son 6 Short'tan 3 tanesi tuttu (eşik 261 izlenme / 48 sa).",
@@ -2695,7 +2695,7 @@
   "Ancient Studio: en iyi yayın saati şimdilik 23:00 (medyan 213 izlenme, 2 video).",
   "Estudio Antiguo: en iyi yayın saati şimdilik 18:00 (medyan 158 izlenme, 12 video).",
   "Kozmos Lab TR: en iyi yayın saati şimdilik 14:00 (medyan 1075 izlenme, 3 video).",
-  "Kozmos Lab: en iyi yayın saati şimdilik 21:00 (medyan 33 izlenme, 3 video).",
+  "Kozmos Lab: en iyi yayın saati şimdilik 03:00 (medyan 414 izlenme, 2 video).",
   "Ömür Dediğin: en iyi yayın saati şimdilik 11:00 (medyan 964 izlenme, 17 video).",
   "Yolu Seç !: en iyi yayın saati şimdilik 12:00 (medyan 6912 izlenme, 3 video).",
   "Nasıl Yapıldı: en iyi yayın saati şimdilik 13:00 (medyan 1020 izlenme, 33 video).",
@@ -2708,7 +2708,7 @@
   "Antik Stüdyo: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %41 (hedef ≥%70).",
   "Estudio Antiguo: tutan Short'lar ortalama %74 izleniyor, tutmayanlar %77 → izleyen bitiriyor; sorun dağıtımda (konu/başlık ilgisi), kanca değil.",
   "Estudio Antiguo: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %35 (hedef ≥%70).",
-  "Kozmos Lab: tutan Short'lar ortalama %61 izleniyor, tutmayanlar %51 → sorun ilk saniyelerde (kanca/kapak); izleyici videoyu bırakıyor.",
+  "Kozmos Lab: tutan Short'lar ortalama %53 izleniyor, tutmayanlar %52 → izleyen bitiriyor; sorun dağıtımda (konu/başlık ilgisi), kanca değil.",
   "Kozmos Lab: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %33 (hedef ≥%70).",
   "Kozmos Lab TR: tutan Short'lar ortalama %62 izleniyor, tutmayanlar %57 → izleyen bitiriyor; sorun dağıtımda (konu/başlık ilgisi), kanca değil.",
   "Kozmos Lab TR: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %37 (hedef ≥%70).",

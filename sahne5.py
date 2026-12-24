@@ -282,14 +282,14 @@ def m9():
         """za: klast z'si (asagi gider), zb: blast on kenari"""
         en=6.4+1.2*np.sin(z_*.45);pr=np.clip(1-(np.abs(x_)/en)**4,0,1);kaz=ss_(z_,za-3,za+3)*(1-ss_(z_,30,35));dol=ss_(z_,zb-2,zb+7);return pr*kaz,dol
     def kare(u,t):
-        a_=min(u,.62);za=lerp(9,-24,(a_/.62)**.9);zb=lerp(44,4,ss(.08,.46,u));o_,dl=oy(Z,X,za,zb);der=4.6*o_*(1-dl)*(1+.35*sc);Y=Y0+pu*ken+der+(1-ken)*1.0
+        a_=min(u,.62);za=lerp(9,-24,(a_/.62)**.9);zb=lerp(44,4,ss(.08,.46,u));o_,dl=oy(Z,X,za,zb);der=4.6*o_*(1-dl)*(1+.35*sc);Y=Y0+pu*ken*(1-ss(.1,.55,ss(.46,.80,u)))+der+(1-ken)*1.0
         zs_=ss(.46,.62,u);an_=ana*(1-zs_)+duz*zs_;k=np.clip(o_*(1-dl),0,1).ravel()[:,None];y=np.clip(o_*dl,0,1).ravel()[:,None];c=an_*(1-k)+c3*k;c=c*(1-y)+c4*y;upd(ym,np.c_[X.ravel(),Y.ravel(),Z.ravel()]);updc(ym,c)
         ok.location=(.5*math.sin(t*1.3),-.4,za);ok.scale=(1+.04*math.sin(t*3),1+.05*math.sin(t*2.4),1-.04*math.sin(t*3));ok.rotation_euler=(0,.12*math.sin(t*1.1),0)
         for o,p in CK:o.location=Vector(p+np.array(ok.location)+.2*np.sin(t*1.6+p))
         for i,(o,x,z,f_,e) in enumerate(KR):q=(f_+t*.8)%1;o.location=(x*(1+.7*q),2.5-13*q,za+z+3*q*e[2]);o.rotation_euler=e*3+t*3*e;o.scale=(min(1,q*6,(1-q)*4)*1.1+1e-3,)*3
         for o,n,x,dz,f_ in OB:z_=zb+dz-1.0;s=1-ss(33,40,z_);o.location=(x,2.0+.02*x*x+.25*math.sin(t*3+f_)-2.2*(dz/11),z_);n.location=(x,o.location[1]-.5,z_);o.scale=n.scale=(s+1e-3,)*3;o.rotation_euler=(.1*math.sin(t*2+f_),.1*math.cos(t*2.3+f_),0)
         z=ss(.46,.80,u);d=math.exp(lerp(math.log(74),math.log(4300),z));w=ss(.52,.80,u);w2=((fr_-t*.055)%1)<.13;w2=np.clip((.13-((fr_-t*.055)%1))/.02,0,1)[:,None]*ss(.70,.80,u);updc(fem,fc*(1-w2)+al*2.6*w2)
-        ym.hide_render=bool(z>.80);fem.hide_render=bool(z<.12)
+        yn=ym.data.materials[0].node_tree.nodes;yn['P'].inputs['Emission Strength'].default_value=lerp(.12,.30,ss(.0,.16,z));[setattr(q.inputs['Strength'],'default_value',.35*(1-ss(.05,.5,z))) for q in yn if q.type=='BUMP'];ym.hide_render=bool(z>.80);fem.hide_render=bool(z<.12)
         ga=ss(.45,.95,z);ins.data.materials[0].node_tree.nodes['GEN'].inputs[1].default_value=ga;ins.hide_render=bool(ga<=0);h=lerp(np.array([0,0,-1.]),np.array([.10*sgl,0,-30.]),z**6);a=lerp(-.30,.16,u);bak((h[0]+d*math.sin(a),h[1]-d*math.cos(a),h[2]+d*.10),h);anc('okl',(3.,-4.6,za+1.));anc('obl',(-3.,-1.,zb+3));anc('fem',(0,0,0))
     return kare
 def _gizle(ad):

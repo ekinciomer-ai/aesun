@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-24T09:12+03:00",
+ "olusturma": "2026-12-24T10:07+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -91,6 +91,7 @@
     "8-Bit Bilim: Vücudumuzda Ne Oluyor?": 2
    },
    "durdurulan": [
+    "Çizim Seti: Büyük Sistemler",
     "Biliyor muydun?"
    ]
   },
@@ -458,11 +459,11 @@
    "kanal": "Antik Stüdyo",
    "seri": "Tarihin Deneyleri",
    "karar": "SÜRDÜR",
-   "neden": "tutma oranı %36",
-   "olculen": 11,
-   "erken": 4,
-   "medyan_48sa": 558,
-   "tutma_orani": 36,
+   "neden": "tutma oranı %33",
+   "olculen": 12,
+   "erken": 3,
+   "medyan_48sa": 432,
+   "tutma_orani": 33,
    "izlenme_yuzde": 53,
    "en_iyi": {
     "baslik": "Uydu Yokken İstanbul'u Kuşbakışı Çizen Osmanlı Dehası: Matrakçı Nasuh! 🗺️🎨 #shorts",
@@ -584,12 +585,12 @@
   {
    "kanal": "Estudio Antiguo",
    "seri": "İnanç & Kültür Tarihi",
-   "karar": "SÜRDÜR",
-   "neden": "tutma oranı %41",
-   "olculen": 22,
-   "erken": 2,
-   "medyan_48sa": 164,
-   "tutma_orani": 41,
+   "karar": "DEĞİŞTİR",
+   "neden": "son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir",
+   "olculen": 23,
+   "erken": 1,
+   "medyan_48sa": 157,
+   "tutma_orani": 39,
    "izlenme_yuzde": 75,
    "en_iyi": {
     "baslik": "El 'Ojo Turco' ya estaba en España hace 2.500 años 🧿 (De Mesopotamia a Ibiza) #historia",
@@ -1059,12 +1060,12 @@
   {
    "kanal": "Kozmos Lab TR",
    "seri": "Çizim Seti: Büyük Sistemler",
-   "karar": "DEĞİŞTİR",
-   "neden": "son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir",
-   "olculen": 10,
-   "erken": 2,
-   "medyan_48sa": 134,
-   "tutma_orani": 20,
+   "karar": "DURDUR",
+   "neden": "son 3 videonun hiçbiri tutmadı, tutma oranı %18",
+   "olculen": 11,
+   "erken": 1,
+   "medyan_48sa": 114,
+   "tutma_orani": 18,
    "izlenme_yuzde": 32,
    "en_iyi": {
     "baslik": "Bir cam şişe kum, soda ve kireçtir #shorts",
@@ -1077,9 +1078,9 @@
    "seri": "Gündem + Tarih",
    "karar": "SÜRDÜR",
    "neden": "kanalın ana izlenme/saat lokomotifi (son 3 video eşik altında, en yüksek izlenmeli konular öncelikli)",
-   "olculen": 37,
-   "erken": 6,
-   "medyan_48sa": 4,
+   "olculen": 38,
+   "erken": 5,
+   "medyan_48sa": 5,
    "tutma_orani": 5,
    "izlenme_yuzde": 63,
    "en_iyi": {
@@ -1503,9 +1504,9 @@
    "seri": "Yaban Hayatı",
    "karar": "SÜRDÜR",
    "neden": "kanalın ana izlenme/saat lokomotifi (son 3 video eşik altında, en yüksek izlenmeli konular öncelikli)",
-   "olculen": 20,
-   "erken": 2,
-   "medyan_48sa": 4138,
+   "olculen": 21,
+   "erken": 1,
+   "medyan_48sa": 4101,
    "tutma_orani": 10,
    "izlenme_yuzde": 80,
    "en_iyi": {
@@ -1612,18 +1613,18 @@
   }
  ],
  "esikler": {
-  "Wild Path": 50,
-  "Yolu Seç !": 75573,
-  "Kozmos Lab": 190,
-  "Nasıl Yapıldı": 261,
-  "Kozmos Lab TR": 258,
-  "Camino Salvaje": 50,
-  "TL_TR": 50,
   "Antik Stüdyo": 637,
-  "Ancient Studio": 219,
-  "Estudio Antiguo": 238,
   "Ömür Dediğin": 285,
-  "LVL MAX": 3315
+  "LVL MAX": 3315,
+  "Estudio Antiguo": 238,
+  "Wild Path": 50,
+  "Kozmos Lab TR": 258,
+  "Kozmos Lab": 190,
+  "TL_TR": 50,
+  "Camino Salvaje": 50,
+  "Nasıl Yapıldı": 261,
+  "Yolu Seç !": 75573,
+  "Ancient Studio": 219
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1668,8 +1669,8 @@
     "medyan": 14
    },
    "18:00": {
-    "n": 18,
-    "medyan": 708
+    "n": 19,
+    "medyan": 558
    },
    "19:00": {
     "n": 20,
@@ -1732,8 +1733,8 @@
     "medyan": 1
    },
    "18:00": {
-    "n": 11,
-    "medyan": 180
+    "n": 12,
+    "medyan": 158
    },
    "21:00": {
     "n": 1,
@@ -1786,8 +1787,8 @@
     "medyan": 70
    },
    "18:00": {
-    "n": 8,
-    "medyan": 183
+    "n": 9,
+    "medyan": 154
    },
    "19:00": {
     "n": 29,
@@ -1888,8 +1889,8 @@
     "medyan": 470
    },
    "18:00": {
-    "n": 9,
-    "medyan": 1655
+    "n": 10,
+    "medyan": 1470
    },
    "19:00": {
     "n": 5,
@@ -1956,8 +1957,8 @@
     "medyan": 8
    },
    "18:00": {
-    "n": 8,
-    "medyan": 5
+    "n": 9,
+    "medyan": 7
    },
    "22:00": {
     "n": 1,
@@ -2607,6 +2608,20 @@
    "vid": "",
    "baslik": "Yüzlerine GLADYATÖR TERİ süren zengin kadınlar?! ⚔️🏺 (Antik Roma Kremi)",
    "neden": "2026-11-05 20:00 planlıydı, hâlâ yayında görünmüyor"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Kozmos Lab TR",
+   "vid": "OOGG9ilXoJM",
+   "baslik": "Kutu süt birkaç saniyelik sıcaklıkla aylarca dayanır #shorts",
+   "neden": "'Çizim Seti: Büyük Sistemler' serisi durduruldu; bu slotu 8-Bit Bilim: Vücudumuzda Ne Oluyor? kullanır"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "Kozmos Lab TR",
+   "vid": "cs9qcWvXMCY",
+   "baslik": "Doğalgaz boruda kendiliğinden akmaz #shorts",
+   "neden": "'Çizim Seti: Büyük Sistemler' serisi durduruldu; bu slotu 8-Bit Bilim: Vücudumuzda Ne Oluyor? kullanır"
   }
  ],
  "bulgular": [
@@ -2614,7 +2629,7 @@
   "Ancient Studio: son 6 Short'tan 0 tanesi tuttu (eşik 219 izlenme / 48 sa).",
   "Antik Stüdyo: son 6 Short'tan 3 tanesi tuttu (eşik 637 izlenme / 48 sa).",
   "Camino Salvaje: son 6 Short'tan 0 tanesi tuttu (eşik 50 izlenme / 48 sa).",
-  "Estudio Antiguo: son 6 Short'tan 4 tanesi tuttu (eşik 238 izlenme / 48 sa).",
+  "Estudio Antiguo: son 6 Short'tan 3 tanesi tuttu (eşik 238 izlenme / 48 sa).",
   "Kozmos Lab: son 6 Short'tan 2 tanesi tuttu (eşik 190 izlenme / 48 sa).",
   "Kozmos Lab TR: son 6 Short'tan 2 tanesi tuttu (eşik 258 izlenme / 48 sa).",
   "LVL MAX: son 6 Short'tan 0 tanesi tuttu (eşik 3315 izlenme / 48 sa).",
@@ -2631,6 +2646,7 @@
   "Antik Stüdyo · Tarihin Patileri: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Camino Salvaje · Camino Salvaje: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Estudio Antiguo · Tablo Serisi: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %12.",
+  "Estudio Antiguo · İnanç & Kültür Tarihi: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
   "Kozmos Lab · Energy Sources: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Kozmos Lab · Kozmos Lab · Drawing Set: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Kozmos Lab TR · 8-Bit Bilim: Hayatımızdaki Sistemler: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
@@ -2644,7 +2660,7 @@
   "Kozmos Lab TR · Merak Lab: ARTIR — videoların %50'i tuttu (eşik 258 izlenme / 48 sa).",
   "Kozmos Lab TR · Türkiye'nin Ormanları: ARTIR — videoların %75'i tuttu (eşik 258 izlenme / 48 sa).",
   "Kozmos Lab TR · Uzay Akışı: ARTIR — videoların %100'i tuttu (eşik 258 izlenme / 48 sa).",
-  "Kozmos Lab TR · Çizim Seti: Büyük Sistemler: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
+  "Kozmos Lab TR · Çizim Seti: Büyük Sistemler: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %18.",
   "LVL MAX · Sheet Bounce 3D: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "LVL MAX · Tablo Serisi: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Nasıl Yapıldı · Bilgi Şıklı Soru: ARTIR — videoların %90'i tuttu (eşik 261 izlenme / 48 sa).",
@@ -2669,7 +2685,7 @@
   "Ömür Dediğin · Toprak Uğruna: ARTIR — videoların %50'i tuttu (eşik 285 izlenme / 48 sa).",
   "Antik Stüdyo: en iyi yayın saati şimdilik 02:00 (medyan 1060 izlenme, 3 video).",
   "Ancient Studio: en iyi yayın saati şimdilik 23:00 (medyan 213 izlenme, 2 video).",
-  "Estudio Antiguo: en iyi yayın saati şimdilik 18:00 (medyan 180 izlenme, 11 video).",
+  "Estudio Antiguo: en iyi yayın saati şimdilik 18:00 (medyan 158 izlenme, 12 video).",
   "Kozmos Lab TR: en iyi yayın saati şimdilik 14:00 (medyan 1075 izlenme, 3 video).",
   "Kozmos Lab: en iyi yayın saati şimdilik 02:00 (medyan 32 izlenme, 14 video).",
   "Ömür Dediğin: en iyi yayın saati şimdilik 11:00 (medyan 964 izlenme, 17 video).",

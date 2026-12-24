@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-24T15:51+03:00",
+ "olusturma": "2026-12-24T16:01+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -354,12 +354,12 @@
    "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 1,
    "erken": 1,
-   "medyan_48sa": 1832,
+   "medyan_48sa": 1835,
    "tutma_orani": 100,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "Bu Evin Kapısı Çatıda! 🏠 9 Bin Yıllık Çatalhöyük Evi #shorts",
-    "i48": 1832
+    "i48": 1835
    }
   },
   {
@@ -683,7 +683,7 @@
    "karar": "DENE",
    "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 1,
-   "erken": 2,
+   "erken": 3,
    "medyan_48sa": 1321,
    "tutma_orani": 100,
    "izlenme_yuzde": null,
@@ -768,7 +768,7 @@
    "izlenme_yuzde": 21,
    "en_iyi": {
     "baslik": "Salıncaklı kulede koltuklar neden açılır? 🎡 #shorts",
-    "i48": 798
+    "i48": 800
    },
    "kaydirmadan_izleme_yuzde": 16
   },
@@ -1096,9 +1096,9 @@
    "seri": "Gündem + Tarih",
    "karar": "SÜRDÜR",
    "neden": "kanalın ana izlenme/saat lokomotifi (son 3 video eşik altında, en yüksek izlenmeli konular öncelikli)",
-   "olculen": 38,
-   "erken": 6,
-   "medyan_48sa": 5,
+   "olculen": 39,
+   "erken": 5,
+   "medyan_48sa": 4,
    "tutma_orani": 5,
    "izlenme_yuzde": 63,
    "en_iyi": {
@@ -1636,16 +1636,16 @@
  "esikler": {
   "Antik Stüdyo": 637,
   "Nasıl Yapıldı": 261,
-  "Wild Path": 50,
-  "Kozmos Lab": 191,
-  "Ancient Studio": 219,
-  "Estudio Antiguo": 238,
+  "LVL MAX": 3315,
+  "TL_TR": 50,
   "Camino Salvaje": 50,
   "Ömür Dediğin": 285,
-  "LVL MAX": 3315,
-  "Kozmos Lab TR": 258,
+  "Wild Path": 50,
   "Yolu Seç !": 75573,
-  "TL_TR": 50
+  "Kozmos Lab TR": 258,
+  "Kozmos Lab": 191,
+  "Estudio Antiguo": 238,
+  "Ancient Studio": 219
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1950,8 +1950,8 @@
   },
   "LVL MAX": {
    "00:00": {
-    "n": 10,
-    "medyan": 4
+    "n": 11,
+    "medyan": 3
    },
    "02:00": {
     "n": 1,

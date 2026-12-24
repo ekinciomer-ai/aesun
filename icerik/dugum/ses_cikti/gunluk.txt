@@ -1,83 +1,76 @@
-model hazır (12 sn)
-NY_MAKINE_KOLTUK/K00 (tr) d1: puan=0.90 skor=0.90 fark=+0 | kolu çek koltuk inaj bırak olduğu yerde durur peki nasıl
-NY_MAKINE_KOLTUK/K00 (tr) d2: puan=1.00 skor=1.00 fark=+0 | kolu çek koltuk iner bırak olduğu yerde durur peki nasıl
-NY_MAKINE_KOLTUK/K00 tamam puan 1.00 (5.4 sn, 130 sn)
-NY_MAKINE_KOLTUK/K01 (tr) d1: puan=0.86 skor=0.86 fark=-1 | altında yay yok motorda yok seni taşıyan şey sıkışmış gaz
-NY_MAKINE_KOLTUK/K01 (tr) d2: puan=0.76 skor=0.76 fark=-1 | altında ya yok motorda yok seni taşıyan şey sıkışmış gaz
-NY_MAKINE_KOLTUK/K01 (tr) d3: puan=1.00 skor=1.00 fark=+0 | altında yay yok motor da yok seni taşıyan şey sıkışmış gaz
-NY_MAKINE_KOLTUK/K01 tamam puan 1.00 (5.1 sn, 164 sn)
-NY_MAKINE_KOLTUK/K02 (tr) d1: puan=0.80 skor=0.80 fark=+1 | silin diri ortadan keselim bakalım içinde ne var
-NY_MAKINE_KOLTUK/K02 (tr) d2: puan=0.71 skor=0.71 fark=+0 | silindri ortadan keserim bakalım içinde ne var
-NY_MAKINE_KOLTUK/K02 (tr) d3: puan=1.00 skor=1.00 fark=+0 | silindiri ortadan keselim bakalım içinde ne var
-NY_MAKINE_KOLTUK/K02 tamam puan 1.00 (8.4 sn, 222 sn)
-NY_MAKINE_KOLTUK/K03 (tr) d1: puan=0.88 skor=0.88 fark=+0 | içeride azot kızı var ortada bir piston altında bir mil en üstte de küçük bir velf
-NY_MAKINE_KOLTUK/K03 (tr) d2: puan=0.77 skor=0.77 fark=-1 | içeride azot kazı var ortada bir piston altında bir mil en üstede küçük bir bayf
-NY_MAKINE_KOLTUK/K03 (tr) d3: puan=0.84 skor=0.84 fark=-1 | içeride azot gazı var ortada bir piston altında bir mil en üsttede küçük bir valve
-NY_MAKINE_KOLTUK/K03 KONTROL puan 0.88 (5.7 sn, 183 sn)
-NY_MAKINE_KOLTUK/K04 (tr) d1: puan=0.78 skor=0.78 fark=+1 | piston gazı iki odaya böler valve kapalı iken gaz öbür tarafa geçemez
-NY_MAKINE_KOLTUK/K04 (tr) d2: puan=0.70 skor=0.70 fark=+1 | piston gazı iki odaya bölersin wife kapalı iken gaz öbür tarafa geçemez
-NY_MAKINE_KOLTUK/K04 (tr) d3: puan=0.78 skor=0.78 fark=+1 | piston gazı iki odaya böler valve kapadığı iken gaz öbür tarafa geçemez
-NY_MAKINE_KOLTUK/K04 KONTROL puan 0.78 (6.4 sn, 183 sn)
-NY_MAKINE_KOLTUK/K05 (tr) d1: puan=0.67 skor=0.27 fark=-5 | kolu çekince pim aşağı itilir ve valve açılır
-NY_MAKINE_KOLTUK/K05 (tr) d2: puan=0.85 skor=0.85 fark=+0 | kolu çekince pim aşağı itirir ve velf açılır gaz yandaki incecik kanaldan geçer
-NY_MAKINE_KOLTUK/K05 (tr) d3: puan=0.92 skor=0.92 fark=+0 | kolu çekince pim aşağı itilir ve walf açılır gaz yandaki incecik kanaldan geçer
-NY_MAKINE_KOLTUK/K05 tamam puan 0.92 (6.5 sn, 181 sn)
-NY_MAKINE_KOLTUK/K06 (tr) d1: puan=1.00 skor=1.00 fark=+0 | üstünde oturuyorsan ağırlığın gazı yener koltuk yavaşça iner
-NY_MAKINE_KOLTUK/K06 tamam puan 1.00 (5.4 sn, 56 sn)
-NY_MAKINE_KOLTUK/K07 (tr) d1: puan=0.90 skor=0.90 fark=-1 | kalkarsan gaz kazanır alt tarafta milyar kapladığı için gaz yukarı doğru daha çok iter
-NY_MAKINE_KOLTUK/K07 (tr) d2: puan=0.90 skor=0.90 fark=-1 | kalkarsan gaz kazanır alt tarafta milyar kapladığı için gaz yukarı doğru daha çok iter
-NY_MAKINE_KOLTUK/K07 (tr) d3: puan=0.83 skor=0.83 fark=-1 | kalkarsan gaz kazanır alt tarafta mira kapladığı için gaz yukarı doğru daha çok iteş
-NY_MAKINE_KOLTUK/K07 tamam puan 0.90 (6.4 sn, 195 sn)
-NY_MAKINE_KOLTUK/K08 (tr) d1: puan=1.00 skor=1.00 fark=+0 | kolu bırakınca valf kapanır gaz hapsolur ve koltuk orada kalır
-NY_MAKINE_KOLTUK/K08 tamam puan 1.00 (5.2 sn, 55 sn)
-NY_MAKINE_KOLTUK/K09 (tr) d1: puan=0.86 skor=0.86 fark=-1 | içerideki basınç yaklaşık kırk bar bu araba lastiğinin 17 katı
-NY_MAKINE_KOLTUK/K09 (tr) d2: puan=0.67 skor=0.67 fark=-1 | içerideki basınç yaklaşık kırk bar bu arabalas dinin 17 katı
-NY_MAKINE_KOLTUK/K09 (tr) d3: puan=0.86 skor=0.86 fark=-1 | içerideki basınç yaklaşık kırk bar bu araba lastiğinin 17 katı
-NY_MAKINE_KOLTUK/K09 KONTROL puan 0.86 (5.2 sn, 168 sn)
-NY_MAKINE_KOLTUK/K10 (tr) d1: puan=1.00 skor=1.00 fark=+0 | arabanın bagaj kapağını tutan kollar da aynı şekilde gazla çalışır
-NY_MAKINE_KOLTUK/K10 tamam puan 1.00 (4.8 sn, 52 sn)
-NY_MAKINE_KOLTUK/K11 (tr) d1: puan=1.00 skor=1.00 fark=+0 | dikkat bu silindiri sökme delme ısıtma içinde yüksek basınçlı gaz var
-NY_MAKINE_KOLTUK/K11 tamam puan 1.00 (5.9 sn, 59 sn)
-toplam 1660 sn
+model hazır (7 sn)
+NY_MAKINE_CAM/K00 (tr) d1: puan=0.87 skor=0.87 fark=-1 | düğmeye bas araba camı kapanır peki bu camı kapının içindekini kaldırıyor
+NY_MAKINE_CAM/K00 (tr) d2: puan=0.70 skor=0.70 fark=-1 | düğmeye bas arabaca mı kapanır peki bu camı kapının içindekin kaldırıyor
+NY_MAKINE_CAM/K00 (tr) d3: puan=0.87 skor=0.87 fark=-1 | düğmeye bas arabacamı kapanır peki bu camı kapının içinde kim kaldırıyor
+NY_MAKINE_CAM/K00 KONTROL puan 0.87 (5.9 sn, 132 sn)
+NY_MAKINE_CAM/K01 (tr) d1: puan=1.00 skor=1.00 fark=+0 | düğme camı kaldırmaz yalnızca kapının içindeki küçük bir motoru çalıştırır
+NY_MAKINE_CAM/K01 tamam puan 1.00 (5.1 sn, 37 sn)
+NY_MAKINE_CAM/K02 (tr) d1: puan=1.00 skor=1.00 fark=+0 | kapının kaplamasını sökelim bakalım içinde ne var
+NY_MAKINE_CAM/K02 tamam puan 1.00 (5.1 sn, 37 sn)
+NY_MAKINE_CAM/K03 (tr) d1: puan=1.00 skor=1.00 fark=+0 | küçük bir motor büyük bir dişli makas gibi iki kol bir de camı taşıyan ray var
+NY_MAKINE_CAM/K03 tamam puan 1.00 (6.2 sn, 43 sn)
+NY_MAKINE_CAM/K04 (tr) d1: puan=0.71 skor=0.71 fark=+2 | motorun ucunda sonsuz bir da var bir da hızlı döner dişliği yavaş ama güçlü çevirir
+NY_MAKINE_CAM/K04 (tr) d2: puan=0.92 skor=0.92 fark=+0 | motorun ucunda sonsuz vida var vida hızlı döner dişliği yavaş ama güçlü çevirir
+NY_MAKINE_CAM/K04 (tr) d3: puan=0.85 skor=0.85 fark=+0 | motorun ucunda sonsuz vida var bida hızlı döner dişliği yavaş ama güçlü çevirir
+NY_MAKINE_CAM/K04 tamam puan 0.92 (6.7 sn, 138 sn)
+NY_MAKINE_CAM/K05 (tr) d1: puan=0.80 skor=0.80 fark=-1 | dişti dönünce uzun kol kalkar kol rayı iter rayda camı yukarı taşır
+NY_MAKINE_CAM/K05 (tr) d2: puan=0.88 skor=0.88 fark=-1 | dişli dönünce uzun kol kalkar kol rayı iter rayda camı yukarı taşır
+NY_MAKINE_CAM/K05 (tr) d3: puan=0.88 skor=0.88 fark=-1 | dişli dönünce uzun kol kalkar kol rayı iter rayda camı yukarı taşır
+NY_MAKINE_CAM/K05 tamam puan 0.88 (5.6 sn, 137 sn)
+NY_MAKINE_CAM/K06 (tr) d1: puan=1.00 skor=1.00 fark=+0 | ama tek kol olsaydı cam yana yatar ve sıkışırdı
+NY_MAKINE_CAM/K06 tamam puan 1.00 (5.1 sn, 39 sn)
+NY_MAKINE_CAM/K07 (tr) d1: puan=1.00 skor=1.00 fark=+0 | işte sır burada ikinci kol birinciye ortadan bağlı makas açılırken cam hep düz kalır
+NY_MAKINE_CAM/K07 tamam puan 1.00 (6.6 sn, 48 sn)
+NY_MAKINE_CAM/K08 (tr) d1: puan=0.92 skor=0.92 fark=+0 | camı elinle bastırsan da inmez çünkü vida dişliği çevirir ama dişli vidayı çeviremez
+NY_MAKINE_CAM/K08 (tr) d2: puan=0.85 skor=0.85 fark=+0 | camı elinle bastırsan da inmez çünkü vidayı dişliği çevirir ama dişli vidayı çeviremez
+NY_MAKINE_CAM/K08 (tr) d3: puan=0.62 skor=0.50 fark=+3 | cöm ü elinle bastırsan da inmez çünkü bir de dişliği çevirir ama dişli bir dahi çeviremez
+NY_MAKINE_CAM/K08 tamam puan 0.92 (6.8 sn, 136 sn)
+NY_MAKINE_CAM/K09 (tr) d1: puan=0.71 skor=0.71 fark=+1 | otomatik canlar sıkışmayı sezer amerikan kuralında sınır 100 nefton bu yaklaşık on kilo lu kuvvet demek
+NY_MAKINE_CAM/K09 (tr) d2: puan=0.80 skor=0.80 fark=+0 | otomatik camlar sıkışmayı sezer amerikan kuralında sınır 100 nefton bu yaklaşık on kilolu kuvvet demek
+NY_MAKINE_CAM/K09 (tr) d3: puan=0.77 skor=0.77 fark=+1 | otomatik canlar sıkışmayı sezer amerikan kuralında sınır yüz nefton bu yaklaşık on kilo lu kuvvet demek
+NY_MAKINE_CAM/K09 KONTROL puan 0.80 (8.0 sn, 165 sn)
+NY_MAKINE_CAM/K10 (tr) d1: puan=1.00 skor=1.00 fark=+0 | makaslı kaldırma platformu da aynı fikirle dümdüz yükselir
+NY_MAKINE_CAM/K10 tamam puan 1.00 (4.7 sn, 37 sn)
+NY_MAKINE_CAM/K11 (tr) d1: puan=0.92 skor=0.92 fark=+0 | dikkat çocuk camdan sarkarken düğmeye basma cam kolu ya da parmağa sıkıştırabilir
+NY_MAKINE_CAM/K11 (tr) d2: puan=1.00 skor=1.00 fark=+0 | dikkat çocuk camdan sarkarken düğmeye basma cam kolu ya da parmağı sıkıştırabilir
+NY_MAKINE_CAM/K11 tamam puan 1.00 (8.4 sn, 104 sn)
+toplam 1061 sn
 model hazır (8 sn)
-NY_MAKINE_POMPA/K00 (tr) d1: puan=0.70 skor=0.70 fark=+0 | depod olunca pompa kendi kendine durur peki dolduğumu nereden biliyor
-NY_MAKINE_POMPA/K00 (tr) d2: puan=1.00 skor=1.00 fark=+0 | depo dolunca pompa kendi kendine durur peki dolduğunu nereden biliyor
-NY_MAKINE_POMPA/K00 tamam puan 1.00 (8.6 sn, 96 sn)
-NY_MAKINE_POMPA/K01 (tr) d1: puan=0.92 skor=0.92 fark=+0 | bunu yapan bir bilgisayar değil bir dedik bir zar ve bir yay
-NY_MAKINE_POMPA/K01 (tr) d2: puan=1.00 skor=1.00 fark=+0 | bunu yapan bir bilgisayar değil bir delik bir zar ve bir yay
-NY_MAKINE_POMPA/K01 tamam puan 1.00 (5.2 sn, 59 sn)
-NY_MAKINE_POMPA/K02 (tr) d1: puan=1.00 skor=1.00 fark=+0 | tabancayı açalım bütün sır borunun ucunda
-NY_MAKINE_POMPA/K02 tamam puan 1.00 (4.2 sn, 27 sn)
-NY_MAKINE_POMPA/K03 (tr) d1: puan=0.71 skor=0.55 fark=-2 | uçtuğun minik bir delik var arkasında ince bir hava borusu bizzar ve anavalf
-NY_MAKINE_POMPA/K03 (tr) d2: puan=0.64 skor=0.48 fark=-2 | uçta minik bir delik var arkasında inci bir hava burası bizzar ve anavalf
-NY_MAKINE_POMPA/K03 (tr) d3: puan=0.83 skor=0.83 fark=-1 | uçta minik bir delik var arkasında ince bir hava bolusu bir zar ve anavalf
-NY_MAKINE_POMPA/K03 KONTROL puan 0.83 (6.3 sn, 101 sn)
-NY_MAKINE_POMPA/K04 (tr) d1: puan=0.85 skor=0.85 fark=+0 | kolu sıkın cevap açılır benzin akar dar boğazdan geçerken hızlanır ve basıncı düşer
-NY_MAKINE_POMPA/K04 (tr) d2: puan=0.92 skor=0.92 fark=+0 | kolu sıkınca balfa açılır benzin akar dar boğazdan geçerken hızlanır ve basıncı düşer
-NY_MAKINE_POMPA/K04 (tr) d3: puan=0.92 skor=0.92 fark=+0 | kolu sıkınca walf açılır benzin akar dar boğazdan geçerken hızlanır ve basıncı düşer
-NY_MAKINE_POMPA/K04 tamam puan 0.92 (6.3 sn, 105 sn)
-NY_MAKINE_POMPA/K05 (tr) d1: puan=1.00 skor=1.00 fark=+0 | bu düşük basınç uçtaki delikten sürekli hava emer hava geldikçe zar yerinde durur
-NY_MAKINE_POMPA/K05 tamam puan 1.00 (5.8 sn, 32 sn)
-NY_MAKINE_POMPA/K06 (tr) d1: puan=0.67 skor=0.67 fark=-1 | depodolunca benzin diliyi kapatır artık hava gelemez
-NY_MAKINE_POMPA/K06 (tr) d2: puan=0.62 skor=0.62 fark=+0 | depod olunca benzin diliyi kapatır artık hava gelemez
-NY_MAKINE_POMPA/K06 (tr) d3: puan=0.82 skor=0.82 fark=+1 | depo dolunca benzin deli yi kapatır artık hava gelemez
-NY_MAKINE_POMPA/K06 KONTROL puan 0.82 (5.1 sn, 89 sn)
-NY_MAKINE_POMPA/K07 (tr) d1: puan=0.92 skor=0.92 fark=+0 | emiş büyür ve zar yukarı çeker kilit açılır yay valfi bir anda kapatır
-NY_MAKINE_POMPA/K07 (tr) d2: puan=1.00 skor=1.00 fark=+0 | emiş büyür ve zarı yukarı çeker kilit açılır yay valfi bir anda kapatır
-NY_MAKINE_POMPA/K07 tamam puan 1.00 (6.1 sn, 67 sn)
-NY_MAKINE_POMPA/K08 (tr) d1: puan=0.91 skor=0.91 fark=+0 | sen kulu hala sıkıyor olabilirsin ama kol boşa düşmüştür benzin akmaz
-NY_MAKINE_POMPA/K08 (tr) d2: puan=0.91 skor=0.91 fark=+0 | sen kolu hala sıkıyor olabilirsin ama kol boşa düşmüştü benzin akmaz
-NY_MAKINE_POMPA/K08 (tr) d3: puan=0.82 skor=0.82 fark=+0 | sen kolu hala sıkı yorulabilirsin ama kol boşa düşmüştür benzin akmaz
-NY_MAKINE_POMPA/K08 tamam puan 0.91 (5.8 sn, 95 sn)
-NY_MAKINE_POMPA/K09 (tr) d1: puan=0.75 skor=0.43 fark=-4 | 1939 richard corson bu fikri tuvaletin sifon sesini duyunca buldu
-NY_MAKINE_POMPA/K09 (tr) d2: puan=0.75 skor=0.43 fark=-4 | 1939 richard corson bu fikri tuvaletin sifon sesini duyunca buldu
-NY_MAKINE_POMPA/K09 (tr) d3: puan=0.75 skor=0.43 fark=-4 | 1939 richard corson bu fikri tuvaletin sifon sesini duyunca buldu
-NY_MAKINE_POMPA/K09 KONTROL puan 0.75 (12.0 sn, 122 sn)
-NY_MAKINE_POMPA/K10 (tr) d1: puan=0.90 skor=0.90 fark=+0 | aynısını pipette dene ucunu parmağınla kapatıp çek yanakların içeri çöker
-NY_MAKINE_POMPA/K10 (tr) d2: puan=1.00 skor=1.00 fark=+0 | aynısını pipetle dene ucunu parmağınla kapatıp çek yanakların içeri çöker
-NY_MAKINE_POMPA/K10 tamam puan 1.00 (6.0 sn, 64 sn)
-NY_MAKINE_POMPA/K11 (tr) d1: puan=0.91 skor=0.91 fark=+0 | dikkat tavancı attıktan sonra üstüne doldurma taşan yakıt buhar filtresini bozabilir
-NY_MAKINE_POMPA/K11 (tr) d2: puan=0.78 skor=0.78 fark=+1 | dikkat tabanca attıktan sonra üstüne doldurma taşan yakıt bu harf hitresini bozabilir
-NY_MAKINE_POMPA/K11 (tr) d3: puan=1.00 skor=1.00 fark=+0 | dikkat tabanca attıktan sonra üstüne doldurma taşan yakıt buhar filtresini bozabilir
-NY_MAKINE_POMPA/K11 tamam puan 1.00 (7.5 sn, 108 sn)
-toplam 973 sn
+NY_MAKINE_DIKIS/K00 (tr) d1: puan=1.00 skor=1.00 fark=+0 | dikiş makinesinde iğne sadece iner ve çıkar peki ipler altta nasıl bağlanıyor
+NY_MAKINE_DIKIS/K00 tamam puan 1.00 (7.2 sn, 44 sn)
+NY_MAKINE_DIKIS/K01 (tr) d1: puan=0.88 skor=0.88 fark=+1 | el ile dikerken iğne kumaşın öbür tarafına geçer makinede geçmez hep geri döner
+NY_MAKINE_DIKIS/K01 (tr) d2: puan=0.75 skor=0.75 fark=+0 | ellediklerken iğne kumaşın öbür tarafına geçer makine de geçmez hep geri döner
+NY_MAKINE_DIKIS/K01 (tr) d3: puan=0.80 skor=0.80 fark=+1 | 50 dikerken iğne kumaşın öbür tarafına geçer makine de geçmez hep geri döner
+NY_MAKINE_DIKIS/K01 tamam puan 0.88 (6.4 sn, 105 sn)
+NY_MAKINE_DIKIS/K02 (tr) d1: puan=1.00 skor=1.00 fark=+0 | makineyi ortadan keselim asıl iş kumaşın altında
+NY_MAKINE_DIKIS/K02 tamam puan 1.00 (4.0 sn, 26 sn)
+NY_MAKINE_DIKIS/K03 (tr) d1: puan=0.79 skor=0.79 fark=+1 | burada iki ayrı ip var biri iğne de öbürü alttaki mağsurada mağsuranın etrafında da bir çengel döner
+NY_MAKINE_DIKIS/K03 (tr) d2: puan=0.80 skor=0.68 fark=+3 | burada iki ayrı ip var biri iğne de öbürü alttaki masurada masuranın etrafında da bir bir şeyin gel döner
+NY_MAKINE_DIKIS/K03 (tr) d3: puan=0.82 skor=0.82 fark=+2 | burada iki ayrı ip var biri iğne de öbürü alttaki masura da masuranın etrafında da bir çengel döner
+NY_MAKINE_DIKIS/K03 KONTROL puan 0.82 (7.2 sn, 114 sn)
+NY_MAKINE_DIKIS/K04 (tr) d1: puan=1.00 skor=1.00 fark=+0 | iğne kumaşı deler ve ipi aşağı indirir çünkü ipin deliği iğnenin ucundadır
+NY_MAKINE_DIKIS/K04 tamam puan 1.00 (6.9 sn, 37 sn)
+NY_MAKINE_DIKIS/K05 (tr) d1: puan=1.00 skor=1.00 fark=+0 | iğne azıcık geri kalkınca ip bir ilmek yapar çengel tam o anda ilmeği yakalar
+NY_MAKINE_DIKIS/K05 tamam puan 1.00 (6.4 sn, 34 sn)
+NY_MAKINE_DIKIS/K06 (tr) d1: puan=0.72 skor=0.72 fark=+1 | çengel döner ve ilmeği masura nın etrafından bulaştırır alt ib artık ilmeğin içinde
+NY_MAKINE_DIKIS/K06 (tr) d2: puan=0.80 skor=0.80 fark=+1 | çengel döner ve ilmeği masura nın etrafından bolaştırır alt ip artık ilmeğin içinde
+NY_MAKINE_DIKIS/K06 (tr) d3: puan=0.70 skor=0.70 fark=-1 | çengel döner ve ilmeği mazhuranın etrafından bulaştırır altyap artık ilmeğin içinde
+NY_MAKINE_DIKIS/K06 KONTROL puan 0.80 (6.4 sn, 103 sn)
+NY_MAKINE_DIKIS/K07 (tr) d1: puan=0.91 skor=0.91 fark=+0 | üstteki kol ipi yukarı çeker iki ip komışın ortasında birbirine kilitlenir
+NY_MAKINE_DIKIS/K07 (tr) d2: puan=1.00 skor=1.00 fark=+0 | üstteki kol ipi yukarı çeker iki ip kumaşın ortasında birbirine kilitlenir
+NY_MAKINE_DIKIS/K07 tamam puan 1.00 (5.5 sn, 64 sn)
+NY_MAKINE_DIKIS/K08 (tr) d1: puan=0.89 skor=0.89 fark=+0 | alttaki dişler kumaşı bir adım iter iyine yeniden iner
+NY_MAKINE_DIKIS/K08 (tr) d2: puan=0.78 skor=0.78 fark=+0 | alttaki dişler kumaşı bir adım yıter yine yeniden iner
+NY_MAKINE_DIKIS/K08 (tr) d3: puan=0.67 skor=0.67 fark=+0 | alttaki dişler komşu bir adım itaş yine yeniden iner
+NY_MAKINE_DIKIS/K08 tamam puan 0.89 (5.5 sn, 88 sn)
+NY_MAKINE_DIKIS/K09 (tr) d1: puan=0.52 skor=0.28 fark=-3 | 50 dakikada yaklaşık 42 şatılır eftibi bir makine 1100 dikişe kadar çıkar
+NY_MAKINE_DIKIS/K09 (tr) d2: puan=0.83 skor=0.83 fark=-1 | 50 dakikada yaklaşık kırk dikiş atılır ev tipi bir makine 1100 dikişe kadar çıkar
+NY_MAKINE_DIKIS/K09 (tr) d3: puan=0.80 skor=0.80 fark=+0 | 50 dakikada yaklaşık kırk dikiş atılır ev tipi bir makine bir 000 dikişe kadar çıkar
+NY_MAKINE_DIKIS/K09 KONTROL puan 0.83 (7.2 sn, 104 sn)
+NY_MAKINE_DIKIS/K10 (tr) d1: puan=0.91 skor=0.91 fark=+0 | gömleğinin dikişine bak üste gördüğün ip başka altta gördüğün ip başka
+NY_MAKINE_DIKIS/K10 (tr) d2: puan=0.82 skor=0.82 fark=+0 | gömneğinin dikişine bak üste gördüğün ip başka altta gördüğün ip başka
+NY_MAKINE_DIKIS/K10 (tr) d3: puan=0.67 skor=0.23 fark=+11 | gömleğinin dikişine bak üstte gördüğün ip başka altta gördüğün ip başka tensekide dolar indiyip o başka altta gidin ipte kaşört ibi başka
+NY_MAKINE_DIKIS/K10 tamam puan 0.91 (5.3 sn, 232 sn)
+NY_MAKINE_DIKIS/K11 (tr) d1: puan=1.00 skor=1.00 fark=+0 | dikkat parmağını iğneye yaklaştırma iğneye ip takarken makineyi kapat
+NY_MAKINE_DIKIS/K11 tamam puan 1.00 (5.4 sn, 30 sn)
+toplam 992 sn

@@ -1,76 +1,24 @@
-model hazır (7 sn)
-NY_MAKINE_CAM/K00 (tr) d1: puan=0.87 skor=0.87 fark=-1 | düğmeye bas araba camı kapanır peki bu camı kapının içindekini kaldırıyor
-NY_MAKINE_CAM/K00 (tr) d2: puan=0.70 skor=0.70 fark=-1 | düğmeye bas arabaca mı kapanır peki bu camı kapının içindekin kaldırıyor
-NY_MAKINE_CAM/K00 (tr) d3: puan=0.87 skor=0.87 fark=-1 | düğmeye bas arabacamı kapanır peki bu camı kapının içinde kim kaldırıyor
-NY_MAKINE_CAM/K00 KONTROL puan 0.87 (5.9 sn, 132 sn)
-NY_MAKINE_CAM/K01 (tr) d1: puan=1.00 skor=1.00 fark=+0 | düğme camı kaldırmaz yalnızca kapının içindeki küçük bir motoru çalıştırır
-NY_MAKINE_CAM/K01 tamam puan 1.00 (5.1 sn, 37 sn)
-NY_MAKINE_CAM/K02 (tr) d1: puan=1.00 skor=1.00 fark=+0 | kapının kaplamasını sökelim bakalım içinde ne var
-NY_MAKINE_CAM/K02 tamam puan 1.00 (5.1 sn, 37 sn)
-NY_MAKINE_CAM/K03 (tr) d1: puan=1.00 skor=1.00 fark=+0 | küçük bir motor büyük bir dişli makas gibi iki kol bir de camı taşıyan ray var
-NY_MAKINE_CAM/K03 tamam puan 1.00 (6.2 sn, 43 sn)
-NY_MAKINE_CAM/K04 (tr) d1: puan=0.71 skor=0.71 fark=+2 | motorun ucunda sonsuz bir da var bir da hızlı döner dişliği yavaş ama güçlü çevirir
-NY_MAKINE_CAM/K04 (tr) d2: puan=0.92 skor=0.92 fark=+0 | motorun ucunda sonsuz vida var vida hızlı döner dişliği yavaş ama güçlü çevirir
-NY_MAKINE_CAM/K04 (tr) d3: puan=0.85 skor=0.85 fark=+0 | motorun ucunda sonsuz vida var bida hızlı döner dişliği yavaş ama güçlü çevirir
-NY_MAKINE_CAM/K04 tamam puan 0.92 (6.7 sn, 138 sn)
-NY_MAKINE_CAM/K05 (tr) d1: puan=0.80 skor=0.80 fark=-1 | dişti dönünce uzun kol kalkar kol rayı iter rayda camı yukarı taşır
-NY_MAKINE_CAM/K05 (tr) d2: puan=0.88 skor=0.88 fark=-1 | dişli dönünce uzun kol kalkar kol rayı iter rayda camı yukarı taşır
-NY_MAKINE_CAM/K05 (tr) d3: puan=0.88 skor=0.88 fark=-1 | dişli dönünce uzun kol kalkar kol rayı iter rayda camı yukarı taşır
-NY_MAKINE_CAM/K05 tamam puan 0.88 (5.6 sn, 137 sn)
-NY_MAKINE_CAM/K06 (tr) d1: puan=1.00 skor=1.00 fark=+0 | ama tek kol olsaydı cam yana yatar ve sıkışırdı
-NY_MAKINE_CAM/K06 tamam puan 1.00 (5.1 sn, 39 sn)
-NY_MAKINE_CAM/K07 (tr) d1: puan=1.00 skor=1.00 fark=+0 | işte sır burada ikinci kol birinciye ortadan bağlı makas açılırken cam hep düz kalır
-NY_MAKINE_CAM/K07 tamam puan 1.00 (6.6 sn, 48 sn)
-NY_MAKINE_CAM/K08 (tr) d1: puan=0.92 skor=0.92 fark=+0 | camı elinle bastırsan da inmez çünkü vida dişliği çevirir ama dişli vidayı çeviremez
-NY_MAKINE_CAM/K08 (tr) d2: puan=0.85 skor=0.85 fark=+0 | camı elinle bastırsan da inmez çünkü vidayı dişliği çevirir ama dişli vidayı çeviremez
-NY_MAKINE_CAM/K08 (tr) d3: puan=0.62 skor=0.50 fark=+3 | cöm ü elinle bastırsan da inmez çünkü bir de dişliği çevirir ama dişli bir dahi çeviremez
-NY_MAKINE_CAM/K08 tamam puan 0.92 (6.8 sn, 136 sn)
-NY_MAKINE_CAM/K09 (tr) d1: puan=0.71 skor=0.71 fark=+1 | otomatik canlar sıkışmayı sezer amerikan kuralında sınır 100 nefton bu yaklaşık on kilo lu kuvvet demek
-NY_MAKINE_CAM/K09 (tr) d2: puan=0.80 skor=0.80 fark=+0 | otomatik camlar sıkışmayı sezer amerikan kuralında sınır 100 nefton bu yaklaşık on kilolu kuvvet demek
-NY_MAKINE_CAM/K09 (tr) d3: puan=0.77 skor=0.77 fark=+1 | otomatik canlar sıkışmayı sezer amerikan kuralında sınır yüz nefton bu yaklaşık on kilo lu kuvvet demek
-NY_MAKINE_CAM/K09 KONTROL puan 0.80 (8.0 sn, 165 sn)
-NY_MAKINE_CAM/K10 (tr) d1: puan=1.00 skor=1.00 fark=+0 | makaslı kaldırma platformu da aynı fikirle dümdüz yükselir
-NY_MAKINE_CAM/K10 tamam puan 1.00 (4.7 sn, 37 sn)
-NY_MAKINE_CAM/K11 (tr) d1: puan=0.92 skor=0.92 fark=+0 | dikkat çocuk camdan sarkarken düğmeye basma cam kolu ya da parmağa sıkıştırabilir
-NY_MAKINE_CAM/K11 (tr) d2: puan=1.00 skor=1.00 fark=+0 | dikkat çocuk camdan sarkarken düğmeye basma cam kolu ya da parmağı sıkıştırabilir
-NY_MAKINE_CAM/K11 tamam puan 1.00 (8.4 sn, 104 sn)
-toplam 1061 sn
 model hazır (8 sn)
-NY_MAKINE_DIKIS/K00 (tr) d1: puan=1.00 skor=1.00 fark=+0 | dikiş makinesinde iğne sadece iner ve çıkar peki ipler altta nasıl bağlanıyor
-NY_MAKINE_DIKIS/K00 tamam puan 1.00 (7.2 sn, 44 sn)
-NY_MAKINE_DIKIS/K01 (tr) d1: puan=0.88 skor=0.88 fark=+1 | el ile dikerken iğne kumaşın öbür tarafına geçer makinede geçmez hep geri döner
-NY_MAKINE_DIKIS/K01 (tr) d2: puan=0.75 skor=0.75 fark=+0 | ellediklerken iğne kumaşın öbür tarafına geçer makine de geçmez hep geri döner
-NY_MAKINE_DIKIS/K01 (tr) d3: puan=0.80 skor=0.80 fark=+1 | 50 dikerken iğne kumaşın öbür tarafına geçer makine de geçmez hep geri döner
-NY_MAKINE_DIKIS/K01 tamam puan 0.88 (6.4 sn, 105 sn)
-NY_MAKINE_DIKIS/K02 (tr) d1: puan=1.00 skor=1.00 fark=+0 | makineyi ortadan keselim asıl iş kumaşın altında
-NY_MAKINE_DIKIS/K02 tamam puan 1.00 (4.0 sn, 26 sn)
-NY_MAKINE_DIKIS/K03 (tr) d1: puan=0.79 skor=0.79 fark=+1 | burada iki ayrı ip var biri iğne de öbürü alttaki mağsurada mağsuranın etrafında da bir çengel döner
-NY_MAKINE_DIKIS/K03 (tr) d2: puan=0.80 skor=0.68 fark=+3 | burada iki ayrı ip var biri iğne de öbürü alttaki masurada masuranın etrafında da bir bir şeyin gel döner
-NY_MAKINE_DIKIS/K03 (tr) d3: puan=0.82 skor=0.82 fark=+2 | burada iki ayrı ip var biri iğne de öbürü alttaki masura da masuranın etrafında da bir çengel döner
-NY_MAKINE_DIKIS/K03 KONTROL puan 0.82 (7.2 sn, 114 sn)
-NY_MAKINE_DIKIS/K04 (tr) d1: puan=1.00 skor=1.00 fark=+0 | iğne kumaşı deler ve ipi aşağı indirir çünkü ipin deliği iğnenin ucundadır
-NY_MAKINE_DIKIS/K04 tamam puan 1.00 (6.9 sn, 37 sn)
-NY_MAKINE_DIKIS/K05 (tr) d1: puan=1.00 skor=1.00 fark=+0 | iğne azıcık geri kalkınca ip bir ilmek yapar çengel tam o anda ilmeği yakalar
-NY_MAKINE_DIKIS/K05 tamam puan 1.00 (6.4 sn, 34 sn)
-NY_MAKINE_DIKIS/K06 (tr) d1: puan=0.72 skor=0.72 fark=+1 | çengel döner ve ilmeği masura nın etrafından bulaştırır alt ib artık ilmeğin içinde
-NY_MAKINE_DIKIS/K06 (tr) d2: puan=0.80 skor=0.80 fark=+1 | çengel döner ve ilmeği masura nın etrafından bolaştırır alt ip artık ilmeğin içinde
-NY_MAKINE_DIKIS/K06 (tr) d3: puan=0.70 skor=0.70 fark=-1 | çengel döner ve ilmeği mazhuranın etrafından bulaştırır altyap artık ilmeğin içinde
-NY_MAKINE_DIKIS/K06 KONTROL puan 0.80 (6.4 sn, 103 sn)
-NY_MAKINE_DIKIS/K07 (tr) d1: puan=0.91 skor=0.91 fark=+0 | üstteki kol ipi yukarı çeker iki ip komışın ortasında birbirine kilitlenir
-NY_MAKINE_DIKIS/K07 (tr) d2: puan=1.00 skor=1.00 fark=+0 | üstteki kol ipi yukarı çeker iki ip kumaşın ortasında birbirine kilitlenir
-NY_MAKINE_DIKIS/K07 tamam puan 1.00 (5.5 sn, 64 sn)
-NY_MAKINE_DIKIS/K08 (tr) d1: puan=0.89 skor=0.89 fark=+0 | alttaki dişler kumaşı bir adım iter iyine yeniden iner
-NY_MAKINE_DIKIS/K08 (tr) d2: puan=0.78 skor=0.78 fark=+0 | alttaki dişler kumaşı bir adım yıter yine yeniden iner
-NY_MAKINE_DIKIS/K08 (tr) d3: puan=0.67 skor=0.67 fark=+0 | alttaki dişler komşu bir adım itaş yine yeniden iner
-NY_MAKINE_DIKIS/K08 tamam puan 0.89 (5.5 sn, 88 sn)
-NY_MAKINE_DIKIS/K09 (tr) d1: puan=0.52 skor=0.28 fark=-3 | 50 dakikada yaklaşık 42 şatılır eftibi bir makine 1100 dikişe kadar çıkar
-NY_MAKINE_DIKIS/K09 (tr) d2: puan=0.83 skor=0.83 fark=-1 | 50 dakikada yaklaşık kırk dikiş atılır ev tipi bir makine 1100 dikişe kadar çıkar
-NY_MAKINE_DIKIS/K09 (tr) d3: puan=0.80 skor=0.80 fark=+0 | 50 dakikada yaklaşık kırk dikiş atılır ev tipi bir makine bir 000 dikişe kadar çıkar
-NY_MAKINE_DIKIS/K09 KONTROL puan 0.83 (7.2 sn, 104 sn)
-NY_MAKINE_DIKIS/K10 (tr) d1: puan=0.91 skor=0.91 fark=+0 | gömleğinin dikişine bak üste gördüğün ip başka altta gördüğün ip başka
-NY_MAKINE_DIKIS/K10 (tr) d2: puan=0.82 skor=0.82 fark=+0 | gömneğinin dikişine bak üste gördüğün ip başka altta gördüğün ip başka
-NY_MAKINE_DIKIS/K10 (tr) d3: puan=0.67 skor=0.23 fark=+11 | gömleğinin dikişine bak üstte gördüğün ip başka altta gördüğün ip başka tensekide dolar indiyip o başka altta gidin ipte kaşört ibi başka
-NY_MAKINE_DIKIS/K10 tamam puan 0.91 (5.3 sn, 232 sn)
-NY_MAKINE_DIKIS/K11 (tr) d1: puan=1.00 skor=1.00 fark=+0 | dikkat parmağını iğneye yaklaştırma iğneye ip takarken makineyi kapat
-NY_MAKINE_DIKIS/K11 tamam puan 1.00 (5.4 sn, 30 sn)
-toplam 992 sn
+NY_MAKINE_CAM/K00 (tr) d1: puan=0.92 skor=0.92 fark=+0 | düğmeye bas araba camı kapanır peki kapının içinde bu camı kin kaldırıyor
+NY_MAKINE_CAM/K00 (tr) d2: puan=0.92 skor=0.92 fark=+0 | düğmeye bas araba camı kapanır peki kapanın içinde bu camı kim kaldırıyor
+NY_MAKINE_CAM/K00 (tr) d3: puan=0.87 skor=0.87 fark=-1 | düğmeye bas arabacımı kapanır peki kapının içinde bu camı kim kaldırıyor
+NY_MAKINE_CAM/K00 (tr) d4: puan=1.00 skor=1.00 fark=+0 | düğmeye bas araba camı kapanır peki kapının içinde bu camı kim kaldırıyor
+NY_MAKINE_CAM/K00 tamam puan 1.00 (6.0 sn, 138 sn)
+NY_MAKINE_CAM/K09 (tr) d1: puan=0.75 skor=0.75 fark=+0 | otomatik camlar sıkışmayı sezer amerikan kuralında sınır 100 nefton bu da yaklaşık on kilo nunarlığı demek
+NY_MAKINE_CAM/K09 (tr) d2: puan=0.79 skor=0.79 fark=+1 | otomatik camlar sıkışmayı sezer amerikan kuralında sınırı 100 nevton bu da yaklaşık on kilo nun ağırlığı demek
+NY_MAKINE_CAM/K09 (tr) d3: puan=0.79 skor=0.79 fark=+1 | otomatik canlar sıkışmayı sezer amerikan kuralında sınır yüz nefton bu da yaklaşık on kilo nun ağırlığı demek
+NY_MAKINE_CAM/K09 (tr) d4: puan=0.79 skor=0.79 fark=+1 | otomatik camlar sıkışmayı sezer amerikan kuralında sınır 100 nefton bu da yaklaşık on kilo nun ağırlığı demek
+NY_MAKINE_CAM/K09 KONTROL puan 0.79 (7.4 sn, 157 sn)
+toplam 305 sn
+model hazır (8 sn)
+NY_MAKINE_DIKIS/K06 (tr) d1: puan=0.87 skor=0.87 fark=+1 | çengel döner ilmeği masura nın çevresinden geçirir alt ip artık ilmeğin içinde
+NY_MAKINE_DIKIS/K06 (tr) d2: puan=0.78 skor=0.78 fark=+1 | çengel döner ilmeği masura nın çevresinden geçirir alt tip artık ilmeğin içinde
+NY_MAKINE_DIKIS/K06 (tr) d3: puan=0.87 skor=0.87 fark=+1 | çengel döner ilmeği masura nın çevresinden geçirir alt ip artık ilmeğin içinde
+NY_MAKINE_DIKIS/K06 (tr) d4: puan=0.78 skor=0.78 fark=+1 | çengel döner ilmeği masura nın çevresinden geçirir alt ip artır ilmeğin içinde
+NY_MAKINE_DIKIS/K06 KONTROL puan 0.87 (10.9 sn, 171 sn)
+NY_MAKINE_DIKIS/K09 (tr) d1: puan=0.65 skor=0.65 fark=-1 | elde edikersen dakikada yaklaşık 42 kişi atarsın ev tipi bir makine 1100 kişiye kadar çıkar
+NY_MAKINE_DIKIS/K09 (tr) d2: puan=0.77 skor=0.77 fark=-1 | elde dikersen dakikada yaklaşık 42 çatarsın ev tipi bir makine 1000 yüz dikişe kadar çıkar
+NY_MAKINE_DIKIS/K09 (tr) d3: puan=0.81 skor=0.81 fark=+0 | el de dikersen dakikada yaklaşık kırk dikiş atarsın ev tipi bir makine 1100 dikişe kadar çıkar
+NY_MAKINE_DIKIS/K09 (tr) d4: puan=0.88 skor=0.88 fark=+0 | elde dikersen dakikada yaklaşık kırk dikiş atarsın ev tipi bir makine bir 100 dikişe kadar çıkar
+NY_MAKINE_DIKIS/K09 KONTROL puan 0.88 (8.9 sn, 171 sn)
+toplam 351 sn

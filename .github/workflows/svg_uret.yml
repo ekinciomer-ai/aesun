@@ -1,0 +1,72 @@
+name: SVG Üret (Unlimited-SVG, işlemci)
+# sunucu/svg_kuyruk/<ad>.png|jpg|webp eklenince çalışır; GitHub'ın ayrı makinesinde üretir, sunucuya dokunmaz. Sır kullanmaz.
+# Sabit sürümler: motor ggml-org/llama.cpp PR #33456 @096cffb (24 Ara 2026 denemesinde çalışan), model baidu/Unlimited-SVG @63a509c (MIT).
+on:
+  push:
+    branches: [main]
+    paths: ['sunucu/svg_kuyruk/*.png', 'sunucu/svg_kuyruk/*.jpg', 'sunucu/svg_kuyruk/*.jpeg', 'sunucu/svg_kuyruk/*.webp']
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: svg-uret, cancel-in-progress: false }
+env: { HF_HUB_DISABLE_TELEMETRY: '1', MOTOR: 096cffb68bb367189b400563053a9bea80c50bef, MODEL: 63a509cb38ff, ANAHTAR: usvg-096cffb68bb3-63a509cb38ff-v1 }
+jobs:
+  uret:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      # jeton üretim sırasında diskte durmaz; yalnız son adıma verilir
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, sparse-checkout: sunucu/svg_kuyruk }
+      - id: k
+        run: |
+          echo "n=$(find sunucu/svg_kuyruk -maxdepth 1 -type f \( -name '*.png' -o -name '*.jpg' -o -name '*.jpeg' -o -name '*.webp' \) | wc -l)" >> $GITHUB_OUTPUT
+          sudo mkdir -p /mnt/w && sudo chown $USER /mnt/w
+      - name: Motor + model önbelleği
+        if: steps.k.outputs.n != '0'
+        id: on
+        uses: actions/cache@v4
+        with: { path: /mnt/w/hazir, key: '${{ env.ANAHTAR }}' }
+      - name: Motoru derle, modeli çevir (yalnız önbellek yoksa, ~6 dk)
+        if: steps.k.outputs.n != '0' && steps.on.outputs.cache-hit != 'true'
+        run: |
+          set -e; cd /mnt/w; mkdir -p hazir
+          git init -q lc && cd lc && git fetch -q --depth 1 https://github.com/ggml-org/llama.cpp $MOTOR && git checkout -q FETCH_HEAD
+          cmake -S . -B b -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DGGML_NATIVE=OFF -DGGML_AVX=ON -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DLLAMA_CURL=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF > /dev/null
+          cmake --build b --target llama-server -j4 > /tmp/derle.log 2>&1 || { tail -30 /tmp/derle.log; exit 1; }
+          cp b/bin/llama-server ../hazir/
+          REV=$(curl -sf https://huggingface.co/api/models/baidu/Unlimited-SVG/commits/main | jq -r '.[].id' | grep "^$MODEL" | head -1)
+          [ -n "$REV" ] || { echo "::error::sabit model sürümü bulunamadı"; exit 1; }
+          python3 -m venv /mnt/w/v && . /mnt/w/v/bin/activate
+          pip install -q -r requirements/requirements-convert_hf_to_gguf.txt huggingface_hub
+          python -c "from huggingface_hub import snapshot_download as s; s('baidu/Unlimited-SVG', revision='$REV', local_dir='/mnt/w/hf', allow_patterns=['*.json','*.safetensors','tokenizer*','*.model'])"
+          python convert_hf_to_gguf.py /mnt/w/hf --outtype q8_0 --outfile ../hazir/model.gguf > /tmp/c1.log 2>&1 || { tail -15 /tmp/c1.log; exit 1; }
+          python convert_hf_to_gguf.py /mnt/w/hf --mmproj --outtype f16 --outfile ../hazir/mmproj.gguf > /tmp/c2.log 2>&1 || { tail -15 /tmp/c2.log; exit 1; }
+          rm -rf /mnt/w/hf
+      - name: Araçlar
+        if: steps.k.outputs.n != '0'
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y librsvg2-bin fonts-dejavu-core > /dev/null
+          pip install -q --break-system-packages scikit-image==0.24.0 Pillow==10.4.0 numpy==1.26.4
+      - name: Üret
+        if: steps.k.outputs.n != '0'
+        run: |
+          K=$PWD/sunucu/svg_kuyruk; mkdir -p /tmp/g /tmp/c
+          find $K -maxdepth 1 -type f \( -name '*.png' -o -name '*.jpg' -o -name '*.jpeg' -o -name '*.webp' \) -exec cp {} /tmp/g/ \;
+          cd /mnt/w/hazir; ./llama-server -m model.gguf --mmproj mmproj.gguf -c 32768 -np 1 -t 4 --port 8080 > /tmp/s.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf localhost:8080/health >/dev/null && break; sleep 5; done
+          curl -sf localhost:8080/health >/dev/null || { tail -30 /tmp/s.log; exit 1; }
+          for f in /tmp/g/*; do timeout 2400 python3 $K/uret.py "$f" /tmp/c | tee -a /tmp/cikti.txt || echo "NOT: HATA $(basename $f) üretilemedi" | tee -a /tmp/cikti.txt; done
+          grep '^NOT:' /tmp/cikti.txt | sed 's/^NOT: *//' | while IFS= read -r l; do echo "::notice::$l"; done
+      - name: Sonuçları depoya yaz
+        if: steps.k.outputs.n != '0'
+        env: { JETON: '${{ github.token }}' }
+        run: |
+          K=sunucu/svg_kuyruk; mkdir -p $K/cikti $K/tamam
+          cp /tmp/c/*.svg /tmp/c/*_onizleme.jpg /tmp/c/*.json $K/cikti/ 2>/dev/null || true
+          for f in /tmp/g/*; do mv -f "$K/$(basename "$f")" $K/tamam/; done
+          git config user.name "aesun-svg"; git config user.email "svg@users.noreply.github.com"
+          git add -A $K && git commit -qm "SVG Üret: çıktılar"
+          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$JETON" | base64 -w0)"
+          ok=0; for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && ok=1 && break; sleep 5; done
+          git config --unset http.https://github.com/.extraheader; [ $ok = 1 ]
+          ! grep -q 'NOT: HATA' /tmp/cikti.txt && ls /tmp/c/*.svg >/dev/null 2>&1

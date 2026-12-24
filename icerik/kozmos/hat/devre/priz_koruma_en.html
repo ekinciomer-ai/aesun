@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Kozmos Lab · Devre Atölyesi · Prizde çocuk koruması</title>
+<link rel="stylesheet" href="stil.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<style>.sub{background:none}.sub:not(:empty){width:max-content;max-width:1000px;left:50%!important;right:auto!important;translate:-50% 0;background:rgba(249,242,229,.94);border:3px solid #18213d;border-radius:18px;padding:8px 26px}</style>
+</head><body>
+<canvas id="c"></canvas><svg id="leaders"></svg><div id="ov"></div>
+<div class="hdr"><div class="logo"><svg width="56" height="56" viewBox="0 0 40 40"><circle cx="20" cy="20" r="7" fill="#e8842a"/><ellipse cx="20" cy="20" rx="17" ry="7" fill="none" stroke="#18213d" stroke-width="3" transform="rotate(-25 20 20)"/></svg></div>
+ <div><h1 id="bas">DEVRE ATÖLYESİ</h1><small id="alt">KUR · DENE · ÖĞREN</small></div></div>
+<div class="prog"><b id="konu">Prizde çocuk koruması</b><div class="row"><div class="tr"><i id="pbar"></i></div><span id="pnum">0/4</span></div></div>
+<div class="hook" id="hook"><h2 id="hk"></h2><p id="hp"></p></div>
+<div class="card" id="card"><div class="step" id="step"></div><h3 id="h3"></h3><p id="p"></p><div class="sema" id="sema"></div></div>
+<div class="outro" id="outro"><div class="r" id="o1"></div><div class="r" id="o2"></div><p id="o3"></p><div class="nx" id="o4"></div></div>
+<div class="chips" id="chips"></div>
+<script type="module">
+import {THREE, kur, mat, RENK, E, seg, tahta, yuvarlakKutu, kablo, parilti, integral, etiketKatmani, altyazi} from './motor.js';
+const EN = /_en\.html$/.test(location.pathname), KONU = EN ? 'priz_koruma_en' : 'priz_koruma';
+const M = EN ? {
+  konu:'Outlet shutter', bas:'CIRCUIT WORKSHOP', alt:'BUILD · TEST · LEARN',
+  hk:'One object is blocked.<br><em>A plug gets in. How?</em>', hp:'The answer is behind the holes',
+  beats:[['STEP 1 · THE SHUTTER','A door behind the holes','A <b>spring</b> keeps the plastic shutter closed. The <b>live contacts</b> are behind it.'],
+         ['STEP 2 · ONE SIDE','Push one side: it jams','Only one side is pushed, so the shutter <b>tilts</b>, jams and <b>stays closed</b>.'],
+         ['STEP 3 · BOTH SIDES','Push both: it slides','Two pins push <b>at the same time</b>. The shutter stays level and <b>slides aside</b>.'],
+         ['STEP 4 · CONTACT','The circuit is complete','The pins touch the <b>metal contacts</b>, and the lamp <b>lights up</b>.']],
+  chips:['Shutter','One side','Both sides','Contact'],
+  o1:'<i>ONE SIDE</i> → stays closed', o2:'<i>BOTH SIDES</i> → opens', o3:'Not every outlet <b>has this shutter</b>.', o4:'KOZMOS LAB › CIRCUIT WORKSHOP',
+  tg:{girmez:'Blocked',girer:'Plug gets in',kapak:'Shutter',yay:'Spring',uc:'Live contacts',tek:'One side pushed',takil:'Jammed',iki:'Both pushed',kayar:'Slides aside',deg:'Contact',lamba:'Lamp on',geri:'Spring pushes back'},
+  s:{kap:'CLOSED',ac:'OPEN',tek:'ONE SIDE',iki:'BOTH SIDES',yan:'CIRCUIT COMPLETE'}
+} : {
+  konu:'Priz koruması', bas:'DEVRE ATÖLYESİ', alt:'KUR · DENE · ÖĞREN',
+  hk:'Tek cisim girmez.<br><em>Fiş nasıl girer?</em>', hp:'Cevap deliklerin arkasında',
+  beats:[['ADIM 1 · KAPAK','Deliklerin arkasında kapı','Plastik kapağı bir <b>yay</b> kapalı tutar. <b>Elektrikli uçlar</b> onun arkasındadır.'],
+         ['ADIM 2 · TEK TARAF','Tek taraf itilirse takılır','Yalnız bir taraf itilince kapak <b>eğilir</b>, takılır ve <b>kapalı kalır</b>.'],
+         ['ADIM 3 · İKİ TARAF','İki taraf itilirse kayar','İki uç <b>aynı anda</b> bastırır. Kapak eğilmeden <b>yana kayar</b>.'],
+         ['ADIM 4 · TEMAS','Devre tamamlanır','Fişin uçları <b>metal yaylara</b> değer ve lamba <b>yanar</b>.']],
+  chips:['Kapak','Tek taraf','İki taraf','Temas'],
+  o1:'<i>TEK TARAF</i> → kapalı kalır', o2:'<i>İKİ TARAF</i> → açılır', o3:'Her prizde <b>bu kapak yoktur</b>.', o4:'KOZMOS LAB › DEVRE ATÖLYESİ',
+  tg:{girmez:'Girmez',girer:'Fiş girer',kapak:'Kapak',yay:'Yay',uc:'Elektrikli uçlar',tek:'Tek taraftan itiş',takil:'Takıldı',iki:'İki taraftan itiş',kayar:'Yana kayar',deg:'Temas',lamba:'Lamba yandı',geri:'Yay geri iter'},
+  s:{kap:'KAPALI',ac:'AÇIK',tek:'TEK TARAF',iki:'İKİ TARAF',yan:'DEVRE TAMAM'}
+};
+if (EN) document.documentElement.lang='en';
+for (const k of ['konu','bas','alt','hk','hp','o1','o2','o3','o4']) document.getElementById(k).innerHTML=M[k];
+
+await Promise.all(['700 64px SofiaCond','600 20px SofiaCond','400 20px SofiaSans','600 20px SofiaSans','500 20px JBM','700 20px JBM'].map(f=>document.fonts.load(f,'ğüşİıöç')));
+const K = kur({cy:760, zoom:15, az:14, el:50, target:[2,4,4]});
+const S = K.scene;
+const gol = g=>{ g.traverse(m=>{ if(m.isMesh){ m.castShadow=true; m.receiveShadow=true; }}); return g; };
+const silindir=(r,h,m,n=32)=>new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,n), m);
+const blok=(x0,x1,y0,y1,z0,z1,m,g)=>{ const b=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),m); b.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2); g.add(b); return b; };
+const DX=5.5, CY=6, PR=1.4, KAY=4.2;                  // delik aralığı/2, kesit yüksekliği, uç yarıçapı, kapağın yolu
+const tz = tahta(74,50,3); tz.position.set(3,-3,6); S.add(tz);
+const koyu=mat('#2b2f38',.5), demirM=mat('#aab3be',.3,.75), bakir=mat('#c8743a',.3,.65), krem=mat('#f3efe4',.45), kremK=mat('#d9d1bf',.6), teal=mat('#17a398',.4);
+// priz gövdesi: delik hizasından yatay kesilmiş alt yarı; üst yarısı aynısının aynası
+const govde=()=>{ const g=new THREE.Group(); const s=new THREE.Shape(); s.moveTo(-18,0); s.lineTo(18,0); s.lineTo(18,CY); 
+  for (const x of [DX,-DX]){ s.lineTo(x+PR+.35,CY); s.absarc(x,CY,PR+.35,0,Math.PI,true); s.lineTo(x-PR-.35,CY); } s.lineTo(-18,CY); s.closePath();
+  const o=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:2,bevelEnabled:false,curveSegments:24}),krem); o.position.z=4; g.add(o);
+  blok(-18,18,0,.8,-16,4,kremK,g); blok(-18,-16.6,.8,CY,-16,4,krem,g); blok(16.6,18,.8,CY,-16,4,krem,g); blok(-18,18,.8,CY,-17.4,-16,krem,g); return gol(g); };
+const alt_=govde(); S.add(alt_); const ust=govde(); ust.scale.y=-1; S.add(ust);
+// kapak: alttan bağlı çubuk + iki eğik takoz
+const kapakG=new THREE.Group(); S.add(kapakG); const kapM=mat('#17a398',.4,0,{emissive:'#17a398',emissiveIntensity:.05});
+blok(-9.5,11,1,2.6,0,1.5,kapM,kapakG);
+for (const x of [-DX,DX]){ const s=new THREE.Shape(); s.moveTo(-2.1,0); s.lineTo(2.1,0); s.lineTo(2.1,-3); s.lineTo(1.2,-3); s.closePath(); const o=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:CY-1.3,bevelEnabled:false}),kapM); o.rotation.x=-Math.PI/2; o.position.set(x,1.2,0); kapakG.add(o); }
+gol(kapakG);
+// durdurma pimi
+const pimM=mat('#8b95a3',.35,.6,{emissive:'#e2352c',emissiveIntensity:0}); { const p=silindir(.75,4.4,pimM,24); p.position.set(-9.2,3,-3.7); p.castShadow=true; S.add(p); }
+// yay
+const yayM=mat('#cfd6de',.25,.8,{emissive:'#f0a020',emissiveIntensity:0}), yay=new THREE.Mesh(new THREE.BufferGeometry(),yayM); yay.castShadow=true; S.add(yay);
+function yayKur(x0,x1){ const P=[]; for(let i=0;i<=150;i++){ const u=i/150,a=u*Math.PI*2*6; P.push(new THREE.Vector3(x0+(x1-x0)*u,2.6+Math.cos(a)*1.3,.8+Math.sin(a)*1.3)); } yay.geometry.dispose(); yay.geometry=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P),300,.26,8,false); }
+// metal yaylı uçlar + arkadan gelen teller
+const ucM=mat('#c8743a',.3,.65,{emissive:'#e2352c',emissiveIntensity:0}), YP=[];
+for (const x of [-DX,DX]) for (const s of [-1,1]){ const c=new THREE.Shape(); c.moveTo(1.9*s,-12.5); c.lineTo(1.35*s,-8.5); c.lineTo(2.2*s,-5); c.lineTo(2.7*s,-5.1); c.lineTo(1.95*s,-8.5); c.lineTo(2.5*s,-12.5); c.closePath(); const o=new THREE.Mesh(new THREE.ExtrudeGeometry(c,{depth:4,bevelEnabled:false}),ucM); o.rotation.x=-Math.PI/2; o.scale.y=-1; o.position.set(x,1.6,0); o.castShadow=true; S.add(o); YP.push([o,x,s]); }
+for (const x of [-DX,DX]) blok(x-2.6,x+2.6,1.4,5.4,-13.6,-12.4,ucM,S);
+const HAT=[[-DX,RENK.live],[DX,RENK.neutral]].map(([x,c])=>kablo(S,[[x,3.2,-13],[x,3.2,-19],[x*1.6,1.1,-22],[x*1.6,1.1,-27]],c,{r:.75,koseR:2}));
+// fiş: uçların burnu yerel z=0, gövde +z
+const fis=new THREE.Group(); S.add(fis);
+{ for (const x of [-DX,DX]){ const p=silindir(PR,15,demirM,32); p.rotation.x=Math.PI/2; p.position.set(x,0,8.6); fis.add(p); const b=new THREE.Mesh(new THREE.SphereGeometry(PR,24,14),demirM); b.position.z=1.2; b.position.x=x; fis.add(b); }
+  const g=mat('#f7f7f5',.4), k=yuvarlakKutu(18,9.4,9,2.4,g); k.position.set(0,-4.7,20.6); fis.add(k); const k2=yuvarlakKutu(11,7.4,5,2,g); k2.position.set(0,-3.7,27); fis.add(k2); const y=silindir(1.5,3.4,koyu,24); y.rotation.x=Math.PI/2; y.position.set(0,0,30.4); fis.add(y); }
+gol(fis);
+// kalem (tek cisim)
+const kalem=new THREE.Group(); S.add(kalem);
+{ const g=silindir(1.15,17,mat('#f2b01e',.45),6); g.rotation.x=Math.PI/2; g.position.z=12; kalem.add(g); const u=new THREE.Mesh(new THREE.CylinderGeometry(1.15,.42,2.8,24),mat('#e8c79a',.6)); u.rotation.x=Math.PI/2; u.position.z=2.1; u.rotation.x=Math.PI/2; kalem.add(u); const c=new THREE.Mesh(new THREE.SphereGeometry(.45,14,10),koyu); c.position.z=.6; kalem.add(c); const m=silindir(1.18,1.6,demirM,24); m.rotation.x=Math.PI/2; m.position.z=21.2; kalem.add(m); const s=silindir(1.1,2,mat('#e58a8a',.6),24); s.rotation.x=Math.PI/2; s.position.z=22.9; kalem.add(s); }
+gol(kalem);
+// lamba + fişten lambaya esnek kablo
+const LX=27, LZ=12, camM=mat('#fff3d0',.25,0,{emissive:'#ffd25a',emissiveIntensity:0});
+{ const t=silindir(5,1.4,koyu,48); t.position.set(LX,.7,LZ); S.add(t); const b=silindir(.8,7,demirM,24); b.position.set(LX,4.4,LZ); S.add(b); const d=silindir(1.9,2.6,mat('#e8842a',.45),32); d.position.set(LX,8.6,LZ); S.add(d); const c=new THREE.Mesh(new THREE.SphereGeometry(3.4,36,24),camM); c.position.set(LX,12.6,LZ); S.add(c); [t,b,d,c].forEach(m=>m.castShadow=true); }
+const hale=parilti(S,'#ffd75a',34); hale.position.set(LX,12.6,LZ);
+const kab=new THREE.Mesh(new THREE.BufferGeometry(),mat('#e9e6dd',.5)); kab.castShadow=true; S.add(kab); let EGRI=null;
+function kabloKur(z){ EGRI=new THREE.CatmullRomCurve3([[0,CY,z+31.5],[0,4,z+35],[7,1,Math.min(z+36.5,38)],[20,.9,29],[LX,.9,21],[LX,.9,LZ+4.4]].map(p=>new THREE.Vector3(...p)),false,'centripetal'); kab.geometry.dispose(); kab.geometry=new THREE.TubeGeometry(EGRI,90,.7,12,false); }
+const boncuk=(c,n,r)=>Array.from({length:n},()=>{ const m=new THREE.Mesh(new THREE.SphereGeometry(r,14,10),new THREE.MeshBasicMaterial({color:c})); m.layers.set(1); m.renderOrder=4; m.material.depthTest=false; S.add(m); return m; });
+const GB=boncuk('#ffb52e',12,.45);
+const T=etiketKatmani();
+for (const k of Object.keys(M.tg)) T.tag(k, M.tg[k], ['girer','kayar','deg','lamba','geri'].includes(k)?'val':(['girmez','takil'].includes(k)?'val bad':''));
+const OLD=[0,4.5,13,21,30,39], END=45;
+const Z = await fetch(`zaman_${KONU}.json`).then(r=>r.ok?r.json():null).catch(()=>null);
+const ENDR = Z? Z.end : END;
+function warp(tr){
+  if(!Z) return tr;
+  const a=[...Z.seg, Z.end], o=[...OLD, END];
+  for (let k=0;k<a.length-1;k++) if (tr<a[k+1] || k===a.length-2) return o[k]+(Math.min(tr,a[k+1])-a[k])*(o[k+1]-o[k])/(a[k+1]-a[k]);
+}
+document.getElementById('chips').innerHTML=M.chips.map((c,i)=>`<div class="chip" id="ch${i}"><i>${i+1}</i>${c}</div>`).join('');
+const ar=(t,a,b,g=.8,c=.8)=>E.inOutCubic(seg(t,a,a+g))*(1-E.inOutCubic(seg(t,b,b+c)));
+function Z_(k,u){ const s=[...OLD,END]; return s[k]+u*(s[k+1]-s[k]); }
+// olay anları (bölüm içi oran, dile göre): söz ile aynı an
+const U=EN?{dene:.20,gir:.48,kapak:.22,yay:.50,uc:.76,it:.22,takil:.62,iki:.24,kay:.62,deg:.16,yan:.74,cik:.06}:{dene:.20,gir:.48,kapak:.22,yay:.46,uc:.74,it:.20,takil:.62,iki:.22,kay:.60,deg:.18,yan:.74,cik:.06};
+const DN=Z_(0,U.dene), GR=Z_(0,U.gir), IT=Z_(2,U.it), TA=Z_(2,U.takil), IK=Z_(3,U.iki), KY=Z_(3,U.kay), DG=Z_(4,U.deg), YA=Z_(4,U.yan), CK=Z_(5,U.cik);
+const yol=(t,K)=>{ let v=K[0][1]; for(let i=1;i<K.length;i++) if(t>=K[i-1][0]) v=K[i-1][1]+(K[i][1]-K[i-1][1])*E.inOutCubic(seg(t,K[i-1][0],K[i][0])); return v; };
+// uç burnunun z konumu
+const UZAK=34, fisZ=t=>yol(t,[[GR-.7,UZAK],[GR+.5,-9],[4.0,-9],[4.7,UZAK],[5.4,70],[Z_(3,.0)-.6,70],[IK,3.4],[KY-.7,3.4],[KY+.9,-1.6],[Z_(4,.02),-1.6],[DG,-9.6],[CK,-9.6],[CK+1.7,UZAK]]);
+const kalemZ=t=>{ const dur=2.0; let v=yol(t,[[0,24],[DN,dur],[DN+.55,dur],[DN+1.0,UZAK],[13.0,UZAK],[IT,dur],[TA,-.35],[Z_(2,.93),-.35],[Z_(3,.03),UZAK]]); return v+.35*Math.max(0,1-Math.abs(t-DN-.1)/.12); };
+const kay=t=>KAY*E.lin(seg(3-fisZ(t),0,3));
+const egil=t=>E.inOutCubic(seg(t,IT,TA))*(1-E.outBack(seg(t,Z_(2,.95),Z_(3,.02))));
+function sema(k, t){
+  const y=(s,x,yy,c='#18213d',n=30)=>`<text x="${x}" y="${yy}" font-family="JBM" font-size="${n}" fill="${c}">${s}</text>`, s=M.s;
+  const C=(x,a)=>`<circle cx="${x}" cy="70" r="34" fill="#fdf9f1" stroke="#18213d" stroke-width="5"/>`+(a>.02?`<circle cx="${x}" cy="70" r="${22*a}" fill="#18213d"/>`:'');
+  const kp=(d,r)=>`<g transform="translate(${d} 0) rotate(${r} 135 70)"><rect x="20" y="56" width="230" height="28" rx="8" fill="#17a398" stroke="#18213d" stroke-width="4" opacity=".92"/></g>`;
+  const b0='<svg width="800" height="140" viewBox="0 0 800 140">';
+  if (k===0) return b0+C(80,0)+C(190,0)+kp(0,0)+y(s.kap,330,82,'#c02a20',36)+'</svg>';
+  if (k===1){ const e=egil(t); return b0+C(80,0)+C(190,0)+kp(0,-9*e)+`<path d="M80 ${4+16*e} v26 m-10 -11 l10 12 l10 -12" stroke="#e2352c" stroke-width="7" fill="none"/>`+y(s.tek,330,52,'#18213d')+y('→ '+s.kap,330,104,'#c02a20',36)+'</svg>'; }
+  if (k===2){ const u=kay(t)/KAY; return b0+C(80,u)+C(190,u)+`<g opacity="${1-.75*u}">${kp(70*u,0)}</g>`+(u<.9?[80,190].map(x=>`<path d="M${x} ${2+14*u} v26 m-10 -11 l10 12 l10 -12" stroke="#23803a" stroke-width="7" fill="none"/>`).join(''):'')+y(s.iki,330,52,'#18213d')+y('→ '+(u>.9?s.ac:s.kap),330,104,u>.9?'#23803a':'#c02a20',36)+'</svg>'; }
+  const on=t>=YA, g=seg(t,DG-.6,DG), gx=60*(1-g);
+  return b0+`<path class="w" d="M30 40 H${200-gx} M260 40 H420 V56 M420 104 V118 H260 M${200-gx} 118 H30" fill="none" stroke="${on?'#e8842a':'#18213d'}" stroke-width="6"/><circle cx="200" cy="40" r="8" fill="#18213d"/><circle cx="200" cy="118" r="8" fill="#18213d"/><path d="M${260+gx-60*g} 40 h60 M${260+gx-60*g} 118 h60" stroke="#18213d" stroke-width="6"/><circle cx="420" cy="80" r="26" fill="${on?'#ffe07a':'#fdf9f1'}" stroke="#18213d" stroke-width="5"/>`+(on?y(s.yan,480,90,'#23803a',30):'')+'</svg>';
+}
+const pop=(t,a,b)=>{ const x=seg(t,a,b); return x<=0?0:E.outBack(x); };
+let lastBeat=-2;
+const ALT = await altyazi(KONU);
+window.kare = async (tr)=>{
+  ALT(tr);
+  const t = warp(tr);
+  const h0=1-E.inOutCubic(seg(t,3.6,5.2));
+  K.view.az=(10+9*tr/ENDR)*Math.PI/180; K.view.el=(58-26*h0)*Math.PI/180;
+  const w1=ar(t,4.9,29.2,1.6,1.6), w5=E.inOutCubic(seg(t,39.2,41));
+  K.view.zoom=14.2+7.4*w1; K.view.target.set(5*(1-w1)+.5*w1, 5*(1-w1)+3*w1, 6.5*(1-w1)-1.2*w1);
+  ust.position.y=2*CY+34*E.inCubic(1-h0); ust.visible=h0>.02;
+  const fz=fisZ(t), kz=kalemZ(t);
+  fis.position.set(0,CY,fz); kalem.position.set(-DX,CY,kz); kalem.visible=kz<UZAK-.3; fis.visible=fz<60; kab.visible=fz<60;
+  kabloKur(fz);
+  // kapak
+  const ky=kay(t), eg=egil(t), th=-.165*eg, PX=10;                    // sağ ucundan döner
+  kapakG.rotation.y=th; kapakG.position.set(ky+PX-PX*Math.cos(th),0,PX*Math.sin(th));
+  yayKur(11.1+ky,16.6);
+  const tk=eg>.93?.6+.4*Math.sin(tr*9):0; pimM.emissiveIntensity=1.3*tk; kapM.emissiveIntensity=.05+.55*ar(t,Z_(1,U.kapak)-.4,Z_(1,U.yay)-.5,.4,.4);
+  yayM.emissiveIntensity=.9*ar(t,Z_(1,U.yay)-.3,Z_(1,U.uc)-.6,.4,.4)+.7*ar(t,CK+.6,CK+2.2,.3,.4); ucM.emissiveIntensity=.55*ar(t,Z_(1,U.uc)-.3,13.4,.4,.5);
+  const ac=E.outCubic(seg(-5-fz,0,2.2)); YP.forEach(([o,x,s])=>{ o.position.x=x+s*.22*ac; });
+  const on=t>=YA&&t<CK+.25?1:0, lum=on*E.outCubic(seg(t,YA,YA+.35)); camM.emissiveIntensity=1.6*lum; hale.material.opacity=.95*lum; hale.visible=lum>.01;
+  const hook0=t<4?(seg(t,GR+.45,GR+.6)*(1-seg(t,3.95,4.0))):0; if(hook0>0){ camM.emissiveIntensity=1.6*hook0; hale.material.opacity=.95*hook0; hale.visible=true; }
+  const akim=Math.max(on,hook0>.5?1:0);
+  HAT.forEach((h,i)=>{ h.ciz(1); h.akis((i?-1:1)*tr*9,akim*.85); });
+  GB.forEach((m,i)=>{ const u=((i/GB.length)+tr*.2)%1; m.visible=akim>0; if(akim) m.position.copy(EGRI.getPointAt(u)); });
+  K.render();
+  const P=(x,y,z)=>K.ekran(new THREE.Vector3(x,y,z));
+  const G=(a,b)=>pop(t,a,a+.5)*(1-seg(t,b-.4,b));
+  T.yer('girmez', P(-DX,CY+1,6), [-150,-210], G(DN,GR-.4));
+  T.yer('girer', P(3,CY+5,fz+20), [170,-330], G(GR+.45,4.2));
+  T.yer('kapak', P(-1,2.6+ky*0,1), [-40,-330], G(Z_(1,U.kapak)-.3,13.2));
+  T.yer('yay', P(14,3.9,.8), [20,-250], G(Z_(1,U.yay)-.3,13.2));
+  T.yer('uc', P(-DX,5.6,-9), [-150,-170], G(Z_(1,U.uc)-.3,13.4));
+  T.yer('tek', P(-DX,CY+1,kz+5), [250,150], G(IT-.6,TA));
+  T.yer('takil', P(-9.2,5.2,-3.7), [-60,-210], G(TA,21));
+  T.yer('iki', P(DX,CY+1,fz+5), [150,170], G(IK-.4,KY));
+  T.yer('kayar', P(6+ky,4,.5), [130,-260], G(KY+.3,30.2));
+  T.yer('deg', P(-DX,5.6,-8), [-170,-170], G(DG-.1,YA+1.4));
+  T.yer('lamba', P(LX,16,LZ), [-60,-170], G(YA,39.2));
+  T.yer('geri', P(14,3.9,.8), [40,-230], G(CK+.9,46));
+  let bi=-1; for (let i=0;i<4;i++) if (t>=OLD[i+1]) bi=i; if (t>=OLD[5]) bi=-1;
+  if (bi!==lastBeat){ lastBeat=bi; if(bi>=0){ const b=M.beats[bi]; step.textContent=b[0]; h3.textContent=b[1]; p.innerHTML=b[2]; } }
+  if (bi>=0) document.getElementById('sema').innerHTML=sema(bi,t);
+  const bt = bi>=0? OLD[bi+1]:0, nx = bi>=0? OLD[bi+2]:0;
+  const ca = bi<0?0: Math.min(seg(t,bt,bt+.45), 1-seg(t,nx-.35,nx));
+  card.style.opacity=ca; card.style.transform=`translateY(${(1-E.outCubic(Math.min(1,seg(t,bt,bt+.5))))*40}px)`;
+  hook.style.opacity=seg(t,0,.35)*(1-seg(t,4,4.5)); hook.style.transform=`translateY(${(1-E.outCubic(seg(t,0,.6)))*30}px)`;
+  for (let i=0;i<4;i++) document.getElementById('ch'+i).className='chip'+(i===bi?' on':(i<bi||t>=OLD[5]?' ok':''));
+  const n = t>=OLD[5]?4:Math.max(0,bi+1);
+  pnum.textContent=`${n}/4`; pbar.style.transform=`scaleX(${n/4})`;
+  const oa=seg(t,39.2,39.8); outro.style.opacity=oa; outro.style.transform=`translateY(${(1-E.outCubic(oa))*40}px)`;
+  return true;
+};
+await document.fonts.ready;
+const q=new URLSearchParams(location.search);
+await window.kare(parseFloat(q.get('t')||'25'));
+document.body.dataset.ready='1';
+</script>
+</body></html>

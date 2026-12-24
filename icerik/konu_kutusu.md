@@ -107,3 +107,7 @@ Yazım: `- [tarih verildi] konu · (varsa not)`
 - [23.12.2026] Yeni asgari ücret ↔ tarihte kaydı tutulan ilk grev, Deir el-Medine MÖ ~1157 · AS_GT_GREV1157 · önerilen 24.12 13:00 (gündem, otomatik, 2D)
 - [23.12.2026] Satranç milli takımına yeni başantrenör ↔ Mekanik Türk 1770 · AS_SP_TURK1770 · önerilen 24.12 16:30 (gündem, otomatik, eskiz)
 - [23.12.2026] Trafik sigortasında 2027 teminatları ↔ Feridiye yangını 1870, ilk sigorta fetvası, Osmanlı Umum Sigorta 1893 · AS_GT_SIGORTA1870 · önerilen 24.12 19:30 (gündem, otomatik, 2D)
+- [24.12.2026] MTA Diri Fay Haritası 2026 (485 → 700) ↔ 27 Aralık 1939 Erzincan depremi · AS_GT_ERZINCAN1939 · önerilen 25.12 10:00 (gündem, otomatik, eskiz)
+- [24.12.2026] TBMM'de Radyo Yayıncıları Buluşması ↔ ilk radyo yayını 6 Mayıs 1927, Büyük Postane · AS_GT_RADYO1927 · önerilen 25.12 13:00 (gündem, otomatik, 2D)
+- [24.12.2026] Milliyet Yılın Sporcusu manşeti ↔ ilk oylama 1954, yüzücü Murat Güler · AS_SP_SPORCU1954 · önerilen 25.12 16:30 (gündem, otomatik, eskiz)
+- [24.12.2026] Mehmet Akif Ersoy Paneli ↔ İstiklal Marşı yarışması, 500 lira ve Dârülmesâi 1921 · AS_GT_AKIF1921 · önerilen 25.12 19:30 (gündem, otomatik, 2D)

@@ -131,6 +131,9 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 102. Dörtlülerini yakıp yol kenarında durursan kazada suçlu olmazsın — KK_MIT_97 · teslim 23.12 (Yargıtay 12. CD E.2024/2257 K.2024/3200, onama: yanlış yola girip emniyet şeridinden sağ şeride taşarak duraklayan sürücü, ilk derece beraatine rağmen istinafta 12.000 TL adli para cezası; bekleyen #60) https://lexara.com.tr/karar/215873
 103. Sigortadan parayı alıp ibraname imzaladıysan bir daha bir şey isteyemezsin — KK_MIT_98 · teslim 23.12 (Yargıtay 4. HD E.2025/2522 K.2025/7662, onama: kasko pert, ihtirazi kayıtlı ibraname makbuz hükmünde, 75.000 TL bakiye; bekleyen #63) https://lexara.com.tr/karar/98737
 104. Sigorta tazminat ödediyse idareden artık hiçbir şey isteyemezsin — KK_MIT_99 · teslim 23.12 (Danıştay 10. D E.2019/12562 K.2023/4535, onama: sulama kanalına düşen araç, sürücü %80 / idare %20, maddi ret ama 70.000 TL manevi) https://lexara.com.tr/karar/18964990
+105. Gece farlarını yakmamak sadece trafik cezasıdır — KK_MIT_100 · teslim 24.12 (Yargıtay 12. CD E.2021/6711 K.2025/9030, onama: aydınlatmasız kavşakta farsız sürücü asli kusurlu, bilinçli taksir, 6 yıl 8 ay hapis + ehliyet 2 yıl) https://lexara.com.tr/karar/924137
+106. Kazada aracın tamirde kaldığı günlerin parası istenmez — KK_MIT_101 · teslim 24.12 (Yargıtay 17. HD E.2014/13800 K.2014/13319, onama: ticari otobüs 15 gün × 1.200 TL = 18.000 TL kazanç kaybı, avans faizi) https://lexara.com.tr/karar/4960259
+107. Yüksek araç üst geçide çarptıysa suç tamamen sürücünündür — KK_MIT_102 · teslim 24.12 (Danıştay 15. D E.2013/10654 K.2016/4701, onama: yükseklik ikazı koymayan idare 3/8 kusurlu, 23.128 TL) https://lexara.com.tr/karar/18747294
 
 ## Bekleyen (öncelik sırası)
 6. Park halindeki araca çarpıp gitmek önemsizdir — park halindeki araca çarpıp kaçma, tazminat/ceza (not 15.12: #79 KK_MIT_74 rücu açısını yaptı; bu konu yalnız ceza/KTK 81-e not bırakma açısıyla yapılmalı)

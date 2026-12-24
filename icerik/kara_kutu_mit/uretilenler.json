@@ -1,6 +1,6 @@
 {
- "son_mit_no": 99,
- "son_render_no": 100,
+ "son_mit_no": 102,
+ "son_render_no": 103,
  "not": "Yeni bölüm: mit_no=son_mit_no+1 (ekrandaki MİT #), render_no=son_render_no+1 (renderMit<N>, tl/mit<N>_tl.json), TTS kodu KK_MIT_<mit_no 2 hane> | 24.11.2026: MİT #15-17 için render_no 16-18 kullanıldı (iptal edilen eski #15/#16'nın render 16/17 numaraları sahnede hiç kullanılmamıştı); TTS kodları KK_MIT_15/16/17 (tamam/ içindeki eski KK_MIT_15.json üzerine yazıldı).",
  "bolumler": [
   {
@@ -937,11 +937,41 @@
    "sahne": "S[46].upd (23.12 yeni buildS47: gündüz kırsal iki yönlü köy yolu, sağında paralel beton kaplı açık sulama kanalı; gri otomobil sağa kayıp yoldan çıkar, kanala düşer; düşme siyah ekran; TEMSİLİ)",
    "ses": "KK_MIT_99__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 7/7)",
    "teslim": "2026-12-23 (islem_havuz_kk_gunluk_20261223)"
+  },
+  {
+   "kaynak": "Yargıtay 12. Ceza Dairesi, E. 2021/6711, K. 2025/9030 (T. 18.12.2025) — onama (gece aydınlatmasız kavşak, farları kapalı sanık sola dönen araçla çarpıştı; 1 ölü; bilinçli taksir, 6 yıl 8 ay hapis, ehliyet 2 yıl) — https://lexara.com.tr/karar/924137",
+   "kod": "KK_MIT_100_FARSIZ",
+   "mit": "Gece farlarını yakmamak sadece trafik cezasıdır",
+   "mit_no": 100,
+   "render_no": 101,
+   "sahne": "S[47].upd (24.12 yeni buildS48: gece, yerleşim dışı aydınlatmasız bölünmüş yol kavşağı; beyaz otomobil orta ada ucundan sola döner; karşıdan farları kapalı koyu otomobil gelir, sol önüyle sağ önüne çarpar; çarpma siyah ekran; TEMSİLİ)",
+   "ses": "KK_MIT_100__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 7/7)",
+   "teslim": "2026-12-24 (islem_havuz_kk_gunluk_20261224)"
+  },
+  {
+   "kaynak": "Yargıtay 17. Hukuk Dairesi, E. 2014/13800, K. 2014/13319 (T. 14.10.2014) — onama (%100 kusurlu sürücü; ticari otobüs 15 gün çalışamadı; günlük 1.200 TL, 18.000 TL kazanç kaybı, avans faizi) — https://lexara.com.tr/karar/4960259",
+   "kod": "KK_MIT_101_KAZANC_KAYBI",
+   "mit": "Kazada aracın tamirde kaldığı günlerin parası istenmez",
+   "mit_no": 101,
+   "render_no": 102,
+   "sahne": "S[48].upd (24.12 yeni buildS49: gündüz şehir içi dört şeritli cadde; ticari otobüs sağ şeritte; sağdaki ara sokaktan çıkan otomobil otobüsün sağ ön yanına çarpar; kararda kazanın biçimi yok; çarpma siyah ekran; TEMSİLİ)",
+   "ses": "KK_MIT_101__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 7/7)",
+   "teslim": "2026-12-24 (islem_havuz_kk_gunluk_20261224)"
+  },
+  {
+   "kaynak": "Danıştay 15. Daire, E. 2013/10654, K. 2016/4701 (T. 29.09.2016) — onama (yaya üst geçidine çarpan sigortalı araç; yükseklik ikazı koymayan idare 3/8 kusurlu; 61.676,50 TL zararın 23.128,50 TL'si) — https://lexara.com.tr/karar/18747294",
+   "kod": "KK_MIT_102_UST_GECIT",
+   "mit": "Yüksek bir araç üst geçide çarptıysa suç tamamen sürücünündür",
+   "mit_no": 102,
+   "render_no": 103,
+   "sahne": "S[49].upd (24.12 yeni buildS50: gündüz şehre giden geniş bölünmüş yol, yaya üst geçidi; geçit önünde yükseklik uyarısı yok; yüksek kasalı kamyon kasasının üstüyle geçide çarpar; araç tipi kararda yok; çarpma siyah ekran; TEMSİLİ)",
+   "ses": "KK_MIT_102__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 7/7)",
+   "teslim": "2026-12-24 (islem_havuz_kk_gunluk_20261224)"
   }
  ],
  "ertelenen": [],
  "ertelenen_not": "10.12.2026: #55-#57 tamamlandı ve teslim edildi.",
- "son_gun": "2026-12-23: 3 yeni bölüm (#97-#99) teslim edildi.",
+ "son_gun": "2026-12-24: 3 yeni bölüm (#100-#102) teslim edildi.",
  "iptal": [
   {
    "kod": "KK_MIT_15_KACMAK",

@@ -1,0 +1,198 @@
+[
+ {
+  "N": 101,
+  "kod": "KK_MIT_100",
+  "havuz": "KK_MIT_100_FARSIZ",
+  "hookNo": "MİT #100",
+  "src": "Yargıtay",
+  "sahne": "S[47].upd (24.12 yeni buildS48: gece, yerleşim dışı aydınlatmasız bölünmüş yol kavşağı; beyaz otomobil orta ada ucundan sola döner; karşıdan farları kapalı koyu otomobil gelir, sol önüyle sağ önüne çarpar; çarpma siyah ekran; TEMSİLİ)",
+  "pollQ": "FARSIZ SÜRÜCÜYE NE OLDU?",
+  "opts": [
+   [
+    "A",
+    "Kusur dönende, beraat"
+   ],
+   [
+    "B",
+    "Sadece trafik cezası"
+   ],
+   [
+    "C",
+    "6 yıl 8 ay hapis"
+   ]
+  ],
+  "dogru": "Doğru şık: C",
+  "sonuc": "SONUÇ: 6 YIL 8 AY HAPİS + EHLİYET 2 YIL",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Kavşakta aydınlatma yoktu"
+   ],
+   [
+    "İkinci ipucu",
+    "Farsız araç görünmüyordu"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Dönen sürücüye kusur yok"
+   ]
+  ],
+  "reasons": [
+   [
+    "asli kusurluydu",
+    "Farsız sürücü asli kusurlu"
+   ],
+   [
+    "bilinçli taksir",
+    "Bile bile göze aldı = bilinçli taksir"
+   ]
+  ],
+  "hukumKey": "altı yıl sekiz ay",
+  "ders1": "Farsız gitmek <b style=\"color:#ffb15c\">hapis demek.</b>",
+  "ders2": "⚠️ Gece yola çıkmadan<br><b style=\"color:#34c759\">farlarını kontrol et.</b>",
+  "black": "1 KİŞİ<br><span style=\"color:#ff453a\">HAYATINI KAYBETTİ</span>",
+  "sc": 47,
+  "upd": "upd",
+  "tiL": 6.0,
+  "v3pre": 3.0,
+  "impKey": "araçlar çarpışıyor",
+  "camKaza": "P=new THREE.Vector3(4,15,30);L=new THREE.Vector3(-1,0,2);f=48;",
+  "camRest": "{const dz=st.D.position.z;P=new THREE.Vector3(4,14,Math.max(15,dz+12));L=new THREE.Vector3(-1,0,Math.max(-4,dz-5));f=48;}",
+  "camKarar": "P=new THREE.Vector3(4,15,15);L=new THREE.Vector3(-1,0,-4);f=48;",
+  "chips": "",
+  "tagsK": "if(st.dt<0){if(st.F.position.z>-28)tg+=tag3(st.F,1.9,'FARLARI KAPALI','#ff453a');tg+=tag3(st.D,1.9,'DÖNECEK ARAÇ','#ffd60a','#111')}",
+  "tagsS": "tg+=tag3(st.F,1.9,'FARLARI KAPALI · KUSUR?','#ffd60a','#111')",
+  "hookMain": "“FARSIZ<br>GİTMEK<br><span style=\"color:#ffb15c;font-size:1.25em\">SADECE</span><br>CEZADIR”"
+ },
+ {
+  "N": 102,
+  "kod": "KK_MIT_101",
+  "havuz": "KK_MIT_101_KAZANC_KAYBI",
+  "hookNo": "MİT #101",
+  "src": "Yargıtay",
+  "sahne": "S[48].upd (24.12 yeni buildS49: gündüz şehir içi dört şeritli cadde; ticari otobüs sağ şeritte; sağdaki ara sokaktan çıkan otomobil otobüsün sağ ön yanına çarpar; kararda kazanın biçimi yok; çarpma siyah ekran; TEMSİLİ)",
+  "pollQ": "KAZANÇ KAYBI ÖDENDİ Mİ?",
+  "opts": [
+   [
+    "A",
+    "18.000 TL kazanç kaybı"
+   ],
+   [
+    "B",
+    "Yalnız tamir parası"
+   ],
+   [
+    "C",
+    "Kazanç istenemez, ret"
+   ]
+  ],
+  "dogru": "Doğru şık: A",
+  "sonuc": "SONUÇ: 18.000 TL KAZANÇ KAYBI + FAİZ",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Otobüs ticari araçtı"
+   ],
+   [
+    "İkinci ipucu",
+    "15 gün çalışamadı"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Günlük kazanç 1.200 TL"
+   ]
+  ],
+  "reasons": [
+   [
+    "çarpı bin iki yüz lira",
+    "15 gün × 1.200 TL"
+   ],
+   [
+    "birlikte alınacak",
+    "Kusurlu sürücü + araç sahibi birlikte öder"
+   ]
+  ],
+  "hukumKey": "on sekiz bin lira kazanç",
+  "ders1": "Çalışamayan araç <b style=\"color:#ffb15c\">da zarardır.</b>",
+  "ders2": "⚠️ Tamirde kalan günleri<br><b style=\"color:#34c759\">ve kazancını belgele.</b>",
+  "black": "OTOBÜS<br><span style=\"color:#ff453a\">15 GÜN TAMİRDE</span>",
+  "sc": 48,
+  "upd": "upd",
+  "tiL": 6.0,
+  "v3pre": 2.2,
+  "impKey": "otobüse çarpıyor",
+  "camKaza": "P=new THREE.Vector3(-6,20,14);L=new THREE.Vector3(-7,0,44);f=50;",
+  "camRest": "{const bz=Math.min(st.B.position.z,38);P=new THREE.Vector3(-6,20,bz-23);L=new THREE.Vector3(-7.5,0,bz+9);f=50;}",
+  "camKarar": "P=new THREE.Vector3(-6,20,20);L=new THREE.Vector3(-7.5,0,50);f=50;",
+  "chips": "",
+  "tagsK": "tg+=tag3(st.B,3.8,'TİCARİ OTOBÜS','#ffd60a','#111');if(st.dt>-3)tg+=tag3(st.C,1.9,'%100 KUSURLU','#ff453a')",
+  "tagsS": "tg+=tag3(st.B,3.8,'15 GÜN ÇALIŞAMADI','#ffd60a','#111')",
+  "hookMain": "“TAMİRDEKİ<br>GÜNLERİN<br><span style=\"color:#ffb15c;font-size:1.25em\">PARASI</span><br>İSTENMEZ”"
+ },
+ {
+  "N": 103,
+  "kod": "KK_MIT_102",
+  "havuz": "KK_MIT_102_UST_GECIT",
+  "hookNo": "MİT #102",
+  "src": "Danıştay",
+  "stamp": "'<span style=\"display:block;background:rgba(0,0,0,.72);padding:.1em .25em\">DANIŞTAY<br>ONADI</span>'",
+  "sahne": "S[49].upd (24.12 yeni buildS50: gündüz şehre giden geniş bölünmüş yol, yaya üst geçidi; geçit önünde yükseklik uyarısı yok; yüksek kasalı kamyon kasasının üstüyle geçide çarpar; araç tipi kararda yok; çarpma siyah ekran; TEMSİLİ)",
+  "pollQ": "İDARE ÖDEDİ Mİ?",
+  "opts": [
+   [
+    "A",
+    "Ret, kusur %100 sürücüde"
+   ],
+   [
+    "B",
+    "İdare 3/8 kusurlu, 23.128 TL"
+   ],
+   [
+    "C",
+    "Zararın tamamı idareden"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: İDARE 3/8 KUSURLU · 23.128 TL",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Yükseklik uyarısı yoktu"
+   ],
+   [
+    "İkinci ipucu",
+    "İdare denetim yapmamıştı"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Kusur 8 parçaya bölündü"
+   ]
+  ],
+  "reasons": [
+   [
+    "sekizde üç",
+    "İdare 3/8 oranında kusurlu"
+   ],
+   [
+    "bu kısmı",
+    "Zararın idare payı ödenir"
+   ]
+  ],
+  "hukumKey": "yirmi üç bin yüz yirmi sekiz lira",
+  "ders1": "Uyarı koymayan idare <b style=\"color:#ffb15c\">da sorumludur.</b>",
+  "ders2": "⚠️ Yüksek araçla yola çıkmadan<br><b style=\"color:#34c759\">geçit yüksekliğini öğren.</b>",
+  "black": "TOPLAM ZARAR<br><span style=\"color:#ff453a\">61.000 TL ÜZERİ</span>",
+  "sc": 49,
+  "upd": "upd",
+  "tiL": 6.0,
+  "v3pre": 2.4,
+  "impKey": "üst geçide çarpıyor",
+  "camKaza": "P=new THREE.Vector3(-1,10,20);L=new THREE.Vector3(-6,2.5,60);f=48;",
+  "camRest": "{const z=st.T.position.z;P=new THREE.Vector3(-1,10.5,Math.min(z-30,26));L=new THREE.Vector3(-6,2.5,Math.min(z+16,60));f=48;}",
+  "camKarar": "P=new THREE.Vector3(-1,10,28);L=new THREE.Vector3(-6,2.5,60);f=48;",
+  "chips": "",
+  "tagsK": "tg+=tag3(st.deck,1.4,'YÜKSEKLİK UYARISI YOK','#ff453a');if(st.dt<0&&st.T.position.z>20)tg+=tag3(st.T,4.6,'YÜKSEK ARAÇ','#ffd60a','#111')",
+  "tagsS": "tg+=tag3(st.deck,1.4,'KUSUR KİMDE?','#ffd60a','#111')",
+  "hookMain": "“ÜST GEÇİDE<br>ÇARPAN<br><span style=\"color:#ffb15c;font-size:1.25em\">TEK</span><br>SUÇLUDUR”"
+ }
+]

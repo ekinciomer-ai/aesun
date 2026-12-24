@@ -5,12 +5,12 @@ Yayınlanan ya da üretilen bölüm "Durum" sütununa yazılır. Aynı mekanizma
 | # | Konu | Kanca | Durum |
 |---|---|---|---|
 | 1 | Hidrolik kriko | Tek elle 2 ton | yayında 22.12.2026 19:00 |
-| 2 | Emniyet kemeri | Sert çekince neden kilitlenir | planlı 23.12.2026 13:00 (v2, araç içi açılış) |
-| 3 | Asansör freni | Halat koparsa ne olur | planlı 23.12.2026 19:00 |
-| 4 | Benzin pompası tabancası | Depo dolunca kendi kendine nasıl durur | üretildi, YouTube kuyruğunda; hedef 24.12.2026 13:00 (kanalın 23.12 yükleme hakkı doluydu, 24.12 gecesi yüklenecek; yeniden üretme) |
-| 5 | Ofis koltuğu gazlı silindiri | Kolu çekince neden iner, bırakınca neden durur | üretildi, YouTube kuyruğunda; hedef 24.12.2026 19:00 (aynı; yeniden üretme) |
-| 6 | Dikiş makinesi | İğne ipi alttan nasıl bağlar | |
-| 7 | Araba camı mekanizması | Tek düğmeyle cam nasıl dümdüz çıkar | |
+| 2 | Emniyet kemeri | Sert çekince neden kilitlenir | yayında 23.12.2026 13:00 (v2, araç içi açılış) |
+| 3 | Asansör freni | Halat koparsa ne olur | yayında 23.12.2026 19:00 |
+| 4 | Benzin pompası tabancası | Depo dolunca kendi kendine nasıl durur | planlı 24.12.2026 13:00 |
+| 5 | Ofis koltuğu gazlı silindiri | Kolu çekince neden iner, bırakınca neden durur | planlı 24.12.2026 19:00 |
+| 6 | Dikiş makinesi | İğne ipi alttan nasıl bağlar | üretimde (hedef 25.12.2026 13:00; klasör `dikis/`) |
+| 7 | Araba camı mekanizması | Tek düğmeyle cam nasıl dümdüz çıkar | üretimde (hedef 25.12.2026 19:00; klasör `cam/`) |
 | 8 | Su sayacı | Suyu kim sayıyor | |
 | 9 | Bisiklet vitesi | Zincir nasıl atlar | |
 | 10 | Sabunluk pompası | Basınca sabun neden geri kaçmaz | |

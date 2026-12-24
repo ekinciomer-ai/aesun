@@ -104,7 +104,7 @@ document.getElementById('chips').innerHTML=M.chips.map((c,i)=>`<div class="chip"
 const ar=(t,a,b,g=.8,c=.8)=>E.inOutCubic(seg(t,a,a+g))*(1-E.inOutCubic(seg(t,b,b+c)));
 function Z_(k,u){ const s=[...OLD,END]; return s[k]+u*(s[k+1]-s[k]); }
 // olay anları (bölüm içi oran, dile göre): söz ile aynı an
-const U=EN?{tak:.33,dok:.50,uzun:.34,yari:.62,alti:.28,kapa:.62,cik:.06}:{tak:.33,dok:.50,uzun:.34,yari:.62,alti:.28,kapa:.62,cik:.06};
+const U=EN?{tak:.33,dok:.59,uzun:.36,yari:.73,alti:.37,kapa:.66,cik:.31}:{tak:.32,dok:.51,uzun:.38,yari:.70,alti:.32,kapa:.74,cik:.30};
 const TK=Z_(2,U.tak), DK=Z_(2,U.dok), AL=Z_(4,U.alti), KP=Z_(4,U.kapa), CK=Z_(5,U.cik), KS=CK+.4;
 const tak=t=>E.inOutCubic(seg(t,TK-1.1,TK+.5))*(1-E.inOutCubic(seg(t,CK,CK+1.6)));
 const volt=t=> t<DK?12-0*t : t<AL? 12-3*E.outCubic(seg(t,DK,DK+.6)) : t<CK+.5? 9-3*E.outCubic(seg(t,AL,AL+.6)) : 6+6*E.outCubic(seg(t,CK+.5,CK+1));
@@ -163,7 +163,7 @@ window.kare = async (tr)=>{
   T.yer('volt', EGRI?K.ekran(EGRI.getPointAt(.45)):[0,0], [-70,-170], G(14.6,20.9)*(t<21?1:0)+G(AL-.3,KP-1.2), `${Math.round(volt(t))} V`);
   T.yer('darbe', EGRI?K.ekran(EGRI.getPointAt(.45)):[0,0], [-40,-200], G(21.5,29.6));
   T.yer('kapali', P(BX,16.8,-5.6), [170,-170], G(KP+.05,KP+2.2));
-  T.yer('akim', P(29.5,9.6,FZ), [-60,-290], G(KP+1.8,39.2));
+  T.yer('akim', P(29.5,9.6,FZ), [-60,-290], G(KP+1.4,CK+.2));
   T.yer('kes', P(BX,16.8,-5.6), [190,-190], G(KS+.1,46));
   let bi=-1; for (let i=0;i<4;i++) if (t>=OLD[i+1]) bi=i; if (t>=OLD[5]) bi=-1;
   if (bi!==lastBeat){ lastBeat=bi; if(bi>=0){ const b=M.beats[bi]; step.textContent=b[0]; h3.textContent=b[1]; p.innerHTML=b[2]; } }

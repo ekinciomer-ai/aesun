@@ -56,7 +56,7 @@ son = rt[-1][1] + .35; P[-1][1] = min(max(P[-1][1], son), son+.2)
 cik = []; t = 0; harita = []
 for k, (a, b) in enumerate(P):
     if k:
-        yeni_bolum = any(P[k-1][1] <= x <= a+.05 for x in bas_ham[1:])
+        yeni_bolum = any(P[k-1][1] <= x <= a+.07 for x in bas_ham[1:])
         t += ARA if yeni_bolum else IC
     harita.append((a, b, t)); cik.append((a, b, t)); t += b-a
 def yeni(x):

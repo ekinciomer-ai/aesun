@@ -1,5 +1,5 @@
 import json,sys,shutil
-O='/home/claude/p7/site/d2/';M=json.load(open('/home/claude/aesun/video/pumpkin_devrialem/film/metin_tr.json'))
+O='/home/claude/p7/site/d2/';M=json.load(open('/home/claude/p7/metin_tr.json'))
 son={'B5','C6','D5','E5','F6','G2','H4','I6','J5','K7','L4','M5'}
 for i,p in enumerate(M['parcalar']):
     k=M['sahne'][i]

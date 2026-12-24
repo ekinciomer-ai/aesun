@@ -73,7 +73,7 @@ for i in range(4):put(fx,s('C2')-.1+i*.45,tik(),.5)
 kanat(s('C3'),e('C3'),.10,.24);t=s('C3')
 while t<e('C3'):put(fx,t,tone(1900,.05,60),.05);t+=.11
 for q in(.12,.3):put(fx,o('C3',q),bell(2300,.5),.14)
-yatak(s('C4'),e('C4')+.4,200,1800,.30,1.4,.35);yatak(e('C4')+.3,s('C6'),200,900,.10);put(fx,o('C5',.1),slide(420,160,.9),.13);hmm(o('C6',.74),[392,523,659,784],.12);pat(o('C6',.74),.4)
+yatak(s('C4'),e('C4')+.4,200,1800,.30,1.4,.35);yatak(e('C4')+.3,s('C6'),200,900,.10);put(fx,o('C5',.1),slide(420,160,.9),.13);hmm(w('C6',7)-.1,[392,523,659,784],.12);pat(w('C6',7)-.1,.4)
 adim(s('D1')-.2,s('D2'),.36);yatak(s('D1')-.3,e('D2'),200,800,.05);
 for i in range(5):put(fx,o('D1',.52)+i*.08,bell(1400+i*130,.9),.04)
 def cn(t,g=.12):put(fx,t,bell(830,1.4),g);put(fx,t+.16,bell(1050,1.2),g*.7)
@@ -106,7 +106,7 @@ while t<e('H2')+.3:
     for i in range(4):put(fx,t+i*.2,bp(ns(.18),1500,6000)*np.sin(np.pi*T(.18)/.18),.14)
     for i in range(4):put(fx,t+.9+i*.2,tone(210,.08,34),.35)
     t+=1.74
-bip(s('H3'),[600,500,400,300,220]);yatak(s('H3')+.1,o('H3',.62),1500,8000,.12);bip(o('H3',.64),[784,988,1175,1568,1976],.14);ding(o('H4',.45))
+bip(s('H3'),[600,500,400,300,220]);yatak(s('H3')+.1,w('H3',5),1500,8000,.12);bip(w('H3',5)+.05,[784,988,1175,1568,1976],.14);ding(o('H4',.45))
 yatak(s('I1')-.3,e('I6'),50,240,.34,.3,.3)
 for i in range(5):put(fx,s('I1')+.3+i*1.5,bell(1480,2.6),.05)
 rgb=np.random.default_rng(3)
@@ -131,7 +131,7 @@ while t<o('K7',.6):put(fx,t,bp(ns(.1),150,800)*np.exp(-T(.1)*30),.25);t+=.2
 yatak(s('K7'),o('K7',.6),60,260,.25,3,.4);ding(o('K7',.6))
 yatak(s('L1')-.3,e('L3'),120,900,.12,.8,.3)
 for z,f in((s('L1')+.2,420),(o('L1',.4),350),(o('L1',.75),460)):korna(z,f,.28,.08)
-c=o('L2',.5);d=c-s('L2')+.05;q=T(d);put(fx,s('L2')-.05,(np.sin(2*np.pi*np.cumsum(2300+130*np.sign(np.sin(q*190)))/SR))*np.minimum(1,q*30)*np.minimum(1,(d-q)*20),.13)
+c=w('L2',4)-.1;d=c-s('L2')+.05;q=T(d);put(fx,s('L2')-.05,(np.sin(2*np.pi*np.cumsum(2300+130*np.sign(np.sin(q*190)))/SR))*np.minimum(1,q*30)*np.minimum(1,(d-q)*20),.13)
 for i in range(6):q=T(.55);put(fx,c-.05+i*.07,np.sin(2*np.pi*np.cumsum(1500+i*160-500*q)/SR)*np.exp(-q*4),.07)
 for i in range(3):korna(c+.5+i*.2,380+i*50,.18,.09)
 c=s('L3');yatak(c-.1,o('L3',.52),70,420,.55,9,.3);put(fx,c-.1,slide(1700,1300,.5),.08);q=o('L3',.52)+.35;put(fx,q,slide(300,1300,.6),.2);pat(q+1.2,.4);korna(o('L3',.55),110,1.4,.22)
@@ -156,7 +156,7 @@ c=s('N6')-.12;pat(c,.35);hmm(c,[523,659,784,1047,1319,1568],.13)
 def alkis(a,b,g):
     for i in range(int((b-a)*70)):put(fx,a+rg.random()*(b-a),bp(rg.standard_normal(1400),700,3500)*np.exp(-np.arange(1400)/SR*140),g*(.4+.6*rg.random()))
 alkis(c,c+2.6,.16);d=2.2;q=T(d);put(fx,c,bp(ns(d),500,1800)*np.sin(np.pi*q/d)*(1+.4*np.sin(q*21)),.30)
-hmm(o('N7',.72),[659,784,988,1319],.11);put(fx,s('N8')-.1,bp(ns(.35),1500,8000)*np.sin(np.pi*T(.35)/.35)**2,.12);put(fx,o('N8',.52),bp(ns(.35),1500,8000)*np.sin(np.pi*T(.35)/.35)**2,.14)
+hmm(w('N7',10),[659,784,988,1319],.11);put(fx,s('N8')-.1,bp(ns(.35),1500,8000)*np.sin(np.pi*T(.35)/.35)**2,.12);put(fx,o('N8',.52),bp(ns(.35),1500,8000)*np.sin(np.pi*T(.35)/.35)**2,.14)
 hmm(o('N9',.5)+.35,[523,784,1047],.10);c=e('N10');hmm(c+.15,[523,659,784,1047,1319],.13);alkis(c+.2,c+2.4,.09);put(fx,c+.9,slide(400,800,.12),.14)
 # ---------------- muzik: sahne sahne ezgi
 n=lambda k:440*2**((k-69)/12)

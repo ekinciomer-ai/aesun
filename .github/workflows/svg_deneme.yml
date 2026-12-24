@@ -1,0 +1,112 @@
+name: Unlimited-SVG deneme (işlemci)
+# Tampon deneme: sunucu/svg_deneme/girdi içindeki görselleri SVG'ye çevirir, VTracer ile karşılaştırır.
+# Tamamen GitHub'ın ayrı makinelerinde çalışır; sunucuya dokunmaz, sır kullanmaz.
+# Motor: ggml-org/llama.cpp PR #33456 (Unlimited-SVG desteği, henüz ana sürümde değil).
+# Model: baidu/Unlimited-SVG resmi ağırlıkları, kendimiz 8 bite çeviriyoruz (MIT).
+on:
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: svg-deneme, cancel-in-progress: false }
+env: { HF_HUB_DISABLE_TELEMETRY: '1', PR: '33456' }
+jobs:
+  motor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    outputs: { anahtar: '${{ steps.a.outputs.anahtar }}', liste: '${{ steps.l.outputs.liste }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, sparse-checkout: sunucu/svg_deneme }
+      - id: l
+        run: echo "liste=$(ls sunucu/svg_deneme/girdi | jq -R . | jq -sc .)" >> $GITHUB_OUTPUT
+      - id: a
+        run: |
+          SHA=$(git ls-remote https://github.com/ggml-org/llama.cpp refs/pull/$PR/head | cut -c1-12)
+          REV=$(curl -sf https://huggingface.co/api/models/baidu/Unlimited-SVG | jq -r .sha | cut -c1-12)
+          echo "NOT: motor PR#$PR @$SHA · model baidu/Unlimited-SVG @$REV"
+          echo "anahtar=usvg-$SHA-$REV-v1" >> $GITHUB_OUTPUT; echo "SHA=$SHA" >> $GITHUB_ENV
+          sudo mkdir -p /mnt/w && sudo chown $USER /mnt/w
+      - id: on
+        uses: actions/cache@v4
+        with: { path: /mnt/w/hazir, key: '${{ steps.a.outputs.anahtar }}' }
+      - name: Motoru derle ve modeli çevir (yalnız ilk sefer)
+        if: steps.on.outputs.cache-hit != 'true'
+        run: |
+          set -e; cd /mnt/w; mkdir -p hazir
+          git init -q lc && cd lc && git fetch -q --depth 1 https://github.com/ggml-org/llama.cpp pull/$PR/head && git checkout -q FETCH_HEAD
+          echo "NOT: derlenen motor $(git log -1 --format='%h %cs %s' | cut -c1-90)"
+          cmake -S . -B b -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DGGML_NATIVE=OFF -DGGML_AVX=ON -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DLLAMA_CURL=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF > /dev/null
+          cmake --build b --target llama-server -j4 > /tmp/derle.log 2>&1 || { tail -30 /tmp/derle.log; exit 1; }
+          cp b/bin/llama-server ../hazir/
+          python3 -m venv /mnt/w/v && . /mnt/w/v/bin/activate
+          pip install -q -r requirements/requirements-convert_hf_to_gguf.txt huggingface_hub
+          python -c "from huggingface_hub import snapshot_download as s; s('baidu/Unlimited-SVG', local_dir='/mnt/w/hf', allow_patterns=['*.json','*.safetensors','tokenizer*','*.model'])"
+          ls -la /mnt/w/hf | head -20
+          if python convert_hf_to_gguf.py /mnt/w/hf --outtype q8_0 --outfile ../hazir/model.gguf > /tmp/c1.log 2>&1 \
+             && python convert_hf_to_gguf.py /mnt/w/hf --mmproj --outtype f16 --outfile ../hazir/mmproj.gguf > /tmp/c2.log 2>&1; then
+            echo "NOT: model resmi ağırlıktan 8 bite çevrildi"
+          else
+            tail -15 /tmp/c1.log /tmp/c2.log
+            echo "NOT: çeviri olmadı, AEmotionStudio hazır 8 bit dosyası kullanılıyor"
+            rm -f ../hazir/*.gguf
+            curl -sfL -o ../hazir/model.gguf https://huggingface.co/AEmotionStudio/Unlimited-SVG-GGUF/resolve/main/Unlimited-SVG-Q8_0.gguf
+            curl -sfL -o ../hazir/mmproj.gguf https://huggingface.co/AEmotionStudio/Unlimited-SVG-GGUF/resolve/main/mmproj-Unlimited-SVG-F16.gguf
+          fi
+          ls -la ../hazir; rm -rf /mnt/w/hf
+      - name: Duman testi (motor açılıyor mu)
+        run: |
+          cd /mnt/w/hazir; ./llama-server -m model.gguf --mmproj mmproj.gguf -c 4096 -t 4 --port 8080 > /tmp/s.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf localhost:8080/health >/dev/null && break; sleep 5; done
+          curl -sf localhost:8080/health && echo "NOT: motor açıldı" || { tail -40 /tmp/s.log; exit 1; }
+  cevir:
+    needs: motor
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy: { fail-fast: false, max-parallel: 10, matrix: { gorsel: '${{ fromJson(needs.motor.outputs.liste) }}' } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, sparse-checkout: sunucu/svg_deneme }
+      - run: sudo mkdir -p /mnt/w && sudo chown $USER /mnt/w
+      - uses: actions/cache/restore@v4
+        with: { path: /mnt/w/hazir, key: '${{ needs.motor.outputs.anahtar }}', fail-on-cache-miss: true }
+      - name: Araçlar
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y librsvg2-bin fonts-dejavu-core > /dev/null
+          pip install -q --break-system-packages vtracer==0.6.11 scikit-image==0.24.0 Pillow==10.4.0 numpy==1.26.4
+      - name: Çevir
+        run: |
+          cd /mnt/w/hazir; ./llama-server -m model.gguf --mmproj mmproj.gguf -c 32768 -np 1 -t 4 --port 8080 > /tmp/s.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf localhost:8080/health >/dev/null && break; sleep 5; done
+          cd $GITHUB_WORKSPACE; python3 sunucu/svg_deneme/uret.py "sunucu/svg_deneme/girdi/${{ matrix.gorsel }}" /tmp/o | tee /tmp/c.txt
+          grep '^NOT:' /tmp/c.txt | sed 's/^NOT: *//' | while IFS= read -r l; do echo "::notice::$l"; done
+          echo "NOT: bellek tepe $(grep -h VmHWM /proc/$(pgrep llama-server)/status 2>/dev/null)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'o-${{ strategy.job-index }}', path: /tmp/o, retention-days: 3 }
+  topla:
+    needs: cevir
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, sparse-checkout: sunucu/svg_deneme }
+      - uses: actions/download-artifact@v4
+        with: { path: /tmp/a, pattern: 'o-*', merge-multiple: true }
+      - name: Sonuçları depoya yaz
+        env: { JETON: '${{ github.token }}' }
+        run: |
+          C=sunucu/svg_deneme/cikti; rm -rf $C; mkdir -p $C
+          cp /tmp/a/*_kare.jpg /tmp/a/*.json $C/ 2>/dev/null || true
+          for f in /tmp/a/*.svg; do case "$f" in *_vt.svg) ;; *) cp "$f" $C/;; esac; done
+          python3 - <<'PY'
+          import json,glob
+          r=[json.load(open(f)) for f in sorted(glob.glob('sunucu/svg_deneme/cikti/*.json'))]
+          s=["| Görsel | Tamam | Süre (sn) | Token | Token/sn | Benzerlik Unlimited | Benzerlik VTracer |","|---|---|---|---|---|---|---|"]
+          for x in r: s.append(f"| {x['ad']} | {'evet' if x['tamam'] else 'HAYIR'} | {x['sure_sn']} | {x['token']} | {x['token_sn']} | {x['benzerlik_us']} | {x['benzerlik_vt']} |")
+          open('sunucu/svg_deneme/cikti/SONUC.md','w').write("# Unlimited-SVG deneme sonucu\n\n"+"\n".join(s)+"\n")
+          print("\n".join(s))
+          PY
+          git config user.name "aesun-svg"; git config user.email "svg@users.noreply.github.com"
+          git add -A $C && git commit -qm "Unlimited-SVG deneme: sonuçlar"
+          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$JETON" | base64 -w0)"
+          ok=0; for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && ok=1 && break; sleep 5; done
+          git config --unset http.https://github.com/.extraheader; [ $ok = 1 ]

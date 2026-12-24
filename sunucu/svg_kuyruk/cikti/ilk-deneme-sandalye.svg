@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3b2923"/>
+      <stop offset=".18" stop-color="#6b4b3c"/>
+      <stop offset=".38" stop-color="#795747"/>
+      <stop offset=".58" stop-color="#51382d"/>
+      <stop offset=".82" stop-color="#3c2b25"/>
+      <stop offset="1" stop-color="#6b5145"/>
+    </linearGradient>
+    <linearGradient id="rail" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#3c2922"/>
+      <stop offset=".2" stop-color="#6b4b3c"/>
+      <stop offset=".48" stop-color="#765647"/>
+      <stop offset=".72" stop-color="#4b342b"/>
+      <stop offset="1" stop-color="#30231f"/>
+    </linearGradient>
+    <linearGradient id="topRail" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#3b2923"/>
+      <stop offset=".2" stop-color="#6b4b3c"/>
+      <stop offset=".48" stop-color="#76594b"/>
+      <stop offset=".7" stop-color="#5b4035"/>
+      <stop offset="1" stop-color="#3b2b25"/>
+    </linearGradient>
+    <linearGradient id="leg" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#3b2b25"/>
+      <stop offset=".22" stop-color="#6b4d3e"/>
+      <stop offset=".42" stop-color="#795b49"/>
+      <stop offset=".65" stop-color="#5b4033"/>
+      <stop offset="1" stop-color="#352720"/>
+    </linearGradient>
+    <linearGradient id="legVertical" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#3b2b24"/>
+      <stop offset=".2" stop-color="#7b5b48"/>
+      <stop offset=".4" stop-color="#5b4033"/>
+      <stop offset=".8" stop-color="#604536"/>
+      <stop offset="1" stop-color="#3b2b25"/>
+    </linearGradient>
+    <radialGradient id="fabric" cx=".48" cy=".38" r=".8">
+      <stop stop-color="#e4e1d9"/>
+      <stop offset=".55" stop-color="#d9d6ce"/>
+      <stop offset=".83" stop-color="#c4c0b7"/>
+      <stop offset="1" stop-color="#a29c92"/>
+    </radialGradient>
+    <linearGradient id="seat" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#e5e3df"/>
+      <stop offset=".25" stop-color="#e1dfda"/>
+      <stop offset=".55" stop-color="#d0cdc6"/>
+      <stop offset=".8" stop-color="#b9b5ac"/>
+      <stop offset="1" stop-color="#a29c91"/>
+    </linearGradient>
+    <radialGradient id="seatLight" cx=".4" cy=".2" r=".8">
+      <stop stop-color="#f0eeea" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#e4e1da" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="seatSide" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#b0aba2"/>
+      <stop offset=".2" stop-color="#d5d2cb"/>
+      <stop offset=".65" stop-color="#dcd9d2"/>
+      <stop offset="1" stop-color="#b8b3a9"/>
+    </linearGradient>
+    <radialGradient id="tuft">
+      <stop stop-color="#8c877b" stop-opacity=".65"/>
+      <stop offset=".25" stop-color="#a29c90" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#c9c5bb" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="weave" width="6" height="6" patternUnits="userSpaceOnUse" x="0" y="0">
+      <path d="M0 1H6M1 0V6" stroke="#8e887b" opacity=".13" stroke-width="1"/>
+      <path d="M0 4H6M4 0V6" stroke="#fff" opacity=".2" stroke-width="1"/>
+    </pattern>
+    <pattern id="braid" width="12" height="10" patternUnits="userSpaceOnUse" x="0" y="0">
+      <path d="M0 5 4 1 8 5 4 9Z" fill="#a49b88"/>
+      <path d="M2 5 4 3 6 5 4 7Z" fill="#51483c"/>
+      <path d="M8 0 12 4M8 10 12 6" stroke="#c0b6a1" stroke-width="2"/>
+    </pattern>
+    <clipPath id="panelClip">
+      <path d="M382 164Q516 176 660 164L632 392Q516 382 410 390Z"/>
+    </clipPath>
+    <clipPath id="seatClip">
+      <path d="M278 614C266 582 270 542 288 516 316 474 374 452 436 450 500 444 572 446 626 456 686 466 730 496 746 534 758 562 756 596 748 618Q738 628 720 626L298 626Z"/>
+    </clipPath>
+  </defs>
+
+  <g id="background">
+    <path fill="#fff" d="M0 0H1024V1024H0Z"/>
+  </g>
+
+  <g id="rear-legs">
+    <path d="M374 654 410 660C404 708 394 760 378 796Q370 804 352 798C364 764 370 708 374 654Z" fill="url(#leg)"/>
+    <path d="M380 674 392 674C388 720 380 764 366 794" fill="none" stroke="#9a7b65" opacity=".35" stroke-width="4"/>
+    <path d="M630 658 662 658C668 708 680 760 696 800Q690 810 676 804C652 766 638 712 630 658Z" fill="url(#leg)"/>
+    <path d="M642 674C650 722 664 770 682 798" fill="none" stroke="#a18a76" opacity=".3" stroke-width="4"/>
+  </g>
+
+  <g id="back-frame">
+    <path d="M338 132 368 136C386 222 402 338 412 458L378 466C374 348 360 222 338 132Z" fill="url(#wood)"/>
+    <path d="M348 150C368 238 380 354 386 452" fill="none" stroke="#a17b60" opacity=".45" stroke-width="4"/>
+    <path d="M368 158C386 252 398 354 402 452" fill="none" stroke="#2e231e" opacity=".55" stroke-width="6"/>
+    <path d="M690 130 714 128C690 222 676 348 668 470L632 460C640 338 658 216 690 130Z" fill="url(#wood)"/>
+    <path d="M698 152C674 252 662 362 658 456" fill="none" stroke="#a18a77" opacity=".35" stroke-width="4"/>
+    <path d="M682 160C662 252 650 362 644 452" fill="none" stroke="#2d231f" opacity=".5" stroke-width="6"/>
+    <path d="M408 398Q516 390 638 402L634 436Q516 422 410 430Z" fill="url(#rail)"/>
+    <path d="M414 402Q520 396 632 406" fill="none" stroke="#9b7b63" opacity=".35" stroke-width="3"/>
+    <path d="M326 86C422 94 588 98 714 88 730 88 732 98 726 118L714 142C704 152 690 150 676 150Q516 164 366 150C352 150 340 146 332 136 322 122 310 96 326 86Z" fill="url(#topRail)"/>
+    <path d="M332 92C428 102 588 104 706 94" fill="none" stroke="#a17c63" opacity=".45" stroke-width="4"/>
+    <path d="M362 144Q516 158 680 144" fill="none" stroke="#2c211d" opacity=".65" stroke-width="6"/>
+    <path d="M326 92C316 96 324 118 336 134 342 142 348 144 352 140 348 122 340 102 326 92Z" fill="url(#rail)"/>
+    <path d="M328 98C326 108 336 126 342 130" fill="none" stroke="#b49a86" opacity=".5" stroke-width="4"/>
+    <path d="M714 92C700 96 690 120 686 142 694 152 708 148 716 136 724 122 732 98 722 92Z" fill="url(#rail)"/>
+    <path d="M716 102C706 108 700 126 700 138" fill="none" stroke="#a18b7b" opacity=".45" stroke-width="4"/>
+  </g>
+
+  <g id="upholstered-back">
+    <path d="M374 156Q516 168 668 156C654 232 644 320 638 402Q516 390 406 398C400 316 388 226 374 156Z" fill="#8e8779"/>
+    <path d="M382 164Q516 176 660 164L632 392Q516 382 410 390Z" fill="url(#fabric)"/>
+    <g clip-path="url(#panelClip)">
+      <path d="M376 158H668V400H376Z" fill="url(#weave)"/>
+      <g fill="none" stroke="#aaa497" opacity=".55" stroke-width="2">
+        <path d="M440 212Q460 232 480 268 502 238 512 216 530 192 544 174"/>
+        <path d="M480 268Q464 292 446 320 466 332 482 356 502 332 520 312 540 290 554 272 572 244 588 218 590 198 588 174"/>
+        <path d="M512 216Q526 238 554 272 572 296 590 322 574 352 578 388"/>
+        <path d="M446 320Q466 302 480 268 500 286 520 312 540 332 554 352"/>
+        <path d="M588 218Q604 232 620 252"/>
+      </g>
+      <g fill="url(#tuft)">
+        <ellipse cx="440" cy="212" rx="16" ry="18"/>
+        <ellipse cx="512" cy="216" rx="16" ry="18"/>
+        <ellipse cx="588" cy="218" rx="16" ry="18"/>
+        <ellipse cx="480" cy="268" rx="16" ry="18"/>
+        <ellipse cx="554" cy="272" rx="16" ry="18"/>
+        <ellipse cx="446" cy="320" rx="16" ry="16"/>
+        <ellipse cx="520" cy="312" rx="16" ry="16"/>
+        <ellipse cx="590" cy="322" rx="16" ry="18"/>
+        <ellipse cx="482" cy="356" rx="16" ry="16"/>
+      </g>
+      <g fill="#8e887b" opacity=".55">
+        <ellipse cx="440" cy="212" rx="3" ry="4"/>
+        <ellipse cx="512" cy="216" rx="3" ry="4"/>
+        <ellipse cx="588" cy="218" rx="3" ry="4"/>
+        <ellipse cx="480" cy="268" rx="3" ry="4"/>
+        <ellipse cx="554" cy="272" rx="3" ry="4"/>
+        <ellipse cx="446" cy="320" rx="3" ry="4"/>
+        <ellipse cx="520" cy="312" rx="3" ry="4"/>
+        <ellipse cx="590" cy="322" rx="3" ry="4"/>
+        <ellipse cx="482" cy="356" rx="3" ry="4"/>
+      </g>
+      <path d="M388 170Q516 182 652 170L626 384Q516 376 416 384Z" fill="none" stroke="#eee9dc" stroke-dasharray="2 4" opacity=".65" stroke-width="4"/>
+    </g>
+    <path d="M382 164Q516 176 660 164L632 392Q516 382 410 390Z" fill="none" stroke="#b4ad9e" stroke-width="4"/>
+    <path d="M386 168Q516 180 656 168L628 388Q516 378 414 386Z" fill="none" stroke="#e0d9c9" stroke-dasharray="2 4" stroke-width="2"/>
+  </g>
+
+  <g id="front-legs">
+    <path d="M288 632 332 634 330 670Q328 680 320 684L322 694Q336 700 332 714L326 852Q334 862 328 872L324 880Q334 890 328 902L320 932Q312 942 300 936L292 906Q286 894 294 882L292 872Q286 864 294 854L286 716Q282 702 294 694L296 684Q286 678 288 668Z" fill="url(#leg)"/>
+    <path d="M290 638 330 640 328 668Q310 674 290 668Z" fill="url(#rail)"/>
+    <path d="M292 674Q310 680 328 674M294 688Q308 694 322 688M290 704Q310 712 330 704M294 856Q310 862 326 856M292 870Q310 878 328 870M294 884Q310 892 326 884M292 898Q310 906 328 898" fill="none" stroke="#a1846c" opacity=".45" stroke-width="3"/>
+    <path d="M298 716 304 850M302 908 306 930" fill="none" stroke="#b08d70" opacity=".3" stroke-width="4"/>
+    <path d="M690 634 734 632 732 670Q732 680 722 686L724 696Q738 702 734 716L728 854Q738 864 732 874L728 882Q738 892 732 904L724 936Q714 944 704 936L696 906Q690 894 698 884L696 874Q690 866 698 856L690 716Q686 704 698 696L700 686Q690 680 690 670Z" fill="url(#leg)"/>
+    <path d="M692 640 732 638 730 668Q712 674 692 668Z" fill="url(#rail)"/>
+    <path d="M694 676Q712 682 728 676M698 690Q712 696 724 690M692 706Q712 714 732 706M698 858Q712 864 728 858M696 872Q712 880 730 872M698 886Q712 894 730 886M696 900Q712 908 730 900" fill="none" stroke="#a1846c" opacity=".45" stroke-width="3"/>
+    <path d="M702 718 708 850M706 910 710 932" fill="none" stroke="#b08d70" opacity=".3" stroke-width="4"/>
+  </g>
+
+  <g id="seat-cushion">
+    <path d="M278 614C266 582 270 542 288 516 316 474 374 452 436 450 500 444 572 446 626 456 686 466 730 496 746 534 758 562 756 596 748 618Q738 628 720 626L298 626Z" fill="url(#seat)"/>
+    <path d="M278 614C266 582 270 542 288 516 316 474 374 452 436 450 500 444 572 446 626 456 686 466 730 496 746 534 758 562 756 596 748 618Q738 628 720 626L298 626Z" fill="url(#seatLight)"/>
+    <path d="M290 540C298 560 306 588 302 618L286 622C276 602 274 568 290 540Z" fill="url(#seatSide)"/>
+    <path d="M734 540C722 562 720 592 722 620L742 620C752 596 752 564 734 540Z" fill="url(#seatSide)" opacity=".65"/>
+    <path d="M290 548C298 570 302 596 300 616M734 548C724 570 722 596 724 616" fill="none" stroke="#a9a398" opacity=".5" stroke-width="2"/>
+    <path d="M286 618Q510 624 726 620L746 614 744 628Q512 638 290 630Z" fill="#8c8274"/>
+    <path d="M290 618Q510 624 726 620L744 616 742 624Q510 632 292 626Z" fill="url(#braid)"/>
+    <path d="M292 630Q512 638 740 628" fill="none" stroke="#3f332b" stroke-width="4"/>
+  </g>
+
+  <g id="front-rail">
+    <path d="M286 630Q512 638 742 630L738 644Q512 652 290 644Z" fill="url(#rail)"/>
+    <path d="M290 644Q512 652 738 644L734 668Q512 682 292 668Z" fill="url(#wood)"/>
+    <path d="M292 666Q512 678 734 666L732 674Q512 684 294 674Z" fill="#3c2b23"/>
+    <path d="M296 640Q512 648 732 640" fill="none" stroke="#a17d60" opacity=".5" stroke-width="3"/>
+    <path d="M298 668Q512 678 728 668" fill="none" stroke="#a17d60" opacity=".45" stroke-width="2"/>
+  </g>
+</svg>

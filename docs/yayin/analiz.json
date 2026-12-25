@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-25T19:59+03:00",
+ "olusturma": "2026-12-25T20:09+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -464,7 +464,7 @@
    "karar": "SÜRDÜR",
    "neden": "tutma oranı %40",
    "olculen": 15,
-   "erken": 2,
+   "erken": 3,
    "medyan_48sa": 558,
    "tutma_orani": 40,
    "izlenme_yuzde": 62,
@@ -971,11 +971,11 @@
    "olculen": 2,
    "erken": 4,
    "medyan_48sa": 1342,
-   "tutma_orani": 50,
+   "tutma_orani": 100,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "Sivrisinek Seni 1 İğneyle Değil, 6 Ayrı Mikro-Neşterle Sokuyor! 🦟🔬 #shorts",
-    "i48": 2353
+    "i48": 2352
    }
   },
   {
@@ -997,12 +997,12 @@
    "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 1,
    "erken": 0,
-   "medyan_48sa": 391,
+   "medyan_48sa": 394,
    "tutma_orani": 100,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "Bu binalar depremde sallanmıyor! Altlarında ne var? #shorts",
-    "i48": 391
+    "i48": 394
    }
   },
   {
@@ -1103,7 +1103,7 @@
    "karar": "SÜRDÜR",
    "neden": "kanalın ana izlenme/saat lokomotifi (son 3 video eşik altında, en yüksek izlenmeli konular öncelikli)",
    "olculen": 26,
-   "erken": 3,
+   "erken": 4,
    "medyan_48sa": 64,
    "tutma_orani": 12,
    "izlenme_yuzde": 48,
@@ -1221,7 +1221,7 @@
    "izlenme_yuzde": 49,
    "en_iyi": {
     "baslik": "Tek İple İki Halkaya Dengeli Yük Nasıl Bağlanır? 🪢 Çift İzbarço #shorts",
-    "i48": 1224
+    "i48": 1225
    },
    "kaydirmadan_izleme_yuzde": 36
   },
@@ -1674,17 +1674,17 @@
   }
  ],
  "esikler": {
-  "Ancient Studio": 219,
+  "Ömür Dediğin": 285,
   "LVL MAX": 3315,
   "Yolu Seç !": 75573,
-  "Camino Salvaje": 50,
   "TL_TR": 50,
-  "Ömür Dediğin": 285,
+  "Antik Stüdyo": 637,
+  "Ancient Studio": 219,
+  "Camino Salvaje": 50,
   "Kozmos Lab TR": 333,
   "Estudio Antiguo": 238,
   "Kozmos Lab": 230,
   "Nasıl Yapıldı": 261,
-  "Antik Stüdyo": 637,
   "Wild Path": 50
  },
  "saatler": {
@@ -1879,7 +1879,7 @@
    },
    "03:00": {
     "n": 2,
-    "medyan": 444
+    "medyan": 442
    },
    "14:00": {
     "n": 1,
@@ -1895,7 +1895,7 @@
    },
    "18:00": {
     "n": 2,
-    "medyan": 184
+    "medyan": 195
    },
    "19:00": {
     "n": 1,
@@ -2686,7 +2686,7 @@
   "Camino Salvaje: son 6 Short'tan 0 tanesi tuttu (eşik 50 izlenme / 48 sa).",
   "Estudio Antiguo: son 6 Short'tan 2 tanesi tuttu (eşik 238 izlenme / 48 sa).",
   "Kozmos Lab: son 6 Short'tan 5 tanesi tuttu (eşik 230 izlenme / 48 sa).",
-  "Kozmos Lab TR: son 6 Short'tan 2 tanesi tuttu (eşik 333 izlenme / 48 sa).",
+  "Kozmos Lab TR: son 6 Short'tan 3 tanesi tuttu (eşik 333 izlenme / 48 sa).",
   "LVL MAX: son 6 Short'tan 0 tanesi tuttu (eşik 3315 izlenme / 48 sa).",
   "Nasıl Yapıldı: son 6 Short'tan 5 tanesi tuttu (eşik 261 izlenme / 48 sa).",
   "Wild Path: son 6 Short'tan 0 tanesi tuttu (eşik 50 izlenme / 48 sa).",
@@ -2744,7 +2744,7 @@
   "Ancient Studio: en iyi yayın saati şimdilik 23:00 (medyan 213 izlenme, 2 video).",
   "Estudio Antiguo: en iyi yayın saati şimdilik 18:00 (medyan 158 izlenme, 12 video).",
   "Kozmos Lab TR: en iyi yayın saati şimdilik 14:00 (medyan 1075 izlenme, 3 video).",
-  "Kozmos Lab: en iyi yayın saati şimdilik 03:00 (medyan 444 izlenme, 2 video).",
+  "Kozmos Lab: en iyi yayın saati şimdilik 03:00 (medyan 442 izlenme, 2 video).",
   "Ömür Dediğin: en iyi yayın saati şimdilik 11:00 (medyan 951 izlenme, 18 video).",
   "Yolu Seç !: en iyi yayın saati şimdilik 12:00 (medyan 6912 izlenme, 3 video).",
   "Nasıl Yapıldı: en iyi yayın saati şimdilik 13:00 (medyan 1020 izlenme, 35 video).",

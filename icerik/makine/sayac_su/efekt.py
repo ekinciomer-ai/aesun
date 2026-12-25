@@ -1,0 +1,26 @@
+# Su sayacı olay sesleri (miks.py içinde çalışır)
+acilis(); gecisler((3,))
+def su(t, d, g=.12, a=500, b=4200):
+    """akan su: dalgalı bant gürültüsü"""
+    q = tt(d); n = R.normal(0, 1, len(q)); m = 1 + .35 * np.sin(2 * np.pi * 5.3 * q) * np.sin(2 * np.pi * 1.7 * q); ekle((bant(n, a, b) + .6 * bant(n, 180, 700)) * m * np.minimum(1, q / .12) * np.minimum(1, (d - q) / .2), t, g)
+def damla(t, g=.4): q = tt(.22); ekle(np.sin(2 * np.pi * np.cumsum(620 + 900 * np.exp(-((q - .05) / .03) ** 2) + 500 * q / .22) / SR) * np.exp(-q * 22) * np.minimum(1, q / .003), t, g)
+def cark(t, d, n0, n1=None, g=.10):
+    z = 0.; n1 = n1 or n0
+    while z < d: ekle(metal([1300, 2450], .05, 60), t + z, g, .3 * (-1) ** int(z * 9)); z += 1 / (n0 + (n1 - n0) * z / d)
+su(D[0] * .10, D[0] * .90, .16); ekle(tik(), D[0] * .08, .4)
+su(T[1], D[1], .06); cark(T[1] + .1, D[1] - .2, 6, None, .07); ekle(bip(1318, .4) + .5 * bip(1975, .4), T[1] + D[1] * .64, .22)
+h = T[2] + D[2] * .42; ascii_(h - .6, 1.3); ekle(hus(1.0, 200, 2400), h, .3); ekle(metal([240, 610, 1330], 1., 5), h, .16)
+for z in (.10, .34, .54, .80): ekle(bip(1250, .09), T[3] + D[3] * z, .16); ekle(tik(), T[3] + D[3] * z, .05)
+ekle(cizik(.6), T[3] + .75, .22, -.3); su(T[4], D[4], .13); cark(T[4] + .2, D[4] - .4, 6, 14, .09)
+su(T[5], D[5], .05); cark(T[5] + .2, D[5] - .4, 6, None, .05); ekle(vur(70, .5), T[5] + D[5] * .70, .5)
+vizilti(T[6] + D[6] * .28, D[6] * .62); cark(T[6] + .2, D[6] - .4, 5, None, .07); ekle(vur(58, .7), T[6] + D[6] * .28, .5)
+ekle(cizik(.6), T[7] + .7, .2, .3); cark(T[7] + .1, D[7] * .45, 14, 12, .10); cark(T[7] + D[7] * .5, D[7] * .48, 6, 3, .12)
+cark(T[8] + .1, D[8] * .5, 6, None, .08); ekle(tik(), T[8] + D[8] * .04, .3); ekle(tik(), T[8] + D[8] * .40, .3); piksel(T[8] + D[8] * .60)
+for z in np.arange(.75, D[9] * .44, 1.): damla(T[9] + z, .5)
+for n in range(11): ekle(vur(95 - 3 * n, .3), T[9] + D[9] * (.46 + .42 * (n + 1) / 11.6), .42, .4 * (-1) ** n)
+ekle(tik(), T[10] + D[10] * .10, .5)
+for n, z in enumerate(np.arange(D[10] * .46, D[10] * .68, .22)): ekle(bip(1500 if n % 2 else 1150, .05), T[10] + z, .22)
+ekle(bip(300, .3), T[10] + D[10] * .68, .3); ekle(tik(), T[10] + D[10] * .68, .5)
+for z in (0, .7): ekle(bip(880, .35) + .5 * bip(1320, .35), T[11] + z, .22)
+q = tt(D[11] * .5); ekle(bant(R.normal(0, 1, len(q)), 700, 5000) * np.minimum(1, q / .3) * np.minimum(1, (q[-1] - q) / .2), T[11] + D[11] * .08, .10); ekle(metal([420, 980, 1730], .4, 9), T[11] + D[11] * .84, .35)
+kapanis_s(12)

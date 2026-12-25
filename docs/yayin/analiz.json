@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-25T17:18+03:00",
+ "olusturma": "2026-12-25T17:28+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -687,7 +687,7 @@
    "neden": "videoların %100'i tuttu (eşik 230 izlenme / 48 sa)",
    "olculen": 3,
    "erken": 3,
-   "medyan_48sa": 283,
+   "medyan_48sa": 293,
    "tutma_orani": 100,
    "izlenme_yuzde": 46,
    "en_iyi": {
@@ -1662,18 +1662,18 @@
   }
  ],
  "esikler": {
-  "Ancient Studio": 219,
-  "Antik Stüdyo": 637,
-  "Wild Path": 50,
-  "LVL MAX": 3315,
-  "Nasıl Yapıldı": 261,
-  "Ömür Dediğin": 285,
-  "Kozmos Lab": 230,
-  "Estudio Antiguo": 238,
   "TL_TR": 50,
-  "Camino Salvaje": 50,
+  "Estudio Antiguo": 238,
+  "Nasıl Yapıldı": 261,
+  "LVL MAX": 3315,
+  "Yolu Seç !": 75573,
+  "Wild Path": 50,
   "Kozmos Lab TR": 333,
-  "Yolu Seç !": 75573
+  "Camino Salvaje": 50,
+  "Kozmos Lab": 230,
+  "Antik Stüdyo": 637,
+  "Ömür Dediğin": 285,
+  "Ancient Studio": 219
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1837,7 +1837,7 @@
    },
    "17:00": {
     "n": 12,
-    "medyan": 89
+    "medyan": 90
    },
    "18:00": {
     "n": 10,
@@ -1875,7 +1875,7 @@
    },
    "16:00": {
     "n": 2,
-    "medyan": 288
+    "medyan": 294
    },
    "17:00": {
     "n": 1,
@@ -2208,7 +2208,7 @@
     {
      "vid": "VlU0pBHIq1w",
      "baslik": "Zoom Into the Mirror in This 1434 Painting — Who Else Is in the Room? 🪞🖼️ #shorts",
-     "izlenme": 379,
+     "izlenme": 380,
      "durum": "Yayında"
     },
     {
@@ -2228,32 +2228,10 @@
   },
   {
    "kanal": "Ancient Studio",
-   "uzun_vid": "VF_pWVGAxd0",
-   "uzun_baslik": "The Full Story of Piri Reis: From Corsair to Hormuz, From Map to Execution",
-   "uzun_durum": "Yayında",
-   "uzun_izlenme": 2,
-   "baglanacak_shortlar": [
-    {
-     "vid": "lcGHHhXM_74",
-     "baslik": "Why was Piri Reis executed? #Shorts",
-     "izlenme": 928,
-     "durum": "Yayında"
-    },
-    {
-     "vid": "n0NqS1CTDRk",
-     "baslik": "The fight over Hormuz started 474 years ago #Shorts",
-     "izlenme": 32,
-     "durum": "Yayında"
-    }
-   ],
-   "etki": "YouTube Studio → Shorts → 'İlgili Video (Related Video)' alanından bu uzun videoya bağlayın"
-  },
-  {
-   "kanal": "Ancient Studio",
    "uzun_vid": "AhCF-oLUCDM",
    "uzun_baslik": "How the Ottomans tried to lock 5 of the world's sea gates",
    "uzun_durum": "Yayında",
-   "uzun_izlenme": 1,
+   "uzun_izlenme": 2,
    "baglanacak_shortlar": [
     {
      "vid": "815rbPENM9w",
@@ -2277,6 +2255,28 @@
      "vid": "kEDrn8ytfAU",
      "baslik": "How did 70 warships cross a hill in one night? ⚓ #shorts",
      "izlenme": 38,
+     "durum": "Yayında"
+    }
+   ],
+   "etki": "YouTube Studio → Shorts → 'İlgili Video (Related Video)' alanından bu uzun videoya bağlayın"
+  },
+  {
+   "kanal": "Ancient Studio",
+   "uzun_vid": "VF_pWVGAxd0",
+   "uzun_baslik": "The Full Story of Piri Reis: From Corsair to Hormuz, From Map to Execution",
+   "uzun_durum": "Yayında",
+   "uzun_izlenme": 2,
+   "baglanacak_shortlar": [
+    {
+     "vid": "lcGHHhXM_74",
+     "baslik": "Why was Piri Reis executed? #Shorts",
+     "izlenme": 928,
+     "durum": "Yayında"
+    },
+    {
+     "vid": "n0NqS1CTDRk",
+     "baslik": "The fight over Hormuz started 474 years ago #Shorts",
+     "izlenme": 32,
      "durum": "Yayında"
     }
    ],
@@ -2327,7 +2327,7 @@
    "uzun_vid": "2Ks6oA8xFyk",
    "uzun_baslik": "Doğduğu Yerde Kaybolan Nehir: Tuna'nın 2.850 km'lik Yolculuğu",
    "uzun_durum": "Yayında",
-   "uzun_izlenme": 664,
+   "uzun_izlenme": 679,
    "baglanacak_shortlar": [
     {
      "vid": "68_OnlgGztU",
@@ -2416,7 +2416,7 @@
     {
      "vid": "wjPmU9N2eAQ",
      "baslik": "Çığlık'taki adam aslında çığlık atmıyor 😱 #shorts",
-     "izlenme": 3108,
+     "izlenme": 3110,
      "durum": "Yayında"
     },
     {
@@ -2584,7 +2584,7 @@
     {
      "vid": "9O8ln1Q8wqg",
      "baslik": "Bir cam şişe kum, soda ve kireçtir #shorts",
-     "izlenme": 460,
+     "izlenme": 461,
      "durum": "Yayında"
     },
     {
@@ -2618,7 +2618,7 @@
     {
      "vid": "kPTI9BRTA-s",
      "baslik": "Tahta Sandalyeler, Gazoz ve Yıldızların Altındaki Eski Yazlık Sinemalar 🎬✨",
-     "izlenme": 1066,
+     "izlenme": 1067,
      "durum": "Yayında"
     },
     {
@@ -2757,7 +2757,7 @@
   "Yolu Seç !: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %40 (hedef ≥%70).",
   "Ömür Dediğin: tutan Short'lar ortalama %54 izleniyor, tutmayanlar %47 → izleyen bitiriyor; sorun dağıtımda (konu/başlık ilgisi), kanca değil.",
   "Ömür Dediğin: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %37 (hedef ≥%70).",
-  "Uzun videolar (30 yayında): medyan 20 izlenme → özel kapak (telefon doğrulaması) ve Shorts 'İlgili Video' köprüsü (15 eşleşme hazır) kritik.",
+  "Uzun videolar (30 yayında): medyan 22 izlenme → özel kapak (telefon doğrulaması) ve Shorts 'İlgili Video' köprüsü (15 eşleşme hazır) kritik.",
   "TAKViM UYARISI · Antik Stüdyo 19:00 Gündem+Tarih slotu şu günlerde boş: 2026-12-25, 2026-12-26, 2026-12-27."
  ],
  "en_iyi": [

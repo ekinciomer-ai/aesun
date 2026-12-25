@@ -12,8 +12,8 @@ Durum: boş → üretimde → onay bekliyor (video Ömer'e gönderildi) → plan
 | 26.12 12:30 | AS_ME_07_HATTUSA | Hattuşa: bugünkü temellerden Hitit başkentine | sur uzunluğu, tarih, Aslanlı Kapı | planlı (https://youtube.com/shorts/IO9l3KFGSZ0) |
 | 26.12 21:30 | AS_ME_08_INSULA | Roma apartmanı (insula): Ostia'nın yıkıntısından dört katlı eve | kat sayısı, kira, ocak | planlı (https://youtube.com/shorts/fkFPOCihh0w) |
 | 27.12 12:30 | AS_ME_09_ZEUGMA | Zeugma: baraj gölünün altından Fırat villasına | mozaikler, su altında kalan alan | planlı (https://youtube.com/shorts/sl9VfDgiaDA) |
-| 27.12 21:30 | AS_ME_10_DEIR | Deir el-Medine: Mısır mezar ustalarının köyü | ev planı, tarih | boş |
-| 28.12 12:30 | AS_ME_11_DERINKUYU | Derinkuyu: bugünkü köyün altındaki şehir (kesit) | derinlik, kat sayısı, kişi sayısı | boş |
+| 27.12 21:30 | AS_ME_10_DEIR | Deir el-Medine: Mısır mezar ustalarının köyü | ev planı, tarih | üretimde |
+| 28.12 12:30 | AS_ME_11_DERINKUYU | Derinkuyu: bugünkü köyün altındaki şehir (kesit) | derinlik, kat sayısı, kişi sayısı | üretimde |
 | 28.12 21:30 | AS_ME_12_ANI | Ani: boş ovadan İpek Yolu şehrine | surlar, katedral, köprü | boş |
 | 29.12 12:30 | AS_ME_13_TROYA | Troya: üst üste dokuz şehir, katman katman geriye | katman tarihleri | boş |
 | 29.12 21:30 | AS_ME_14_OTAG | Oğuz otağı: bozkırda kurulan ev | keçe, ağaç iskelet, kurulum süresi | boş |

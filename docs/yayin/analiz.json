@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-25T02:28+03:00",
+ "olusturma": "2026-12-25T03:06+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -1621,11 +1621,11 @@
    "kanal": "Ömür Dediğin",
    "seri": "Eskiden Nasıl Yapılırdı?",
    "karar": "ARTIR",
-   "neden": "videoların %59'i tuttu (eşik 285 izlenme / 48 sa)",
-   "olculen": 32,
-   "erken": 7,
-   "medyan_48sa": 586,
-   "tutma_orani": 59,
+   "neden": "videoların %58'i tuttu (eşik 285 izlenme / 48 sa)",
+   "olculen": 33,
+   "erken": 6,
+   "medyan_48sa": 558,
+   "tutma_orani": 58,
    "izlenme_yuzde": 49,
    "en_iyi": {
     "baslik": "Ninemin sac üstünde pişen köy yufkası 🥖🔥 Eskiden ekmek nasıl yapılırdı?",
@@ -1651,18 +1651,18 @@
   }
  ],
  "esikler": {
-  "Kozmos Lab": 228,
-  "Yolu Seç !": 75573,
-  "Camino Salvaje": 50,
-  "LVL MAX": 3315,
+  "Ömür Dediğin": 285,
   "TL_TR": 50,
-  "Antik Stüdyo": 637,
-  "Estudio Antiguo": 238,
-  "Kozmos Lab TR": 258,
+  "Wild Path": 50,
+  "Camino Salvaje": 50,
   "Nasıl Yapıldı": 261,
   "Ancient Studio": 219,
-  "Wild Path": 50,
-  "Ömür Dediğin": 285
+  "Kozmos Lab": 228,
+  "Estudio Antiguo": 238,
+  "LVL MAX": 3315,
+  "Kozmos Lab TR": 258,
+  "Antik Stüdyo": 637,
+  "Yolu Seç !": 75573
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1885,8 +1885,8 @@
     "medyan": 167
    },
    "11:00": {
-    "n": 17,
-    "medyan": 964
+    "n": 18,
+    "medyan": 951
    },
    "19:00": {
     "n": 19,
@@ -2706,14 +2706,14 @@
   "Yolu Seç ! · Mühürlü Dosya · Bilgi Kartları: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Yolu Seç ! · Yolu Seç · Hayatta Kalma İkilemi: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Yolu Seç ! · Yolu Seç · Isınma Turu: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
-  "Ömür Dediğin · Eskiden Nasıl Yapılırdı?: ARTIR — videoların %59'i tuttu (eşik 285 izlenme / 48 sa).",
+  "Ömür Dediğin · Eskiden Nasıl Yapılırdı?: ARTIR — videoların %58'i tuttu (eşik 285 izlenme / 48 sa).",
   "Ömür Dediğin · Toprak Uğruna: ARTIR — videoların %50'i tuttu (eşik 285 izlenme / 48 sa).",
   "Antik Stüdyo: en iyi yayın saati şimdilik 02:00 (medyan 1060 izlenme, 3 video).",
   "Ancient Studio: en iyi yayın saati şimdilik 23:00 (medyan 213 izlenme, 2 video).",
   "Estudio Antiguo: en iyi yayın saati şimdilik 18:00 (medyan 158 izlenme, 12 video).",
   "Kozmos Lab TR: en iyi yayın saati şimdilik 14:00 (medyan 1075 izlenme, 3 video).",
   "Kozmos Lab: en iyi yayın saati şimdilik 03:00 (medyan 430 izlenme, 2 video).",
-  "Ömür Dediğin: en iyi yayın saati şimdilik 11:00 (medyan 964 izlenme, 17 video).",
+  "Ömür Dediğin: en iyi yayın saati şimdilik 11:00 (medyan 951 izlenme, 18 video).",
   "Yolu Seç !: en iyi yayın saati şimdilik 12:00 (medyan 6912 izlenme, 3 video).",
   "Nasıl Yapıldı: en iyi yayın saati şimdilik 13:00 (medyan 1020 izlenme, 33 video).",
   "LVL MAX: en iyi yayın saati şimdilik 05:00 (medyan 8 izlenme, 2 video).",

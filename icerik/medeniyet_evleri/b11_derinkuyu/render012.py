@@ -103,7 +103,7 @@ if ad in GEN:
         for k in range(17):   # aynı kattaki odaları bağlayan tüneller
             q=sorted((o for o in O if o['k']==k),key=lambda o:o['x0'])
             for a,b in zip(q,q[1:]):
-                T_.append((a['x1'],b['x0'],a['z'],a['z']+1.85))
+                T_+=[(a['x1'],b['x0'],a['z'],a['z']+1.85)] if a['x1']*b['x0']>0 else [(a['x1'],-.95,a['z'],a['z']+1.85),(.95,b['x0'],a['z'],a['z']+1.85)]   # baca kesintisiz iner
         rk=random.Random(8);M_=[]
         for k in range(16):   # katlar arası merdiven kovaları
             for sx in rk.sample((-17.6,-12.4,-7,7,12.6,17.6),2):

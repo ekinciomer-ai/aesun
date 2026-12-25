@@ -103,6 +103,7 @@ Her çalışmada:
 3. `sunucu/yt_kuyruk/<KOD>.json`: `kanal` KZ_TR / KZ_EN, `tur` Short, `kategori` 27, `seri`, `publishAt` (TR 12:30-21:30 arası boş saatler; EN 21:30/02:30 kitle saatleri), `baslik` (≤ 70 kr, #shorts), `aciklama` (kodla üretildi + seslendirme yapay zekâ sesidir beyanı), `etiketler`, `sentetik` true, `ureten` "Claude", `ust_bant_izinli` true, `muzik_lisans`, `sunucu_video`.
    Kodlar: TR `KZ_<SERI>_<NN>_<KONU>`, EN `KZEN_<SERI>_<NN>_<KONU>`.
 4. Kanal günlük sınırı `islem_yt_kuyruk.sh` (`KANAL_GUNLUK`) ile; dolarsa yayın ertesi güne kayar, iş silinmez.
+5. **Yüklendi ≠ yayınlanacak.** Kanal yönetimi (`yayin_yonet.yml`), `docs/yayin/analiz.json`'da DURDUR kararı alan serinin planlı videolarının planını kaldırır; video Gizli kalır, kart `tamam/`'da görünür. Her çalışmada `docs/yayin/yonetim_kaydi.json`'da Kozmos için "planı kaldırıldı" kaydı ara. 25.12'de Çizim Seti'nin 12 videosu (EN 07-16, TR 11-12) böyle gizli kaldı. Kaydı bulursan Ömer'e bildir, karar gelmeden yeniden planlama ya da istisna ekleme.
 
 ## Bildirim
 Bitince Ömer'e en çok 5 satır: her video TR/EN başlık + yayın saati; ertelenen ve nedeni. Önizleme mp4'lerini (540p) ekle.

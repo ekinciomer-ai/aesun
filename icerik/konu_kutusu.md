@@ -111,3 +111,7 @@ Yazım: `- [tarih verildi] konu · (varsa not)`
 - [24.12.2026] TBMM'de Radyo Yayıncıları Buluşması ↔ ilk radyo yayını 6 Mayıs 1927, Büyük Postane · AS_GT_RADYO1927 · önerilen 25.12 13:00 (gündem, otomatik, 2D)
 - [24.12.2026] Milliyet Yılın Sporcusu manşeti ↔ ilk oylama 1954, yüzücü Murat Güler · AS_SP_SPORCU1954 · önerilen 25.12 16:30 (gündem, otomatik, eskiz)
 - [24.12.2026] Mehmet Akif Ersoy Paneli ↔ İstiklal Marşı yarışması, 500 lira ve Dârülmesâi 1921 · AS_GT_AKIF1921 · önerilen 25.12 19:30 (gündem, otomatik, 2D)
+- [25.12.2026] TÜİK 2026 buğday 24,8 milyon ton ↔ ilk siyez buğdayı Karacadağ, Science 1997 · AS_GT_KARACADAG · önerilen 26.12 10:00 (gündem, otomatik, eskiz)
+- [25.12.2026] Harry Potter dizisi başladı ↔ gerçek Nicolas Flamel (ö. 1418), Cluny Müzesi · AS_GT_FLAMEL1418 · önerilen 26.12 13:00 (gündem, otomatik, 2D)
+- [25.12.2026] Özel mesaj sızıntısı iddiası ↔ Zimmermann telgrafı 16.01.1917, Room 40 · AS_GT_ZIMMERMANN1917 · önerilen 26.12 16:30 (gündem, otomatik, eskiz)
+- [25.12.2026] Yunanistan'da ilk yardım çantası zorunluluğu ↔ 1868 yardım cemiyeti, Hilâliahmer 1877, Kızılay 1935 · AS_GT_HILAL1868 · önerilen 26.12 19:30 (gündem, otomatik, 2D)

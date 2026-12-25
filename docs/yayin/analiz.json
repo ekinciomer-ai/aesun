@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-25T11:11+03:00",
+ "olusturma": "2026-12-25T11:32+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -303,11 +303,11 @@
    "kanal": "Antik Stüdyo",
    "seri": "Gündem + Tarih",
    "karar": "SÜRDÜR",
-   "neden": "tutma oranı %44",
-   "olculen": 32,
-   "erken": 1,
-   "medyan_48sa": 518,
-   "tutma_orani": 44,
+   "neden": "tutma oranı %42",
+   "olculen": 33,
+   "erken": 0,
+   "medyan_48sa": 467,
+   "tutma_orani": 42,
    "izlenme_yuzde": 56,
    "en_iyi": {
     "baslik": "Mimar Sinan Süleymaniye inşaatını neden 1 yıl durdurdu? 🕌 | Cevahir Minaresi #shorts",
@@ -965,11 +965,11 @@
    "kanal": "Kozmos Lab TR",
    "seri": "Kozmos Lab · 3B Bilim Kesiti",
    "karar": "DENE",
-   "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
-   "olculen": 1,
-   "erken": 3,
-   "medyan_48sa": 2349,
-   "tutma_orani": 100,
+   "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
+   "olculen": 2,
+   "erken": 2,
+   "medyan_48sa": 1308,
+   "tutma_orani": 50,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "Sivrisinek Seni 1 İğneyle Değil, 6 Ayrı Mikro-Neşterle Sokuyor! 🦟🔬 #shorts",
@@ -1207,7 +1207,7 @@
    "izlenme_yuzde": 49,
    "en_iyi": {
     "baslik": "Tek İple İki Halkaya Dengeli Yük Nasıl Bağlanır? 🪢 Çift İzbarço #shorts",
-    "i48": 1212
+    "i48": 1211
    },
    "kaydirmadan_izleme_yuzde": 36
   },
@@ -1553,7 +1553,7 @@
    "neden": "kanalın ana izlenme/saat lokomotifi (son 3 video eşik altında, en yüksek izlenmeli konular öncelikli)",
    "olculen": 22,
    "erken": 1,
-   "medyan_48sa": 3834,
+   "medyan_48sa": 3838,
    "tutma_orani": 9,
    "izlenme_yuzde": 81,
    "en_iyi": {
@@ -1630,11 +1630,11 @@
    "kanal": "Ömür Dediğin",
    "seri": "Eskiden Nasıl Yapılırdı?",
    "karar": "ARTIR",
-   "neden": "videoların %58'i tuttu (eşik 285 izlenme / 48 sa)",
-   "olculen": 33,
-   "erken": 7,
-   "medyan_48sa": 558,
-   "tutma_orani": 58,
+   "neden": "videoların %56'i tuttu (eşik 285 izlenme / 48 sa)",
+   "olculen": 34,
+   "erken": 6,
+   "medyan_48sa": 430,
+   "tutma_orani": 56,
    "izlenme_yuzde": 49,
    "en_iyi": {
     "baslik": "Ninemin sac üstünde pişen köy yufkası 🥖🔥 Eskiden ekmek nasıl yapılırdı?",
@@ -1660,18 +1660,18 @@
   }
  ],
  "esikler": {
-  "Kozmos Lab TR": 333,
-  "Antik Stüdyo": 637,
-  "Wild Path": 50,
-  "Ömür Dediğin": 285,
-  "Camino Salvaje": 50,
   "TL_TR": 50,
-  "LVL MAX": 3315,
-  "Estudio Antiguo": 238,
   "Yolu Seç !": 75573,
-  "Kozmos Lab": 230,
   "Ancient Studio": 219,
-  "Nasıl Yapıldı": 261
+  "Kozmos Lab": 230,
+  "Nasıl Yapıldı": 261,
+  "Wild Path": 50,
+  "Kozmos Lab TR": 333,
+  "Camino Salvaje": 50,
+  "Ömür Dediğin": 285,
+  "Antik Stüdyo": 637,
+  "LVL MAX": 3315,
+  "Estudio Antiguo": 238
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1720,8 +1720,8 @@
     "medyan": 708
    },
    "19:00": {
-    "n": 21,
-    "medyan": 593
+    "n": 22,
+    "medyan": 516
    },
    "20:00": {
     "n": 16,
@@ -1842,8 +1842,8 @@
     "medyan": 156
    },
    "19:00": {
-    "n": 31,
-    "medyan": 432
+    "n": 32,
+    "medyan": 430
    },
    "20:00": {
     "n": 7,
@@ -1902,8 +1902,8 @@
     "medyan": 951
    },
    "19:00": {
-    "n": 20,
-    "medyan": 294
+    "n": 21,
+    "medyan": 286
    },
    "22:00": {
     "n": 1,
@@ -2664,11 +2664,11 @@
  "bulgular": [
   "Dün (2026-12-24) 135562 izlenme geldi; bir önceki gün 230515.",
   "Ancient Studio: son 6 Short'tan 0 tanesi tuttu (eşik 219 izlenme / 48 sa).",
-  "Antik Stüdyo: son 6 Short'tan 3 tanesi tuttu (eşik 637 izlenme / 48 sa).",
+  "Antik Stüdyo: son 6 Short'tan 2 tanesi tuttu (eşik 637 izlenme / 48 sa).",
   "Camino Salvaje: son 6 Short'tan 0 tanesi tuttu (eşik 50 izlenme / 48 sa).",
   "Estudio Antiguo: son 6 Short'tan 2 tanesi tuttu (eşik 238 izlenme / 48 sa).",
   "Kozmos Lab: son 6 Short'tan 3 tanesi tuttu (eşik 230 izlenme / 48 sa).",
-  "Kozmos Lab TR: son 6 Short'tan 2 tanesi tuttu (eşik 333 izlenme / 48 sa).",
+  "Kozmos Lab TR: son 6 Short'tan 1 tanesi tuttu (eşik 333 izlenme / 48 sa).",
   "LVL MAX: son 6 Short'tan 0 tanesi tuttu (eşik 3315 izlenme / 48 sa).",
   "Nasıl Yapıldı: son 6 Short'tan 5 tanesi tuttu (eşik 261 izlenme / 48 sa).",
   "Wild Path: son 6 Short'tan 0 tanesi tuttu (eşik 50 izlenme / 48 sa).",
@@ -2719,7 +2719,7 @@
   "Yolu Seç ! · Mühürlü Dosya · Bilgi Kartları: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Yolu Seç ! · Yolu Seç · Hayatta Kalma İkilemi: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Yolu Seç ! · Yolu Seç · Isınma Turu: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
-  "Ömür Dediğin · Eskiden Nasıl Yapılırdı?: ARTIR — videoların %58'i tuttu (eşik 285 izlenme / 48 sa).",
+  "Ömür Dediğin · Eskiden Nasıl Yapılırdı?: ARTIR — videoların %56'i tuttu (eşik 285 izlenme / 48 sa).",
   "Ömür Dediğin · Toprak Uğruna: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
   "Antik Stüdyo: en iyi yayın saati şimdilik 02:00 (medyan 1060 izlenme, 3 video).",
   "Ancient Studio: en iyi yayın saati şimdilik 23:00 (medyan 213 izlenme, 2 video).",

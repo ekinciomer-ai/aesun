@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-25T22:54+03:00",
+ "olusturma": "2026-12-25T23:04+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -687,7 +687,7 @@
    "neden": "videoların %100'i tuttu (eşik 230 izlenme / 48 sa)",
    "olculen": 3,
    "erken": 3,
-   "medyan_48sa": 330,
+   "medyan_48sa": 331,
    "tutma_orani": 100,
    "izlenme_yuzde": 46,
    "en_iyi": {
@@ -970,7 +970,7 @@
    "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 2,
    "erken": 4,
-   "medyan_48sa": 1345,
+   "medyan_48sa": 1348,
    "tutma_orani": 100,
    "izlenme_yuzde": null,
    "en_iyi": {
@@ -1221,7 +1221,7 @@
    "izlenme_yuzde": 49,
    "en_iyi": {
     "baslik": "Tek İple İki Halkaya Dengeli Yük Nasıl Bağlanır? 🪢 Çift İzbarço #shorts",
-    "i48": 1225
+    "i48": 1230
    },
    "kaydirmadan_izleme_yuzde": 36
   },
@@ -1296,7 +1296,7 @@
    "neden": "videoların %100'i tuttu (eşik 261 izlenme / 48 sa)",
    "olculen": 3,
    "erken": 4,
-   "medyan_48sa": 868,
+   "medyan_48sa": 866,
    "tutma_orani": 100,
    "izlenme_yuzde": 45,
    "en_iyi": {
@@ -1567,7 +1567,7 @@
    "neden": "kanalın ana izlenme/saat lokomotifi (son 3 video eşik altında, en yüksek izlenmeli konular öncelikli)",
    "olculen": 22,
    "erken": 2,
-   "medyan_48sa": 4106,
+   "medyan_48sa": 4138,
    "tutma_orani": 9,
    "izlenme_yuzde": 81,
    "en_iyi": {
@@ -1674,18 +1674,18 @@
   }
  ],
  "esikler": {
-  "Kozmos Lab": 230,
-  "Ancient Studio": 219,
-  "Nasıl Yapıldı": 261,
-  "LVL MAX": 3315,
-  "Antik Stüdyo": 637,
   "Ömür Dediğin": 285,
-  "TL_TR": 50,
-  "Wild Path": 50,
-  "Camino Salvaje": 50,
-  "Kozmos Lab TR": 333,
+  "Estudio Antiguo": 238,
   "Yolu Seç !": 75573,
-  "Estudio Antiguo": 238
+  "Kozmos Lab": 230,
+  "Antik Stüdyo": 637,
+  "LVL MAX": 3315,
+  "Wild Path": 50,
+  "Kozmos Lab TR": 333,
+  "Camino Salvaje": 50,
+  "TL_TR": 50,
+  "Nasıl Yapıldı": 261,
+  "Ancient Studio": 219
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1879,7 +1879,7 @@
    },
    "03:00": {
     "n": 2,
-    "medyan": 442
+    "medyan": 443
    },
    "14:00": {
     "n": 1,
@@ -2744,7 +2744,7 @@
   "Ancient Studio: en iyi yayın saati şimdilik 23:00 (medyan 213 izlenme, 2 video).",
   "Estudio Antiguo: en iyi yayın saati şimdilik 18:00 (medyan 158 izlenme, 12 video).",
   "Kozmos Lab TR: en iyi yayın saati şimdilik 14:00 (medyan 1075 izlenme, 3 video).",
-  "Kozmos Lab: en iyi yayın saati şimdilik 03:00 (medyan 442 izlenme, 2 video).",
+  "Kozmos Lab: en iyi yayın saati şimdilik 03:00 (medyan 443 izlenme, 2 video).",
   "Ömür Dediğin: en iyi yayın saati şimdilik 11:00 (medyan 951 izlenme, 18 video).",
   "Yolu Seç !: en iyi yayın saati şimdilik 12:00 (medyan 6912 izlenme, 3 video).",
   "Nasıl Yapıldı: en iyi yayın saati şimdilik 13:00 (medyan 1020 izlenme, 35 video).",

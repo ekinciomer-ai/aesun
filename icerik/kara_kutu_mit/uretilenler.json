@@ -1,6 +1,6 @@
 {
- "son_mit_no": 102,
- "son_render_no": 103,
+ "son_mit_no": 105,
+ "son_render_no": 106,
  "not": "Yeni bölüm: mit_no=son_mit_no+1 (ekrandaki MİT #), render_no=son_render_no+1 (renderMit<N>, tl/mit<N>_tl.json), TTS kodu KK_MIT_<mit_no 2 hane> | 24.11.2026: MİT #15-17 için render_no 16-18 kullanıldı (iptal edilen eski #15/#16'nın render 16/17 numaraları sahnede hiç kullanılmamıştı); TTS kodları KK_MIT_15/16/17 (tamam/ içindeki eski KK_MIT_15.json üzerine yazıldı).",
  "bolumler": [
   {
@@ -967,11 +967,41 @@
    "sahne": "S[49].upd (24.12 yeni buildS50: gündüz şehre giden geniş bölünmüş yol, yaya üst geçidi; geçit önünde yükseklik uyarısı yok; yüksek kasalı kamyon kasasının üstüyle geçide çarpar; araç tipi kararda yok; çarpma siyah ekran; TEMSİLİ)",
    "ses": "KK_MIT_102__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 7/7)",
    "teslim": "2026-12-24 (islem_havuz_kk_gunluk_20261224)"
+  },
+  {
+   "kaynak": "Yargıtay 12. Ceza Dairesi, E. 2025/4956, K. 2026/4 (T. 05.01.2026) — onama (gece aydınlatmasız 3 şeritli bölünmüş yolda arızalanan kamyon sağ şeritte, dörtlüler açık, reflektif işaretleme yok; kamyonet arkadan çarptı, 2 ölü; asli kusur; istinaf 3 yıl 4 ay → 5 yıl hapis, ehliyet 1 yıl 6 ay) — https://lexara.com.tr/karar/21296931",
+   "kod": "KK_MIT_103_REFLEKTOR",
+   "mit": "Arızada dörtlüleri yaktıysan reflektör koymasan da olur",
+   "mit_no": 103,
+   "render_no": 104,
+   "sahne": "S[50].upd (25.12 yeni buildS51: gece, yerleşim dışı aydınlatmasız 3+3 bölünmüş yol; arızalı tuğla yüklü kamyon sağ şeritte dörtlüler açık, arkada reflektör yok, sürücü önde tamirle uğraşır; aynı yönden gelen kamyonet sağ önüyle kamyonun sol arkasına çarpar; çarpma siyah ekran; TEMSİLİ)",
+   "ses": "KK_MIT_103__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 7/7)",
+   "teslim": "2026-12-25 (islem_havuz_kk_gunluk_20261225)"
+  },
+  {
+   "kaynak": "Yargıtay 17. Hukuk Dairesi, E. 2014/420, K. 2014/714 (T. 21.01.2014) — onama (park edildikten sonra kendiliğinden hareket edip yola çıkan araç kasko sigortalı araca çarptı; yeterli önlem savunması; bilirkişi kusur oranı; 4.643 TL işleten ve sürücüden; kazanın yeri/biçimi kararda yok, videoda TEMSİLİ) — https://lexara.com.tr/karar/4856880",
+   "kod": "KK_MIT_104_KAYAN_ARAC",
+   "mit": "Park ettiğin araç kendi kendine kayıp çarparsa sen ödemezsin",
+   "mit_no": 104,
+   "render_no": 105,
+   "sahne": "S[51].upd (25.12 yeni buildS52: gündüz şehir içi iki yönlü sokak, iki yanda park etmiş araçlar; sürücü otomobilini park edip yürüyerek uzaklaşır; araç kendiliğinden geri kayar, sokağa çıkar, karşıda park halindeki kaskolu otomobilin yanına çarpar; kararda kazanın yeri/biçimi yok; çarpma siyah ekran; TEMSİLİ)",
+   "ses": "KK_MIT_104__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 7/7)",
+   "teslim": "2026-12-25 (islem_havuz_kk_gunluk_20261225)"
+  },
+  {
+   "kaynak": "Danıştay 15. Daire, E. 2015/6193, K. 2017/1875 (T. 20.04.2017) — onama (dere üzerindeki köprü araç üzerindeyken çöktü, araç dereye düştü; jandarma tutanağına göre idarenin hizmet kusuru; bilirkişi 25.364 TL; tamamı ihtarname tarihinden yasal faiziyle idareden; araç tipi ve çökme biçimi kararda yok, videoda TEMSİLİ) — https://lexara.com.tr/karar/18748631",
+   "kod": "KK_MIT_105_KOPRU_COKTU",
+   "mit": "Köprü çöküp aracın dereye düştüyse kaderdir, kimse ödemez",
+   "mit_no": 105,
+   "render_no": 106,
+   "sahne": "S[52].upd (25.12 yeni buildS53: gündüz iki belde arası iki yönlü kırsal yol, derenin üzerinde küçük beton köprü; şirkete ait kamyonet köprüdeyken tabliye ortadan çöker, araç dereye düşer; araç tipi ve çökme biçimi kararda yok; düşme siyah ekran; TEMSİLİ)",
+   "ses": "KK_MIT_105__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 7/7)",
+   "teslim": "2026-12-25 (islem_havuz_kk_gunluk_20261225)"
   }
  ],
  "ertelenen": [],
  "ertelenen_not": "10.12.2026: #55-#57 tamamlandı ve teslim edildi.",
- "son_gun": "2026-12-24: 3 yeni bölüm (#100-#102) teslim edildi.",
+ "son_gun": "2026-12-25: 3 yeni bölüm (#103-#105) teslim edildi.",
  "iptal": [
   {
    "kod": "KK_MIT_15_KACMAK",

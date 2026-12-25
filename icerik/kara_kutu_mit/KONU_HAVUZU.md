@@ -135,6 +135,10 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 106. Kazada aracın tamirde kaldığı günlerin parası istenmez — KK_MIT_101 · teslim 24.12 (Yargıtay 17. HD E.2014/13800 K.2014/13319, onama: ticari otobüs 15 gün × 1.200 TL = 18.000 TL kazanç kaybı, avans faizi) https://lexara.com.tr/karar/4960259
 107. Yüksek araç üst geçide çarptıysa suç tamamen sürücünündür — KK_MIT_102 · teslim 24.12 (Danıştay 15. D E.2013/10654 K.2016/4701, onama: yükseklik ikazı koymayan idare 3/8 kusurlu, 23.128 TL) https://lexara.com.tr/karar/18747294
 
+108. Arızada dörtlüleri yaktıysan reflektör koymasan da olur — KK_MIT_103 · teslim 25.12 (Yargıtay 12. CD E.2025/4956 K.2026/4, onama: gece aydınlatmasız 3 şeritli yolda sağ şeritte arızalı kamyon, dörtlü açık reflektör yok, 2 ölü; asli kusur, istinaf 5 yıl hapis + ehliyet 1 yıl 6 ay; bekleyen #46) https://lexara.com.tr/karar/21296931
+109. Park ettiğin araç kendi kendine kayıp çarparsa sen ödemezsin — KK_MIT_104 · teslim 25.12 (Yargıtay 17. HD E.2014/420 K.2014/714, onama: kendiliğinden hareket eden park halindeki araç, 4.643 TL kasko rücu işleten + sürücüden) https://lexara.com.tr/karar/4856880
+110. Köprü çöküp aracın dereye düştüyse kaderdir, kimse ödemez — KK_MIT_105 · teslim 25.12 (Danıştay 15. D E.2015/6193 K.2017/1875, onama: köprü çöktü, jandarma tutanağına göre idarenin hizmet kusuru, 25.364 TL faiziyle) https://lexara.com.tr/karar/18748631
+
 ## Bekleyen (öncelik sırası)
 6. Park halindeki araca çarpıp gitmek önemsizdir — park halindeki araca çarpıp kaçma, tazminat/ceza (not 15.12: #79 KK_MIT_74 rücu açısını yaptı; bu konu yalnız ceza/KTK 81-e not bırakma açısıyla yapılmalı)
 7. Ambulansa yol verirken kırmızıda geçen cezalandırılır — geçiş üstünlüğü olan araç, kusur
@@ -144,7 +148,6 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 35. Kasko ödediyse karşı taraftan başka hiçbir şey istenemez — kasko rücu, değer kaybı, tazminat (03.12 eklendi; not 14.12: değer kaybı kararları #32 KK_MIT_27 ile aynı sonucu veriyor, farklı açı (ör. kasko muafiyeti/ikame) bul)
 38. Kırmızı ışıkta sağa dönmek serbesttir — kırmızıda sağa dönüş, kavşak, kusur (06.12 eklendi; not 22.12: yeni aramada da miktarı net sağa dönüş kararı çıkmadı; not 11.12: Yargıtay 12. CD E.2013/9772 K.2014/2367 onama uygun ama ceza miktarı metinde yok, miktarı net başka dava ara)
 43. İşaretsiz hız kesiciye (kasis) hızlı giren tek suçludur — kasis, işaretleme, idare kusuru (07.12 eklendi; not 11.12: Lexara Danıştay'da 'kasis' araması sonuç vermedi)
-46. Kaza yerinde üçgen reflektör koymamak önemsizdir — reflektör, ikinci kaza, kusur (08.12 eklendi; not 16.12: #82 KK_MIT_77 'reflektörsüz = otomatik suçlu' tersini yaptı; bu konu reflektör koymayanın kusurlu bulunduğu bir davayla yapılmalı)
 47. Kırmızıda yaya geçidinde bekleyen araca arkadan çarpan tek suçludur — yaya geçidi, duran araç, zincirleme kaza (09.12 eklendi; not 14.12: Yargıtay 17. HD E.2016/3728 K.2016/6514 uygun ama #39 KK_MIT_34'e çok benziyor)
 54. Rüzgârla yola devrilen ağaca çarptıysan kimse ödemez — devrilen ağaç, idare, yolun açık tutulması (18.12 eklendi; not: Danıştay 15. D E.2014/440 K.2017/76 bozma, kesin sonuç yok; onama kararı ara; 20.12: Danıştay 15. D'de araca ağaç devrilmesi onama kararı yine bulunamadı)
 59. Park halindeki araca çarpan sürücünün kasko şirketi her zaman öder — park halindeki araç, kasko/trafik sigortası, rücu (20.12 eklendi)

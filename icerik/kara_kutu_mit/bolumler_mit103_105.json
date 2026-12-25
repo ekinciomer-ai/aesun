@@ -1,0 +1,198 @@
+[
+ {
+  "N": 104,
+  "kod": "KK_MIT_103",
+  "havuz": "KK_MIT_103_REFLEKTOR",
+  "hookNo": "MİT #103",
+  "src": "Yargıtay",
+  "sahne": "S[50].upd (25.12 yeni buildS51: gece, yerleşim dışı aydınlatmasız 3+3 bölünmüş yol; arızalı tuğla yüklü kamyon sağ şeritte dörtlüler açık, arkada reflektör yok, sürücü önde tamirle uğraşır; aynı yönden gelen kamyonet sağ önüyle kamyonun sol arkasına çarpar; çarpma siyah ekran; TEMSİLİ)",
+  "pollQ": "KAMYON SÜRÜCÜSÜNE NE OLDU?",
+  "opts": [
+   [
+    "A",
+    "Dörtlüler yanıyordu, beraat"
+   ],
+   [
+    "B",
+    "Asli kusurlu, 5 yıl hapis"
+   ],
+   [
+    "C",
+    "Sadece trafik cezası"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: 5 YIL HAPİS + EHLİYET 1 YIL 6 AY",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Kamyon sağ şeritte duruyordu"
+   ],
+   [
+    "İkinci ipucu",
+    "Dörtlü vardı, reflektör yoktu"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Karanlık yol, 20 dakika"
+   ]
+  ],
+  "reasons": [
+   [
+    "asli kusurluydu",
+    "Önlem almayan sürücü asli kusurlu"
+   ],
+   [
+    "İstinaf",
+    "İstinaf cezayı artırdı"
+   ]
+  ],
+  "hukumKey": "beş yıl hapse",
+  "ders1": "Dörtlüler <b style=\"color:#ffb15c\">tek başına yetmez.</b>",
+  "ders2": "⚠️ Arızada aracın arkasına<br><b style=\"color:#34c759\">mutlaka reflektör koy.</b>",
+  "black": "2 KİŞİ<br><span style=\"color:#ff453a\">HAYATINI KAYBETTİ</span>",
+  "sc": 50,
+  "upd": "upd",
+  "tiL": 6.0,
+  "v3pre": 3.0,
+  "impKey": "kamyonun arkasına çarpıyor",
+  "camKaza": "P=new THREE.Vector3(-1,13,58);L=new THREE.Vector3(-8,0,80);f=48;",
+  "camRest": "{const z=st.K.position.z;P=new THREE.Vector3(-1,12.5,Math.max(46,Math.min(z-14,58)));L=new THREE.Vector3(-8,0,Math.max(72,Math.min(z+16,80)));f=48;}",
+  "camKarar": "P=new THREE.Vector3(-1,13,58);L=new THREE.Vector3(-8,0,80);f=48;",
+  "chips": "",
+  "tagsK": "tg+=tag3(st.T,4.4,'DÖRTLÜLER AÇIK · REFLEKTÖR YOK','#ff453a');if(st.dt<0&&st.K.position.z>30)tg+=tag3(st.K,2.2,'KAMYONET','#ffd60a','#111')",
+  "tagsS": "tg+=tag3(st.T,4.4,'KUSUR KİMDE?','#ffd60a','#111')",
+  "hookMain": "“DÖRTLÜLERİ<br>YAKTIYSAN<br><span style=\"color:#ffb15c;font-size:1.15em\">REFLEKTÖR</span><br>GEREKMEZ”"
+ },
+ {
+  "N": 105,
+  "kod": "KK_MIT_104",
+  "havuz": "KK_MIT_104_KAYAN_ARAC",
+  "hookNo": "MİT #104",
+  "src": "Yargıtay",
+  "sahne": "S[51].upd (25.12 yeni buildS52: gündüz şehir içi iki yönlü sokak, iki yanda park etmiş araçlar; sürücü otomobilini park edip yürüyerek uzaklaşır; araç kendiliğinden geri kayar, sokağa çıkar, karşıda park halindeki kaskolu otomobilin yanına çarpar; kararda kazanın yeri/biçimi yok; çarpma siyah ekran; TEMSİLİ)",
+  "pollQ": "PARAYI KİM ÖDEDİ?",
+  "opts": [
+   [
+    "A",
+    "Kendiliğinden oldu, ödemez"
+   ],
+   [
+    "B",
+    "Kasko kendisi üstlenir"
+   ],
+   [
+    "C",
+    "Sahibi ve sürücü öder"
+   ]
+  ],
+  "dogru": "Doğru şık: C",
+  "sonuc": "SONUÇ: 4.643 TL KASKOYA ÖDENECEK",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Araç kendiliğinden kaydı"
+   ],
+   [
+    "İkinci ipucu",
+    "“Önlem aldık” savunması"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Bilirkişi kusuru belirledi"
+   ]
+  ],
+  "reasons": [
+   [
+    "bilirkişi raporunu",
+    "Bilirkişi raporu esas alındı"
+   ],
+   [
+    "Araç sahibi ve sürücü",
+    "Sahibi ve sürücü sorumlu"
+   ]
+  ],
+  "hukumKey": "dört bin altı yüz kırk üç lirayı",
+  "ders1": "Araç kendi kaydı demek <b style=\"color:#ffb15c\">kurtarmaz.</b>",
+  "ders2": "⚠️ Park ederken el frenini çek,<br><b style=\"color:#34c759\">vitese tak.</b>",
+  "black": "SÜRÜCÜSÜZ ARAÇ<br><span style=\"color:#ff453a\">OTOMOBİLE ÇARPTI</span>",
+  "sc": 51,
+  "upd": "upd",
+  "tiL": 9.0,
+  "v3pre": 3.0,
+  "impKey": "otomobile çarpıyor",
+  "camKaza": "P=new THREE.Vector3(-11,17,12);L=new THREE.Vector3(0,0,38);f=50;",
+  "camRest": "P=new THREE.Vector3(-11,17,12);L=new THREE.Vector3(0,0,38);f=50;",
+  "camKarar": "P=new THREE.Vector3(-11,17,14);L=new THREE.Vector3(0.5,0,37);f=50;",
+  "chips": "",
+  "tagsK": "tg+=tag3(st.R,1.9,'SÜRÜCÜ YOK','#ffd60a','#111');tg+=tag3(st.K,1.9,'KASKOLU ARAÇ','#5ac8fa','#111')",
+  "tagsS": "tg+=tag3(st.R,1.9,'KİM ÖDER?','#ffd60a','#111')",
+  "hookMain": "“ARAÇ<br>KENDİ KAYDIYSA<br><span style=\"color:#ffb15c;font-size:1.25em\">SEN</span><br>ÖDEMEZSİN”"
+ },
+ {
+  "N": 106,
+  "kod": "KK_MIT_105",
+  "havuz": "KK_MIT_105_KOPRU_COKTU",
+  "hookNo": "MİT #105",
+  "src": "Danıştay",
+  "stamp": "'<span style=\"display:block;background:rgba(0,0,0,.72);padding:.1em .25em\">DANIŞTAY<br>ONADI</span>'",
+  "sahne": "S[52].upd (25.12 yeni buildS53: gündüz iki belde arası iki yönlü kırsal yol, derenin üzerinde küçük beton köprü; şirkete ait kamyonet köprüdeyken tabliye ortadan çöker, araç dereye düşer; araç tipi ve çökme biçimi kararda yok; düşme siyah ekran; TEMSİLİ)",
+  "pollQ": "İDARE ÖDEDİ Mİ?",
+  "opts": [
+   [
+    "A",
+    "Kader, kimse ödemez"
+   ],
+   [
+    "B",
+    "Zararın tamamı idareden"
+   ],
+   [
+    "C",
+    "Yarı yarıya paylaşılır"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: 25.364 TL FAİZİYLE İDAREDEN",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Jandarma tutanak tuttu"
+   ],
+   [
+    "İkinci ipucu",
+    "İdarenin hizmet kusuru"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Zarar tek tek hesaplandı"
+   ]
+  ],
+  "reasons": [
+   [
+    "sorumlu idareydi",
+    "Köprüden sorumlu idare kusurlu"
+   ],
+   [
+    "tamamı",
+    "Zararın tamamı ödenir"
+   ]
+  ],
+  "hukumKey": "Yirmi beş bin üç yüz altmış dört liranın",
+  "ders1": "Köprünün güvenliği <b style=\"color:#ffb15c\">idarenin işi.</b>",
+  "ders2": "⚠️ Bakımsız köprü yüzünden zarar gördüysen<br><b style=\"color:#34c759\">hakkını ara.</b>",
+  "black": "ARAÇ<br><span style=\"color:#ff453a\">DEREYE DÜŞTÜ</span>",
+  "sc": 52,
+  "upd": "upd",
+  "tiL": 6.0,
+  "v3pre": 2.5,
+  "impKey": "köprü çöküyor",
+  "camKaza": "P=new THREE.Vector3(-9,7,38);L=new THREE.Vector3(0,-1,60);f=48;",
+  "camRest": "{const z=st.V.position.z;P=new THREE.Vector3(-9,7.5,Math.min(z-16,42));L=new THREE.Vector3(0,-1,Math.min(z+6,60));f=48;}",
+  "camKarar": "P=new THREE.Vector3(-9,7.5,42);L=new THREE.Vector3(0,-1.5,60);f=48;",
+  "chips": "",
+  "tagsK": "tg+=tag3(st.deck,1.2,'KÖPRÜ','#ffd60a','#111');if(st.dt<0)tg+=tag3(st.V,2.2,'ŞİRKET ARACI','#5ac8fa','#111')",
+  "tagsS": "tg+=tag3(st.deck,1.2,'KİM ÖDER?','#ffd60a','#111')",
+  "hookMain": "“KÖPRÜ<br>ÇÖKTÜYSE<br><span style=\"color:#ffb15c;font-size:1.25em\">KADER,</span><br>KİMSE ÖDEMEZ”"
+ }
+]

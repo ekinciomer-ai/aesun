@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-25T14:54+03:00",
+ "olusturma": "2026-12-25T15:04+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -684,7 +684,7 @@
    "neden": "videoların %67'i tuttu (eşik 230 izlenme / 48 sa)",
    "olculen": 3,
    "erken": 2,
-   "medyan_48sa": 245,
+   "medyan_48sa": 246,
    "tutma_orani": 67,
    "izlenme_yuzde": 46,
    "en_iyi": {
@@ -856,12 +856,12 @@
    "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 1,
    "erken": 0,
-   "medyan_48sa": 276,
+   "medyan_48sa": 277,
    "tutma_orani": 0,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "Şarj aletin neden bu kadar küçük? 🔌 #shorts",
-    "i48": 276
+    "i48": 277
    }
   },
   {
@@ -994,12 +994,12 @@
    "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 1,
    "erken": 0,
-   "medyan_48sa": 383,
+   "medyan_48sa": 386,
    "tutma_orani": 100,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "Bu binalar depremde sallanmıyor! Altlarında ne var? #shorts",
-    "i48": 383
+    "i48": 386
    }
   },
   {
@@ -1008,7 +1008,7 @@
    "karar": "DENE",
    "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 1,
-   "erken": 0,
+   "erken": 1,
    "medyan_48sa": 212,
    "tutma_orani": 0,
    "izlenme_yuzde": 100,
@@ -1281,7 +1281,7 @@
    "neden": "videoların %100'i tuttu (eşik 261 izlenme / 48 sa)",
    "olculen": 3,
    "erken": 3,
-   "medyan_48sa": 864,
+   "medyan_48sa": 866,
    "tutma_orani": 100,
    "izlenme_yuzde": 45,
    "en_iyi": {
@@ -1659,18 +1659,18 @@
   }
  ],
  "esikler": {
-  "Estudio Antiguo": 238,
-  "Ömür Dediğin": 285,
-  "Camino Salvaje": 50,
-  "Yolu Seç !": 75573,
   "Kozmos Lab": 230,
-  "Wild Path": 50,
+  "Yolu Seç !": 75573,
+  "Camino Salvaje": 50,
   "Antik Stüdyo": 637,
   "Nasıl Yapıldı": 261,
-  "TL_TR": 50,
-  "Kozmos Lab TR": 333,
+  "Wild Path": 50,
+  "Ancient Studio": 219,
   "LVL MAX": 3315,
-  "Ancient Studio": 219
+  "TL_TR": 50,
+  "Ömür Dediğin": 285,
+  "Kozmos Lab TR": 333,
+  "Estudio Antiguo": 238
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1838,7 +1838,7 @@
    },
    "18:00": {
     "n": 10,
-    "medyan": 156
+    "medyan": 158
    },
    "19:00": {
     "n": 32,
@@ -1868,7 +1868,7 @@
    },
    "16:00": {
     "n": 2,
-    "medyan": 253
+    "medyan": 256
    },
    "17:00": {
     "n": 1,

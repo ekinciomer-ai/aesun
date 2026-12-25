@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-25T08:22+03:00",
+ "olusturma": "2026-12-25T09:08+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -992,13 +992,16 @@
    "kanal": "Kozmos Lab TR",
    "seri": "Kozmos Lab · Aslında Nasıl Çalışır?",
    "karar": "DENE",
-   "neden": "0 ölçülmüş video var, karar için en az 3 gerekli",
-   "olculen": 0,
-   "erken": 1,
-   "medyan_48sa": null,
-   "tutma_orani": null,
+   "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
+   "olculen": 1,
+   "erken": 0,
+   "medyan_48sa": 351,
+   "tutma_orani": 100,
    "izlenme_yuzde": null,
-   "en_iyi": null
+   "en_iyi": {
+    "baslik": "Bu binalar depremde sallanmıyor! Altlarında ne var? #shorts",
+    "i48": 351
+   }
   },
   {
    "kanal": "Kozmos Lab TR",
@@ -1085,9 +1088,9 @@
    "seri": "Çalınan Dikkat",
    "karar": "SÜRDÜR",
    "neden": "kanalın ana izlenme/saat lokomotifi (son 3 video eşik altında, en yüksek izlenmeli konular öncelikli)",
-   "olculen": 24,
-   "erken": 4,
-   "medyan_48sa": 64,
+   "olculen": 25,
+   "erken": 3,
+   "medyan_48sa": 75,
    "tutma_orani": 12,
    "izlenme_yuzde": 48,
    "en_iyi": {
@@ -1657,18 +1660,18 @@
   }
  ],
  "esikler": {
-  "Nasıl Yapıldı": 261,
-  "Ancient Studio": 219,
   "Antik Stüdyo": 637,
-  "LVL MAX": 3315,
   "Kozmos Lab": 228,
+  "LVL MAX": 3315,
+  "Kozmos Lab TR": 332,
+  "Yolu Seç !": 75573,
   "TL_TR": 50,
-  "Ömür Dediğin": 285,
+  "Ancient Studio": 219,
+  "Nasıl Yapıldı": 261,
+  "Camino Salvaje": 50,
   "Estudio Antiguo": 238,
   "Wild Path": 50,
-  "Camino Salvaje": 50,
-  "Yolu Seç !": 75573,
-  "Kozmos Lab TR": 332
+  "Ömür Dediğin": 285
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1827,8 +1830,8 @@
     "medyan": 114
    },
    "17:00": {
-    "n": 10,
-    "medyan": 70
+    "n": 12,
+    "medyan": 81
    },
    "18:00": {
     "n": 9,
@@ -2661,7 +2664,7 @@
   "Camino Salvaje: son 6 Short'tan 0 tanesi tuttu (eşik 50 izlenme / 48 sa).",
   "Estudio Antiguo: son 6 Short'tan 2 tanesi tuttu (eşik 238 izlenme / 48 sa).",
   "Kozmos Lab: son 6 Short'tan 3 tanesi tuttu (eşik 228 izlenme / 48 sa).",
-  "Kozmos Lab TR: son 6 Short'tan 1 tanesi tuttu (eşik 332 izlenme / 48 sa).",
+  "Kozmos Lab TR: son 6 Short'tan 2 tanesi tuttu (eşik 332 izlenme / 48 sa).",
   "LVL MAX: son 6 Short'tan 0 tanesi tuttu (eşik 3315 izlenme / 48 sa).",
   "Nasıl Yapıldı: son 6 Short'tan 5 tanesi tuttu (eşik 261 izlenme / 48 sa).",
   "Wild Path: son 6 Short'tan 0 tanesi tuttu (eşik 50 izlenme / 48 sa).",

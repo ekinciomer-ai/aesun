@@ -1,0 +1,177 @@
+{
+ "kanal": "NY",
+ "seri": "Türkiye'nin En'leri",
+ "dil": "tr",
+ "kod": "NY_EN_24_PAY",
+ "baslik_bant": "EKONOMİDEN EN BÜYÜK PAYI ALAN 5 İL",
+ "tip": "dag",
+ "birim": "",
+ "birim_on": "%",
+ "ondalik": 1,
+ "abartma": 11,
+ "tema": "illustre",
+ "ogeler": [
+  {
+   "id": "bursa",
+   "ad": "BURSA",
+   "ll": [
+    29.06,
+    40.19
+   ],
+   "sabit": 1,
+   "deger": 3.7,
+   "sira": 5,
+   "renk": "#3fd0ff",
+   "alt": "Otomotivin merkezi",
+   "etiket": []
+  },
+  {
+   "id": "kocaeli",
+   "ad": "KOCAELİ",
+   "ll": [
+    29.92,
+    40.77
+   ],
+   "sabit": 1,
+   "deger": 3.8,
+   "sira": 4,
+   "renk": "#2fe0b0",
+   "alt": "Sanayi kenti",
+   "etiket": []
+  },
+  {
+   "id": "izmir",
+   "ad": "İZMİR",
+   "ll": [
+    27.14,
+    38.42
+   ],
+   "sabit": 1,
+   "deger": 5.8,
+   "sira": 3,
+   "renk": "#b6f04a",
+   "alt": "Ege'nin zirvesi",
+   "etiket": []
+  },
+  {
+   "id": "ankara",
+   "ad": "ANKARA",
+   "ll": [
+    32.85,
+    39.93
+   ],
+   "sabit": 1,
+   "deger": 10.2,
+   "sira": 2,
+   "renk": "#ffd23f",
+   "alt": "Başkent",
+   "etiket": []
+  },
+  {
+   "id": "istanbul",
+   "ad": "İSTANBUL",
+   "ll": [
+    28.98,
+    41.01
+   ],
+   "sabit": 1,
+   "deger": 29.2,
+   "sira": 1,
+   "renk": "#ff3b2f",
+   "alt": "Türkiye'nin zirvesi",
+   "etiket": []
+  }
+ ],
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "%52,7",
+   "ust": "TÜRKİYE EKONOMİSİNİN",
+   "alt": "SADECE 5 İLDE · HANGİLERİ?",
+   "alt_kelime": "sadece"
+  },
+  {
+   "id": "s02",
+   "sahne": "soru",
+   "buyuk": "?"
+  },
+  {
+   "id": "s03",
+   "sahne": "sira",
+   "oge": "bursa"
+  },
+  {
+   "id": "s04",
+   "sahne": "sira",
+   "oge": "kocaeli"
+  },
+  {
+   "id": "s05",
+   "sahne": "sira",
+   "oge": "izmir"
+  },
+  {
+   "id": "s06",
+   "sahne": "sira",
+   "oge": "ankara"
+  },
+  {
+   "id": "s07",
+   "sahne": "bir_giris",
+   "oge": "istanbul"
+  },
+  {
+   "id": "s08",
+   "sahne": "sira",
+   "oge": "istanbul"
+  },
+  {
+   "id": "s09",
+   "sahne": "ek",
+   "oge": "istanbul",
+   "cipler": [
+    "İLK 5 İL: %52,7",
+    "BAYBURT: %0,06"
+   ],
+   "cip_kelime": [
+    "toplamı",
+    "Bayburt"
+   ]
+  },
+  {
+   "id": "s10",
+   "sahne": "kapanis",
+   "cta": "SENİN İLİN KAÇINCI?"
+  }
+ ],
+ "kaynaklar": [
+  "Dünya (09.12.2026) – TÜİK İl Bazında GSYH 2025: İstanbul 18 trilyon 492 milyar TL ile %29,2, Ankara 6.444 milyar TL ile %10,2, İzmir 3.683 milyar TL ile %5,8; en fazla pay alan 5 il GSYH'nin %52,7'si; en düşük Bayburt 40,3 milyar TL https://www.dunya.com/ekonomi/tuik-son-verileri-acikladi-turkiyenin-en-hizli-buyuyen-ili-belli-oldu-haberi-850377",
+  "İstiklal (20.12.2026) – TÜİK 2025, 81 il sıralaması: İstanbul %29,24, Ankara %10,19, İzmir %5,82, Kocaeli %3,77 (2,38 trilyon TL), Bursa %3,72 (2,35 trilyon TL), Antalya %3,50; 81. Bayburt %0,06 https://www.istiklal.com.tr/ekonomi/turkiyenin-en-zengin-sehirleri-2025-81-il-siralamasi-1113754h",
+  "Alo Maliye (09.12.2026) – TÜİK bülteni: İstanbul 2025'te Türkiye GSYH'sinin %29,2'sini oluşturdu; ilk 5 il %52,7 https://www.alomaliye.com/2026/12/09/istanbul-2025-yilinda-turkiye-gsyhsinin-yuzde-29-2sini-olusturdu/",
+  "Not: Kocaeli (%3,77) ve Bursa (%3,72) payları tek kaynakta il il var; ilk 5 toplamı (29,2+10,2+5,8+3,77+3,72 = 52,7) TÜİK'in %52,7 değeriyle tutarlı. Videoda tek ondalığa yuvarlandı (3,8 / 3,7). İstanbul/Ankara ≈ 2,9 kat. Kişi başı GSYH ayrı konu (NY_EN_19_GELIR).",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Türkiye ekonomisinin yarısı sadece 5 ilde! Sence hangileri?",
+  "aciklama": "TÜİK İl Bazında Gayrisafi Yurt İçi Hasıla 2025 verilerine göre Türkiye ekonomisinin %52,7'si sadece 5 ilde üretiliyor. Ekonomiden en büyük payı alan 5 il hangileri? Birincisi tek başına neredeyse üçte biri.\n\nKaynak: TÜİK İl Bazında GSYH, 2025 (09.12.2026).\n\n💬 Senin ilin kaçıncı sırada? Yorumlara yaz.",
+  "etiketler": [
+   "gsyh",
+   "ekonomi",
+   "tüik",
+   "il bazında gsyh",
+   "istanbul",
+   "ankara",
+   "izmir",
+   "kocaeli",
+   "bursa",
+   "türkiyenin en'leri",
+   "shorts"
+  ],
+  "tiktok_metin": "Türkiye ekonomisinin yarısı sadece 5 ilde 💰 Sence hangileri? #türkiye #bilgi #ekonomi",
+  "amac": "Türkiye'nin En'leri sıralama serisi (il bazında GSYH payı); merak kancası + yorum etkileşimi",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

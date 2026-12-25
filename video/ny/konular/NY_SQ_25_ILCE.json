@@ -1,0 +1,120 @@
+{
+ "kanal": "NY",
+ "seri": "Bilgi Şıklı Soru",
+ "dil": "tr",
+ "kod": "NY_SQ_25_ILCE",
+ "baslik_bant": "BU İLÇE HANGİ İLDE?",
+ "tip": "quiz",
+ "abartma": 11,
+ "tema": "illustre",
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "7 HARİKA",
+   "ust": "BİRİ BİR İLÇEMİZDEYDİ",
+   "alt": "HANGİ İLDE? CEVAP SONDA",
+   "alt_kelime": "hangisi"
+  },
+  {
+   "id": "s02",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "KUŞADASI HANGİ İLDE?",
+   "siklar": [
+    "İzmir",
+    "Aydın",
+    "Muğla",
+    "Manisa"
+   ],
+   "dogru": 1,
+   "bekle": 3,
+   "il": "Aydın"
+  },
+  {
+   "id": "s03",
+   "sahne": "q_cevap",
+   "il": "Aydın"
+  },
+  {
+   "id": "s04",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "AVANOS HANGİ İLDE?",
+   "siklar": [
+    "Kayseri",
+    "Aksaray",
+    "Nevşehir",
+    "Niğde"
+   ],
+   "dogru": 2,
+   "bekle": 3,
+   "il": "Nevşehir"
+  },
+  {
+   "id": "s05",
+   "sahne": "q_cevap",
+   "il": "Nevşehir"
+  },
+  {
+   "id": "s06",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BODRUM HANGİ İLDE?",
+   "siklar": [
+    "Aydın",
+    "Antalya",
+    "Denizli",
+    "Muğla"
+   ],
+   "dogru": 3,
+   "bekle": 3,
+   "il": "Muğla"
+  },
+  {
+   "id": "s07",
+   "sahne": "q_cevap",
+   "il": "Muğla"
+  },
+  {
+   "id": "s08",
+   "sahne": "kapanis",
+   "cta": "KAÇ DOĞRU YAPTIN?",
+   "cta_alt": "PUANINI YORUMA YAZ ↓"
+  }
+ ],
+ "kaynaklar": [
+  "Wikipedia – Güvercinada: Aydın iline bağlı Kuşadası'na ~350 m'lik yapay bir yol (causeway) ile bağlı; adada bir kale var https://en.wikipedia.org/wiki/G%C3%BCvercinada",
+  "Kuşadası Belediyesi – Güvercinada: adaya Kuşadası'ndan dalgakıran/yol üzerinden ulaşılır, kale https://kusadasi.bel.tr/en/guvercinada-pv26",
+  "Wikiwand – Kuşadası: Aydın iline bağlı ilçe https://www.wikiwand.com/en/Ku%C5%9Fadas%C4%B1",
+  "Wikipedia – Avanos: Nevşehir ilinde, Türkiye'nin en uzun nehri Kızılırmak'ın kıyısında; en önemli sanayi çömlekçilik, Kızılırmak'ın kızıl alüvyonundan kil kullanılır https://en.wikipedia.org/wiki/Avanos",
+  "Habertürk (24.09.2025) – Avanos Nevşehir iline bağlı tarihi ilçe; Kızılırmak ilçenin ortasından geçer; çömlek kili Kızılırmak'ın eski yataklarından https://www.haberturk.com/avanos-nerede-avanos-hangi-sehirde-ilde-bolgede-htnrd-3824832",
+  "Kültür ve Turizm Bakanlığı – Avanos: seramikte Kızılırmak'ın kızıl alüvyonundan kil kullanılır https://ktb.gov.tr/EN-36073/avanos.html",
+  "Wikipedia – Bodrum: Muğla iline bağlı ilçe; antik adı Halikarnassos; Antik Dünyanın Yedi Harikası'ndan Halikarnas Mozolesi buradaydı https://en.wikipedia.org/wiki/Bodrum",
+  "Bodrum Belediyesi – Halikarnassos ve Mozole, Antik Dünyanın Yedi Harikası'ndan biri https://www.bodrum.bel.tr/en/page.php?id=19",
+  "World History Encyclopedia (TR) – Halikarnas Mozolesi (Bodrum), Yedi Harika listesinde; bugün ayakta değil https://www.worldhistory.org/trans/tr/1-17195/halikarnas-mozolesi/",
+  "Not: Kuşadası adının 'kuş adası'ndan geldiği yalnız tek kaynakta, Avanos çömlekçiliğinin yaşı (4000 yıl / 'muhtemelen Hititler') kaynaklarda farklı; kullanılmadı. Mozole bugün ayakta olmadığı için 'buradaydı' denildi.",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Dünyanın 7 harikasından biri bir ilçemizdeydi! Hangi ilde?",
+  "aciklama": "3 ünlü ilçe, 3 soru: Kuşadası, Avanos ve Bodrum hangi ilde? Cevaplarda yürüyerek gidilen bir ada, nehir kiliyle yapılan çömlekler ve antik dünyanın yedi harikasından biri var.\n\n💬 Kaç doğru yaptın? Puanını yorumlara yaz.",
+  "etiketler": [
+   "bilgi yarışması",
+   "ilçeler",
+   "türkiye haritası",
+   "kuşadası",
+   "avanos",
+   "bodrum",
+   "halikarnas",
+   "yedi harika",
+   "hangi ilde",
+   "shorts"
+  ],
+  "tiktok_metin": "Dünyanın 7 harikasından biri bir ilçemizdeydi 🏛️ Hangi ilde? #türkiye #bilgi #quiz",
+  "amac": "Bilgi Şıklı Soru serisi (ilçe hangi ilde); izleyici katılımı + puan yorumu",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

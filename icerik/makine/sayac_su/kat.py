@@ -56,7 +56,7 @@ def katman(L, f, k):
     elif i == 9:
         if u < .44: damga(L, 'SANİYEDE 1 DAMLA', MAVI, B(.15, .3), 100, 88); etiket(L, N('musluk'), 640, 420, 'Kaçak', '', B(.4), KIR, 50)
         else:
-            q = cl((u - .46) / .42); L.ciz(lambda c: panel(c, 60, 90, 960, 210, 1, KIR)); L.yazi(f'{int(round(11000 * q, -2)):,}'.replace(',', '.') + '+ LİTRE', 540, 170, 104, KIR, cik, 900, 'mm'); L.yazi('bir yılda', 540, 256, 48, BEY, cik, 700, 'mm')
+            q = cl((u - .46) / .42); L.ciz(lambda c: panel(c, 60, 90, 960, 210, 1, KIR)); L.yazi(('KAÇ LİTRE?' if q < .06 else f'{int(round(11000 * q, -2)):,}'.replace(',', '.') + ('+' if q >= 1 else '') + ' LİTRE'), 540, 170, 104, KIR, cik, 900, 'mm'); L.yazi('bir yılda', 540, 256, 48, BEY, cik, 700, 'mm')
     elif i == 10:
         if u < .46: damga(L, '1 · MUSLUKLARI KAPAT', YES, B(Q('kapat'), .3), 100, 76)
         else:

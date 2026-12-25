@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-25T04:39+03:00",
+ "olusturma": "2026-12-25T05:09+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -1194,14 +1194,14 @@
    "seri": "Düğüm Nasıl Atılır?",
    "karar": "ARTIR",
    "neden": "videoların %100'i tuttu (eşik 261 izlenme / 48 sa)",
-   "olculen": 6,
-   "erken": 4,
-   "medyan_48sa": 1061,
+   "olculen": 7,
+   "erken": 3,
+   "medyan_48sa": 1065,
    "tutma_orani": 100,
    "izlenme_yuzde": 49,
    "en_iyi": {
-    "baslik": "Kazık Bağı Nasıl Atılır? 🪢 Saniyede Atılır, Kolay Çözülür #shorts",
-    "i48": 1117
+    "baslik": "Tek İple İki Halkaya Dengeli Yük Nasıl Bağlanır? 🪢 Çift İzbarço #shorts",
+    "i48": 1201
    },
    "kaydirmadan_izleme_yuzde": 36
   },
@@ -1273,10 +1273,10 @@
    "kanal": "Nasıl Yapıldı",
    "seri": "Makinenin İçinde",
    "karar": "DENE",
-   "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
-   "olculen": 1,
-   "erken": 4,
-   "medyan_48sa": 1200,
+   "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
+   "olculen": 2,
+   "erken": 3,
+   "medyan_48sa": 1030,
    "tutma_orani": 100,
    "izlenme_yuzde": 45,
    "en_iyi": {
@@ -1655,16 +1655,16 @@
  ],
  "esikler": {
   "Camino Salvaje": 50,
-  "Ömür Dediğin": 285,
-  "Ancient Studio": 219,
-  "Antik Stüdyo": 637,
-  "Nasıl Yapıldı": 261,
   "Kozmos Lab": 230,
+  "TL_TR": 50,
+  "Antik Stüdyo": 637,
+  "Ancient Studio": 219,
   "LVL MAX": 3315,
   "Estudio Antiguo": 238,
   "Kozmos Lab TR": 333,
-  "TL_TR": 50,
   "Wild Path": 50,
+  "Ömür Dediğin": 285,
+  "Nasıl Yapıldı": 261,
   "Yolu Seç !": 75573
  },
  "saatler": {
@@ -1956,7 +1956,7 @@
   },
   "Nasıl Yapıldı": {
    "13:00": {
-    "n": 33,
+    "n": 35,
     "medyan": 1020
    },
    "16:00": {
@@ -2660,7 +2660,7 @@
   "Kozmos Lab: son 6 Short'tan 3 tanesi tuttu (eşik 230 izlenme / 48 sa).",
   "Kozmos Lab TR: son 6 Short'tan 2 tanesi tuttu (eşik 333 izlenme / 48 sa).",
   "LVL MAX: son 6 Short'tan 0 tanesi tuttu (eşik 3315 izlenme / 48 sa).",
-  "Nasıl Yapıldı: son 6 Short'tan 3 tanesi tuttu (eşik 261 izlenme / 48 sa).",
+  "Nasıl Yapıldı: son 6 Short'tan 5 tanesi tuttu (eşik 261 izlenme / 48 sa).",
   "Wild Path: son 6 Short'tan 0 tanesi tuttu (eşik 50 izlenme / 48 sa).",
   "Yolu Seç !: son 6 Short'tan 0 tanesi tuttu (eşik 75573 izlenme / 48 sa).",
   "Ömür Dediğin: son 6 Short'tan 0 tanesi tuttu (eşik 285 izlenme / 48 sa).",
@@ -2717,7 +2717,7 @@
   "Kozmos Lab: en iyi yayın saati şimdilik 03:00 (medyan 443 izlenme, 2 video).",
   "Ömür Dediğin: en iyi yayın saati şimdilik 11:00 (medyan 951 izlenme, 18 video).",
   "Yolu Seç !: en iyi yayın saati şimdilik 12:00 (medyan 6912 izlenme, 3 video).",
-  "Nasıl Yapıldı: en iyi yayın saati şimdilik 13:00 (medyan 1020 izlenme, 33 video).",
+  "Nasıl Yapıldı: en iyi yayın saati şimdilik 13:00 (medyan 1020 izlenme, 35 video).",
   "LVL MAX: en iyi yayın saati şimdilik 05:00 (medyan 8 izlenme, 2 video).",
   "Wild Path: en iyi yayın saati şimdilik 03:00 (medyan 0 izlenme, 2 video).",
   "Camino Salvaje: en iyi yayın saati şimdilik 04:00 (medyan 0 izlenme, 2 video).",

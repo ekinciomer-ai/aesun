@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-25T17:59+03:00",
+ "olusturma": "2026-12-25T18:09+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -208,7 +208,7 @@
    "karar": "DEĞİŞTİR",
    "neden": "son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir",
    "olculen": 29,
-   "erken": 2,
+   "erken": 3,
    "medyan_48sa": 58,
    "tutma_orani": 34,
    "izlenme_yuzde": 55,
@@ -464,7 +464,7 @@
    "karar": "SÜRDÜR",
    "neden": "tutma oranı %40",
    "olculen": 15,
-   "erken": 1,
+   "erken": 2,
    "medyan_48sa": 558,
    "tutma_orani": 40,
    "izlenme_yuzde": 62,
@@ -607,7 +607,7 @@
    "karar": "SÜRDÜR",
    "neden": "tutma oranı %28",
    "olculen": 18,
-   "erken": 2,
+   "erken": 3,
    "medyan_48sa": 54,
    "tutma_orani": 28,
    "izlenme_yuzde": 45,
@@ -672,12 +672,12 @@
    "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 1,
    "erken": 1,
-   "medyan_48sa": 158,
+   "medyan_48sa": 147,
    "tutma_orani": 0,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "Your Blood Cells Threw Away Their Own DNA 🩸 #shorts",
-    "i48": 158
+    "i48": 147
    }
   },
   {
@@ -687,7 +687,7 @@
    "neden": "videoların %100'i tuttu (eşik 230 izlenme / 48 sa)",
    "olculen": 3,
    "erken": 3,
-   "medyan_48sa": 322,
+   "medyan_48sa": 324,
    "tutma_orani": 100,
    "izlenme_yuzde": 46,
    "en_iyi": {
@@ -970,7 +970,7 @@
    "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 2,
    "erken": 3,
-   "medyan_48sa": 1326,
+   "medyan_48sa": 1327,
    "tutma_orani": 50,
    "izlenme_yuzde": null,
    "en_iyi": {
@@ -997,12 +997,12 @@
    "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 1,
    "erken": 0,
-   "medyan_48sa": 387,
+   "medyan_48sa": 391,
    "tutma_orani": 100,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "Bu binalar depremde sallanmıyor! Altlarında ne var? #shorts",
-    "i48": 387
+    "i48": 391
    }
   },
   {
@@ -1123,7 +1123,7 @@
    "karar": "SÜRDÜR",
    "neden": "kanalın ana izlenme/saat lokomotifi (son 3 video eşik altında, en yüksek izlenmeli konular öncelikli)",
    "olculen": 42,
-   "erken": 5,
+   "erken": 6,
    "medyan_48sa": 4,
    "tutma_orani": 5,
    "izlenme_yuzde": 60,
@@ -1554,7 +1554,7 @@
    "karar": "SÜRDÜR",
    "neden": "kanalın ana izlenme/saat lokomotifi (son 3 video eşik altında, en yüksek izlenmeli konular öncelikli)",
    "olculen": 22,
-   "erken": 1,
+   "erken": 2,
    "medyan_48sa": 3967,
    "tutma_orani": 9,
    "izlenme_yuzde": 81,
@@ -1662,18 +1662,18 @@
   }
  ],
  "esikler": {
-  "Estudio Antiguo": 238,
-  "LVL MAX": 3315,
   "Kozmos Lab": 230,
-  "TL_TR": 50,
-  "Antik Stüdyo": 637,
   "Nasıl Yapıldı": 261,
-  "Ancient Studio": 219,
-  "Ömür Dediğin": 285,
-  "Yolu Seç !": 75573,
-  "Wild Path": 50,
   "Kozmos Lab TR": 333,
-  "Camino Salvaje": 50
+  "Ancient Studio": 219,
+  "Yolu Seç !": 75573,
+  "LVL MAX": 3315,
+  "Antik Stüdyo": 637,
+  "Estudio Antiguo": 238,
+  "Wild Path": 50,
+  "Camino Salvaje": 50,
+  "Ömür Dediğin": 285,
+  "TL_TR": 50
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1841,7 +1841,7 @@
    },
    "18:00": {
     "n": 10,
-    "medyan": 159
+    "medyan": 162
    },
    "19:00": {
     "n": 32,
@@ -1859,7 +1859,7 @@
   "Kozmos Lab": {
    "00:00": {
     "n": 1,
-    "medyan": 158
+    "medyan": 147
    },
    "02:00": {
     "n": 15,
@@ -1875,7 +1875,7 @@
    },
    "16:00": {
     "n": 2,
-    "medyan": 308
+    "medyan": 309
    },
    "17:00": {
     "n": 1,

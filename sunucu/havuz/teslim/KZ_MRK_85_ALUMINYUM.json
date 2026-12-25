@@ -1,0 +1,45 @@
+{
+ "kod": "KZ_MRK_85_ALUMINYUM",
+ "kanal": "KZ_TR",
+ "platformlar": [
+  "youtube"
+ ],
+ "format": "Short",
+ "seri": "Merak Lab",
+ "dil": "tr",
+ "kategori": "27",
+ "sentetik": true,
+ "ekran_yazisi": "tasarim",
+ "ureten": "Claude",
+ "hedef_kitle": "Türkiye, 16-45, bilim/teknoloji/enerji meraklıları",
+ "konu": "Yüksek gerilim telleri neden bakır değil? ⚡🔩 #shorts",
+ "grup": "KZ_MRK",
+ "amac": "Merak Lab serisi: soru kancası + 3D mekanizma + adım adım hesap + net cevap (chionglab formatının Kozmos Lab uyarlaması). Ölçüt: izlemeyi seçme ≥%55, ortalama izleme ≥%70, yorum sayısı.",
+ "baslik": "Yüksek gerilim telleri neden bakır değil? ⚡🔩 #shorts",
+ "aciklama": "Bakır elektriği alüminyumdan iyi iletir; yine de havai hat telleri alüminyumdur.\n\nHat telinde kullanılan 1350 alüminyumun iletkenliği bakırın ≈ %61'i (IACS). Aynı direnç için kesit ≈ 1,64 kat geniş olmalı. Ama yoğunluk: alüminyum 2,70, bakır 8,96 g/cm³ (1 litre ≈ 2,7 kg / ≈ 9 kg). 1,64 × 2,70 ÷ 8,96 ≈ 0,49 → aynı iş, yaklaşık yarı ağırlık (ağırlık başına alüminyum bakırın iki katı iletir).\n\nÖrnek: 1 km, 400 mm² bakır tel ≈ 3,6 ton; aynı dirençte alüminyum (≈ 656 mm²) ≈ 1,8 ton; fark ≈ 1,8 ton ≈ 95 damacana (19 L) su. Uzun açıklıklarda dayanım için alüminyum teller çelik bir çekirdeğin çevresine örülür (ACSR).\n\nEvindeki kablolar neden bakır? Yorumlara yaz 👇\n\nAnimasyon şematiktir; 400 mm² örnek kesittir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: Prysmian TransPowr AAC/TW veri sayfası (1350 alüminyum, %61,2 IACS); Engineers Edge – Aluminum Electrical Conductors; Royal Society of Chemistry Periodic Table (alüminyum 2,70, bakır 8,96 g/cm³).\n\n#kozmoslab #elektrik #mühendislik #alüminyum #bakır #enerji #bilim #merak #shorts",
+ "etiketler": [
+  "yüksek gerilim",
+  "elektrik hattı",
+  "alüminyum",
+  "bakır",
+  "iletkenlik",
+  "mühendislik",
+  "enerji",
+  "merak lab",
+  "kozmos lab",
+  "shorts"
+ ],
+ "kaynaklar": [
+  "Prysmian TransPowr AAC/TW Bare Overhead Conductor (US) veri sayfası: 'Based on a conductivity of 61.2% (minimum lot average) IACS at 20°C'",
+  "Engineers Edge – Aluminum Electrical Conductors: 1350-H19 tel min. %61,0 IACS; 'on a volume basis, the conductivity of aluminum is about 62 percent (or less) that of copper'; 'on a weight basis, aluminum has twice the electrical conductance of copper'; 'the necessary strength for long spans obtained by stranding aluminum wires about a core wire of steel (ACSR)'",
+  "Royal Society of Chemistry Periodic Table: alüminyum yoğunluğu 2,70 g/cm³ ('often used in electrical transmission lines'), bakır 8,96 g/cm³ (LibreTexts B7 Density of Elements ile aynı)",
+  "Hesap: 1 ÷ 0,61 = 1,64 kesit; 1,64 × 2,70 ÷ 8,96 = 0,494; 400 mm² × 1.000 m = 0,4 m³ × 8.960 = 3.584 kg; 656 mm² × 1.000 m × 2.700 = 1.771 kg; fark 1.813 kg ÷ 19 kg (damacana) ≈ 95"
+ ],
+ "lisans": {
+  "muzik": "özgün, kodla sentez (numpy) atmosfer + efektler, telif yok",
+  "gorsel": "kodla üretilmiş özgün 3D animasyon (three.js); gezegen dokuları kodla üretildi (kara maskesi: global-land-mask/GLOBE, kamu malı veri)",
+  "ses": "Google Gemini TTS (onaylı ses kütüphanesi), yapay zekâ sesi"
+ },
+ "kaynak_dosya": "/opt/aesun/video_bekleyen/KZ_MRK_85_ALUMINYUM.mp4",
+ "kaynak_url": "https://raw.githubusercontent.com/ekinciomer-ai/aesun/video-onizleme/KZ_MRK_85_ALUMINYUM.mp4"
+}

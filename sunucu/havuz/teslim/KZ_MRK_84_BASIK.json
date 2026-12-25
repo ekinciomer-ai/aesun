@@ -1,0 +1,45 @@
+{
+ "kod": "KZ_MRK_84_BASIK",
+ "kanal": "KZ_TR",
+ "platformlar": [
+  "youtube"
+ ],
+ "format": "Short",
+ "seri": "Merak Lab",
+ "dil": "tr",
+ "kategori": "27",
+ "sentetik": true,
+ "ekran_yazisi": "tasarim",
+ "ureten": "Claude",
+ "hedef_kitle": "Türkiye, 16-45, bilim/teknoloji/enerji meraklıları",
+ "konu": "Jüpiter neden tam yuvarlak değil? 🪐🌀 #shorts",
+ "grup": "KZ_MRK",
+ "amac": "Merak Lab serisi: soru kancası + 3D mekanizma + adım adım hesap + net cevap (chionglab formatının Kozmos Lab uyarlaması). Ölçüt: izlemeyi seçme ≥%55, ortalama izleme ≥%70, yorum sayısı.",
+ "baslik": "Jüpiter neden tam yuvarlak değil? 🪐🌀 #shorts",
+ "aciklama": "Jüpiter fotoğraflarda yuvarlak görünür ama aslında basıktır.\n\nNASA NSSDC Jüpiter veri sayfası: ekvator yarıçapı 71.492 km, kutup yarıçapı 66.854 km, basıklık 0,06487 (≈ %6,5), dönüş süresi 9,925 saat (≈ 9 sa 55 dk). Ekvator çevresi 2π × 71.492 ≈ 449.197 km (≈ 1.000 kez İstanbul–Ankara); hız 449.197 ÷ 9,925 ≈ 45.260 km/sa (yolcu uçağı ≈ 900 km/sa → ≈ 50 kat). Dünya'nın ekvatoru (6.378,1 km, 23,93 sa) ≈ 1.674 km/sa → Jüpiter ≈ 27 kat hızlı.\n\nHızlı dönüş ekvatoru dışa doğru şişirir: ekvator çapı 142.984 km, kutuptan kutba 133.708 km, fark ≈ 9.276 km (Dünya çapının ≈ ¾'ü). 1 metrelik top Jüpiter kadar basık olsa 6,5 cm, Dünya kadar basık olsa ≈ 3 mm ezik olurdu.\n\nSence Satürn daha mı basık? Yorumlara yaz 👇\n\nAnimasyon şematiktir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: NASA NSSDC Jupiter Fact Sheet; NASA NSSDC Earth Fact Sheet; NASA NSSDC Notes on the Fact Sheets (basıklık tanımı).\n\n#kozmoslab #jüpiter #uzay #gezegen #astronomi #bilim #merak #shorts",
+ "etiketler": [
+  "jüpiter",
+  "gezegen",
+  "uzay",
+  "astronomi",
+  "basıklık",
+  "dönüş hızı",
+  "bilim",
+  "merak lab",
+  "kozmos lab",
+  "shorts"
+ ],
+ "kaynaklar": [
+  "NASA NSSDC Jupiter Fact Sheet (son güncelleme 2 Ekim 2024): ekvator yarıçapı (1 bar) 71.492 km, kutup yarıçapı 66.854 km, ellipticity (flattening) 0,06487 (Dünya 0,00335; oran 19,36), yıldız dönüş süresi 9,9250 sa (System III), gün uzunluğu 9,9259 sa",
+  "NASA NSSDC Earth Fact Sheet: ekvator yarıçapı 6.378,1 km, kutup yarıçapı 6.356,8 km, yıldız dönüş süresi 23,9345 sa, basıklık 0,00335",
+  "NASA NSSDC Notes on the Fact Sheets: 'Ellipticity (Flattening) – The ratio (equatorial − polar radius)/(equatorial radius)'",
+  "Hesap: 2π × 71.492 = 449.197 km; ÷ 9,925 sa = 45.260 km/sa; ÷ 900 km/sa (yolcu uçağı seyir, #11 ile aynı) ≈ 50; 2π × 6.378,1 = 40.075 km ÷ 23,9345 = 1.674 km/sa → 45.260 ÷ 1.674 ≈ 27; 449.197 ÷ 450 (İstanbul–Ankara) ≈ 998; çaplar 142.984 − 133.708 = 9.276 km; ÷ 12.756 (Dünya çapı) ≈ 0,73; 1 m × 0,06487 = 6,5 cm, × 0,00335 = 3,4 mm"
+ ],
+ "lisans": {
+  "muzik": "özgün, kodla sentez (numpy) atmosfer + efektler, telif yok",
+  "gorsel": "kodla üretilmiş özgün 3D animasyon (three.js); gezegen dokuları kodla üretildi (kara maskesi: global-land-mask/GLOBE, kamu malı veri)",
+  "ses": "Google Gemini TTS (onaylı ses kütüphanesi), yapay zekâ sesi"
+ },
+ "kaynak_dosya": "/opt/aesun/video_bekleyen/KZ_MRK_84_BASIK.mp4",
+ "kaynak_url": "https://raw.githubusercontent.com/ekinciomer-ai/aesun/video-onizleme/KZ_MRK_84_BASIK.mp4"
+}

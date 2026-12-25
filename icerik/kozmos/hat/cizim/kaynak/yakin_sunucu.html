@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Kozmos Lab · Çizim Seti · Yakındaki sunucu</title>
+<link rel="stylesheet" href="lib/pafta.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head><body>
+<script type="module">
+import {pafta} from './lib/pafta.js';
+const KQ=new URLSearchParams(location.search).get('kare')||'kapak';
+const P = pafta({ad:'İçerik Dağıtım Ağı', no:'KZ-CDN-001', kart:'İNTERNET · VİDEONUN KOPYALARI', golge:46, zemin:KQ==='kapak'?-1:-7,
+  fazlar:[['KOPYALA','--in'],['DAĞIT','--co'],['BUL','--pw'],['İZLE','--blue']], ticks:['ana depo','kablo','kopya','sunucu','telefon']}, {
+  kapak:{on:[0,1,2,3], ortho:58, cam:[40,52,58], look:[0,1,0], sheet:'1 / 3', scale:'TEMSİLİ',
+    h1:'Video <em>yan mahalleden</em> gelir.',
+    lede:'Aynı videonun kopyaları dünyanın birçok yerinde durur. İzle dediğinde istek, sana yakın bir kopyaya yönlendirilir.',
+    figtag:'FIG. 01', figtxt:'İçerik dağıtım ağı · genel görünüş', figshow:'AKIŞ · KOPYA', pn:'01–05', pt:'Tüm ağ', pq:'"kopyala, dağıt, yakından ver"'},
+  yol:{on:[1,2], cam:[4,8,27], look:[0,-.4,0], fov:44, sheet:'2 / 3', scale:'TEMSİLİ',
+    h1:'Işık bile <em>zaman ister</em>.',
+    lede:'Cam kablodaki ışık çok hızlıdır, ama mesafe gecikmeye eklenir. Yol kısaldıkça cevap erken gelir.',
+    figtag:'FIG. 02', figtxt:'Uzak yol ve yakın yol', figshow:'KESİT · YOLLAR', pn:'01–05', pt:'Mesafe', pq:'"uzak bekletir, yakın yetişir"'},
+  kopya:{on:[0,3], dark:true, cam:[6,9,25], look:[0,.3,0], fov:44, sheet:'3 / 3', scale:'TEMSİLİ',
+    h1:'Popüler olan <em>hazır bekler</em>.',
+    lede:'Video birkaç saniyelik parçalara bölünür. Çok istenenler yakındaki sunucuda durur, olmayan parça ana depodan getirilir.',
+    figtag:'FIG. 03', figtxt:'Yakındaki sunucu · gece paftası', figshow:'KESİT · AKIŞ', pn:'01–05', pt:'Kopyalar', pq:'"parçala, sakla, sırayla ver"'},
+});
+const {THREE, KARE, M, box, cyl, rod, pipe, ghost, arrow, heat, mat, add} = P;
+let LBL=[], NOTES=[]; let _r=9; const rnd=()=>((_r=(_r*16807)%2147483647)/2147483647);
+const isik=(c,k=.9)=>mat(c,{emissive:c,emissiveIntensity:k});
+const yesil=isik(0x22c55e), kirmizi=isik(0xef4444), mavi=isik(0x3b82f6,.5), turuncu=isik(0xf08a1c,.6);
+// sunucu rafı: taban ortası (x,z), ışık rengi
+function raf(x,z,{y=0,w=2.2,h=6,d=2.6,n=8,led=yesil,govde=M.motor}={}){
+  box(w,h,d,govde,[x,y+h/2,z],{edge:.8});
+  for (let i=0;i<n;i++){ const yy=y+h*(i+.6)/(n+.2); box(w*.84,h/n*.66,.12,M.frame,[x,yy,z+d/2+.03],{edge:.45,shadow:false});
+    for (let k=0;k<2;k++) add(new THREE.SphereGeometry(.085*w/2.2,10,8),k&&led===yesil?mavi:led,[x+w*(.24+k*.1),yy,z+d/2+.13],{edge:0,shadow:false});
+    for (let k=0;k<4;k++) box(w*.07,h/n*.3,.04,M.dark,[x-w*.3+k*w*.11,yy,z+d/2+.1],{edge:0,shadow:false}); }
+}
+function telefon(x,y,z,s=1,ry=.5){ const g=new THREE.Group(); P.S.add(g); g.position.set(x,y,z); g.rotation.set(-.35,ry,0); g.scale.setScalar(s);
+  add(new THREE.BoxGeometry(1.1,2.1,.16),M.motor,[0,1.05,0],{edge:.8,parent:g}); add(new THREE.BoxGeometry(.94,1.8,.03),mavi,[0,1.08,.1],{edge:0,parent:g}); for(let i=0;i<3;i++) add(new THREE.BoxGeometry(.7-.16*i,.13,.02),mat(0xffffff),[-.06*i,1.6-i*.3,.13],{edge:0,parent:g,shadow:false}); add(new THREE.BoxGeometry(.5,.24,.02),turuncu,[0,.5,.13],{edge:0,parent:g,shadow:false}); }
+// yol: ince boru + üstünde istek topları
+function yol(pts,m,n,top,{r=.11,b=.26}={}){ pipe(pts,r,m,60); const c=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)),false,'catmullrom',.1); for(let i=0;i<n;i++){ const p=c.getPointAt((i+.5)/n); add(new THREE.SphereGeometry(b,16,12),top,[p.x,p.y,p.z],{edge:0}); } }
+const gri=mat(0x94a3b8,{metalness:.3});
+// video parçası: ince levha + oynat üçgeni (yüzü +z)
+const UC=(()=>{ const s=new THREE.Shape(); s.moveTo(-.4,-.48); s.lineTo(.52,0); s.lineTo(-.4,.48); s.closePath(); return new THREE.ExtrudeGeometry(s,{depth:.06,bevelEnabled:false}); })();
+function parca(x,y,z,s=1,{m=mat(0xf8fafc,{emissive:0x94a3b8,emissiveIntensity:.15}),u=turuncu,ry=0,rx=0}={}){ const g=new THREE.Group(); P.S.add(g); g.position.set(x,y,z); g.rotation.set(rx,ry,0); g.scale.setScalar(s); add(new THREE.BoxGeometry(1.7,1.15,.14),m,[0,0,0],{edge:.8,parent:g}); const o=add(UC,u,[0,0,.08],{edge:0,parent:g,shadow:false}); o.scale.set(.62,.62,1); return g; }
+const kara=(x,z,w,d,m)=>{ const s=new THREE.Shape(), n=60; for(let i=0;i<=n;i++){ const a=i/n*Math.PI*2, k=1+.09*Math.sin(3*a+x)+.06*Math.sin(5*a+z), q=Math.pow(Math.pow(Math.abs(Math.cos(a)),3.2)+Math.pow(Math.abs(Math.sin(a)),3.2),-1/3.2); const px=Math.cos(a)*q*k*w/2, py=Math.sin(a)*q*k*d/2; i?s.lineTo(px,py):s.moveTo(px,py); } add(new THREE.ExtrudeGeometry(s,{depth:.8,bevelEnabled:false}),m,[x,-.05,z],{rot:[Math.PI/2,0,0],edge:.8,thr:40}); };
+const ev=(x,z,s=1)=>{ box(2.6*s,2*s,2.4*s,M.body,[x,s,z],{edge:.8}); add(new THREE.ConeGeometry(2.15*s,1.4*s,4),mat(0xc2452d,{roughness:.7}),[x,2.7*s,z],{rot:[0,Math.PI/4,0],edge:.8}); box(.6*s,1.1*s,.08,M.motor,[x-.5*s,.55*s,z+1.23*s],{edge:.4}); box(.7*s,.6*s,.08,isik(0xfbbf24,.6),[x+.6*s,1.2*s,z+1.23*s],{edge:.5}); };
+
+if (KARE==='kapak'){
+  box(56,.5,33,mat(0xbfe3f7,{roughness:.35}),[0,-.75,0],{edge:.5});
+  for(let i=0;i<26;i++){ const x=-26+rnd()*52,z=-15+rnd()*30,L=[]; for(let k=0;k<=16;k++) L.push([x+k*.16,-.46,z+Math.sin(k*.8)*.14]); P.lines(L,0x7cc4ea,2.4,.9); }
+  const yer=mat(0xe9f1dc,{roughness:.9});
+  kara(-17.5,-3,17,19,yer); kara(16.5,6.5,19,15,yer); kara(12,-11,13,8,yer); kara(-6,12.2,12,6.5,yer);
+  // ana depo
+  box(13,.4,12,M.concrete,[-17.5,.2,-4],{edge:.6}); for(let k=0;k<3;k++) for(let i=0;i<4;i++) raf(-21.6+i*2.8,-8.2+k*3.9,{y:.4,w:2.3,h:6.4,d:2,n:7}); box(12.6,.4,11.4,mat(0x2563eb,{transparent:true,opacity:.16,depthWrite:false}),[-17.5,8.3,-4],{edge:.8}); for(const x of [-23.4,-11.6]) for(const z of [-9.4,1.4]) rod([x,8.2,z],[x,.3,z],.18,M.frame,{edge:0});
+  parca(-17.5,10.8,-2,2.3,{ry:.6});
+  // kopya sunucuları
+  const kop=(x,z,h=4.6)=>{ box(4.6,.35,3.4,M.concrete,[x,.17,z],{edge:.6}); for(const s of [-1,1]) raf(x+s*1.05,z,{y:.35,w:1.8,h,d:1.8,n:6,govde:M.accent}); parca(x,h+1.7,z,1.35,{ry:.6}); };
+  kop(12,-11); kop(-6,12); kop(12.4,5.2,5.2);
+  const kb=mat(0xfdba74); yol([[-11.4,1.2,-6],[-6,.2,-9],[2,.2,-11.6],[9.4,1.2,-11]],kb,7,turuncu,{r:.16,b:.36}); yol([[-12,1.2,1.6],[-10,.2,5],[-8,.2,8],[-6.6,1.2,10.4]],kb,4,turuncu,{r:.16,b:.36}); yol([[-11.2,1.2,-2],[-5,.2,-1],[3,.2,2],[9.8,1.2,4.8]],kb,8,turuncu,{r:.16,b:.36});
+  // ev + telefonlar
+  ev(21,3.4,1.25); ev(18.2,1.4,.9); for(let i=0;i<3;i++) telefon(17.2+i*2.6,.1,8.6+i*.7,1.55,.65); yol([[14.9,1.6,5.8],[16.2,1.2,7.2],[17,1.5,8.4]],mat(0x7dd3fc),3,isik(0x0ea5e9,.4),{r:.15,b:.32});
+  arrow([-1,1.7,.4],[1,0,.32],'co',.9); arrow([-1.6,1.7,-10.6],[1,0,-.25],'co',.9);
+  LBL=[{n:1,t:'Ana depo',a:[-19,6.8,2]},{n:2,t:'Kopya yolları',a:[1,.4,1.4]},{n:3,t:'Yakındaki sunucu',a:[12.4,4.4,6.2]},{n:4,t:'Telefon',a:[19.8,1.8,9.4]},{n:5,t:'Başka bir ülke',a:[11,3.6,-10]}];
+}
+if (KARE==='yol'){
+  // üstte: cam kablo kesiti, içinden geçen ışık
+  const Y=5.7, HT=[0,0,Math.PI/2], kab=(x0,x1,r,m)=>add(new THREE.CylinderGeometry(r,r,x1-x0,56),m,[(x0+x1)/2,Y,0],{rot:HT,thr:40,edge:.9});
+  kab(-10,-5.6,1.75,M.motor); kab(-5.6,-3.2,1.4,mat(0xb87333,{metalness:.7,roughness:.35})); kab(-3.2,-1,1.05,M.steel); kab(-1,8.6,.72,mat(0xbfe8ff,{transparent:true,opacity:.42,roughness:.05,depthWrite:false})); kab(-1,9.3,.2,isik(0xfacc15,.9));
+  for(let i=0;i<5;i++){ const o=add(new THREE.SphereGeometry(.44,24,16),isik(0xf59e0b,.9),[.6+i*1.9,Y,0],{edge:0}); o.scale.x=1.7; } arrow([10.1,Y,0],[1,0,0],'co',.8);
+  // altta: uzun yol / kısa yol
+  const F=-4.9; box(4.6,.6,5,M.concrete,[-8.6,F-.3,-1.6],{edge:.7}); for(const s of [-1,1]) raf(-8.6+s*1.05,-2,{y:F,w:1.8,h:4.6,d:2,n:6});
+  box(6.6,.6,7.4,M.concrete,[7.8,F-.3,.2],{edge:.7}); telefon(8.6,F+.05,1.8,1.7,-.25);
+  raf(6.2,-2,{y:F,w:1.9,h:3.6,d:1.9,n:5,govde:M.accent});
+  const den=mat(0x7cc4ea,{transparent:true,opacity:.5,roughness:.2,depthWrite:false}); box(10.4,1.1,5,den,[-1.1,F-1,-1.6],{edge:.6});
+  const uz=[[-6.4,F+1.1,-1.2],[-5.4,F+.1,-.4],[-3.8,F-1.1,.2],[-1,F-1.3,.4],[1.8,F-1.1,.6],[3.6,F+.2,1.1],[5,F+1.1,1.9],[7.4,F+1.2,2.1]]; yol(uz,mat(0xfdba74),11,isik(0xf59e0b,.7),{r:.13,b:.24});
+  yol([[7.2,F+1.9,-1.4],[8.6,F+2.6,-.6],[9.4,F+2.6,.8],[9.2,F+2.4,1.5]],mat(0x7dd3fc),3,isik(0x0ea5e9,.5),{r:.13,b:.22});
+  // mesafe ölçüsü
+  P.lines([[-6.2,-1.3,.4],[5,-1.3,.4]],0xe2482d,4); arrow([-6.4,-1.3,.4],[-1,0,0],'pw',.5); arrow([5.2,-1.3,.4],[1,0,0],'pw',.5); for(const x of [-6.9,5.7]) P.lines([[x,-2,.4],[x,-.6,.4]],0xe2482d,3);
+  NOTES=[{a:[3.4,Y+.9,0],t:'200.000 km / sn',c:'--co',dy:-22},{a:[-.7,-1.3,.4],t:'8000 km',c:'--pw',dy:-14},{a:[-.7,-2,.4],t:'GİDİŞ DÖNÜŞ ≥ 80 ms',c:'--pw',dy:26}];
+  LBL=[{n:1,t:'Uzak depo',a:[-9,F+3.4,-1]},{n:2,t:'Uzun yol',a:[-1,F-1.2,.6]},{n:3,t:'Işık',a:[2.5,Y+.1,.5]},{n:4,t:'Yakındaki sunucu',a:[6.2,F+3.75,-1]},{n:5,t:'Telefon',a:[9.0,F+.5,2.4]}];
+}
+if (KARE==='kopya'){
+  const G=-4.4; const pm=mat(0xe2e8f0,{emissive:0x94a3b8,emissiveIntensity:.35});
+  // yakındaki sunucu: açık raf, içinde hazır parçalar
+  box(8.4,.4,4,M.concrete,[-1.6,G,0],{edge:.7}); for(const x of [-5.6,2.4]) box(.3,8.6,3.4,M.motor,[x,G+4.4,0],{edge:.9}); for(let i=0;i<5;i++) box(7.8,.16,3.2,isik(0x0891b2,.55),[-1.6,G+.3+i*2.06,0],{edge:.7}); box(7.8,8.4,.12,mat(0x0f1d33),[-1.6,G+4.4,-1.6],{edge:.4});
+  for(let r=0;r<4;r++) for(let c=0;c<4;c++){ const x=-4.55+c*1.96,y=G+1.12+r*2.06; if(r===1&&c===2){ ghost(new THREE.BoxGeometry(1.7,1.15,.2),[x,y,.7],[0,0,0],[.22,.16]); continue; } parca(x,y,.7,1,{m:pm}); }
+  // telefon + sıradaki parçalar
+  telefon(8.4,G-.2,1.4,2.5,-.3); for(let i=0;i<3;i++) parca(3.7+i*1.55,G+1.35+Math.sin(i*1.1)*.15,2.1+i*.25,.66,{m:pm,u:isik(0x22d3ee,.9),ry:.1}); pipe([[2.6,G+.7,2],[4.8,G+.7,2.2],[7.2,G+.8,2.3]],.07,isik(0x22d3ee,.7),30); arrow([7.35,G+.8,2.3],[1,0,0],0x22d3ee,.42);
+  // ana depo (uzakta, solda) → eksik parça
+  for(let i=0;i<2;i++) raf(-10.2+i*1.7,-3.4,{y:G+.4,w:1.5,h:5,d:1.6,n:6}); pipe([[-8.6,G+2.2,-2],[-7.6,G+3.1,1.2],[-4,G+3.2,2.6],[-1.4,G+3.2,2.2]],.08,isik(0xf59e0b,.8),40); parca(-5.4,G+3.25,2.7,.8,{m:pm}); arrow([-1.2,G+3.2,2.15],[1,.05,-.35],0xf59e0b,.5);
+  // gece kopyası: ay + yukarıdan inen parça dizisi
+  add(new THREE.SphereGeometry(1.15,36,26),isik(0xfef3c7,.75),[8.2,7.4,-3],{edge:0}); add(new THREE.SphereGeometry(1.05,36,26),mat(0x0b1526,{emissive:0x0b1526,emissiveIntensity:1}),[7.65,7.7,-2.3],{edge:0}); for(let i=0;i<14;i++) add(new THREE.SphereGeometry(.06+rnd()*.05,10,8),isik(0xffffff,1),[-9+rnd()*19,5.6+rnd()*3.6,-5],{edge:0,shadow:false});
+  const yay=[[-9.6,G+5.9,-3],[-8.4,6.2,-1.4],[-5.6,7.4,0],[-3,6.9,.2],[-1.8,5.6,.3]]; pipe(yay,.07,isik(0x818cf8,.8),50); const cv=new THREE.CatmullRomCurve3(yay.map(p=>new THREE.Vector3(...p)),false,'catmullrom',.1); for(let i=0;i<5;i++){ const p=cv.getPointAt(.18+i*.165); parca(p.x,p.y+.15,p.z+.2,.62,{m:pm,u:isik(0x818cf8,1)}); } arrow([-1.75,5.1,.3],[.05,-1,0],0x818cf8,.5);
+  NOTES=[{a:[8.2,5.9,-3],t:'GECE',c:'--co',dy:12}];
+  LBL=[{n:1,t:'Sıradaki parçalar',a:[5.3,G+.75,2.4]},{n:2,t:'Hazır parçalar',a:[1.6,G+7.6,.8]},{n:3,t:'Eksik parça',a:[-5.8,G+3.2,2.8]},{n:4,t:'Gece kopyası',a:[-5.6,7.6,.2]},{n:5,t:'Ana depo',a:[-9.6,G+3.4,-2.5]}];
+}
+P.bitir(LBL, NOTES);
+</script>
+</body></html>

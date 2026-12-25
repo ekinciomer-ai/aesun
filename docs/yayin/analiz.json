@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-25T15:55+03:00",
+ "olusturma": "2026-12-25T16:06+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -669,13 +669,16 @@
    "kanal": "Kozmos Lab",
    "seri": "Kozmos Lab · Inside the Body",
    "karar": "DENE",
-   "neden": "0 ölçülmüş video var, karar için en az 3 gerekli",
-   "olculen": 0,
-   "erken": 2,
-   "medyan_48sa": null,
-   "tutma_orani": null,
+   "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
+   "olculen": 1,
+   "erken": 1,
+   "medyan_48sa": 147,
+   "tutma_orani": 0,
    "izlenme_yuzde": null,
-   "en_iyi": null
+   "en_iyi": {
+    "baslik": "Your Blood Cells Threw Away Their Own DNA 🩸 #shorts",
+    "i48": 147
+   }
   },
   {
    "kanal": "Kozmos Lab",
@@ -683,8 +686,8 @@
    "karar": "ARTIR",
    "neden": "videoların %100'i tuttu (eşik 230 izlenme / 48 sa)",
    "olculen": 3,
-   "erken": 2,
-   "medyan_48sa": 256,
+   "erken": 3,
+   "medyan_48sa": 260,
    "tutma_orani": 100,
    "izlenme_yuzde": 46,
    "en_iyi": {
@@ -1552,7 +1555,7 @@
    "neden": "kanalın ana izlenme/saat lokomotifi (son 3 video eşik altında, en yüksek izlenmeli konular öncelikli)",
    "olculen": 22,
    "erken": 1,
-   "medyan_48sa": 3922,
+   "medyan_48sa": 3935,
    "tutma_orani": 9,
    "izlenme_yuzde": 81,
    "en_iyi": {
@@ -1659,18 +1662,18 @@
   }
  ],
  "esikler": {
-  "Camino Salvaje": 50,
-  "TL_TR": 50,
-  "LVL MAX": 3315,
-  "Kozmos Lab": 230,
-  "Estudio Antiguo": 238,
-  "Wild Path": 50,
-  "Ömür Dediğin": 285,
-  "Ancient Studio": 219,
-  "Antik Stüdyo": 637,
-  "Nasıl Yapıldı": 261,
+  "Yolu Seç !": 75573,
   "Kozmos Lab TR": 333,
-  "Yolu Seç !": 75573
+  "Nasıl Yapıldı": 261,
+  "Ömür Dediğin": 285,
+  "TL_TR": 50,
+  "Kozmos Lab": 230,
+  "LVL MAX": 3315,
+  "Antik Stüdyo": 637,
+  "Ancient Studio": 219,
+  "Camino Salvaje": 50,
+  "Estudio Antiguo": 238,
+  "Wild Path": 50
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1838,7 +1841,7 @@
    },
    "18:00": {
     "n": 10,
-    "medyan": 158
+    "medyan": 159
    },
    "19:00": {
     "n": 32,
@@ -1854,6 +1857,10 @@
    }
   },
   "Kozmos Lab": {
+   "00:00": {
+    "n": 1,
+    "medyan": 147
+   },
    "02:00": {
     "n": 15,
     "medyan": 31
@@ -1868,7 +1875,7 @@
    },
    "16:00": {
     "n": 2,
-    "medyan": 275
+    "medyan": 277
    },
    "17:00": {
     "n": 1,

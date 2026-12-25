@@ -295,7 +295,9 @@ Her parti: 3 konu kartı + 3 TTS metni + 3 önizleme isteği tek commit. Ömer �
 - Not: Süreler 59/53/65 sn (Gemini Puck/Charon/Puck), sesler ilk denemede tam, render 38 işin hepsi başarılı; havuza teslim, onay bekliyor. YM_22 hedefin biraz üstünde (87 kelime). Yönetici raporu yine plan saati vermedi ("PLAN None") — üç gündür aynı.
 
 ## Parti 42 — Karışık formatlar (2026-12-25)
-- [~] NY_EN_24_PAY · GSYH'den en büyük payı alan 5 il (TÜİK İl Bazında GSYH 2025): Bursa %3,7, Kocaeli %3,8, İzmir %5,8, Ankara %10,2, İstanbul %29,2 (ilk 5 il %52,7; Bayburt %0,06) — kanca: "Ekonominin yarısından fazlası 5 ilde"
-- [~] NY_SQ_25_ILCE · Bilgi şıklı soru "Bu ilçe hangi ilde?": Kuşadası (Aydın; Güvercinada'ya yolla bağlı), Avanos (Nevşehir; Kızılırmak kiliyle çömlek), Bodrum (Muğla; Halikarnas Mozolesi, 7 harikadan) — kanca: "7 harikadan biri bir ilçemizdeydi"
-- [~] NY_HF_26_HATIRLA · Görsel hafıza "5 saniye bak, rengi hatırla": Kocaeli, Kahramanmaraş, Düzce (+Manisa, Trabzon) — mavi/mor/yeşil soruldu; bilgiler SEKA kağıt müzesi, Maraş dondurması (keçi sütü + salep), en genç il Düzce (1999)
+- [x] NY_EN_24_PAY · GSYH'den en büyük payı alan 5 il (TÜİK İl Bazında GSYH 2025): Bursa %3,7, Kocaeli %3,8, İzmir %5,8, Ankara %10,2, İstanbul %29,2 (ilk 5 il %52,7; Bayburt %0,06) — kanca: "Ekonominin yarısından fazlası 5 ilde"
+- [x] NY_SQ_25_ILCE · Bilgi şıklı soru "Bu ilçe hangi ilde?": Kuşadası (Aydın; Güvercinada'ya yolla bağlı), Avanos (Nevşehir; Kızılırmak kiliyle çömlek), Bodrum (Muğla; Halikarnas Mozolesi, 7 harikadan) — kanca: "7 harikadan biri bir ilçemizdeydi"
+- [x] NY_HF_26_HATIRLA · Görsel hafıza "5 saniye bak, rengi hatırla": Kocaeli, Kahramanmaraş, Düzce (+Manisa, Trabzon) — mavi/mor/yeşil soruldu; bilgiler SEKA kağıt müzesi, Maraş dondurması (keçi sütü + salep), en genç il Düzce (1999)
 - Not: Bal üretimi sıralaması (Ordu mu Muğla mı birinci) kaynaklarda çelişkili olduğu için kullanılmadı; SEKA için "ilk kağıt fabrikası" ifadesi doğrulanamadı; Kuşadası adının kökeni tek kaynakta, kullanılmadı.
+- Not: ny_gtts ilk çalıştırmada sunucu adımında asılı kalıp 50 dk zaman aşımına uğradı; EN_24 için Gemini 8,6 sn kısa ses döndürmüştü. Kanca metni sadeleştirilip yeniden okutuldu (56,5 sn), SQ/HF önbellekten geldi.
+- Not: Süreler 57/62/64 sn (Gemini Charon/Puck/Puck); havuza teslim, plan atanmadı (onay bekliyor). HF_26 hedefin biraz üstünde.

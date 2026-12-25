@@ -7,12 +7,12 @@ Yayınlanan ya da üretilen bölüm "Durum" sütununa yazılır. Aynı mekanizma
 | 1 | Hidrolik kriko | Tek elle 2 ton | yayında 22.12.2026 19:00 |
 | 2 | Emniyet kemeri | Sert çekince neden kilitlenir | yayında 23.12.2026 13:00 (v2, araç içi açılış) |
 | 3 | Asansör freni | Halat koparsa ne olur | yayında 23.12.2026 19:00 |
-| 4 | Benzin pompası tabancası | Depo dolunca kendi kendine nasıl durur | planlı 24.12.2026 13:00 |
-| 5 | Ofis koltuğu gazlı silindiri | Kolu çekince neden iner, bırakınca neden durur | planlı 24.12.2026 19:00 |
+| 4 | Benzin pompası tabancası | Depo dolunca kendi kendine nasıl durur | yayında 24.12.2026 13:00 |
+| 5 | Ofis koltuğu gazlı silindiri | Kolu çekince neden iner, bırakınca neden durur | yayında 24.12.2026 19:00 |
 | 6 | Dikiş makinesi | İğne ipi alttan nasıl bağlar | planlı 25.12.2026 13:00 |
 | 7 | Araba camı mekanizması | Tek düğmeyle cam nasıl dümdüz çıkar | planlı 25.12.2026 19:00 |
-| 8 | Su sayacı (kesit modeli hazır: `sayac_su/test.py`) | Suyu kim sayıyor | üretimde, hedef 26.12.2026 13:00 |
-| 9 | Bisiklet vitesi | Zincir nasıl atlar | üretimde, hedef 26.12.2026 19:00 |
+| 8 | Su sayacı | Suyu kim sayıyor | planlı 26.12.2026 13:00 |
+| 9 | Bisiklet vitesi | Zincir nasıl atlar | planlı 26.12.2026 19:00 |
 | 10 | Sabunluk pompası | Basınca sabun neden geri kaçmaz | |
 | 11 | Otomatik kapı kapatıcı | Kapı neden çarpmaz | |
 | 12 | Doğalgaz sayacı | Görünmeyen gazı kim ölçüyor | |

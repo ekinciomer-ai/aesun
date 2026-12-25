@@ -103,7 +103,7 @@ if ad in GEN:
         for k in range(17):   # aynı kattaki odaları bağlayan tüneller
             q=sorted((o for o in O if o['k']==k),key=lambda o:o['x0'])
             for a,b in zip(q,q[1:]):
-                T_+=[(a['x1'],b['x0'],a['z'],a['z']+1.85)] if a['x1']*b['x0']>0 else [(a['x1'],-.95,a['z'],a['z']+1.85),(.95,b['x0'],a['z'],a['z']+1.85)]   # baca kesintisiz iner
+                T_+=[(a['x1'],b['x0'],a['z'],a['z']+1.85)] if a['x1']*b['x0']>0 or k>10 else [(a['x1'],-.95,a['z'],a['z']+1.85),(.95,b['x0'],a['z'],a['z']+1.85)]   # baca kesintisiz iner
         rk=random.Random(8);M_=[]
         for k in range(16):   # katlar arası merdiven kovaları
             for sx in rk.sample((-17.6,-12.4,-7,7,12.6,17.6),2):
@@ -141,7 +141,9 @@ if ad in GEN:
         t.ob('odaz',69);t=T();n=12;[t.kutu(-6.15,-4.25,.3+j*.38,.3+(j+1)*.38+.02,KT[0],-j*.40-.2) for j in range(n)];t.ob('tuf1',70);T().kutu(-6.35,-6.2,.3,6,KT[0],0).kutu(-4.2,-4.05,.3,6,KT[0],0).kutu(-6.3,-4.1,5.,5.1,KT[0],0).ob('odaz',69)
         for k in(2,4,6,9,11):   # tünel ağızlarında yuvarlak taş kapılar
             q=[t for t in T_ if abs(t[2]-KT[k])<.1]
-            for x0,x1,z0,z1 in q[::2]:t=L();t.torna([(.12,0),(.95,0),(.97,.06),(.97,.24),(.95,.3),(.12,.3)],0,0,28);t.v=[(a,b,c) for a,b,c in t.v];t.v=[(x0-.85+a,.14+c*.9,z0+.97+b) for a,b,c in t.v];t.ob('degir',67)
+            for x0,x1,z0,z1 in q[::2]:
+                X=x0-.85 if x0!=.95 else x1+.85   # taş, bacanın değil odanın ağzında durur
+                N_[f'kapi{k}_{0 if X<0 else 1}']=(X,.1,z0+.97);t=L();t.torna([(.12,0),(.95,0),(.97,.06),(.97,.24),(.95,.3),(.12,.3)],0,0,28);t.v=[(a,b,c) for a,b,c in t.v];t.v=[(X+a,.14+c*.9,z0+.97+b) for a,b,c in t.v];t.ob('degir',67)
         if dolu:   # kuyudan su çeken, bacadaki ip
             t=T();kapsul(t,(0,.8,-53.6),(0,.8,1.6),.03,.03,6);t.ob('ahsap',66);t=T();t.torna([(.14,-49.3),(.22,-49.2),(.25,-48.8),(.20,-48.78)],0,.8,14);t.ob('ahsap',66);[isik((0,-.6,z),30,.3,(.8,.9,1)) for z in(-52,-46,-38,-28,-16)] if ad!='BY' else [isik((0,-.9,z),60,.3,(.85,.92,1)) for z in(-53,-49,-45)]
         else:[isik((0,-.6,z),30,.3,(.8,.9,1)) for z in(-52,-40,-28,-14)]

@@ -38,7 +38,7 @@ s('s06','Hava, dar bacalardan iniyor. En büyük baca, 55 metre. Kuyu olarak da 
 s('s07','Tehlike gelince, yuvarlak taş kapılar kapanıyor. Hem de içeriden. Her kat, ayrı ayrı kapatılabiliyor.',
   c('TY',(765,1370,.80),P('TY','tas',1.0,-200,40),ozel='gece',alt='TK'),
   c('TK',P('TK','tas',1.0,60,40),P('TK','tas',1.45,60,20),[E('TK','taş kapı','tas',-40,-420,.1)],kelime='Hem',sert=1),
-  c('DY',(765,900,1.15),(765,1200,1.05),[['taş kapı',348,800,150,-230,.3,99,'n'],['taş kapı',940,800,60,-230,.6,99,'n']],kelime='Her')),
+  c('DY',(765,900,1.15),(765,1200,1.05),[E('DY','taş kapı','kapi2_0',130,-200,.3),E('DY','taş kapı','kapi2_1',60,-200,.6)],kelime='Her')),
 s('s08','1923’ten sonra tüneller terk edildi. Peki sence, sen burada kaç gün dayanırdın?',
   c('DY',(765,1300,.76),(765,1330,.74),ozel='gece',alt='KY',yil=[1923,2026,.5,1.7]),
   c('KY',(765,1330,.74),(765,900,1.0),kelime='Peki'))]

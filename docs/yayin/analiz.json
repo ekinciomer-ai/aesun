@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-25T09:08+03:00",
+ "olusturma": "2026-12-25T10:05+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -65,8 +65,8 @@
   "Ancient Studio": {
    "gunluk_short_kotasi": 3,
    "seri_dagilimi": {
-    "Tablo Serisi": 1,
     "Spor + Tarih": 1,
+    "Tablo Serisi": 1,
     "Gündem + Tarih": 1
    },
    "durdurulan": [
@@ -206,12 +206,12 @@
   {
    "kanal": "Ancient Studio",
    "seri": "Tablo Serisi",
-   "karar": "SÜRDÜR",
-   "neden": "tutma oranı %37",
-   "olculen": 27,
-   "erken": 4,
-   "medyan_48sa": 82,
-   "tutma_orani": 37,
+   "karar": "DEĞİŞTİR",
+   "neden": "son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir",
+   "olculen": 28,
+   "erken": 3,
+   "medyan_48sa": 70,
+   "tutma_orani": 36,
    "izlenme_yuzde": 55,
    "en_iyi": {
     "baslik": "Someone wrote a song on this man's butt 🎵 #shorts",
@@ -462,12 +462,12 @@
   {
    "kanal": "Antik Stüdyo",
    "seri": "Tarihin Deneyleri",
-   "karar": "DEĞİŞTİR",
-   "neden": "son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir",
-   "olculen": 13,
-   "erken": 3,
-   "medyan_48sa": 305,
-   "tutma_orani": 31,
+   "karar": "SÜRDÜR",
+   "neden": "tutma oranı %36",
+   "olculen": 14,
+   "erken": 2,
+   "medyan_48sa": 432,
+   "tutma_orani": 36,
    "izlenme_yuzde": 62,
    "en_iyi": {
     "baslik": "Uydu Yokken İstanbul'u Kuşbakışı Çizen Osmanlı Dehası: Matrakçı Nasuh! 🗺️🎨 #shorts",
@@ -606,11 +606,11 @@
    "kanal": "Kozmos Lab",
    "seri": "Did you know?",
    "karar": "SÜRDÜR",
-   "neden": "tutma oranı %19",
-   "olculen": 16,
-   "erken": 4,
-   "medyan_48sa": 34,
-   "tutma_orani": 19,
+   "neden": "tutma oranı %24",
+   "olculen": 17,
+   "erken": 3,
+   "medyan_48sa": 37,
+   "tutma_orani": 24,
    "izlenme_yuzde": 45,
    "en_iyi": {
     "baslik": "On Venus, a day is longer than a year ☀️ #shorts",
@@ -1103,11 +1103,11 @@
    "kanal": "Kozmos Lab TR",
    "seri": "Çizim Seti: Büyük Sistemler",
    "karar": "DURDUR",
-   "neden": "son 3 videonun hiçbiri tutmadı, tutma oranı %9",
-   "olculen": 11,
-   "erken": 1,
-   "medyan_48sa": 114,
-   "tutma_orani": 9,
+   "neden": "son 3 videonun hiçbiri tutmadı, tutma oranı %8",
+   "olculen": 12,
+   "erken": 0,
+   "medyan_48sa": 122,
+   "tutma_orani": 8,
    "izlenme_yuzde": 30,
    "en_iyi": {
     "baslik": "Bir cam şişe kum, soda ve kireçtir #shorts",
@@ -1120,8 +1120,8 @@
    "seri": "Gündem + Tarih",
    "karar": "SÜRDÜR",
    "neden": "kanalın ana izlenme/saat lokomotifi (son 3 video eşik altında, en yüksek izlenmeli konular öncelikli)",
-   "olculen": 41,
-   "erken": 5,
+   "olculen": 42,
+   "erken": 4,
    "medyan_48sa": 4,
    "tutma_orani": 5,
    "izlenme_yuzde": 60,
@@ -1551,10 +1551,10 @@
    "seri": "Yaban Hayatı",
    "karar": "SÜRDÜR",
    "neden": "kanalın ana izlenme/saat lokomotifi (son 3 video eşik altında, en yüksek izlenmeli konular öncelikli)",
-   "olculen": 21,
-   "erken": 2,
-   "medyan_48sa": 4101,
-   "tutma_orani": 10,
+   "olculen": 22,
+   "erken": 1,
+   "medyan_48sa": 3776,
+   "tutma_orani": 9,
    "izlenme_yuzde": 81,
    "en_iyi": {
     "baslik": "Boynuz Savunmasıyla Gelen İnanılmaz Final! Vahşi Doğa 🏔️ #shorts",
@@ -1660,18 +1660,18 @@
   }
  ],
  "esikler": {
-  "Antik Stüdyo": 637,
+  "Wild Path": 50,
   "Kozmos Lab": 228,
+  "Ömür Dediğin": 285,
   "LVL MAX": 3315,
-  "Kozmos Lab TR": 332,
-  "Yolu Seç !": 75573,
+  "Nasıl Yapıldı": 261,
   "TL_TR": 50,
   "Ancient Studio": 219,
-  "Nasıl Yapıldı": 261,
-  "Camino Salvaje": 50,
   "Estudio Antiguo": 238,
-  "Wild Path": 50,
-  "Ömür Dediğin": 285
+  "Camino Salvaje": 50,
+  "Yolu Seç !": 75573,
+  "Kozmos Lab TR": 332,
+  "Antik Stüdyo": 637
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1716,8 +1716,8 @@
     "medyan": 14
    },
    "18:00": {
-    "n": 19,
-    "medyan": 558
+    "n": 20,
+    "medyan": 708
    },
    "19:00": {
     "n": 21,
@@ -1756,6 +1756,10 @@
    "17:00": {
     "n": 17,
     "medyan": 21
+   },
+   "18:00": {
+    "n": 1,
+    "medyan": 36
    },
    "20:00": {
     "n": 5,
@@ -1834,8 +1838,8 @@
     "medyan": 81
    },
    "18:00": {
-    "n": 9,
-    "medyan": 154
+    "n": 10,
+    "medyan": 142
    },
    "19:00": {
     "n": 30,
@@ -1872,8 +1876,8 @@
     "medyan": 3
    },
    "18:00": {
-    "n": 1,
-    "medyan": 71
+    "n": 2,
+    "medyan": 168
    },
    "19:00": {
     "n": 1,
@@ -1936,8 +1940,8 @@
     "medyan": 470
    },
    "18:00": {
-    "n": 10,
-    "medyan": 1470
+    "n": 11,
+    "medyan": 1655
    },
    "19:00": {
     "n": 5,
@@ -2004,8 +2008,8 @@
     "medyan": 8
    },
    "18:00": {
-    "n": 9,
-    "medyan": 7
+    "n": 10,
+    "medyan": 6
    },
    "22:00": {
     "n": 1,
@@ -2671,12 +2675,12 @@
   "Yolu Seç !: son 6 Short'tan 0 tanesi tuttu (eşik 75573 izlenme / 48 sa).",
   "Ömür Dediğin: son 6 Short'tan 0 tanesi tuttu (eşik 285 izlenme / 48 sa).",
   "Ancient Studio · Gündem + Tarih: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
+  "Ancient Studio · Tablo Serisi: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
   "Ancient Studio · Tarihi Magazin: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Ancient Studio · Tarihin Patileri: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Antik Stüdyo · Gece Yasakları: ARTIR — videoların %60'i tuttu (eşik 637 izlenme / 48 sa).",
   "Antik Stüdyo · Spor + Tarih: ARTIR — videoların %67'i tuttu (eşik 637 izlenme / 48 sa).",
   "Antik Stüdyo · Tablo Serisi: ARTIR — videoların %61'i tuttu (eşik 637 izlenme / 48 sa).",
-  "Antik Stüdyo · Tarihin Deneyleri: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
   "Antik Stüdyo · Tarihin Patileri: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Camino Salvaje · Camino Salvaje: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Estudio Antiguo · Tablo Serisi: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %12.",
@@ -2693,7 +2697,7 @@
   "Kozmos Lab TR · Gezegen Kartları: ARTIR — videoların %60'i tuttu (eşik 332 izlenme / 48 sa).",
   "Kozmos Lab TR · Türkiye'nin Ormanları: ARTIR — videoların %75'i tuttu (eşik 332 izlenme / 48 sa).",
   "Kozmos Lab TR · Uzay Akışı: ARTIR — videoların %75'i tuttu (eşik 332 izlenme / 48 sa).",
-  "Kozmos Lab TR · Çizim Seti: Büyük Sistemler: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %9.",
+  "Kozmos Lab TR · Çizim Seti: Büyük Sistemler: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %8.",
   "LVL MAX · Sheet Bounce 3D: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "LVL MAX · Tablo Serisi: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Nasıl Yapıldı · Bilgi Şıklı Soru: ARTIR — videoların %90'i tuttu (eşik 261 izlenme / 48 sa).",

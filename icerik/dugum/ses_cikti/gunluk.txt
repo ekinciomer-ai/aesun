@@ -1,31 +1,84 @@
-model hazır (10 sn)
-NY_MAKINE_SAYAC/K01 (tr) d1: puan=0.70 skor=0.70 fark=+0 | cevap duvardaki sus hayacında üstelik mekanik olanında pir bile yok
-NY_MAKINE_SAYAC/K01 (tr) d2: puan=0.74 skor=0.74 fark=-1 | cevap duvardaki susayacında isterik mekanik olanında pil bile yok
-NY_MAKINE_SAYAC/K01 (tr) d3: puan=0.80 skor=0.80 fark=+0 | cevap duvardaki sus hayacında üstelik mekanik olanında pil bile yok
-NY_MAKINE_SAYAC/K01 (tr) d4: puan=0.90 skor=0.90 fark=+0 | cevap duvardaki su sayacında üstelik mekanik olanında pir bile yok
-NY_MAKINE_SAYAC/K01 tamam puan 0.90 (5.2 sn, 205 sn)
-NY_MAKINE_SAYAC/K01B (tr) d1: puan=1.00 skor=1.00 fark=+0 | cevap duvardaki su sayacında mekanik sayacın içinde ne pil var ne de elektrik
-NY_MAKINE_SAYAC/K01B tamam puan 1.00 (7.2 sn, 58 sn)
-toplam 273 sn
+model hazır (9 sn)
+NY_MAKINE_KAPI/K00 (tr) d1: puan=1.00 skor=1.00 fark=+0 | kapıyı bırak hızla gelsin peki son anda onu kim yavaşlatıyor neden çarpmıyor
+NY_MAKINE_KAPI/K00 tamam puan 1.00 (5.4 sn, 42 sn)
+NY_MAKINE_KAPI/K01 (tr) d1: puan=1.00 skor=1.00 fark=+0 | tepedeki kutuda ne motor var ne de elektrik kapıyı kapatan güç senin kolundan geliyor
+NY_MAKINE_KAPI/K01 tamam puan 1.00 (6.4 sn, 39 sn)
+NY_MAKINE_KAPI/K02 (tr) d1: puan=1.00 skor=1.00 fark=+0 | kutuyu ortadan keselim bakalım içinde ne var
+NY_MAKINE_KAPI/K02 tamam puan 1.00 (6.2 sn, 37 sn)
+NY_MAKINE_KAPI/K03 (tr) d1: puan=0.90 skor=0.90 fark=-1 | ortada bir dişli yanında bir piston arkasında güçlü bir yay var gerisi tamamen yağdolu
+NY_MAKINE_KAPI/K03 (tr) d2: puan=0.90 skor=0.90 fark=-1 | ortada bir dişli yanında bir piston arkasında güçlü bir yay var gerisi tamamen yağdolu
+NY_MAKINE_KAPI/K03 (tr) d3: puan=1.00 skor=1.00 fark=+0 | ortada bir dişli yanında bir piston arkasında güçlü bir yay var gerisi tamamen yağ dolu
+NY_MAKINE_KAPI/K03 tamam puan 1.00 (9.3 sn, 172 sn)
+NY_MAKINE_KAPI/K04 (tr) d1: puan=0.70 skor=0.70 fark=-1 | kapıyı açınca kol dişliği çevirir dişli pistomi iter pistonda yayı sıkıştırır
+NY_MAKINE_KAPI/K04 (tr) d2: puan=0.70 skor=0.70 fark=-1 | kapıya açınca kol dişliği çevirir dişli pistonu iter pistonda yayı sıkıştırır
+NY_MAKINE_KAPI/K04 (tr) d3: puan=0.70 skor=0.70 fark=-1 | kapıyı açınca kol dişliği çevirir dişli pistonu iter pistonda yayıyı sıkıştırır
+NY_MAKINE_KAPI/K04 KONTROL puan 0.70 (5.9 sn, 114 sn)
+NY_MAKINE_KAPI/K05 (tr) d1: puan=0.92 skor=0.92 fark=+0 | yağı pistonun içindeki tek yönlü kapaktan kolayca geçer bu yüzden kapı rahat açılır
+NY_MAKINE_KAPI/K05 (tr) d2: puan=0.92 skor=0.92 fark=+0 | yağı pistonun içindeki tek yönlü kapaktan kolayca geçer bu yüzden kapı rahat açılır
+NY_MAKINE_KAPI/K05 (tr) d3: puan=0.92 skor=0.92 fark=+0 | yağ pistonun içindeki tek yönünü kapaktan kolayca geçer bu yüzden kapı rahat açılır
+NY_MAKINE_KAPI/K05 tamam puan 0.92 (7.1 sn, 125 sn)
+toplam 539 sn
 model hazır (8 sn)
-NY_MAKINE_VITES/K09 (tr) d1: puan=0.55 skor=0.23 fark=-4 | bu sistem fransa bisiklet türünde 1937 ye kadar yasaktı
-NY_MAKINE_VITES/K09 (tr) d2: puan=0.45 skor=0.13 fark=-4 | bu sistem fransa bicycle tourunda 1937 ye kadar yasaktı
-NY_MAKINE_VITES/K09 (tr) d3: puan=0.55 skor=0.23 fark=-4 | bu sistem fransa bisiklet durumda 1937 ye kadar yasaktı
-NY_MAKINE_VITES/K09 (tr) d4: puan=0.55 skor=0.23 fark=-4 | bu sistem fransa bisiklet turunda 1937 ye kadar yasaktı
-NY_MAKINE_VITES/K09 KONTROL puan 0.55 (4.9 sn, 201 sn)
-NY_MAKINE_VITES/K09B (tr) d1: puan=0.50 skor=0.18 fark=-4 | fransa turunda bu sistem 1937 ye kadar yasaktı
-NY_MAKINE_VITES/K09B (tr) d2: puan=0.50 skor=0.18 fark=-4 | fransa turunda bu sistem 1937 ye kadar yasaktı
-NY_MAKINE_VITES/K09B (tr) d3: puan=0.50 skor=0.18 fark=-4 | fransa turumda bu sistem 1937 ye kadar yasaktı
-NY_MAKINE_VITES/K09B (tr) d4: puan=0.50 skor=0.18 fark=-4 | fransa turunda bu sistem 1937 ye kadar yasaktı
-NY_MAKINE_VITES/K09B KONTROL puan 0.50 (5.1 sn, 148 sn)
-NY_MAKINE_VITES/K10 (tr) d1: puan=0.76 skor=0.76 fark=+1 | daha önce yarışçılar arka tekerliği söküp ters çevirerek bir test değiştiriyordu
-NY_MAKINE_VITES/K10 (tr) d2: puan=0.67 skor=0.67 fark=+1 | daha önce yarışçılar arka tekerleyi süküp ters çevirerek bir test değiştiriyordu
-NY_MAKINE_VITES/K10 (tr) d3: puan=0.67 skor=0.67 fark=+1 | daha önce yarışçılar arka tekerleyi süküp ters çevirerek bir test değiştiriyordu
-NY_MAKINE_VITES/K10 (tr) d4: puan=0.76 skor=0.76 fark=+1 | daha önce yarışçılar arka tekerliği söküp ters çevirerek bir test değiştiriyordu
-NY_MAKINE_VITES/K10 KONTROL puan 0.76 (5.7 sn, 158 sn)
-NY_MAKINE_VITES/K10B (tr) d1: puan=0.88 skor=0.88 fark=+0 | yarışçılar o yıllarda arka tekerliği söküp ters takıyordu
-NY_MAKINE_VITES/K10B (tr) d2: puan=0.88 skor=0.88 fark=+0 | yarışçılar o yıllarda arka tekerleyi söküp ters takıyordu
-NY_MAKINE_VITES/K10B (tr) d3: puan=0.88 skor=0.88 fark=+0 | yarışçılar o yıllarda arka tekerliği söküp ters takıyordu
-NY_MAKINE_VITES/K10B (tr) d4: puan=0.88 skor=0.88 fark=+0 | yarışçılar o yıllarda arka tekerliği söküp ters takıyordu
-NY_MAKINE_VITES/K10B KONTROL puan 0.88 (5.3 sn, 150 sn)
-toplam 665 sn
+NY_MAKINE_KAPI/K06 (tr) d1: puan=0.93 skor=0.93 fark=+0 | işte sır burada yay geri iter ama kapak kapanır ya incecik bir kanaldan geçmek zorunda
+NY_MAKINE_KAPI/K06 tamam puan 0.93 (8.7 sn, 52 sn)
+NY_MAKINE_KAPI/K07 (tr) d1: puan=0.76 skor=0.76 fark=-1 | kanal ne kadar derse ya o kadar yavaş akar kapıda o kadar yavaş kapanır
+NY_MAKINE_KAPI/K07 (tr) d2: puan=0.90 skor=0.90 fark=-1 | kanal ne kadar darsa yağ o kadar yavaş akar kapıda o kadar yavaş kapanır
+NY_MAKINE_KAPI/K07 (tr) d3: puan=0.76 skor=0.76 fark=-1 | kanal ne kadar derse yağı o kadar yavaş akar kapıda o kadar yavaş kapanır
+NY_MAKINE_KAPI/K07 tamam puan 0.90 (6.1 sn, 99 sn)
+NY_MAKINE_KAPI/K08 (tr) d1: puan=0.85 skor=0.85 fark=+0 | kutuda iki ayar videsi var biri kapanış hızını öteki son birkaç santime ayarlar
+NY_MAKINE_KAPI/K08 (tr) d2: puan=0.92 skor=0.92 fark=+0 | kutuda iki ayar vidası var biri kapanış hızını öteki son birkaç santim ayarlar
+NY_MAKINE_KAPI/K08 (tr) d3: puan=1.00 skor=1.00 fark=+0 | kutuda iki ayar vidası var biri kapanış hızını öteki son birkaç santimi ayarlar
+NY_MAKINE_KAPI/K08 tamam puan 1.00 (5.9 sn, 115 sn)
+NY_MAKINE_KAPI/K09 (tr) d1: puan=0.75 skor=0.75 fark=+0 | amerika da engeller işim kuralı kapının en az 5 saniyede kapanmasını ister
+NY_MAKINE_KAPI/K09 (tr) d2: puan=0.75 skor=0.75 fark=+0 | amerika da engelle yarışımı kuralı kapının en az 5 saniyede kapanmasını ister
+NY_MAKINE_KAPI/K09 (tr) d3: puan=0.92 skor=0.92 fark=+0 | amerika da engelli erişimi kuralı kapının en az 5 saniyede kapanmasını ister
+NY_MAKINE_KAPI/K09 tamam puan 0.92 (5.6 sn, 93 sn)
+NY_MAKINE_KAPI/K10 (tr) d1: puan=0.90 skor=0.90 fark=-1 | yangın denemesinde kapısı kapalı oda kırk derecenin altında kaldı kapısı açık oda 500 dereceyi geçti
+NY_MAKINE_KAPI/K10 (tr) d2: puan=0.90 skor=0.90 fark=-1 | yangın denemesinde kapısı kapalı oda kırk derecenin altında kaldı kapısı açık oda 500 dereceyi geçti
+NY_MAKINE_KAPI/K10 (tr) d3: puan=0.90 skor=0.90 fark=-1 | yangın denemesinde kapısı kapalı oda kırk derecenin altında kaldı kapısı açık oda 500 dereceyi geçti
+NY_MAKINE_KAPI/K10 tamam puan 0.90 (12.7 sn, 136 sn)
+NY_MAKINE_KAPI/K11 (tr) d1: puan=0.57 skor=0.57 fark=-1 | dikkat yangın kapısının önüne takos koyma yağsızdıran kapatıcıya ustaya değiştir
+NY_MAKINE_KAPI/K11 (tr) d2: puan=0.57 skor=0.57 fark=-1 | dikkat yangın kapısının önüne takos koyma yasızdıran kapatıcı ustaya değiştird
+NY_MAKINE_KAPI/K11 (tr) d3: puan=0.73 skor=0.73 fark=+0 | dikkat yangın kapısının önüne takos koyma cihaz sızdıran kapatıcı ustaya değiştirt
+NY_MAKINE_KAPI/K11 KONTROL puan 0.73 (14.9 sn, 163 sn)
+toplam 667 sn
+model hazır (11 sn)
+NY_MAKINE_SABUN/K00 (tr) d1: puan=1.00 skor=1.00 fark=+0 | bas sabun gelsin peki elini çekince sabun neden geri kaçmıyor
+NY_MAKINE_SABUN/K00 tamam puan 1.00 (5.4 sn, 71 sn)
+NY_MAKINE_SABUN/K01 (tr) d1: puan=0.80 skor=0.80 fark=+0 | basınca şişedeki sabını ittiğini sanırsın aslında şişedeki sabına hiç dokunmuyorsun
+NY_MAKINE_SABUN/K01 (tr) d2: puan=1.00 skor=1.00 fark=+0 | basınca şişedeki sabunu ittiğini sanırsın aslında şişedeki sabuna hiç dokunmuyorsun
+NY_MAKINE_SABUN/K01 tamam puan 1.00 (6.2 sn, 124 sn)
+NY_MAKINE_SABUN/K02 (tr) d1: puan=1.00 skor=1.00 fark=+0 | pompayı ortadan keselim bakalım içinde ne var
+NY_MAKINE_SABUN/K02 tamam puan 1.00 (4.2 sn, 48 sn)
+NY_MAKINE_SABUN/K03 (tr) d1: puan=0.94 skor=0.94 fark=+0 | altta uzun bir boru onun üstünde küçük bir biliye sonra bir yay en üstte de piston var
+NY_MAKINE_SABUN/K03 tamam puan 0.94 (6.2 sn, 64 sn)
+NY_MAKINE_SABUN/K04 (tr) d1: puan=0.92 skor=0.92 fark=+0 | başla basınca piston iner küçük odayı sıkıştırır sabun yukarı çıkar ağızdan akar
+NY_MAKINE_SABUN/K04 (tr) d2: puan=1.00 skor=1.00 fark=+0 | başlığa basınca piston iner küçük odayı sıkıştırır sabun yukarı çıkar ağızdan akar
+NY_MAKINE_SABUN/K04 tamam puan 1.00 (6.6 sn, 133 sn)
+NY_MAKINE_SABUN/K05 (tr) d1: puan=0.92 skor=0.92 fark=+0 | bu sırada alttaki bilye yuvasını oturur ve yolu kapatır sabun şişeye geri dönemez
+NY_MAKINE_SABUN/K05 (tr) d2: puan=0.85 skor=0.85 fark=+0 | bu sırada alttaki biliye yuvasını oturur ve yolu kapatır sabun şişeye geri dönemez
+NY_MAKINE_SABUN/K05 (tr) d3: puan=0.81 skor=0.81 fark=+1 | bu sırada alttaki bir ye yubasına oturur ve yolu kapatır sabun şişeye geri dönemez
+NY_MAKINE_SABUN/K05 tamam puan 0.92 (5.8 sn, 184 sn)
+toplam 635 sn
+model hazır (9 sn)
+NY_MAKINE_SABUN/K06 (tr) d1: puan=0.77 skor=0.77 fark=+0 | işte sır burada elini çekince yay pistonu yukarı yiter odanın içinde boşlu konuşur
+NY_MAKINE_SABUN/K06 (tr) d2: puan=0.85 skor=0.85 fark=+0 | işte sır burada elini çekince yay pistonu yukarı iter odanın içinde boşlu konuşur
+NY_MAKINE_SABUN/K06 (tr) d3: puan=1.00 skor=1.00 fark=+0 | işte sır burada elini çekince yay pistonu yukarı iter odanın içinde boşluk oluşur
+NY_MAKINE_SABUN/K06 tamam puan 1.00 (7.0 sn, 112 sn)
+NY_MAKINE_SABUN/K07 (tr) d1: puan=0.92 skor=0.92 fark=+0 | üstteki kapak kapanır alttaki biriye kalkar sabun borudan çekilir ve oda yeniden dolar
+NY_MAKINE_SABUN/K07 (tr) d2: puan=0.74 skor=0.74 fark=+1 | üstteki kapak kapanır alttaki bilye kalkar sabın borudan çekilir ve o da yeniden dolaş
+NY_MAKINE_SABUN/K07 (tr) d3: puan=0.74 skor=0.74 fark=+1 | üstteki kapak kapanır alttaki biriye kalkar sabım borudan çekilir ve o da yeniden dolar
+NY_MAKINE_SABUN/K07 tamam puan 0.92 (7.3 sn, 144 sn)
+NY_MAKINE_SABUN/K08 (tr) d1: puan=1.00 skor=1.00 fark=+0 | yani iki kapak sırayla çalışır biri açılınca öteki kapanır sabun hep tek yöne gider
+NY_MAKINE_SABUN/K08 tamam puan 1.00 (7.0 sn, 36 sn)
+NY_MAKINE_SABUN/K09 (tr) d1: puan=0.85 skor=0.85 fark=+0 | amerikalı bir girişimci rakipleri onu takdir edemesin diye tam 100 milyon pompa ısmarladı
+NY_MAKINE_SABUN/K09 (tr) d2: puan=0.81 skor=0.81 fark=+1 | amerika lı bir girişimci rakipleri onu taklit edemesin diye tam 100 milyon pompa ısmarladı
+NY_MAKINE_SABUN/K09 (tr) d3: puan=0.85 skor=0.85 fark=+0 | amerikalı bir girişimci rakipleri onu takip edemesin diye tam 100 milyon pompa ısmarladı
+NY_MAKINE_SABUN/K09 KONTROL puan 0.85 (6.7 sn, 109 sn)
+NY_MAKINE_SABUN/K10 (tr) d1: puan=1.00 skor=1.00 fark=+0 | yeni şişe ilk basışta boş gelir çünkü odada hava var birkaç kez bas sabun gelir
+NY_MAKINE_SABUN/K10 tamam puan 1.00 (7.9 sn, 40 sn)
+NY_MAKINE_SABUN/K11 (tr) d1: puan=0.92 skor=0.92 fark=+0 | dikkat yarım şişenin üstüne sabun ekleme mikrop yüreyebilir önce yıka kurut sonra doldur
+NY_MAKINE_SABUN/K11 (tr) d2: puan=0.89 skor=0.89 fark=+1 | dikkat yarım şişenin üstüne sabun ekleme mikrop hüreyi bilir önce yıka kurut sonra doldur
+NY_MAKINE_SABUN/K11 (tr) d3: puan=0.92 skor=0.92 fark=+0 | dikkat yarım şişenin üstüne sabun ekleme mikrop üleyebilir önce yıka kurut sonra doldur
+NY_MAKINE_SABUN/K11 tamam puan 0.92 (13.8 sn, 152 sn)
+toplam 603 sn

@@ -26,6 +26,8 @@ def temizle(y,sr):
         m=min(int(.008*sr),len(q)//2)
         if m and out[0] is not q:q[:m]=q[:m]*np.linspace(.3,1,m)
     return np.concatenate(out)
+HIZ=1.15   # okuma hızı (perde değişmez)
+def hizla(p):q=p+'.h.wav';subprocess.run(['ffmpeg','-v','error','-y','-i',p,'-af',f'atempo={HIZ}',q],check=True);os.replace(q,p);return sf.info(p).duration
 kot=[]
 for s,x in d['sahneler'].items():
     p=sorted(glob.glob(f'{R}/sunucu/vox_kuyruk/cikti/*kozmos_vucut_{B}_{s}_tr*.mp3'))
@@ -44,12 +46,12 @@ for s,x in d['sahneler'].items():
         ek=sorted(glob.glob(f'{R}/sunucu/vox_kuyruk/cikti/*kozmos_vucut_{B}_{s}y{m}{x.get("yeniden",{}).get(str(m),"a")}_tr*.mp3')) if str(m) in x.get('yeniden',{}) else []
         y=a[max(0,sin[2*m]-int(.04*sr)):sin[2*m+1]+int(.10*sr)].copy()
         if ek:subprocess.run(['ffmpeg','-v','error','-y','-i',ek[-1],'-ac','1','-ar','24000',w],check=True);y=sf.read(w)[0]
-        y=temizle(y,sr);f=np.ones(len(y));f[-int(.04*sr):]=np.linspace(1,0,int(.04*sr));y=y*f;sf.write(f'{SD}/{s}_tr_{m}.wav',y,sr);h=asr(y,sr);o=difflib.SequenceMatcher(None,sad(x['tr'][m]),sad(h)).ratio();T.append(len(y)/sr);print(s,m,round(len(y)/sr,2),round(o,2),'' if o>.86 else '<<<',h)
+        y=temizle(y,sr);f=np.ones(len(y));f[-int(.04*sr):]=np.linspace(1,0,int(.04*sr));y=y*f;sf.write(f'{SD}/{s}_tr_{m}.wav',y,sr);hizla(f'{SD}/{s}_tr_{m}.wav');h=asr(y,sr);o=difflib.SequenceMatcher(None,sad(x['tr'][m]),sad(h)).ratio();T.append(len(y)/sr/HIZ);print(s,m,round(len(y)/sr/HIZ,2),round(o,2),'' if o>.86 else '<<<',h)
         if o<=.86:kot.append(f'{s}_{m}')
 for l in('tr','en'):
     K={}
     for s,x in d['sahneler'].items():
         q=[f'{SD}/{s}_{l}_{i}.wav' for i in range(len(x[l]))]
-        if all(map(os.path.exists,q)):K[s]=int(round((sum(sf.info(z).duration for z in q)+.34+.42+.4+.15+(.95 if s=='v7' else 0))*30))
+        if all(map(os.path.exists,q)):K[s]=int(round((sum(sf.info(z).duration for z in q)+.80+(.95 if s==list(d['sahneler'])[-1] else 0))*30))
     json.dump(K,open(f'{SD}/kareler_{l}.json','w'));print(l,K,sum(K.values())/30)
 print('KOTU:',kot)

@@ -1,7 +1,14 @@
 # Vücut serisi üretim tarifi
 
-20 gün x 2 bölüm (takvim.json, 01–40), TR + EN, 1440x2560, ~55-60 sn, 7 sahne. Tamamı ücretsiz ve kodla; ücretli/kredili araç KULLANMA.
+20 gün x 2 bölüm (takvim.json, 01–40), TR + EN, 1440x2560, ~60-70 sn, 9-10 sahne. Tamamı ücretsiz ve kodla; ücretli/kredili araç KULLANMA.
 Depo herkese açık: e-posta, hesap, kanal kimliği, şifre yazma.
+
+## Kalıp v2 (kullanıcı 26.12.2026: "daha detaylı ve akışı hızlı anlatan içerikler") — BÜTÜN bölümlerde geçerli
+- **Daha çok ayrıntı:** 7 temel sahneye 2-3 ayrıntı sahnesi eklenir (v8, v9, v10; anlatım sırası JSON'daki sıradır, v7 hep sonda). Her sahne yeni bir "nasıl/neden" söyler: mekanizma, sayı, hücre ya da molekül adı. Boş cümle, tekrar yok.
+- **Hızlı akış:** TR toplam ~800-900 harf, EN ~150-175 kelime. Sahne 4-8 sn. Okuma TR x1,15 (`tr_ses.py` HIZ), EN Kokoro 1,15; sahne geçişi 0,22 sn, boşluklar kısa (kurgu.py ve kare.py bunu kendisi yapar).
+- **Yakın plan kesmesi:** kurgu.py son cümle grubunda kendiliğinden x1,22 yakına keser. Ayar: sahneye `"yakin": false` ya da `["çapa", 1.35, 0.5]`. Kadraj dışında önemli şey kalıyorsa kapat.
+- **Ekranda bilgi:** her sahnede en az bir etiket ya da sayaç; mümkünse doğrulanmış bir sayı.
+- Eski kalıpla (7 sahne) hazırlanmış ama yayınlanmamış bölüm önce bu kalıba tamamlanır. Render'ı bitmiş sahneler yeniden render edilmez; yalnız yeni sahneler `gonder_ek.sh` ile gönderilir.
 
 ## Durum
 `takvim.json` tek doğru kaynak. `durum`: planli → uretimde → ses_bekliyor → render → hazir → sirada. Her adımda güncelle ve push et.
@@ -15,13 +22,13 @@ Depo herkese açık: e-posta, hesap, kanal kimliği, şifre yazma.
 
 ## Bir bölümün adımları
 1. **Kaynak:** her iddiayı açılmış bir sayfadan doğrula (StatPearls, NHS, AAD, NIH vb.). Doğrulanmayan cümle yazılmaz. Kaynak adını `aciklama`ya koy.
-2. **Metin:** `bolum/NN_ad.json`, v1..v7, sahne başına TR ve EN iki cümle grubu. Kısa, düz cümle; v1 şaşırtan gerçek, v7 pratik uyarı. EN ~45 sn, TR ~650-700 harf. Kısaltmalar okunduğu gibi (U V B), ekranda KIS sözlüğü düzeltir.
+2. **Metin:** `bolum/NN_ad.json`, v1..v7 + v8, v9(, v10), sahne başına TR ve EN iki cümle grubu. Kısa, düz cümle; v1 şaşırtan gerçek, v7 (son sahne) pratik uyarı. TR ~800-900 harf, EN ~150-175 kelime. Kısaltmalar okunduğu gibi (U V B), ekranda KIS sözlüğü düzeltir.
 3. **Ses:** EN Kokoro am_michael, yerel (`araclar/ses_en.py NN_ad`): `$SES/NN_ad/vK_en_i.wav`. TR: `sunucu/vox_kuyruk/kozmos_vucut_NN_ad_vK_tr.json` (`cb_charon`, gruplar arası `[dur 0.6]`; örnek: `vox_kuyruk/alindi/kozmos_vucut_01_*`). 1-3 saat sürer, beklerken sahneleri kur.
 4. **Sahne:** `bolum/NN_ad.py`; kit.py üstünde `vK()` → `kare(u,t)`, keyframe yok, `anc(ad,(x,y,z))` etiket çapası. Işıklar ve malzeme kit'te: `Blok` (deri kesiti), `vet`, `et`, `mat(camsi)`, `tupler`, `ALY`, `Isin`, `Film`. Zemin koyu kırmızı, doku ıslak ve damarlı.
    Hazır yardımcılar: `isi_ekle/isi_yaz` (kor gibi ısı), `Yarik`+`Dolgu` (kesik ve pıhtı), `yuz_sil`; 05'te `Kabarcik`, `sinir`; 06'da `akyuvar`, `bakteri`, `trombosit`, `dip` (yakın plan arka doku).
 5. **Deneme:** `./dene.sh NN_ad CIKTI .35 4 v1:20/200 v1:199/200 ...`; her sahnenin baş, orta ve SON karesine bak (`araclar/pano.py CIKTI.jpg 640 kareler...` tek panoda birleştirir).
 6. **Etiket/efekt:** JSON'a `etiket` [çapa,tr,en,u0,u1,dx,dy], `sayac`, `efekt` (vurus tik isik yirt patla kir islak), `baslik`, `aciklama`, `etiketler`, `ton`.
-7. **Render:** `$SES/NN_ad/kareler.json` = sahne başına uzun olan dilin karesi (TR harf/12,5 sn + 1,31 sn; v7'ye +0,95). `araclar/kare.py NN_ad` bunu yazar. `./gonder_render.sh NN_ad` → 14 makine; dal `kozmos-vucut-cikti-NN`. Aynı anda en çok 1 koşan + 1 bekleyen gönder.
+7. **Render:** `$SES/NN_ad/kareler.json` = sahne başına uzun olan dilin karesi (TR harf/14,4 sn + 0,80 sn; son sahneye +0,95). `araclar/kare.py NN_ad` bunu yazar. `./gonder_render.sh NN_ad` → 14 makine; dal `kozmos-vucut-cikti-NN`. Aynı anda en çok 1 koşan + 1 bekleyen gönder. Birkaç bölümün tek tek sahneleri: `./gonder_ek.sh ETIKET 01_sopa:v8:240 02_gunes:v8:230 ...` → `kozmos-vucut-cikti-ek-ETIKET` dalında `01_sopa-v8.mp4` ve `etiket.json` (anahtar `01_sopa-v8`).
 8. **TR ses denetimi:** (yenilenen cümle: iş adı `..._vKyMa_tr` / `b`, JSON'da `"yeniden":{"M":"a"}`; örnek 03) `tr_ses.py NN_ad` (puan ≤0,86 = bozuk). Bozuk cümleyi SÖZÜNÜ DEĞİŞTİREREK yeniden okut; aynı metin aynı sesi verir. 0,8 sn'den uzun ses düşüşü de bozuktur.
 9. **Kurgu:** `kurgu.py NN_ad tr|en KAYNAK CIKTI 1440`. Kareler dile göre yayılır, render yenilemek gerekmez. Bitmiş dosyada: altyazı, etiket taşması, ses (whisper), süre.
 10. **Teslim:** `araclar/teslim.sh VUCUT_NN_AD NN` (kopya, 540p, whisper dökümü, kare panosu). `/mnt/project-files/vucut-serisi/`; Drive klasörü "Kozmos Lab - Vücut Serisi önizleme"ye 540p faststart önizleme (<7 MB, dosya /home/user altında). Kullanıcı sohbetteki mp4'ü telefonda açamıyor, Drive bağlantısı ver.

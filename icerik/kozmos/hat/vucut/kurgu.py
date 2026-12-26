@@ -5,17 +5,17 @@ from PIL import Image,ImageDraw,ImageFont
 from scipy.signal import resample_poly,butter,sosfilt
 BOL,D,SRC,OUT,GW=sys.argv[1:5]+[int(sys.argv[5])];TEST=[float(x) for x in sys.argv[6].split(',')] if len(sys.argv)>6 else None
 H=os.path.dirname(os.path.abspath(__file__));SD=os.environ.get('SES','/home/user/v/ses')+'/'+BOL;B=json.load(open(f'{H}/bolum/{BOL}.json'));SH=B['sahneler'];K=json.load(open(f'{SD}/kareler_{D}.json'));S=list(K);E=json.load(open(SRC+'/etiket.json'))
-GH=GW*16//9;U=GW/1080;FPS=30;F=.4;TR=D=='tr'
+GH=GW*16//9;U=GW/1080;FPS=30;F=.22;TR=D=='tr'   # F: sahne geçişi
 T={};t=0
 for s in S:T[s]=t;t+=K[s]/30-F
 DUR=t+F;NF=int(round(DUR*FPS));KIS={'U V B':'UVB','U V A':'UVA','D N A':'DNA','yüzde doksan yedisini':"%97'sini",'yüz on ikiyi':"112'yi"}
 def ekranla(q):
     for a,b in KIS.items():q=q.replace(a,b)
     return q
-SES=[]
+SES=[];YB={}   # YB: son cümle grubunun başladığı kare (yakın plan kesmesi)
 for s in S:
-    c=SH[s][D];d=[sf.info(f'{SD}/{s}_{D}_{i}.wav').duration for i in range(len(c))];L=K[s]/30;b0=.15 if s==S[0] else .34;son=.9 if s==S[-1] else 0;bos=L-F-b0-sum(d)-son;g=max(.10,min(.9,bos/max(1,len(c)))) if len(c)>1 else 0;x=T[s]+b0
-    for i,q in enumerate(c):SES.append((s,i,ekranla(q),x,d[i]));x+=d[i]+g
+    c=SH[s][D];d=[sf.info(f'{SD}/{s}_{D}_{i}.wav').duration for i in range(len(c))];L=K[s]/30;b0=.12 if s==S[0] else .20;son=.9 if s==S[-1] else 0;bos=L-F-b0-sum(d)-son;g=max(.08,min(.5,bos/max(1,len(c)))) if len(c)>1 else 0;x=T[s]+b0
+    for i,q in enumerate(c):SES.append((s,i,ekranla(q),x,d[i]));YB[s]=int(round((x-T[s]-.06)*30));x+=d[i]+g
     if x-g>T[s]+L-.05:print('TASMA',s,round(x-g-T[s]-L,2))
 def bol(q,mx=26):
     R=[]
@@ -38,6 +38,19 @@ FN='/usr/share/fonts/opentype/inter/InterDisplay-%s.otf';fo=lambda k,b:ImageFont
 ss=lambda a,b,x:(lambda y:y*y*(3-2*y))(min(1,max(0,(x-a)/(b-a))));KS={s:sorted(int(k) for k in E[s]) for s in E};NK={s:int(cv2.VideoCapture(f'{SRC}/{s}.mp4').get(7)) for s in S}
 def ank(s,ad,f):
     d=E[s];ks=KS[s];f=f*(NK[s]-1)/(K[s]-1);i=min(int(np.searchsorted(ks,f)),len(ks)-1);j=max(0,i-1);a,b=d[str(ks[i])][ad],d[str(ks[j])][ad];w=0 if i==j else min(1,max(0,(f-ks[j])/(ks[i]-ks[j])));return (b[0]*(1-w)+a[0]*w)*GW,(1-(b[1]*(1-w)+a[1]*w))*GH
+def yakin(s,f):
+    """yakın plan kesmesi: (büyütme, sol, üst). JSON "yakin": false | [çapa, büyütme, u]; yoksa son cümle grubunda x1,22, o an görünen etikete doğru"""
+    y=SH[s].get('yakin',True)
+    if y is False or (y is True and (len(SH[s][D])<2 or K[s]<100)):return 1,0,0
+    y=[None,1.22,None] if y is True else y+[None]*(3-len(y));f0=YB[s] if y[2] is None else int(y[2]*(K[s]-1))
+    if f<f0:return 1,0,0
+    z=y[1]+.05*(f-f0)/max(1,K[s]-f0);ad=y[0] or next((e[0] for e in SH[s].get('etiket',[]) if e[4]*(K[s]-1)>f0+20),None);cx,cy=GW/2,GH*.44
+    if ad:a,b=ank(s,ad,min(K[s]-1,f0+12));cx+=(min(GW,max(0,a))-cx)*.6;cy+=(min(GH*.75,max(GH*.2,b))-cy)*.6
+    w,h=GW/z,GH/z;return z,min(GW-w,max(0,cx-w/2)),min(GH-h,max(0,cy-h*.44))
+def yaklas(im,s,f):
+    z,x,y=yakin(s,f)
+    return im if z==1 else cv2.warpAffine(im,np.float32([[z,0,-x*z],[0,z,-y*z]]),(GW,GH),flags=cv2.INTER_CUBIC)
+def ankz(s,ad,f):z,x,y=yakin(s,f);a,b=ank(s,ad,f);return (a-x)*z,(b-y)*z
 GK={}
 def karart(im,cx,cy,w,h,g):
     w=int(w+150*U);h=int(h+130*U)
@@ -60,7 +73,7 @@ def ciz(im,s,f):
     for ad,tr,en,u0,u1,dx,dy in SH[s].get('etiket',[]):
         a=ss(u0,u0+.05,u)*(1-ss(u1-.05,u1,u))
         if a<.01:continue
-        px,py=ank(s,ad,f);px=min(GW*.93,max(GW*.07,px));tx,ty=px+dx*U,py+dy*U;ty=min(1290*U,max(ty,(540 if ust else 260)*U));f2=fo('SemiBold',48);q=tr if TR else en;w=d.textlength(q,font=f2);tx=min(GW-w/2-50*U,max(w/2+50*U,tx))
+        px,py=ankz(s,ad,f);px=min(GW*.93,max(GW*.07,px));tx,ty=px+dx*U,py+dy*U;ty=min(1290*U,max(ty,(540 if ust else 260)*U));f2=fo('SemiBold',48);q=tr if TR else en;w=d.textlength(q,font=f2);tx=min(GW-w/2-50*U,max(w/2+50*U,tx))
         if abs(ty-py)<90*U:ty=py-150*U if ty<=py else min(1290*U,py+150*U)
         karart(im,tx,ty,w,46*U,.62*a);p=ss(u0,u0+.07,u);yy=ty+(36*U if ty<py else -36*U);ex,ey=px+(tx-px)*p,py+(yy-py)*p
         d.line([(px,py),(ex,ey)],fill=(*BEY,int(215*a)),width=max(2,int(3*U)));r=9*U;d.ellipse([px-r,py-r,px+r,py+r],outline=(*ALTIN,int(255*a)),width=max(2,int(4*U)));yazi(d,(tx,ty),q,f2,BEY,a)
@@ -100,7 +113,7 @@ def kare(o,i):
     for s in S:
         f=int(round((t-T[s])*30))
         if 0<=f<K[s]:
-            x=ciz(isil(o.al(s,f)),s,f)
+            x=ciz(isil(yaklas(o.al(s,f),s,f)),s,f)
             if im is None:im=x
             else:a=ss(0,F,t-T[s]);im=cv2.addWeighted(im,1-a,x,a,0)
     if t>DUR-1.3:

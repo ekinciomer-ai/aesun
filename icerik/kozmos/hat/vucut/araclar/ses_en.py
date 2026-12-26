@@ -7,6 +7,6 @@ for b in sys.argv[1:]:
     d=json.load(open(H+b+'.json'));o=f'/home/user/v/ses/{b}';os.makedirs(o,exist_ok=True);T=0
     for s,x in d['sahneler'].items():
         L=[]
-        for i,q in enumerate(x['en']):a,sr=k.create(q,voice='am_michael',lang='en-us',speed=1.0);a=trim(a,sr);sf.write(f'{o}/{s}_en_{i}.wav',a,sr);L.append(round(len(a)/sr,2))
+        for i,q in enumerate(x['en']):a,sr=k.create(q,voice='am_michael',lang='en-us',speed=1.15);a=trim(a,sr);sf.write(f'{o}/{s}_en_{i}.wav',a,sr);L.append(round(len(a)/sr,2))
         print(b,s,L);T+=sum(L)
     print(T)

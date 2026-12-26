@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-26T12:58+03:00",
+ "olusturma": "2026-12-26T13:08+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -207,10 +207,10 @@
    "seri": "Tablo Serisi",
    "karar": "DEĞİŞTİR",
    "neden": "son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir",
-   "olculen": 30,
-   "erken": 3,
-   "medyan_48sa": 54,
-   "tutma_orani": 33,
+   "olculen": 31,
+   "erken": 2,
+   "medyan_48sa": 51,
+   "tutma_orani": 32,
    "izlenme_yuzde": 58,
    "en_iyi": {
     "baslik": "Someone wrote a song on this man's butt 🎵 #shorts",
@@ -605,11 +605,11 @@
    "kanal": "Kozmos Lab",
    "seri": "Did you know?",
    "karar": "SÜRDÜR",
-   "neden": "tutma oranı %26",
-   "olculen": 19,
-   "erken": 3,
+   "neden": "tutma oranı %30",
+   "olculen": 20,
+   "erken": 2,
    "medyan_48sa": 71,
-   "tutma_orani": 26,
+   "tutma_orani": 30,
    "izlenme_yuzde": 49,
    "en_iyi": {
     "baslik": "On Venus, a day is longer than a year ☀️ #shorts",
@@ -1225,7 +1225,7 @@
    "karar": "ARTIR",
    "neden": "videoların %90'i tuttu (eşik 261 izlenme / 48 sa)",
    "olculen": 10,
-   "erken": 2,
+   "erken": 3,
    "medyan_48sa": 1004,
    "tutma_orani": 90,
    "izlenme_yuzde": 52,
@@ -1305,7 +1305,7 @@
    "karar": "ARTIR",
    "neden": "videoların %100'i tuttu (eşik 261 izlenme / 48 sa)",
    "olculen": 5,
-   "erken": 2,
+   "erken": 3,
    "medyan_48sa": 869,
    "tutma_orani": 100,
    "izlenme_yuzde": 25,
@@ -1684,18 +1684,18 @@
   }
  ],
  "esikler": {
-  "Camino Salvaje": 50,
-  "LVL MAX": 3315,
-  "Ancient Studio": 219,
+  "Antik Stüdyo": 637,
+  "Yolu Seç !": 75573,
   "Nasıl Yapıldı": 261,
   "Ömür Dediğin": 285,
-  "Yolu Seç !": 75573,
-  "Kozmos Lab TR": 333,
-  "Wild Path": 50,
+  "Estudio Antiguo": 238,
+  "LVL MAX": 3315,
+  "Camino Salvaje": 50,
   "Kozmos Lab": 230,
-  "Antik Stüdyo": 637,
+  "Wild Path": 50,
   "TL_TR": 50,
-  "Estudio Antiguo": 238
+  "Ancient Studio": 219,
+  "Kozmos Lab TR": 333
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1790,8 +1790,8 @@
     "medyan": 105
    },
    "21:00": {
-    "n": 24,
-    "medyan": 36
+    "n": 25,
+    "medyan": 31
    },
    "23:00": {
     "n": 2,
@@ -1912,8 +1912,8 @@
     "medyan": 2
    },
    "21:00": {
-    "n": 4,
-    "medyan": 38
+    "n": 5,
+    "medyan": 44
    },
    "22:00": {
     "n": 5,

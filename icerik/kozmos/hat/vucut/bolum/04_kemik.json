@@ -33,6 +33,42 @@
     ]
    ]
   },
+  "v8": {
+   "tr": [
+    "Kemik ölü bir çubuk değildir.",
+    "İçi damar kanallarıyla doludur. Çevrelerindeki canlı hücreler, ince kollarla birbirine bağlanır."
+   ],
+   "en": [
+    "Bone isn't a dead stick.",
+    "It's full of blood channels, ringed by living cells that stay in touch through tiny arms."
+   ],
+   "etiket": [
+    [
+     "kan",
+     "damar kanalı",
+     "blood channel",
+     0.12,
+     0.48,
+     60,
+     -420
+    ],
+    [
+     "hc",
+     "kemik hücresi",
+     "bone cell",
+     0.56,
+     0.96,
+     60,
+     420
+    ]
+   ],
+   "efekt": [
+    [
+     0.3,
+     "islak"
+    ]
+   ]
+  },
   "v2": {
    "tr": [
     "Kırılma anında kemiğin damarları da kopar.",
@@ -113,6 +149,46 @@
     ],
     [
      0.6,
+     "islak"
+    ]
+   ]
+  },
+  "v9": {
+   "tr": [
+    "Kemiği saran zarın altında kök hücreler bekler.",
+    "Kırıkla uyanır, çoğalır ve boşluğa akın ederler."
+   ],
+   "en": [
+    "Under the skin of the bone, stem cells wait.",
+    "The break wakes them. They multiply, and rush to the gap."
+   ],
+   "etiket": [
+    [
+     "zar",
+     "kemik zarı",
+     "periosteum",
+     0.05,
+     0.36,
+     -160,
+     -400
+    ],
+    [
+     "kok",
+     "kök hücreler",
+     "stem cells",
+     0.46,
+     0.95,
+     -160,
+     420
+    ]
+   ],
+   "efekt": [
+    [
+     0.3,
+     "isik"
+    ],
+    [
+     0.5,
      "islak"
     ]
    ]
@@ -275,8 +351,8 @@
   "en": "How a broken bone rebuilds itself 🦴 #shorts"
  },
  "aciklama": {
-  "tr": "Kemik kırılınca damarlar kopar, kan pıhtılaşır ve ilk iskele kurulur. Ardından kıkırdak köprü oluşur, minerallerle sertleşir ve aylar süren bir düzeltmeyle eski biçimine yaklaşır.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Mavi damar, oksijeni az kanı göstermek içindir. Bilgilendirme amaçlıdır, tıbbi tavsiye değildir.\nKaynaklar: StatPearls NBK551678 (Bone Healing).",
-  "en": "When a bone breaks, its vessels tear, blood clots and the first scaffold forms. A cartilage bridge follows, hardens with minerals, and is remodeled for months toward its original shape.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. Blue marks oxygen-poor blood for clarity. For information only, not medical advice.\nSource: StatPearls NBK551678 (Bone Healing)."
+  "tr": "Kemik kırılınca damarlar kopar, kan pıhtılaşır ve ilk iskele kurulur. Ardından kıkırdak köprü oluşur, minerallerle sertleşir ve aylar süren bir düzeltmeyle eski biçimine yaklaşır.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Mavi damar, oksijeni az kanı göstermek içindir. Bilgilendirme amaçlıdır, tıbbi tavsiye değildir.\nKaynaklar: PMC12508660 (osteositler), PMC8397080 (kırık iyileşmesi), StatPearls NBK551678 (Bone Healing).",
+  "en": "When a bone breaks, its vessels tear, blood clots and the first scaffold forms. A cartilage bridge follows, hardens with minerals, and is remodeled for months toward its original shape.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. Blue marks oxygen-poor blood for clarity. For information only, not medical advice.\nSources: PMC12508660 (osteocytes), PMC8397080 (fracture healing), StatPearls NBK551678 (Bone Healing)."
  },
  "etiketler": {
   "tr": [

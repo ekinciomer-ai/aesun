@@ -144,6 +144,112 @@
     ]
    ]
   },
+  "v8": {
+   "tr": [
+    "Yırtılan damar hemen kasılır, kanama yavaşlar.",
+    "Trombositler yırtığa yapışır. Fibrin ipleri üstüne ağ örer ve delik kapanır."
+   ],
+   "en": [
+    "The torn vessel clamps down, and the leak slows.",
+    "Platelets stick to the tear, fibrin threads weave a net over them, and the hole is plugged."
+   ],
+   "etiket": [
+    [
+     "dmr",
+     "kasılan damar",
+     "vessel clamps down",
+     0.05,
+     0.34,
+     -60,
+     -420
+    ],
+    [
+     "tr",
+     "trombosit",
+     "platelet",
+     0.42,
+     0.66,
+     60,
+     -400
+    ],
+    [
+     "fib",
+     "fibrin ağı",
+     "fibrin net",
+     0.7,
+     0.97,
+     60,
+     420
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "islak"
+    ],
+    [
+     0.45,
+     "tik"
+    ],
+    [
+     0.72,
+     "tik"
+    ]
+   ]
+  },
+  "v9": {
+   "tr": [
+    "Ezilen hücreler alarm kimyasalları salar.",
+    "Damarlardan dokuya sıvı sızar, bölge şişer. Aynı kimyasallar sinir ucunu uyarır. Ağrı budur."
+   ],
+   "en": [
+    "Crushed cells release alarm chemicals.",
+    "Fluid leaks from the vessels, and the area swells. The same chemicals fire up nerve endings. That's the pain."
+   ],
+   "etiket": [
+    [
+     "kim",
+     "alarm kimyasalları",
+     "alarm chemicals",
+     0.08,
+     0.34,
+     -60,
+     -420
+    ],
+    [
+     "siv",
+     "sızan sıvı",
+     "leaking fluid",
+     0.38,
+     0.64,
+     -60,
+     430
+    ],
+    [
+     "sin",
+     "sinir ucu",
+     "nerve ending",
+     0.68,
+     0.97,
+     60,
+     430
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "islak"
+    ],
+    [
+     0.4,
+     "islak"
+    ],
+    [
+     0.7,
+     "isik"
+    ]
+   ]
+  },
   "v5": {
    "tr": [
     "Sonra temizlik ekibi gelir.",
@@ -162,6 +268,15 @@
      0.6,
      -60,
      420
+    ],
+    [
+     "al",
+     "dökülen alyuvar",
+     "spilled red cell",
+     0.62,
+     0.96,
+     60,
+     -380
     ]
    ],
    "efekt": [
@@ -269,8 +384,8 @@
   "en": "Why does one stick leave TWO lines? 🩹 #shorts"
  },
  "aciklama": {
-  "tr": "Yuvarlak bir cisim deriye çarpınca kan yanlara itilir. Asıl hasar kenarda olur: gerilen damarlar yırtılır ve iki paralel çizgi doğar. Ardından makrofajlar dökülen kanı temizler, iz kırmızıdan yeşile, sarıya ve kahverengiye döner.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Mavi damar, oksijeni az kanı göstermek içindir. Bilgilendirme amaçlıdır, tıbbi tavsiye değildir.\nKaynaklar: forensicmed.co.uk (bruises), The Scientist (bruise colors).",
-  "en": "When a round object hits skin, blood is squeezed sideways. The real damage is at the edges, where stretched vessels tear and leave two parallel lines. Then macrophages clean up the spilled blood, and the mark turns green, yellow and brown.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. Blue marks oxygen-poor blood for clarity. For information only, not medical advice.\nSources: forensicmed.co.uk (bruises), The Scientist (bruise colors)."
+  "tr": "Yuvarlak bir cisim deriye çarpınca kan yanlara itilir. Asıl hasar kenarda olur: gerilen damarlar yırtılır ve iki paralel çizgi doğar. Ardından makrofajlar dökülen kanı temizler, iz kırmızıdan yeşile, sarıya ve kahverengiye döner.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Mavi damar, oksijeni az kanı göstermek içindir. Bilgilendirme amaçlıdır, tıbbi tavsiye değildir.\nKaynaklar: MedlinePlus (immune response), Indiana University Human Physiology (hemostasis), forensicmed.co.uk (bruises), The Scientist (bruise colors).",
+  "en": "When a round object hits skin, blood is squeezed sideways. The real damage is at the edges, where stretched vessels tear and leave two parallel lines. Then macrophages clean up the spilled blood, and the mark turns green, yellow and brown.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. Blue marks oxygen-poor blood for clarity. For information only, not medical advice.\nSources: MedlinePlus (immune response), Indiana University Human Physiology (hemostasis), forensicmed.co.uk (bruises), The Scientist (bruise colors)."
  },
  "etiketler": {
   "tr": [

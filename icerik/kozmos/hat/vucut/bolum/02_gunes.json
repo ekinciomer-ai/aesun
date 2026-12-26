@@ -51,6 +51,21 @@
      120,
      330
     ]
+   ],
+   "sayac": [
+    [
+     0.6,
+     0.97,
+     [
+      "%95'e kadar",
+      "yere ulaşan UV'de UVA payı"
+     ],
+     [
+      "up to 95%",
+      "of UV reaching us is UVA"
+     ],
+     "#9cc4ff"
+    ]
    ]
   },
   "v3": {
@@ -77,6 +92,144 @@
     [
      0.27,
      "isik"
+    ]
+   ]
+  },
+  "v9": {
+   "tr": [
+    "Normalde bir onarım ekibi yetişir.",
+    "Hasarlı parçayı, yaklaşık otuz harfle birlikte kesip atar ve boşluğu yeniden yazar."
+   ],
+   "en": [
+    "Normally, a repair crew shows up.",
+    "It cuts out the damaged piece, about thirty letters long, and rewrites the gap."
+   ],
+   "etiket": [
+    [
+     "enz",
+     "onarım enzimi",
+     "repair enzyme",
+     0.06,
+     0.36,
+     60,
+     -420
+    ],
+    [
+     "bos",
+     "kesilen parça",
+     "cut-out piece",
+     0.44,
+     0.66,
+     -60,
+     -400
+    ],
+    [
+     "yen",
+     "yeni harfler",
+     "new letters",
+     0.72,
+     0.97,
+     -80,
+     420
+    ]
+   ],
+   "efekt": [
+    [
+     0.38,
+     "yirt"
+    ],
+    [
+     0.7,
+     "tik"
+    ],
+    [
+     0.8,
+     "tik"
+    ]
+   ]
+  },
+  "v8": {
+   "tr": [
+    "U V A ise derindeki kolajen liflerine ulaşır.",
+    "Işın, kolajen kesen enzimleri artırır. Lifler kopar, yıllar içinde deri kırışır."
+   ],
+   "en": [
+    "UVA reaches the collagen fibers deep down.",
+    "It switches on enzymes that cut collagen. The fibers snap, and over the years, skin wrinkles."
+   ],
+   "etiket": [
+    [
+     "kol",
+     "kolajen lifi",
+     "collagen fiber",
+     0.06,
+     0.36,
+     -60,
+     420
+    ],
+    [
+     "enz",
+     "kesen enzim",
+     "cutting enzyme",
+     0.42,
+     0.66,
+     60,
+     420
+    ],
+    [
+     "kir",
+     "kırışıklık",
+     "wrinkle",
+     0.74,
+     0.97,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.5,
+     "yirt"
+    ],
+    [
+     0.62,
+     "yirt"
+    ]
+   ]
+  },
+  "v10": {
+   "tr": [
+    "Derinin kendi şemsiyesi de var: melanin.",
+    "Boya tanecikleri çekirdeğin üstünde toplanır ve D N A'yı gölgeler. Ama tek başına yetmez."
+   ],
+   "en": [
+    "Skin has its own umbrella: melanin.",
+    "Pigment grains gather above the nucleus and shade the DNA. But it's not enough on its own."
+   ],
+   "etiket": [
+    [
+     "mel",
+     "melanin tanecikleri",
+     "melanin grains",
+     0.1,
+     0.52,
+     60,
+     -420
+    ],
+    [
+     "cek",
+     "hücre çekirdeği",
+     "cell nucleus",
+     0.56,
+     0.96,
+     -60,
+     430
+    ]
+   ],
+   "efekt": [
+    [
+     0.3,
+     "islak"
     ]
    ]
   },
@@ -157,6 +310,18 @@
       "97%",
       "of UVB stopped (SPF 30)"
      ]
+    ],
+    [
+     0.6,
+     0.97,
+     [
+      "30 ml",
+      "bütün vücuda gereken miktar"
+     ],
+     [
+      "1 ounce",
+      "to cover your whole body"
+     ]
     ]
    ],
    "etiket": [
@@ -228,8 +393,8 @@
   "en": "What sunscreen actually does ☀️ #shorts"
  },
  "aciklama": {
-  "tr": "Güneş kremi bir ayna değil: filtre molekülleri morötesi ışını yutar ve ısıya çevirir. Mineral kremlerdeki çinko oksit de çoğunlukla aynısını yapar. İnce sürersen koruma düşer, ter ve havlu filmi bozar.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Işın renkleri temsilidir, UV gözle görülmez. Bilgilendirme amaçlıdır.\nKaynaklar: American Academy of Dermatology, Stanford Medicine, Cole ve ark. 2016.",
-  "en": "Sunscreen isn't a mirror: its filters absorb ultraviolet light and turn it into heat. Zinc oxide in mineral sunscreen mostly does the same. Apply it too thin and protection drops; sweat and towels break the film.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. Ray colors are for illustration, UV is invisible. For information only.\nSources: American Academy of Dermatology, Stanford Medicine, Cole et al. 2016."
+  "tr": "Güneş kremi bir ayna değil: filtre molekülleri morötesi ışını yutar ve ısıya çevirir. Mineral kremlerdeki çinko oksit de çoğunlukla aynısını yapar. İnce sürersen koruma düşer, ter ve havlu filmi bozar.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Işın renkleri temsilidir, UV gözle görülmez. Bilgilendirme amaçlıdır.\nKaynaklar: American Academy of Dermatology, Stanford Medicine, Cole ve ark. 2016, Skin Cancer Foundation, PMC4176238 (DNA onarımı), PMC2909639 (kolajen), PMC2671032 (melanin).",
+  "en": "Sunscreen isn't a mirror: its filters absorb ultraviolet light and turn it into heat. Zinc oxide in mineral sunscreen mostly does the same. Apply it too thin and protection drops; sweat and towels break the film.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. Ray colors are for illustration, UV is invisible. For information only.\nSources: American Academy of Dermatology, Stanford Medicine, Cole et al. 2016, Skin Cancer Foundation, PMC4176238 (DNA repair), PMC2909639 (collagen), PMC2671032 (melanin)."
  },
  "etiketler": {
   "tr": [

@@ -101,7 +101,61 @@
    ],
    "yeniden": {
     "0": "b"
-   }
+   },
+   "sayac": [
+    [
+     0.24,
+     0.62,
+     [
+      "10-30 kat",
+      "yüksek enerjili mermide"
+     ],
+     [
+      "10-30x",
+      "with high-energy bullets"
+     ]
+    ]
+   ]
+  },
+  "v8": {
+   "tr": [
+    "Kurşun kemiğe çarparsa iş büyür.",
+    "Kemik parçalanır ve her parça, ikinci bir mermi gibi dokuya saplanabilir."
+   ],
+   "en": [
+    "If it hits bone, things get worse.",
+    "The bone shatters, and each piece can fly into the tissue like a second bullet."
+   ],
+   "etiket": [
+    [
+     "kem",
+     "kemik",
+     "bone",
+     0.06,
+     0.32,
+     -160,
+     -380
+    ],
+    [
+     "par",
+     "kemik parçası",
+     "bone fragment",
+     0.48,
+     0.96,
+     60,
+     -400
+    ]
+   ],
+   "efekt": [
+    [
+     0.27,
+     "kir"
+    ],
+    [
+     0.28,
+     "patla"
+    ]
+   ]
   },
   "v4": {
    "tr": [
@@ -205,6 +259,50 @@
     ]
    ]
   },
+  "v9": {
+   "tr": [
+    "Vücut damarı kasar ve trombositlerle bir tıkaç kurar.",
+    "Bu, küçük delikte işe yarar. Büyük damarda kan çok hızlı akar, tıkaç yetişemez."
+   ],
+   "en": [
+    "Your body squeezes the vessel and builds a platelet plug.",
+    "That works for a small hole. In a big vessel, blood runs too fast, and the plug can't keep up."
+   ],
+   "etiket": [
+    [
+     "tr",
+     "trombosit tıkacı",
+     "platelet plug",
+     0.16,
+     0.48,
+     60,
+     -420
+    ],
+    [
+     "dmr",
+     "büyük damar",
+     "large vessel",
+     0.6,
+     0.96,
+     -60,
+     430
+    ]
+   ],
+   "efekt": [
+    [
+     0.05,
+     "islak"
+    ],
+    [
+     0.55,
+     "islak"
+    ],
+    [
+     0.75,
+     "islak"
+    ]
+   ]
+  },
   "v7": {
    "tr": [
     "En büyük tehlike kan kaybıdır.",
@@ -253,8 +351,8 @@
   "en": "Why a bullet opens a hole bigger than itself #shorts"
  },
  "aciklama": {
-  "tr": "Kurşun önündeki dokuyu ezer ve dar bir yol bırakır: kalıcı boşluk. Aynı anda çevredeki doku yanlara savrulur ve birkaç milisaniyeliğine çok daha geniş bir geçici boşluk açılır. Esnek kas çoğunlukla geri döner, karaciğer ise çatlayabilir.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Eğitim amaçlıdır; gerçek yara görüntüsü yoktur. Ateşli silah yaralanmasında hemen 112'yi arayın.\nKaynaklar: WikEM (ballistics injury).",
-  "en": "A bullet crushes the tissue in front of it and leaves a narrow path, the permanent cavity. At the same time the tissue around it is thrown outward, opening a much wider temporary cavity for a few milliseconds. Elastic muscle mostly springs back; the liver can crack.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. Educational, no real injury footage. In an emergency, call your local emergency number.\nSource: WikEM (ballistics injury)."
+  "tr": "Kurşun önündeki dokuyu ezer ve dar bir yol bırakır: kalıcı boşluk. Aynı anda çevredeki doku yanlara savrulur ve birkaç milisaniyeliğine çok daha geniş bir geçici boşluk açılır. Esnek kas çoğunlukla geri döner, karaciğer ise çatlayabilir.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Eğitim amaçlıdır; gerçek yara görüntüsü yoktur. Ateşli silah yaralanmasında hemen 112'yi arayın.\nKaynaklar: Baum ve ark. 2022 (PMC9462949), Indiana University Human Physiology (hemostasis), WikEM (ballistics injury).",
+  "en": "A bullet crushes the tissue in front of it and leaves a narrow path, the permanent cavity. At the same time the tissue around it is thrown outward, opening a much wider temporary cavity for a few milliseconds. Elastic muscle mostly springs back; the liver can crack.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. Educational, no real injury footage. In an emergency, call your local emergency number.\nSources: Baum et al. 2022 (PMC9462949), Indiana University Human Physiology (hemostasis), WikEM (ballistics injury)."
  },
  "etiketler": {
   "tr": [

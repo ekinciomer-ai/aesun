@@ -14,3 +14,5 @@ Sıra: Ethem, Timur, Vahdettin, Voyvoda, Enver, Kolomb, Abdülhamid, Napolyon, B
 - Müzik: Müzik Üret aracı, dönem çalgıları (ney, kemençe, yaylı tanbur, kudüm, kös). İş dosyası: `kahraman_hain_tarihi_1`. Ömer kodla yapılan sazı beğenmedi, tarihî tını istedi.
 
 **Ad kuralı (Ömer 27.12.2026):** kişi her yerde (ses, altyazı, etiket, belge, başlık) "Çerkez Ethem" diye geçer, yalnız "Ethem" denmez.
+
+**Ses kuralı (Ömer 27.12.2026):** fon müziği dinî/tasavvufî tınlamasın (ney, koro, ilahi havası yok), tarihî ve destansı olsun. Efektlerde "tıs" hışırtısı yok: gürültüyle üretilen rüzgâr, kâğıt, buhar, sönen mum, kılıç sesi kullanılmaz. Geçerli dosyalar: `efekt3.py`, `miks2.py`, `bitir.sh <muzik>`.

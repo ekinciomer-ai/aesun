@@ -1,0 +1,95 @@
+{
+ "onek": "KZ_KARTODEME",
+ "cikti": "KozmosLab_CizimSeti_30_KartOdeme",
+ "son": [
+  "Önce söz, sonra para.",
+  "İşte böyle."
+ ],
+ "bloklar": [
+  {
+   "kare": "kapak",
+   "sure": 4.4,
+   "z": 1.0,
+   "yazi": "Kartı okuttun, onaylandı yazdı. Ama para <henüz gitmedi>.",
+   "ses": "Kartı okuttun, onaylandı yazdı. Ama para henüz gitmedi."
+  },
+  {
+   "kare": "kapak",
+   "sure": 4.6,
+   "z": 1.9,
+   "isaret": [
+    1,
+    2
+   ],
+   "yazi": "Kasadaki cihaz, isteği önce <mağazanın bankasına> yollar.",
+   "ses": "Kasadaki cihaz, isteği önce mağazanın bankasına yollar."
+  },
+  {
+   "kare": "kapak",
+   "sure": 4.6,
+   "z": 2.0,
+   "isaret": [
+    3,
+    4
+   ],
+   "yazi": "İstek kart ağından geçer ve <senin bankana> ulaşır.",
+   "ses": "İstek kart ağından geçer ve senin bankana ulaşır."
+  },
+  {
+   "kare": "onay",
+   "sure": 4.8,
+   "z": 1.0,
+   "yazi": "Bankan hızlıca kontrol eder. Kart <geçerli mi>, bakiye yetiyor mu?",
+   "ses": "Bankan hızlıca kontrol eder. Kart geçerli mi, bakiye yetiyor mu?"
+  },
+  {
+   "kare": "onay",
+   "sure": 4.6,
+   "z": 1.4,
+   "isaret": [
+    3,
+    4
+   ],
+   "yazi": "Uygunsa bir <onay kodu> gönderir. Cevap aynı yoldan geri döner.",
+   "ses": "Uygunsa bir onay kodu gönderir. Cevap aynı yoldan geri döner."
+  },
+  {
+   "kare": "onay",
+   "sure": 4.4,
+   "z": 1.4,
+   "isaret": [
+    5
+   ],
+   "yazi": "Bütün bu yolculuk genelde <birkaç saniye> sürer.",
+   "ses": "Bütün bu yolculuk genelde birkaç saniye sürer."
+  },
+  {
+   "kare": "hesap",
+   "sure": 4.8,
+   "z": 1.0,
+   "yazi": "Bankan o tutarı <ayırır>. Para hâlâ hesabındadır, ama harcayamazsın.",
+   "ses": "Bankan o tutarı ayırır. Para hâlâ hesabındadır, ama harcayamazsın."
+  },
+  {
+   "kare": "hesap",
+   "sure": 4.6,
+   "z": 1.4,
+   "isaret": [
+    2,
+    3
+   ],
+   "yazi": "Sonra bankalar biriken işlemleri toplar ve kendi aralarında <hesaplaşır>.",
+   "ses": "Sonra bankalar biriken işlemleri toplar ve kendi aralarında hesaplaşır."
+  },
+  {
+   "kare": "hesap",
+   "sure": 4.6,
+   "z": 1.4,
+   "isaret": [
+    4
+   ],
+   "yazi": "Mağaza parayı <sonradan> alır. Süreyi bankayla yaptığı anlaşma belirler.",
+   "ses": "Mağaza parayı sonradan alır. Süreyi bankayla yaptığı anlaşma belirler."
+  }
+ ]
+}

@@ -13,8 +13,8 @@ Yayınlanan ya da üretilen bölüm "Durum" sütununa yazılır. Aynı mekanizma
 | 7 | Araba camı mekanizması | Tek düğmeyle cam nasıl dümdüz çıkar | planlı 25.12.2026 19:00 |
 | 8 | Su sayacı | Suyu kim sayıyor | planlı 26.12.2026 13:00 |
 | 9 | Bisiklet vitesi | Zincir nasıl atlar | planlı 26.12.2026 19:00 |
-| 10 | Sabunluk pompası | Basınca sabun neden geri kaçmaz | |
-| 11 | Otomatik kapı kapatıcı | Kapı neden çarpmaz | |
+| 10 | Sabunluk pompası | Basınca sabun neden geri kaçmaz | üretimde (27.12.2026) |
+| 11 | Otomatik kapı kapatıcı | Kapı neden çarpmaz | üretimde (27.12.2026) |
 | 12 | Doğalgaz sayacı | Görünmeyen gazı kim ölçüyor | |
 | 13 | Çakmak | Kıvılcım nasıl doğar | |
 | 14 | Silecek | Tek yöne dönen motor nasıl sağa sola siler | |

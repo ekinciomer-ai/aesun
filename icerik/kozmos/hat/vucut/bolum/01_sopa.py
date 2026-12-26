@@ -41,7 +41,7 @@ def v3():
     for s in(-1,1):
         for r0,mm in((4.3,md),(3.6,mi)):PR.append((s,r0,ob(mesh('d',np.zeros((nz*na,3)),izgara(nz,na,True)[:,::(1 if (r0>4)==(s>0) else -1)].copy(),mm))))
     g_=np.random.default_rng(8);tir=.9*np.sin(a*5+1)+.7*np.sin(a*9)+.5*np.sin(a*14+2);me=ALY(1.25);R_=[(ob(me),g_.random(),g_.uniform(0,6.28),g_.random()**.5,g_.uniform(0,6.28,3),g_.normal(0,1,3)) for _ in range(190)]
-    n=230;P=np.stack([g_.uniform(-34,34,n)[:,None]+np.linspace(-7,7,16)[None],g_.uniform(7,16,n)[:,None]+.6*np.sin(np.linspace(0,7,16)[None]+g_.uniform(0,6,(n,1))),g_.uniform(-36,36,n)[:,None]+np.linspace(-1,1,16)[None]*g_.uniform(-5,5,(n,1))],-1);v,f=tupler(P,g_.uniform(.25,.7,n),6);ob(mesh('kl',v,f,et('kl','#d98078','#a84a50','#ffd6c8',.4,.4,ic=.05,lek=.4,tb=.2)))
+    n=210;P=np.stack([g_.uniform(-34,34,n)[:,None]+np.linspace(-15,15,16)[None],g_.uniform(7,16,n)[:,None]+.6*np.sin(np.linspace(0,7,16)[None]+g_.uniform(0,6,(n,1))),g_.uniform(-36,36,n)[:,None]+np.linspace(-1,1,16)[None]*g_.uniform(-5,5,(n,1))],-1);v,f=tupler(P,g_.uniform(.25,.7,n)[:,None]*(1-np.linspace(-1,1,16)**4*.92)[None],7);ob(mesh('kl',v,f,et('kl','#d98078','#a84a50','#ffd6c8',.4,.4,ic=.05,lek=.4,tb=.2)))
     def kare(u,t):
         ge=ss(.05,.40,u);y=ss(.40,.56,u)*(1);w=np.linspace(0,1,nz)
         for s,r0,o in PR:
@@ -70,7 +70,7 @@ def v5():
     g1=sum(np.sin(P@g_.normal(0,.42,3).astype(np.float32)+g_.uniform(0,6)) for _ in range(5))/5;g2=sum(np.sin(P@g_.normal(0,.42,3).astype(np.float32)+g_.uniform(0,6)) for _ in range(5))/5
     kv,kf=kure(1,5);cek=ob(mesh('cek',kv*(1+gur(kv,1.7,.16))[:,None]*[4.4,3.4,3.9],kf,et('cek','#5a38b0','#331a78','#c8b0ff',.6,.35,ic=.10,lek=.8,tb=.4,to=1.)),(1.5,1.5,-3));me=al_mesh(3.3);HD=[(np.array(p,float),g0) for p,g0 in(((-15,-4,9),.10),((13,-6,13),.32),((-10,-7,-14),.52))]
     AL=[(ob(me),p,g0,g_.uniform(0,6.28,3)) for p,g0 in HD];ED=[(ob(me),p,g_.uniform(0,6.28,3)) for p in sec(46,((-26,26),(-6,24),(-42,42)),7.5,lambda p:np.linalg.norm(p)>19)]
-    n=150;Q=np.linspace(-1,1,18);P2=np.stack([g_.uniform(-34,34,n)[:,None]+Q*14,g_.uniform(18,34,n)[:,None]+1.2*np.sin(Q*5+g_.uniform(0,6,(n,1))),g_.uniform(-50,50,n)[:,None]+Q*g_.uniform(-7,7,(n,1))],-1);v,f=tupler(P2,g_.uniform(.35,1.0,n),6);ob(mesh('kl',v,f,et('kl','#c9706c','#8c3a44','#ffd6c8',.4,.4,ic=.05,lek=.4)))
+    n=150;Q=np.linspace(-1,1,18);P2=np.stack([g_.uniform(-34,34,n)[:,None]+Q*22,g_.uniform(18,34,n)[:,None]+1.2*np.sin(Q*5+g_.uniform(0,6,(n,1))),g_.uniform(-50,50,n)[:,None]+Q*g_.uniform(-7,7,(n,1))],-1);v,f=tupler(P2,g_.uniform(.35,1.0,n)[:,None]*(1-Q**4*.92)[None],7);ob(mesh('kl',v,f,et('kl','#c9706c','#8c3a44','#ffd6c8',.4,.4,ic=.05,lek=.4)))
     def kare(u,t):
         D=np.linalg.norm(P*np.array([1,1.05,1.],np.float32),axis=-1)-10.2+1.7*(g1*math.cos(t*.8)+g2*math.sin(t*.8))
         for o,p,g0,r in AL:
@@ -83,7 +83,7 @@ def v5():
 from skimage.measure import marching_cubes
 def kaps_(P,a,b,ra,rb):a,b=np.array(a,np.float32),np.array(b,np.float32);d=b-a;t=np.clip(((P-a)@d)/max(1e-3,float(d@d)),0,1);return np.linalg.norm(P-a-t[...,None]*d,axis=-1)-(ra+(rb-ra)*t)
 def smin_(a,b,k):h=np.clip(.5+.5*(b-a)/k,0,1);return b*(1-h)+a*h-k*h*(1-h)
-ASAMA=[(0,C('#c01f2a')),(.16,C('#4a1038')),(.40,C('#5c1a3c')),(.52,C('#4f7a2c')),(.66,C('#6d8a2a')),(.76,C('#e0ac28')),(.86,C('#d8a030')),(.96,C('#9c6236'))]
+ASAMA=[(0,C('#c01f2a')),(.16,C('#5e1c56')),(.40,C('#6a2450')),(.52,C('#4f7a2c')),(.66,C('#6d8a2a')),(.76,C('#e0ac28')),(.86,C('#d8a030')),(.96,C('#9c6236'))]
 def v6():
     """üstten: çizgiler renk değiştirir"""
     lens(34);fon();isik(2.1,1.);b=Blok();b.kur(lambda v:v)

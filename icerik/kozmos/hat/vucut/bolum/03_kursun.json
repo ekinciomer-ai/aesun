@@ -10,6 +10,12 @@
    "en": [
     "A bullet doesn't just punch a hole its own size.",
     "The real event is over far faster than a blink."
+   ],
+   "efekt": [
+    [
+     0.3,
+     "patla"
+    ]
    ]
   },
   "v2": {
@@ -20,6 +26,32 @@
    "en": [
     "As it moves, the bullet crushes the tissue in front of it.",
     "The narrow path it leaves is called the permanent cavity."
+   ],
+   "etiket": [
+    [
+     "mer",
+     "kurşun",
+     "bullet",
+     0.12,
+     0.42,
+     60,
+     -380
+    ],
+    [
+     "yol",
+     "kalıcı boşluk",
+     "permanent cavity",
+     0.52,
+     0.96,
+     -80,
+     400
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "islak"
+    ]
    ]
   },
   "v3": {
@@ -30,6 +62,36 @@
    "en": [
     "At the same time, tissue is thrown outward.",
     "For a few milliseconds, a space many times wider than the bullet opens. Then it snaps shut."
+   ],
+   "etiket": [
+    [
+     "bos",
+     "geçici boşluk",
+     "temporary cavity",
+     0.3,
+     0.62,
+     60,
+     -430
+    ],
+    [
+     "kal",
+     "geride kalan yol",
+     "what remains",
+     0.76,
+     0.98,
+     -60,
+     400
+    ]
+   ],
+   "efekt": [
+    [
+     0.22,
+     "patla"
+    ],
+    [
+     0.66,
+     "islak"
+    ]
    ]
   },
   "v4": {
@@ -40,6 +102,27 @@
    "en": [
     "Muscle and lung are elastic.",
     "They stretch like rubber, and mostly spring back."
+   ],
+   "etiket": [
+    [
+     "lif",
+     "esneyen kas lifi",
+     "stretching muscle fibers",
+     0.18,
+     0.66,
+     60,
+     -400
+    ]
+   ],
+   "efekt": [
+    [
+     0.16,
+     "islak"
+    ],
+    [
+     0.55,
+     "islak"
+    ]
    ]
   },
   "v5": {
@@ -50,6 +133,23 @@
    "en": [
     "The liver can't stretch.",
     "The same push cracks it. So where a bullet lands decides what happens."
+   ],
+   "etiket": [
+    [
+     "yar",
+     "çatlayan karaciğer",
+     "cracking liver",
+     0.42,
+     0.95,
+     60,
+     -420
+    ]
+   ],
+   "efekt": [
+    [
+     0.32,
+     "yirt"
+    ]
    ]
   },
   "v6": {
@@ -60,6 +160,36 @@
    "en": [
     "If the bullet turns sideways, it hits more tissue.",
     "It dumps its energy faster, and the path gets wider."
+   ],
+   "etiket": [
+    [
+     "mer",
+     "yan dönen kurşun",
+     "tumbling bullet",
+     0.28,
+     0.6,
+     60,
+     -360
+    ],
+    [
+     "gen",
+     "genişleyen yol",
+     "wider path",
+     0.66,
+     0.97,
+     -60,
+     400
+    ]
+   ],
+   "efekt": [
+    [
+     0.35,
+     "islak"
+    ],
+    [
+     0.6,
+     "patla"
+    ]
    ]
   },
   "v7": {
@@ -70,7 +200,72 @@
    "en": [
     "The biggest danger is blood loss.",
     "Press hard on the wound, and call emergency services right away."
+   ],
+   "etiket": [
+    [
+     "bez",
+     "sıkıca bastır",
+     "press hard",
+     0.3,
+     0.6,
+     0,
+     -420
+    ]
+   ],
+   "sayac": [
+    [
+     0.66,
+     0.93,
+     [
+      "112",
+      "hemen ara"
+     ],
+     [
+      "CALL",
+      "emergency services"
+     ],
+     "#ff8fa0"
+    ]
+   ],
+   "efekt": [
+    [
+     0.66,
+     "tik"
+    ]
    ]
   }
- }
+ },
+ "baslik": {
+  "tr": "Kurşun neden kendinden büyük bir boşluk açar? #shorts",
+  "en": "Why a bullet opens a hole bigger than itself #shorts"
+ },
+ "aciklama": {
+  "tr": "Kurşun önündeki dokuyu ezer ve dar bir yol bırakır: kalıcı boşluk. Aynı anda çevredeki doku yanlara savrulur ve birkaç milisaniyeliğine çok daha geniş bir geçici boşluk açılır. Esnek kas çoğunlukla geri döner, karaciğer ise çatlayabilir.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Eğitim amaçlıdır; gerçek yara görüntüsü yoktur. Ateşli silah yaralanmasında hemen 112'yi arayın.\nKaynaklar: WikEM (ballistics injury).",
+  "en": "A bullet crushes the tissue in front of it and leaves a narrow path, the permanent cavity. At the same time the tissue around it is thrown outward, opening a much wider temporary cavity for a few milliseconds. Elastic muscle mostly springs back; the liver can crack.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. Educational, no real injury footage. In an emergency, call your local emergency number.\nSource: WikEM (ballistics injury)."
+ },
+ "etiketler": {
+  "tr": [
+   "insan vücudu",
+   "geçici boşluk",
+   "anatomi",
+   "fizik",
+   "biyoloji",
+   "karaciğer",
+   "kas",
+   "3d animasyon",
+   "kozmos lab"
+  ],
+  "en": [
+   "human body",
+   "temporary cavity",
+   "anatomy",
+   "physics",
+   "biology",
+   "liver",
+   "muscle",
+   "3d animation",
+   "kozmos lab"
+  ]
+ },
+ "ton": -2
 }

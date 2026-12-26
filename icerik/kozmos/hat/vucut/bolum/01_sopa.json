@@ -10,6 +10,26 @@
    "en": [
     "One stick.",
     "But it leaves two lines."
+   ],
+   "sayac": [
+    [
+     0.36,
+     0.97,
+     [
+      "2 çizgi",
+      "tek vuruş"
+     ],
+     [
+      "2 lines",
+      "one hit"
+     ]
+    ]
+   ],
+   "efekt": [
+    [
+     0.155,
+     "vurus"
+    ]
    ]
   },
   "v2": {
@@ -20,6 +40,32 @@
    "en": [
     "The moment it lands, blood under the stick is squeezed sideways.",
     "The vessels in the middle empty out, but most of them survive."
+   ],
+   "etiket": [
+    [
+     "orta",
+     "boşalan damarlar",
+     "vessels emptied",
+     0.56,
+     0.96,
+     -60,
+     420
+    ],
+    [
+     "yan",
+     "kan yanlara itilir",
+     "blood pushed sideways",
+     0.3,
+     0.6,
+     -60,
+     -430
+    ]
+   ],
+   "efekt": [
+    [
+     0.24,
+     "islak"
+    ]
    ]
   },
   "v3": {
@@ -30,6 +76,32 @@
    "en": [
     "The real damage is at the edges.",
     "There, vessels stretch in an instant, and tear."
+   ],
+   "etiket": [
+    [
+     "dmr",
+     "gerilen damar",
+     "stretching vessel",
+     0.12,
+     0.4,
+     120,
+     -300
+    ],
+    [
+     "yir",
+     "yırtık",
+     "torn",
+     0.56,
+     0.92,
+     60,
+     -420
+    ]
+   ],
+   "efekt": [
+    [
+     0.42,
+     "yirt"
+    ]
    ]
   },
   "v4": {
@@ -40,6 +112,36 @@
    "en": [
     "When the stick lifts, the blood rushes back.",
     "In the middle it stays inside the vessels. On both sides, it leaks out. That's your two lines."
+   ],
+   "etiket": [
+    [
+     "orta",
+     "orta soluk kalır",
+     "pale middle",
+     0.42,
+     0.66,
+     -40,
+     -330
+    ],
+    [
+     "kan",
+     "dokuya sızan kan",
+     "leaked blood",
+     0.68,
+     0.96,
+     -120,
+     430
+    ]
+   ],
+   "efekt": [
+    [
+     0.05,
+     "islak"
+    ],
+    [
+     0.3,
+     "islak"
+    ]
    ]
   },
   "v5": {
@@ -50,6 +152,27 @@
    "en": [
     "Then the cleanup crew arrives.",
     "Cells called macrophages swallow the spilled red blood cells, one by one."
+   ],
+   "etiket": [
+    [
+     "mak",
+     "makrofaj",
+     "macrophage",
+     0.22,
+     0.6,
+     -60,
+     420
+    ]
+   ],
+   "efekt": [
+    [
+     0.3,
+     "islak"
+    ],
+    [
+     0.6,
+     "islak"
+    ]
    ]
   },
   "v6": {
@@ -60,6 +183,74 @@
    "en": [
     "As the blood breaks down, the bruise changes color.",
     "Red and purple first. Then green, then yellow. And finally brown, from leftover iron."
+   ],
+   "sayac": [
+    [
+     0.04,
+     0.36,
+     [
+      "hemoglobin",
+      "kırmızı, sonra mor"
+     ],
+     [
+      "hemoglobin",
+      "red, then purple"
+     ],
+     "#ff8fa0"
+    ],
+    [
+     0.42,
+     0.6,
+     [
+      "biliverdin",
+      "yeşil"
+     ],
+     [
+      "biliverdin",
+      "green"
+     ],
+     "#a9dc7a"
+    ],
+    [
+     0.64,
+     0.8,
+     [
+      "bilirubin",
+      "sarı"
+     ],
+     [
+      "bilirubin",
+      "yellow"
+     ],
+     "#ffd75a"
+    ],
+    [
+     0.84,
+     0.99,
+     [
+      "demir",
+      "kahverengi"
+     ],
+     [
+      "iron",
+      "brown"
+     ],
+     "#e0a06a"
+    ]
+   ],
+   "efekt": [
+    [
+     0.42,
+     "tik"
+    ],
+    [
+     0.64,
+     "tik"
+    ],
+    [
+     0.84,
+     "tik"
+    ]
    ]
   },
   "v7": {
@@ -72,5 +263,38 @@
     "But if the swelling grows, or the pain gets worse, don't wait. See a doctor."
    ]
   }
- }
+ },
+ "baslik": {
+  "tr": "Sopa tek, ama neden iki çizgi bırakır? 🩹 #shorts",
+  "en": "Why does one stick leave TWO lines? 🩹 #shorts"
+ },
+ "aciklama": {
+  "tr": "Yuvarlak bir cisim deriye çarpınca kan yanlara itilir. Asıl hasar kenarda olur: gerilen damarlar yırtılır ve iki paralel çizgi doğar. Ardından makrofajlar dökülen kanı temizler, iz kırmızıdan yeşile, sarıya ve kahverengiye döner.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Mavi damar, oksijeni az kanı göstermek içindir. Bilgilendirme amaçlıdır, tıbbi tavsiye değildir.\nKaynaklar: forensicmed.co.uk (bruises), The Scientist (bruise colors).",
+  "en": "When a round object hits skin, blood is squeezed sideways. The real damage is at the edges, where stretched vessels tear and leave two parallel lines. Then macrophages clean up the spilled blood, and the mark turns green, yellow and brown.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. Blue marks oxygen-poor blood for clarity. For information only, not medical advice.\nSources: forensicmed.co.uk (bruises), The Scientist (bruise colors)."
+ },
+ "etiketler": {
+  "tr": [
+   "morluk",
+   "çürük neden renk değiştirir",
+   "insan vücudu",
+   "deri",
+   "damar",
+   "makrofaj",
+   "biyoloji",
+   "3d animasyon",
+   "kozmos lab"
+  ],
+  "en": [
+   "bruise",
+   "why bruises change color",
+   "human body",
+   "skin",
+   "blood vessels",
+   "macrophage",
+   "biology",
+   "3d animation",
+   "kozmos lab"
+  ]
+ },
+ "ton": 0
 }

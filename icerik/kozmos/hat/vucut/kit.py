@@ -4,7 +4,7 @@ Argümanlar sahne.py ile aynı: BOLUM.py SAHNE KARE_BAS KARE_SON ADIM TOPLAM OLC
 Birim ~mm. Blok: x[-W,W], y[0,DY] (y=0 kesit yüzü, kamera -y'de), z=0 deri yüzeyi, aşağı eksi."""
 import os
 _d=os.path.dirname(os.path.abspath(__file__));exec(open(os.path.join(_d,'sahne4.py')).read().split('def k1():')[0])
-W,DY=17.,26.;ZE,ZD,ZY,ZK=-1.1,-7.,-16.5,-30.   # epidermis, dermis, yağ, kas alt sınırları
+W,DY=17.,26.;ZE,ZD,ZY,ZK=-1.1,-7.,-16.5,-37.   # epidermis, dermis, yağ, kas alt sınırları
 C=lambda h:np.array(linlin(h))
 def rest(m):
     """doku koordinatını deforme edilmemiş konuma bağla (doku kaymasın)"""
@@ -23,7 +23,7 @@ def vet(kenar='#ffd8c4',kg=.35,puruz=.4,ic=.05,tb=.25,to=2.,coat=.5,**k):
     m=mat('v','#ffffff',kenar,kg,puruz,ic=ic,attr=True,tane=tb,tolc=to,**k);P=m.node_tree.nodes['P'];P.inputs['Coat Weight'].default_value=coat;P.inputs['Coat Roughness'].default_value=.15;return m
 def tupler(P,R,ns=7):
     """P (N,K,3) yollar, R (N,) ya da (N,K) → tek mesh"""
-    P=np.asarray(P,float);N,K=P.shape[:2];R=np.broadcast_to(np.asarray(R,float).reshape(N,-1),(N,K));T=np.gradient(P,axis=1);T/=np.linalg.norm(T,axis=2)[...,None]+1e-9
+    P=np.asarray(P,float);N,K=P.shape[:2];R=np.asarray(R,float);R=np.broadcast_to(R if R.ndim==0 else R.reshape(N,-1),(N,K));T=np.gradient(P,axis=1);T/=np.linalg.norm(T,axis=2)[...,None]+1e-9
     X,Y=cerceve(T.reshape(-1,3));X=X.reshape(P.shape);Y=Y.reshape(P.shape);a=np.linspace(0,2*math.pi,ns,endpoint=False)
     V_=P[:,:,None]+R[...,None,None]*(np.cos(a)[None,None,:,None]*X[:,:,None]+np.sin(a)[None,None,:,None]*Y[:,:,None]);F=(izgara(K,ns,True)[None]+np.arange(N)[:,None,None]*K*ns).reshape(-1,4);return V_.reshape(-1,3),F
 def toplar(c,r,sub=2,puruz=.0,yass=None):
@@ -40,7 +40,7 @@ class Blok:
         s=g.uniform([-W,0],[W,DY],(1500,2));d,_=cKDTree(s).query(v[:,:2],k=2);e=np.clip((d[:,1]-d[:,0])/.28,0,1);v[:,2]=.10*np.sqrt(e)-.10+gur(v,.35,.10);k=np.clip(.5+gur(v,.45,.8),0,1)[:,None]
         c=TEN[0]*k+TEN[1]*(1-k);c=c*(.80+.20*e[:,None]);o.ust=o.ekle('ust',v,izgara(nx,ny),vet('#ffe6d2',.30,.42,.05,.12,3.,.35),c)
         # kesit yüzü zemini
-        nx,nz=260,200;x=np.linspace(-W,W,nx);w=np.linspace(0,1,nz)**1.25;X,Q=np.meshgrid(x,w,indexing='ij');Z=ZK*Q;v=np.c_[X.ravel(),0*X.ravel(),Z.ravel()];zp=zpap(v[:,0]);z=v[:,2]
+        nx,nz=260,240;x=np.linspace(-W,W,nx);w=np.linspace(0,1,nz)**1.25;X,Q=np.meshgrid(x,w,indexing='ij');Z=ZK*Q;v=np.c_[X.ravel(),0*X.ravel(),Z.ravel()];zp=zpap(v[:,0]);z=v[:,2]
         ce,cd,cy,ck=C('#c9805f'),C('#e79a8c'),C('#d9963c'),C('#8c1f26');gy=gur(v*[1,1,1],.3,1.)
         q1=ss_(z,zp+.06,zp-.06)[:,None];q2=ss_(z,ZD+.5+gy,ZD-.5+gy)[:,None];q3=ss_(z,ZY+.4,ZY-.4)[:,None];c=ce*(1-q1)+cd*q1;c=c*(1-q2)+cy*q2;c=c*(1-q3)+ck*q3;v[:,1]=.12*gur(v,1.3)+.5*q2[:,0];v[nz-1::nz]
         ust=z>-1e-6;v[ust,1]=0;c=c*(1-.22*np.clip(gur(v,1.0,1.4),0,1))[:,None];o.on=o.ekle('on',v,izgara(nx,nz)[:,::-1].copy(),vet('#ffc8b4',.25,.45,.05,.35,2.2),c)
@@ -99,4 +99,44 @@ def ALY(r=.3):return al_mesh(r)
 def kamera(d,a,e,h):
     """a yatay, e yükseliş (radyan), h bakış noktası (x,y,z)"""
     h=np.array(h,float);bak(h+[d*math.sin(a)*math.cos(e),-d*math.cos(a)*math.cos(e),d*math.sin(e)],h)
+RUN=_t
+MORU,MAVU='#a63dff','#1f86ff'
+def parla_mat(renk,g=3.):
+    """yumuşak ışık topu: ortası parlak, kenarı saydam"""
+    m=bpy.data.materials.new('parla');m.use_nodes=True;n=m.node_tree.nodes;L=m.node_tree.links;n.clear();lw=n.new('ShaderNodeLayerWeight');lw.inputs[0].default_value=.5;iv=n.new('ShaderNodeMath');iv.operation='SUBTRACT';iv.inputs[0].default_value=1;L.new(lw.outputs['Facing'],iv.inputs[1]);pw=n.new('ShaderNodeMath');pw.operation='POWER';pw.inputs[1].default_value=2.6;L.new(iv.outputs[0],pw.inputs[0])
+    e=n.new('ShaderNodeEmission');e.inputs[0].default_value=(*linlin(renk),1);e.inputs[1].default_value=g;t=n.new('ShaderNodeBsdfTransparent');mx=n.new('ShaderNodeMixShader');L.new(pw.outputs[0],mx.inputs[0]);L.new(t.outputs[0],mx.inputs[1]);L.new(e.outputs[0],mx.inputs[2]);o=n.new('ShaderNodeOutputMaterial');L.new(mx.outputs[0],o.inputs[0]);return m
+class Isin:
+    """yukarıdan gelen ışın parçacıkları; dur: her birinin sönme noktası (n,3). Sönünce parlama."""
+    def __init__(o,dur,renk,yon=(.32,.0,-1),boy=1.5,kal=.10,hiz=.55,yol=24,par='#ffb347',ic=.95,tohum=1,pb=.55):
+        g=np.random.default_rng(tohum);o.d=np.array(yon,float);o.d/=np.linalg.norm(o.d);v,f=kure(1,3);me=mesh('foton',v*[kal,kal,boy*.5],f,mat('fo'+renk,renk,'#ffffff',.25,.4,ic=ic));pm=mesh('parla',*kure(1.5,3),parla_mat(par))
+        q=Vector(o.d.tolist()).to_track_quat('Z','Y').to_euler();o.q=[(ob(me,(0,0,-999),q),ob(pm,(0,0,-999)),np.array(p,float),g.random()) for p in dur];o.h,o.y,o.pb=hiz,yol,pb
+    def kare(o,t,k=1.,sek=None):
+        """k: görünme oranı 0..1; sek(i)->True ise yansır"""
+        for i,(m,p,s,f_) in enumerate(o.q):
+            c=(f_+t*o.h)%1;a=.78;gor=f_*.999<k
+            if not gor:m.scale=p.scale=(1e-4,)*3;continue
+            if c<a:m.location=Vector(s-o.d*o.y*(1-c/a));m.scale=(1,1,1);p.scale=(1e-4,)*3
+            else:
+                w=(c-a)/(1-a)
+                if sek and sek(i):e=o.d*[1,1,-1];m.location=Vector(s+e*o.y*.28*w);m.rotation_euler=Vector(e.tolist()).to_track_quat('Z','Y').to_euler();m.scale=(1-w,)*3;p.scale=(1e-4,)*3
+                else:m.scale=(1e-4,)*3;p.location=Vector(s);p.scale=(o.pb*math.sin(min(1,w*1.6)*math.pi)**.7+1e-4 if w<.62 else 1e-4,)*3
+            if sek and sek(i) and c<a:m.rotation_euler=Vector(o.d.tolist()).to_track_quat('Z','Y').to_euler()
+class Film:
+    """deri üstünde krem tabakası; kur(kalınlık(x,y))"""
+    def __init__(o,renk='#fff3dc',alfa=.42,nx=220,ny=90,w=W,kenar='#ffffff'):
+        x=np.linspace(-w,w,nx);y=np.r_[np.zeros(9),np.linspace(0,DY,ny)[1:]];o.w=np.r_[np.linspace(0,1,9),np.ones(ny-1)];o.X,o.Y=np.meshgrid(x,y,indexing='ij');o.n=gur(np.c_[o.X.ravel(),o.Y.ravel(),0*o.X.ravel()],.55).reshape(o.X.shape)
+        m=mat('film',renk,kenar,.9,.12,ic=.10,camsi=True,alfa=alfa);P=m.node_tree.nodes['P'];P.inputs['Coat Weight'].default_value=1;o.o=ob(mesh('film',np.zeros((o.X.size,3)),izgara(nx,len(y)),m))
+    def kur(o,th):
+        h=np.maximum(th(o.X,o.Y)*(1+.30*o.n),-.05);z=o.w[None]*h+.03;y=np.where(o.Y<=0,-.22-.10*np.sin(o.w[None]*math.pi),o.Y);upd(o.o,np.stack([o.X,y,z],-1).reshape(-1,3))
+def dna(n=26,R=2.0,adim=.68,m=None):
+    """çift sarmal (ekseni z). döner: baz nesneleri [(sol,sağ,z,açı)]"""
+    z=(np.arange(-20,n*8+20)/8-n/2)*adim;om=2*math.pi/(10.5*adim);A1=mat('om1','#ff9a5c','#ffe2c4',.7,.25,ic=.10);A2=mat('om2','#7fb2ff','#e2efff',.7,.25,ic=.10)
+    for k,(f_,mm) in enumerate(((0,A1),(math.pi*.80,A2))):tup(np.c_[R*np.cos(om*z+f_),R*np.sin(om*z+f_),z],.30,mm,14)
+    MB={k:mat('b'+k,c_,'#ffffff',.5,.3,ic=.16) for k,c_ in (('T','#ffd34d'),('A','#58c98a'),('G','#e86a8a'),('C','#8f7bea'))};g=np.random.default_rng(1);es={'T':'A','A':'T','G':'C','C':'G'};dz='GATCATTACGTTGCATCGAATGCATTAC';v,f=kure(1,3);BZ=[]
+    for i in range(n):
+        zz=(i-n/2+.5)*adim;a=om*zz;p1=np.array([R*math.cos(a),R*math.sin(a),zz]);b=a+math.pi*.80;p2=np.array([R*math.cos(b),R*math.sin(b),zz]);k=dz[i%len(dz)];if_=[]
+        for (p,q,kk) in((p1,p2,k),(p2,p1,es[k])):
+            c_=p*.72+q*.28;d=(q-p);L_=np.linalg.norm(d);o=ob(mesh('baz',v*[.24,.17,L_*.225],f,MB[kk]),c_,Vector((d/L_).tolist()).to_track_quat('Z','Y').to_euler());if_.append(o)
+        BZ.append((if_[0],if_[1],zz,a,k))
+    return BZ
 RUN=_t

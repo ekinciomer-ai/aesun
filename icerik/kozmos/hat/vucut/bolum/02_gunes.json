@@ -10,6 +10,17 @@
    "en": [
     "Sunscreen isn't a wall.",
     "It's a trap for light."
+   ],
+   "etiket": [
+    [
+     "film",
+     "güneş kremi",
+     "sunscreen",
+     0.3,
+     0.94,
+     -40,
+     430
+    ]
    ]
   },
   "v2": {
@@ -20,6 +31,26 @@
    "en": [
     "The sun sends two kinds of ultraviolet light through the air.",
     "UVB stops near the surface. UVA goes much deeper."
+   ],
+   "etiket": [
+    [
+     "ub",
+     "UVB",
+     "UVB",
+     0.3,
+     0.7,
+     -120,
+     -330
+    ],
+    [
+     "ua",
+     "UVA",
+     "UVA",
+     0.66,
+     0.97,
+     120,
+     330
+    ]
    ]
   },
   "v3": {
@@ -30,6 +61,23 @@
    "en": [
     "UVB hits the DNA inside your cells.",
     "Two neighboring steps get stuck together. If the repair goes wrong, the mistake stays."
+   ],
+   "etiket": [
+    [
+     "baz",
+     "yapışan basamaklar",
+     "stuck together",
+     0.5,
+     0.96,
+     120,
+     -420
+    ]
+   ],
+   "efekt": [
+    [
+     0.27,
+     "isik"
+    ]
    ]
   },
   "v4": {
@@ -40,6 +88,31 @@
    "en": [
     "Put on sunscreen, and a thin film forms on top.",
     "Filter molecules swallow the light, and turn it into harmless heat."
+   ],
+   "etiket": [
+    [
+     "mol",
+     "filtre molekülü",
+     "filter molecule",
+     0.36,
+     0.92,
+     -60,
+     430
+    ]
+   ],
+   "efekt": [
+    [
+     0.42,
+     "tik"
+    ],
+    [
+     0.55,
+     "tik"
+    ],
+    [
+     0.68,
+     "tik"
+    ]
    ]
   },
   "v5": {
@@ -50,6 +123,17 @@
    "en": [
     "What about white, mineral sunscreen?",
     "It doesn't work like a mirror either. Zinc oxide absorbs most of the light too."
+   ],
+   "etiket": [
+    [
+     "mol",
+     "çinko oksit",
+     "zinc oxide",
+     0.16,
+     0.92,
+     -60,
+     430
+    ]
    ]
   },
   "v6": {
@@ -60,6 +144,37 @@
    "en": [
     "SPF thirty stops ninety-seven percent of UVB.",
     "But spread it thin, and that protection drops fast."
+   ],
+   "sayac": [
+    [
+     0.08,
+     0.5,
+     [
+      "%97",
+      "UVB tutulur (30 faktör)"
+     ],
+     [
+      "97%",
+      "of UVB stopped (SPF 30)"
+     ]
+    ]
+   ],
+   "etiket": [
+    [
+     "film",
+     "incelen film",
+     "thin film",
+     0.62,
+     0.96,
+     -60,
+     430
+    ]
+   ],
+   "efekt": [
+    [
+     0.6,
+     "islak"
+    ]
    ]
   },
   "v7": {
@@ -70,7 +185,75 @@
    "en": [
     "Sweat and towels break the film.",
     "So put it on again every two hours."
+   ],
+   "sayac": [
+    [
+     0.52,
+     0.98,
+     [
+      "2 saat",
+      "yenileme aralığı"
+     ],
+     [
+      "2 hours",
+      "reapply"
+     ]
+    ]
+   ],
+   "etiket": [
+    [
+     "ter",
+     "ter",
+     "sweat",
+     0.16,
+     0.42,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "islak"
+    ],
+    [
+     0.6,
+     "islak"
+    ]
    ]
   }
- }
+ },
+ "baslik": {
+  "tr": "Güneş kremi aslında ne yapıyor? ☀️ #shorts",
+  "en": "What sunscreen actually does ☀️ #shorts"
+ },
+ "aciklama": {
+  "tr": "Güneş kremi bir ayna değil: filtre molekülleri morötesi ışını yutar ve ısıya çevirir. Mineral kremlerdeki çinko oksit de çoğunlukla aynısını yapar. İnce sürersen koruma düşer, ter ve havlu filmi bozar.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Işın renkleri temsilidir, UV gözle görülmez. Bilgilendirme amaçlıdır.\nKaynaklar: American Academy of Dermatology, Stanford Medicine, Cole ve ark. 2016.",
+  "en": "Sunscreen isn't a mirror: its filters absorb ultraviolet light and turn it into heat. Zinc oxide in mineral sunscreen mostly does the same. Apply it too thin and protection drops; sweat and towels break the film.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. Ray colors are for illustration, UV is invisible. For information only.\nSources: American Academy of Dermatology, Stanford Medicine, Cole et al. 2016."
+ },
+ "etiketler": {
+  "tr": [
+   "güneş kremi",
+   "uv",
+   "spf",
+   "cilt",
+   "dna",
+   "insan vücudu",
+   "biyoloji",
+   "3d animasyon",
+   "kozmos lab"
+  ],
+  "en": [
+   "sunscreen",
+   "uv",
+   "spf",
+   "skin",
+   "dna damage",
+   "human body",
+   "biology",
+   "3d animation",
+   "kozmos lab"
+  ]
+ },
+ "ton": 3
 }

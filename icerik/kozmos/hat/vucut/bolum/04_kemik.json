@@ -10,6 +10,27 @@
    "en": [
     "A broken bone can heal without a scar.",
     "Because your body doesn't glue it. It rebuilds it."
+   ],
+   "etiket": [
+    [
+     "kir",
+     "kırık",
+     "fracture",
+     0.16,
+     0.42,
+     -60,
+     -400
+    ]
+   ],
+   "efekt": [
+    [
+     0.11,
+     "kir"
+    ],
+    [
+     0.5,
+     "islak"
+    ]
    ]
   },
   "v2": {
@@ -20,6 +41,40 @@
    "en": [
     "When a bone snaps, its blood vessels snap too.",
     "Blood fills the gap and clots. That clot is the first scaffold."
+   ],
+   "etiket": [
+    [
+     "dmr",
+     "kopan damar",
+     "torn vessel",
+     0.08,
+     0.34,
+     120,
+     -260
+    ],
+    [
+     "pih",
+     "kan pıhtısı",
+     "blood clot",
+     0.6,
+     0.96,
+     -80,
+     420
+    ]
+   ],
+   "efekt": [
+    [
+     0.05,
+     "kir"
+    ],
+    [
+     0.14,
+     "islak"
+    ],
+    [
+     0.5,
+     "islak"
+    ]
    ]
   },
   "v3": {
@@ -30,6 +85,36 @@
    "en": [
     "Defense cells clear away the debris.",
     "New blood vessels grow into the clot."
+   ],
+   "etiket": [
+    [
+     "mk",
+     "makrofaj",
+     "macrophage",
+     0.1,
+     0.44,
+     -160,
+     -330
+    ],
+    [
+     "dam",
+     "yeni damar",
+     "new blood vessel",
+     0.56,
+     0.96,
+     -60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.2,
+     "islak"
+    ],
+    [
+     0.6,
+     "islak"
+    ]
    ]
   },
   "v4": {
@@ -40,6 +125,23 @@
    "en": [
     "Then a soft bridge of cartilage forms.",
     "It holds the two ends, but it can't carry weight yet."
+   ],
+   "etiket": [
+    [
+     "kop",
+     "kıkırdak köprü",
+     "cartilage bridge",
+     0.44,
+     0.96,
+     -160,
+     430
+    ]
+   ],
+   "efekt": [
+    [
+     0.2,
+     "islak"
+    ]
    ]
   },
   "v5": {
@@ -50,6 +152,36 @@
    "en": [
     "Bone-building cells pour minerals into the bridge.",
     "Slowly, the cartilage turns into hard bone."
+   ],
+   "etiket": [
+    [
+     "ost",
+     "osteoblast: kemik yapar",
+     "osteoblast: builds bone",
+     0.08,
+     0.44,
+     -160,
+     -400
+    ],
+    [
+     "min",
+     "kalsiyum mineralleri",
+     "calcium minerals",
+     0.52,
+     0.9,
+     -60,
+     430
+    ]
+   ],
+   "efekt": [
+    [
+     0.25,
+     "isik"
+    ],
+    [
+     0.6,
+     "isik"
+    ]
    ]
   },
   "v6": {
@@ -60,6 +192,36 @@
    "en": [
     "This new bone is thick and rough.",
     "Bone-eating cells carve away the extra, while others rebuild it neatly."
+   ],
+   "etiket": [
+    [
+     "okl",
+     "osteoklast: kemik yer",
+     "osteoclast: eats bone",
+     0.24,
+     0.62,
+     -220,
+     -330
+    ],
+    [
+     "ost",
+     "osteoblast: yeniden örer",
+     "osteoblast: rebuilds",
+     0.68,
+     0.97,
+     -220,
+     360
+    ]
+   ],
+   "efekt": [
+    [
+     0.2,
+     "islak"
+    ],
+    [
+     0.6,
+     "islak"
+    ]
    ]
   },
   "v7": {
@@ -70,7 +232,75 @@
    "en": [
     "That final polish takes months, even years.",
     "And that's what a cast is for: keeping the ends still while the bone repairs itself."
+   ],
+   "etiket": [
+    [
+     "alc",
+     "alçı",
+     "cast",
+     0.62,
+     0.9,
+     -180,
+     -330
+    ]
+   ],
+   "sayac": [
+    [
+     0.06,
+     0.44,
+     [
+      "aylar, yıllar",
+      "son düzeltme"
+     ],
+     [
+      "months to years",
+      "final remodeling"
+     ]
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "tik"
+    ],
+    [
+     0.48,
+     "islak"
+    ]
    ]
   }
- }
+ },
+ "baslik": {
+  "tr": "Kırılan kemik kendini nasıl yeniden inşa eder? 🦴 #shorts",
+  "en": "How a broken bone rebuilds itself 🦴 #shorts"
+ },
+ "aciklama": {
+  "tr": "Kemik kırılınca damarlar kopar, kan pıhtılaşır ve ilk iskele kurulur. Ardından kıkırdak köprü oluşur, minerallerle sertleşir ve aylar süren bir düzeltmeyle eski biçimine yaklaşır.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Mavi damar, oksijeni az kanı göstermek içindir. Bilgilendirme amaçlıdır, tıbbi tavsiye değildir.\nKaynaklar: StatPearls NBK551678 (Bone Healing).",
+  "en": "When a bone breaks, its vessels tear, blood clots and the first scaffold forms. A cartilage bridge follows, hardens with minerals, and is remodeled for months toward its original shape.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. Blue marks oxygen-poor blood for clarity. For information only, not medical advice.\nSource: StatPearls NBK551678 (Bone Healing)."
+ },
+ "etiketler": {
+  "tr": [
+   "kırık kemik",
+   "kemik nasıl iyileşir",
+   "insan vücudu",
+   "alçı",
+   "osteoblast",
+   "osteoklast",
+   "biyoloji",
+   "3d animasyon",
+   "kozmos lab"
+  ],
+  "en": [
+   "broken bone",
+   "how bones heal",
+   "human body",
+   "cast",
+   "osteoblast",
+   "osteoclast",
+   "biology",
+   "3d animation",
+   "kozmos lab"
+  ]
+ },
+ "ton": 2
 }

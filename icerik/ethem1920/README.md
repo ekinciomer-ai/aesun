@@ -6,3 +6,9 @@
 Akış: senaryo.md → `sunucu/tts_kuyruk` (Charon; metni 3 parçaya böl, tek büyük parça 40 dk sınırına takıldı) → parçaları birleştir → `ses_hizala.yml` → `zaman.py kel2.json <süre>` → `python3 -m http.server 8130` → `bak.py` → `cek.py` → `miks.py nokta.json ses.wav muzik.wav mix.wav efekt.py`.
 Kural: Mustafa Kemal karakter olarak çizilmez; adı geçerken ekrandaki kişi etiketlenir. "Hain" yalnız soru ya da görüş olarak. Uydurma alıntı tırnak içinde verilmez.
 Sıra: Ethem, Timur, Vahdettin, Voyvoda, Enver, Kolomb, Abdülhamid, Napolyon, Bedreddin, Che.
+
+## Seri açılışı (Ömer 26.12.2026: "tüm kahramanların portrelerini içeren ilk açılış sayfası")
+- `portre.js`: 10 kahramanın portresi. `acilis.js`: portre duvarı, ışık altın/mavi değişir, kamera bölüm kişisine girer ve bölünmüş yüze bağlanır.
+- Yeni bölümde: `acilis.js` içinde hedef portre (YER[0]) o bölümün kişisi olacak şekilde `SIRA` değiştirilir; açılış sesi `sunucu/tts_kuyruk/tamam/KH_ACILIS_01.json` metni + "İkinci dosya: ..." diye okutulur.
+- `acek.py` açılışı çizer (o1, o2), film ile birleştirilir; `miks.py nokta2.json ses muzik cikti efekt2.py`.
+- Müzik: Müzik Üret aracı, dönem çalgıları (ney, kemençe, yaylı tanbur, kudüm, kös). İş dosyası: `kahraman_hain_tarihi_1`. Ömer kodla yapılan sazı beğenmedi, tarihî tını istedi.

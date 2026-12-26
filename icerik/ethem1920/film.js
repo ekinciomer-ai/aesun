@@ -1,5 +1,6 @@
 import {W,H,cl,lp,io,eo,bk,rng,cv,noise,T,poly} from './ortak.js';
 import {INK,koyu,acik,mix,sek,cz,kafa,adam,at,ETHEM,ESKIYA,ASKER,SUBAY,KOYLU} from './yumurta.js';
+import {acilis} from './acilis.js';
 const PI=Math.PI,M9='M9',M7='M7',EL='Caveat',PF='"Playfair Display"',DK='"Special Elite"',KR='#c8281e',SA='#ffc93c';
 const Q=4/3;const ON={};const once=(k,f,w=W,h=H)=>{if(!ON[k]){const c=cv(w*Q,h*Q),g=c.getContext('2d');g.scale(Q,Q);f(g,w,h);ON[k]=c}return ON[k]};
 const px=(w,h,f)=>{const c=cv(w,h),g=c.getContext('2d'),I=g.createImageData(w,h);for(let i=0;i<w*h;i++)I.data.set(f(i%w,i/w|0,i),i*4);g.putImageData(I,0,0);return c};
@@ -163,4 +164,5 @@ window.kare=(t,q=.93)=>{let i=0;while(i<D.length-1&&t>=T0[i+1])i++;ciz(g0,i,t-T0
   g1.save();g1.globalCompositeOperation='destination-in';g1.imageSmoothingQuality='high';g1.drawImage(mc,0,0,W,H);g1.restore();
   for(let k=0;k<NG.length;k++){const x=k%135,v=cl((NG[k]-.28)/.46)*.72+(x/135)*.28,e=1-Math.abs(v-p-.035)/.05;mI.data.set([255,lp(90,210,cl(e)),40,cl(e)*255],k*4)}mg.putImageData(mI,0,0);g0.drawImage(c1,0,0,W,H);g0.drawImage(mc,0,0,W,H);mI.data.fill(0)}
  altyazi(g0,t);g0.save();g0.globalAlpha=.06;g0.globalCompositeOperation='overlay';g0.drawImage(GREN[Math.floor(t*12)%3],0,0,W,H);g0.restore();return c0.toDataURL('image/jpeg',q)};
+window.akare=(t,A,S,alt,q=.95)=>{g0.save();acilis(g0,t,A,S,yuz);g0.restore();const e=ALT;ALT=alt;altyazi(g0,t);ALT=e;g0.save();g0.globalAlpha=.06;g0.globalCompositeOperation='overlay';g0.drawImage(GREN[Math.floor(t*12)%3],0,0,W,H);g0.restore();return c0.toDataURL('image/jpeg',q)};
 await Promise.all(['900 20px M9','700 20px M7','700 20px Caveat','900 20px "Playfair Display"','20px "Special Elite"'].map(f=>document.fonts.load(f,'ağışİŞç')));window.HAZIR=1;

@@ -1,0 +1,61 @@
+"""miks.py <nokta.json> <anlatim.wav> <muzik.mp3> <cikti.wav> : olaylara bağlı efekt (kodla üretilmiş) + müzik + anlatım, -14 LUFS"""
+import sys, json, subprocess, numpy as np
+from scipy.signal import butter, sosfilt, fftconvolve
+from scipy.io import wavfile
+J = json.load(open(sys.argv[1])); K = J['K']; D = J['D']; FPS = J['fps']; SR = 48000; T = np.concatenate([[0], np.cumsum(D)]); N = int(T[-1] * SR); R = np.random.default_rng(3); fx = np.zeros((N, 2))
+def bant(x, a, b): return sosfilt(butter(2, [a, b], 'band', fs=SR, output='sos'), x)
+def ekle(s, t, g, pan=0.):
+    i = int(t * SR); 
+    if i < 0: s = s[-i:]; i = 0
+    s = s[:max(0, N - i)]; fx[i:i + len(s), 0] += s * g * (1 - max(0, pan)); fx[i:i + len(s), 1] += s * g * (1 + min(0, pan))
+def tt(d): return np.arange(int(d * SR)) / SR
+def metal(fr, d=.5, dk=9): t = tt(d); return sum(np.sin(2 * np.pi * f * t + R.random() * 6) * np.exp(-t * dk * (1 + j * .5)) / (1 + j) for j, f in enumerate(fr)) * np.minimum(1, t / .001) + bant(R.normal(0, 1, len(t)), 2000, 9000) * np.exp(-t * 90) * .5
+def hus(d=.5, a=300, b=3500): t = tt(d); n = R.normal(0, 1, len(t)); e = np.sin(np.pi * t / d) ** 2; return (bant(n, a, b * .4) * (1 - t / d) + bant(n, a * 3, b * 2) * t / d) * e
+def vur(f=52, d=1.2): t = tt(d); return np.tanh(2.2 * np.sin(2 * np.pi * (f * t + 5 * (1 - np.exp(-t * 28)))) * np.exp(-t * 4.5)) + bant(R.normal(0, 1, len(t)), 80, 1400) * np.exp(-t * 14) * .8
+def bip(f, d=.05): t = tt(d); return np.sin(2 * np.pi * f * t) * np.exp(-t * 60)
+def tik(): return metal([1900, 2870, 4310], .12, 40)
+def ascii_(t, d, g=.10):
+    z = 0
+    while z < d: ekle(bip(R.choice([1400, 1870, 2350, 3100, 4200]), .035), t + z, g * R.uniform(.4, 1), R.uniform(-.7, .7)); z += R.uniform(.018, .045)
+    q = tt(d); ekle(np.sin(2 * np.pi * np.cumsum(500 + 1500 * q / d) / SR) * np.sin(np.pi * q / d) * .5, t, g * .5)
+def cizik(d): q = tt(d); return bant(R.normal(0, 1, len(q)), 2200, 7000) * (np.sin(2 * np.pi * 7 * q) ** 2 * .8 + .2) * np.sin(np.pi * q / d)
+def vizilti(t0, d):
+    """neon uğultusu"""
+    q = tt(d); ekle((np.sign(np.sin(2 * np.pi * 100 * q)) * .4 + np.sin(2 * np.pi * 200 * q)) * np.minimum(1, q / .05) * np.minimum(1, (q[-1] - q) / .4) * np.where((q < .5) & (np.sin(2 * np.pi * 17 * q) < 0), .1, 1), t0, .030)
+def piksel(t0):
+    for j, z in enumerate((0, .07, .14, .21, .28, .35)): ekle(np.sign(bip(523 * 2 ** ((0, 4, 7, 12, 16, 19)[j] / 12), .09)) * np.exp(-tt(.09) * 30), t0 + z, .05)
+def projektor(t0, d):
+    for z in np.arange(0, d, 1 / 12): ekle(tik(), t0 + z, .035)
+def acilis(): ekle(vur(48, 1.3), .0, .5); ekle(hus(.9, 150, 2000), 0, .25)
+def gecisler(haric=()):
+    for i in range(1, len(D)):
+        if i not in haric: ekle(hus(.45), T[i] - .24, .22)
+def kapanis_s(i):
+    for j in range(12): ekle(tik(), T[i] + j * 4 / 24, .16, (-1) ** j * .5); ekle(bip(440 * 2 ** (j / 12), .08), T[i] + j * 4 / 24, .12)
+    q = tt(1.9); ekle(np.sin(2 * np.pi * np.cumsum(330 + 330 * q / 1.9 + 25 * np.sin(2 * np.pi * 6 * q)) / SR) * np.sin(np.pi * q / 1.9) ** .5, T[i] + 1.55, .05); ekle(metal([1318, 1975, 2637], 1.2, 4), T[i] + 3.45, .12)
+exec(compile(open(sys.argv[5] if len(sys.argv) > 5 else __import__('os').path.join(__import__('os').path.dirname(sys.argv[1]) or '.', 'efekt.py')).read(), 'efekt.py', 'exec'))   # konuya özel olay sesleri
+ir = R.normal(0, 1, (int(.5 * SR), 2)) * np.exp(-np.arange(int(.5 * SR)) / SR * 11)[:, None]; ir /= np.sqrt((ir ** 2).sum(0)); fx = fx + .22 * np.stack([fftconvolve(fx[:, j], ir[:, j])[:N] for j in (0, 1)], 1)
+fx = np.tanh(fx * 1.1) * .8
+an = wavfile.read(sys.argv[2])[1].astype(float) / 32768; an = np.pad(an, (0, max(0, N - len(an))))[:N]; an *= 10 ** (-17 / 20) / np.sqrt(np.mean(an[np.abs(an) > .01] ** 2))
+mz = np.frombuffer(subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', sys.argv[3], '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32).reshape(-1, 2).astype(float)
+on = np.where(np.abs(mz).max(1) > .02)[0]; mz = mz[on[0]:on[-1]]
+# şarkıyı kendi içinde vuruşa uygun geri sararak uzat; bitiş vuruşu videonun sonuna denk gelsin
+def uzat(m, hedef):
+    e_ = np.abs(m).mean(1); k = SR // 200; e_ = e_[:len(e_) // k * k].reshape(-1, k).mean(1); e_ = np.maximum(0, np.diff(e_)); P0 = 30.
+    ist = hedef - len(m) / SR; en = (-1, 0, 0)
+    for bas_ in np.arange(20, 33, .25):
+        a = e_[int((bas_ - 3) * 200):int((bas_ + 3) * 200)]
+        for z in np.arange(max(2., ist - .9), ist + 1.1, .005):
+            q = int((bas_ - z - 3) * 200)
+            if q < 0: continue
+            b = e_[q:q + len(a)]; r = np.corrcoef(a, b)[0, 1]
+            if r > en[0]: en = (r, bas_, z)
+    r, b_, z = en; b_ = b_ - .02; c0 = int(b_ * SR); c1 = c0 - int(z * SR); g = int(.04 * SR); w = np.linspace(0, 1, g)[:, None]
+    print('müzik eklemi', en); return np.concatenate([m[:c0], m[c0:c0 + g] * (1 - w) + m[c1:c1 + g] * w, m[c1 + g:]])
+while N / SR - len(mz) / SR > 2: mz = uzat(mz, min(N / SR, len(mz) / SR + 14))
+mz = np.pad(mz, ((0, max(0, N - len(mz))), (0, 0)))
+mz = mz[:N] / np.sqrt(np.mean(mz ** 2)) * 10 ** (-21 / 20); mz[-int(1.2 * SR):] *= np.linspace(1, 0, int(1.2 * SR))[:, None]
+e = np.convolve(np.abs(an), np.ones(4800) / 4800, 'same'); d = np.clip(e / .03, 0, 1); d = np.convolve(d, np.ones(9600) / 9600, 'same')
+o = an[:, None] + mz * (1 - .52 * d)[:, None] + fx * (.95 - .45 * d)[:, None]
+wavfile.write('/tmp/_m.wav', SR, (np.clip(o / max(1, np.abs(o).max() / .97), -1, 1) * 32767).astype(np.int16))
+subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', '/tmp/_m.wav', '-af', 'loudnorm=I=-14:TP=-3:LRA=9,apad=pad_dur=4', '-ar', str(SR), '-t', f'{T[-1]:.4f}', sys.argv[4]], check=True); print('miks', T[-1])

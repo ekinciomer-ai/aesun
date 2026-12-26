@@ -130,4 +130,53 @@ def v7():
     def kare(u,t):
         s=ss(.0,.40,u);k.ayar(lerp(.18,-.05,s),7.,SERT,SERT*.85,1.,-.16);k.d.hide_render=k.k.hide_render=bool(s>.98);g_=ss(.46,.86,u);w=av.copy();w[:,2]=np.minimum(av[:,2],lerp(-26.1,26,g_));upd(al,w);al.hide_render=bool(g_<=.001);kamera(lerp(56,96,ss(.05,.8,u)),lerp(-.26,.24,u),lerp(.12,.20,u),(0,0,0));anc('alc',(12.5,-.4,8*g_-4));anc('kem',(4,-.3,2))
     return kare
+def v8():
+    """canlı kemik: halkalar, damar kanalları, kollarla bağlı hücreler"""
+    lens(34);fon();isik(1.7,1.);g=np.random.default_rng(41);M=[np.array(p,float) for p in((0,0),(12.6,1.2),(-12.2,-2.4),(5.2,11.8),(-7.4,10.6),(7.6,-11.4),(-5.4,-12.4),(18.4,12.6),(-19.6,8.6),(20,-9.6),(-18,-13.6),(1,23),(-12,22),(14,23.5),(25,3))];N_=380;x=np.linspace(-27,27,N_);y=np.linspace(-24,32,N_);X,Y=np.meshgrid(x,y,indexing='ij');v=np.c_[X.ravel(),Y.ravel(),0*X.ravel()];w=v[:,:2]+np.c_[gur(v,.22,.9),gur(v+7,.22,.9)];D=np.stack([np.linalg.norm(w-m,axis=1) for m in M],1);R=D.min(1);s2=np.sort(D,1);kn=np.clip((s2[:,1]-s2[:,0])/.55,0,1);k=D.argmin(1);RC=1.75;hl=.5+.5*np.sin(R*4.6);dl=ss_(R,RC+.25,RC-.10);v[:,2]=.16*hl*(R>RC)+.10*gur(v,1.2)-.32*(1-kn)-9*dl;ton=np.array([.94,1.04,.98,1.08,.9,1.0,1.05,.96,1.02,.93,1.06,.97,1.,1.03,.95])[k];c=(C('#f4dcb4')*(1-hl[:,None]*.42)+C('#c98a5a')*hl[:,None]*.42)*ton[:,None];c=c*(.55+.45*kn[:,None]);c=c*(1-dl[:,None])+C('#7a1a24')*dl[:,None]
+    ob(mesh('ost',v,izgara(N_,N_),vet('#fff2dc',.25,.38,.06,.22,2.2,.6),col=np.clip(c,0,1)))
+    at,to=AT(),TO();q=np.linspace(0,1,30)
+    for m in M:
+        for s,mm,r in((-1,at,.62),(1,to,.70)):tup(np.c_[m[0]+s*.72+.12*np.sin(q*9),m[1]+.1*s+0*q,-9+q*(10.4 if s<0 else 10.0)],np.r_[np.full(28,r),r*.9,r*.55],mm,14)
+    HC=[];kol=[]
+    for i,m in enumerate(M[:11]):
+        for h in range(3 if i else 4):
+            rr=RC+1.36+h*1.366;nk=int(5+h*3.4)
+            for j in range(nk):a=2*math.pi*(j+.5*(h%2)+g.uniform(-.15,.15))/nk;HC.append((m,rr,a))
+    v0,f0=kure(1,3);cm=[mat('hc%d'%i,'#8f5ae0','#efe0ff',.8,.25,ic=.22) for i in range(4)];me=[mesh('hc',v0*[.62,.26,.24]*(1+gur(v0+i,2.,.12))[:,None],f0,cm[i]) for i in range(4)];HO=[];P=[];gz=[];Z0=.34
+    for i,(m,rr,a) in enumerate(HC):
+        p=np.array([m[0]+rr*math.cos(a),m[1]+rr*math.sin(a),Z0]);HO.append((ob(me[i%4],p,(0,0,a+math.pi/2)),p,g.random(),i%4));w_=np.linspace(0,1,12)[:,None]
+        for _ in range(9):
+            y_=1 if g.random()<.5 else -1;aa=a+g.uniform(-.55,.55)/max(1,rr/3);uc=np.array([m[0]+(rr+y_*1.30)*math.cos(aa),m[1]+(rr+y_*1.30)*math.sin(aa),Z0]);bs=np.array([m[0]+rr*math.cos(a*.75+aa*.25),m[1]+rr*math.sin(a*.75+aa*.25),Z0]);P.append(bs*(1-w_)+uc*w_+.07*np.sin(w_*11+g.uniform(0,6,3))*[1,1,.3]);gz.append(p)
+    P=np.array(P);v,f=tupler(P,.045*(1-.45*np.linspace(0,1,12))[None].repeat(len(P),0),5);ko=ob(mesh('kol',v,f,mat('kol','#b48aff','#ffffff',.7,.3,ic=.30)));pb=np.repeat(P[:,:1],60,1).reshape(-1,3);gm=np.repeat(np.array(gz)[:,:2],60,0);pr=mesh('sny',*kure(.20,2),parla_mat('#ffe9a0',2.6));SN=[(ob(pr),int(g.integers(len(P))),g.random()) for _ in range(150)];AL=[(ob(al_mesh(.30)),M[int(g.integers(7))],g.random(),g.uniform(0,6.28,3),g.normal(0,.22,2)) for _ in range(40)]
+    def kare(u,t):
+        k=ss(.30,.62,u);r_=lerp(0,34,k);s=np.clip((r_-np.linalg.norm(gm,axis=1))/4,0,1)[:,None];upd(ko,pb+(v-pb)*s)
+        for o,p,f_,j in HO:o.scale=(ss(0,3,lerp(-2,30,ss(.20,.56,u))-np.hypot(*p[:2]))*(1.12+.07*math.sin(t*4+f_*9))+1e-3,)*3
+        for o,i,f_ in SN:q=(f_+t*1.1)%1;o.location=Vector(P[i,int(q*11)]*(1-(q*11)%1)+P[i,min(11,int(q*11)+1)]*((q*11)%1)+[0,0,.05]);o.scale=(ss(.60,.72,u)*math.sin(q*math.pi)+1e-4,)*3
+        for o,m,f_,r,d in AL:q=(f_+t*.5)%1;o.location=(m[0]-.72+d[0],m[1]-.1+d[1]*1.2,1.2+2.6*q);o.rotation_euler=r+t*2;o.scale=(math.sin(q*math.pi)*.9+1e-4,)*3
+        kamera(lerp(52,21,ss(.02,.80,u)),lerp(-.40,.22,u),lerp(.72,1.02,u),(lerp(0,1.2,u),lerp(1.5,-.6,u),0));anc('kan',(-.7,-.1,1.4));anc('hc',HO[IH][1])
+    IH=min(range(len(HO)),key=lambda i:np.abs(HO[i][1]-np.array([4.6,-2.2,Z0])).sum())
+    return kare
+def v9():
+    """kemik zarındaki kök hücreler uyanır, çoğalır, kırığa akar"""
+    b=kur0();b.ayar(1.5,.35,.03);k=Kallus();k.ayar(.7,4.6,PIH,C('#6e0c1c'));g=np.random.default_rng(44);na=70;nz=60;a=np.linspace(-.02*math.pi,1.02*math.pi,na);zm=mat('zar','#ffb0a8','#ffffff',.85,.2,ic=.12,camsi=True,alfa=.38,tane=.3,tolc=.9)
+    for s in(1,-1):
+        z=np.linspace(3.6,30,nz);r=np.interp(z,[3.6,5,8,30],[8.2,7.6,6.75,6.6]);V_=np.stack([r[:,None]*np.cos(a)[None]+s*.35,r[:,None]*np.sin(a)[None],s*(z[:,None]+.35*np.sin(a*9)[None]*np.exp(-(z[:,None]-3.6)/1.2))],-1).reshape(-1,3);F=izgara(nz,na);ob(mesh('zar',V_,F if s>0 else F[:,::-1].copy(),zm));kz=mat('zk','#ff8f88','#ffffff',.8,.25,ic=.16)
+        for y in(1,-1):tup(np.c_[y*r+s*.35,0*r-.15,s*z],.20,kz,10)
+    kv,kf=kure(1,4);mm=[mat('kk%d'%i,'#46c7b4','#e4fffa',.85,.24,ic=.12,camsi=True,alfa=.72,tane=.3,tolc=1.8) for i in range(3)];ME=[mesh('kk',kv*(1+gur(kv+i*4,1.5,.20))[:,None]*[.60,.52,.80],kf,mm[i]) for i in range(3)];cn=mesh('kc',*kure(.27,2),mat('kc','#0f5a78','#b8f0ff',.6,.35,ic=.16));pm=mesh('parla',*kure(1.1,3),parla_mat('#aefff0'));HC=[];PL=[]
+    HD=np.array(sec(150,((-7.6,7.6),(-2.4,-1.0),(-3.6,3.6)),.98));g.shuffle(HD);i=0
+    for s in(1,-1):
+        for y in(1,-1):
+            for j,z in enumerate(np.linspace(6.2,17.5,8)):
+                p=np.array([y*(5.95 if z>8 else 6.3)+s*.35,-.75,s*(z+g.uniform(-.3,.3))]);PL.append((ob(pm,p),g.random()))
+                for c in range(4):
+                    if i>=len(HD):break
+                    HC.append((ob(ME[i%3]),ob(cn),p,c,HD[i] if c or j<4 else None,g.random(),g.uniform(0,6.28,3),z));i+=1
+    def kare(u,t):
+        uy=ss(.20,.34,u)
+        for o,f_ in PL:q=(u-.22-f_*.10)/.12;o.scale=(1.3*math.sin(min(1,max(0,q))*math.pi)+1e-4,)*3
+        for o,c_,p,c,h,f_,r,z in HC:
+            bol=ss(.32+f_*.10,.46+f_*.10,u);d=np.array([.0,-.55*(c%2),(c-1.5)*.95])*bol if c else np.zeros(3);q=ss(.46+(z-6)*.012+f_*.12,.72+(z-6)*.012+f_*.12,u) if h is not None else 0;e=p+d;ara=np.array([e[0]*1.06,-1.6,e[2]*.45]);t2=e*(1-q)**2+2*q*(1-q)*ara+(h if h is not None else e)*q*q;o.location=c_.location=Vector(t2+.10*np.sin(t*2+r));s=(1 if c==0 else bol)*(.72+.33*uy+.05*math.sin(t*4+r[0])*uy);o.scale=(s*(1-.25*math.sin(q*math.pi)),s,s*(1+.35*math.sin(q*math.pi)));c_.scale=(s,)*3;o.rotation_euler=(0,.5*math.sin(r[1])*q,.3*math.sin(t+r[0])*uy)
+        kamera(lerp(46,36,ss(.1,.9,u)),lerp(-.30,.22,u),.12,(0,0,lerp(4.5,0,ss(.25,.7,u))));anc('zar',(-6.3,-.2,13));anc('kok',HC[IK][0].location)
+    IK=min((i for i in range(len(HC)) if HC[i][4] is not None),key=lambda i:np.abs(HC[i][4]-np.array([2.6,-2.2,-.6])).sum())
+    return kare
 exec(RUN)

@@ -177,4 +177,23 @@ class Dolgu:
     def kur(o,gen,ust=0.,dip=1.):
         g=gen*(1-ss_(o.y,o.Y.y1-6,o.Y.y1));a=np.abs(o.q);zb=-o.Y.D*dip*(1-a**(1/.7));z=zb*(1-o.s)+(ust*(1-a**4)+.10*o.g+.05)*o.s;x=np.sign(o.q)*np.minimum(a*g+.02,g*np.clip(1+np.minimum(z,0)/o.Y.D,0,1)**.7+.03)
         upd(o.o,np.stack([x,o.y-.10*o.g*(o.y<0),z],-1).reshape(-1,3))
+def trombosit(r=.3,n=4):
+    """dikensi uzantılı trombosit ağları"""
+    m=mat('trb','#e9c6ff','#ffffff',.8,.28,ic=.16,tane=.2,tolc=2.);O=[];g=np.random.default_rng(3);v,f=kure(1,3)
+    for i in range(n):
+        d=g.normal(size=(9,3));d/=np.linalg.norm(d,axis=1)[:,None];h=np.max(np.exp(((v@d.T)-1)*26),1);w=v*[1,1,.62]*(1+gur(v+i*4,1.6,.18))[:,None]+v*(h*.95)[:,None];O.append(mesh('trb',w*r,f,m))
+    return O
+def dip(n=260,y=4.,renk=('#c9584e','#a83a40'),ard='#7a1c28',s=1.,seed=4):
+    """yara içi arka doku"""
+    g=np.random.default_rng(seed);q=np.linspace(0,1,16);p0=g.uniform([-24*s,y,-20*s],[14*s,y+6*s,20*s],(n,3));an=g.normal(0,.55,n);L_=g.uniform(8,17,n)*s;P=np.stack([p0[:,:1]+q*L_[:,None]*np.cos(an)[:,None],p0[:,1:2]+.5*s*np.sin(q*6+an[:,None]*9),p0[:,2:]+q*L_[:,None]*np.sin(an)[:,None]+.5*s*np.sin(q*8+an[:,None]*20)],-1);v,f=tupler(P,g.uniform(.12,.40,(n,1))*s,7);ob(mesh('ko',v,f,et('ko','#e39a8c',renk[0],'#ffe8dc',.5,.35,ic=.05,lek=.4/s,tb=.2,to=2.2/s)));k=44*s;ob(mesh('ard',[(-k,y+7*s,-k),(k,y+7*s,-k),(k,y+7*s,k),(-k,y+7*s,k)],[(0,1,2,3)],et('ard',ard,'#4e101c','#ff9a88',.2,.5,ic=.05,lek=.3/s,tb=.5,to=.6/s)))
+def sinir(b,uclar,z0=-27,r=.17,ust=.42):
+    g=np.random.default_rng(6);seg=[];YOL=[]
+    for x0,dx in uclar:
+        kol=[np.array([x0+.5*math.sin(z*.6+x0),-1.75 if z<-7 else -1.2,z]) for z in np.linspace(z0,-4.6,17)];n=0.
+        for a,c_ in zip(kol[:-1],kol[1:]):seg.append((a,c_,n,r*(1.25-.02*n)));n+=1
+        for d in dx:
+            uc=np.array([x0+d,-.75,zpap(np.array([x0+d]))[0]+ust]);ort=[kol[-1]*(1-w)+uc*w+np.array([.35*math.sin(w*6+d)-d*.25*math.sin(w*math.pi),-.15*math.sin(w*math.pi),0]) for w in np.linspace(0,1,9)];m=n
+            for a,c_ in zip(ort[:-1],ort[1:]):seg.append((a,c_,m,r*(.72-.055*(m-n))));m+=1
+            YOL.append(np.array(ort[::-1]+kol[::-1][1:]))
+    o,ay,G_,_=dallar(seg,et('sinir','#ffd24a','#f0a028','#fff6c8',.7,.25,ic=.22,lek=.6,tb=.1),9,.05);ay(np.ones(len(G_)));return o,YOL
 RUN=_t

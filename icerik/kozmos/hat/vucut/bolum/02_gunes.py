@@ -91,4 +91,62 @@ def v7():
         for o,p,r,f_ in TR_:s=r*ss(f_*.18,f_*.18+.2,u)*(1-ss(p[0]-1.5,p[0]+.5,on));o.location=(p[0],p[1],.12);o.scale=(s+1e-3,)*3
         IS.kare(t+1,.9);kamera(lerp(50,64,ss(.1,.95,u)),lerp(-.18,.16,u),lerp(.62,.44,u),(0,4,-1.5));anc('ter',(*C_[3][:2],.6))
     return kare
+def v8():
+    """UVA kolajen liflerine iner; enzimler keser, üst deri kırışır"""
+    lens(34);fon(renk='#4a1a5c');isik(1.5,1.);b=Blok(kas=False,kil=False,yogun=.35);g=np.random.default_rng(21);n=64;K=60;q=np.linspace(-1,1,K);z0=g.uniform(-6.6,-1.95,n);an=g.normal(0,.16,n);ph=g.uniform(0,6.28,(n,2));yy=g.uniform(-1.6,-.75,n);x=q[None]*15+g.uniform(-2,2,(n,1));ok=[]
+    P0=np.stack([x,yy[:,None]+.10*np.sin(q*7+ph[:,:1]),z0[:,None]+x*np.sin(an)[:,None]*.35+.22*np.sin(q*9+ph[:,1:])],-1);P0[...,2]=np.minimum(P0[...,2],-1.75);kc=g.uniform(-.28,.28,n);kr=g.random(n)*.55;ke=np.arange(n)%5<3;nl=3;ip=[]
+    m=vet('#fff2e6',.6,.30,.09,.10,3.,.8);R0_=g.uniform(.12,.22,n);ns=7;F=(izgara(K,ns,True)[None]+np.arange(n*2)[:,None,None]*K*ns).reshape(-1,4);col=np.repeat(np.clip(C('#ffd9c4')*g.uniform(.75,1.15,(n,1)),0,1),K*ns,0);lf=ob(mesh('lif',np.zeros((n*2*K*ns,3)),F,m,col=np.r_[col,col]))
+    TM=[];kv,kf=kure(1,4)
+    for i in range(3):TM.append(mesh('enz',kv*(1+gur(kv+i*5,1.7,.25))[:,None]*[.62,.5,.5]*(1-.55*np.exp(-((kv[:,2]/.16)**2))*(kv[:,0]>.2))[:,None],kf,mat('enz','#58d0a0','#e4fff0',.8,.28,ic=.14,tane=.3,tolc=2.5)))
+    KS=[i for i in range(n) if ke[i]];EN=[(ob(TM[j%3]),i,g.normal(0,1,3)) for j,i in enumerate(KS) if j%2==0];KS=KS[::2];I=Isin([(g.uniform(-11,11),-1.7,g.uniform(-6.2,-2.6)) for _ in range(34)],MAVU,hiz=.62,tohum=7,par='#9cc4ff',pb=.32)
+    OY=[(-5.4,1.),(-.9,1.25),(3.8,1.),(8.6,.8),(-10.2,.8)]
+    def kare(u,t):
+        kk=ss(.50,.92,u);fn=lambda v:np.stack([v[:,0],v[:,1],v[:,2]-kk*np.exp(np.minimum(v[:,2],0)/2.6)*sum(1.25*h*np.exp(-np.abs((v[:,0]-c+.35*np.sin(v[:,1]*.6+c))/.62)**1.5)-.22*h*np.exp(-((np.abs(v[:,0]-c)-1.5)/.8)**2) for c,h in OY)],1);b.kur(fn)
+        k=np.clip((ss(.40,.86,u)*1.5-kr)/.28,0,1)*ke;L=[]
+        for s in(-1,1):
+            w=np.where(s<0,(q[None]+1)/2*(kc[:,None]+1)-1,(q[None]+1)/2*(1-kc[:,None])+kc[:,None]);ix=(w+1)/2*(K-1);i0=np.minimum(ix.astype(int),K-2);fr=(ix-i0)[...,None];p=P0[np.arange(n)[:,None],i0]*(1-fr)+P0[np.arange(n)[:,None],i0+1]*fr;d=np.abs(w-kc[:,None])*15;e=np.exp(-d/2.4)*k[:,None];p=p+np.stack([s*(1.5*e),-.5*e,-.9*e*np.sin(d*.9+ph[:,:1])-.5*e],-1);r=R0_[:,None]*np.where(k[:,None]>0,np.clip(d/.25,.12,1),1);v,_=tupler(p,r,ns);L.append(v)
+        upd(lf,np.concatenate(L));gz=ss(.30,.44,u)
+        for o,i,d in EN:
+            c_=P0[i,int((kc[i]+1)/2*(K-1))];y=ss(.30+kr[i]*.30,.42+kr[i]*.30,u);o.location=Vector(c_+np.array([.2,-.35,.15])+(1-y)*np.array([d[0]*2.2,-1.6,d[2]*.9-.6])+.10*np.sin(t*3+d*9)+k[i]*np.array([d[0],-.8,-1.2]));o.rotation_euler=(d[0]*.4,.5*math.sin(t*7+i)*(1-k[i])+math.pi*(.5),d[2]*.3);o.scale=(gz*(1.05-.75*ss(.74+kr[i]*.2,.90+kr[i]*.2,u))+1e-3,)*3
+        I.kare(t+1,ss(.0,.10,u)*(1-.55*ss(.5,.7,u)));kamera(lerp(29,34,ss(.35,1,u)),lerp(-.20,.20,u),lerp(.08,.30,ss(.35,.95,u)),(0,0,lerp(-4.0,-2.2,ss(.3,.9,u))))
+        anc('kol',P0[7,34]);j=min(range(len(EN)),key=lambda j:abs(EN[j][0].location.x-1)+abs(EN[j][0].location.z+4)+9*(kr[EN[j][1]]<.2));anc('enz',EN[KS.index(EZ_[0])][0].location if EZ_ else EZ_.append(EN[j][1]) or EN[j][0].location);anc('kir',(-.9,.6,-.9))
+    EZ_=[min(KS,key=lambda i:np.abs(P0[i,int((kc[i]+1)/2*(K-1))]-np.array([1.,-1.2,-4.])).sum())]
+    return kare
+def v9():
+    """onarım enzimleri hasarlı parçayı keser, boşluk yeniden yazılır"""
+    lens(36);fon(renk='#4a1a5c');isik(1.15,1.);n=30;R,ad=2.0,.68;BZ=dna(n,R,ad);A1=[o for o in S.collection.objects if o.name.startswith('tup')][0];mt=A1.data.materials[0];bpy.data.objects.remove(A1);om=2*math.pi/(10.5*ad);i0,i1=10,20;pt=lambda z:np.c_[R*np.cos(om*z),R*np.sin(om*z),z];zz=lambda i:(i-n/2)*ad;uc=20*ad/8+n*ad/2
+    kok=bpy.data.objects.new('kok',None);S.collection.objects.link(kok);par=bpy.data.objects.new('par',None);S.collection.objects.link(par);par.parent=kok;tup(pt(np.linspace(-uc,zz(i0)-.04,90)),.30,mt,14);tup(pt(np.linspace(zz(i1)+.04,uc,90)),.30,mt,14);esk=tup(pt(np.linspace(zz(i0),zz(i1),60)),.30,mt,14)
+    for o in list(S.collection.objects):
+        if o.name.startswith(('baz','tup')):o.parent=kok
+    esk.parent=par;mT=mat('hata','#ff4a3a','#ffd0a0',.9,.3,ic=.5)
+    for i in range(i0,i1):BZ[i][0].parent=par
+    for i in(14,15):o=BZ[i][0];o.material_slots[0].link='OBJECT';o.material_slots[0].material=mT;o.location.z+=.12 if i==14 else -.12
+    YN=[];my=mat('yeni','#ffd6a0','#ffffff',.9,.2,ic=.35)
+    for i in range(i0,i1):o=bpy.data.objects.new('yb',BZ[i][0].data);S.collection.objects.link(o);o.parent=kok;s_=tup(pt(np.linspace(zz(i)-.02,zz(i+1)+.02,9)),.31,my,14,'yt');s_.parent=kok;YN.append((o,s_,BZ[i][0].location.copy() if i not in(14,15) else BZ[i][0].location-Vector((0,0,.12 if i==14 else -.12)),BZ[i][0].rotation_euler.copy()))
+    kv,kf=kure(1,5);EN=[ob(mesh('enz',kv*(1+gur(kv+j*7,1.3,.30)+gur(kv+j*3,3.6,.08))[:,None]*[1.75,1.55,1.35],kf,mat('enz%d'%j,r_,'#ffffff',.8,.28,ic=.10,camsi=True,alfa=.62,tane=.35,tolc=1.6))) for j,r_ in enumerate(('#58d0a0','#58d0a0','#ffb35e'))];pm=mesh('parla',*kure(1.2,3),parla_mat('#fff0b0'));PL=[ob(pm) for _ in range(2)];g=np.random.default_rng(3);tz=mesh('tz',*kure(.09,1),mat('tz','#c9a0ff','#ffffff',.8,.3,ic=.8));TZ=[(ob(tz),g.uniform([-9,-3,-14],[9,9,14]),g.uniform(0,6.28,3)) for _ in range(110)];za=(zz(i0)+zz(i1))/2;acO=om*za
+    def kare(u,t):
+        kok.rotation_euler=(0,0,-math.pi/2-acO+lerp(-.55,.45,u));Rm=Euler(kok.rotation_euler).to_matrix();ds=np.array([math.cos(acO),math.sin(acO),0]);c_=ss(.40,.62,u);par.location=Vector(ds*(7.5*c_**1.3)+np.array([0,0,3.*c_]));par.rotation_euler=(.25*c_,0,.15*c_);par.scale=(1-.999*ss(.56,.66,u),)*3
+        g_=ss(.02,.26,u);nw=ss(.62,.92,u)*(i1-i0)
+        for j,o in enumerate(EN[:2]):h=pt(np.array([zz(i0) if j==0 else zz(i1)]))[0]*1.25;p=np.array(Rm@Vector(h));o.location=Vector(p+np.array([(-1 if j else 1)*9*(1-g_),-6*(1-g_)-.4,(2 if j else -2)*(1-g_)])+(np.array([(-1 if j else 1)*12.,-2,(6 if j else -6)])*ss(.46,.66,u)));o.rotation_euler=(.3*math.sin(t*2+j),.2*math.sin(t*1.5),t*.3);s=1+.12*math.sin(t*20)*math.exp(-((u-.37)/.03)**2);o.scale=(s,)*3
+        for j,o in enumerate(PL):o.location=Rm@Vector(pt(np.array([zz(i0) if j==0 else zz(i1)]))[0]*1.1);o.scale=(1.3*math.exp(-((u-.385)/.02)**2)+1e-4,)*3
+        zk=zz(i0)+min(nw,i1-i0)*ad;p=np.array(Rm@Vector(pt(np.array([zk]))[0]*1.2));k3=ss(.52,.64,u);o=EN[2];o.location=Vector(p+np.array([8*(1-k3),-5*(1-k3)-.5,0])+np.array([10.,-2,5])*ss(.92,1.,u));o.rotation_euler=(.2*math.sin(t*3),0,t*.4)
+        for i,(o,s_,l,r) in enumerate(YN):q=min(1,max(0,nw-i+.4));o.location=l+Vector((ds*4*(1-q)).tolist());o.rotation_euler=r;o.scale=(q+1e-3,)*3;s_.hide_render=bool(nw<i+.35)
+        for o,p_,f_ in TZ:o.location=Vector(p_+.5*np.sin(t*.6+f_))
+        kamera(lerp(23,19.5,ss(0,.5,u)),lerp(-.10,.12,u),lerp(.14,.06,u),(0,0,za));anc('enz',EN[1].location);anc('bos',Rm@(par.location+Vector((ds*2.).tolist())+Vector((0,0,za))));anc('yen',Rm@Vector(pt(np.array([zz(14)]))[0]))
+    return kare
+def v10():
+    """melanin tanecikleri çekirdeğin üstünde şemsiye olur"""
+    lens(34);fon(renk='#4a1a5c');isik(1.55,1.);g=np.random.default_rng(14);kv,kf=kure(1,5);zm=mat('hz','#ffc9b0','#fff0e4',.9,.18,ic=.05,camsi=True,alfa=.16,tane=.25,tolc=.5);hv=kv*(1+gur(kv,1.2,.10))[:,None]*[10.5,9.,10.];ob(mesh('hz',hv,kf,zm));YA=mat('hz2','#d8806e','#ffd8c8',.6,.35,ic=.05,camsi=True,alfa=.55,tane=.4,tolc=.5)
+    for p in((-21,3,-2),(21,4,1),(-19,6,18),(20,7,20),(-1,8,-21),(-20,7,-20),(20,6,-19),(0,12,20)):ob(mesh('hz2',kv*(1+gur(kv+np.array(p),1.2,.12))[:,None]*[10.,8.5,9.6],kf,YA),p)
+    cz=-2.2;R=4.3;ck=ob(mesh('cek',kv*R*(1+gur(kv,2.,.05))[:,None],kf,mat('cek','#7a5ad8','#e0d0ff',.85,.25,ic=.08,camsi=True,alfa=.42,tane=.3,tolc=.8)),(0,0,cz));q=np.linspace(0,1,70);P=[]
+    for i in range(9):f=g.uniform(0,6.28,3);P.append(np.c_[2.5*np.sin(q*7+f[0])*np.cos(q*3+f[1]),2.5*np.sin(q*6+f[1])*np.sin(q*4+f[2]),cz+2.7*np.sin(q*5+f[2])])
+    v,f=tupler(P,.17,7);ob(mesh('kro',v,f,mat('kro','#ffb35e','#fff0d0',.8,.3,ic=.3)));mv,mf=kure(1,3);MM=[mesh('mel',mv*[.62,.36,.36],mf,mat('mel%d'%i,c_,'#e0a070',.5,.28,ic=.05)) for i,c_ in enumerate(('#4a2412','#5e3018','#361a0e'))];ML=[];n=300
+    for i in range(n):
+        th=math.acos(1-g.random()*.80);a=g.uniform(0,6.28);r=R+.55+1.0*g.random()*math.cos(th);h=np.array([r*math.sin(th)*math.cos(a),r*math.sin(th)*math.sin(a),cz+r*math.cos(th)]);d=g.normal(size=3);d/=np.linalg.norm(d);s=np.array(d*[8.6,7.2,8.2]);s=s if np.linalg.norm(s-[0,0,cz])>5.4 else s*1.35;ML.append((ob(MM[i%3]),s,h,g.random(),g.uniform(0,6.28,3)))
+    US=[m_[2] for m_ in ML if m_[2][2]>cz+2.6][:46];I=Isin([p+np.array([0,-.2,.35]) for p in US],MORU,hiz=.60,par='#d9a6ff',pb=.62,yon=(.22,.05,-1),boy=1.8,kal=.13)
+    def kare(u,t):
+        for o,s,h,f_,r in ML:
+            k=ss(.06+f_*.30,.26+f_*.30,u);p=s*(1-k)+h*k;d=p-np.array([0,0,cz]);l=np.linalg.norm(d);p=np.array([0,0,cz])+d*max(1,(R+.5)/l);o.location=Vector(p+.12*np.sin(t*1.3+r));o.rotation_euler=r+(1-k)*t*.6;o.scale=(1.05,)*3
+        I.kare(t+1,ss(.30,.50,u));kamera(lerp(46,33,ss(0,.7,u)),lerp(-.26,.24,u),lerp(.10,.22,u),(0,0,lerp(0,-.4,u)));anc('mel',ML[int(np.argmax([m_[2][2]-abs(m_[2][0]-1.5) for m_ in ML]))][0].location);anc('cek',(1.2,-3.6,cz-1.4))
+    return kare
 exec(RUN)

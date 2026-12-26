@@ -7,6 +7,25 @@ import sherpa_onnx;from scipy.signal import resample_poly
 A='/home/user/v/asr/sherpa-onnx-whisper-small/small-';rec=sherpa_onnx.OfflineRecognizer.from_whisper(encoder=A+'encoder.int8.onnx',decoder=A+'decoder.int8.onnx',tokens=A+'tokens.txt',language='tr',num_threads=4)
 def asr(a,sr):s=rec.create_stream();s.accept_waveform(16000,resample_poly(a,16000,sr).astype('float32') if sr!=16000 else a);rec.decode_stream(s);return s.result.text
 sad=lambda q:re.sub(r'[^a-zçğıöşü0-9 ]','',q.lower().replace('İ','i').replace('I','ı'))
+def temizle(y,sr):
+    """uçtaki kopuk çöp sesi atar, 0,45 sn'den uzun iç sessizliği 0,32 sn'ye indirir"""
+    n=int(.02*sr);e=20*np.log10(np.sqrt(np.mean(y[:len(y)//n*n].reshape(-1,n)**2,1))+1e-7);k=e>np.percentile(e,95)-30;P=[]
+    for i in np.flatnonzero(k):
+        if P and i-P[-1][1]<=.12/.02:P[-1][1]=i
+        else:P.append([i,i])
+    sure=lambda p:(p[1]-p[0]+1)*.02
+    while len(P)>1 and sure(P[-1])<.24 and (P[-1][0]-P[-2][1])*.02>.5:P.pop()
+    while len(P)>1 and sure(P[0])<.24 and (P[1][0]-P[0][1])*.02>.5:P.pop(0)
+    out=[]
+    for j,(a,b) in enumerate(P):
+        out.append(y[max(0,a*n-int(.03*sr)):(b+1)*n+int(.05*sr)])
+        if j+1<len(P):
+            g=(P[j+1][0]-b)*.02
+            out.append(np.zeros(int(.24*sr)) if g>.45 else y[(b+1)*n+int(.05*sr):P[j+1][0]*n-int(.03*sr)])
+    for q in out:
+        m=min(int(.008*sr),len(q)//2)
+        if m and out[0] is not q:q[:m]=q[:m]*np.linspace(.3,1,m)
+    return np.concatenate(out)
 kot=[]
 for s,x in d['sahneler'].items():
     p=sorted(glob.glob(f'{R}/sunucu/vox_kuyruk/cikti/*kozmos_vucut_{B}_{s}_tr*.mp3'))
@@ -22,7 +41,10 @@ for s,x in d['sahneler'].items():
     if len(kes)<n-1:print(s,'BOLUNEMEDI')
     sin=[b0]+[z for q in kes for z in q]+[b1];T=[]
     for m in range(len(sin)//2):
-        y=a[max(0,sin[2*m]-int(.04*sr)):sin[2*m+1]+int(.10*sr)];f=np.ones(len(y));f[-int(.04*sr):]=np.linspace(1,0,int(.04*sr));y=y*f;sf.write(f'{SD}/{s}_tr_{m}.wav',y,sr);h=asr(y,sr);o=difflib.SequenceMatcher(None,sad(x['tr'][m]),sad(h)).ratio();T.append(len(y)/sr);print(s,m,round(len(y)/sr,2),round(o,2),'' if o>.86 else '<<<',h)
+        ek=sorted(glob.glob(f'{R}/sunucu/vox_kuyruk/cikti/*kozmos_vucut_{B}_{s}y{m}{x.get("yeniden",{}).get(str(m),"a")}_tr*.mp3')) if str(m) in x.get('yeniden',{}) else []
+        y=a[max(0,sin[2*m]-int(.04*sr)):sin[2*m+1]+int(.10*sr)].copy()
+        if ek:subprocess.run(['ffmpeg','-v','error','-y','-i',ek[-1],'-ac','1','-ar','24000',w],check=True);y=sf.read(w)[0]
+        y=temizle(y,sr);f=np.ones(len(y));f[-int(.04*sr):]=np.linspace(1,0,int(.04*sr));y=y*f;sf.write(f'{SD}/{s}_tr_{m}.wav',y,sr);h=asr(y,sr);o=difflib.SequenceMatcher(None,sad(x['tr'][m]),sad(h)).ratio();T.append(len(y)/sr);print(s,m,round(len(y)/sr,2),round(o,2),'' if o>.86 else '<<<',h)
         if o<=.86:kot.append(f'{s}_{m}')
 for l in('tr','en'):
     K={}

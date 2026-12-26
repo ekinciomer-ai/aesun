@@ -1,0 +1,45 @@
+{
+ "kod": "KZ_MRK_86_MIRANDA",
+ "kanal": "KZ_TR",
+ "platformlar": [
+  "youtube"
+ ],
+ "format": "Short",
+ "seri": "Merak Lab",
+ "dil": "tr",
+ "kategori": "27",
+ "sentetik": true,
+ "ekran_yazisi": "tasarim",
+ "ureten": "Claude",
+ "hedef_kitle": "Türkiye, 16-45, bilim/teknoloji/enerji meraklıları",
+ "konu": "Güneş Sistemi'nin en derin uçurumundan kaç dakikada düşersin? 🪐 #shorts",
+ "grup": "KZ_MRK",
+ "amac": "Merak Lab serisi: soru kancası + 3D mekanizma + adım adım hesap + net cevap (chionglab formatının Kozmos Lab uyarlaması). Ölçüt: izlemeyi seçme ≥%55, ortalama izleme ≥%70, yorum sayısı.",
+ "baslik": "Güneş Sistemi'nin en derin uçurumundan kaç dakikada düşersin? 🪐 #shorts",
+ "aciklama": "Uranüs'ün uydusu Miranda'daki Verona Rupes, Güneş Sistemi'nde bilinen en yüksek uçurum: derinliği tahminen 20 km (NASA APOD), yani üst üste ≈ 2,3 Everest (8.849 m).\n\nMiranda küçük: çapı yaklaşık 500 km (NASA; JPL ortalama yarıçap 235,8 km). JPL'nin GM değeri 4,3 km³/s² → yüzey çekimi g = GM ÷ r² ≈ 0,077 m/s², Dünya'nın (9,81) ≈ 1/127'si. 80 kg'lık biri orada ≈ 0,63 kg tartar.\n\nHavasız ortamda serbest düşüş: t = √(2h ÷ g) = √(2 × 20.000 ÷ 0,077) ≈ 720 sn ≈ 12 dakika; dibe varış hızı g × t ≈ 56 m/sn ≈ 200 km/sa. NASA APOD da ≈ 12 dakika ve ≈ 200 km/sa veriyor ve uygun hava yastığıyla düşüşün atlatılabileceğini söylüyor. (NASA'nın Miranda sayfası en yüksek uçurum için ≈ 10 dakika diyor; derinlik tahmini olduğu için süre de yaklaşıktır. Çekimin derinlikle küçük değişimi ihmal edildi.) Görüntü: Voyager 2, Ocak 1986.\n\nSen atlar mıydın? Yorumlara yaz 👇\n\nAnimasyon şematiktir, ölçeksizdir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: NASA APOD 29.11.2020 – Verona Rupes: Tallest Known Cliff in the Solar System; NASA Science – Miranda; NASA JPL SSD – Planetary Satellite Physical Parameters (Miranda GM 4,3 km³/s², r 235,8 km).\n\n#kozmoslab #uzay #uranüs #miranda #astronomi #bilim #merak #shorts",
+ "etiketler": [
+  "miranda",
+  "uranüs",
+  "verona rupes",
+  "uçurum",
+  "uzay",
+  "astronomi",
+  "kütleçekim",
+  "merak lab",
+  "kozmos lab",
+  "shorts"
+ ],
+ "kaynaklar": [
+  "NASA APOD 29.11.2020 (science.nasa.gov/image-article/apod-2020-november-29-verona-rupes-tallest-known-cliff-in-the-solar-system): 'Verona Rupes on Uranus' moon Miranda is estimated to be 20 kilometers deep'; 'it would take about 12 minutes ... to fall from the top'; 'about 200 kilometers per hour'; 'the fall might be survivable given proper airbag protection'; Voyager 2, 1986",
+  "NASA Science – Miranda (science.nasa.gov/uranus/moons/miranda): 'At about 500 km in diameter'; Kuiper 16.02.1948; Voyager 2 24.01.1986; 'a rock dropped off the edge of the highest cliff would take a full 10 minutes'",
+  "NASA JPL SSD Planetary Satellite Physical Parameters: Miranda GM 4,3 ± 0,2 km³/s², ortalama yarıçap 235,8 km, yoğunluk 1,178 g/cm³",
+  "Hesap: g = 4,3e9 ÷ 235.800² = 0,0773 m/s²; 9,81 ÷ 0,0773 ≈ 127; 80 kg × 0,0773 ÷ 9,81 ≈ 0,63 kg; t = √(40.000 ÷ 0,0773) ≈ 719 sn ≈ 12 dk; v = 0,0773 × 719 ≈ 55,6 m/sn ≈ 200 km/sa; 20 ÷ 8,849 (Everest, 2020) ≈ 2,26; İstanbul–Ankara karayolu ≈ 450 km (önceki bölümlerle aynı)"
+ ],
+ "lisans": {
+  "muzik": "özgün, kodla sentez (numpy) atmosfer + efektler, telif yok",
+  "gorsel": "kodla üretilmiş özgün 3D animasyon (three.js); gezegen dokuları kodla üretildi (kara maskesi: global-land-mask/GLOBE, kamu malı veri)",
+  "ses": "Google Gemini TTS (onaylı ses kütüphanesi), yapay zekâ sesi"
+ },
+ "kaynak_dosya": "/opt/aesun/video_bekleyen/KZ_MRK_86_MIRANDA.mp4",
+ "kaynak_url": "https://raw.githubusercontent.com/ekinciomer-ai/aesun/video-onizleme/KZ_MRK_86_MIRANDA.mp4"
+}

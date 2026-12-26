@@ -149,4 +149,23 @@ def v10():
             k=ss(.06+f_*.30,.26+f_*.30,u);p=s*(1-k)+h*k;d=p-np.array([0,0,cz]);l=np.linalg.norm(d);p=np.array([0,0,cz])+d*max(1,(R+.5)/l);o.location=Vector(p+.12*np.sin(t*1.3+r));o.rotation_euler=r+(1-k)*t*.6;o.scale=(1.05,)*3
         I.kare(t+1,ss(.30,.50,u));kamera(lerp(46,33,ss(0,.7,u)),lerp(-.26,.24,u),lerp(.10,.22,u),(0,0,lerp(0,-.4,u)));anc('mel',ML[int(np.argmax([m_[2][2]-abs(m_[2][0]-1.5) for m_ in ML]))][0].location);anc('cek',(1.2,-3.6,cz-1.4))
     return kare
+# ---------- organ sahneleri (govde.py) ----------
+exec(open(os.path.join(_d,'govde.py')).read())
+def v11():
+    """hipotalamus ısıyı algılar, deri damarları açılır, ter"""
+    return govde_sahne([(0,'tam'),(.30,'ust'),(.55,'beyin'),(.70,'beyin'),(1,'ust')],ten=[(0,1.,'#ffb59a'),(.35,2.1,'#ff7a3c'),(1,2.4,'#ff6a3c')],damar={'ten_damar':[(0,.7),(.66,.8),(.88,2.3)]},parla={'hipotalamus':[(.34,0),(.52,1.6)],'beyin':[(.36,0),(.50,.35)],'ten_damar':[(.66,0),(.88,1.)]},nabiz=(1.15,1.6,.6,1),ek=_ter)
+def _ter(G,n=420):
+    g=np.random.default_rng(3);nn=np.zeros(len(G.vb)*3,np.float32);G.beden.data.vertices.foreach_get('normal',nn);nn=nn.reshape(-1,3);i=np.flatnonzero((nn[:,1]<-.15)&(G.vb[:,2]>20));i=g.choice(i,n,False);p,q=G.vb[i],nn[i];f=g.random(n);r=g.uniform(.16,.42,n);b,F=kure(1,2)
+    o=ob(mesh('ter',np.zeros((n*len(b),3)),(F[None]+np.arange(n)[:,None,None]*len(b)).reshape(-1,3),mat('ter','#cfeeff','#ffffff',1.1,.05,ic=.5,camsi=True,alfa=.35)))
+    def ek(u,t,g_):k=np.clip((u-.70)/.2*1.6-f*.6,0,1);w=(f+t*.12)%1;c=p+q*.12+np.c_[0*w,0*w,-1.6*w*k];upd(o,(c[:,None]+b[None]*(r*k*(1-w**6))[:,None,None]*[1,1,1.25]).reshape(-1,3))
+    return ek
+def v12():
+    """kan deriye akar, kalp hızlanır, böbreğe giden kan azalır"""
+    k='#ff4a3c';return govde_sahne([(0,'govde'),(.34,'kalp'),(.58,'kalp'),(.80,'bobrek_on'),(1,'bobrek_on')],gizle=('mide','bagirsak','karaciger','safra'),ten=[(0,2.3,'#ff6a3c')],damar={'ten_damar':[(0,1.4),(.25,2.4)]},akis=[('kalp',y,k,.0,.24,40) for y in('kol','kol2','bacak','bacak2','yuz')],parla={'ten_damar':[(0,.4),(.2,1)],'kalp':[(.30,0),(.42,.45),(.62,.2)],'bobrek':[(.62,0),(.86,-.9)]},nabiz=(1.3,2.1,.25,.5))
+def v13():
+    """D vitamini: deri -> karaciğer -> böbrek -> bağırsak kalsiyum"""
+    d='#ffe04a';return govde_sahne([(0,'ust'),(.26,'karaciger'),(.42,'karaciger'),(.58,'bobrek'),(.68,'bobrek'),(.88,'karin'),(1,'karin')],ten=[(0,2.4,'#ffc04a'),(.3,1.2,'#ffb59a')],akis=[('gogus','karaciger',d,.0,.28,60),('kol','karaciger',d,.0,.28,60),('karaciger','bobrek','#ffb02a',.36,.56,60),('bobrek','bagirsak','#ff8a2a',.60,.84,60)],parla={'karaciger':[(.22,0),(.32,.7),(.5,0)],'bobrek':[(.46,0),(.58,1.1),(.8,.3)],'bagirsak':[(.76,0),(.92,.5)]},ek=_kals)
+def _kals(G):
+    A=Akis([[(x,-6.6,z),(x*.6,-3.,z+1),(0,1.5,z+3),(-1.6,2.4,z+8)] for x,z in((-6,16),(5,14),(0,20),(6,22),(-5,24))],'#ffffff',90,.42,.5,1.6)
+    return lambda u,t,g:A.kare(t,1. if u>.78 else 0.,.35,bas=min(1,max(0,(u-.78)/.16)),olc=.7)
 exec(RUN)

@@ -8,7 +8,7 @@ H=os.path.dirname(os.path.abspath(__file__));SD=os.environ.get('SES','/home/user
 GH=GW*16//9;U=GW/1080;FPS=30;F=.22;TR=D=='tr'   # F: sahne geçişi
 T={};t=0
 for s in S:T[s]=t;t+=K[s]/30-F
-DUR=t+F;NF=int(round(DUR*FPS));KIS={'U V B':'UVB','U V A':'UVA','D N A':'DNA','yüzde doksan yedisini':"%97'sini",'yüz on ikiyi':"112'yi"}
+DUR=t+F;NF=int(round(DUR*FPS));KIS={'yüzde on beş ile otuz':'%15 ile 30','yüzde kırkından':"%40'ından",'fifteen to thirty percent':'15 to 30%','forty percent':'40%','U V B':'UVB','U V A':'UVA','D N A':'DNA','yüzde doksan yedisini':"%97'sini",'yüz on ikiyi':"112'yi"}
 def ekranla(q):
     for a,b in KIS.items():q=q.replace(a,b)
     return q

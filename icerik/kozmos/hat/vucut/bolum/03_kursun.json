@@ -303,6 +303,168 @@
     ]
    ]
   },
+  "v10": {
+   "tr": [
+    "Kan azalınca basınç düşer. Damarlardaki algılayıcılar bunu beyne bildirir.",
+    "Beyin hemen kalbi hızlandırır."
+   ],
+   "en": [
+    "As blood is lost, pressure falls. Sensors in the arteries warn the brain.",
+    "The brain tells the heart to beat faster."
+   ],
+   "etiket": [
+    [
+     "karotis",
+     "basınç algılayıcısı",
+     "pressure sensor",
+     0.2,
+     0.42,
+     160,
+     -330
+    ],
+    [
+     "kalp",
+     "kalp hızlanır",
+     "heart speeds up",
+     0.78,
+     0.98,
+     120,
+     340
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "islak"
+    ],
+    [
+     0.44,
+     "isik"
+    ],
+    [
+     0.74,
+     "tik"
+    ],
+    [
+     0.8,
+     "tik"
+    ],
+    [
+     0.86,
+     "tik"
+    ],
+    [
+     0.92,
+     "tik"
+    ]
+   ],
+   "yakin": false
+  },
+  "v11": {
+   "tr": [
+    "Bağırsak, kas ve böbrek damarları daralır.",
+    "Kalan kan, önce beyne ve kalbe gönderilir. Adrenalin de hava yollarını genişletir."
+   ],
+   "en": [
+    "Vessels in the gut, the muscles and the kidneys tighten.",
+    "The blood that's left goes to the brain and heart first. And adrenaline opens the airways."
+   ],
+   "etiket": [
+    [
+     "bagirsak",
+     "bağırsağa giden kan kısılır",
+     "blood to the gut is cut",
+     0.12,
+     0.38,
+     -40,
+     400
+    ],
+    [
+     "beyin",
+     "önce beyin ve kalp",
+     "brain and heart first",
+     0.6,
+     0.8,
+     -40,
+     -330
+    ],
+    [
+     "akciger",
+     "hava yolları genişler",
+     "airways widen",
+     0.84,
+     0.98,
+     -100,
+     360
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "islak"
+    ],
+    [
+     0.56,
+     "isik"
+    ],
+    [
+     0.7,
+     "isik"
+    ]
+   ],
+   "yakin": false
+  },
+  "v12": {
+   "tr": [
+    "Böbrekler renin salar, tuzu ve suyu tutar.",
+    "Ama kanın yüzde kırkından fazlası kaybolursa, bütün bu savunma yetmeyebilir."
+   ],
+   "en": [
+    "The kidneys release renin, and hold on to salt and water.",
+    "But if more than forty percent of the blood is lost, all these defenses may not be enough."
+   ],
+   "etiket": [
+    [
+     "bobrek",
+     "böbrek: renin salar",
+     "kidney: releases renin",
+     0.08,
+     0.42,
+     -160,
+     400
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "isik"
+    ],
+    [
+     0.3,
+     "islak"
+    ],
+    [
+     0.72,
+     "vurus"
+    ]
+   ],
+   "yakin": false,
+   "sayac": [
+    [
+     0.7,
+     0.98,
+     [
+      "%40",
+      "üstü: hayati tehlike"
+     ],
+     [
+      "40%",
+      "or more: life-threatening"
+     ],
+     "#ff5a4a"
+    ]
+   ]
+  },
   "v7": {
    "tr": [
     "En büyük tehlike kan kaybıdır.",
@@ -351,8 +513,8 @@
   "en": "Why a bullet opens a hole bigger than itself #shorts"
  },
  "aciklama": {
-  "tr": "Kurşun önündeki dokuyu ezer ve dar bir yol bırakır: kalıcı boşluk. Aynı anda çevredeki doku yanlara savrulur ve birkaç milisaniyeliğine çok daha geniş bir geçici boşluk açılır. Esnek kas çoğunlukla geri döner, karaciğer ise çatlayabilir.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Eğitim amaçlıdır; gerçek yara görüntüsü yoktur. Ateşli silah yaralanmasında hemen 112'yi arayın.\nKaynaklar: Baum ve ark. 2022 (PMC9462949), Indiana University Human Physiology (hemostasis), WikEM (ballistics injury).",
-  "en": "A bullet crushes the tissue in front of it and leaves a narrow path, the permanent cavity. At the same time the tissue around it is thrown outward, opening a much wider temporary cavity for a few milliseconds. Elastic muscle mostly springs back; the liver can crack.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. Educational, no real injury footage. In an emergency, call your local emergency number.\nSources: Baum et al. 2022 (PMC9462949), Indiana University Human Physiology (hemostasis), WikEM (ballistics injury)."
+  "tr": "Kurşun önündeki dokuyu ezer ve dar bir yol bırakır: kalıcı boşluk. Aynı anda çevredeki doku yanlara savrulur ve birkaç milisaniyeliğine çok daha geniş bir geçici boşluk açılır. Esnek kas çoğunlukla geri döner, karaciğer ise çatlayabilir.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Eğitim amaçlıdır; gerçek yara görüntüsü yoktur. Ateşli silah yaralanmasında hemen 112'yi arayın.\nKaynaklar: Baum ve ark. 2022 (PMC9462949), Indiana University Human Physiology (hemostasis), WikEM (ballistics injury). Bütün beden: CVPhysiology (hemorrhagic shock), Harvard Health (stress response).",
+  "en": "A bullet crushes the tissue in front of it and leaves a narrow path, the permanent cavity. At the same time the tissue around it is thrown outward, opening a much wider temporary cavity for a few milliseconds. Elastic muscle mostly springs back; the liver can crack.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. Educational, no real injury footage. In an emergency, call your local emergency number.\nSources: Baum et al. 2022 (PMC9462949), Indiana University Human Physiology (hemostasis), WikEM (ballistics injury). Whole body: CVPhysiology (hemorrhagic shock), Harvard Health (stress response)."
  },
  "etiketler": {
   "tr": [

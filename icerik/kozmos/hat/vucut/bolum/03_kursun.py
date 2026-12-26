@@ -137,4 +137,15 @@ def v9():
             o.location=Vector(p);o.rotation_euler=e+(q>.55)*q*9;o.scale=(1.25*s*ss(.08,.25,u)+1e-4,)*3
         kamera(lerp(58,50,ss(.4,.95,u)),lerp(-.34,-.10,u),lerp(.16,.08,u),(0,0,lerp(5.5,-3.2,ss(.36,.62,u))));anc('tr',(.6,-2.7,9.6));anc('dmr',(8,-5.6,-7.4))
     return kare
+# ---------- organ sahneleri (govde.py) ----------
+exec(open(os.path.join(_d,'govde.py')).read())
+def v10():
+    """basınç algılayıcıları -> beyin -> kalp hızlanır"""
+    return govde_sahne([(0,'tam'),(.26,(96,-.25,.04,(0,0,68))),(.55,'beyin'),(1,'kalp')],yara='bacak',damar={'atar':[(0,1.),(.4,.72)]},yarak=[(0,1),(.3,1),(.4,0)],sinyal=[('karotis',.26,.46),('beyin>kalp',.56,.72)],akis=[('kalp','bacak','#e01c24',0.,.12,70)],parla={'atar':[(.10,0),(.24,.6),(.5,0)],'beyin':[(.42,0),(.54,.9)],'kalp':[(.68,0),(.78,.5)]},nabiz=(1.15,2.6,.66,.86))
+def v11():
+    """damarlar daralır, kalan kan beyne ve kalbe"""
+    k='#ff3a3c';return govde_sahne([(0,'karin'),(.40,'govde'),(.62,'ust'),(1,'ust')],damar={'ten_damar':[(0,1.4),(.35,.35)],'atar':[(0,.85),(.35,.55)]},ten=[(0,1.,'#ffb59a'),(.4,1.3,'#9fb4d8')],akis=[('kalp','beyin',k,.50,.72,90),('adrenal','kalp','#ff9a1c',.0,.20,40)],parla={'bagirsak':[(.06,0),(.34,-1)],'mide':[(.06,0),(.34,-1)],'bobrek':[(.06,0),(.34,-.8)],'beyin':[(.60,0),(.76,1)],'kalp':[(.50,0),(.66,.6)]},nabiz=(2.4,))
+def v12():
+    """böbrek renin salar, su ve tuzu tutar; sınır"""
+    b='#7fd4ff';return govde_sahne([(0,'bobrek_on'),(.44,'bobrek_on'),(.70,'govde'),(1,'tam')],gizle=('mide','bagirsak','karaciger','safra'),yara='bacak',yarak=[(0,0),(.6,0),(.8,1)],akis=[('bobrek','kalp','#d08cff',.04,.24,40),('bobrek2','kalp','#d08cff',.04,.24,40),('bobrek','kalp',b,.26,.46,50),('bobrek2','kalp',b,.26,.46,50)],parla={'bobrek':[(.0,0),(.12,1.),(.5,.5)],'kalp':[(.62,0),(.80,-.6)],'beyin':[(.62,0),(.9,-.8)],'akciger':[(.7,0),(.95,-.6)]},ten=[(0,1.2,'#9fb4d8'),(.65,1.2,'#9fb4d8'),(1,1.5,'#7088b8')],nabiz=(2.4,),nefes=(.55,))
 exec(RUN)

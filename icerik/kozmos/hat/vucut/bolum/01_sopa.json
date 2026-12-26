@@ -250,6 +250,162 @@
     ]
    ]
   },
+  "v10": {
+   "tr": [
+    "Ağrı sinyali omurilikten beyne tırmanır.",
+    "Beyin bunu tehlike sayar. Hipotalamus bütün bedene alarm verir."
+   ],
+   "en": [
+    "The pain signal races up your spinal cord.",
+    "Your brain reads it as danger. The hypothalamus sounds the alarm for the whole body."
+   ],
+   "etiket": [
+    [
+     "omurilik",
+     "omurilik",
+     "spinal cord",
+     0.14,
+     0.44,
+     150,
+     -300
+    ],
+    [
+     "hipotalamus",
+     "hipotalamus: alarm merkezi",
+     "hypothalamus: alarm center",
+     0.62,
+     0.97,
+     -40,
+     420
+    ]
+   ],
+   "efekt": [
+    [
+     0.05,
+     "tik"
+    ],
+    [
+     0.5,
+     "isik"
+    ],
+    [
+     0.66,
+     "isik"
+    ]
+   ]
+  },
+  "v11": {
+   "tr": [
+    "Böbreklerin üstündeki bezler kana adrenalin pompalar.",
+    "Kalp hızlanır. Akciğerlerdeki küçük hava yolları genişler."
+   ],
+   "en": [
+    "Glands on top of your kidneys pump adrenaline into the blood.",
+    "Your heart speeds up. Small airways in the lungs open wide."
+   ],
+   "etiket": [
+    [
+     "adrenal",
+     "böbrek üstü bezi: adrenalin",
+     "adrenal gland: adrenaline",
+     0.08,
+     0.42,
+     -260,
+     -330
+    ],
+    [
+     "kalp",
+     "kalp hızlanır",
+     "heart speeds up",
+     0.52,
+     0.76,
+     120,
+     330
+    ],
+    [
+     "akciger",
+     "hava yolları genişler",
+     "airways widen",
+     0.78,
+     0.98,
+     -60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "isik"
+    ],
+    [
+     0.5,
+     "tik"
+    ],
+    [
+     0.58,
+     "tik"
+    ],
+    [
+     0.66,
+     "tik"
+    ]
+   ],
+   "yakin": false
+  },
+  "v12": {
+   "tr": [
+    "Karaciğer depoladığı enerjiyi kana verir, sindirim yavaşlar.",
+    "Böbrekler tuzu ve suyu tutar. Bu, kan basıncını ayakta tutar."
+   ],
+   "en": [
+    "The liver releases stored energy into the blood, and digestion slows down.",
+    "The kidneys hold on to salt and water. That helps keep blood pressure up."
+   ],
+   "etiket": [
+    [
+     "karaciger",
+     "karaciğer: yakıt verir",
+     "liver: releases fuel",
+     0.06,
+     0.34,
+     -40,
+     -360
+    ],
+    [
+     "bagirsak",
+     "sindirim yavaşlar",
+     "digestion slows",
+     0.42,
+     0.6,
+     -40,
+     380
+    ],
+    [
+     "bobrek",
+     "böbrek: su ve tuz tutar",
+     "kidney: keeps salt and water",
+     0.8,
+     0.98,
+     -60,
+     380
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "isik"
+    ],
+    [
+     0.45,
+     "islak"
+    ],
+    [
+     0.8,
+     "isik"
+    ]
+   ],
+   "yakin": false
+  },
   "v5": {
    "tr": [
     "Sonra temizlik ekibi gelir.",
@@ -368,6 +524,60 @@
     ]
    ]
   },
+  "v13": {
+   "tr": [
+    "Parçalanan kandan sarı bir atık kalır: bilirubin.",
+    "Karaciğer onu toplar, safraya katar ve bağırsaktan dışarı atar."
+   ],
+   "en": [
+    "The broken-down blood leaves a yellow waste: bilirubin.",
+    "Your liver collects it, mixes it into bile, and sends it out through the gut."
+   ],
+   "etiket": [
+    [
+     "kol",
+     "bilirubin yola çıkar",
+     "bilirubin moves out",
+     0.04,
+     0.28,
+     -420,
+     -260
+    ],
+    [
+     "karaciger",
+     "karaciğer: safraya katar",
+     "liver: turns it into bile",
+     0.42,
+     0.66,
+     -40,
+     -380
+    ],
+    [
+     "bagirsak",
+     "bağırsaktan atılır",
+     "leaves through the gut",
+     0.8,
+     0.98,
+     -40,
+     400
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "islak"
+    ],
+    [
+     0.46,
+     "isik"
+    ],
+    [
+     0.72,
+     "islak"
+    ]
+   ],
+   "yakin": false
+  },
   "v7": {
    "tr": [
     "Birkaç hafta içinde iz tamamen silinir.",
@@ -384,8 +594,8 @@
   "en": "Why does one stick leave TWO lines? 🩹 #shorts"
  },
  "aciklama": {
-  "tr": "Yuvarlak bir cisim deriye çarpınca kan yanlara itilir. Asıl hasar kenarda olur: gerilen damarlar yırtılır ve iki paralel çizgi doğar. Ardından makrofajlar dökülen kanı temizler, iz kırmızıdan yeşile, sarıya ve kahverengiye döner.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Mavi damar, oksijeni az kanı göstermek içindir. Bilgilendirme amaçlıdır, tıbbi tavsiye değildir.\nKaynaklar: MedlinePlus (immune response), Indiana University Human Physiology (hemostasis), forensicmed.co.uk (bruises), The Scientist (bruise colors).",
-  "en": "When a round object hits skin, blood is squeezed sideways. The real damage is at the edges, where stretched vessels tear and leave two parallel lines. Then macrophages clean up the spilled blood, and the mark turns green, yellow and brown.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. Blue marks oxygen-poor blood for clarity. For information only, not medical advice.\nSources: MedlinePlus (immune response), Indiana University Human Physiology (hemostasis), forensicmed.co.uk (bruises), The Scientist (bruise colors)."
+  "tr": "Yuvarlak bir cisim deriye çarpınca kan yanlara itilir. Asıl hasar kenarda olur: gerilen damarlar yırtılır ve iki paralel çizgi doğar. Ardından makrofajlar dökülen kanı temizler, iz kırmızıdan yeşile, sarıya ve kahverengiye döner.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Mavi damar, oksijeni az kanı göstermek içindir. Bilgilendirme amaçlıdır, tıbbi tavsiye değildir.\nKaynaklar: MedlinePlus (immune response), Indiana University Human Physiology (hemostasis), forensicmed.co.uk (bruises), The Scientist (bruise colors). Organ tepkileri: Harvard Health (stress response), Cleveland Clinic (sympathetic nervous system, bilirubin), CVPhysiology (renin).",
+  "en": "When a round object hits skin, blood is squeezed sideways. The real damage is at the edges, where stretched vessels tear and leave two parallel lines. Then macrophages clean up the spilled blood, and the mark turns green, yellow and brown.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. Blue marks oxygen-poor blood for clarity. For information only, not medical advice.\nSources: MedlinePlus (immune response), Indiana University Human Physiology (hemostasis), forensicmed.co.uk (bruises), The Scientist (bruise colors). Organ responses: Harvard Health (stress response), Cleveland Clinic (sympathetic nervous system, bilirubin), CVPhysiology (renin)."
  },
  "etiketler": {
   "tr": [

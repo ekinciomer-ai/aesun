@@ -233,6 +233,173 @@
     ]
    ]
   },
+  "v11": {
+   "tr": [
+    "Güneş yalnız deriyi değil, bütün bedeni çalıştırır.",
+    "Beyindeki hipotalamus ısıyı fark eder. Deri damarlarını genişletir ve ter başlatır."
+   ],
+   "en": [
+    "The sun puts your whole body to work, not just your skin.",
+    "The hypothalamus in your brain senses the heat. It widens the skin's vessels, and starts the sweat."
+   ],
+   "etiket": [
+    [
+     "hipotalamus",
+     "hipotalamus: ısı ayarı",
+     "hypothalamus: thermostat",
+     0.46,
+     0.72,
+     -40,
+     400
+    ],
+    [
+     "omuz",
+     "deri damarları genişler",
+     "skin vessels widen",
+     0.84,
+     0.98,
+     -330,
+     -300
+    ]
+   ],
+   "efekt": [
+    [
+     0.36,
+     "isik"
+    ],
+    [
+     0.72,
+     "islak"
+    ],
+    [
+     0.86,
+     "islak"
+    ]
+   ],
+   "yakin": false
+  },
+  "v12": {
+   "tr": [
+    "Kan deriye akar. Kalp buna yetişmek için daha hızlı atar.",
+    "Böbreklere giden kan ise yüzde on beş ile otuz arası azalabilir."
+   ],
+   "en": [
+    "Blood rushes to the skin, so the heart beats faster to keep up.",
+    "Meanwhile, blood flow to the kidneys can drop by fifteen to thirty percent."
+   ],
+   "etiket": [
+    [
+     "kalp",
+     "kalp hızlanır",
+     "heart speeds up",
+     0.36,
+     0.6,
+     120,
+     340
+    ]
+   ],
+   "efekt": [
+    [
+     0.4,
+     "tik"
+    ],
+    [
+     0.48,
+     "tik"
+    ],
+    [
+     0.56,
+     "tik"
+    ],
+    [
+     0.8,
+     "islak"
+    ]
+   ],
+   "yakin": false,
+   "sayac": [
+    [
+     0.76,
+     0.98,
+     [
+      "%15-30",
+      "böbreğe daha az kan"
+     ],
+     [
+      "15-30%",
+      "less blood to the kidneys"
+     ],
+     "#ff8a7a"
+    ]
+   ]
+  },
+  "v13": {
+   "tr": [
+    "Güneşin iyi yanı da var: deri D vitamini üretir.",
+    "Karaciğer onu işler, böbrek etkinleştirir. Sonra bağırsak daha çok kalsiyum emer."
+   ],
+   "en": [
+    "The sun has an upside too: your skin makes vitamin D.",
+    "The liver processes it, and the kidneys switch it on. Then your gut absorbs more calcium."
+   ],
+   "etiket": [
+    [
+     "gogus",
+     "deri: D vitamini",
+     "skin: vitamin D",
+     0.03,
+     0.2,
+     -60,
+     -360
+    ],
+    [
+     "karaciger",
+     "karaciğer: işler",
+     "liver: processes it",
+     0.28,
+     0.46,
+     -40,
+     -380
+    ],
+    [
+     "bobrek",
+     "böbrek: etkinleştirir",
+     "kidney: switches it on",
+     0.58,
+     0.72,
+     -60,
+     380
+    ],
+    [
+     "bagirsak",
+     "kalsiyum emilir",
+     "calcium absorbed",
+     0.88,
+     0.99,
+     -40,
+     400
+    ]
+   ],
+   "efekt": [
+    [
+     0.05,
+     "isik"
+    ],
+    [
+     0.32,
+     "isik"
+    ],
+    [
+     0.6,
+     "isik"
+    ],
+    [
+     0.86,
+     "islak"
+    ]
+   ],
+   "yakin": false
+  },
   "v4": {
    "tr": [
     "Krem sürdüğünde, derinin üstünde ince bir film oluşur.",
@@ -393,8 +560,8 @@
   "en": "What sunscreen actually does ☀️ #shorts"
  },
  "aciklama": {
-  "tr": "Güneş kremi bir ayna değil: filtre molekülleri morötesi ışını yutar ve ısıya çevirir. Mineral kremlerdeki çinko oksit de çoğunlukla aynısını yapar. İnce sürersen koruma düşer, ter ve havlu filmi bozar.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Işın renkleri temsilidir, UV gözle görülmez. Bilgilendirme amaçlıdır.\nKaynaklar: American Academy of Dermatology, Stanford Medicine, Cole ve ark. 2016, Skin Cancer Foundation, PMC4176238 (DNA onarımı), PMC2909639 (kolajen), PMC2671032 (melanin).",
-  "en": "Sunscreen isn't a mirror: its filters absorb ultraviolet light and turn it into heat. Zinc oxide in mineral sunscreen mostly does the same. Apply it too thin and protection drops; sweat and towels break the film.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. Ray colors are for illustration, UV is invisible. For information only.\nSources: American Academy of Dermatology, Stanford Medicine, Cole et al. 2016, Skin Cancer Foundation, PMC4176238 (DNA repair), PMC2909639 (collagen), PMC2671032 (melanin)."
+  "tr": "Güneş kremi bir ayna değil: filtre molekülleri morötesi ışını yutar ve ısıya çevirir. Mineral kremlerdeki çinko oksit de çoğunlukla aynısını yapar. İnce sürersen koruma düşer, ter ve havlu filmi bozar.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Işın renkleri temsilidir, UV gözle görülmez. Bilgilendirme amaçlıdır.\nKaynaklar: American Academy of Dermatology, Stanford Medicine, Cole ve ark. 2016, Skin Cancer Foundation, PMC4176238 (DNA onarımı), PMC2909639 (kolajen), PMC2671032 (melanin). Bütün beden: PMC4950975 (sıcak ve kan akışı), Rush (ısı ayarı), MedlinePlus ve PMC8779654 (D vitamini).",
+  "en": "Sunscreen isn't a mirror: its filters absorb ultraviolet light and turn it into heat. Zinc oxide in mineral sunscreen mostly does the same. Apply it too thin and protection drops; sweat and towels break the film.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. Ray colors are for illustration, UV is invisible. For information only.\nSources: American Academy of Dermatology, Stanford Medicine, Cole et al. 2016, Skin Cancer Foundation, PMC4176238 (DNA repair), PMC2909639 (collagen), PMC2671032 (melanin). Whole body: PMC4950975 (heat and blood flow), Rush (temperature control), MedlinePlus and PMC8779654 (vitamin D)."
  },
  "etiketler": {
   "tr": [

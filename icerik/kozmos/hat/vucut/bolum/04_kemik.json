@@ -113,6 +113,122 @@
     ]
    ]
   },
+  "v10": {
+   "tr": [
+    "Kırık acısı omurilikten beyne ulaşır.",
+    "Beyin alarm verir, adrenalin kana karışır. Kalp hızlanır, akciğerlerdeki hava yolları genişler."
+   ],
+   "en": [
+    "The pain travels up the spinal cord to the brain.",
+    "The brain sounds the alarm, and adrenaline pours into the blood. The heart speeds up, and the airways widen."
+   ],
+   "etiket": [
+    [
+     "kaval",
+     "kırık",
+     "fracture",
+     0.03,
+     0.2,
+     -360,
+     -260
+    ],
+    [
+     "beyin",
+     "beyin: alarm",
+     "brain: alarm",
+     0.44,
+     0.6,
+     -40,
+     -420
+    ],
+    [
+     "adrenal",
+     "adrenalin",
+     "adrenaline",
+     0.7,
+     0.84,
+     -60,
+     330
+    ],
+    [
+     "akciger",
+     "hava yolları genişler",
+     "airways widen",
+     0.86,
+     0.99,
+     -60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.04,
+     "kir"
+    ],
+    [
+     0.42,
+     "isik"
+    ],
+    [
+     0.7,
+     "tik"
+    ],
+    [
+     0.78,
+     "tik"
+    ],
+    [
+     0.86,
+     "tik"
+    ]
+   ],
+   "yakin": false
+  },
+  "v11": {
+   "tr": [
+    "Kemiğin içindeki ilik, kaybolan kanın yerine yeni alyuvarlar üretir.",
+    "Bu emri veren hormon ise, böbreklerden gelir."
+   ],
+   "en": [
+    "The marrow inside your bones makes new red blood cells to replace the ones you lost.",
+    "The hormone that gives that order comes from the kidneys."
+   ],
+   "etiket": [
+    [
+     "ilik",
+     "kemik iliği: alyuvar üretir",
+     "bone marrow: makes red cells",
+     0.06,
+     0.4,
+     -240,
+     -360
+    ],
+    [
+     "bobrek",
+     "böbrek: EPO hormonu",
+     "kidney: EPO hormone",
+     0.56,
+     0.78,
+     -160,
+     400
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "islak"
+    ],
+    [
+     0.58,
+     "isik"
+    ],
+    [
+     0.86,
+     "isik"
+    ]
+   ],
+   "yakin": false
+  },
   "v3": {
    "tr": [
     "Savunma hücreleri kırıntıları temizler.",
@@ -219,6 +335,73 @@
      "islak"
     ]
    ]
+  },
+  "v12": {
+   "tr": [
+    "Yeni kemik kalsiyum ister. Boyundaki küçük bezler bunun için bir hormon salar.",
+    "Böbrek D vitaminini etkinleştirir, bağırsak daha çok kalsiyum emer."
+   ],
+   "en": [
+    "New bone needs calcium. Tiny glands in your neck release a hormone for that.",
+    "The kidneys activate vitamin D, and your gut absorbs more calcium."
+   ],
+   "etiket": [
+    [
+     "paratiroid",
+     "paratiroid bezi",
+     "parathyroid gland",
+     0.08,
+     0.32,
+     100,
+     -360
+    ],
+    [
+     "bobrek",
+     "böbrek: D vitamini",
+     "kidney: vitamin D",
+     0.46,
+     0.58,
+     -60,
+     380
+    ],
+    [
+     "bagirsak",
+     "bağırsak: kalsiyum",
+     "gut: calcium",
+     0.68,
+     0.84,
+     -40,
+     400
+    ],
+    [
+     "kaval",
+     "kırığa gider",
+     "goes to the break",
+     0.92,
+     0.99,
+     -360,
+     -240
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "isik"
+    ],
+    [
+     0.48,
+     "isik"
+    ],
+    [
+     0.72,
+     "islak"
+    ],
+    [
+     0.94,
+     "isik"
+    ]
+   ],
+   "yakin": false
   },
   "v5": {
    "tr": [
@@ -351,8 +534,8 @@
   "en": "How a broken bone rebuilds itself 🦴 #shorts"
  },
  "aciklama": {
-  "tr": "Kemik kırılınca damarlar kopar, kan pıhtılaşır ve ilk iskele kurulur. Ardından kıkırdak köprü oluşur, minerallerle sertleşir ve aylar süren bir düzeltmeyle eski biçimine yaklaşır.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Mavi damar, oksijeni az kanı göstermek içindir. Bilgilendirme amaçlıdır, tıbbi tavsiye değildir.\nKaynaklar: PMC12508660 (osteositler), PMC8397080 (kırık iyileşmesi), StatPearls NBK551678 (Bone Healing).",
-  "en": "When a bone breaks, its vessels tear, blood clots and the first scaffold forms. A cartilage bridge follows, hardens with minerals, and is remodeled for months toward its original shape.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. Blue marks oxygen-poor blood for clarity. For information only, not medical advice.\nSources: PMC12508660 (osteocytes), PMC8397080 (fracture healing), StatPearls NBK551678 (Bone Healing)."
+  "tr": "Kemik kırılınca damarlar kopar, kan pıhtılaşır ve ilk iskele kurulur. Ardından kıkırdak köprü oluşur, minerallerle sertleşir ve aylar süren bir düzeltmeyle eski biçimine yaklaşır.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Mavi damar, oksijeni az kanı göstermek içindir. Bilgilendirme amaçlıdır, tıbbi tavsiye değildir.\nKaynaklar: PMC12508660 (osteositler), PMC8397080 (kırık iyileşmesi), StatPearls NBK551678 (Bone Healing). Bütün beden: Harvard Health (stress response), Cleveland Clinic (erythropoiesis, parathyroid hormone).",
+  "en": "When a bone breaks, its vessels tear, blood clots and the first scaffold forms. A cartilage bridge follows, hardens with minerals, and is remodeled for months toward its original shape.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. Blue marks oxygen-poor blood for clarity. For information only, not medical advice.\nSources: PMC12508660 (osteocytes), PMC8397080 (fracture healing), StatPearls NBK551678 (Bone Healing). Whole body: Harvard Health (stress response), Cleveland Clinic (erythropoiesis, parathyroid hormone)."
  },
  "etiketler": {
   "tr": [

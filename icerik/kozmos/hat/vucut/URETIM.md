@@ -1,6 +1,6 @@
 # Vücut serisi üretim tarifi
 
-20 gün x 2 bölüm (takvim.json, 01–40), TR + EN, 1440x2560, ~60-70 sn, 9-10 sahne. Tamamı ücretsiz ve kodla; ücretli/kredili araç KULLANMA.
+20 gün x 2 bölüm (takvim.json, 01–40), TR + EN, 1440x2560, ~90-105 sn, 12-13 sahne (3'ü organ sahnesi). Tamamı ücretsiz ve kodla; ücretli/kredili araç KULLANMA.
 Depo herkese açık: e-posta, hesap, kanal kimliği, şifre yazma.
 
 ## Kalıp v2 (kullanıcı 26.12.2026: "daha detaylı ve akışı hızlı anlatan içerikler") — BÜTÜN bölümlerde geçerli
@@ -9,6 +9,15 @@ Depo herkese açık: e-posta, hesap, kanal kimliği, şifre yazma.
 - **Yakın plan kesmesi:** kurgu.py son cümle grubunda kendiliğinden x1,22 yakına keser. Ayar: sahneye `"yakin": false` ya da `["çapa", 1.35, 0.5]`. Kadraj dışında önemli şey kalıyorsa kapat.
 - **Ekranda bilgi:** her sahnede en az bir etiket ya da sayaç; mümkünse doğrulanmış bir sayı.
 - Eski kalıpla (7 sahne) hazırlanmış ama yayınlanmamış bölüm önce bu kalıba tamamlanır. Render'ı bitmiş sahneler yeniden render edilmez; yalnız yeni sahneler `gonder_ek.sh` ile gönderilir.
+
+## Organ sahneleri (kullanıcı 26.12.2026: "diğer organlar, beyin, kalp, ciğerler, böbrek ne yapar, ne salgılanır, geniş bakış açısıyla göster") — HER bölümde zorunlu
+- Her bölüme 3 organ sahnesi girer (v10-v13; anlatımda olayın mantıklı yerine konur, v7 hep son). Beyin, kalp, akciğer, karaciğer, böbrek ve salgılanan hormonlar o olaya özgü anlatılır; ilgisi olmayan organ zorla eklenmez. Her cümle kaynaklı.
+- Üç sahnede üç iş: (1) haber beyne nasıl gider, beyin ne yapar; (2) hangi bez ne salar, kalp ve akciğer ne yapar; (3) karaciğer, böbrek, bağırsak ne yapar.
+- `govde.py` hazır saydam beden verir. Bölümde, kit.py satırından sonra: `exec(open(os.path.join(_d,'govde.py')).read())`, sahne `def v11(): return govde_sahne(kam,...)`. Bütün seçenekler `govde_sahne` açıklamasında; örnekler 01-04'ün v10-v13 sahneleri.
+  - `kam` [(u,'tam'|'govde'|'ust'|'beyin'|'boyun'|'gogus'|'kalp'|'karin'|'karaciger'|'bobrek'(arkadan)|'bobrek_on'|'bacak'|'kol'|'el')]; `yara` yer adı; `sinyal` [('parmak',u0,u1)] yaradan beyne, ('beyin>adrenal',u0,u1) beyinden organa; `akis` [(organ,organ,renk,u0,u1,adet)] kandaki hormon; `parla` {'kalp':[(u,k)]}; `nabiz`,`nefes` (f0,f1,u0,u1); `damar` {'ten_damar'|'atar':[(u,k)]} daralma/genişleme; `ten` ısınma/solma rengi; `gizle` böbrek önden görünsün diye ('mide','bagirsak','karaciger','safra').
+  - Etiket çapaları hazır: beyin hipotalamus hipofiz omurilik kalp akciger karaciger mide bagirsak bobrek adrenal paratiroid ilik el parmak kol omuz bacak diz kaval ayak gogus karin sirt yuz karotis (2'liler: bobrek2, kol2...).
+  - Bu sahnelerde kamera zaten gezer: JSON'da `"yakin": false`.
+- Süre 90-105 sn'ye çıkabilir; akış yine hızlı.
 
 ## Durum
 `takvim.json` tek doğru kaynak. `durum`: planli → uretimde → ses_bekliyor → render → hazir → sirada. Her adımda güncelle ve push et.

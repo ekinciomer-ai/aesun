@@ -136,4 +136,21 @@ def v9():
         for o,i,f_,s in SN:q=(f_+t*.75)%1;o.location=f1(yol(Y[i],q));o.scale=(s*min(1,q*8)*min(1,(1-q)*8)*(f_<a3*1.01)+1e-4,)*3
         kamera(lerp(38,44,u),lerp(-.20,.18,u),lerp(.16,.24,u),(0,0,lerp(-3.4,-2.6,u)));anc('kim',f1((-2.5,-1.3,-3.4)));anc('siv',f1((3.6,-1.2,-5.0)));anc('sin',f1(Y[4][1]))
     return kare
+# ---------- organ sahneleri (govde.py) ----------
+exec(open(os.path.join(_d,'govde.py')).read())
+def v10():
+    """ağrı sinyali koldan beyne, beyin alarma geçer"""
+    return govde_sahne([(0,(150,.10,.03,(12,0,42))),(.45,'govde'),(1,'beyin')],yara='kol',sinyal=[('kol',.04,.50)],parla={'beyin':[(.46,0),(.58,1)],'omurilik':[(.15,0),(.35,.8)],'hipotalamus':[(.60,0),(.78,1.4)]},nabiz=(1.15,1.5,.5,1))
+def v11():
+    """beyin -> böbrek üstü bezleri -> adrenalin -> kalp, akciğer"""
+    h='#ff9a1c';return govde_sahne([(0,'bobrek_on'),(.34,'bobrek_on'),(.62,'kalp'),(1,'gogus')],gizle=('mide','bagirsak','karaciger','safra'),sinyal=[('beyin>adrenal',.0,.10)],akis=[('adrenal','kalp',h,.10,.42,60),('adrenal2','kalp',h,.10,.42,60),('kalp','akciger',h,.55,.80,46),('kalp','akciger2',h,.55,.80,46)],parla={'adrenal':[(.04,0),(.12,1.2),(.6,.8)],'kalp':[(.38,0),(.52,.45),(.8,.2)],'akciger':[(.62,0),(.80,.45)]},nabiz=(1.15,2.3,.40,.62),nefes=(.25,.55,.5,.8))
+def v12():
+    """karaciğer şeker verir, sindirim yavaşlar, böbrek su ve tuzu tutar"""
+    b='#7fd4ff';return govde_sahne([(0,'karaciger'),(.30,'karaciger'),(.50,'karin'),(.60,'karin'),(.86,'bobrek'),(1,'bobrek')],akis=[('karaciger','kalp','#fff4d0',.06,.30,60),('bobrek','kalp',b,.72,.92,46),('bobrek2','kalp',b,.72,.92,46)],parla={'karaciger':[(.02,0),(.14,.7),(.40,.5),(.52,0)],'bagirsak':[(.34,0),(.50,-1)],'mide':[(.34,0),(.50,-1)],'bobrek':[(.66,0),(.80,1)]},nabiz=(2.2,))
+def v13():
+    """bilirubin: kan -> karaciğer -> safra -> bağırsak"""
+    s='#ffd21c';return govde_sahne([(0,(150,.05,.03,(10,0,40))),(.40,'karaciger'),(.62,'karaciger'),(1,'karin')],yara='kol',yarak=[(0,.8),(.4,.3)],akis=[('kol','karaciger',s,.0,.38,90)],parla={'karaciger':[(.34,0),(.48,.7),(.8,.2)],'bagirsak':[(.66,0),(.84,.5)]},ek=_safra)
+def _safra(G):
+    A=Akis([_yolk([(-5,-5,36),(-3.4,-4.4,33),(-2.2,-2,32.4),(0,-3.6,29),(4,-3.4,26),(-3,-3.4,23),(4,-3.2,19),(-3,-3.4,15)],160)],'#c8d41c',80,.5,.5,1.5)
+    return lambda u,t,g:A.kare(t,1. if u>.5 else 0.,.30,bas=min(1,max(0,(u-.5)/.4)),olc=.7)
 exec(RUN)

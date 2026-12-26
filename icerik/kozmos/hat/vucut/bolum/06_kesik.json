@@ -1,0 +1,269 @@
+{
+ "no": "06",
+ "ad": "kesik",
+ "sahneler": {
+  "v1": {
+   "tr": [
+    "Küçük bir kesik, kendi kendine kapanır.",
+    "Çünkü tamir ekibi zaten kanının içinde dolaşıyor."
+   ],
+   "en": [
+    "A small cut closes on its own.",
+    "Because the repair crew is already in your blood."
+   ],
+   "etiket": [
+    [
+     "kes",
+     "kesik",
+     "cut",
+     0.3,
+     0.62,
+     120,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "yirt"
+    ],
+    [
+     0.45,
+     "islak"
+    ]
+   ]
+  },
+  "v2": {
+   "tr": [
+    "Kesilen damar hemen kasılır.",
+    "Trombosit denen minik parçalar yırtığa yapışır ve bir tıkaç kurar."
+   ],
+   "en": [
+    "The cut vessel tightens at once.",
+    "Tiny fragments called platelets stick to the tear, and build a plug."
+   ],
+   "etiket": [
+    [
+     "tr",
+     "trombosit",
+     "platelet",
+     0.46,
+     0.95,
+     -120,
+     -380
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "islak"
+    ],
+    [
+     0.6,
+     "tik"
+    ]
+   ]
+  },
+  "v3": {
+   "tr": [
+    "Sonra fibrin iplikleri, bir ağ gibi örülür.",
+    "Ağ, alyuvarları yakalar. Kanama durur ve pıhtı oluşur."
+   ],
+   "en": [
+    "Then threads of fibrin weave a net.",
+    "The net traps red blood cells. The bleeding stops, and a clot forms."
+   ],
+   "etiket": [
+    [
+     "fib",
+     "fibrin ağı",
+     "fibrin net",
+     0.3,
+     0.94,
+     120,
+     -400
+    ]
+   ],
+   "efekt": [
+    [
+     0.15,
+     "islak"
+    ]
+   ]
+  },
+  "v4": {
+   "tr": [
+    "Dakikalar içinde savunma hücreleri gelir.",
+    "Mikropları ve ölü hücreleri yutup alanı temizlerler."
+   ],
+   "en": [
+    "Within minutes, defense cells arrive.",
+    "They swallow germs and dead cells, and clear the site."
+   ],
+   "etiket": [
+    [
+     "mk",
+     "savunma hücresi",
+     "defense cell",
+     0.16,
+     0.56,
+     -140,
+     -360
+    ],
+    [
+     "mi",
+     "mikrop",
+     "germ",
+     0.62,
+     0.92,
+     120,
+     380
+    ]
+   ],
+   "efekt": [
+    [
+     0.3,
+     "islak"
+    ],
+    [
+     0.65,
+     "islak"
+    ]
+   ]
+  },
+  "v5": {
+   "tr": [
+    "Bu sırada üst deri yürümeye başlar.",
+    "İki kenardaki hücreler birbirine doğru kayar ve ortada buluşur."
+   ],
+   "en": [
+    "Meanwhile, the top layer of skin starts to crawl.",
+    "Cells from both edges slide toward each other, and meet in the middle."
+   ],
+   "etiket": [
+    [
+     "yur",
+     "yürüyen deri hücreleri",
+     "crawling skin cells",
+     0.2,
+     0.72,
+     -60,
+     -400
+    ]
+   ],
+   "efekt": [
+    [
+     0.8,
+     "isik"
+    ]
+   ]
+  },
+  "v6": {
+   "tr": [
+    "Altta ise yeni kolajen lifleri örülür.",
+    "Kasılabilen hücreler, yaranın kenarlarını içeri çeker."
+   ],
+   "en": [
+    "Below, new collagen fibers are laid down.",
+    "Cells that can contract pull the edges of the wound inward."
+   ],
+   "etiket": [
+    [
+     "kol",
+     "yeni kolajen",
+     "new collagen",
+     0.1,
+     0.46,
+     120,
+     400
+    ],
+    [
+     "myo",
+     "kasılan hücre",
+     "contracting cell",
+     0.54,
+     0.94,
+     -140,
+     -380
+    ]
+   ],
+   "efekt": [
+    [
+     0.2,
+     "islak"
+    ],
+    [
+     0.6,
+     "islak"
+    ]
+   ]
+  },
+  "v7": {
+   "tr": [
+    "Yeni doku, eski gücünün en fazla yüzde seksenine ulaşır.",
+    "Kesik derinse ya da kanama durmuyorsa, üstüne bastır ve acile git."
+   ],
+   "en": [
+    "The new tissue reaches at most eighty percent of its old strength.",
+    "If the cut is deep, or the bleeding won't stop, press on it and get emergency help."
+   ],
+   "sayac": [
+    [
+     0.08,
+     0.46,
+     [
+      "%80",
+      "en fazla güç"
+     ],
+     [
+      "80%",
+      "of original strength, at most"
+     ]
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "tik"
+    ],
+    [
+     0.55,
+     "islak"
+    ]
+   ]
+  }
+ },
+ "baslik": {
+  "tr": "Kesik nasıl kendi kendine kapanır? 🩹 #shorts",
+  "en": "How a cut closes itself 🩹 #shorts"
+ },
+ "aciklama": {
+  "tr": "Küçük bir kesikte damar kasılır, trombositler tıkaç kurar, fibrin ağı pıhtıyı örer. Savunma hücreleri alanı temizler, üst deri iki kenardan yürür ve altta yeni kolajen örülür.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Mavi damar, oksijeni az kanı göstermek içindir. Bilgilendirme amaçlıdır, tıbbi tavsiye değildir.\nKaynaklar: PMC7536089, PMC6556139 (wound healing reviews), NHS (Cuts and grazes).",
+  "en": "In a small cut, the vessel tightens, platelets plug the tear and fibrin weaves a clot. Defense cells clean up, skin cells crawl in from both edges and new collagen forms below.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. Blue marks oxygen-poor blood for clarity. For information only, not medical advice.\nSources: PMC7536089, PMC6556139 (wound healing reviews), NHS (Cuts and grazes)."
+ },
+ "etiketler": {
+  "tr": [
+   "kesik",
+   "yara nasıl iyileşir",
+   "trombosit",
+   "fibrin",
+   "pıhtı",
+   "insan vücudu",
+   "biyoloji",
+   "3d animasyon",
+   "kozmos lab"
+  ],
+  "en": [
+   "cut",
+   "wound healing",
+   "platelets",
+   "fibrin",
+   "blood clot",
+   "human body",
+   "biology",
+   "3d animation",
+   "kozmos lab"
+  ]
+ },
+ "ton": 1
+}

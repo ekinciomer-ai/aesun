@@ -1,0 +1,273 @@
+{
+ "no": "05",
+ "ad": "yanik",
+ "sahneler": {
+  "v1": {
+   "tr": [
+    "Parmağını sıcak tavadan hemen çektin.",
+    "Ama yanık, derinin içinde hâlâ sürüyor."
+   ],
+   "en": [
+    "You pulled your finger off the hot pan.",
+    "But inside your skin, the burn is still going."
+   ],
+   "etiket": [
+    [
+     "isi",
+     "derine inen ısı",
+     "heat moving deeper",
+     0.58,
+     0.96,
+     60,
+     430
+    ]
+   ],
+   "efekt": [
+    [
+     0.13,
+     "tik"
+    ],
+    [
+     0.2,
+     "isik"
+    ]
+   ]
+  },
+  "v2": {
+   "tr": [
+    "Derideki sinir uçları, kırk üç derecede alarm vermeye başlar.",
+    "O keskin acı, ısı algılayıcılarının sesidir."
+   ],
+   "en": [
+    "Nerve endings in your skin sound the alarm at about forty-three degrees Celsius.",
+    "That sharp pain is your heat sensors firing."
+   ],
+   "etiket": [
+    [
+     "sin",
+     "sinir ucu",
+     "nerve ending",
+     0.5,
+     0.95,
+     150,
+     360
+    ]
+   ],
+   "sayac": [
+    [
+     0.1,
+     0.46,
+     [
+      "43 °C",
+      "alarm eşiği"
+     ],
+     [
+      "43 °C",
+      "alarm threshold"
+     ]
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "tik"
+    ],
+    [
+     0.5,
+     "isik"
+    ]
+   ]
+  },
+  "v3": {
+   "tr": [
+    "Isı, hücrelerin proteinlerini bozar.",
+    "Pişen yumurta akı gibi katılaşırlar. Bu hücreler artık geri gelmez."
+   ],
+   "en": [
+    "Heat ruins the proteins inside your cells.",
+    "They stiffen, like egg white in a pan. Those cells don't come back."
+   ],
+   "etiket": [
+    [
+     "ol",
+     "pişmiş hücreler",
+     "cooked cells",
+     0.46,
+     0.95,
+     -60,
+     -380
+    ]
+   ],
+   "efekt": [
+    [
+     0.2,
+     "isik"
+    ]
+   ]
+  },
+  "v4": {
+   "tr": [
+    "Hemen altta, kılcal damarlar sızdırmaya başlar.",
+    "Kanın sıvı kısmı, yani plazma, dokuya dolar."
+   ],
+   "en": [
+    "Just below, tiny vessels start to leak.",
+    "Plasma, the liquid part of blood, seeps into the tissue."
+   ],
+   "etiket": [
+    [
+     "pl",
+     "plazma",
+     "plasma",
+     0.5,
+     0.95,
+     150,
+     -360
+    ]
+   ],
+   "efekt": [
+    [
+     0.18,
+     "islak"
+    ],
+    [
+     0.55,
+     "islak"
+    ]
+   ]
+  },
+  "v5": {
+   "tr": [
+    "Bu sıvı, üst deriyi alttan kaldırır. Su kabarcığı budur.",
+    "İçindeki sıvı, yarayı koruyan bir yastıktır. Patlatma."
+   ],
+   "en": [
+    "That fluid lifts the top layer. That's a blister.",
+    "It's a cushion that protects the wound. Don't pop it."
+   ],
+   "etiket": [
+    [
+     "kab",
+     "su kabarcığı",
+     "blister",
+     0.42,
+     0.94,
+     -40,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.15,
+     "islak"
+    ]
+   ]
+  },
+  "v6": {
+   "tr": [
+    "Yanığı yirmi dakika serin akan suya tut.",
+    "Su, içeride kalan ısıyı çeker. Krem, yağ ya da tereyağı sürme."
+   ],
+   "en": [
+    "Hold the burn under cool running water for twenty minutes.",
+    "It pulls out the heat still trapped inside. No creams, no oil, no butter."
+   ],
+   "sayac": [
+    [
+     0.1,
+     0.5,
+     [
+      "20 dakika",
+      "serin akan su"
+     ],
+     [
+      "20 minutes",
+      "cool running water"
+     ],
+     "#8fdcff"
+    ]
+   ],
+   "etiket": [
+    [
+     "isi",
+     "ısı çekiliyor",
+     "heat drawn out",
+     0.56,
+     0.95,
+     80,
+     420
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "islak"
+    ],
+    [
+     0.5,
+     "islak"
+    ]
+   ]
+  },
+  "v7": {
+   "tr": [
+    "Yüzeysel bir yanık, bir iki haftada yenilenir.",
+    "Ama derinse, büyükse ya da elin su topladıysa, bir sağlık kuruluşuna git."
+   ],
+   "en": [
+    "A shallow burn renews itself in a week or two.",
+    "But if it's deep, large, or blistering on your hand, get medical care."
+   ],
+   "etiket": [
+    [
+     "yeni",
+     "yeni deri",
+     "new skin",
+     0.24,
+     0.6,
+     -60,
+     -360
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "isik"
+    ]
+   ]
+  }
+ },
+ "baslik": {
+  "tr": "Elini tavadan çektin ama yanık neden devam eder? 🔥 #shorts",
+  "en": "Why a burn keeps going after you let go 🔥 #shorts"
+ },
+ "aciklama": {
+  "tr": "Sıcak tavaya değen parmakta ısı derine inmeye devam eder. Sinir uçları alarm verir, hücrelerin proteinleri bozulur, damarlar plazma sızdırır ve su kabarcığı oluşur.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Mavi damar, oksijeni az kanı göstermek içindir. Bilgilendirme amaçlıdır, tıbbi tavsiye değildir.\nKaynaklar: NHS (Burns and scalds), MedlinePlus (Burns), Merck Manual (Burns), PMC7951672, PMC9563909, Frontiers in Neuroscience 2021 (TRPV1).",
+  "en": "After a hot pan touches your finger, heat keeps moving deeper. Nerve endings fire, proteins inside cells break down, vessels leak plasma and a blister forms.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. Blue marks oxygen-poor blood for clarity. For information only, not medical advice.\nSources: NHS (Burns and scalds), MedlinePlus (Burns), Merck Manual (Burns), PMC7951672, PMC9563909, Frontiers in Neuroscience 2021 (TRPV1)."
+ },
+ "etiketler": {
+  "tr": [
+   "yanık",
+   "su kabarcığı",
+   "yanık ilk yardım",
+   "insan vücudu",
+   "deri",
+   "plazma",
+   "biyoloji",
+   "3d animasyon",
+   "kozmos lab"
+  ],
+  "en": [
+   "burn",
+   "blister",
+   "burn first aid",
+   "human body",
+   "skin",
+   "plasma",
+   "biology",
+   "3d animation",
+   "kozmos lab"
+  ]
+ },
+ "ton": 0
+}

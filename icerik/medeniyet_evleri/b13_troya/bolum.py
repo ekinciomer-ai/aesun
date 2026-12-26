@@ -15,7 +15,7 @@ DUM=[tuple(N('FB',k)) for k in('b1','b2','b3','b5','b6','b8')]
 S=[
 s('s01','Burası bugünkü Troya, Çanakkale. Taş duvarlar, bir de tepeyi ikiye bölen derin bir yarık. O yarığın hikâyesi çok garip.',
   c('VB',TAM,TAM,anim=ANIM('VB'),yil=[2026,2026,0,0]),
-  c('GB',(765,1200,.80),P('GB','yarik',1.55,0,70),[E('GB','yarık','yarik',-120,-230,'yarık.')],kelime='bir',yil=[2026,2026,0,0])),
+  c('GB',TAM,P('GB','yarik',1.55,0,70),[E('GB','yarık','yarik',-120,-230,'yarık.')],kelime='bir',yil=[2026,2026,0,0])),
 s('s02','Yarığı, Heinrich Schliemann kazdırdı. Kral Priamos’un hazinesini bulduğunu sandı. Ama yanlış katmandaydı. Hazine, aradığı savaştan yaklaşık bin yıl daha eskiydi.',
   c('SB',(765,1330,.74),(765,1300,.98),boya=.9,yil=[1873,1873,0,0]),
   c('HB',(765,1300,.76),(765,1230,1.0),kelime='Kral'),
@@ -25,7 +25,7 @@ s('s03','Çünkü burası tek bir şehir değil. Hadi, tepeyi keselim. Üst üst
   c('KC',(765,1300,.80),(765,1250,.80)),
   c('KC',(765,1250,.80),(765,1220,.80),ozel='kaldir',alt='KB',ids=[30],kelime='Hadi',sert=1),
   c('KB',(765,1220,.80),(765,1220,.86),[[str(i+1),N('KB',f'k{i+1}')[0],N('KB',f'k{i+1}')[1],(110 if i%2 else -110),0,.15+i*.17,99,'n'] for i in range(9)],kelime='Üst'),
-  c('KB',P('KB','alt',1.25,0,-60),P('KB','alt',1.45,0,-40),[E('KB','ilk köy','k1',60,170,.3)],kelime='En'),
+  c('KB',P('KB','alt',1.15,0,-420),P('KB','alt',1.35,0,-300),[E('KB','ilk köy','k1',210,-10,.3)],kelime='En'),
   c('KB',P('KB','ust',1.2,0,40),P('KB','ust',1.35,0,40),[E('KB','Roma şehri','k9',190,-220,.3)],kelime='üstte')),
 s('s04','Şimdi zamanı geri saralım. Yaklaşık 3.300 yıl önce. Karşında altıncı Troya.',
   c('GB',(765,1330,.76),(765,1300,.80),ozel='yuksel',alt='UB',mer=N('UB','mer'),b0=.3,sur=3.4,yil=[2026,-1300,.3,3.3]),

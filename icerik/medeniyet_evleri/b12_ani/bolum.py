@@ -34,7 +34,7 @@ s('s06',"Aşağıda Arpaçay akıyor. Üstünde tek kemerli bir köprü. İpek Y
   c('KA',P('KA','kervan',1.5,-130,0),P('KA','kervan',1.6,130,0),kelime='İpek',sert=1)),
 s('s07','1319’da büyük bir deprem oldu. Kubbe çöktü. Şehir yavaş yavaş boşaldı.',
   c('CA',(765,1240,.82),(765,1220,.92),ozel='yikil',alt='CB',gr=[[40],[41]],yil=[1319,1319,0,0]),
-  c('UA',(765,1330,.80),TAM,ozel='gece',alt='GA',kelime='Şehir',yil=[1319,2026,.4,1.8])),
+  c('UC',(765,1330,.80),TAM,ozel='gece',alt='GA',kelime='Şehir',yil=[1319,2026,.4,1.8])),
 s('s08','Bugün katedral hâlâ ayakta, ama kubbesi yok. Peki sence, o kubbe yeniden yapılmalı mı?',
   c('RA',(765,1330,.76),(765,1240,.90),[E('RA','kubbenin yeri','kubbe',-60,-190,'kubbesi')],yil=[2026,2026,0,0]),
   c('RA',(765,1180,1.05),(765,1280,.80),kelime='Peki',sert=1))]

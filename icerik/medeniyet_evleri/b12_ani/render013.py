@@ -159,7 +159,7 @@ def genis(yeni):
     ob('arazi',v,A,'bozkirA',6,False);ob('kaya',v,K,'ucurum',6,False);(ob('ic',v,B,'sokakA',5,False) if B else 0)
     ob('su',[(-900,-420,-34),(0,-420,-34),(0,900,-34),(-900,900,-34),],[(0,1,2,3)],'su',8);ob('su2',[(0,-420,-28.6),(400,-420,-28.6),(400,320,-28.6),(0,320,-28.6)],[(0,1,2,3)],'su',8)
     daglar(-12);surlar(yeni,r)
-    katedral((*KAT,hz(*KAT)+.6),pi,'tam' if yeni else 'bugun',30)
+    katedral((*KAT,hz(*KAT)+.6),pi,('kubbesiz' if ad=='UC' else 'tam') if yeni else 'bugun',30,False,random.Random(4))
     kucuk((-56,42,hz(-56,42)),.4,50,'tam' if yeni else 'yarim',5.4,'tufs')   # Kurtarıcı Kilisesi
     kucuk((62,84,hz(62,84)),0,54,'tam',4.6,'tufk')   # Abughamrents
     if yeni:
@@ -236,8 +236,8 @@ def genis(yeni):
         s=r.uniform(.4,1.8);z=hz(x,y);tirtik(t,x,x+s*1.5,y,y+s,z-.5,z+s*.6,r,.2)
     t.ob('bazalt',35)
 SON=((14,-146,106),(-8,88,-8),42)
-if ad in('VA','GA','UA'):
-    kam(*SON,20000);genis(ad=='UA');K=KAT
+if ad in('VA','GA','UA','UC'):   # UC: 1319 sonrası, kubbesiz
+    kam(*SON,20000);genis(ad in('UA','UC'));K=KAT
     n=dict(mer=(-6,0,4),kat=(*KAT,hz(*KAT)+22),kubbe=(*KAT,hz(*KAT)+36),kapi=(-6,-3,12),sur=(40,-15,9),dogu=(-108,40,-20),bati=(86,96,-16),kale=(-4,184,24),yuv=(44,34,24),kop=(KOP[0]-6,KOP[1],-24),sokak=(-4,60,3),y1=(-50,60,8))
     def Y_(u):a=1-u;return ((14+50*a,-146-60*a,106+24*a),(-8+4*a,88+16*a,-8+8*a),42)
     bitir(n,**GA,YOL=Y_ if len(sys.argv)>4 else None)

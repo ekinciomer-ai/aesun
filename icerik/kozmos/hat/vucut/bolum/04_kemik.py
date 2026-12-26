@@ -183,10 +183,10 @@ def v9():
 exec(open(os.path.join(_d,'govde.py')).read())
 def v10():
     """kırık acısı -> beyin -> adrenalin -> kalp ve hava yolları"""
-    h='#ff9a1c';return govde_sahne([(0,(150,.10,.02,(8,0,-34))),(.30,'govde'),(.46,'beyin'),(.54,'beyin'),(1,'gogus')],yara='kaval',sinyal=[('kaval',.02,.40)],akis=[('adrenal','kalp',h,.56,.74,50),('adrenal2','kalp',h,.56,.74,50),('kalp','akciger',h,.72,.90,40),('kalp','akciger2',h,.72,.90,40)],parla={'beyin':[(.38,0),(.48,1),(.7,.2)],'kalp':[(.66,0),(.78,.5)],'akciger':[(.76,0),(.90,.45)]},nabiz=(1.2,2.3,.6,.8),nefes=(.25,.5,.6,.8))
+    h='#ff9a1c';return govde_sahne([(0,(150,.10,.02,(8,0,-34))),(.30,'govde'),(.46,'beyin'),(.54,'beyin'),(.72,(118,-.2,.04,(0,0,45))),(.82,(118,-.2,.04,(0,0,45))),(1,'gogus')],yara='kaval',sinyal=[('kaval',.02,.40)],akis=[('adrenal','kalp',h,.56,.74,50),('adrenal2','kalp',h,.56,.74,50),('kalp','akciger',h,.72,.90,40),('kalp','akciger2',h,.72,.90,40)],parla={'beyin':[(.38,0),(.48,1),(.7,.2)],'kalp':[(.66,0),(.78,.5)],'akciger':[(.76,0),(.90,.45)]},nabiz=(1.2,2.3,.6,.8),nefes=(.25,.5,.6,.8))
 def v11():
     """böbrek EPO -> ilik -> yeni alyuvar"""
-    e='#d08cff';return govde_sahne([(0,(64,.42,.02,(7,0,-14))),(.36,(64,.42,.02,(7,0,-14))),(.56,'bobrek_on'),(.70,'bobrek_on'),(1,(96,.30,.03,(6,0,2)))],gizle=('mide','bagirsak'),akis=[('ilik','kalp','#ff3a3c',.10,.34,80),('bobrek','ilik',e,.60,.86,80)],parla={'ilik':[(.0,.2),(.16,1.2),(.5,.4),(.86,1.4)],'bobrek':[(.50,0),(.62,1.1)]})
+    e='#d08cff';return govde_sahne([(0,(92,.95,.02,(6,0,-12))),(.36,(78,.95,.02,(7,0,-12))),(.56,'bobrek_on'),(.70,'bobrek_on'),(1,(96,.30,.03,(6,0,2)))],gizle=('mide','bagirsak'),akis=[('ilik','kalp','#ff3a3c',.10,.34,80),('bobrek','ilik',e,.60,.86,80)],parla={'ilik':[(.0,.2),(.16,1.2),(.5,.4),(.86,1.4)],'bobrek':[(.50,0),(.62,1.1)]})
 def v12():
     """paratiroid hormonu -> böbrek D vitaminini etkinleştirir -> bağırsak kalsiyum emer -> kırık"""
     p='#ffb02a';return govde_sahne([(0,'boyun'),(.28,'boyun'),(.44,'bobrek'),(.52,'bobrek'),(.68,'karin'),(.78,'karin'),(1,'tam')],yara='kaval',yarak=[(0,0),(.8,0),(.9,1)],akis=[('paratiroid','bobrek',p,.06,.46,90),('bobrek','bagirsak','#ffe04a',.48,.66,60),('bagirsak','kaval','#ffffff',.70,.96,110)],parla={'paratiroid':[(.02,0),(.12,1.6),(.4,.6)],'bobrek':[(.40,0),(.50,1.1),(.7,.2)],'bagirsak':[(.60,0),(.72,.5)]})

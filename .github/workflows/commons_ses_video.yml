@@ -1,0 +1,31 @@
+name: Gerçek ses ve görüntü indir (serbest lisans)
+# icerik/<bölüm>/istek_ses_video.json eklenince Wikimedia Commons'tan ses, video ve fotoğraf indirir → "icerik-ham" dalı, <bölüm>/ klasörü.
+# Diğer işlerden bağımsızdır; sunucuya yük bindirmez, anahtar kullanmaz.
+on:
+  push:
+    branches: [main]
+    paths: ['icerik/*/istek_ses_video.json']
+permissions: {contents: write}
+concurrency: {group: commons-ses-video, cancel-in-progress: false}
+jobs:
+  indir:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2, sparse-checkout: "icerik/arac\n/icerik/*/istek_ses_video.json", sparse-checkout-cone-mode: false}
+      - run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+      - name: İndir
+        run: |
+          for f in $(git diff --name-only HEAD~1 HEAD -- 'icerik/*/istek_ses_video.json'); do [ -f "$f" ] && python3 icerik/arac/commons_ses_video.py "$f" "/tmp/ham/$(basename $(dirname $f))"; done
+          ls -la /tmp/ham/* | head -80
+      - name: icerik-ham dalına koy
+        env: {TOK: "${{ github.token }}"}
+        run: |
+          cd /tmp && rm -rf o && mkdir o && cd o && git init -q
+          git config user.name "icerik-bot"; git config user.email "icerik-bot@users.noreply.github.com"
+          git remote add origin "https://x-access-token:$TOK@github.com/${{ github.repository }}"
+          if git fetch -q --depth 1 origin icerik-ham; then git checkout -q -b icerik-ham FETCH_HEAD; else git checkout -q --orphan icerik-ham; fi
+          for d in /tmp/ham/*; do ad=$(basename $d); mkdir -p "$ad"; cp "$d"/* "$ad"/; done
+          git add -A && git commit -qm "Gerçek ses/görüntü: $(ls /tmp/ham | tr '\n' ' ')" || exit 0
+          for i in 1 2 3; do git push -q origin HEAD:icerik-ham && break; sleep 5; done

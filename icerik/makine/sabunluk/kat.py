@@ -26,7 +26,7 @@ def katman(L, f, k):
     if i == 0:
         L.ciz(lambda c: panel(c, 60, 70, F(58).getlength('SABUNLUK POMPASI') + 56, 96, cik, SARI)); L.yazi('SABUNLUK POMPASI', 88, 119, 58, SARI, cik)
         if .10 * d < s < .10 * d + 1: patlama(L, 'FIŞŞ!', 800, 430, s - .10 * d, 110)
-        if s > Q('neden'): L.yazi('NEDEN KAÇMIYOR?', 540, 1330, 100, SARI, B(Q('neden'), .3), 900, 'mm', 10)
+        if s > Q('neden'): L.yazi('NEDEN KAÇMIYOR?', 540, 1330, 92, SARI, B(Q('neden'), .3), 900, 'mm', 10)
     elif i == 1:
         if s < Q('asl'): etiket(L, N('dbas'), 60, 130, 'Bastığın yer', '', B(.3, .4), SARI, 54)
         else:
@@ -38,7 +38,7 @@ def katman(L, f, k):
         L.yazi('BAS', 200, 260, 76, SARI, q, 900, 'mm', 8); etiket(L, N('oda'), 40, 1290, 'Küçük oda', 'sıkışıyor', B(Q('oda')), KIR, 52); etiket(L, N('agz'), 700, 250, 'Sabun çıkar', '', B(Q('cik')), PEM, 50)
     elif i == 5:
         etiket(L, N('bilye'), 60, 1290, 'Bilye', 'yolu kapatır', B(Q('bil5')), SARI, 56)
-        if .20 * d < s < .20 * d + 1: patlama(L, 'TIK!', 820, 560, s - .20 * d, 120)
+        if .32 * d < s < .32 * d + 1: patlama(L, 'TIK!', 820, 560, s - .32 * d, 120)
         q = B(Q('geri'), .3); x, y = a['tup'][0], a['bilye'][1] + 210
         if q > 0: L.ciz(lambda c: carpi(c, x, y, 92, q, 24)); damga(L, 'GERİ DÖNÜŞ YOK', KIR, q, 90, 100)
     elif i == 6:
@@ -63,11 +63,11 @@ def katman(L, f, k):
         n = min(3, int(max(0., (u - .06) / .94 * 3.4))); l = ('1. BASIŞ · HAVA', '2. BASIŞ · HAVA', '3. BASIŞ · DOLUYOR', '4. BASIŞ · SABUN!'); damga(L, l[n], YES if n == 3 else MAVI if n < 2 else SARI, B(.3, .3), 90, 88); etiket(L, N('tup'), 640, 1290, 'Sabun yükselir', '', B(Q('yuks')), PEM, 50)
         if n < 2: etiket(L, N('oda'), 40, 420, 'Odada hava', '', B(Q('hava')), MAVI, 50)
     elif i == 11:
-        if u < .56:
-            damga(L, 'ÜSTÜNE EKLEME', KIR, B(.1, .3), 80, 100); q = B(d * .24, .25); etiket(L, N('mik'), 560, 860, 'Mikrop üreyebilir', '', B(d * .36), YES, 50)
+        if u < .68:
+            damga(L, 'ÜSTÜNE EKLEME', KIR, B(.1, .3), 80, 100); q = B(d * .24, .25); etiket(L, N('mik'), 560, 860, 'Mikrop üreyebilir', '', B(d * .48), YES, 50)
             if q > 0: L.ciz(lambda c: carpi(c, 800, 460, 130, q))
         else:
             for n, (yz, z) in enumerate((('1 · YIKA', 'yika'), ('2 · KURUT', 'kuru'), ('3 · DOLDUR', 'dold'))): damga(L, yz, YES, B(Q(z), .25), 70 + n * 134, 80, 118)
         L.ciz(lambda c: (c.set_source_rgba(*KIR, max(0, .75 * math.sin(s * 9)) * max(0, 1 - s / 1.4)), c.set_line_width(46), c.rectangle(0, 0, W, H), c.stroke()))
     elif i == 12: kapanis(L, s)
-KZ = dict(neden=.66, asl=.50, dok=.72, boru=.08, bil=.34, yay=.60, pis=.80, oda=.34, cik=.66, bil5=.14, geri=.62, yay6=.46, bos=.68, ust=.08, bil7=.32, cek=.50, dolar=.84, yon=.66, rak=.24, yuz=.62, yuks=.45, hava=.35, yika=.60, kuru=.72, dold=.84)
+KZ = dict(neden=.60, asl=.57, dok=.80, boru=.09, bil=.43, yay=.65, pis=.82, oda=.34, cik=.66, bil5=.20, geri=.76, yay6=.46, bos=.74, ust=.14, bil7=.40, cek=.56, dolar=.88, yon=.76, rak=.24, yuz=.62, yuks=.45, hava=.42, yika=.75, kuru=.81, dold=.89)

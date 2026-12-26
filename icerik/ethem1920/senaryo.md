@@ -3,15 +3,15 @@ Biçim: hibrit (kâğıt eskiz + yumurta kafa + sinematik), tamamı kod, ücrets
 
 ## Metin (tek okuma, Charon)
 Aynı adam. Önce Ankara garında Mustafa Kemal tarafından karşılandı. On bir ay sonra idama mahkûm edildi.
-Adı Ethem. Bandırma'nın bir köyünden, beş kardeşin en küçüğü. Asker olmak için evden kaçtı, süvari okulunu birincilikle bitirdi.
+Adı Çerkez Ethem. Bandırma'nın bir köyünden, beş kardeşin en küçüğü. Asker olmak için evden kaçtı, süvari okulunu birincilikle bitirdi.
 İzmir işgal edilince atlılarını topladı, Salihli'de cephe kurdu.
 Düzenli ordu daha yoktu. Anzavur, Düzce, Yozgat... Ankara'yı tehdit eden isyanları onun atlıları bastırdı.
 Ama hikâyenin karanlık tarafı da var. Bir valinin oğlunu fidye için kaçırmıştı. Yozgat'ta kurulan mahkeme on iki kişiyi astı.
-Sonra Ankara, herkes tek orduya girecek dedi. Ethem emir altına girmedi. Bin dokuz yüz yirminin son günlerinde asi ilan edildi.
-Ocak ayında birlikleri dağıldı, Ethem Yunan tarafına geçti.
+Sonra Ankara, herkes tek orduya girecek dedi. Çerkez Ethem emir altına girmedi. Bin dokuz yüz yirminin son günlerinde asi ilan edildi.
+Ocak ayında birlikleri dağıldı, Çerkez Ethem Yunan tarafına geçti.
 Kimine göre bu, ihanetin ta kendisi. Kimine göre, köşeye sıkışmış bir adamın son çaresi. O ise hatıralarında, hatam çok olabilir ama hain değilim, diye yazdı.
 Bin dokuz yüz otuz sekizde af çıktı. Dönmedi. Yaklaşık on yıl sonra, Amman'da öldü.
-Sence Ethem kahraman mıydı, hain mi? Yoksa ikisi birden mi? Kararını yoruma yaz.
+Sence Çerkez Ethem kahraman mıydı, hain mi? Yoksa ikisi birden mi? Kararını yoruma yaz.
 
 ## Olgu ve kaynak
 | Olgu | Kaynak |

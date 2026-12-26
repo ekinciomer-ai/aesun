@@ -12,3 +12,5 @@ Sıra: Ethem, Timur, Vahdettin, Voyvoda, Enver, Kolomb, Abdülhamid, Napolyon, B
 - Yeni bölümde: `acilis.js` içinde hedef portre (YER[0]) o bölümün kişisi olacak şekilde `SIRA` değiştirilir; açılış sesi `sunucu/tts_kuyruk/tamam/KH_ACILIS_01.json` metni + "İkinci dosya: ..." diye okutulur.
 - `acek.py` açılışı çizer (o1, o2), film ile birleştirilir; `miks.py nokta2.json ses muzik cikti efekt2.py`.
 - Müzik: Müzik Üret aracı, dönem çalgıları (ney, kemençe, yaylı tanbur, kudüm, kös). İş dosyası: `kahraman_hain_tarihi_1`. Ömer kodla yapılan sazı beğenmedi, tarihî tını istedi.
+
+**Ad kuralı (Ömer 27.12.2026):** kişi her yerde (ses, altyazı, etiket, belge, başlık) "Çerkez Ethem" diye geçer, yalnız "Ethem" denmez.

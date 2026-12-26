@@ -116,7 +116,38 @@
    "en": [
     "Distant organs supply these parts. Platelets break off from giant cells in your bone marrow.",
     "Fibrinogen is made by your liver. After an injury, it sends out even more."
-   ]
+   ],
+   "etiket": [
+    [
+     "ilik",
+     "kemik iliği: trombosit",
+     "bone marrow: platelets",
+     0.1,
+     0.42,
+     -300,
+     -360
+    ],
+    [
+     "karaciger",
+     "karaciğer: fibrinojen",
+     "liver: fibrinogen",
+     0.56,
+     0.78,
+     -40,
+     -380
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "isik"
+    ],
+    [
+     0.6,
+     "isik"
+    ]
+   ],
+   "yakin": false
   },
   "v3": {
    "tr": [
@@ -291,7 +322,59 @@
    "en": [
     "If the cut is large and you lose a lot of blood, pressure sensors in your arteries alert your brain.",
     "Your heart races, and you breathe faster. Blood is saved for the brain and the heart first."
-   ]
+   ],
+   "etiket": [
+    [
+     "karotis",
+     "basınç algılayıcısı",
+     "pressure sensor",
+     0.18,
+     0.34,
+     160,
+     -330
+    ],
+    [
+     "kalp",
+     "kalp hızlanır",
+     "heart speeds up",
+     0.66,
+     0.8,
+     120,
+     340
+    ],
+    [
+     "beyin",
+     "önce beyin ve kalp",
+     "brain and heart first",
+     0.86,
+     0.98,
+     -40,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "islak"
+    ],
+    [
+     0.44,
+     "isik"
+    ],
+    [
+     0.62,
+     "tik"
+    ],
+    [
+     0.69,
+     "tik"
+    ],
+    [
+     0.76,
+     "tik"
+    ]
+   ],
+   "yakin": false
   },
   "v13": {
    "tr": [
@@ -301,7 +384,42 @@
    "en": [
     "Your kidneys hold on to water and salt, so blood volume recovers.",
     "They also release a hormone. It tells your bone marrow to make new red blood cells."
-   ]
+   ],
+   "etiket": [
+    [
+     "bobrek",
+     "böbrek: su ve tuz tutar",
+     "kidney: keeps water and salt",
+     0.08,
+     0.4,
+     -160,
+     400
+    ],
+    [
+     "ilik",
+     "ilik: yeni alyuvar",
+     "marrow: new red cells",
+     0.74,
+     0.92,
+     -300,
+     -360
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "islak"
+    ],
+    [
+     0.46,
+     "isik"
+    ],
+    [
+     0.8,
+     "isik"
+    ]
+   ],
+   "yakin": false
   },
   "v7": {
    "tr": [

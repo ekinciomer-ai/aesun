@@ -86,7 +86,42 @@
    "en": [
     "It isn't your brain that pulls your hand away first. It's your spinal cord.",
     "By the time the signal reaches your brain and it hurts, your hand is already gone."
-   ]
+   ],
+   "etiket": [
+    [
+     "omurilik",
+     "omurilik: eli çek!",
+     "spinal cord: pull back!",
+     0.42,
+     0.62,
+     -420,
+     -330
+    ],
+    [
+     "beyin",
+     "beyin: acı",
+     "brain: pain",
+     0.7,
+     0.97,
+     -40,
+     400
+    ]
+   ],
+   "efekt": [
+    [
+     0.03,
+     "isik"
+    ],
+    [
+     0.43,
+     "tik"
+    ],
+    [
+     0.56,
+     "isik"
+    ]
+   ],
+   "yakin": false
   },
   "v12": {
    "tr": [
@@ -96,7 +131,59 @@
    "en": [
     "Your brain raises the alarm. Glands on top of your kidneys release adrenaline.",
     "Your heart speeds up, and you breathe faster. Small airways in your lungs open wide."
-   ]
+   ],
+   "etiket": [
+    [
+     "adrenal",
+     "böbrek üstü bezi: adrenalin",
+     "adrenal gland: adrenaline",
+     0.26,
+     0.44,
+     -260,
+     -330
+    ],
+    [
+     "kalp",
+     "kalp hızlanır",
+     "heart speeds up",
+     0.56,
+     0.72,
+     120,
+     330
+    ],
+    [
+     "akciger",
+     "hava yolları genişler",
+     "airways widen",
+     0.82,
+     0.98,
+     -60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "isik"
+    ],
+    [
+     0.26,
+     "isik"
+    ],
+    [
+     0.54,
+     "tik"
+    ],
+    [
+     0.62,
+     "tik"
+    ],
+    [
+     0.7,
+     "tik"
+    ]
+   ],
+   "yakin": false
   },
   "v3": {
    "tr": [
@@ -317,7 +404,72 @@
    "en": [
     "A very large burn affects the whole body. Fluid leaks from the vessels, and the heart beats faster.",
     "The brain releases more of the hormone that tells the kidneys to save water. The liver makes defense proteins."
-   ]
+   ],
+   "etiket": [
+    [
+     "kalp",
+     "kalp hızlanır",
+     "heart speeds up",
+     0.34,
+     0.47,
+     120,
+     330
+    ],
+    [
+     "hipofiz",
+     "hipofiz: su tut hormonu",
+     "pituitary: save-water hormone",
+     0.54,
+     0.66,
+     -40,
+     420
+    ],
+    [
+     "bobrek",
+     "böbrek: su tutar",
+     "kidney: saves water",
+     0.74,
+     0.86,
+     -60,
+     380
+    ],
+    [
+     "karaciger",
+     "karaciğer: savunma proteini",
+     "liver: defense proteins",
+     0.92,
+     0.99,
+     -40,
+     -380
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "islak"
+    ],
+    [
+     0.36,
+     "tik"
+    ],
+    [
+     0.42,
+     "tik"
+    ],
+    [
+     0.56,
+     "isik"
+    ],
+    [
+     0.76,
+     "islak"
+    ],
+    [
+     0.93,
+     "isik"
+    ]
+   ],
+   "yakin": false
   },
   "v7": {
    "tr": [

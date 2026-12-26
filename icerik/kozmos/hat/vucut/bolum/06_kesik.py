@@ -211,4 +211,14 @@ def v9():
         for o,p,f,s in SG:q=(f+t*.42)%1;o.location=Vector(p*(1-q)+np.array([s*7.2,-1.6,p[2]*1.05])*q);o.scale=(math.sin(q*math.pi)*(1-ss(.42,.62,u))+1e-3,)*3
         kamera(lerp(44,36,u),lerp(.24,-.20,u),lerp(.12,.04,u),(0,0,0));j=int(np.argmin([abs(y[len(y)//2][2]-1.5)+abs(y[len(y)//2][0]) for y,_ in YL]));anc('fil',UC[j][0].location)
     return kare
+exec(open(os.path.join(_d,'govde.py')).read())
+def v11():
+    """trombosit: kemik iliği, fibrinojen: karaciğer"""
+    p='#ffd9a0';f='#ffc23e';return govde_sahne([(0,(58,1.15,.03,(9,-.5,-8))),(.30,(58,1.15,.03,(9,-.5,-8))),(.56,'karaciger'),(.76,'karaciger'),(1,(150,.10,.03,(12,0,36)))],yara='parmak',yarak=[(0,0),(.7,0),(.84,1)],akis=[('ilik','kalp',p,.12,.44,110),('karaciger','parmak',f,.62,.94,110)],parla={'ilik':[(.02,0),(.14,1.3),(.5,.3)],'karaciger':[(.46,0),(.60,.8)]})
+def v12():
+    """çok kan kaybı: basınç algılayıcısı, beyin, kalp, akciğer"""
+    k='#ff3a3c';return govde_sahne([(0,'govde'),(.18,'boyun'),(.30,'boyun'),(.48,'beyin'),(.54,'beyin'),(.72,'gogus'),(.80,'gogus'),(1,'ust')],damar={'atar':[(0,1.),(.24,.70)],'ten_damar':[(0,1.),(.24,.4)]},ten=[(0,1.,'#ffb59a'),(.3,1.3,'#9fb4d8')],sinyal=[('karotis',.24,.42),('beyin>kalp',.50,.64)],akis=[('kalp','beyin',k,.78,.94,100)],parla={'beyin':[(.38,0),(.48,.9),(.62,.2),(.78,.2),(.90,1)],'kalp':[(.58,0),(.68,.6)],'akciger':[(.62,0),(.74,.4),(.84,0)],'bagirsak':[(.6,0),(.8,-1)]},nabiz=(1.15,2.5,.54,.72),nefes=(.25,.6,.55,.75))
+def v13():
+    """böbrek su ve tuz tutar, EPO salar; ilik alyuvar üretir"""
+    b='#7fd4ff';e='#d08cff';return govde_sahne([(0,'bobrek_on'),(.46,'bobrek_on'),(.74,(58,1.15,.03,(9,-.5,-8))),(.86,(58,1.15,.03,(9,-.5,-8))),(1,(150,.25,.03,(6,0,20)))],gizle=('mide','bagirsak','karaciger','safra'),akis=[('bobrek','kalp',b,.06,.30,60),('bobrek2','kalp',b,.06,.30,60),('bobrek','ilik',e,.44,.70,80),('ilik','kalp','#ff3030',.80,.98,130)],parla={'bobrek':[(0,0),(.10,1.),(.5,.8)],'ilik':[(.64,0),(.76,1.4)]},damar={'atar':[(0,.75),(.4,1.)]},nabiz=(2.2,1.3,.1,.5))
 exec(RUN)

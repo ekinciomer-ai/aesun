@@ -192,4 +192,23 @@ def v9():
         for o,j,f,a,s in KH:q=(f-.055*t*hz)%1;e=ek[j];i=q*(len(e)-2);p=yol(e,q);o.location=(p[0]+.27*math.cos(a+t*.5),p[1]-.10+.20*math.sin(a+t*.5),p[2]);o.scale=(s*min(1,q*14+.2)*min(1,(1-q)*14),)*3
         kamera(lerp(34,30,u),lerp(-.22,.20,u),lerp(.08,.20,u),(0,0,lerp(-5.2,-2.6,ss(.15,.75,u))));anc('ter',ek[1][34]);anc('hu',(2.2,-.8,-.7))
     return kare
+exec(open(os.path.join(_d,'govde.py')).read())
+def v11():
+    """refleks: omurilik eli çeker, acı sonra beyne varır"""
+    def ref(G):
+        p=G.sinyal_yolu('parmak');p=p[:int(np.argmax(np.abs(p[:,0])<.4))][::-1];p=np.stack([np.interp(np.linspace(0,1,160),np.linspace(0,1,len(p)),p[:,j]) for j in range(3)],1);A=Akis([p],'#7fe9ff',70,.62,.55,2.6,9);b=ob(mesh('rb',*kure(1.7,3),parla_mat('#7fe9ff',4.)))
+        def f(u,t,g):q=min(1,max(0,(u-.43)/.10));A.kare(t,(1. if u>.43 else 0.)*(1-ss(.62,.74,u)),.9,bas=q,olc=.7);b.location=Vector(p[int(q*159)]);b.scale=(.8 if 0<q<1 else 1e-3,)*3
+        return f
+    return govde_sahne([(0,(96,.12,.03,(20,0,20))),(.10,(96,.12,.03,(20,0,20))),(.32,(112,-.05,.04,(10,0,48))),(.50,(112,-.05,.04,(10,0,48))),(.80,'beyin'),(1,'beyin')],yara='parmak',sinyal=[('parmak',.02,.54)],parla={'omurilik':[(.36,0),(.44,1.1),(.62,.5)],'beyin':[(.54,0),(.66,1)]},capa={'omurilik':(0,3,69)},ek=ref)
+def v12():
+    """alarm: böbrek üstü bezi -> adrenalin -> kalp, akciğer"""
+    h='#ff9a1c';return govde_sahne([(0,'beyin'),(.10,'beyin'),(.27,'bobrek_on'),(.40,'bobrek_on'),(.60,'kalp'),(.70,'kalp'),(1,'gogus')],gizle=('mide','bagirsak','karaciger','safra'),sinyal=[('beyin>adrenal',.05,.26)],akis=[('adrenal','kalp',h,.27,.50,60),('adrenal2','kalp',h,.27,.50,60),('kalp','akciger',h,.62,.84,46),('kalp','akciger2',h,.62,.84,46)],parla={'beyin':[(0,.7),(.2,.3)],'hipotalamus':[(0,.4),(.08,1.4)],'adrenal':[(.20,0),(.28,1.2),(.6,.8)],'kalp':[(.46,0),(.56,.5),(.8,.2)],'akciger':[(.66,0),(.84,.5)]},nabiz=(1.15,2.3,.46,.62),nefes=(.25,.55,.55,.8))
+def v13():
+    """geniş yanık: sıvı kaybı, kalp, vazopressin, böbrek, karaciğer"""
+    s='#ffe08a';b='#7fd4ff'
+    def siz(G):
+        g=np.random.default_rng(6);i=g.choice(np.flatnonzero((G.vb[:,2]>14)&(G.vb[:,2]<62)&(G.vb[:,1]<0)),90,False);p=G.vb[i];o=ob(mesh('sz',np.zeros((90*42,3)),(kure(1,2)[1][None]+np.arange(90)[:,None,None]*42).reshape(-1,3),mat('sz',s,'#ffffff',.8,.2,ic=.7)));k0=kure(1,2)[0];f=g.random(90);d=np.c_[p[:,0]*.10,np.full(90,-5.),g.normal(0,.4,90)]
+        def kr(u,t,g_):q=(f+t*.45)%1;r=.8*np.sin(q*math.pi)*ss(.04,.14,u)*(1-ss(.36,.48,u));upd(o,((p+d*q[:,None])[:,None]+k0[None]*r[:,None,None]).reshape(-1,3))
+        return kr
+    return govde_sahne([(0,'govde'),(.20,'govde'),(.36,'kalp'),(.46,'kalp'),(.58,'beyin'),(.62,'beyin'),(.76,'bobrek'),(.84,'bobrek'),(1,'karaciger')],damar={'ten_damar':[(0,1.),(.16,1.7)]},ten=[(0,1.,'#ffb59a'),(.10,1.7,'#ff5a38'),(1,1.4,'#ff6a48')],akis=[('hipofiz','bobrek',b,.54,.74,60),('hipofiz','bobrek2',b,.54,.74,60),('karaciger','kalp','#fff0b8',.88,.99,60)],parla={'kalp':[(.28,0),(.38,.5),(.52,0)],'hipotalamus':[(.48,0),(.57,1.5)],'bobrek':[(.68,0),(.78,1)],'karaciger':[(.84,0),(.94,.7)]},nabiz=(1.15,2.4,.14,.36),ek=siz)
 exec(RUN)

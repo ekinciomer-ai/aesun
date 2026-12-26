@@ -139,4 +139,57 @@ def v7():
         for o,x,f in HC:q=(f+t*.5)%1;zp=float(zpap(np.array([x]))[0]);o.location=(x,-.32,lerp(zp+.1,-.15,q));o.scale=(math.sin(q*math.pi)*(1-ss(.5,.7,u))+1e-3,)*3
         kamera(lerp(32,56,ss(.05,.95,u)),lerp(-.22,.20,u),lerp(.34,.42,u),(0,2.5,lerp(-.4,-2.,u)));anc('yeni',(1.5,1.5,.1))
     return kare
+def v8():
+    """yanığın iç içe bölgeleri: ölü çekirdek, yavaşlayan halka, kızaran dış"""
+    lens(34);fon();isik(2.0,1.);b=Blok(kil=False);b.kur(lambda v:v);PR=pis_renk(b);R1,R2,R3=4.6,8.2,11.5
+    def uz(v):return np.sqrt(v[:,0]**2+(1.45*v[:,2])**2+(.75*np.maximum(v[:,1]-1,0))**2)+.35*np.sin(v[:,0]*1.3+v[:,2]*.9)
+    for p in b.p:p.d=uz(p.v);p.g=p.col.mean(1,keepdims=True)
+    a=np.linspace(math.pi*1.0,math.pi*2.0,90);HL=[]
+    for R,c_ in((R1,'#fff0d0'),(R2,'#ffb04a')):
+        P=np.c_[R*np.cos(a),0*a-1.15,R*np.sin(a)/1.45];HL.append((tup(P,.085,mat('hl'+c_,c_,'#ffffff',.6,.3,ic=1.1),8),P))
+    al=ALY(.34);g=np.random.default_rng(7);AL=[]
+    for j,(ek,r,_) in enumerate(b.dam):
+        for i in range(44 if r>.4 else 26):AL.append((ob(al),j,g.random(),g.normal(0,.12,2),g.uniform(0,6.28,3)))
+    # akış hızı halkada düşer, çekirdekte durur: konum tablosu
+    TB=[]
+    for ek,r,_ in b.dam:
+        d=uz(np.c_[ek[:,0],0*ek[:,0],ek[:,2]]);h=.10+.90*ss_(d,R1+.6,R2+1.6);zm=np.r_[0,np.cumsum(1/h)];TB.append(zm[:-1]/zm[-2])
+    def kare(u,t):
+        k1,k2,k3=ss(.0,.22,u),ss(.06,.34,u),ss(.16,.50,u);n2=.5+.5*math.sin(t*3.2);vur=ss(.52,.60,u)
+        for p in b.p:
+            q1=(k1*(1-ss_(p.d,R1-.5,R1+.4)))[:,None];q2=(k2*ss_(p.d,R1-.3,R1+.5)*(1-ss_(p.d,R2-.6,R2+.6)))[:,None];q3=(k3*ss_(p.d,R2-.4,R2+.8)*(1-ss_(p.d,R3-1,R3+2)))[:,None]
+            c=p.col*(1-q1)+(p.g*.55+C('#efe2c8')*.55)*q1;c=c*(1-.62*q2)+(p.col*.30+C('#8a3f78')*.62)*.62*q2*(1+.45*vur*n2);c=c*(1-.38*q3)+C('#ff5a55')*.38*q3;p.renk(np.clip(c,0,1))
+        for (o,P),k in zip(HL,(k1,k2)):o.scale=(k+1e-3,)*3;o.hide_render=bool(k<.02)
+        for o,j,f,e,r in AL:
+            ek=b.dam[j][0];q=(f+t*.05)%1;x=float(np.interp(q,TB[j],np.arange(len(ek))));i=int(min(x,len(ek)-2));p=ek[i]*(1-x+i)+ek[i+1]*(x-i);o.location=(p[0],p[1]-b.dam[j][1]-.12,p[2]+e[0]);o.rotation_euler=r+t*.8;o.scale=(.75 if b.dam[j][1]<.4 else 1.,)*3
+        kamera(lerp(52,42,ss(.0,.9,u)),lerp(.22,-.18,u),lerp(.20,.13,u),(0,1,-2.6));anc('olu',(.4,-1.2,-1.4));anc('halka',(5.4,-1.1,-3.2))
+    return kare
+def v9():
+    """ter bezi kanalından yeni hücreler çıkar, yarayı örter"""
+    lens(34);fon();isik(1.7,1.);b=Blok(kil=False,damar=False);R=9.2;K0=lambda x:1-ss_(np.abs(x),R-1.1,R)
+    def asin(v):
+        w=v.copy();k=K0(v[:,0])*(1-ss_(v[:,1],13,16));zt=zpap(v[:,0])*.55-.72;w[:,2]=np.where(v[:,2]>zt,v[:,2]*(1-k)+(zt+.10*np.sin(v[:,1]*2.3+v[:,0]*1.7)*.5)*k,v[:,2]);return w
+    b.kur(asin);nv=42;c_=b.ep.v.reshape(-1,nv,3).mean(1);giz=np.repeat((np.abs(c_[:,0])<R-.35)*900.,nv);b.ep.def_(lambda v:v+np.c_[0*giz,giz,0*giz]);q=(K0(b.ust.v[:,0])*(1-ss_(b.ust.v[:,1],13,16)))[:,None];b.ust.renk(b.ust.col*(1-q)+C('#d9574f')*q)
+    ek=[];KX=(-5.6,.3,6.0)
+    for x0 in KX:
+        z=np.linspace(-1.0,-7.6,60);y1=np.c_[x0+.38*np.sin(z*2.6),-1.05+.22*np.cos(z*2.6),z];a=np.linspace(0,5.2*math.pi,130);yu=np.c_[x0+1.15*np.sin(a)*(.7+.3*np.sin(a*.37)),-1.2-.45*np.cos(a*1.3),-8.7-1.0*np.cos(a)*.75-.12*a+.6];w=np.linspace(0,1,14)[1:-1,None];ek.append(np.r_[y1,y1[-1]*(1-w)+yu[0]*w,yu])
+    md=mat('kan','#7fc4e8','#f0fbff',.9,.18,ic=.10,camsi=True,alfa=.20)
+    for e in ek:tup(e,.46,md,16)
+    ic=mesh('kh',*kure(.19,2),mat('kh','#ff9f94','#fff0ea',.7,.28,ic=.13));g=np.random.default_rng(4);KH=[]
+    for j,e in enumerate(ek):
+        for i in range(120):KH.append((ob(ic),j,i/120,i*2.4,g.uniform(.85,1.15)))
+    # yüzeye yayılan hücreler
+    v0,f0=kure(1,3);nn=len(v0);H_=[]
+    for s in range(3):
+        for x in np.arange(-R+.2,R-.1,.50):
+            for yy in range(5):H_.append((x+(s%2)*.25+g.normal(0,.03),s,yy,min(abs(x-k) for k in KX)+.35*yy+1.5*s+g.uniform(0,.3)))
+    H_=np.array(H_);n=len(H_);ye=g.random(n);col=np.repeat(np.clip(C('#ffab9c')*g.uniform(.86,1.12,(n,1)),0,1),nn,0);yo=ob(mesh('yd',np.zeros((n*nn,3)),(f0[None]+np.arange(n)[:,None,None]*nn).reshape(-1,3),vet('#fff0ea',.6,.28,.12,.08,3.,.9),col=col));cm=mesh('yc',*kure(.11,2),mat('yc','#7a3fb8','#e0c8ff',.6,.3,ic=.16));CK=[ob(cm) if h[2]==0 else None for h in H_];ya=H_[:,0][:,None]-np.array(KX)[None];yk=np.array(KX)[np.argmin(np.abs(ya),1)]
+    def kare(u,t):
+        yay=lerp(-1.,7.0,ss(.34,.97,u));k=np.clip((yay-H_[:,3])/.8,0,1);k=k*k*(3-2*k);x=yk+(H_[:,0]-yk)*(.55+.45*k);zt=zpap(x)*.55-.62;ce=np.stack([x,-.45+.72*H_[:,2],zt+.24+.33*H_[:,1]-.5*(1-k)],-1);sc=np.stack([.33*k,.38*k,(.225-.035*H_[:,1])*k],-1)+1e-4;upd(yo,(ce[:,None]+v0[None]*sc[:,None]).reshape(-1,3))
+        for c_,p,q in zip(CK,ce,k):
+            if c_:c_.location=Vector(p+[0,-.33,.02]);c_.scale=(q+1e-3,)*3
+        hz=ss(.10,.5,u)
+        for o,j,f,a,s in KH:q=(f-.055*t*hz)%1;e=ek[j];i=q*(len(e)-2);p=yol(e,q);o.location=(p[0]+.27*math.cos(a+t*.5),p[1]-.10+.20*math.sin(a+t*.5),p[2]);o.scale=(s*min(1,q*14+.2)*min(1,(1-q)*14),)*3
+        kamera(lerp(34,30,u),lerp(-.22,.20,u),lerp(.08,.20,u),(0,0,lerp(-5.2,-2.6,ss(.15,.75,u))));anc('ter',ek[1][34]);anc('hu',(2.2,-.8,-.7))
+    return kare
 exec(RUN)

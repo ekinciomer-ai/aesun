@@ -159,4 +159,56 @@ def v7():
             k=(f_+t*.45)%1;zc=lerp(-5.6,.5,min(1,k*1.2));wd=float(Y.w(np.array([min(zc,0)]),gen)[0]);o.location=(a*wd+(a*3*(k-.83)*6 if k>.83 else 0),-.5+y_*.3,zc-1.2*p);o.rotation_euler=r+t;o.scale=((s*min(1,k*6)*min(1,(1-k)*9)*(1-ss(.72,.86,u))*ss(.47,.54,u) if ik else 0)+1e-3,)*3
         kamera(lerp(34,44,ss(0,.47,u))+14*ss(.47,.66,u),lerp(-.26,.18,u),lerp(.36,.28,u),(0,1.5,-1.8-.6*ss(.47,.7,u)))
     return kare
+def v8():
+    """fibrinojen -> trombin keser -> fibrin ipliği"""
+    lens(34);fon(renk='#6a1230');isik(1.6,1.05);g=np.random.default_rng(9);v,f=kure(1,4);L_=1.55
+    def cub(renk,kn,ic):
+        top=[(0,.40),(-L_,.50),(L_,.50)];V_=[];F_=[];b=0
+        for x,r in top:w=v*(1+gur(v+x*3,1.6,.22))[:,None]*r+[x,0,0];V_.append(w);F_.append(f+b);b+=len(v)
+        me=mesh('fgt',np.concatenate(V_),np.concatenate(F_),mat('fgt'+renk,renk,'#ffffff',.7,.3,ic=ic,tane=.35,tolc=2.5));q=np.linspace(-L_,L_,60);P=np.stack([np.c_[q,.13*np.sin(q*7+a),.13*np.cos(q*7+a)] for a in(0,2.09,4.19)]);tv,tf=tupler(P,.075,6);return me,mesh('fgk',tv,tf,mat('fgk'+kn,kn,'#ffffff',.7,.3,ic=ic))
+    A1,A2=cub('#7fa8ff','#b9cdff',.12);B1,B2=cub('#ffc23e','#ffe59a',.26);km=mesh('kap',*kure(.24,2),mat('kap','#ff5a8a','#ffd8e4',.8,.25,ic=.35))
+    MO=[]
+    for r in range(7):
+        for i in range(9):
+            for s in range(2):MO.append(((i-4)*2*L_*1.16+s*L_*1.16+(r%2)*.7,-.5*s+.35*math.sin(r*2.1),(r-3)*4.1+s*.62-.31))
+    MO=np.array(MO);MO=MO[np.abs(MO[:,0])<13.5];n=len(MO);yr=np.array(sec(n,((-13,13),(-4.5,4),(-17,17)),2.4))
+    while len(yr)<n:yr=np.r_[yr,g.uniform([-13,-4,-17],[13,4,17],(1,3))]
+    # her molekül en yakın yuvasına
+    from scipy.optimize import linear_sum_assignment
+    D=np.linalg.norm(yr[:,None]-MO[None],axis=2);_,es=linear_sum_assignment(D);MO=MO[es];sr=(MO[:,2]+13)/26*.55+np.abs(MO[:,0])/14*.25+g.random(n)*.12;OB=[(ob(A1),ob(A2),ob(B1),ob(B2),[ob(km) for _ in range(2)],g.uniform(-1.2,1.2,3)) for _ in range(n)]
+    # trombin: yarıklı enzim
+    tv,tf=kure(1,5);d=tv@np.array([0,-.55,-.83]);yar=np.exp(-(tv[:,0]/.20)**2)*np.clip(d,0,1);tw=tv*(1+gur(tv,1.5,.26)+gur(tv+4,4.,.09)-.55*yar)[:,None]*1.7;tm=mesh('trm',tw,tf,mat('trm','#3fcf9a','#e0fff2',.8,.3,ic=.12,tane=.4,tolc=1.6));TR=[ob(tm) for _ in range(4)];hd=[np.argsort(sr)[j::4] for j in range(4)]
+    kes=.34+.50*(sr-sr.min())/(sr.max()-sr.min())
+    def kare(u,t):
+        for i,(a,b_,c_,d_,kp,e) in enumerate(OB):
+            q=ss(kes[i],kes[i]+.14,u);k=u>=kes[i];p0=yr[i]+.5*np.sin(t*.8+e*5);p=p0*(1-q)+MO[i]*q+[0,-1.2*math.sin(q*math.pi),0];r=(e+.35*np.sin(t*.9+e*7))*(1-q)
+            for o,g_ in((a,not k),(b_,not k),(c_,k),(d_,k)):o.location=Vector(p);o.rotation_euler=r;o.hide_render=bool(not g_)
+            R_=Euler(r).to_matrix();ay_=ss(kes[i],kes[i]+.10,u)
+            for j,o in enumerate(kp):o.location=Vector(p if not k else p0)+R_@Vector((0,-.42,(.22 if j else -.22)))+Vector(((j-.5)*5*ay_,-3*ay_,2.5*ay_*(j-.5)));o.scale=(1-ay_+1e-3,)*3
+        for j,o in enumerate(TR):
+            h=hd[j];kk=kes[h];kk=np.sort(kk);ii=h[np.argsort(kes[h])];x=float(np.interp(u,kk,np.arange(len(kk))));a=int(x);b_=min(a+1,len(ii)-1);w=ss(0,1,x-a);gel=ss(.14,kk[0],u);p=yr[ii[a]]*(1-w)+yr[ii[b_]]*w;p=p*gel+np.array([(-1)**j*17.,-3,-9+6*j])*(1-gel);o.location=Vector(p+[0,-1.7,1.2]);o.rotation_euler=(.3*math.sin(t*2+j),.3*math.cos(t*1.7+j),.4*math.sin(t+j));o.scale=(1+.07*math.sin(t*9+j),)*3
+        kamera(lerp(38,45,u),lerp(-.22,.20,u),lerp(.12,.04,u),(0,0,0));i=int(np.argmin(np.abs(yr-np.array([.5,-3.5,2.5])).sum(1)));anc('fg',OB[i][0].location);anc('tb',min((o.location for o in TR),key=lambda q:abs(q.x)+.5*abs(q.z)))
+    return kare
+def v9():
+    """oksijeni azalan yarada damar filizlenir"""
+    lens(34);fon(renk='#3a1440');isik(1.7,1.);dip(200,4.5,('#8a5a78','#6a3a5c'),'#3c1838');g=np.random.default_rng(21);seg=[];YL=[]
+    def uz(p,yon,g0,r,der,yl):
+        for i in range(9):
+            yon=yon+g.normal(0,.26,3);yon[1]*=.35;yon/=np.linalg.norm(yon);q=p+yon*1.35;q[1]=float(np.clip(q[1],-2.4,1.));seg.append((p,q,g0,r));yl=yl+[q];p=q;g0+=1.;r*=.93
+            if der and g.random()<.27:uz(p,yon+g.normal(0,.8,3),g0,r*.78,der-1,list(yl))
+        YL.append((np.array(yl),g0))
+    BY=[]
+    for s in(-1,1):
+        z=np.linspace(-22,22,160);e=np.c_[s*(8.0+.7*np.sin(z*.28+s)),-.4+.4*np.sin(z*.4),z];BY.append(e);tup(e,1.35+.10*np.sin(z*1.1),et('by','#e83a42','#b8182a','#ffc0b0',.8,.22,ic=.12,lek=.35,tb=.15),18)
+        for z0 in(-11.5,-6.,-.8,4.8,10.5):i=int(np.argmin(np.abs(z-z0)));p=e[i]-[s*1.0,.3,0];uz(p,np.array([-s*1.,0,g.normal(0,.25)]),0.,.50,2,[p])
+    _,ay,G_,_=dallar(seg,et('yd','#ff4a4e','#d81e30','#ffd0c0',.8,.22,ic=.20,lek=.4,tb=.1),10,.08);mx=G_.max();ucm=mesh('ucm',*kure(.48,3),mat('ucm','#ffb0c8','#ffffff',.9,.25,ic=.25,tane=.4,tolc=3.));UC=[(ob(ucm),y,g0) for y,g0 in YL];o2=o2mesh(.17);O_=[(ob(o2),int(g.integers(len(YL))),g.random(),g.uniform(-1,1,3)) for _ in range(150)];sin_=mesh('sg',*kure(.26,2),mat('sg','#b48cff','#f0e6ff',.8,.3,ic=.6));SG=[(ob(sin_),g.uniform([-3,-2,-12],[3,0,12]),g.random(),g.choice([-1,1])) for _ in range(90)]
+    def kare(u,t):
+        bu=lerp(-.5,mx+1.5,ss(.26,.96,u));ay(np.clip(bu-G_,0,1))
+        for o,y,g0 in UC:
+            b0=g0-(len(y)-1);x=np.clip(bu-b0,0,len(y)-1);o.location=Vector(yol(y,x/(len(y)-1)));o.scale=(ss(0,.4,bu-b0)*(1-.75*ss(0,1.2,bu-g0))+1e-3,)*3
+        for o,i,f,e in O_:
+            y,g0=YL[i];b0=g0-(len(y)-1);ul=np.clip(bu-b0,0,len(y)-1)/(len(y)-1);q=(f+t*.3)%1;w=max(0,(q-.6)/.4);o.location=Vector(yol(y,min(1,q/.6)*ul)+np.array([0,-.75,0])+e*2.2*w);o.rotation_euler=e*3+t;o.scale=(ss(.1,.5,ul)*min(1,q*6)*(1-w)+1e-3,)*3
+        for o,p,f,s in SG:q=(f+t*.42)%1;o.location=Vector(p*(1-q)+np.array([s*7.2,-1.6,p[2]*1.05])*q);o.scale=(math.sin(q*math.pi)*(1-ss(.42,.62,u))+1e-3,)*3
+        kamera(lerp(44,36,u),lerp(.24,-.20,u),lerp(.12,.04,u),(0,0,0));j=int(np.argmin([abs(y[len(y)//2][2]-1.5)+abs(y[len(y)//2][0]) for y,_ in YL]));anc('fil',UC[j][0].location)
+    return kare
 exec(RUN)

@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-26T14:10+03:00",
+ "olusturma": "2026-12-26T14:31+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -353,7 +353,7 @@
    "neden": "videoların %100'i tuttu (eşik 637 izlenme / 48 sa)",
    "olculen": 3,
    "erken": 3,
-   "medyan_48sa": 1039,
+   "medyan_48sa": 1040,
    "tutma_orani": 100,
    "izlenme_yuzde": 69,
    "en_iyi": {
@@ -685,11 +685,11 @@
    "kanal": "Kozmos Lab",
    "seri": "Kozmos Lab · Science in 3D",
    "karar": "ARTIR",
-   "neden": "videoların %75'i tuttu (eşik 230 izlenme / 48 sa)",
-   "olculen": 4,
-   "erken": 2,
-   "medyan_48sa": 306,
-   "tutma_orani": 75,
+   "neden": "videoların %80'i tuttu (eşik 230 izlenme / 48 sa)",
+   "olculen": 5,
+   "erken": 1,
+   "medyan_48sa": 331,
+   "tutma_orani": 80,
    "izlenme_yuzde": 67,
    "en_iyi": {
     "baslik": "A Mosquito Doesn't Bite With 1 Needle — It Uses 6! 🦟🔬 #shorts",
@@ -784,12 +784,12 @@
    "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 1,
    "erken": 0,
-   "medyan_48sa": 571,
+   "medyan_48sa": 573,
    "tutma_orani": 100,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "Termos çayını sıcak tutmaz, ısının yolunu keser ☕ #shorts",
-    "i48": 571
+    "i48": 573
    }
   },
   {
@@ -975,7 +975,7 @@
    "neden": "videoların %75'i tuttu (eşik 333 izlenme / 48 sa)",
    "olculen": 4,
    "erken": 2,
-   "medyan_48sa": 447,
+   "medyan_48sa": 454,
    "tutma_orani": 75,
    "izlenme_yuzde": 85,
    "en_iyi": {
@@ -991,12 +991,12 @@
    "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 1,
    "erken": 0,
-   "medyan_48sa": 103,
+   "medyan_48sa": 106,
    "tutma_orani": 0,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "Korsan gemisini kim sallıyor? 🏴‍☠️ #shorts",
-    "i48": 103
+    "i48": 106
    }
   },
   {
@@ -1226,7 +1226,7 @@
    "neden": "videoların %90'i tuttu (eşik 261 izlenme / 48 sa)",
    "olculen": 10,
    "erken": 3,
-   "medyan_48sa": 1004,
+   "medyan_48sa": 1021,
    "tutma_orani": 90,
    "izlenme_yuzde": 52,
    "en_iyi": {
@@ -1653,12 +1653,12 @@
   {
    "kanal": "Ömür Dediğin",
    "seri": "Eskiden Nasıl Yapılırdı?",
-   "karar": "ARTIR",
-   "neden": "videoların %50'i tuttu (eşik 285 izlenme / 48 sa)",
-   "olculen": 38,
-   "erken": 6,
-   "medyan_48sa": 280,
-   "tutma_orani": 50,
+   "karar": "DEĞİŞTİR",
+   "neden": "son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir",
+   "olculen": 39,
+   "erken": 5,
+   "medyan_48sa": 273,
+   "tutma_orani": 49,
    "izlenme_yuzde": 50,
    "en_iyi": {
     "baslik": "Ninemin sac üstünde pişen köy yufkası 🥖🔥 Eskiden ekmek nasıl yapılırdı?",
@@ -1684,18 +1684,18 @@
   }
  ],
  "esikler": {
+  "TL_TR": 50,
   "Estudio Antiguo": 238,
-  "Camino Salvaje": 50,
-  "Yolu Seç !": 75573,
-  "LVL MAX": 3315,
   "Kozmos Lab": 230,
+  "Antik Stüdyo": 637,
+  "Camino Salvaje": 50,
+  "Wild Path": 50,
+  "LVL MAX": 3315,
   "Kozmos Lab TR": 333,
   "Ömür Dediğin": 285,
-  "TL_TR": 50,
-  "Nasıl Yapıldı": 261,
-  "Wild Path": 50,
   "Ancient Studio": 219,
-  "Antik Stüdyo": 637
+  "Yolu Seç !": 75573,
+  "Nasıl Yapıldı": 261
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1717,7 +1717,7 @@
    },
    "12:00": {
     "n": 5,
-    "medyan": 646
+    "medyan": 650
    },
    "13:00": {
     "n": 10,
@@ -1753,7 +1753,7 @@
    },
    "21:00": {
     "n": 3,
-    "medyan": 1039
+    "medyan": 1040
    },
    "22:00": {
     "n": 5,
@@ -1905,7 +1905,7 @@
    },
    "18:00": {
     "n": 3,
-    "medyan": 138
+    "medyan": 131
    },
    "19:00": {
     "n": 1,
@@ -1916,8 +1916,8 @@
     "medyan": 44
    },
    "22:00": {
-    "n": 5,
-    "medyan": 19
+    "n": 6,
+    "medyan": 50
    }
   },
   "Ömür Dediğin": {
@@ -1934,8 +1934,8 @@
     "medyan": 272
    },
    "22:00": {
-    "n": 2,
-    "medyan": 288
+    "n": 3,
+    "medyan": 37
    }
   },
   "Yolu Seç !": {
@@ -2714,7 +2714,7 @@
   "Estudio Antiguo · İnanç & Kültür Tarihi: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
   "Kozmos Lab · Energy Sources: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Kozmos Lab · Kozmos Lab · Drawing Set: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
-  "Kozmos Lab · Kozmos Lab · Science in 3D: ARTIR — videoların %75'i tuttu (eşik 230 izlenme / 48 sa).",
+  "Kozmos Lab · Kozmos Lab · Science in 3D: ARTIR — videoların %80'i tuttu (eşik 230 izlenme / 48 sa).",
   "Kozmos Lab TR · 8-Bit Bilim: Hayatımızdaki Sistemler: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
   "Kozmos Lab TR · 8-Bit Bilim: Vücudumuzda Ne Oluyor?: ARTIR — videoların %100'i tuttu (eşik 333 izlenme / 48 sa).",
   "Kozmos Lab TR · ASCII Sistem Turu: ARTIR — videoların %50'i tuttu (eşik 333 izlenme / 48 sa).",
@@ -2748,7 +2748,7 @@
   "Yolu Seç ! · Mühürlü Dosya · Bilgi Kartları: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Yolu Seç ! · Yolu Seç · Hayatta Kalma İkilemi: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Yolu Seç ! · Yolu Seç · Isınma Turu: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
-  "Ömür Dediğin · Eskiden Nasıl Yapılırdı?: ARTIR — videoların %50'i tuttu (eşik 285 izlenme / 48 sa).",
+  "Ömür Dediğin · Eskiden Nasıl Yapılırdı?: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
   "Ömür Dediğin · Toprak Uğruna: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
   "Antik Stüdyo: en iyi yayın saati şimdilik 02:00 (medyan 1060 izlenme, 3 video).",
   "Ancient Studio: en iyi yayın saati şimdilik 23:00 (medyan 213 izlenme, 2 video).",

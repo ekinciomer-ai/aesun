@@ -21,9 +21,9 @@ Depo herkese açık: e-posta, hesap, kanal kimliği, şifre yazma.
 5. **Deneme:** `./dene.sh NN_ad CIKTI .35 4 v1:20/200 v1:199/200 ...`; her sahnenin baş, orta ve SON karesine bak (`araclar/pano.py CIKTI.jpg 640 kareler...` tek panoda birleştirir).
 6. **Etiket/efekt:** JSON'a `etiket` [çapa,tr,en,u0,u1,dx,dy], `sayac`, `efekt` (vurus tik isik yirt patla kir islak), `baslik`, `aciklama`, `etiketler`, `ton`.
 7. **Render:** `$SES/NN_ad/kareler.json` = sahne başına uzun olan dilin karesi (TR harf/12,5 sn + 1,31 sn; v7'ye +0,95). `./gonder_render.sh NN_ad` → 14 makine; dal `kozmos-vucut-cikti-NN`. Aynı anda en çok 1 koşan + 1 bekleyen gönder.
-8. **TR ses denetimi:** `tr_ses.py NN_ad` (puan ≤0,86 = bozuk). Bozuk cümleyi SÖZÜNÜ DEĞİŞTİREREK yeniden okut; aynı metin aynı sesi verir. 0,8 sn'den uzun ses düşüşü de bozuktur.
+8. **TR ses denetimi:** (yenilenen cümle: iş adı `..._vKyMa_tr` / `b`, JSON'da `"yeniden":{"M":"a"}`; örnek 03) `tr_ses.py NN_ad` (puan ≤0,86 = bozuk). Bozuk cümleyi SÖZÜNÜ DEĞİŞTİREREK yeniden okut; aynı metin aynı sesi verir. 0,8 sn'den uzun ses düşüşü de bozuktur.
 9. **Kurgu:** `kurgu.py NN_ad tr|en KAYNAK CIKTI 1440`. Kareler dile göre yayılır, render yenilemek gerekmez. Bitmiş dosyada: altyazı, etiket taşması, ses (whisper), süre.
-10. **Teslim:** `/mnt/project-files/vucut-serisi/`; Drive'a 540p faststart önizleme (<7 MB, dosya /home/user altında). Kullanıcı sohbetteki mp4'ü telefonda açamıyor, Drive bağlantısı ver.
+10. **Teslim:** `araclar/teslim.sh VUCUT_NN_AD NN` (kopya, 540p, whisper dökümü, kare panosu). `/mnt/project-files/vucut-serisi/`; Drive klasörü "Kozmos Lab - Vücut Serisi önizleme"ye 540p faststart önizleme (<7 MB, dosya /home/user altında). Kullanıcı sohbetteki mp4'ü telefonda açamıyor, Drive bağlantısı ver.
 11. **Sıra (yalnız `kanal` doluysa):** video dalı `tam/` parçaları → `orman_video.yml adim=sunucuya` → `sunucu/yt_kuyruk/<KOD>.json`. Örnek kart: proje dosyalarında `5to3-hucre/kaynak/KZEN_5TO3_06_KALP.json`. Saatler takvimdeki `tr` ve `en`. Kanal başına günde 8 yükleme.
 
 ## Kurallar

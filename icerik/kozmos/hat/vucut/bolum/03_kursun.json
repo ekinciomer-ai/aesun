@@ -4,7 +4,7 @@
  "sahneler": {
   "v1": {
    "tr": [
-    "Kurşun dokuya girince, sadece kendi genişliğinde bir delik açmaz.",
+    "Dokuya giren kurşun, yalnızca kendi boyunda bir delik açmaz.",
     "Asıl olay bir göz kırpmasından çok daha kısa sürer."
    ],
    "en": [
@@ -16,11 +16,14 @@
      0.3,
      "patla"
     ]
-   ]
+   ],
+   "yeniden": {
+    "0": "b"
+   }
   },
   "v2": {
    "tr": [
-    "Kurşun, önündeki dokuyu ezerek ilerler.",
+    "İlerleyen kurşun, önündeki dokuyu ezer.",
     "Geride kalan bu dar yola kalıcı boşluk denir."
    ],
    "en": [
@@ -52,11 +55,14 @@
      0.1,
      "islak"
     ]
-   ]
+   ],
+   "yeniden": {
+    "0": "a"
+   }
   },
   "v3": {
    "tr": [
-    "Aynı anda doku yanlara savrulur.",
+    "Aynı anda çevredeki doku hızla dışarı itilir.",
     "Birkaç milisaniye için, kurşundan kat kat geniş bir boşluk açılır. Sonra geri kapanır."
    ],
    "en": [
@@ -92,7 +98,10 @@
      0.66,
      "islak"
     ]
-   ]
+   ],
+   "yeniden": {
+    "0": "b"
+   }
   },
   "v4": {
    "tr": [
@@ -127,8 +136,8 @@
   },
   "v5": {
    "tr": [
-    "Karaciğer ise esneyemez.",
-    "Aynı gerilme onu çatlatır. Yani sonucu, kurşunun nereye geldiği belirler."
+    "Ama karaciğer esnek değildir.",
+    "Aynı baskı onu çatlatır. Kısacası, sonucu kurşunun geldiği yer belirler."
    ],
    "en": [
     "The liver can't stretch.",
@@ -150,7 +159,11 @@
      0.32,
      "yirt"
     ]
-   ]
+   ],
+   "yeniden": {
+    "0": "a",
+    "1": "a"
+   }
   },
   "v6": {
    "tr": [

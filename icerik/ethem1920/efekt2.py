@@ -63,7 +63,7 @@ y=an(4,'yozgat',.6); ruzgar(T[4],y-T[4],.12,100,420); f=an(4,'fidye',.45); kagit
 for j in range(12): qq=tt(.09); ekle(bant(R.normal(0,1,len(qq)),500,3000)*np.exp(-qq*40),an(4,'iki',.85)-.55+j*.09,.30,(j%4-1.5)*.4)
 ekle(vur(40,1.6),an(4,'iki',.85)+.55,.7)
 # 5
-b5=an(5,'ethem',.42); s5=an(5,'asi',.86); mars(T[5],b5-T[5]+.5,.42); mars(b5+.5,max(.5,s5-b5-1),.14); nal1(b5,.3); kagit_(s5-.6,.45,.45); damga(s5,.95)
+b5=an(5,'çerkez',.42); s5=an(5,'asi',.86); mars(T[5],b5-T[5]+.5,.42); mars(b5+.5,max(.5,s5-b5-1),.14); nal1(b5,.3); kagit_(s5-.6,.45,.45); damga(s5,.95)
 # 6
 ruzgar(T[6]-.1,D[6]+.2,.34,280,1000)
 z=.25

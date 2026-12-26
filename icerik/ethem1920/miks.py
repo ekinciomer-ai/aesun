@@ -56,6 +56,6 @@ while N / SR - len(mz) / SR > 2: mz = uzat(mz, min(N / SR, len(mz) / SR + 14))
 mz = np.pad(mz, ((0, max(0, N - len(mz))), (0, 0)))
 mz = mz[:N] / np.sqrt(np.mean(mz ** 2)) * 10 ** (-21 / 20); mz[-int(1.2 * SR):] *= np.linspace(1, 0, int(1.2 * SR))[:, None]
 e = np.convolve(np.abs(an), np.ones(4800) / 4800, 'same'); d = np.clip(e / .03, 0, 1); d = np.convolve(d, np.ones(9600) / 9600, 'same')
-o = an[:, None] + mz * (1 - .52 * d)[:, None] + fx * (.95 - .45 * d)[:, None]
+o = an[:, None] + mz * (1 - .42 * d)[:, None] + fx * (.95 - .45 * d)[:, None]
 wavfile.write('/tmp/_m.wav', SR, (np.clip(o / max(1, np.abs(o).max() / .97), -1, 1) * 32767).astype(np.int16))
 subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', '/tmp/_m.wav', '-af', 'loudnorm=I=-14:TP=-3:LRA=9,apad=pad_dur=4', '-ar', str(SR), '-t', f'{T[-1]:.4f}', sys.argv[4]], check=True); print('miks', T[-1])

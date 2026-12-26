@@ -136,7 +136,7 @@ class S2(Scene):
         if k > 0.66: L.append((self._dunya(-3.6, 1.0, 0.9), _t("SU ÜSTÜNDE KAYIYOR")))
         return L
     def particles(self, t):
-        su = self._su(t); r = np.random.default_rng(int(t*12)); out = []
+        su = self._su(t); r = np.random.default_rng(int(max(t, 0)*12)); out = []
         if su < 0.35:
             n = int(46*min(1, self._v(t)/1.6)*(1-su)); q = r.uniform(-1.2, 1.9, n)
             if n: out.append((np.array([self._dunya(a, 0.14+abs(r.normal(0, 0.22)), 0.75+r.uniform(0, 0.6)) for a in q]), np.full(n, ord('*')), np.array([0.92, 0.25, 0.10])))

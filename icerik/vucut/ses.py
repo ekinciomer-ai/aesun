@@ -43,5 +43,5 @@ def miks(b, SES, FON, cik):
     e = np.abs(vox).max(1)[::100]; g = uf(mf((e > .02).astype(float), 130), 90); g = np.interp(np.arange(N), np.arange(len(g)) * 100, g)[:, None]; fon *= 1 - .45 * g; fx *= 1 - .3 * g
     y = np.tanh((vox + fon + fx) * 1.1); h = cik + ".ham.wav"; w = wave.open(h, "wb"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(y, -1, 1) * 32000).astype(np.int16).tobytes()); w.close()
     q = subprocess.run(["ffmpeg", "-i", h, "-af", "ebur128=framelog=quiet", "-f", "null", "-"], capture_output=True, text=True).stderr; lu = float(q.split("I:")[-1].split("LUFS")[0])
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", h, "-af", f"volume={-14 - lu:.2f}dB,alimiter=limit=0.84:attack=2:release=60:level=0", "-ar", "44100", cik], check=True); os.remove(h)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", h, "-af", f"volume={-14 - lu:.2f}dB,alimiter=limit=0.76:attack=2:release=60:level=0", "-ar", "44100", cik], check=True); os.remove(h)
     r = lambda q: 20 * np.log10(np.sqrt((q ** 2).mean()) + 1e-9); print("dB vox %.1f fon %.1f fx %.1f" % (r(vox), r(fon), r(fx)))

@@ -209,7 +209,7 @@ def sinir(a, Y, kilif=True, r=10, renk="#e8c860"):
 
 
 # ---------- damar içi ----------
-@FC(4)
+@FC(14)
 def damar_zemin(ac=1.):
     a = np.zeros((H, W, 3), np.uint8); a[:] = boya(.5 + .1 * np.sin(XX / 7 + 2 * np.sin(YY / 11)), ramp("#c8606a")); R = 118 * ac; m = np.abs(YY - 320) < R; q = np.abs(YY - 320) / R; a[m] = boya(.52 - .35 * q ** 2, ramp("#8a1a2c"))[m]
     for s in (-1, 1):
@@ -275,3 +275,37 @@ def soba():
     ust(a, sekil(spl([(-30, 206), (140, 206), (158, 220), (160, 420), (150, 520), (-30, 520)], 6), 30, d_)); ust(a, sekil([(-30, 212), (170, 212), (170, 228), (-30, 228)], 7, ramp("#565c68"))); ust(a, sekil([(10, 330), (112, 330), (112, 430), (10, 430)], 8, ramp("#4a505c")))
     for i in range(3): boyar(a, lambda d: d.rounded_rectangle([22, 346 + i * 26, 100, 358 + i * 26], 5, fill=(*C("#ff8a2a"), 255), outline=(*INK, 255), width=2))
     ust(a, sekil([(16, 520), (34, 520), (30, 580), (18, 580)], 6, d_)); ust(a, sekil([(120, 520), (138, 520), (136, 580), (124, 580)], 6, d_)); return a
+
+
+# ---------- ortak nesneler ----------
+@FC(12)
+def mikrop(kare=0, renk="#7ac83a"):
+    n = 34; p = [(17 + (13 if i % 2 else 8.5) * math.cos(i / 18 * 6.283 + kare * .05), 17 + (13 if i % 2 else 8.5) * math.sin(i / 18 * 6.283 + kare * .05)) for i in range(18)]; im = Image.fromarray(sekil(p, 9, ramp(renk), w=n, h=n, blur=1)); d = ImageDraw.Draw(im)
+    for x in (13, 21): d.rectangle([x - 2, 14, x + 1, 17], fill=(255, 255, 255, 255)); d.rectangle([x - 1, 15, x, 17], fill=INK)
+    d.line([13, 13, 17, 14], fill=INK); d.line([17, 14, 21, 13], fill=INK); d.line([14, 22, 20, 22], fill=INK, width=2); return np.asarray(im)
+def simsek(a, p0, p1, t, c=(255, 240, 90), n=9, g=16, w=3):
+    r = np.random.default_rng(int(t * 18)); q = [(lerp(p0[0], p1[0], i / n) + (r.uniform(-g, g) if 0 < i < n else 0), lerp(p0[1], p1[1], i / n) + (r.uniform(-g, g) if 0 < i < n else 0)) for i in range(n + 1)]; boyar(a, lambda d: (d.line(q, fill=INK, width=w + 4), d.line(q, fill=c, width=w), d.line(q, fill=(255, 255, 255), width=1)))
+def carpi(a, x, y, r=26, c="#ff3a4a", w=9): boyar(a, lambda d: [(d.line([x - r, y - r * s, x + r, y + r * s], fill=INK, width=w + 5), d.line([x - r, y - r * s, x + r, y + r * s], fill=C(c), width=w)) for s in (-1, 1)])
+def cubuk(h, x, y, w, p, ad, c):
+    """yazı katmanına dolum göstergesi"""
+    kutu(h, x, y, w, 46); yaz(h, x + 8, y + 1, ad, kon=None); boyar(h, lambda d: (d.rectangle([x + 8, y + 32, x + w - 8, y + 40], fill=C("#120a22")), d.rectangle([x + 8, y + 32, x + 8 + (w - 16) * min(1, max(0, p)), y + 40], fill=C(c))))
+@FC(8)
+def dondurma(isirik=0):
+    """külahta Maraş dondurması 110x190; isirik 0..3"""
+    w, h = 110, 190; a = np.zeros((h, w, 4), np.uint8)
+    def u(s): m = s[..., 3] > 0; a[m] = s[m]
+    u(sekil([(30, 92), (80, 92), (56, 186)], 20, ramp("#d8964a"), [([(34 + i * 12, 94), (52 + i * 5, 150)], 1.5, 3) for i in range(4)] + [([(78 - i * 12, 94), (58 - i * 4, 150)], 1.5, 3) for i in range(4)], w=w, h=h)); u(sekil(spl([(26, 86), (84, 86), (86, 98), (55, 102), (24, 98)]), 8, ramp("#e8ac60"), w=w, h=h))
+    u(sekil(spl([(24, 88), (18, 56), (32, 22), (56, 10), (80, 22), (92, 56), (86, 88), (56, 94)]), 34, ramp("#fff2dc", 6, .3), [(spl([(28, 60), (54, 70), (84, 54)], 8, False), 4, 4), (spl([(34, 36), (56, 44), (78, 32)], 8, False), 4, 4)], w=w, h=h))
+    r = np.random.default_rng(3); im = Image.fromarray(a); d = ImageDraw.Draw(im); [d.rectangle([x, y, x + 3, y + 1], fill=C("#6aa83a")) for x, y in zip(r.integers(30, 78, 16), r.integers(18, 62, 16))]; a = np.array(im)
+    y, x = np.mgrid[0:h, 0:w]
+    for i in range(isirik): cx, cy = [(28, 14), (52, 8), (80, 18)][i]; m = np.hypot(x - cx, y - cy) < 20; k = m & (a[..., 3] > 0) & (np.hypot(x - cx, y - cy) > 17); a[k, :3] = C("#c8a890"); a[np.hypot(x - cx, y - cy) < 17.5, 3] = 0
+    return a
+@FC(2)
+def mutfak():
+    """çinili Türk mutfağı"""
+    a = np.zeros((H, W, 3), np.uint8); n = gf(np.random.default_rng(4).normal(size=(H, W)), 4); n /= n.std(); a[:] = boya(.62 + n * .05, ramp("#e8d2a0", 6, .4))
+    def g(d):
+        for y in range(9):
+            for x in range(9): X, Y = x * 44 - 14, 250 + y * 44; d.rectangle([X, Y, X + 42, Y + 42], fill=C("#e8f0f4"), outline=C("#8aa0b4")); c = C("#2a6ab0") if (x + y) % 2 else C("#1a9aa0"); d.polygon([(X + 21, Y + 5), (X + 37, Y + 21), (X + 21, Y + 37), (X + 5, Y + 21)], fill=c); d.polygon([(X + 21, Y + 13), (X + 29, Y + 21), (X + 21, Y + 29), (X + 13, Y + 21)], fill=C("#d8403a")); [d.rectangle([X + i, Y + j, X + i + 5, Y + j + 5], fill=c) for i, j in ((1, 1), (36, 1), (1, 36), (36, 36))]
+        d.rectangle([-1, 150, 361, 160], fill=C("#8a5a30"), outline=INK); [(d.ellipse([20 + i * 60, 104, 60 + i * 60, 150], fill=C(c), outline=INK, width=2), d.rectangle([28 + i * 60, 96, 52 + i * 60, 108], fill=C("#c8a060"), outline=INK, width=2)) for i, c in enumerate(("#c23a3a", "#e0a030", "#6a9a3a", "#b0582a", "#c23a3a", "#e8c860"))]
+    boyar(a, g); return a

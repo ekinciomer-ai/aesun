@@ -7,6 +7,8 @@ Depo herkese açık: e-posta, hesap, kanal kimliği, şifre yazma.
 `takvim.json` tek doğru kaynak. `durum`: planli → uretimde → ses_bekliyor → render → hazir → sirada. Her adımda güncelle ve push et.
 `kanal` boşsa kullanıcı kanalı onaylamamıştır: `sunucu/yt_kuyruk` kartı YAZMA; videoyu üret, Drive önizlemesini ver.
 
+`sahip: sohbet` olan bölümleri (01-04) proje sohbeti bitirir; günlük görev onlara dokunmaz.
+
 ## Kurulum (yeni makine, ~5 dk)
 - Klon: `git clone --depth 1 --filter=blob:none --no-checkout`, sonra sparse: `/icerik/kozmos/hat/vucut/`, `/sunucu/vox_kuyruk/cikti/*kozmos_vucut*`, `/sunucu/yt_kuyruk/`. Sparse dışına yazarken `git add --sparse`.
 - `/home/user/v/venv` (Python 3.13): bpy numpy scipy scikit-image opencv-python-headless pillow soundfile kokoro-onnx sherpa-onnx. Kokoro modeli ve sherpa-onnx whisper-small GitHub releases'tan (`/home/user/v/tts`, `/home/user/v/asr`). Inter fontu: apt fonts-inter.
@@ -14,9 +16,9 @@ Depo herkese açık: e-posta, hesap, kanal kimliği, şifre yazma.
 ## Bir bölümün adımları
 1. **Kaynak:** her iddiayı açılmış bir sayfadan doğrula (StatPearls, NHS, AAD, NIH vb.). Doğrulanmayan cümle yazılmaz. Kaynak adını `aciklama`ya koy.
 2. **Metin:** `bolum/NN_ad.json`, v1..v7, sahne başına TR ve EN iki cümle grubu. Kısa, düz cümle; v1 şaşırtan gerçek, v7 pratik uyarı. EN ~45 sn, TR ~650-700 harf. Kısaltmalar okunduğu gibi (U V B), ekranda KIS sözlüğü düzeltir.
-3. **Ses:** EN Kokoro am_michael, yerel: `$SES/NN_ad/vK_en_i.wav`. TR: `sunucu/vox_kuyruk/kozmos_vucut_NN_ad_vK_tr.json` (`cb_charon`, gruplar arası `[dur 0.6]`; örnek: `vox_kuyruk/alindi/kozmos_vucut_01_*`). 1-3 saat sürer, beklerken sahneleri kur.
+3. **Ses:** EN Kokoro am_michael, yerel (`araclar/ses_en.py NN_ad`): `$SES/NN_ad/vK_en_i.wav`. TR: `sunucu/vox_kuyruk/kozmos_vucut_NN_ad_vK_tr.json` (`cb_charon`, gruplar arası `[dur 0.6]`; örnek: `vox_kuyruk/alindi/kozmos_vucut_01_*`). 1-3 saat sürer, beklerken sahneleri kur.
 4. **Sahne:** `bolum/NN_ad.py`; kit.py üstünde `vK()` → `kare(u,t)`, keyframe yok, `anc(ad,(x,y,z))` etiket çapası. Işıklar ve malzeme kit'te: `Blok` (deri kesiti), `vet`, `et`, `mat(camsi)`, `tupler`, `ALY`, `Isin`, `Film`. Zemin koyu kırmızı, doku ıslak ve damarlı.
-5. **Deneme:** `./dene.sh NN_ad CIKTI .35 4 v1:20/200 v1:199/200 ...`; her sahnenin baş, orta ve SON karesine bak.
+5. **Deneme:** `./dene.sh NN_ad CIKTI .35 4 v1:20/200 v1:199/200 ...`; her sahnenin baş, orta ve SON karesine bak (`araclar/pano.py CIKTI.jpg 640 kareler...` tek panoda birleştirir).
 6. **Etiket/efekt:** JSON'a `etiket` [çapa,tr,en,u0,u1,dx,dy], `sayac`, `efekt` (vurus tik isik yirt patla kir islak), `baslik`, `aciklama`, `etiketler`, `ton`.
 7. **Render:** `$SES/NN_ad/kareler.json` = sahne başına uzun olan dilin karesi (TR harf/12,5 sn + 1,31 sn; v7'ye +0,95). `./gonder_render.sh NN_ad` → 14 makine; dal `kozmos-vucut-cikti-NN`. Aynı anda en çok 1 koşan + 1 bekleyen gönder.
 8. **TR ses denetimi:** `tr_ses.py NN_ad` (puan ≤0,86 = bozuk). Bozuk cümleyi SÖZÜNÜ DEĞİŞTİREREK yeniden okut; aynı metin aynı sesi verir. 0,8 sn'den uzun ses düşüşü de bozuktur.

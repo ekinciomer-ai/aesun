@@ -19,7 +19,7 @@ class Kare:
     def saat(s, m, t): sayac(s.h, m, t)
     def buyuk(s, m, p, x=180, y=140, r=(255, 226, 110)): p > 0 and yaz(s.h, x, y - int(6 * (1 - eout(p))), m, r, 48, True, k=3)
     def uyari(s, m, p=1, c="#c01c30", y=418):
-        if p > 0: w = int(fnt(48).getlength(m)) + 36; kutu(s.h, 180 - w // 2, y, w, 62, C(c), INK, mix(C(c), (255, 255, 255), .5)); yaz(s.h, 180, y + 6, m, (255, 255, 255), 48, True)
+        if p > 0: b = 48 if fnt(48).getlength(m) < 300 else 40; w = int(fnt(b).getlength(m)) + 36; kutu(s.h, 180 - w // 2, y, w, 62, C(c), INK, mix(C(c), (255, 255, 255), .5)); yaz(s.h, 180, y + (6 if b == 48 else 10), m, (255, 255, 255), b, True)
     def bitir(s):
         o = kamera(s.a, *s.cam); m = (s.h != K_).any(2)
         if m.any(): m3 = m.repeat(3, 0).repeat(3, 1); o[m3] = s.h.repeat(3, 0).repeat(3, 1)[m3]

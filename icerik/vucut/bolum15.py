@@ -44,7 +44,7 @@ def s4(f, t, d, k):
 def s5(f, t, d, k):
     g = k("Bacak") - .3; q = ease((t - g) / 1.8)
     if t < g: a = f.a; a[:] = damar_zemin(1.); akis(a, t); [hucre(a, alyuvar(int(t * 6 + i) % 16, 14), 180 + (i - 4) * 14 * ((t * .7 + i / 9) % 1), 202 - 170 * ((t * .7 + i / 9) % 1)) for i in range(9)]; m = (np.abs(XX - 180 + 6 * np.sin(YY / 5)) < 22) & (YY < 218) & (YY > 160); a[m] = C("#5a0a18"); [top(a, 30 + (i * 41) % 320, 208 + 6 * math.sin(t * 5 + i), 6, C(ZHR)) for i in range(14)]; f.kam(t, g, (180, 280, 1.1), (180, 220, 1.5)); f.et("DUVAR BOZULUR", 180, 440, 180, 204, ac(t, .5), C(ZHR))
-    else: tarlada(f.a, t, 0, 0, round(15 * q), q); isirik(f.a); f.kam(t - g, d - g, (180, 330, 1.05), (185, 400, 1.35), .3); yuzkart(f.h, "bagir" if int(t * 2) % 2 else "sik"); f.et("ŞİŞER VE MORARIR", 180, 150, 180, 420, ac(t, g + .5), C("#e0b0ff"))
+    else: tarlada(f.a, t, 0, 0, round(15 * q), q); isirik(f.a); f.kam(t - g, d - g, (180, 330, 1.05), (185, 400, 1.35), .3); yuzkart(f.h, "bagir" if int(t * 2) % 2 else "sik"); f.et("ŞİŞER VE MORARIR", 236, 150, 190, 420, ac(t, g + .5), C("#e0b0ff"))
 
 
 @B

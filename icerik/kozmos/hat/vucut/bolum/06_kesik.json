@@ -64,6 +64,50 @@
     ]
    ]
   },
+  "v8": {
+   "tr": [
+    "Kanda, fibrinojen adlı çözünmüş bir protein dolaşır.",
+    "Trombin enzimi onu keser. Kesilen parçalar uç uca tutunur ve ipliğe dönüşür."
+   ],
+   "en": [
+    "Your blood carries a dissolved protein called fibrinogen.",
+    "An enzyme named thrombin cuts it. The cut pieces lock end to end, and become threads."
+   ],
+   "etiket": [
+    [
+     "fg",
+     "fibrinojen",
+     "fibrinogen",
+     0.06,
+     0.4,
+     -60,
+     -360
+    ],
+    [
+     "tb",
+     "trombin",
+     "thrombin",
+     0.46,
+     0.8,
+     100,
+     -380
+    ]
+   ],
+   "efekt": [
+    [
+     0.44,
+     "tik"
+    ],
+    [
+     0.54,
+     "tik"
+    ],
+    [
+     0.64,
+     "tik"
+    ]
+   ]
+  },
   "v3": {
    "tr": [
     "Sonra fibrin iplikleri, bir ağ gibi örülür.",
@@ -123,6 +167,37 @@
    "efekt": [
     [
      0.3,
+     "islak"
+    ],
+    [
+     0.65,
+     "islak"
+    ]
+   ]
+  },
+  "v9": {
+   "tr": [
+    "Yaranın içinde oksijen azalır. Bu bir alarmdır.",
+    "En yakın damarlar filiz verir. Taze kan, yaraya yeni yollardan ulaşır."
+   ],
+   "en": [
+    "Inside the wound, oxygen runs low, and that's an alarm.",
+    "Nearby vessels start to sprout. Fresh blood reaches the wound through new routes."
+   ],
+   "etiket": [
+    [
+     "fil",
+     "damar filizi",
+     "vessel sprout",
+     0.4,
+     0.95,
+     100,
+     -380
+    ]
+   ],
+   "efekt": [
+    [
+     0.35,
      "islak"
     ],
     [

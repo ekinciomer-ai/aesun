@@ -105,6 +105,46 @@
     ]
    ]
   },
+  "v8": {
+   "tr": [
+    "Ölen hücrelerin çevresinde, kan akışının yavaşladığı bir halka oluşur.",
+    "Bu halka hâlâ kurtulabilir. Ama enfeksiyon kapar ya da şişerse, o da ölür."
+   ],
+   "en": [
+    "Around the dead cells, there's a ring where blood flow slows down.",
+    "That ring can still be saved. But infection or swelling can kill it too."
+   ],
+   "etiket": [
+    [
+     "olu",
+     "ölü bölge",
+     "dead zone",
+     0.1,
+     0.5,
+     -60,
+     -360
+    ],
+    [
+     "halka",
+     "kurtulabilir halka",
+     "ring that can recover",
+     0.54,
+     0.96,
+     100,
+     420
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "islak"
+    ],
+    [
+     0.54,
+     "isik"
+    ]
+   ]
+  },
   "v4": {
    "tr": [
     "Hemen altta, kılcal damarlar sızdırmaya başlar.",
@@ -209,6 +249,46 @@
     ]
    ]
   },
+  "v9": {
+   "tr": [
+    "Yeni deri, ter bezlerinin kanallarından doğar.",
+    "Kanalı döşeyen hücreler çoğalır, yüzeye tırmanır ve yarayı örter."
+   ],
+   "en": [
+    "New skin starts inside your sweat ducts.",
+    "The cells lining them multiply, climb to the surface, and cover the wound."
+   ],
+   "etiket": [
+    [
+     "ter",
+     "ter bezi kanalı",
+     "sweat duct",
+     0.08,
+     0.46,
+     120,
+     380
+    ],
+    [
+     "hu",
+     "yeni deri hücreleri",
+     "new skin cells",
+     0.54,
+     0.96,
+     -60,
+     -380
+    ]
+   ],
+   "efekt": [
+    [
+     0.2,
+     "islak"
+    ],
+    [
+     0.6,
+     "isik"
+    ]
+   ]
+  },
   "v7": {
    "tr": [
     "Yüzeysel bir yanık, bir iki haftada yenilenir.",
@@ -242,8 +322,8 @@
   "en": "Why a burn keeps going after you let go 🔥 #shorts"
  },
  "aciklama": {
-  "tr": "Sıcak tavaya değen parmakta ısı derine inmeye devam eder. Sinir uçları alarm verir, hücrelerin proteinleri bozulur, damarlar plazma sızdırır ve su kabarcığı oluşur.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Mavi damar, oksijeni az kanı göstermek içindir. Bilgilendirme amaçlıdır, tıbbi tavsiye değildir.\nKaynaklar: NHS (Burns and scalds), MedlinePlus (Burns), Merck Manual (Burns), PMC7951672, PMC9563909, Frontiers in Neuroscience 2021 (TRPV1).",
-  "en": "After a hot pan touches your finger, heat keeps moving deeper. Nerve endings fire, proteins inside cells break down, vessels leak plasma and a blister forms.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. Blue marks oxygen-poor blood for clarity. For information only, not medical advice.\nSources: NHS (Burns and scalds), MedlinePlus (Burns), Merck Manual (Burns), PMC7951672, PMC9563909, Frontiers in Neuroscience 2021 (TRPV1)."
+  "tr": "Sıcak tavaya değen parmakta ısı derine inmeye devam eder. Sinir uçları alarm verir, hücrelerin proteinleri bozulur, damarlar plazma sızdırır ve su kabarcığı oluşur.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Mavi damar, oksijeni az kanı göstermek içindir. Bilgilendirme amaçlıdır, tıbbi tavsiye değildir.\nKaynaklar: NHS (Burns and scalds), MedlinePlus (Burns), Merck Manual (Burns), PMC421790, PMC7951672, PMC9563909, Frontiers in Neuroscience 2021 (TRPV1).",
+  "en": "After a hot pan touches your finger, heat keeps moving deeper. Nerve endings fire, proteins inside cells break down, vessels leak plasma and a blister forms.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. Blue marks oxygen-poor blood for clarity. For information only, not medical advice.\nSources: NHS (Burns and scalds), MedlinePlus (Burns), Merck Manual (Burns), PMC421790, PMC7951672, PMC9563909, Frontiers in Neuroscience 2021 (TRPV1)."
  },
  "etiketler": {
   "tr": [

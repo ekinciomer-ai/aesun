@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Kozmos Lab · Çizim Seti · Kartla ödemenin yolculuğu</title>
+<link rel="stylesheet" href="lib/pafta.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head><body>
+<script type="module">
+import {pafta} from './lib/pafta.js';
+const KQ=new URLSearchParams(location.search).get('kare')||'kapak';
+const P = pafta({ad:'Kartla Ödeme', no:'KZ-KRT-001', kart:'ÖDEME · KASADAN BANKAYA', golge:46, zemin:KQ==='kapak'?-.5:-7,
+  fazlar:[['SOR','--in'],['ONAYLA','--co'],['AYIR','--pw'],['HESAPLAŞ','--blue']], ticks:['kart','kasa','ağ','banka','mağaza']}, {
+  kapak:{on:[0,1], ortho:56, cam:[34,46,58], look:[-3.2,2.4,0], sheet:'1 / 3', scale:'TEMSİLİ',
+    h1:'Para değil, <em>soru</em> gider.',
+    lede:'Kasada geçen birkaç saniyede para taşınmaz. Bankalar arasında yalnız bir soru ve cevabı dolaşır.',
+    figtag:'FIG. 01', figtxt:'Kartla ödeme · genel görünüş', figshow:'AKIŞ · İSTEK', pn:'01–04', pt:'Tüm yol', pq:'"sor, ilet, cevapla"'},
+  onay:{on:[1], cam:[3,6,27], look:[0,-.3,0], fov:44, sheet:'2 / 3', scale:'TEMSİLİ',
+    h1:'Bankanın <em>tek cevabı</em>.',
+    lede:'Banka kartı ve bakiyeyi kontrol eder, sonra evet ya da hayır der. Evet cevabının adı onay kodudur.',
+    figtag:'FIG. 02', figtxt:'Onay isteği ve cevabı', figshow:'KESİT · ONAY', pn:'01–04', pt:'Onay', pq:'"kontrol et, cevapla"'},
+  hesap:{on:[2,3], dark:true, cam:[3,7,26], look:[0,-.2,0], fov:44, sheet:'3 / 3', scale:'TEMSİLİ',
+    h1:'Para <em>sonradan</em> geçer.',
+    lede:'Onaylanan tutar hesapta ayrılır. Bankalar biriken işlemleri toplayıp aralarındaki farkı öder.',
+    figtag:'FIG. 03', figtxt:'Bankalar arası hesaplaşma · gece paftası', figshow:'KESİT · PARA', pn:'01–04', pt:'Hesaplaşma', pq:'"ayır, topla, öde"'},
+});
+const {THREE, KARE, M, box, cyl, rod, pipe, ghost, arrow, heat, mat, add} = P;
+let LBL=[], NOTES=[];
+const YA=[0,0,Math.PI/2], ZA=[Math.PI/2,0,0], isik=(c,k=.8)=>mat(c,{emissive:c,emissiveIntensity:k});
+const beyaz=mat(0xf8fafc,{roughness:.6}), mavi=mat(0x2563eb,{roughness:.4}), tur=mat(0xf08a1c,{roughness:.4}), altin=mat(0xf5b83d,{metalness:.75,roughness:.3}), yesil=isik(0x22c55e,.5), koyu=mat(0x1f2937,{roughness:.6});
+function grup(x,y,z,rot=[0,0,0],s=1){ const g=new THREE.Group(); P.S.add(g); g.position.set(x,y,z); g.rotation.set(...rot); g.scale.setScalar(s); return g; }
+const kut=(g,w,h,d,m,p,e=.7)=>add(new THREE.BoxGeometry(w,h,d),m,p,{edge:e,parent:g});
+// kart (yüzü +z), kart okuyucu, banka binası, yol
+function kart(x,y,z,s=1,rot=[0,0,0]){ const g=grup(x,y,z,rot,s); kut(g,3.4,2.1,.1,mavi,[0,0,0],.9); kut(g,.62,.5,.04,altin,[-1,.25,.07],.7); kut(g,3.4,.02,.02,mavi,[0,0,0],0); for(let i=0;i<4;i++) kut(g,.52,.14,.03,beyaz,[-1.1+i*.72,-.4,.06],0); kut(g,1.1,.12,.03,beyaz,[-.8,-.75,.06],0); for(const [k,m] of [[0,tur],[.36,mat(0xfbbf24)]]) add(new THREE.CylinderGeometry(.3,.3,.03,28),m,[.95+k,-.68,.07+k*.05],{rot:ZA,edge:.4,thr:40,parent:g}); return g; }
+function pos(x,y,z,s=1,rot=[-.3,0,0],ekran=isik(0x7dd3fc,.45)){ const g=grup(x,y,z,rot,s); kut(g,2.6,4.6,.9,koyu,[0,2.3,0],.9); kut(g,2.1,1.35,.06,ekran,[0,3.6,.48],.7); for(let r=0;r<4;r++) for(let c=0;c<3;c++) kut(g,.5,.34,.12,r===3?[mat(0xe2482d),mat(0xfbbf24),mat(0x22c55e)][c]:beyaz,[-.68+c*.68,2.3-r*.5,.5],.5); return g; }
+function banka(x,z,s=1,{y=0,cati=mavi,w=7}={}){ const g=grup(x,y,z,[0,0,0],s); kut(g,w+1,.4,5.4,M.concrete,[0,.2,0]); kut(g,w+.4,.35,4.8,M.concrete,[0,.56,0]); kut(g,w-1.2,3.6,3.4,beyaz,[0,2.5,-.3]); const n=5; for(let i=0;i<n;i++) add(new THREE.CylinderGeometry(.3,.34,3.5,24),beyaz,[-w/2+.5+i*(w-1)/(n-1),2.5,1.9],{edge:.6,thr:40,parent:g}); kut(g,w+.4,.5,4.9,beyaz,[0,4.5,0],.8); const t=new THREE.Shape(); t.moveTo(-w/2-.3,0); t.lineTo(w/2+.3,0); t.lineTo(0,1.7); t.closePath(); const o=add(new THREE.ExtrudeGeometry(t,{depth:4.8,bevelEnabled:false}),cati,[0,4.76,-2.4],{edge:.9,parent:g}); add(new THREE.CylinderGeometry(.42,.42,.12,28),altin,[0,5.4,2.45],{rot:ZA,edge:.6,thr:40,parent:g}); kut(g,1.2,2.2,.1,koyu,[0,1.8,1.45],.6); return g; }
+function yol(pts,m,n,top,{r=.13,b=.32}={}){ pipe(pts,r,m,60); const c=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)),false,'catmullrom',.1); for(let i=0;i<n;i++){ const p=c.getPointAt((i+.5)/n); add(new THREE.SphereGeometry(b,16,12),top,[p.x,p.y,p.z],{edge:0}); } }
+const para=(x,y,z,n,m=altin,r=.72)=>{ for(let i=0;i<n;i++) add(new THREE.CylinderGeometry(r,r,.26,34),m,[x+(i%3-1)*.05,y+.13+i*.28,z+(i%2)*.05],{edge:.8,thr:40}); };
+function fis(x,y,z,s=1,rot=[0,0,0],m=beyaz){ const g=grup(x,y,z,rot,s); kut(g,1.5,2.1,.05,m,[0,0,0],.9); for(let i=0;i<4;i++) kut(g,i===3?.6:1.05-.15*(i%2),.1,.03,i===3?tur:mat(0x94a3b8),[i===3?.25:-.1,.68-i*.42,.04],0); return g; }
+
+if (KARE==='kapak'){
+  box(50,.5,30,M.slab,[0,-.25,0],{edge:.4});
+  // mağaza: tezgâh, tente, cihaz
+  const Mx=-16,Mz=7; box(11,.3,9,M.concrete,[Mx,.15,Mz],{edge:.6}); box(10,6.4,.4,beyaz,[Mx,3.4,Mz-4],{edge:.8}); box(.4,6.4,8,beyaz,[Mx-4.9,3.4,Mz],{edge:.8}); for(let i=0;i<8;i++) box(1.28,.22,3.4,i%2?beyaz:tur,[Mx-4.5+i*1.28,6.7,Mz-2.4],{edge:.6,rot:[.28,0,0]}); for(let r=0;r<2;r++){ box(8.4,.2,1.3,M.frame,[Mx+.2,3.1+r*1.6,Mz-3.2],{edge:.5}); for(let i=0;i<7;i++) box(.7,.9,.7,[mavi,tur,mat(0x22c55e),mat(0xfbbf24)][(i+r)%4],[Mx-3.4+i*1.15,3.66+r*1.6,Mz-3.1],{edge:.6}); }
+  box(7,2.6,2.4,mat(0xc98f55,{roughness:.7}),[Mx+.6,1.6,Mz+1.2],{edge:.8}); pos(Mx+2,2.9,Mz+1.2,.85,[-.45,.45,0]); kart(Mx+.2,5.2,Mz+2.6,.85,[-.5,.5,.12]);
+  // bankalar + kart ağı
+  banka(-11,-8.4,1.05,{cati:mat(0x0ea5e9,{roughness:.4})}); banka(16.6,5.8,1.15,{cati:tur});
+  const Ax=6,Az=-7; cyl(4.4,4.6,.5,M.concrete,[Ax,.25,Az],{edge:.7}); add(new THREE.SphereGeometry(2.5,40,28),mat(0x2563eb,{roughness:.35}),[Ax,3.6,Az],{edge:0}); for(const r of [[Math.PI/2,0,0],[Math.PI/2,.9,0],[Math.PI/2,-.9,0],[0,0,0],[0,.8,0],[0,-.8,0]]) add(new THREE.TorusGeometry(2.55,.06,10,70),beyaz,[Ax,3.6,Az],{rot:r,edge:0}); for(let i=0;i<6;i++){ const a=i/6*6.283; box(1.1,2.4,1.1,M.motor,[Ax+Math.cos(a)*3.7,1.6,Az+Math.sin(a)*3.7],{edge:.8}); add(new THREE.SphereGeometry(.13,10,8),yesil,[Ax+Math.cos(a)*3.7,2.3,Az+Math.sin(a)*3.7+.6],{edge:0}); }
+  const gk=mat(0x7dd3fc), gt=isik(0x0ea5e9,.4), dk=mat(0xfdba74), dt=isik(0xf08a1c,.4);
+  yol([[Mx+3,3.6,Mz-.4],[-10,2.6,3.4],[-9,.8,-1],[-10,.9,-4.4]],gk,6,gt); yol([[-6.4,1,-8.6],[-3,.7,-9.6],[-.4,.8,-9],[1.6,1.2,-8]],gk,5,gt); yol([[10,1.2,-7.6],[14,.8,-6.6],[17.4,.8,-3],[17.6,1,1.8]],gk,6,gt);
+  yol([[13.4,1,2.6],[11.6,.7,-1.4],[9.4,.8,-3.4]],dk,4,dt); yol([[2.6,1,-4.4],[-1.6,.6,-4.8],[-5.8,.8,-6]],dk,5,dt); yol([[-7.4,.8,-4.6],[-6,.7,0],[-9,1.2,5],[Mx+3.8,2.6,Mz+1.6]],dk,7,dt);
+  arrow([-2.4,1.9,-9.6],[1,0,.05],'in',.8); arrow([17.2,2.1,-3.6],[.15,0,1],'in',.8); arrow([-2.4,1.7,-4.9],[-1,0,-.1],'co',.8); arrow([-7,2,2.4],[-.6,0,1],'co',.8);
+  LBL=[{n:1,t:'Kasadaki cihaz',a:[Mx+2.4,5.4,Mz+1.6]},{n:2,t:'Mağazanın bankası',a:[-12.6,5.4,-6]},{n:3,t:'Kart ağı',a:[7.4,5,-5.2]},{n:4,t:'Senin bankan',a:[17.6,5.8,8.6]}];
+}
+if (KARE==='onay'){
+  const F=-6.4;
+  // sol: cihaz + kart
+  pos(-7.6,F,0,1.5,[-.12,.35,0],isik(0x86efac,.5)); kart(-7.2,1.9,1.9,1.05,[-.15,.35,.1]); for(let i=0;i<3;i++) add(new THREE.TorusGeometry(.9+i*.5,.07,10,40,1.9),isik(0x0ea5e9,.4),[-7.4,.6,1.4],{rot:[0,.3,Math.PI+.6],edge:0});
+  // sağ: banka + kontrol listesi
+  banka(7.2,-1.6,1.05,{y:F,cati:tur});
+  box(6.4,6,.3,beyaz,[3.7,4.4,-.6],{edge:1}); box(6.4,1.1,.36,mavi,[3.7,6.85,-.58],{edge:.8}); for(let i=0;i<3;i++){ const y=5.25-i*1.5; add(new THREE.CylinderGeometry(.5,.5,.18,30),yesil,[1.5,y,-.35],{rot:ZA,edge:.7,thr:40}); P.lines([[1.28,y,-.2],[1.46,y-.2,-.2],[1.8,y+.22,-.2]],0xffffff,6); }
+  // giden ve dönen yol
+  yol([[-5.4,F+3.6,.6],[-2.4,F+5.2,.6],[1,F+5.6,.4],[3.8,F+4.2,.4]],mat(0x7dd3fc),7,isik(0x0ea5e9,.4),{r:.13,b:.27}); arrow([3.2,F+4.62,.4],[1,-.45,0],'in',.7);
+  yol([[3.6,F+1.6,1.4],[1,F+.7,1.6],[-2,F+.7,1.6],[-5,F+1.7,1.2]],mat(0xfdba74),7,isik(0xf08a1c,.4),{r:.13,b:.27}); arrow([-4.8,F+1.65,1.2],[-1,.35,0],'co',.7);
+  { const g=grup(-.6,F+2.7,1.4); kut(g,4.4,1.5,.3,yesil,[0,0,0],1); P.lines([[-2.2,F+2.7,1.7],[-1.9,F+2.4,1.7],[-1.35,F+3.1,1.7]],0xffffff,8); for(let i=0;i<4;i++) kut(g,.4,.62,.1,beyaz,[-.3+i*.6,0,.2],.6); }
+  // kronometre
+  add(new THREE.CylinderGeometry(1.9,1.9,.5,60),M.steel,[-2.9,4,.2],{rot:ZA,edge:.9,thr:40}); add(new THREE.CylinderGeometry(1.6,1.6,.1,60),beyaz,[-2.9,4,.5],{rot:ZA,edge:.7,thr:40}); for(let i=0;i<12;i++){ const a=i/12*6.283; P.lines([[-2.9+Math.cos(a)*1.28,4+Math.sin(a)*1.28,.6],[-2.9+Math.cos(a)*1.5,4+Math.sin(a)*1.5,.6]],0x0f1b2d,i%3?2.4:5); } { const s=new THREE.Shape(); s.moveTo(0,0); s.absarc(0,0,1.2,Math.PI/2,Math.PI/2-.42,true); s.closePath(); add(new THREE.ExtrudeGeometry(s,{depth:.04,bevelEnabled:false}),tur,[-2.9,4,.58],{edge:0}); } P.lines([[-2.9,4,.68],[-2.9+Math.sin(.42)*1.3,4+Math.cos(.42)*1.3,.68]],0xe2482d,7); cyl(.34,.34,.6,M.steel,[-2.9,6.15,.2],{edge:.7}); add(new THREE.SphereGeometry(.16,14,10),koyu,[-2.9,4,.7],{edge:0});
+  NOTES=[{a:[4.0,5.25,-.2],t:'KART GEÇERLİ',c:'--ink',dy:7},{a:[4.0,3.75,-.2],t:'BAKİYE YETER',c:'--ink',dy:7},{a:[4.0,2.25,-.2],t:'ŞÜPHE YOK',c:'--ink',dy:7}];
+  LBL=[{n:1,t:'Kontrol listesi',a:[6.4,6.8,-.3]},{n:2,t:'Onay kodu',a:[1.2,F+2.3,1.7]},{n:3,t:'Dönüş yolu',a:[-3,F+.95,1.7]},{n:4,t:'Birkaç saniye',a:[-3.6,4.6,.6]}];
+}
+if (KARE==='hesap'){
+  const F=-6.4, pr=mat(0xfbbf24,{metalness:.5,roughness:.35,emissive:0xb45309,emissiveIntensity:.35}), kf=isik(0xf472b6,.35);
+  // sol üst: senin hesabın, ayrılan tutar kafeste
+  box(8.6,.4,4.4,M.concrete,[-6,1.2,-1],{edge:.8}); para(-8.8,1.4,-1,9,pr,.9); para(-6.7,1.4,-1.4,7,pr,.9); para(-3.7,1.4,-.8,4,pr,.9);
+  ghost(new THREE.BoxGeometry(2.7,3.2,2.7),[-3.7,3,-.8],undefined,[.3,.2]); for(const x of [-1.2,-.6,0,.6,1.2]) rod([-3.7+x,1.4,.55],[-3.7+x,4.6,.55],.07,kf,{edge:0}); for(const y of [1.5,4.6]) box(2.8,.16,.16,kf,[-3.7,y,.55],{edge:0}); { box(1,.85,.3,kf,[-3.7,2.75,.75],{edge:.8}); add(new THREE.TorusGeometry(.32,.09,10,30,Math.PI),M.steel,[-3.7,3.2,.75],{edge:0}); }
+  // biriken işlemler
+  box(5,.4,4,M.concrete,[6,1.2,-1],{edge:.8}); for(let i=0;i<9;i++) fis(4.7+(i%3)*1.35,2.65+Math.floor(i/3)*.42,.6-Math.floor(i/3)*.9,1,[-.18,.1*(i%3-1),.07*(i%2?1:-1)],i%4===1?mat(0xbae6fd):beyaz); fis(6.6,6.6,-.2,.9,[-.2,.2,.35]); arrow([6.2,5.4,.2],[-.1,-1,0],'in',.45);
+  // alt: iki banka, aralarında fark ödemesi
+  banka(-7.6,-1.4,.92,{y:F,cati:tur}); banka(3.4,-1.4,.92,{y:F,cati:mat(0x0ea5e9,{roughness:.4})});
+  pipe([[-6,1,-1],[-6.2,.4,-.8],[-6.6,-.2,-.6]],.12,kf,20); arrow([-6.7,-.15,-.6],[-.2,-1,0],0xf472b6,.4); pipe([[5.4,1,-.6],[5,.4,-.6],[4.6,-.1,-.6]],.12,isik(0x38bdf8,.5),20); arrow([4.5,-.1,-.6],[-.4,-1,0],0x38bdf8,.4);
+  yol([[-3.8,F+2.6,1],[-2.6,F+3.6,1],[-1.2,F+3.6,1],[-.2,F+2.6,1]],mat(0xfde68a,{emissive:0xb45309,emissiveIntensity:.4}),0,pr); for(let i=0;i<4;i++) add(new THREE.CylinderGeometry(.42,.42,.16,28),pr,[-3.5+i*1.05,F+3.05+[0,.55,.55,0][i],1.2],{rot:[1.2,0,.2],edge:.8,thr:40}); arrow([.05,F+2.4,1],[.6,-1,0],'co',.5); arrow([-3.1,F+1.1,1.6],[-1,0,0],'in',.4); rod([-.6,F+1.1,1.6],[-2.8,F+1.1,1.6],.08,isik(0x38bdf8,.6),{edge:0});
+  // mağaza hesabı
+  box(3.4,.4,3.6,M.concrete,[9.6,F+.2,.4],{edge:.8}); para(9,F+.4,.4,8,pr,.85); para(10.6,F+.4,-.2,5,pr,.7); for(let i=0;i<6;i++) box(.62,.16,1.7,i%2?beyaz:tur,[8.05+i*.62,F+4.4,.7],{edge:.6,rot:[.35,0,0]}); for(const x of [7.95,11.3]) rod([x,F+.4,1.3],[x,F+4.3,1.3],.1,M.steel,{edge:0});
+  pipe([[6.8,F+1.4,.8],[7.2,F+1.2,1.4],[7.8,F+1.3,1.4]],.12,pr,20); arrow([7.95,F+1.3,1.4],[1,.05,0],'co',.42);
+  NOTES=[{a:[-8,5.2,-1],t:'SENİN HESABIN',c:'--co',dy:0}];
+  LBL=[{n:1,t:'Ayrılan tutar',a:[-4.6,3.4,.6]},{n:2,t:'Biriken işlemler',a:[6.8,1.25,1]},{n:3,t:'Hesaplaşma',a:[-1.9,F+3.6,1.3]},{n:4,t:'Mağaza hesabı',a:[9.2,F+.2,2.2]}];
+}
+P.bitir(LBL, NOTES);
+</script>
+</body></html>

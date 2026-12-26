@@ -78,7 +78,7 @@ class Bolum:
         elif k == "ses": sm.miks(s, SES, FON, sys.argv[2])
         elif k == "tam":
             cik = sys.argv[2]; g = s.video("/tmp/iv%02d" % s.no); w = "/tmp/iv%02d.wav" % s.no; sm.miks(s, SES, FON, w)
-            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", g, "-i", w, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", cik], check=True); os.remove(g); os.remove(w); print(cik, round(s.top, 1), "sn", os.path.getsize(cik) // 10 ** 6, "MB")
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", g, "-i", w, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", "-shortest", cik], check=True); os.remove(g); os.remove(w); print(cik, round(s.top, 1), "sn", os.path.getsize(cik) // 10 ** 6, "MB")
 def _kucuk(q): s, t, w = q; return np.asarray(Image.fromarray(s.kare(t)).resize((w, w * 16 // 9), Image.BOX))
 def _parca(q):
     s, n, a, b, cik = q; p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "12", "-pix_fmt", "yuv420p", "-threads", "1", f"{cik}_{n}.mp4"], stdin=subprocess.PIPE)

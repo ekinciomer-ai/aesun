@@ -435,7 +435,7 @@ elif ad=='KA':
     y0=70;t=T();x=-44
     for i in range(9):t.torna([(2.6,28),(2.5,42),(2.6,43)],-88+i*8.4,44+i*6.,14)
     for i in range(8):a=(-88+i*8.4,44+i*6.);j=len(t.v);b=(a[0]+8.4,a[1]+6.);t.v+=[(*a,28),(*b,28),(*b,40),(*a,40)];t.f.append((j,j+1,j+2,j+3))
-    t.ob('tufs',44);katedral((-43,92,33.5),.5,'tam',50);kucuk((-26,104,33),0,64,'tam',5.,'tufk')
+    t.ob('tufs',44);T().torna([(31,0),(28,14),(25.5,27),(24,33.4)],-43,92,13,lambda a,q:1+.05*sin(3*a+q*.3)+.03*sin(7*a-q*.5)).ob('ucurum',6);katedral((-43,92,33.5),.5,'tam',50);kucuk((-26,104,33),0,64,'tam',5.,'tufk')
     P=[]
     t=T()
     for _ in range(150):y=r.uniform(-50,60);x=((4-y)*.24 if y<4 else 5*math.sin((y-4)*.04))+r.uniform(-13,13);w=r.uniform(.6,2.6);t.kutu(x-w,x+w,y-.05,y+.05,.1,.17)

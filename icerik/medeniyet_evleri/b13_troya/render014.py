@@ -20,11 +20,11 @@ def savasci(x,y,z,g,pid):   # tunç miğfer, mızrak, kalkan
 def pit(t,x,y,z,s=1.):t.torna([(.10*s,z),(.34*s,.18*s+z),(.50*s,.70*s+z),(.47*s,1.12*s+z),(.27*s,1.46*s+z),(.25*s,1.54*s+z),(.34*s,1.62*s+z),(.34*s,1.68*s+z)],x,y,18)
 def megaron(x,y,z,w,d,h,g,p,r,kat=2,yk=False):   # dar yüzünde sundurması olan uzun ev; giriş -Y
     t=L();a,b=w/2,d/2;s=2.4 if yk else 1.8;H=h*kat
-    t.kutu(-a,a,-b+s,b,-5,H);[t.kutu(*sorted((q*a,q*(a-.6))),-b,-b+s+.1,-5,H) for q in(-1,1)];t.kutu(-a,a,-b,-b+s+.1,H-.6,H);t.kutu(-a-.14,a+.14,-b-.14,b+.14,H-.01,H+.55) if 1 else 0
+    t.kutu(-a,a,-b+s,b,-5,H);[t.kutu(*sorted((q*a,q*(a-.6))),-b,-b+s,-5,H-.005) for q in(-1,1)];t.kutu(-a-.03,a+.03,-b-.03,-b+s-.01,H-.6,H-.012);t.kutu(-a-.14,a+.14,-b-.14,b+.14,H-.01,H+.55) if 1 else 0
     if kat==2:t.kutu(-a+.02,a-.02,-b+.05,-b+s+.1,h-.15,h+.15)
     t.tasi(x,y,z,g).ob(('siva','siva2','kerpic')[p%3],p);t=L();t.kutu(-a+.3,a-.3,-b+.3,b-.3,H+.5,H+.6).tasi(x,y,z,g).ob('dam',p)
-    t=L();t.kutu(-a-.10,a+.10,-b+s,b+.10,-5,1.3);t.tasi(x,y,z,g).ob('kirec2',p)
-    k=L();k.kutu(-.7,.7,-b+s-.06,-b+s+.1,0,2.5);[k.kutu(*sorted((q*(a+.05),q*(a-.1))),c-.35,c+.35,zz,zz+.9) for q in(-1,1) for c in np.arange(-b+s+1.6,b-1,2.6) for zz in((h+.9,) if kat==2 else (h-1.4,))]
+    t=L();t.kutu(-a-.10,a+.10,-b+s-.05,b+.10,-5,1.3);t.tasi(x,y,z,g).ob('kirec2',p)
+    k=L();k.kutu(-.7,.7,-b+s-.10,-b+s+.1,0,2.5);[k.kutu(*sorted((q*(a+.05),q*(a-.1))),c-.35,c+.35,zz,zz+.9) for q in(-1,1) for c in np.arange(-b+s+1.6,b-1,2.6) for zz in((h+.9,) if kat==2 else (h-1.4,))]
     if kat==2:[k.kutu(c-.35,c+.35,-b+s-.06,-b+s+.1,h+.7,h+2.) for c in(-a*.5,a*.5)]
     k.tasi(x,y,z,g).ob('koyu',p);t=L();[t.torna([(.22,-.2),(.24,.1),(.17,.2),(.21,h*kat-.65)],q*a*.38,-b+.35,9) for q in(-1,1)];[t.kutu(-a-.35,-a+.05,c-.09,c+.09,H-.5,H-.3) for c in np.arange(-b+.6,b,1.1)];t.tasi(x,y,z,g).ob('ahsap',p)
 # ---- geniş arazi
@@ -132,6 +132,14 @@ def genisB(ad):
     if yeni:
         if not gece:halkB([(lambda q:(*q,max(hz(*q),0 if q[1]<-100 else -5)+.25,r.random()*6))(yolda()) for _ in range(46)]+[(x,y,hz(x,y)+.1,r.random()*6) for x,y in((r.uniform(-30,30),r.uniform(16,24)) for _ in range(16))])
         else:halkB([(lambda q:(*q,max(hz(*q),0 if q[1]<-100 else -5)+.25,r.uniform(-.4,.4)))(yolda()) for _ in range(70)])
+        if gece:   # yanan çatılar
+            e=M['alev'].node_tree.nodes['Principled BSDF'];e.inputs['Emission Color'].default_value=(1,.45,.08,1);e.inputs['Emission Strength'].default_value=2.2;q=random.Random(77);YN=[elips(q.random()*6.28,q.choice((.86,.55,.84))) for _ in range(20)]+[(-6,38),(13,46)]+q.sample(EV,34);t=T();t2=T()
+            for i,(x,y) in enumerate(YN):
+                ic_=ee(x,y)<1;z=hz(x,y)+(7.2 if ic_ else 3.2);sc=1.5 if ic_ else 1.
+                for k in range(7):
+                    X,Y=x+q.uniform(-2.4,2.4)*sc,y+q.uniform(-2.,2.)*sc;h=q.uniform(2.,5.4)*sc;w_=h*.19;(t if k%2 else t2).torna([(w_*.5,z-.5),(w_,z+h*.18),(w_*.75,z+h*.45),(w_*.3,z+h*.75),(.02,z+h)],X,Y,8,lambda a,u:1+.16*sin(3*a+u*2))
+                if i%2==0 or ic_:isik((x,y-1,z+2.5*sc),9000*sc,1.2,(1,.42,.12))
+            t.ob('alev',190,False);t2.ob('kor',191,False)
         for i,(x,y,a) in enumerate(((-150,300,.3),(-60,330,-.2),(70,290,.5),(170,340,.1),(20,420,-.4),(-220,400,.2),(260,300,-.3))):   # koydaki gemiler
             t=L()
             for j in range(9):u=j/8;q=3.*sin(pi*min(1,.12+u*.88))**.6;z0=-1.+(abs(u-.5)*2)**3*3;t.v+=[(-11+22*u,-q,1.4+z0+1),(-11+22*u,0,-1),(-11+22*u,q,1.4+z0+1)]
@@ -306,7 +314,7 @@ elif ad=='DB':   # altıncı Troya'nın suru
     for i,(a,b) in enumerate(zip(X,X[1:])):y0=-2.2-(i%2)*.35;egik(a,b,y0,HT,20+i%2,yan={1:y0+3} if i%2 else None);kerp(a,b,y0+HT*.27+.35,HT,3.4,22+i%2)
     # kule
     egik(-13.2,-2.6,-8.4,HT+1.2,24,yan={-1:2,1:2});y=-8.4+(HT+1.2)*.27+.3;kerp(-12.6,-3.2,y,HT+1.2,5.6,26);g=T();a=T();k=T()
-    [g.kutu(*sorted((x,x+s*2.2)),y+.02,2.5,HT+1.15,HT+6.78) for x,s in((-12.63,1),(-3.17,-1))];[g.kutu(*sorted((x-.0,x+s*.5)),y,2.5,HT+6.7,HT+7.8) for x,s in((-12.65,1),(-3.15,-1))];g.ob('kerpic',26);[k.kutu(x-.45,x+.45,y-.07,y+.1,HT+4.4,HT+5.9) for x in(-10.2,-5.6)];k.ob('koyu',27);[a.kutu(-12.3+i*1.0,-12.1+i*1.0,y-.5,y+.1,HT+6.35,HT+6.55) for i in range(10)];a.ob('ahsap',26)
+    [g.kutu(*sorted((x,x+s*2.2)),y+.02,2.5,HT+1.15,HT+6.78) for x,s in((-12.63,1),(-3.17,-1))];[g.kutu(*sorted((x-.0,x+s*.5)),y+.57,2.5,HT+6.7,HT+7.77) for x,s in((-12.68,1),(-3.12,-1))];g.ob('kerpic',26);[k.kutu(x-.45,x+.45,y-.07,y+.1,HT+4.4,HT+5.9) for x in(-10.2,-5.6)];k.ob('koyu',27);[a.kutu(-12.3+i*1.0,-12.1+i*1.0,y-.5,y+.1,HT+6.35,HT+6.55) for i in range(10)];a.ob('ahsap',26)
     # kapı: kule ile sur arasındaki geçit
     k=T().kutu(-2.7,1.6,1.2,1.5,0,8);k.ob('koyu',28);a=T();a.kutu(-3.,2.,-.9,.3,4.6,5.2).kutu(-2.75,-2.3,-.8,.1,0,4.6).kutu(1.2,1.65,-.8,.1,0,4.6);a.ob('ahsap',29);g=T();tas_=[(-3.,2.,-.7,1.3,5.2,8.1)];g.kutu(*tas_[0]);g.ob('kirec2',28);kerp(-3.2,2.,-.3,HT,3.4,28)
     for i,(p,q) in enumerate(((1.6,10.6),(10.6,19.8),(19.8,29),(29,38.2),(38.2,60))):y0=-2.4-(i%2)*.35;egik(p,q,y0,HT,30+i%2,yan={-1:y0+3} if i%2==0 else None);kerp(p,q,y0+HT*.27+.35,HT,3.4,32+i%2)

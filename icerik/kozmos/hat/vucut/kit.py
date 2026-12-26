@@ -1,0 +1,102 @@
+"""Vücut serisi ortak seti: 3B doku bloğu (deri kesiti), alyuvar, makrofaj, ışın, DNA.
+Bölüm dosyası: from kit import * yerine  exec(open('kit.py').read())  (sahne*.py yardımcıları ortak ad alanı ister).
+Argümanlar sahne.py ile aynı: BOLUM.py SAHNE KARE_BAS KARE_SON ADIM TOPLAM OLCEK CIKTI [ORNEK]
+Birim ~mm. Blok: x[-W,W], y[0,DY] (y=0 kesit yüzü, kamera -y'de), z=0 deri yüzeyi, aşağı eksi."""
+import os
+_d=os.path.dirname(os.path.abspath(__file__));exec(open(os.path.join(_d,'sahne4.py')).read().split('def k1():')[0])
+W,DY=17.,26.;ZE,ZD,ZY,ZK=-1.1,-7.,-16.5,-30.   # epidermis, dermis, yağ, kas alt sınırları
+C=lambda h:np.array(linlin(h))
+def rest(m):
+    """doku koordinatını deforme edilmemiş konuma bağla (doku kaymasın)"""
+    n=m.node_tree.nodes;L=m.node_tree.links;a=n.new('ShaderNodeAttribute');a.attribute_name='rest'
+    for x in list(L):
+        if x.from_node.type=='TEX_COORD':L.new(a.outputs['Vector'],x.to_socket)
+    return m
+class Par:
+    """deforme edilebilir parça"""
+    def __init__(o,ad,v,f,m,col=None):
+        o.v=np.asarray(v,np.float32);o.col=col;me=mesh(ad,o.v,f,rest(m),col=col);a=me.attributes.new('rest','FLOAT_VECTOR','POINT');a.data.foreach_set('vector',o.v.ravel());o.o=ob(me)
+    def def_(o,fn):upd(o.o,fn(o.v))
+    def renk(o,c):o.o.data.color_attributes['Col'].data.foreach_set('color',np.c_[c,np.ones(len(c))].astype(np.float32).ravel());o.o.data.update()
+def vet(kenar='#ffd8c4',kg=.35,puruz=.4,ic=.05,tb=.25,to=2.,coat=.5,**k):
+    """köşe renkli ıslak doku"""
+    m=mat('v','#ffffff',kenar,kg,puruz,ic=ic,attr=True,tane=tb,tolc=to,**k);P=m.node_tree.nodes['P'];P.inputs['Coat Weight'].default_value=coat;P.inputs['Coat Roughness'].default_value=.15;return m
+def tupler(P,R,ns=7):
+    """P (N,K,3) yollar, R (N,) ya da (N,K) → tek mesh"""
+    P=np.asarray(P,float);N,K=P.shape[:2];R=np.broadcast_to(np.asarray(R,float).reshape(N,-1),(N,K));T=np.gradient(P,axis=1);T/=np.linalg.norm(T,axis=2)[...,None]+1e-9
+    X,Y=cerceve(T.reshape(-1,3));X=X.reshape(P.shape);Y=Y.reshape(P.shape);a=np.linspace(0,2*math.pi,ns,endpoint=False)
+    V_=P[:,:,None]+R[...,None,None]*(np.cos(a)[None,None,:,None]*X[:,:,None]+np.sin(a)[None,None,:,None]*Y[:,:,None]);F=(izgara(K,ns,True)[None]+np.arange(N)[:,None,None]*K*ns).reshape(-1,4);return V_.reshape(-1,3),F
+def toplar(c,r,sub=2,puruz=.0,yass=None):
+    v,f=kure(1,sub);n=len(c);v=v if not puruz else v*(1+gur(v,1.7,puruz))[:,None];r=np.broadcast_to(np.asarray(r,float),(n,));e=np.ones((n,3)) if yass is None else np.asarray(yass)
+    return (np.asarray(c)[:,None]+v[None]*r[:,None,None]*e[:,None]).reshape(-1,3),(f[None]+np.arange(n)[:,None,None]*len(v)).reshape(-1,3)
+def zpap(x):return ZE-.42*np.sin(x*2.3+.6*np.sin(x*.7))-.12*np.sin(x*5.1)
+TEN=[C('#e2a888'),C('#d18d6e')]
+class Blok:
+    """deri kesiti. kur(fn): bütün parçalara fn(v)->v uygula"""
+    def __init__(o,damar=True,kas=True,kil=True,yogun=1.):
+        o.p=[];g=np.random.default_rng(3)
+        # üst yüz
+        nx,ny=230,150;x=np.linspace(-W,W,nx);y=np.linspace(0,DY,ny);X,Y=np.meshgrid(x,y,indexing='ij');v=np.c_[X.ravel(),Y.ravel(),0*X.ravel()]
+        s=g.uniform([-W,0],[W,DY],(1500,2));d,_=cKDTree(s).query(v[:,:2],k=2);e=np.clip((d[:,1]-d[:,0])/.28,0,1);v[:,2]=.10*np.sqrt(e)-.10+gur(v,.35,.10);k=np.clip(.5+gur(v,.45,.8),0,1)[:,None]
+        c=TEN[0]*k+TEN[1]*(1-k);c=c*(.80+.20*e[:,None]);o.ust=o.ekle('ust',v,izgara(nx,ny),vet('#ffe6d2',.30,.42,.05,.12,3.,.35),c)
+        # kesit yüzü zemini
+        nx,nz=260,200;x=np.linspace(-W,W,nx);w=np.linspace(0,1,nz)**1.25;X,Q=np.meshgrid(x,w,indexing='ij');Z=ZK*Q;v=np.c_[X.ravel(),0*X.ravel(),Z.ravel()];zp=zpap(v[:,0]);z=v[:,2]
+        ce,cd,cy,ck=C('#c9805f'),C('#e79a8c'),C('#d9963c'),C('#8c1f26');gy=gur(v*[1,1,1],.3,1.)
+        q1=ss_(z,zp+.06,zp-.06)[:,None];q2=ss_(z,ZD+.5+gy,ZD-.5+gy)[:,None];q3=ss_(z,ZY+.4,ZY-.4)[:,None];c=ce*(1-q1)+cd*q1;c=c*(1-q2)+cy*q2;c=c*(1-q3)+ck*q3;v[:,1]=.12*gur(v,1.3)+.5*q2[:,0];v[nz-1::nz]
+        ust=z>-1e-6;v[ust,1]=0;c=c*(1-.22*np.clip(gur(v,1.0,1.4),0,1))[:,None];o.on=o.ekle('on',v,izgara(nx,nz)[:,::-1].copy(),vet('#ffc8b4',.25,.45,.05,.35,2.2),c)
+        # epidermis hücreleri: bazalde yuvarlak, yukarıda yassı
+        P=[];E=[];cc=[]
+        for k,(h,ex,ez) in enumerate(((.10,.20,.15),(.34,.23,.135),(.56,.26,.11),(.76,.30,.075),(.92,.34,.045))):
+            xx=np.arange(-W,W,ex*1.75)+g.uniform(0,.2);zz=zpap(xx)*(1-h);P.append(np.c_[xx+g.normal(0,.03,len(xx)),0*xx-.02,zz+g.normal(0,.015,len(xx))]);E.append(np.tile([ex,.14,ez*1.25],(len(xx),1)));t=C('#a34a4e')*(1-h)+C('#eec2a0')*h;cc+=[t*g.uniform(.85,1.12) for _ in xx]
+        P=np.concatenate(P);v,f=toplar(P,1,2,yass=np.concatenate(E));o.ep=o.ekle('ep',v,f,vet('#ffe0cc',.35,.36,.06,.05,4.),np.repeat(cc,len(v)//len(P),0))
+        # dermis kolajen lifleri
+        n=int(620*yogun);K=14;x0=g.uniform(-W-2,W+1,n);z0=g.uniform(ZD+.2,ZE-.8,n);a=g.normal(0,.30,n);L_=g.uniform(3,7,n);q=np.linspace(0,1,K);ph=g.uniform(0,6.28,(n,2));P=np.stack([x0[:,None]+q*L_[:,None]*np.cos(a)[:,None],-.08+.12*np.sin(q*5+ph[:,:1]),np.minimum(z0[:,None]+q*L_[:,None]*np.sin(a)[:,None]+.20*np.sin(q*9+ph[:,1:]),ZE-.55)],-1)
+        rr=g.uniform(.045,.13,n);v,f=tupler(P,rr[:,None]*(1-(2*q-1)**6*.9)[None],6);cc=C('#f6beae')*.55+C('#e58a80')*.45;o.kol=o.ekle('kol',v,f,vet('#fff0e6',.45,.34,.07,.05),np.repeat(np.clip(cc*g.uniform(.75,1.35,(n,1)),0,1),K*6,0))
+        # yağ lobcukları
+        c_=sec(int(420*yogun),((-W-.5,W+.5),(-.1,.9),(ZY+.8,ZD-.75)),1.18);r=g.uniform(.72,1.18,len(c_));v,f=toplar(c_,r,3,.10);o.yag=o.ekle('yag',v,f,vet('#fff0b8',.55,.22,.09,.10,1.5,1.),np.repeat(C('#efb245')*g.uniform(.82,1.15,(len(c_),1)),len(v)//len(c_),0))
+        # kas demetleri (x boyunca)
+        if kas:
+            zz=np.arange(ZY-.9,ZK-1,-1.55);P=[];cc=[]
+            for i,z in enumerate(zz):
+                for j in range(3):
+                    x=np.linspace(-W-1,W+1,90);P.append(np.c_[x,.25+.35*(j%2)+.12*np.sin(x*.5+i*2+j),z-(j-1)*.52+.16*np.sin(x*.33+i*1.7)+.05*np.sin(x*1.3+j)]);cc.append(C('#b32f34')*g.uniform(.8,1.2))
+            v,f=tupler(P,g.uniform(.40,.58,len(P)),12);st=1-.22*(np.sin(v[:,0]*9.)>.2)[:,None];o.kas=o.ekle('kas',v,f,vet('#ff9a88',.45,.28,.05,.15,2.,.9),np.repeat(cc,90*12,0)*st)
+            x=np.linspace(-W-1,W+1,90);z=ZY-.05+.12*np.sin(x*.6);v,f=tupler([np.c_[x,0*x+.05,z]],[.26],8);o.fas=o.ekle('fas',v,f,vet('#ffffff',.5,.25,.10),np.tile(C('#f2ddd6'),(len(v),1)))
+        # damarlar: yatay iki ağ + papilla ilmekleri
+        o.DY_=[]
+        if damar:
+            x=np.linspace(-W-1,W+1,140);AT_,TO_=C('#e8282f'),C('#4a5bd0');Y_=[]
+            for z,r,ce,ph in((-5.5,.46,AT_,0.),(-6.75,.56,TO_,1.4),(-2.75,.24,AT_,2.6),(-3.45,.29,TO_,.7)):Y_.append((np.c_[x,0*x-(.35 if r<.5 else .62),z+(.35 if r<.5 else .22)*np.sin(x*.42+ph)+.12*np.sin(x*1.1+ph)],r,ce))
+            o.dam=Y_;v=[];f=[];cc=[];b=0
+            for p,r,ce in Y_:a,q=tupler([p],[r],14);v.append(a);f.append(q+b);b+=len(a);cc.append(np.tile(ce,(len(a),1)))
+            for a_,b_,r in((0,2,.17),(1,3,.20)):
+                for x0 in np.arange(-15+a_*2,16,6.3):
+                    p,q=[Y_[k][0][np.argmin(np.abs(Y_[k][0][:,0]-x0-d))] for k,d in((a_,0),(b_,.9))];w=np.linspace(0,1,140)[:,None];pp=p*(1-w)+q*w+np.sin(w*math.pi)*[.3,-.05,0];a,q=tupler([pp],[r],10);v.append(a);f.append(q+b);b+=len(a);cc.append(np.tile(Y_[a_][2],(len(a),1)))
+            for x0 in np.arange(-16.2,16.5,2.73):   # ilmek
+                q=np.linspace(0,1,40);zt=zpap(np.array([x0]))[0]-.25;px=x0-.30*np.cos(q*math.pi);h=np.sin(q*math.pi)**.55;pp=np.c_[px,0*q-.30,-2.75-.7*q+(zt+2.75+.35)*h];a,qf=tupler([pp],[.095],8);w=q.repeat(8)[:,None];v.append(a);f.append(qf+b);b+=len(a);cc.append(AT_*(1-w)+TO_*w)
+            o.dmr=o.ekle('dmr',np.concatenate(v),np.concatenate(f),vet('#ffc0b8',.55,.2,.14,.04,3.,1.),np.concatenate(cc))
+        if kil:
+            n=26;p=g.uniform([-W,.8],[W,DY-1],(n,2));q=np.linspace(0,1,16);yon=g.normal([.55,-.1],.18,(n,2));L_=g.uniform(1.8,3.4,n);P=np.stack([p[:,:1]+yon[:,:1]*L_[:,None]*q**1.4,p[:,1:]+yon[:,1:]*L_[:,None]*q**1.4,L_[:,None]*q-.05],-1);v,f=tupler(P,.055*(1-q*.8)[None].repeat(n,0),6);o.kil=o.ekle('kil',v,f,mat('kil','#3a1d14','#b07050',.3,.35))
+    def ekle(o,ad,v,f,m,col=None):p=Par(ad,v,f,m,col);o.p.append(p);return p
+    def kur(o,fn):
+        for p in o.p:p.def_(fn)
+def ss_(x,a,b):q=np.clip((x-a)/(b-a),0,1);return q*q*(3-2*q)
+def ezme(g,R=2.4,der=3.2,lam=7.,yan=1.):
+    """yuvarlak cisim (ekseni y) x=0'a basar: g=0..1"""
+    def fn(v):
+        x,z=v[:,0],v[:,2];k=np.exp(np.minimum(z,0)/lam);gen=R*(1.25+.10*np.maximum(-z,0));a=der*g*np.exp(-(np.abs(x)/gen)**2.4)*k;kab=.55*g*yan*np.exp(-((np.abs(x)-R*2.0)/1.5)**2)*k
+        yx=.55*g*yan*np.sign(x)*(1-np.exp(-(x/1.2)**2))*np.exp(-(np.abs(x)/6)**2)*np.exp(-((z+4.5)/4.5)**2);w=v.copy();w[:,0]=x+yx;w[:,2]=z-a+kab;return w
+    return fn
+def sopa(R=2.4,L_=30):
+    """ahşap sopa, ekseni y, ön ucu y=0"""
+    a=np.linspace(0,2*math.pi,60,endpoint=False);pr=[(0,0),(.55*R,0),(.93*R,0),(R,.12*R)]+[(R,y) for y in np.linspace(.5,L_,40)];v=np.array([(r*math.cos(q),y,r*math.sin(q)) for r,y in pr for q in a]);v=v*[1,1,1]+np.c_[gur(v,.5,.05),0*v[:,0],gur(v+9,.5,.05)]
+    m=et('sopa','#b9793f','#6e3d1b','#ffd9a0',.35,.42,ic=.04,lek=.9,tb=.4,to=1.4,coat=.4);n=m.node_tree.nodes
+    for x in n:
+        if x.type=='TEX_NOISE':
+            mp=n.new('ShaderNodeMapping');mp.inputs['Scale'].default_value=(1.6,.10,1.6);l=[k for k in m.node_tree.links if k.to_node==x and k.to_socket.name=='Vector'][0];s=l.from_socket;m.node_tree.links.new(s,mp.inputs[0]);m.node_tree.links.new(mp.outputs[0],x.inputs['Vector'])
+    return ob(mesh('sopa',v,izgara(len(pr),60,True),m))
+def ALY(r=.3):return al_mesh(r)
+def kamera(d,a,e,h):
+    """a yatay, e yükseliş (radyan), h bakış noktası (x,y,z)"""
+    h=np.array(h,float);bak(h+[d*math.sin(a)*math.cos(e),-d*math.cos(a)*math.cos(e),d*math.sin(e)],h)
+RUN=_t

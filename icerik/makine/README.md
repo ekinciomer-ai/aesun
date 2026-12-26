@@ -1,6 +1,6 @@
 # Nasıl Yapıldı · Makinenin İçinde — format ve üretim tarifi
 Ömer 22.12.2026: "Bu formatı kaydet, böyle devam et, içerik üret ve yayınla, günde 2 video." Ücretli kredi hiç kullanılmaz.
-Format: dikey 1080×1920, 24 kare/sn, 65–70 sn, 13 bölüm. Gerçekçi Blender 3D + parçalarına ayırma + kesit; üstüne kodla çizim stilleri, canlı göstergeler, kelime vurgulu altyazı. Örnek bölümler: `kriko/`, `kemer/`, `asansor/`, `pompa/`, `koltuk/`, `dikis/`, `cam/`, `sayac_su/`, `vites/`.
+Format: dikey 1080×1920, 24 kare/sn, 65–70 sn, 13 bölüm. Gerçekçi Blender 3D + parçalarına ayırma + kesit; üstüne kodla çizim stilleri, canlı göstergeler, kelime vurgulu altyazı. Örnek bölümler: `kriko/`, `kemer/`, `asansor/`, `pompa/`, `koltuk/`, `dikis/`, `cam/`, `sayac_su/`, `vites/`, `sabunluk/`, `kapi/`.
 
 ## Bölüm iskeleti (K00–K12)
 0 kanca (ilk 2 saniyede olay + patlama yazısı) · 1 yanlış bilineni çürüt · 2 "içini açalım" (ASCII tarama) · 3 parça adları (mavi kopya) · 4–8 çalışma adım adım, her adım ayrı stil · 9 şaşırtan sayı ya da tarih · 10 günlük hayattaki karşılığı · 11 güvenlik uyarısı · 12 "Sırada hangi makineyi açalım? Yorumlara yaz!" (stil geçidi + Fourier soru işareti; ses hazır: `ortak_kapanis.mp3`).
@@ -29,3 +29,6 @@ Yayın saatleri 13:00 ve 19:00. Depo herkese açık: e-posta, hesap/kanal kimli�
 Yükleme hakkı: kanal başına günde 8 (İstanbul günü). Hak doluysa kart sırada kalır, gece yarısından sonra kendiliğinden yüklenir; yayın saati yakın olan önce gider.
 Chatterbox telaffuzu: "elle" kelimesi "elli" gibi duyuluyor; sayı geçen cümlede "elde" yaz. Sesler gelmeden sahneyi geçici `dur.json` ile kurup denemek zaman kazandırır.
 Kare üstü üst yazılar için `sayac_su/kat.py` ve `vites/kat.py` içindeki `damga()` yazıyı panele kendiliğinden sığdırır. Neon stili parlak metal yığınını (zincir, dişli takımı) beyaza boğar; asıl olay 3D'de kalsın. Ateş gibi ışıyan malzemede ışıma 1'in altında kalmalı, yoksa rengi solar. "vites" ve "pil" sözcükleri Chatterbox'ta yanlış duyulabiliyor; iki farklı cümle seslendirip iyisini seç.
+`sabunluk/`: kesitli şişe, sıkışan yay (her karede yeniden kurulan yarım halkalar), iki bilyeli kapak, damla · `kapi/`: yatay piston-kremayer kesiti, menteşeli gerçek kapı ve iki parçalı kol, açıyı canlı gösteren üstten kapı paneli (`kapigos`), yan yana iki oda.
+`r=0` ile yapılan dolu yarım `torna` parçasının normali ters çıkabilir (koyu, içi boş görünür): `bmesh` ile düzelt. Aynı düzleme (y=0) denk gelen kesitleri 0,03–0,06 birim öne al. Chatterbox "sızdıran" ve "takoz" sözcüklerinde zorlanıyor; riskli cümlenin iki farklı yazımını ilk turda gönder.
+`makine_yayin` işi "ön yedek alınamadı" diye durursa yedeği atlatma, işi yeniden başlat (26.12.2026'da ikinci denemede geçti).

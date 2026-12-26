@@ -115,3 +115,7 @@ Yazım: `- [tarih verildi] konu · (varsa not)`
 - [25.12.2026] Harry Potter dizisi başladı ↔ gerçek Nicolas Flamel (ö. 1418), Cluny Müzesi · AS_GT_FLAMEL1418 · önerilen 26.12 13:00 (gündem, otomatik, 2D)
 - [25.12.2026] Özel mesaj sızıntısı iddiası ↔ Zimmermann telgrafı 16.01.1917, Room 40 · AS_GT_ZIMMERMANN1917 · önerilen 26.12 16:30 (gündem, otomatik, eskiz)
 - [25.12.2026] Yunanistan'da ilk yardım çantası zorunluluğu ↔ 1868 yardım cemiyeti, Hilâliahmer 1877, Kızılay 1935 · AS_GT_HILAL1868 · önerilen 26.12 19:30 (gündem, otomatik, 2D)
+- [26.12.2026] Hürmüz'de mayına çarpan tankerler ↔ Nusret mayın gemisi, 7–8 Mart 1915, 26 mayın · AS_GT_NUSRET1915 · önerilen 27.12 10:00 (gündem, otomatik, eskiz)
+- [26.12.2026] KAAN P1 ilk uçuşu ↔ Nuri Demirağ uçak fabrikası 1936, Nu.D.36 / Nu.D.38 · AS_GT_DEMIRAG1936 · önerilen 27.12 13:00 (gündem, otomatik, 2D)
+- [26.12.2026] Arda Güler'in yarı sezon karnesi ↔ Lefter'in Fiorentina transferi 1951 · AS_SP_LEFTER1951 · önerilen 27.12 16:30 (gündem, otomatik, eskiz)
+- [26.12.2026] Grip pozitifliği %8 → %22 ↔ 1918 "İspanyol nezlesi" İstanbul'da · AS_GT_GRIP1918 · önerilen 27.12 19:30 (gündem, otomatik, 2D)

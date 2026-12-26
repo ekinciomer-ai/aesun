@@ -10,11 +10,11 @@ METIN = ["Sopa koluna bir kez vurdu. Ama kolunda iki çizgi çıktı. Neden?",
  "Dakikalar içinde alarm hücreleri histamin salar. Damarlardan sıvı sızar ve kolun şişer.",
  "Bir iki gün içinde çizgiler morarır. Sonra temizlikçi hücreler gelir ve sızan kanı yutar.",
  "Parçalanan kan önce yeşile, sonra sarıya döner. Çoğu morluk, yaklaşık iki haftada kaybolur.",
- "Ama kolunu oynatamıyorsan ya da ağrın gittikçe artıyorsa, bekleme. Doktora git.",
+ "Ama kolunu oynatamıyorsan ya da ağrın gittikçe artıyorsa, bekleme.",
  "Peki, kırılan bir kemik kendini nasıl onarır? Sıradaki videoda."]
 try: ZAM = json.load(open(D + "/ses01.json"))   # her satır: {"sure":sn, "kelime":[bas,...]}
 except Exception: ZAM = [{"sure": len(m) / 15.5, "kelime": [len(" ".join(m.split()[:i])) / 15.5 for i in range(len(m.split()))]} for m in METIN]
-BAS_PAY = [1.55] + [.12] * 9; SON_PAY = [.3] * 9 + [1.1]
+BAS_PAY = [1.55] + [.12] * 9; SON_PAY = [.3] * 8 + [1.5, 1.1]
 SURE = [a + z["sure"] + b for a, z, b in zip(BAS_PAY, ZAM, SON_PAY)]; BASLA = [sum(SURE[:i]) for i in range(11)]; TOPLAM = BASLA[-1]
 KAN = kan_yer(); RK = C("#cc1630"); MOR = C("#6a2a9a"); YES = C("#5a8a34"); SARI = C("#d8b02a"); SS = 170
 
@@ -201,9 +201,9 @@ def s8(f, t, d):
 
 def s9(f, t, d):
     a = f.a; a[:] = avlu(); kemal(a, "endise", 1.5 * math.sin(t * 5), 1.5 * math.sin(t * 3)); m = KOLM & (np.hypot((XX - 294) / 34, (YY - 392) / 52) < 1); yumusak(a, m * np.clip(1 - np.hypot((XX - 294) / 34, (YY - 392) / 52), 0, 1) * .8, MOR); kucuk_iz(a, C("#8a1a4a"))
-    dk = kz(8, "Doktora") - .1; ag = kz(8, "ağrın") - .1; f.cam = (lerp(180, 215, ease(t / 2)), 280, 1.05 + .22 * ease(t / d), *sars(t - dk, 6)); x, y = 294, 392; R = 26 + 4 * math.sin(t * 8); im = Image.fromarray(a); dd = ImageDraw.Draw(im); [dd.arc([x - R - g, y - R - g, x + R + g, y + R + g], -60, 60, fill=C("#ff3a4a"), width=3) for g in (0, 12)]; a[:] = np.asarray(im)
+    dk = kz(8, "bekleme") - .1; ag = kz(8, "ağrın") - .1; f.cam = (lerp(180, 215, ease(t / 2)), 280, 1.05 + .22 * ease(t / d), *sars(t - dk, 6)); x, y = 294, 392; R = 26 + 4 * math.sin(t * 8); im = Image.fromarray(a); dd = ImageDraw.Draw(im); [dd.arc([x - R - g, y - R - g, x + R + g, y + R + g], -60, 60, fill=C("#ff3a4a"), width=3) for g in (0, 12)]; a[:] = np.asarray(im)
     f.et("KOL OYNAMIYOR", 130, 440, 280, 380, pr(t, .4, .8) if t < ag else 0, C("#ffd29a")); f.et("AĞRI ARTIYOR", 130, 440, 280, 380, pr(t, ag, ag + .4) if t < dk else 0, C("#ff9aa4"))
-    if t > dk: kutu(f.h, 40, 418, 280, 62, C("#c01c30"), INK, C("#ff7a80")); yaz(f.h, 180, 424, "DOKTORA GİT", (255, 255, 255), 48, True)
+    if t > dk: kutu(f.h, 40, 418, 280, 62, C("#c01c30"), INK, C("#ff7a80")); yaz(f.h, 180, 424, "DOKTORA GÖRÜN", (255, 255, 255), 48, True)
 
 
 @functools.lru_cache(2)
@@ -215,7 +215,7 @@ def holo_bos(): a = (karanlik() * .7).astype(np.uint8); a[(YY.astype(int) % 6 ==
 def s10(f, t, d):
     a = f.a; a[:] = avlu(); s_ = kz(9, "Sıradaki"); kemal(a, "rahat" if t < 1.0 else "bak", 0, 1.5 * math.sin(t * 4)); g = ease((t - .5) / .8); x0, x1, y0, y1 = 248, 344, int(lerp(500, 300, g)), 500
     if g > 0: a[y0:y1, x0:x1] = rontgen()[y0:y1, x0:x1]; a[y0:y1, [x0, x0 + 1, x1 - 2, x1 - 1]] = (255, 255, 255); a[[y0, y0 + 1, y1 - 2, y1 - 1], x0:x1] = (255, 255, 255)
-    z = ease((t - 1.2) / 1.6); f.cam = (lerp(200, 294, z), lerp(300, 398, z), 1.05 + 1.75 * z + .05 * math.sin(t * 6) * (z > .9), *sars(t - 1.4, 5)); f.et("KIRIK KEMİK", 180, 140, 295, 398, pr(t, 1.3, 1.7), C("#a8e2ff"))
+    z = ease((t - 1.2) / 1.6); f.cam = (lerp(200, 294, z), lerp(300, 398, z), 1.05 + 1.75 * z + .05 * math.sin(t * 6) * (z > .9), *sars(t - 1.4, 5)); f.et("KIRIK KEMİK", 180, 140, 295, 398, pr(t, 2.3, 2.7), C("#a8e2ff"))
     if t > s_: kutu(f.h, 36, 418, 288, 62, C("#1c50b8"), INK, C("#7ab0ff")); yaz(f.h, 180, 424, "SIRADAKİ BÖLÜM", (255, 255, 255), 48, True)
 
 

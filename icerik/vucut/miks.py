@@ -7,7 +7,8 @@ def oku(p, ss=0, t=None, f=""):
     return np.frombuffer(subprocess.run(c, capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).copy()
 def kirp(x, esik=.012):
     e = np.abs(x).max(1); n = 441; r = np.array([e[i:i + n].max() for i in range(0, len(e), n)]); i = np.where(r > esik)[0]; return x[max(0, i[0] - 3) * n:(i[-1] + 8) * n]
-def ses(kl, ad): return kirp(oku(sorted(glob.glob(f"{kl}/*_{ad}.mp3"))[-1]))
+HIZ = 1.07
+def ses(kl, ad): return kirp(oku(sorted(glob.glob(f"{kl}/*_{ad}.mp3"))[-1], f=f"atempo={HIZ}"))
 def kelime(x, metin):
     """sesli bölgelere harf oranıyla dağıtır; noktalama duraklarını en uzun sessizliklere oturtur"""
     w = metin.split(); n = 441; e = np.array([np.sqrt((x[i:i + n] ** 2).mean()) for i in range(0, len(x), n)]); s = e < max(.006, e.max() * .035); d = []; i = 0
@@ -53,7 +54,7 @@ if __name__ == "__main__":
     while t < B[8]: koy(fon, kl_.copy(), t); t += .62 if B[3] < t < B[4] else .95
     mz = oku(D + "/../makine/ny_makine_teknik_fon.mp3", 0, 59, "highpass=f=90"); mz = np.concatenate([mz, mz])[:N]; koy(fon, nrm(mz, .12), 0, 1, 1., 1.5)
     # efektler
-    wh = nrm(cn("1799"), .4); koy(fx, wh.copy(), .28); koy(fx, nrm(cn("2460"), .8), .60); koy(fx, nrm(kirp(cn("0597", 0, 2)), .75)[:int(.35 * SR)], .61)
+    wh = nrm(cn("1799"), .4); koy(fx, wh.copy(), .28); koy(fx, nrm(cn("2460"), .95), .60); koy(fx, nrm(kirp(cn("0597", 0, 2)), .95)[:int(.35 * SR)], .61)
     for i in (1, 2, 3, 4, 5, 6, 7, 8): koy(fx, wh.copy(), B[i] - .22, .55)
     koy(fx, nrm(cn("0105", 0, 1.2, "asetrate=26000,aresample=44100,lowpass=f=900"), .55), B[1] + .8)
     dm = kirp(cn("1384", 0, 1.2)); k = b.kz
@@ -68,5 +69,6 @@ if __name__ == "__main__":
     e = np.abs(vox).max(1)[::100]; g = uf(mf((e > .02).astype(float), 130), 90); g = np.interp(np.arange(N), np.arange(len(g)) * 100, g)[:, None]; fon *= 1 - .45 * g; fx *= 1 - .25 * g
     y = np.tanh((vox + fon + fx) * 1.1); y = np.concatenate([y]); import wave
     w = wave.open(cik + ".ham.wav", "wb"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(y, -1, 1) * 32000).astype(np.int16).tobytes()); w.close()
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", cik + ".ham.wav", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "44100", cik], check=True); os.remove(cik + ".ham.wav")
+    q = subprocess.run(["ffmpeg", "-i", cik + ".ham.wav", "-af", "ebur128=framelog=quiet", "-f", "null", "-"], capture_output=True, text=True).stderr; lu = float(q.split("I:")[-1].split("LUFS")[0])
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", cik + ".ham.wav", "-af", f"volume={-14 - lu:.2f}dB,alimiter=limit=0.84:attack=2:release=60:level=0", "-ar", "44100", cik], check=True); os.remove(cik + ".ham.wav")
     r = lambda q: 20 * np.log10(np.sqrt((q ** 2).mean()) + 1e-9); print("dB vox %.1f fon %.1f fx %.1f" % (r(vox), r(fon), r(fx)), "süre", b.TOPLAM)

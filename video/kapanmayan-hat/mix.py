@@ -38,6 +38,10 @@ m = load(story / 'audio/muzik.mp3'); F = 3 * SR
 while len(m) < N: r = np.linspace(0, 1, F); m = np.r_[m[:-F], m[-F:] * np.sqrt(1 - r) + m[:F] * np.sqrt(r), m[F:]]
 m = m[:N] * rms(v) / rms(m) * 10 ** (-15 / 20); k = int(.3 * SR); act = np.convolve((np.abs(v) > .02).astype(float), np.ones(k) / k, 'same'); m *= 1 - .4 * np.clip(act * 1.6, 0, 1)
 e = W['P09'][1]; tt = np.arange(N) / SR; m *= np.minimum(1, tt / 1.5) * (1 - .75 * np.exp(-((tt - (e + .45)) / .5) ** 2)) * np.minimum(1, (DUR - tt) / 2.)                       # babanın cümlesinden sonra bir nefes sessizlik
-mix = v + m + fx * rms(v) / .12; o = story / 'audio/premix.wav'
+mix = v + m + fx * rms(v) / .12; print("dB  muzik/ses", round(20*np.log10(rms(m)/rms(v)),1), " zil/ses", round(20*np.log10(rms(fx[:int(1.2*SR)])*rms(v)/.12/rms(v)),1)); o = story / 'audio/premix.wav'
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', str(o)], input=(mix / np.abs(mix).max() * .7).astype(np.float32).tobytes(), check=True)
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(o), '-af', 'loudnorm=I=-14:TP=-2.8:LRA=11,aresample=48000', '-ac', '2', str(story / 'audio/mix.wav')], check=True); print('OK', DUR)
+import re
+def olc(af): return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', str(o), '-af', af + 'ebur128=framelog=quiet', '-f', 'null', '-'], capture_output=True, text=True).stderr)[-1])
+S = 'pan=stereo|c0=c0|c1=c0,'; G = -14 - olc(S); Z = lambda g: S + f'volume={g:.2f}dB,aresample=192000,alimiter=limit=0.708:attack=3:release=60:level=disabled,aresample=48000'
+for _ in range(3): G += -14 - olc(Z(G) + ',')
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(o), '-af', Z(G), '-ac', '2', '-c:a', 'pcm_s16le', str(story / 'audio/mix.wav')], check=True); print('OK', DUR, 'LUFS', round(olc(Z(G) + ','), 1))

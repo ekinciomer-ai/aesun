@@ -1,10 +1,10 @@
 """kurgu.py BOLUM DIL KAYNAK(dizin: v1.mp4.. + etiket.json) CIKTI GENISLIK [t1,t2,... deneme kareleri]
-SES dizini: $SES/<BOLUM>/{v1_en_0.wav ...}; kare sayıları: $SES/<BOLUM>/kareler.json (sure.py yazar)."""
+SES dizini: $SES/<BOLUM>/{v1_en_0.wav ...}; kare sayıları: $SES/<BOLUM>/kareler_{tr,en}.json (tr_ses.py yazar)."""
 import sys,json,subprocess,os,re,numpy as np,cv2,soundfile as sf
 from PIL import Image,ImageDraw,ImageFont
 from scipy.signal import resample_poly,butter,sosfilt
 BOL,D,SRC,OUT,GW=sys.argv[1:5]+[int(sys.argv[5])];TEST=[float(x) for x in sys.argv[6].split(',')] if len(sys.argv)>6 else None
-H=os.path.dirname(os.path.abspath(__file__));SD=os.environ.get('SES','/home/user/v/ses')+'/'+BOL;B=json.load(open(f'{H}/bolum/{BOL}.json'));SH=B['sahneler'];K=json.load(open(f'{SD}/kareler.json'));S=list(K);E=json.load(open(SRC+'/etiket.json'))
+H=os.path.dirname(os.path.abspath(__file__));SD=os.environ.get('SES','/home/user/v/ses')+'/'+BOL;B=json.load(open(f'{H}/bolum/{BOL}.json'));SH=B['sahneler'];K=json.load(open(f'{SD}/kareler_{D}.json'));S=list(K);E=json.load(open(SRC+'/etiket.json'))
 GH=GW*16//9;U=GW/1080;FPS=30;F=.4;TR=D=='tr'
 T={};t=0
 for s in S:T[s]=t;t+=K[s]/30-F
@@ -35,9 +35,9 @@ for s,i,q,x,d in SES:
     p=bol(q);w=[len(a)+(7 if a[-1] in '.?!' else 4 if a[-1] in ',:' else 1) for a in p];w[-1]-=5;cs=np.r_[0,np.cumsum(w)]/sum(w)
     for j,a in enumerate(p):ALT.append((x+d*cs[j]-(.05 if j==0 else 0),x+d*cs[j+1]+(.2 if j==len(p)-1 else 0),a))
 FN='/usr/share/fonts/opentype/inter/InterDisplay-%s.otf';fo=lambda k,b:ImageFont.truetype(FN%k,int(round(b*U)));ALTIN=(255,206,104);BEY=(245,248,252)
-ss=lambda a,b,x:(lambda y:y*y*(3-2*y))(min(1,max(0,(x-a)/(b-a))));KS={s:sorted(int(k) for k in E[s]) for s in E}
+ss=lambda a,b,x:(lambda y:y*y*(3-2*y))(min(1,max(0,(x-a)/(b-a))));KS={s:sorted(int(k) for k in E[s]) for s in E};NK={s:int(cv2.VideoCapture(f'{SRC}/{s}.mp4').get(7)) for s in S}
 def ank(s,ad,f):
-    d=E[s];ks=KS[s];i=min(int(np.searchsorted(ks,f)),len(ks)-1);j=max(0,i-1);a,b=d[str(ks[i])][ad],d[str(ks[j])][ad];w=0 if i==j else min(1,max(0,(f-ks[j])/(ks[i]-ks[j])));return (b[0]*(1-w)+a[0]*w)*GW,(1-(b[1]*(1-w)+a[1]*w))*GH
+    d=E[s];ks=KS[s];f=f*(NK[s]-1)/(K[s]-1);i=min(int(np.searchsorted(ks,f)),len(ks)-1);j=max(0,i-1);a,b=d[str(ks[i])][ad],d[str(ks[j])][ad];w=0 if i==j else min(1,max(0,(f-ks[j])/(ks[i]-ks[j])));return (b[0]*(1-w)+a[0]*w)*GW,(1-(b[1]*(1-w)+a[1]*w))*GH
 GK={}
 def karart(im,cx,cy,w,h,g):
     w=int(w+150*U);h=int(h+130*U)
@@ -77,16 +77,24 @@ yy,xx=np.mgrid[0:GH//4,0:GW//4].astype(np.float32);VG=1-.28*np.clip((((xx/(GW/4)
 def isil(im):
     k=cv2.subtract(cv2.resize(im,(GW//4,GH//4),interpolation=cv2.INTER_AREA),(135,135,135,0));b=cv2.addWeighted(cv2.GaussianBlur(k,(0,0),5*U),.26,cv2.GaussianBlur(k,(0,0),18*U),.26,0);return cv2.multiply(cv2.add(im,cv2.resize(b,(GW,GH))),VG,scale=1/255)
 class Oku:
+    """sahne videosunu K[s] kareye yayar; ara kareler iki komşunun karışımıdır"""
     def __init__(o):o.c={};o.p={};o.son={}
-    def al(o,s,f):
+    def ham(o,s,g):
+        d=o.son.setdefault(s,{})
+        if g in d:return d[g]
         if s not in o.c:o.c[s]=cv2.VideoCapture(f'{SRC}/{s}.mp4');o.p[s]=0
-        n=int(o.c[s].get(7));g=min(n-1,int(min(f,K[s]-1)*n/K[s]))
-        if g==o.p[s]-1 and s in o.son:return o.son[s].copy()
-        if g!=o.p[s]:o.c[s].set(cv2.CAP_PROP_POS_FRAMES,g)
-        ok,im=o.c[s].read();o.p[s]=g+1
-        if not ok:raise SystemExit(f'okunamadi {s} {g}')
-        if im.shape[1]!=GW:im=cv2.resize(im,(GW,GH),interpolation=cv2.INTER_CUBIC)
-        o.son[s]=im;return im.copy()
+        if g<o.p[s] or g>o.p[s]+12:o.c[s].set(cv2.CAP_PROP_POS_FRAMES,g);o.p[s]=g
+        while o.p[s]<=g:
+            ok,im=o.c[s].read();o.p[s]+=1
+            if not ok:raise SystemExit(f'okunamadi {s} {g}')
+        if im.shape[1]!=GW:im=cv2.resize(im,(GW,GH),interpolation=cv2.INTER_AREA if im.shape[1]>GW else cv2.INTER_CUBIC)
+        for k in [k for k in d if k<g-1]:del d[k]
+        d[g]=im;return im
+    def al(o,s,f):
+        x=min(f,K[s]-1)*(NK[s]-1)/(K[s]-1);g=int(x);w=x-g
+        if w<.06 or g+1>=NK[s]:return o.ham(s,g).copy()
+        if w>.94:return o.ham(s,g+1).copy()
+        a=o.ham(s,g);return cv2.addWeighted(a,1-w,o.ham(s,g+1),w,0)
 def kare(o,i):
     t=i/FPS;im=None
     for s in S:

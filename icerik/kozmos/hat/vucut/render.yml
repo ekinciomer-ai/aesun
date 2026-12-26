@@ -1,6 +1,8 @@
 name: Kozmos vücut serisi render (Blender)
 # Ücretsiz bulut makinesinde paralel render. is.json: {"bolum","kare":{"v1":n..},"olcek","ornek"}. Çıktı kozmos-vucut-cikti-NN dalına sahne başına mp4.
 on: {push: {branches: ["kozmos-vucut-render-*"]}}
+# tek koşu çalışır, bir koşu bekler (üçüncüyü gönderme: bekleyeni iptal eder)
+concurrency: {group: kozmos-vucut-render, cancel-in-progress: false}
 permissions: {contents: write}
 jobs:
   render:

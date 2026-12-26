@@ -1,4 +1,4 @@
-"""tr_ses.py BOLUM : vox mp3'lerini cümle gruplarına böler, whisper ile denetler, kare sayılarını yazar.
+"""tr_ses.py BOLUM : vox mp3'lerini cümle gruplarına böler, whisper ile denetler, dil başına kare sayılarını yazar (render uzunluğu ayrı: kareler.json).
 Seçenek: --tut v3=0.2:5.1  (yalnız o aralığı kullan)"""
 import sys,json,os,glob,subprocess,re,difflib,numpy as np,soundfile as sf
 B=sys.argv[1];H=os.path.dirname(os.path.abspath(__file__));R=os.path.abspath(H+'/../../../..');SD=os.environ.get('SES','/home/user/v/ses')+'/'+B;d=json.load(open(f'{H}/bolum/{B}.json'));os.makedirs(SD,exist_ok=True)
@@ -24,11 +24,10 @@ for s,x in d['sahneler'].items():
     for m in range(len(sin)//2):
         y=a[max(0,sin[2*m]-int(.04*sr)):sin[2*m+1]+int(.10*sr)];f=np.ones(len(y));f[-int(.04*sr):]=np.linspace(1,0,int(.04*sr));y=y*f;sf.write(f'{SD}/{s}_tr_{m}.wav',y,sr);h=asr(y,sr);o=difflib.SequenceMatcher(None,sad(x['tr'][m]),sad(h)).ratio();T.append(len(y)/sr);print(s,m,round(len(y)/sr,2),round(o,2),'' if o>.86 else '<<<',h)
         if o<=.86:kot.append(f'{s}_{m}')
-K={}
-for s,x in d['sahneler'].items():
-    L=[]
-    for l in('tr','en'):
+for l in('tr','en'):
+    K={}
+    for s,x in d['sahneler'].items():
         q=[f'{SD}/{s}_{l}_{i}.wav' for i in range(len(x[l]))]
-        if all(map(os.path.exists,q)):L.append(sum(sf.info(z).duration for z in q))
-    if L:K[s]=int(round((max(L)+.34+.42+.4+.15+(.95 if s=='v7' else 0))*30))
-json.dump(K,open(f'{SD}/kareler.json','w'));print(K,sum(K.values())/30,'KOTU:',kot)
+        if all(map(os.path.exists,q)):K[s]=int(round((sum(sf.info(z).duration for z in q)+.34+.42+.4+.15+(.95 if s=='v7' else 0))*30))
+    json.dump(K,open(f'{SD}/kareler_{l}.json','w'));print(l,K,sum(K.values())/30)
+print('KOTU:',kot)

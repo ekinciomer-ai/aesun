@@ -1,0 +1,167 @@
+"""İnsan Vücudu serisi metinleri: no -> (başlık, 10 satır). Kaynaklar: KAYNAK.md"""
+M = {}
+M[2] = ("Kırılan kemik kendini nasıl onarır?", [
+ "Kemal duvardan düştü ve kolu kırıldı. Peki o kemik, kendini nasıl onarır?",
+ "Kırılan kemikten kan sızar. Bu kan, kırığın çevresinde pıhtılaşır ve ilk yamayı oluşturur.",
+ "Temizlikçi hücreler gelir. Ölü parçaları yutar ve inşaat alanını temizler.",
+ "Yaklaşık iki hafta içinde, iki ucun arasına yumuşak bir köprü kurulur. Bu köprü kıkırdak gibi esnektir.",
+ "Sonra kemik yapan hücreler işe başlar. Köprüye kalsiyum döşer ve onu sert kemiğe çevirir.",
+ "Kırık yeri, önce eskisinden kalın olur. Çünkü vücut orayı fazladan malzemeyle sarar.",
+ "Ardından ustalar fazlalığı yontar. Bu ince işçilik aylarca, bazen yıllarca sürer.",
+ "Alçı kemiği kaynatmaz. Yalnızca iki ucu kıpırdatmadan tutar, işi vücudun yapar.",
+ "Kolun şiştiyse ve şekli bozulduysa, onu oynatma. Hemen hastaneye git.",
+ "Peki, kurşun dokuya girince ne olur? Sıradaki videoda."])
+M[3] = ("Kurşun dokuya girince ne olur?", [
+ "Bu şeffaf bloğa balistik jel denir. Uzmanlar, kurşunun dokuda ne yaptığını onunla inceler.",
+ "Kurşun jele çarpar ve önündeki her şeyi ezer. Arkasında kalıcı, dar bir delik bırakır.",
+ "Asıl şaşırtıcı olan sonra gelir. Delik bir anda kat kat genişler ve koca bir boşluk açılır.",
+ "Bu boşluk, saniyenin yüzde biri kadar sürer. Jel geri kapanır, geriye yırtıklar kalır.",
+ "Kas ve deri esnektir. Gerilir ve çoğu zaman yerine döner.",
+ "Karaciğer ise esnek değildir. Aynı gerilme, onu çatlatabilir.",
+ "Kemiğe çarpan kurşun kemiği kırar. Kopan parçalar da çevreye zarar verir.",
+ "Filmlerdeki hafif yara gerçek değildir. En büyük tehlike, içeride görünmeyen kanamadır.",
+ "Düğünde havaya sıkılan kurşun da geri düşer ve can alır. Yaralanma varsa, hemen yüz on ikiyi ara.",
+ "Peki, güneş kremi derinde ne yapar? Sıradaki videoda."])
+M[4] = ("Güneş kremi ne işe yarar?", [
+ "Kemal kolunun yarısına krem sürdü, yarısına sürmedi. Birkaç saat sonra fark ortaya çıktı.",
+ "Güneşten gözle görünmeyen iki ışın gelir. Biri yakar, öteki derine iner.",
+ "Kremsiz deride yakan ışın hücrelere çarpar. Hücrenin içindeki şifreyi bozar.",
+ "Derin alarm verir. Damarlar genişler, bölge kızarır ve yanar.",
+ "Derine inen ışın ise, deriyi diri tutan lifleri yıpratır. Erken kırışıklık buradan gelir.",
+ "Kremli tarafta süzgeç maddeler vardır. Işını yakalar ve onu zararsız ısıya çevirir.",
+ "Ama krem terle, suyla ve zamanla azalır. Bu yüzden iki saatte bir yenilemek gerekir.",
+ "Çoğu kişi gerekenin yarısından azını sürer. İnce sürülen krem, kutuda yazan korumayı vermez.",
+ "Derinde büyüyen ya da rengi değişen bir ben görürsen, doktora göster.",
+ "Peki, elini sobaya değince neden düşünmeden çekersin? Sıradaki videoda."])
+M[5] = ("Elini sobaya değince neden düşünmeden çekersin?", [
+ "Kemal sıcak sobaya dokundu ve elini anında çekti. Ama bu emri beyni vermedi.",
+ "Parmak ucundaki alıcılar tehlikeyi yakalar ve bir elektrik sinyali gönderir.",
+ "Sinyal koldan yukarı, omuriliğe koşar. Beynin kararını beklemez.",
+ "Omurilikteki ara hücre kararı orada verir. Çek!",
+ "Emir kola geri döner. Öndeki kas kasılır, arkadaki kas gevşer ve el geri gelir.",
+ "Bütün bunlar göz açıp kapayıncaya kadar olur. El çoktan kurtulmuştur.",
+ "Haber beyne biraz sonra ulaşır. Acıyı, işte o zaman hissedersin.",
+ "Yanan yeri serin, akan suyun altında tut. Buz, diş macunu ve yoğurt sürme.",
+ "Yanık büyükse, su topladıysa ya da elindeyse, doktora görün.",
+ "Peki, kesilen deri nasıl kapanır? Sıradaki videoda."])
+M[6] = ("Kesilen deri nasıl kapanır?", [
+ "Kemal domates keserken parmağını kesti. Kan aktı, ama birkaç dakika sonra durdu. Nasıl?",
+ "Önce damar kendini büzer. Böylece yaraya daha az kan gelir.",
+ "Sonra kan pulcukları koşar. Birbirine yapışıp deliği tıkarlar.",
+ "Üstlerine ince ipliklerden bir ağ örülür. Bu ağ kan hücrelerini yakalar ve pıhtı sertleşir.",
+ "Üstteki pıhtı kurur ve kabuk olur. Kabuk, içerideki şantiyenin çatısıdır.",
+ "Altta savunma hücreleri mikropları yutar. İlk günlerdeki kızarıklık ve şişlik bu yüzdendir.",
+ "Sonra yeni damarlar uzar. Deri hücreleri iki kenardan yürür ve ortada buluşur.",
+ "Kabuk kendiliğinden düşer. Koparırsan çatı açılır ve iş başa döner.",
+ "On dakika bastırmana rağmen kan durmuyorsa, hastaneye git.",
+ "Peki, elektrik çarpınca kaslar neden kilitlenir? Sıradaki videoda."])
+M[7] = ("Elektrik çarpınca kaslar neden kilitlenir?", [
+ "Kemal soyulmuş bir kabloyu tuttu ve bırakamadı. Elini neden açamıyor?",
+ "Kasların zaten elektrikle çalışır. Beyin küçük bir sinyal yollar, kas kasılır, sonra gevşer.",
+ "Prizdeki akım ise saniyede elli kez gidip gelir. Kas gevşemeye fırsat bulamaz.",
+ "Elini kapatan kaslar, açan kaslardan güçlüdür. Bu yüzden parmaklar kabloya kilitlenir.",
+ "Akım içeriden geçerken dokuyu ısıtır. Deride küçük bir iz varken, içeride büyük yanık olabilir.",
+ "En tehlikeli yol, kalpten geçendir. Kalp düzenli atmayı bırakır ve titremeye başlar.",
+ "Çarpılan kişiye sakın dokunma. Akım sana da geçer. Önce şalteri indir.",
+ "Islak elle prize dokunma. Su, derinin direncini düşürür ve daha çok akım geçer.",
+ "Akım kesilince yüz on ikiyi ara. İyi görünse bile kalbi kontrol edilmeli.",
+ "Peki, kramp girince baldırda ne olur? Sıradaki videoda."])
+M[8] = ("Kramp girince baldırda ne olur?", [
+ "Gece yarısı Kemal'in baldırı taş gibi oldu. Kramp girdi. Peki, kas neden bırakmıyor?",
+ "Kasın içinde birbirinin arasında kayan lifler vardır. Kasılınca kısalır, gevşeyince uzarlar.",
+ "Krampta sinir durmadan kasıl emri yollar. Lifler kilitlenir ve geri açılamaz.",
+ "Sertleşen kas, içindeki ağrı uçlarını uyarır. O keskin acı buradan gelir.",
+ "Nedeni her zaman bilinmez. Ama yorgunluk, susuzluk ve gergin baldır kasları riski artırır.",
+ "Çözüm germektir. Ayak ucunu kendine doğru çek ve öyle bekle.",
+ "Gerilen kastan omuriliğe haber gider. Gevşe emri gelir ve lifler ayrılır.",
+ "Acı geçse de kas bir süre hassas kalabilir. Hafifçe ov ve su iç.",
+ "Kramplar sık geliyorsa ya da bacağın şişip kızardıysa, doktora görün.",
+ "Peki, başını çarpınca beyin nasıl sarsılır? Sıradaki videoda."])
+M[9] = ("Başını çarpınca beyin nasıl sarsılır?", [
+ "Kemal başını alçak kapıya çarptı. Kafatası durdu, ama beyni durmadı.",
+ "Beyin, kafatasının içinde ince bir sıvı yastığında durur. Bu sıvı küçük sarsıntıları emer.",
+ "Sert darbede beyin öne kayar, sonra geri savrulur.",
+ "Bu sırada ince sinir telleri gerilir ve bükülür.",
+ "Hücrelerin kimyası bozulur. Beyin düzeni geri kurmak için çok enerji harcar.",
+ "Bu yüzden başın ağrır, miden bulanır ve kafan karışır. Buna beyin sarsıntısı denir.",
+ "Bayılmamış olman, sarsıntı geçirmediğin anlamına gelmez. Çoğu kişi hiç bayılmaz.",
+ "Dinlenince çoğu kişi birkaç haftada toparlanır. İyileşmeden spora dönme.",
+ "Tekrar tekrar kusma ya da giderek artan baş ağrısı varsa, hemen yüz on ikiyi ara.",
+ "Peki, dondurma yiyince beyin neden donar? Sıradaki videoda."])
+M[10] = ("Dondurma yiyince beyin neden donar?", [
+ "Kemal Maraş dondurmasını kocaman ısırdı. Bir anda alnı zonkladı. Ama soğuk olan alnı değil, ağzı.",
+ "Soğuk, damağın tavanına değer. Orada çok sayıda ince damar ve sinir ucu vardır.",
+ "Damarların önce daraldığı, sonra hızla genişlediği düşünülüyor. Bu ani değişim siniri uyarır.",
+ "Sinyal, yüzün büyük sinirine girer. Bu sinir, damağı da alnı da beyne bağlar.",
+ "Beyin sinyalin yerini karıştırır. Acıyı damağında değil, alnında hissedersin.",
+ "Yani beynin donmaz. Yalnızca acıyı yanlış adrese yazar.",
+ "Çoğu zaman yarım dakikadan kısa sürer ve kendiliğinden geçer.",
+ "Önlemek kolay. Küçük lokma al ve yavaş ye.",
+ "Ama soğuk bir şey yemeden, ani ve çok şiddetli baş ağrısı gelirse, hemen yüz on ikiyi ara.",
+ "Peki, bıçak kesiği neden sonradan acır? Sıradaki videoda."])
+M[11] = ("Bıçak kesiği neden sonradan acır?", [
+ "Kemal'in parmağı kesildi, ama ilk anda bir şey hissetmedi. Acı neden geç geldi?",
+ "Keskin bıçak, deriyi fazla ezmeden ayırır. İlk anda az sayıda sinir ucu uyarılır.",
+ "Acının iki yolu vardır. Hızlı yol, kaplamalı bir kablo gibidir. Kısa ve keskin bir batma taşır.",
+ "Yavaş yolun kaplaması yoktur. Yanan, zonklayan acıyı taşır ve beyne geç ulaşır.",
+ "Kesilen hücrelerden kimyasallar sızar. Sinir uçları giderek daha hassas olur.",
+ "Bu yüzden acı dakikalar içinde büyür. Su değince bile yanar.",
+ "Korku anında beyin acıyı kısabilir. Omuriliğe, sesi kıs emri gönderir.",
+ "Tehlike geçince o kapı açılır. Acı birden ortaya çıkar.",
+ "Parmağın uyuşuyor ya da bükülmüyorsa, sinir kesilmiş olabilir. Hastaneye git.",
+ "Peki, parmakların suda neden buruşur? Sıradaki videoda."])
+M[12] = ("Parmakların suda neden buruşur?", [
+ "Kemal hamamda yarım saat kaldı. Parmakları kuru üzüm gibi buruştu. İçine su mu doldu?",
+ "Çoğu kişi, derinin su çekip şiştiğini sanır. Oysa asıl neden sinirlerdir.",
+ "Su, ter kanallarından içeri girer. Buradaki sinirler değişimi fark eder.",
+ "Sinirler damarlara büzül emri verir. Parmak ucunun içindeki hacim azalır.",
+ "Üstteki deri ise aynı büyüklükte kalır. Altı çökünce kıvrımlar oluşur.",
+ "Bunun güçlü bir kanıtı var. Siniri kesilmiş parmak, suda buruşmaz.",
+ "Peki ne işe yarar? Bir deneyde insanlar, ıslak bilyeleri buruşuk parmakla daha hızlı taşıdı.",
+ "Kıvrımlar, araba lastiğindeki oluklar gibi suyu dışarı atar. Ama her deney aynı sonucu bulmadı.",
+ "Parmakların soğukta beyazlaşıp uyuşuyorsa, doktora görün.",
+ "Peki, yumruk burnu nasıl kırar? Sıradaki videoda."])
+M[13] = ("Yumruk burnu nasıl kırar?", [
+ "Kemal'in burnuna sert bir yumruk geldi. Bir çıtırtı duyuldu. İçeride ne kırıldı?",
+ "Burnun üst kısmı ince kemik, alt kısmı esnek kıkırdaktır.",
+ "Darbe gelince kıkırdak bükülür. Ama üstteki ince kemik dayanamaz ve çatlar.",
+ "Burnun önünde ince bir damar ağı vardır. Bu ağ yırtılınca kan boşalır.",
+ "Dakikalar içinde burun şişer. Kan göz çevresine yayılır ve morluk oluşur.",
+ "Başını geriye atma. Kan boğazına kaçar. Öne eğil ve burun deliklerini sık.",
+ "Kırığı kendin düzeltmeye çalışma. Şekil bozukluğu, şişlik inince daha iyi görülür.",
+ "İçerideki bölmede kan toplanırsa, burun tamamen tıkanır. Bu acil bir durumdur.",
+ "Kanama durmuyorsa ya da burnundan berrak su akıyorsa, hemen hastaneye git.",
+ "Peki, hapşırınca vücutta ne olur? Sıradaki videoda."])
+M[14] = ("Hapşırınca vücutta ne olur?", [
+ "Kemal'in burnuna karabiber kaçtı. Birazdan bütün vücudu tek bir iş için çalışacak.",
+ "Toz, burnun içindeki sinir uçlarına değer. Beyin sapına haber gider.",
+ "Beyin sapı derin bir nefes aldırır. Akciğerler dolar.",
+ "Sonra boğaz kapanır, göğüs ve karın kasları sıkışır. İçerideki basınç yükselir.",
+ "Kapı birden açılır. Hava ve damlacıklar dışarı fırlar.",
+ "Hapşırığın otomobil kadar hızlı olduğu söylenir. Bir deneyde ölçülen hız ise, koşan bir insan kadardı.",
+ "Kalbin de durmaz. Sen hapşırırken atmaya devam eder.",
+ "Ağzını ve burnunu kapatıp hapşırığı tutma. Basınç, kulağa ve boğaza zarar verebilir.",
+ "Dirseğinin içine hapşır. Haftalarca sürüyorsa, doktora danış.",
+ "Peki, yılan ısırınca zehir nasıl yayılır? Sıradaki videoda."])
+M[15] = ("Yılan ısırınca zehir nasıl yayılır?", [
+ "Kemal tarlada bir engereğe bastı. Yılan ısırdı ve kaçtı. Zehir şimdi nereye gidiyor?",
+ "Dişler zehri derinin altına bırakır. Zehir çoğu zaman doğrudan kana karışmaz.",
+ "Önce dokuların arasında yayılır. Oradan, lenf denen ince kanallara girer.",
+ "Bacak hareket ettikçe kaslar bu kanalları sıkar. Zehir daha hızlı ilerler.",
+ "Engerek zehri, damar duvarını ve dokuyu bozar. Bacak şişer, morarır ve çok ağrır.",
+ "Zehir kanın pıhtılaşmasını da bozabilir. Bu yüzden kanama riski artar.",
+ "Yarayı kesme, emme ve sıkıca bağlama. Bunlar işe yaramaz, zarar verir.",
+ "Kişiyi yatır. Ayakkabısını çıkar. Bacağını kıpırdatmadan sabit tut.",
+ "Hemen yüz on ikiyi ara. Panzehir hastanede verilir. Yılanı yakalamaya çalışma.",
+ "Peki, sivrisinek ısırığı neden kaşınır? Sıradaki videoda."])
+M[16] = ("Sivrisinek ısırığı neden kaşınır?", [
+ "Yaz gecesi, Kemal avluda uyuyor. Kolunda bir sivrisinek var. Ve bu sivrisinek mutlaka dişi.",
+ "Yalnız dişiler kan emer. Çünkü yumurtaları için proteine ihtiyaçları vardır.",
+ "Hortumunun içinde altı ince parça saklıdır. Bunlarla deriyi keser ve damarı arar.",
+ "Damarı bulunca tükürüğünü bırakır. Tükürük, kanın pıhtılaşmasını önler.",
+ "Savunma hücrelerin bu yabancı tükürüğü tanır ve histamin salar.",
+ "Histamin damarları genişletir ve kaşıntı sinirini uyarır. Kabarık bir yumru oluşur.",
+ "Kaşıyınca rahatlarsın, ama hücreler daha çok madde salar. Kaşıntı büyür.",
+ "Kaşımak yerine soğuk bir bez koy. Soğuk, kaşıntıyı hafifletir.",
+ "Isırıktan sonra nefesin daralır ya da yüzün şişerse, hemen yüz on ikiyi ara.",
+ "Peki, diz çıkınca eklemde ne olur? Sıradaki videoda."])

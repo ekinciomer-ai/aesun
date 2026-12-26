@@ -81,6 +81,7 @@ def goz(d, x, y, tip, bx=0, by=0):
     else:
         rx, ry = (14, 17) if tip == "saskin" else (13, 12); d.ellipse([x - rx, y - ry, x + rx, y + ry], fill=(255, 255, 255), outline=INK, width=2)
         r = 4 if tip == "saskin" else 7; d.ellipse([x + bx - r, y + by - r, x + bx + r, y + by + r], fill=C("#4a2a18")); d.ellipse([x + bx - r + 1, y + by - r, x + bx - r + 4, y + by - r + 3], fill=(255, 255, 255))
+        if tip == "yari": d.pieslice([x - rx, y - ry, x + rx, y + ry], 175, 365, fill=C("#c47850"), outline=INK, width=2); d.line([x - rx, y, x + rx, y], fill=INK, width=3)
 
 
 @functools.lru_cache(40)

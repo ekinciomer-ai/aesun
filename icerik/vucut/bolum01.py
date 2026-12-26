@@ -228,7 +228,7 @@ def altyaz(h, i, t):
         if j > b and (len(" ".join(w[b:j + 1])) > 23 or w[j - 1][-1] in ".,?!"): gr.append((b, j)); b = j
     gr.append((b, len(w))); c = max([j for j in range(len(w)) if z[j] <= t + .02] or [0])
     for b, e in gr:
-        if b <= c < e: altyazi(h, [x.strip(".,") for x in w[b:e]], c - b, 520)
+        if b <= c < e: altyazi(h, [x.strip(".,") for x in w[b:e]], c - b, 538 if i in (4, 6, 7) else 520)
 
 
 def kare(T):

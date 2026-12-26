@@ -139,6 +139,10 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 109. Park ettiğin araç kendi kendine kayıp çarparsa sen ödemezsin — KK_MIT_104 · teslim 25.12 (Yargıtay 17. HD E.2014/420 K.2014/714, onama: kendiliğinden hareket eden park halindeki araç, 4.643 TL kasko rücu işleten + sürücüden) https://lexara.com.tr/karar/4856880
 110. Köprü çöküp aracın dereye düştüyse kaderdir, kimse ödemez — KK_MIT_105 · teslim 25.12 (Danıştay 15. D E.2015/6193 K.2017/1875, onama: köprü çöktü, jandarma tutanağına göre idarenin hizmet kusuru, 25.364 TL faiziyle) https://lexara.com.tr/karar/18748631
 
+111. Yayanın ışığı kırmızıya döndüyse geçitteki yaya artık senin sorunun değildir — KK_MIT_106 · teslim 26.12 (Yargıtay 12. CD E.2024/53 K.2024/2361, onama: yaya yeşilde başladı, ortada ışık döndü, hızlı yaklaşan sürücü asli kusurlu; 7.500 TL adli para cezası + ehliyet 5 ay) https://lexara.com.tr/karar/413837
+112. Kazada sürücü alkollüyse kasko asla ödemez — KK_MIT_107 · teslim 26.12 (Yargıtay 17. HD E.2015/6563 K.2015/14261, düzelterek onama: tanıklar dinlendi, dava kabul, 26.820 TL kaskodan) https://lexara.com.tr/karar/3237712
+113. Kavşakta uyarı levhası yoksa kazanın faturası idareye çıkar — KK_MIT_108 · teslim 26.12 (Danıştay 15. D E.2013/8772 K.2016/3178, onama: gündüz görüş açık, sürücü %100, idare kusursuz, 19.403 TL rücu reddi) https://lexara.com.tr/karar/18747146
+
 ## Bekleyen (öncelik sırası)
 6. Park halindeki araca çarpıp gitmek önemsizdir — park halindeki araca çarpıp kaçma, tazminat/ceza (not 15.12: #79 KK_MIT_74 rücu açısını yaptı; bu konu yalnız ceza/KTK 81-e not bırakma açısıyla yapılmalı)
 7. Ambulansa yol verirken kırmızıda geçen cezalandırılır — geçiş üstünlüğü olan araç, kusur

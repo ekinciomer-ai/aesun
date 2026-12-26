@@ -1,6 +1,6 @@
 {
- "son_mit_no": 105,
- "son_render_no": 106,
+ "son_mit_no": 108,
+ "son_render_no": 109,
  "not": "Yeni bölüm: mit_no=son_mit_no+1 (ekrandaki MİT #), render_no=son_render_no+1 (renderMit<N>, tl/mit<N>_tl.json), TTS kodu KK_MIT_<mit_no 2 hane> | 24.11.2026: MİT #15-17 için render_no 16-18 kullanıldı (iptal edilen eski #15/#16'nın render 16/17 numaraları sahnede hiç kullanılmamıştı); TTS kodları KK_MIT_15/16/17 (tamam/ içindeki eski KK_MIT_15.json üzerine yazıldı).",
  "bolumler": [
   {
@@ -997,11 +997,41 @@
    "sahne": "S[52].upd (25.12 yeni buildS53: gündüz iki belde arası iki yönlü kırsal yol, derenin üzerinde küçük beton köprü; şirkete ait kamyonet köprüdeyken tabliye ortadan çöker, araç dereye düşer; araç tipi ve çökme biçimi kararda yok; düşme siyah ekran; TEMSİLİ)",
    "ses": "KK_MIT_105__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 7/7)",
    "teslim": "2026-12-25 (islem_havuz_kk_gunluk_20261225)"
+  },
+  {
+   "kaynak": "Yargıtay 12. Ceza Dairesi, E. 2024/53, K. 2024/2361 (T. 14.05.2024) — onama (yaya yeşilde geçmeye başladı, yolun ortasında ışık kırmızıya döndü; sanık geçide hızlı yaklaştı, geçit üzerinde çarptı, ağır yaralanma; asli kusur; 7.500 TL adli para cezası + ehliyet 5 ay) — https://lexara.com.tr/karar/413837",
+   "kod": "KK_MIT_106_YAYA_ISIK_DONDU",
+   "mit": "Yayanın ışığı kırmızıya döndüyse, geçitteki yaya artık senin sorunun değildir",
+   "mit_no": 106,
+   "render_no": 107,
+   "sahne": "S[0].upd11 (26.12 yeni: gündüz ışıklı kavşak + yaya geçidi; yaya karşı kaldırımdan yaya yeşilinde geçmeye başlar, yolun ortasında ışık döner; otomobil geçide hızla yaklaşır, geçidin üzerinde yayaya çarpar; olay yerinin kavşak olup olmadığı kararda yok; çarpma siyah ekran; TEMSİLİ)",
+   "ses": "KK_MIT_106__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 7/7)",
+   "teslim": "2026-12-26 (islem_havuz_kk_gunluk_20261226)"
+  },
+  {
+   "kaynak": "Yargıtay 17. Hukuk Dairesi, E. 2015/6563, K. 2015/14261 (T. 16.12.2015) — düzelterek onama (kasko sigortalı araç tek taraflı kazada pert; sigorta alkol gerekçesiyle ödemedi; ilk ret tanıklar için bozuldu, sonra kabul: 26.820 TL; yalnız faiz başlangıcı düzeltildi) — https://lexara.com.tr/karar/3237712",
+   "kod": "KK_MIT_107_ALKOL_KASKO",
+   "mit": "Kazada sürücü alkollüyse kasko asla ödemez",
+   "mit_no": 107,
+   "render_no": 108,
+   "sahne": "S[11].upd5 (#71 ile aynı sahne: kuru gündüz virajlı yol; gri sedan virajda yoldan çıkar; tek taraflı kaza; kazanın yeri/biçimi kararda yok, TEMSİLİ; çarpma siyah ekran)",
+   "ses": "KK_MIT_107__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 7/7; V2 KK_MIT_107_B ile yeniden okundu: yol tipi kararda yok)",
+   "teslim": "2026-12-26 (islem_havuz_kk_gunluk_20261226)"
+  },
+  {
+   "kaynak": "Danıştay 15. Daire, E. 2013/8772, K. 2016/3178 (T. 05.05.2016) — onama, oyçokluğu (köy yolunda kavşak uyarı levhası yok; gündüz görüş açık; Adli Tıp sürücü %100, idare kusursuz; 19.403 TL rücu davası reddedildi) — https://lexara.com.tr/karar/18747146",
+   "kod": "KK_MIT_108_KAVSAK_LEVHA",
+   "mit": "Kavşakta uyarı levhası yoksa kazanın faturası idareye çıkar",
+   "mit_no": 108,
+   "render_no": 109,
+   "sahne": "S[38].upd2 (26.12 yeni: buildS39 kavşağı sinyalizasyonsuz ve levhasız; gündüz, görüş açık; mavi sigortalı araç hızını azaltmadan kavşağa girer, yan yoldan gelen araçla çarpışır; kazanın biçimi kararda yok, TEMSİLİ; çarpma siyah ekran)",
+   "ses": "KK_MIT_108__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 7/7)",
+   "teslim": "2026-12-26 (islem_havuz_kk_gunluk_20261226)"
   }
  ],
  "ertelenen": [],
  "ertelenen_not": "10.12.2026: #55-#57 tamamlandı ve teslim edildi.",
- "son_gun": "2026-12-25: 3 yeni bölüm (#103-#105) teslim edildi.",
+ "son_gun": "2026-12-26: 3 yeni bölüm (#106-#108) teslim edildi.",
  "iptal": [
   {
    "kod": "KK_MIT_15_KACMAK",

@@ -1,0 +1,196 @@
+[
+ {
+  "N": 107,
+  "kod": "KK_MIT_106",
+  "havuz": "KK_MIT_106_YAYA_ISIK_DONDU",
+  "hookNo": "MİT #106",
+  "src": "Yargıtay",
+  "sahne": "S[0].upd11 (26.12 yeni: gündüz ışıklı kavşak + yaya geçidi; yaya karşı kaldırımdan yaya yeşilinde geçmeye başlar, yolun ortasında ışık döner; otomobil geçide hızla yaklaşır, geçidin üzerinde yayaya çarpar; olay yerinin kavşak olup olmadığı kararda yok; çarpma siyah ekran; TEMSİLİ)",
+  "pollQ": "SÜRÜCÜYE NE OLDU?",
+  "opts": [
+   [
+    "A",
+    "Işık dönmüştü, beraat"
+   ],
+   [
+    "B",
+    "Kusur yayada, dava düştü"
+   ],
+   [
+    "C",
+    "Asli kusurlu, para cezası"
+   ]
+  ],
+  "dogru": "Doğru şık: C",
+  "sonuc": "SONUÇ: 7.500 TL ADLİ PARA CEZASI + EHLİYET 5 AY",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Yaya yeşilde başlamıştı"
+   ],
+   [
+    "İkinci ipucu",
+    "Otomobil hızlı yaklaştı"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Çarpma geçidin üzerinde"
+   ]
+  ],
+  "reasons": [
+   [
+    "asli kusurluydu",
+    "Sürücü asli kusurlu"
+   ],
+   [
+    "ehliyeti",
+    "Ehliyet 5 ay geri alındı"
+   ]
+  ],
+  "hukumKey": "Yedi bin beş yüz lira",
+  "ders1": "Işık değişti diye <b style=\"color:#ffb15c\">yaya yok olmaz.</b>",
+  "ders2": "🚸 Geçide yaklaşırken yavaşla,<br><b style=\"color:#34c759\">yayanın geçmesini bekle.</b>",
+  "black": "YAYA<br><span style=\"color:#ff453a\">AĞIR YARALANDI</span>",
+  "sc": 0,
+  "upd": "upd11",
+  "tiL": 7.0,
+  "v3pre": 2.0,
+  "impKey": "yayaya çarpıyor",
+  "camKaza": "P=new THREE.Vector3(-3,16,-36);L=new THREE.Vector3(1,0,-6);f=46;",
+  "camRest": "P=new THREE.Vector3(-3,16,-36);L=new THREE.Vector3(1,0,-6);f=46;",
+  "camKarar": "P=new THREE.Vector3(-3,15,-33);L=new THREE.Vector3(.5,0,-6);f=46;",
+  "chips": "",
+  "tagsK": "tg+=tag3(st.car,1.9,'OTOMOBİL','#ffd60a','#111');if(st.ped.visible)tg+=tag3(st.ped,2.1,st.pg?'YAYA · YEŞİL YANARKEN':'YAYA · IŞIK DÖNDÜ',st.pg?'#34c759':'#ff453a','#111')",
+  "tagsS": "tg+=tag3(st.car,1.9,'KUSUR KİMDE?','#ffd60a','#111')",
+  "hookMain": "“YAYANIN IŞIĞI<br>KIRMIZIYA<br>DÖNDÜYSE<br><span style=\"color:#ffb15c;font-size:1.15em\">YOL</span><br>SENİNDİR”"
+ },
+ {
+  "N": 108,
+  "kod": "KK_MIT_107",
+  "havuz": "KK_MIT_107_ALKOL_KASKO",
+  "hookNo": "MİT #107",
+  "src": "Yargıtay",
+  "sahne": "S[11].upd5 (#71 ile aynı sahne: kuru gündüz virajlı yol; gri sedan virajda yoldan çıkar; tek taraflı kaza; kazanın yeri/biçimi kararda yok, TEMSİLİ; çarpma siyah ekran)",
+  "pollQ": "KASKO ÖDEDİ Mİ?",
+  "opts": [
+   [
+    "A",
+    "Alkol var, kasko ödemez"
+   ],
+   [
+    "B",
+    "Kasko tamamını öder"
+   ],
+   [
+    "C",
+    "Zarar yarı yarıya"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: 26.820 TL FAİZİYLE KASKODAN",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "İlk mahkeme reddetti"
+   ],
+   [
+    "İkinci ipucu",
+    "Yargıtay: tanıkları dinle"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Tek savunma: alkol"
+   ]
+  ],
+  "reasons": [
+   [
+    "mahkeme davayı kabul",
+    "Mahkeme davayı kabul etti"
+   ],
+   [
+    "faizin başlangıç",
+    "Yargıtay yalnız faizi düzeltti"
+   ]
+  ],
+  "hukumKey": "Yirmi altı bin sekiz yüz yirmi lira",
+  "ders1": "Alkol, kaskoyu <b style=\"color:#ffb15c\">otomatik kurtarmaz.</b>",
+  "ders2": "⚠️ Yine de asla<br><b style=\"color:#34c759\">alkollü direksiyona geçme.</b>",
+  "black": "ARAÇ<br><span style=\"color:#ff453a\">PERT OLDU</span>",
+  "sc": 11,
+  "upd": "upd5",
+  "tiL": 8.6,
+  "impKey": "yoldan çıkıyor",
+  "camKaza": "{const c=st.car.position;P=new THREE.Vector3(c.x-11,15,c.z-15);L=new THREE.Vector3(c.x+3,0,c.z+4);f=50;}",
+  "camRest": "{const c=st.car.position;P=new THREE.Vector3(c.x-11,15,c.z-15);L=new THREE.Vector3(c.x+3,0,c.z+4);f=50;}",
+  "camKarar": "const c=st.car.position;P=new THREE.Vector3(c.x-11,15,c.z-15);L=new THREE.Vector3(c.x+3,0,c.z+4);f=50;",
+  "chips": "",
+  "tagsK": "tg+=tag3(st.car,1.9,'KASKOLU ARAÇ','#5ac8fa','#111')",
+  "tagsS": "tg+=tag3(st.car,1.9,'KASKO ÖDER Mİ?','#ffd60a','#111')",
+  "hookMain": "“SÜRÜCÜ<br>ALKOLLÜYSE<br><span style=\"color:#ffb15c;font-size:1.15em\">KASKO</span><br>ASLA ÖDEMEZ”"
+ },
+ {
+  "N": 109,
+  "kod": "KK_MIT_108",
+  "havuz": "KK_MIT_108_KAVSAK_LEVHA",
+  "hookNo": "MİT #108",
+  "src": "Danıştay",
+  "stamp": "'<span style=\"display:block;background:rgba(0,0,0,.72);padding:.1em .25em\">DANIŞTAY<br>ONADI</span>'",
+  "sahne": "S[38].upd2 (26.12 yeni: buildS39 kavşağı sinyalizasyonsuz ve levhasız; gündüz, görüş açık; mavi sigortalı araç hızını azaltmadan kavşağa girer, yan yoldan gelen araçla çarpışır; kazanın biçimi kararda yok, TEMSİLİ; çarpma siyah ekran)",
+  "pollQ": "İDARE ÖDEDİ Mİ?",
+  "opts": [
+   [
+    "A",
+    "İdare tamamını öder"
+   ],
+   [
+    "B",
+    "Yarı yarıya paylaşılır"
+   ],
+   [
+    "C",
+    "Dava reddedilir"
+   ]
+  ],
+  "dogru": "Doğru şık: C",
+  "sonuc": "SONUÇ: 19.403 TL'LİK DAVA REDDEDİLDİ",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Gündüz, görüş açık"
+   ],
+   [
+    "İkinci ipucu",
+    "Adli Tıp raporu"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Sürücü kavşağı fark etmedi"
+   ]
+  ],
+  "reasons": [
+   [
+    "yüzde yüz kusurluydu",
+    "Sürücü %100 kusurlu"
+   ],
+   [
+    "idare ise kusursuzdu",
+    "İdare kusursuz"
+   ]
+  ],
+  "hukumKey": "On dokuz bin dört yüz üç liralık",
+  "ders1": "Levha yok diye <b style=\"color:#ffb15c\">idare otomatik suçlu olmaz.</b>",
+  "ders2": "⚠️ Gündüz, açık havada<br><b style=\"color:#34c759\">yolu izlemek senin görevin.</b>",
+  "black": "KAVŞAKTA<br><span style=\"color:#ff453a\">KAZA</span>",
+  "sc": 38,
+  "upd": "upd2",
+  "tiL": 6.0,
+  "impKey": "kavşakta kaza oluyor",
+  "camKaza": "{const z=Math.min(st.A.position.z,-8);P=new THREE.Vector3(-10,13,z-16);L=new THREE.Vector3(1.5,0,z+16);f=48;}",
+  "camRest": "{const z=Math.min(st.A.position.z,-8);P=new THREE.Vector3(-10,13,z-16);L=new THREE.Vector3(1.5,0,z+16);f=48;}",
+  "camKarar": "P=new THREE.Vector3(-10,13,-24);L=new THREE.Vector3(1.5,0,6);f=48;",
+  "chips": "",
+  "tagsK": "tg+=tag3(st.A,1.9,'SİGORTALI ARAÇ','#5ac8fa','#111');if(st.dt<-1.2)tg+=tag3(st.TB,.6,'KAVŞAK LEVHASI YOK','#ff7a00','#111')",
+  "tagsS": "tg+=tag3(st.TB,.6,'İDARE ÖDER Mİ?','#ff453a')",
+  "hookMain": "“KAVŞAK<br>LEVHASI YOKSA<br><span style=\"color:#ffb15c;font-size:1.15em\">İDARE</span><br>ÖDER”"
+ }
+]

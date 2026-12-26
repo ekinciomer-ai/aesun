@@ -347,3 +347,33 @@ def kartlar(f, t, L, bg):
         q = eout((t - t0) / .4)
         if q <= 0: continue
         y = 112 + i * 134; x = lerp(400, 30, q); boyar(f.a, lambda e: e.rounded_rectangle([x, y, x + 300, y + 120], 10, fill=C("#26204a"), outline=(255, 255, 255), width=3)); ciz(f.a, x + 62, y + 60); q > .6 and x_ and carpi(f.a, x + 62, y + 60, 30); q > .9 and yaz(f.h, 212, y + 40, ad, (255, 255, 255), 40, True)
+# ---------- 22-40 ortak ----------
+def goz_buyuk(a, kapak=0., bebek=26, kizar=0., dx=0, dy=0, yas=0.):
+    """önden büyük göz; kapak 0 açık..1 kapalı"""
+    a[:] = boya(.6 - (XX - 180 + YY - 320) / 1000, TEN); P = spl([(24, 330), (90, 258), (180, 232), (270, 256), (338, 336), (270, 392), (180, 410), (90, 392)]); m = pmask(P); a[m] = boya(.88 - np.hypot(XX - 180, YY - 320) / 700, ramp("#e8ecf4"))[m]
+    if kizar: r = np.random.default_rng(3); q = a.copy(); boyar(q, lambda e: [e.line(spl([(x0, y0), ((x0 * 2 + 180) / 3 + r.uniform(-14, 14), (y0 * 2 + 320) / 3 + r.uniform(-12, 12)), ((x0 + 180) / 2 + r.uniform(-8, 8), (y0 + 320) / 2)], 5, False), fill=C("#e0303a"), width=2) for x0, y0 in [(40 + r.uniform(0, 40), 300 + r.uniform(0, 60)) for _ in range(int(9 * kizar))] + [(320 - r.uniform(0, 40), 300 + r.uniform(0, 60)) for _ in range(int(9 * kizar))]]); a[m] = q[m]; yumusak(a, m * .22 * kizar, C("#ff3a3a"))
+    X, Y = 180 + dx, 322 + dy; h = np.hypot(XX - X, YY - Y); ir = (h < 74) & m; a[ir] = boya(.5 + .2 * np.sin(np.arctan2(YY - Y, XX - X) * 22) - (YY - Y) / 260 + (h < 44) * .12, ramp("#9a5a2c"))[ir]; a[(np.abs(h - 74) < 2.2) & m] = INK; a[(h < bebek) & m] = (12, 8, 20); top(a, X - 26, Y - 28, 11, (255, 255, 255)); top(a, X + 22, Y + 24, 5, (255, 255, 255))
+    if yas: y = 408 - 34 * yas + 3 * np.sin(XX / 13); yumusak(a, (m & (YY > y)) * .6, C("#8ad0ff"))
+    if kapak > .02: ust_ = 226 + (np.array([np.where(m[:, x])[0].max() if m[:, x].any() else 330 for x in range(W)]) - 226) * kapak; k = m & (YY < ust_[None] + 2); a[k] = boya(.62 - (YY - 240) / 700, TEN)[k]; e = m & (np.abs(YY - ust_[None]) < 3); a[e] = INK
+    e = m & ~binary_erosion(m, iterations=3); a[e] = INK; L_ = 26
+    def kir(d):
+        for i in range(15): x, y = P[int(len(P) * (.02 + .48 * i / 15))]; yk = lerp(y, 396 - abs(x - 180) * .16, kapak); s = (x - 180) / 150; d.line([(x, yk), (x + s * 22, yk - L_ * (1 - 2 * kapak) + 4 * abs(s))], fill=INK, width=5)
+    boyar(a, kir); ust(a, sekil(spl([(30, 196), (100, 146), (190, 132), (290, 150), (344, 200), (280, 178), (190, 162), (100, 178)]), 18, ramp("#3a2418"), [([(50 + i * 22, 150), (62 + i * 22, 184)], 2, 3) for i in range(13)]))
+@FC(3)
+def su_alti():
+    a = boya(.86 - YY / 760 + .03 * np.sin(XX / 20 + YY / 31), ramp("#2a86c8")); [yumusak(a, np.clip(1 - np.abs(XX - x - (YY * .35)) / 22, 0, 1) * np.clip(1 - YY / 520, 0, 1) * .3, (255, 255, 255)) for x in (10, 100, 170, 270)]; q = YY > 566 + 9 * np.sin(XX / 31); a[q] = boya(.7 + .05 * np.sin(XX / 5) * np.sin(YY / 4), ramp("#d8b878"))[q]; [ust(a, uzuv([(x, 590), (x + 8, 540), (x - 6, 490), (x + 6, 450)], [8, 9, 7, 3], ramp("#3a9a5a"))) for x in (34, 322, 344)]; return a
+def balik(a, x, y, c="#ffb03a", s=1): ust(a, sekil([(x - s * 16, y), (x - s * 34, y - 13), (x - s * 34, y + 13)], 6, ramp(c))); ust(a, sekil(spl([(x - s * 20, y), (x, y - 14), (x + s * 24, y), (x, y + 14)]), 12, ramp(c))); top(a, x + s * 13, y - 3, 2.5, (20, 20, 30))
+@FC(3)
+def deniz():
+    a = boya(.86 - YY / 1400, ramp("#8ad0f0")); boyar(a, lambda d: (d.ellipse([266, 60, 322, 116], fill=C("#fff2a0")), d.polygon([(-5, 260), (50, 206), (110, 240), (190, 190), (270, 236), (365, 200), (365, 270), (-5, 270)], fill=C("#6a9a8a"), outline=INK))); q = YY > 262; a[q] = boya(.62 + .1 * np.sin(XX / 21 + YY / 9) * np.sin(YY / 7) - (YY - 262) / 900, ramp("#2a90cc"))[q]; return a
+def baloncuk(a, t, x, y, n=8, c="#d8f4ff"): damlalar(a, t * .6, n, lambda i, u: (x + (i % 5 - 2) * 9 + 8 * math.sin(u * 9 + i), y - 260 * u), c, 4)
+@FC(2)
+def mide_s(renk="#e88a7a"): return sekil(spl([(70, 0), (92, 0), (94, 34), (136, 30), (166, 60), (164, 112), (124, 150), (70, 154), (34, 136), (6, 140), (4, 116), (36, 108), (70, 110), (92, 88), (78, 56)]), 40, ramp(renk), [(spl([(110, 50), (134, 84), (112, 124)], 5, False), 5, 4)], w=176, h=164)
+def tabela(a, x, y, t=0): ust(a, sekil([(x - 62, y - 30), (x + 62, y - 30), (x + 62, y + 30), (x - 62, y + 30)], 10, ramp("#f4f4f8"))); boyar(a, lambda e: (e.ellipse([x - 54, y - 18, x - 18, y + 18], fill=C("#d81e2e")), e.ellipse([x - 45, y - 15, x - 15, y + 15], fill=C("#f4f4f8")))); yaz(a, x + 20, y - 14, "ACİL", C("#d81e2e"), 32, True, kon=None)
+def karart(a, m, p, c="#5a5058"): yumusak(a, m * p, C(c))
+@FC(24)
+def tam_boy(ifade="sakin", w=0., kisa="#2a62b0", ust_renk="#e9edf6"):
+    """boydan Kemal, ~250x400; w -1..1 bacak çırpma"""
+    a = bos(); K_ = .52
+    for s in (-1, 1): z = 12 * w * s; ust(a, uzuv([(180 + s * 24, 330), (180 + s * 30 + z, 410), (180 + s * 26 - z, 490)], [22, 17, 12])); ust(a, uzuv([(180 + s * 26 - z, 492), (180 + s * 34 - z, 506)], [11, 9])); ust(a, uzuv([(180 + s * 22, 316), (180 + s * 28 + z * .6, 384)], [27, 25], ramp(kisa)))
+    b = bos(); koy4(b, beden_poz(ust_renk=ust_renk), 0, 0); koy4(b, kafa(ifade), 0, 0); [koy4(b, yumruk_el(180 + s * 121, 588, 30), 0, 0) for s in (-1, 1)]; q = (YY > 612) | ((YY > 560) & (np.abs(XX - 180) > 88) & (YY > 600)); b[q] = 0; c = olcek(b, K_); h, w_ = c.shape[:2]; y0, x0 = 20, 180 - w_ // 2; r = a[y0:y0 + h, x0:x0 + w_]; m = c[..., 3] > 0; r[m] = c[m]; return a[30:530, 50:310]

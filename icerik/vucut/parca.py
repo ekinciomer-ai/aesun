@@ -98,9 +98,9 @@ def kafa(ifade="sakin", rx=None):
         b = a[..., :3].copy(); yumusak(b, (a[..., 3] > 0) * np.clip(.55 - np.hypot(XX - 180, (YY - 190) * .9) / 190, 0, .4), C("#e03c34")); a[..., :3] = b
     ust(sekil(spl(SAC), 26, ramp("#3a2418", 6, .3), [(spl([(150, 80), (140, 104), (132, 140)], 6, False), 3, 4), (spl([(190, 72), (186, 100), (188, 132)], 6, False), 3, 4), (spl([(226, 82), (226, 108), (234, 140)], 6, False), 3, 4)]))
     im = Image.fromarray(a); d = ImageDraw.Draw(im)
-    tip = dict(sakin="acik", saskin="saskin", sik="siki", bagir="siki", endise="acik", rahat="kapali", bak="acik")[ifade]
+    tip = dict(sakin="acik", saskin="saskin", sik="siki", bagir="siki", endise="acik", rahat="kapali", bak="acik", baygin="kapali", uykulu="yari")[ifade]
     for x in (152, 208): goz(d, x, 182, tip, *((4, 5) if ifade in ("endise", "bak") else (0, 0)))
-    kas = dict(sakin=(0, 0), saskin=(-9, -3), sik=(5, 9), bagir=(4, 9), endise=(-3, -9), rahat=(-3, -2), bak=(-1, -2))[ifade]
+    kas = dict(sakin=(0, 0), saskin=(-9, -3), sik=(5, 9), bagir=(4, 9), endise=(-3, -9), rahat=(-3, -2), bak=(-1, -2), baygin=(0, -3), uykulu=(1, -4))[ifade]
     for s in (-1, 1):
         x0, x1 = 180 + s * 12, 180 + s * 46; d.line([(x0, 160 + kas[1]), ((x0 + x1) / 2, 154 + kas[0]), (x1, 160 + kas[0] - kas[1] * .6)], fill=C("#2a180f"), width=7, joint="curve")
     # ağız
@@ -111,6 +111,8 @@ def kafa(ifade="sakin", rx=None):
         for x in range(161, 206, 9): d.line([x, 232, x, 248], fill=INK)
     elif ifade == "saskin": d.ellipse([169, 232, 191, 256], fill=C("#5a1020"), outline=INK, width=2)
     elif ifade == "endise": d.line(spl([(160, 246), (170, 240), (180, 246), (190, 240), (200, 246)], 6, False), fill=INK, width=3)
+    elif ifade == "baygin": d.ellipse([172, 238, 188, 248], fill=C("#5a1020"), outline=INK, width=2)
+    elif ifade == "uykulu": d.line([(166, 242), (194, 242)], fill=INK, width=3)
     elif ifade == "rahat": d.chord([156, 222, 204, 256], 10, 170, fill=(255, 255, 255), outline=INK, width=2)
     else: d.arc([160, 226, 200, 248], 25, 155, fill=INK, width=3)
     # bıyık

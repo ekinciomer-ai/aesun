@@ -1,0 +1,44 @@
+name: Hikâye videosu – Chatterbox seslendirme (ayrı sıra)
+# video/<proje>/metin_tr.json metnini Chatterbox (MIT) ile birkaç okuma halinde seslendirir; çıktı video/<proje>/ses/. Sunucuya yük yok, diğer ses sıralarını etkilemez.
+on:
+  workflow_dispatch:
+    inputs:
+      proje: { description: 'video/<proje> klasörü', required: true }
+permissions: { contents: write }
+concurrency: { group: 'hikaye-cb-${{ inputs.proje }}', cancel-in-progress: false }
+jobs:
+  oku:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy: { fail-fast: false, matrix: { tohum: [1, 2, 3, 4] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "video/${{ inputs.proje }}\nsunucu/hikaye_ses\nsunucu/ses_atolyesi/tohum" }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/huggingface, key: sth-chatterbox-whisper-v1 }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts soundfile faster-whisper "av==13.1.0"
+      - env: { PROJE: '${{ inputs.proje }}', HF_HUB_DISABLE_TELEMETRY: '1' }
+        run: python sunucu/hikaye_ses/cb.py "video/$PROJE/metin_tr.json" /tmp/cik ${{ matrix.tohum }}
+      - uses: actions/upload-artifact@v4
+        with: { name: 'oku-${{ matrix.tohum }}', path: /tmp/cik, retention-days: 2 }
+  kaydet:
+    needs: oku
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "video/${{ inputs.proje }}" }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'oku-*', path: /tmp/oku, merge-multiple: true }
+      - env: { PROJE: '${{ inputs.proje }}' }
+        run: |
+          mkdir -p "video/$PROJE/ses"; cp /tmp/oku/* "video/$PROJE/ses/"
+          git config user.name "aesun-yayin"; git config user.email "yayin@aksarayenerji.net"
+          git add "video/$PROJE/ses"; git diff --cached --quiet && exit 0
+          git commit -qm "Hikâye sesi (Chatterbox): $PROJE"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

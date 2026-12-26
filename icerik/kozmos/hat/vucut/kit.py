@@ -139,4 +139,42 @@ def dna(n=26,R=2.0,adim=.68,m=None):
             c_=p*.72+q*.28;d=(q-p);L_=np.linalg.norm(d);o=ob(mesh('baz',v*[.24,.17,L_*.225],f,MB[kk]),c_,Vector((d/L_).tolist()).to_track_quat('Z','Y').to_euler());if_.append(o)
         BZ.append((if_[0],if_[1],zz,a,k))
     return BZ
+def isi_kat(m,g=1.,saydam=False):
+    """malzemeye 'Isi' (0..1) köşe değerini kor rengi olarak ekler; saydam=True: ısınan yer matlaşır"""
+    n=m.node_tree.nodes;L=m.node_tree.links;a=n.new('ShaderNodeAttribute');a.attribute_name='Isi';r=n.new('ShaderNodeValToRGB');e=r.color_ramp.elements
+    e[0].position=0;e[0].color=(0,0,0,1);e[1].position=1;e[1].color=(1.,.78,.30,1)
+    for p,c_ in((.25,(.16,.008,.0,1)),(.55,(.62,.075,.0,1)),(.8,(1.,.30,.03,1))):q=e.new(p);q.color=c_
+    L.new(a.outputs['Fac'],r.inputs[0]);em=n.new('ShaderNodeEmission');em.inputs[1].default_value=g;L.new(r.outputs[0],em.inputs[0]);o=[x for x in n if x.type=='OUTPUT_MATERIAL'][0];s=o.inputs[0].links[0].from_socket;ad=n.new('ShaderNodeAddShader');L.new(s,ad.inputs[0]);L.new(em.outputs[0],ad.inputs[1]);L.new(ad.outputs[0],o.inputs[0])
+def isi_ekle(ps,g=1.):
+    for p in ps:isi_kat(p.o.data.materials[0],g);p.o.data.attributes.new('Isi','FLOAT','POINT')
+def isi_yaz(ps,fn):
+    """fn(dinlenme konumu)->0..1"""
+    for p in ps:p.o.data.attributes['Isi'].data.foreach_set('value',np.clip(fn(p.v),0,1).astype(np.float32));p.o.data.update()
+def yuz_sil(p,fn):
+    """fn(köşe (F,k,3))->silinecek yüz maskesi; köşe sırası korunur"""
+    import bmesh;b=bmesh.new();b.from_mesh(p.o.data);F=[[q.index for q in f.verts] for f in b.faces];k=len(F[0]);s=fn(p.v[np.array(F)]) if all(len(f)==k for f in F) else np.array([bool(fn(p.v[np.array(f)][None])[0]) for f in F]);bmesh.ops.delete(b,geom=[f for f,x in zip(list(b.faces),s) if x],context='FACES_ONLY');b.to_mesh(p.o.data);b.free()
+class Yarik:
+    """Blok'u x=0'da V biçimli kesikle açar. fn(gen) -> kur() için dönüşüm; gen: üstteki yarı genişlik"""
+    def __init__(o,b,D=6.2,x0=1.5,y1=15.):
+        o.b,o.D,o.x0,o.y1=b,D,x0,y1
+        for p in b.p:
+            if p is not b.ust:yuz_sil(p,lambda q:(q[...,0].min(1)<0)&(q[...,0].max(1)>0)&(q[...,2].max(1)>-D))
+        c=b.ust.col.copy();a=np.abs(b.ust.v[:,0]);z=-D*(1-np.clip(a/x0,0,1));k=ss_(z,-1.0,-1.3)[:,None];y=(a<x0)[:,None]&(b.ust.v[:,1:2]<y1);duv=C('#c98a68')*(1-k)+C('#d8605e')*k;o.c=np.where(y,duv,c);b.ust.renk(o.c)
+    def w(o,z,gen):return gen*np.clip(1+z/o.D,0,1)**.7
+    def fn(o,gen):
+        def f(v):
+            w=v.copy();a=np.abs(v[:,0]);s=np.where(v[:,0]<0,-1.,1.);g=gen*(1-ss_(v[:,1],o.y1-6,o.y1));ku=g*np.clip(1+v[:,2]/o.D,0,1)**.7;w[:,0]=s*(a+ku*np.exp(-a/5));w[:,2]+=.22*g*np.exp(-a/1.6)*np.exp(np.minimum(v[:,2],0)/3);return w
+        def u(v):
+            w=v.copy();a=np.abs(v[:,0]);s=np.where(v[:,0]<0,-1.,1.);g=gen*(1-ss_(v[:,1],o.y1-6,o.y1));ic=a<o.x0;q=np.clip(a/o.x0,0,1);zz=-o.D*(1-q);dd=np.clip(g*3,0,1);E=np.exp(-np.maximum(a-o.x0,0)/3);w[:,0]=np.where(ic,s*np.maximum(g*q**.7,q*.004),s*(a-o.x0*E+g*E));w[:,2]=np.where(ic,zz*dd,0)+v[:,2]+.22*g*np.where(ic,q**3,np.exp(-(a-o.x0)/1.6));return w
+        return f,u
+    def kur(o,gen):
+        f,u=o.fn(gen)
+        for p in o.b.p:p.def_(u if p is o.b.ust else f)
+class Dolgu:
+    """kesiği dolduran pıhtı/doku; kur(gen, ust): ust = üst yüzey yüksekliği"""
+    def __init__(o,Y,c0='#7c0f1c',c1='#c02a34',nx=70,ns=40,ny=36):
+        o.Y=Y;q=np.linspace(-1,1,nx);o.q=np.repeat(q[:,None],ns+ny,1);o.s=np.r_[np.linspace(0,1,ns),np.ones(ny)][None];o.y=np.r_[np.zeros(ns)-.12,np.linspace(0,Y.y1-1,ny)][None]*np.ones((nx,1));o.g=gur(np.c_[(o.q*3).ravel(),o.y.ravel(),(np.r_[np.linspace(-6,0,ns),np.zeros(ny)][None]*np.ones((nx,1))).ravel()],.9).reshape(nx,-1);k=np.clip(.5+o.g*1.6,0,1).ravel()[:,None];o.m=vet('#ff9a88',.4,.25,.05,.5,2.4,1.);o.o=ob(mesh('dolgu',np.zeros((nx*(ns+ny),3)),izgara(nx,ns+ny),o.m,col=C(c0)*k+C(c1)*(1-k)))
+    def kur(o,gen,ust=0.,dip=1.):
+        g=gen*(1-ss_(o.y,o.Y.y1-6,o.Y.y1));a=np.abs(o.q);zb=-o.Y.D*dip*(1-a**(1/.7));z=zb*(1-o.s)+(ust*(1-a**4)+.10*o.g+.05)*o.s;x=np.sign(o.q)*np.minimum(a*g+.02,g*np.clip(1+np.minimum(z,0)/o.Y.D,0,1)**.7+.03)
+        upd(o.o,np.stack([x,o.y-.10*o.g*(o.y<0),z],-1).reshape(-1,3))
 RUN=_t

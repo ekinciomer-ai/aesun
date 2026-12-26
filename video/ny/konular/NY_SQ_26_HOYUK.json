@@ -1,0 +1,122 @@
+{
+ "kanal": "NY",
+ "seri": "Bilgi Şıklı Soru",
+ "dil": "tr",
+ "kod": "NY_SQ_26_HOYUK",
+ "baslik_bant": "BU ÖREN YERİ HANGİ İLDE?",
+ "tip": "quiz",
+ "abartma": 11,
+ "tema": "illustre",
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "MİDAS",
+   "ust": "BU KRALIN BAŞKENTİ",
+   "alt": "HANGİ İLDE? CEVAP SONDA",
+   "alt_kelime": "midas"
+  },
+  {
+   "id": "s02",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "ÇATALHÖYÜK HANGİ İLDE?",
+   "siklar": [
+    "Konya",
+    "Karaman",
+    "Aksaray",
+    "Niğde"
+   ],
+   "dogru": 0,
+   "bekle": 3,
+   "il": "Konya"
+  },
+  {
+   "id": "s03",
+   "sahne": "q_cevap",
+   "il": "Konya"
+  },
+  {
+   "id": "s04",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "HATTUŞA HANGİ İLDE?",
+   "siklar": [
+    "Yozgat",
+    "Çorum",
+    "Amasya",
+    "Kırıkkale"
+   ],
+   "dogru": 1,
+   "bekle": 3,
+   "il": "Çorum"
+  },
+  {
+   "id": "s05",
+   "sahne": "q_cevap",
+   "il": "Çorum"
+  },
+  {
+   "id": "s06",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "GORDİON HANGİ İLDE?",
+   "siklar": [
+    "Eskişehir",
+    "Afyonkarahisar",
+    "Kütahya",
+    "Ankara"
+   ],
+   "dogru": 3,
+   "bekle": 3,
+   "il": "Ankara"
+  },
+  {
+   "id": "s07",
+   "sahne": "q_cevap",
+   "il": "Ankara"
+  },
+  {
+   "id": "s08",
+   "sahne": "kapanis",
+   "cta": "KAÇ DOĞRU YAPTIN?",
+   "cta_alt": "PUANINI YORUMA YAZ ↓"
+  }
+ ],
+ "kaynaklar": [
+  "UNESCO Dünya Miras Komitesi kararı 36 COM 8B.36 (2012) – Çatalhöyük Neolitik Alanı listeye alındı; 'streetless neighbourhoods', 'back-to-back houses with roof access'; Neolitik seviyeler MÖ 7400–6200 https://whc.unesco.org/en/decisions/4807",
+  "T.C. Kültür ve Turizm Bakanlığı – Çatalhöyük, Konya Ovası; sokaksız yerleşim, evlere çatıdan giriş https://ktb.gov.tr/EN-395420/catalhoyuk.html",
+  "Habertürk – Türkiye'nin Dünya Mirası V: Çatalhöyük, Konya Çumra; evlere damdaki delikten merdivenle giriliyordu, kapı yok https://www.haberturk.com/turkiye-nin-dunya-mirasi-v-2883971",
+  "National Geographic – Çatalhöyük: 9.000 yıldan eski, kapısız-pencereli olmayan evlere çatıdaki açıklıktan giriliyordu https://nationalgeographic.com/history/history-magazine/article/early-agricultural-settlement-catalhoyuk-turkey",
+  "NTV – Bin tanrılı şehir: Çorum'un Boğazkale ilçesindeki Hititlerin başkenti Hattuşa; Aslanlı Kapı, Kral Kapı, Yerkapı https://www.ntv.com.tr/yerel-haberler/galeri-bin-tanrili-sehir-olarak-biliniyor-gizemi-hala-cozulemedi-1721356",
+  "Habertürk – Türkiye'nin Dünya Mirası XI: Hattuşa, Çorum; kayıt 1986; Aslanlı Kapı https://www.haberturk.com/turkiye-nin-dunya-mirasi-xi-2891657",
+  "Wikipedia – Hattusa: Hitit başkenti, Boğazkale (Çorum); UNESCO 1986; ~30.000 tablet https://en.wikipedia.org/wiki/Hattusa",
+  "Hürriyet (2023) – Midas'ın Gordion'u Dünya Mirası: Ankara'nın Polatlı ilçesinde, Frig uygarlığının başkenti https://www.hurriyet.com.tr/gundem/midasin-gordionu-dunya-mirasi-42332494",
+  "Cumhuriyet (2023) – Gordion: Friglerin politik ve kültürel başkenti; Türkiye'nin 20. dünya mirası https://www.cumhuriyet.com.tr/yasam/gordion-antik-kenti-neden-dunya-mirasi-secildi-2121208",
+  "Penn Museum (19.09.2023) – Gordion, Frigya'nın kraliyet başkenti, UNESCO Dünya Mirası Listesi'nde https://penn.museum/about/press-room/press-releases/gordion-first-active-penn-museum-archaeological-site-named-in-unesco-world-heritage-list",
+  "Ekonomist (2023) – Gordion UNESCO listesinde: 'Ankara için de bir ilk' https://www.ekonomist.com.tr/haberler/ve-unesco-dunya-mirasi-listesi-ne-alindi-ankara-icin-de-bir-ilk-43977",
+  "Not: Büyük tümülüsün sahibi (Midas / babası Gordios), tümülüs sayısı (85/130) ve yüksekliği (53/55 m), Hattuşa'nın keşif tarihi, 'bin tanrılı şehir' (tek kaynak) ve barış antlaşması için 'ilk' nitelemesi çelişkili/tek kaynaklı, kullanılmadı.",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Kral Midas'ın başkenti bugün hangi ilimizde? 3 soruda bil!",
+  "aciklama": "3 ören yeri, 3 soru: evlere çatıdan girilen 9 bin yıllık bir kent, Hititlerin başkenti ve Kral Midas'ın Frig başkenti. Hangisi hangi ilde? Cevaplar videoda.\n\n💬 Kaç doğru yaptın? Puanını yorumlara yaz.",
+  "etiketler": [
+   "bilgi yarışması",
+   "ören yeri",
+   "çatalhöyük",
+   "hattuşa",
+   "gordion",
+   "kral midas",
+   "hitit",
+   "unesco dünya mirası",
+   "hangi ilde",
+   "shorts"
+  ],
+  "tiktok_metin": "Kral Midas'ın başkenti bugün hangi ilimizde? 👑 #türkiye #tarih #quiz",
+  "amac": "Bilgi Şıklı Soru serisi (ören yeri hangi ilde); izleyici katılımı + puan yorumu",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

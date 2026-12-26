@@ -1,0 +1,124 @@
+{
+ "kanal": "NY",
+ "seri": "İllere Göre Yemekler",
+ "dil": "tr",
+ "kod": "NY_YM_23_SALGAM",
+ "baslik_bant": "BU TAT HANGİ İLİN?",
+ "tip": "quiz",
+ "abartma": 11,
+ "tema": "illustre",
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "HAVUÇ",
+   "ust": "ADI ŞALGAM AMA İÇİNDE",
+   "alt": "HANGİ İL? CEVAP SONDA",
+   "alt_kelime": "havuç"
+  },
+  {
+   "id": "s02",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU ELMA HANGİ İLİN?",
+   "siklar": [
+    "Tokat",
+    "Amasya",
+    "Çorum",
+    "Samsun"
+   ],
+   "dogru": 1,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/amasya_elmasi.jpg"
+  },
+  {
+   "id": "s03",
+   "sahne": "q_cevap",
+   "il": "Amasya"
+  },
+  {
+   "id": "s04",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU BAHARAT HANGİ İLİN?",
+   "siklar": [
+    "Gaziantep",
+    "Kahramanmaraş",
+    "Şanlıurfa",
+    "Adıyaman"
+   ],
+   "dogru": 2,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/urfa_isot.jpg"
+  },
+  {
+   "id": "s05",
+   "sahne": "q_cevap",
+   "il": "Şanlıurfa"
+  },
+  {
+   "id": "s06",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU İÇECEK HANGİ İLİN?",
+   "siklar": [
+    "Adana",
+    "Mersin",
+    "Hatay",
+    "Osmaniye"
+   ],
+   "dogru": 0,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/adana_salgam.jpg"
+  },
+  {
+   "id": "s07",
+   "sahne": "q_cevap",
+   "il": "Adana"
+  },
+  {
+   "id": "s08",
+   "sahne": "kapanis",
+   "cta": "KAÇ DOĞRU YAPTIN?",
+   "cta_alt": "PUANINI YORUMA YAZ ↓"
+  }
+ ],
+ "kaynaklar": [
+  "Amasya İl Tarım ve Orman Müdürlüğü – Amasya Misket Elması için coğrafi işaret tescil belgesi alındı (menşe adı, 14.03.2019, no 424); elma tasvirli mozaikler, 2 bin yılı aşkın sembol https://amasya.tarimorman.gov.tr/Haber/380/Amasya-Misket-Elmasi-Icin-Cografi-Isaret-Tescil-Belgesi-Alindi",
+  "KÜRE Ansiklopedi – Amasya Misket Elması: tescil 14.03.2019, coğrafi sınır Amasya il merkezi ve ilçeleri https://kureansiklopedi.com/detay/amasya-misket-elmasi-46cc4",
+  "NTV (29.09.2021) – 2 bin yıldır yetiştiriliyor: Amasya misket elmasında hasat başladı; 2019'da tescil https://www.ntv.com.tr/turkiye/galeri-2-bin-yildir-yetistiriliyor-amasya-misket-elmasinda-hasat-basladi,gt20IxdkfEGJ9w16D_QXHg",
+  "NTV / DHA (24.08.2020) – Şanlıurfalıların 'acı' mesaisi: biber güneşte kurutuluyor, kararması için naylon poşetlerde bekletiliyor https://www.ntv.com.tr/turkiye/galeri-sanliurfalilarin-aci-mesaisi-basladi,Am10EJBzq0eciHDWsRc-CA",
+  "Milliyet (15.10.2018) – İsotun başkenti Şanlıurfa: güneşte kurutulur, koyu rengini alması için torbalarda terletilir; 'Urfa isot biberi' coğrafi işaretli https://www.milliyet.com.tr/cadde/cuneyt-sadic/isotun-baskenti-sanliurfa-2760636",
+  "NTV / İHA (06.08.2024) – 'Urfa'ya has bir biber, tescilli ürünümüz' https://www.ntv.com.tr/turkiye/galeri-turkiyenin-1-numarasi-lezzetine-doyum-olmuyor-tarladan-sofraya-suren-yolculuk,NyJx17KzvUa5eQ-5J-FZKA",
+  "Cumhuriyet (12.09.2026) – Şanlıurfa'nın tescilli simgesi isot; güneşte kuruyan, rengi koyulaşan biber https://www.cumhuriyet.com.tr/turkiye/tarlalardan-sofralara-aci-yolculuk-basladi-2536958",
+  "TÜRKPATENT coğrafi işaret belgesi no 489 – Adana Şalgamı (şalgam suyu): siyah havuç, şalgam, bulgur unu, ekşi maya, tuz; laktik asit fermantasyonlu ekşi içecek https://ci.turkpatent.gov.tr/Files/GeographicalSigns/a318c80f-f902-46c6-956f-1ed540f6f8b9.pdf",
+  "NTV / İHA (10.02.2026) – Şalgam mor havuç, şalgam, bulgur, tuz ve su ile yapılıyor https://www.ntv.com.tr/yerel-haberler/galeri-kis-aylarinda-satisi-artiyor-geleneksel-icecek-avrupa-yolunda-1711254",
+  "NTV (12.03.2026) – Adana şalgamı AB'den coğrafi işaret tescili aldı; Türkiye'nin 45. ürünü https://www.ntv.com.tr/ntvpara/adana-salgami-abden-cografi-isaret-tescili-aldi-1715591",
+  "TRT Haber (12.03.2026) – Türkiye'nin 45'inci AB coğrafi işaretli ürünü Adana şalgamı https://www.trthaber.com/haber/turkiye/turkiyenin-45inci-ab-cografi-isaretli-urunu-adana-salgami-937504.html",
+  "TÜRKPATENT (13.03.2026) – Adana Şalgamı https://www.turkpatent.gov.tr/en/news/adana-salgami",
+  "Not: Rize çayı için Commons'ta serbest lisanslı fotoğraf çıkmadı; tescil yılı da (2021/2022) çelişkili, kullanılmadı. Misket elmasının iki yılda bir ürün vermesi (tek kaynak), üretim miktarları ve isotun tescil yılı ile 'gece örtme' anlatısı kullanılmadı. Şalgam fotoğrafı: ürün adı/il yazısı olmayan bardak fotoğrafı seçildi.",
+  "Fotoğraflar: Wikimedia Commons (lisanslar açıklamada)",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Adı şalgam ama içinde siyah havuç var! Bu içecek hangi ilin?",
+  "aciklama": "3 lezzet, 3 soru: mozaiklerde bile izi olan bir elma, güneşte kurutulup torbada terletilen bir baharat ve Avrupa Birliği'nde tescilli ekşi bir içecek. Hangisi hangi ilin? Cevaplar videoda.\n\n💬 Kaç doğru yaptın? Puanını yorumlara yaz.",
+  "etiketler": [
+   "bu yemek hangi ilin",
+   "şalgam",
+   "adana şalgamı",
+   "isot",
+   "amasya elması",
+   "coğrafi işaret",
+   "yöresel lezzetler",
+   "türk mutfağı",
+   "quiz",
+   "shorts"
+  ],
+  "tiktok_metin": "Adı şalgam ama içinde siyah havuç var 🥤 Bu içecek hangi ilin? #yemek #türkiye #quiz",
+  "amac": "İllere göre yemekler serisi; tahmin + yorum etkileşimi",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

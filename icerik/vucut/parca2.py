@@ -58,11 +58,17 @@ def beden_poz(sag="asagi", sol="asagi", ust_renk="#e9edf6", gomlek=False):
         ic = pmask(spl(GOVDE)) & (YY < 352) & (k[..., :3] == INK).all(2) & (k[..., 3] > 0); k[ic, :3] = t[1]; ust(a, k)
         if POZ[p] is not None and p != "yana": x, y = f([POZ[p][0][-1]])[0]; ust(a, yumruk_el(x, y))
     return a
+@FC(3)
+def montlu(renk="#8a3a34", atki="#e8c04a"):
+    """kalın mont + atkı: ten rengini gölgesini koruyarak kumaşa çevirir"""
+    a = beden_poz("asagi", "asagi", renk).copy(); m = (a[..., 3] > 0) & (YY > 286) & ((a[..., :3] != INK).any(2)); g = a[..., :3].astype(float).mean(2); ic = pmask(spl(ATLET, 8)); g = np.where(ic, g * 1.0, g * .62 - 14); a[m, :3] = boya(np.clip((g - 20) / 150, 0, .98), ramp(renk))[m]
+    im = Image.fromarray(a); d = ImageDraw.Draw(im); d.line([180, 330, 180, 640], fill=INK, width=5); d.line([180, 330, 180, 640], fill=C("#e8d8a0"), width=2); [d.line([(96, y), (178, y + 8)], fill=mix(C(renk), INK, .5), width=3) for y in range(390, 640, 54)]; [d.line([(182, y + 8), (264, y)], fill=mix(C(renk), INK, .5), width=3) for y in range(390, 640, 54)]; a = np.array(im)
+    ust(a, uzuv([(128, 286), (180, 316), (232, 286)], [19, 22, 19], ramp(atki), [([(140 + i * 20, 280), (146 + i * 18, 336)], 3, 3) for i in range(5)])); ust(a, uzuv([(206, 306), (214, 370), (208, 430)], [15, 16, 15], ramp(atki), [([(192, 340 + i * 26), (230, 340 + i * 26)], 3, 3) for i in range(4)])); return a
 @FC(24)
 def yumruk_el(x, y, r=23):
     p = [(x - r, y - r * .7), (x, y - r), (x + r * .9, y - r * .8), (x + r, y + r * .2), (x + r * .7, y + r * .9), (x - r * .6, y + r * .9), (x - r * 1.05, y + r * .2)]
     return sekil(spl(p), r * .8, TEN, [([(x - r * .9, y - r * .5 + i * r * .42), (x + r * .1, y - r * .55 + i * r * .42)], 2, 3) for i in range(1, 4)])
-def adam(a, ifade="sakin", sag="asagi", sol="asagi", dx=0, dy=0, el_ust=False, **kw): koy(a, beden_poz(sag, sol, **kw), 0, dy * .4); koy(a, kafa(ifade), dx, dy); (el_ust and POZ[sag]) and koy(a, uzuv_ust(sag), 0, dy * .4)
+def adam(a, ifade="sakin", sag="asagi", sol="asagi", dx=0, dy=0, el_ust=False, mont=None, **kw): koy(a, montlu(mont) if mont else beden_poz(sag, sol, **kw), 0, dy * .4); koy(a, kafa(ifade), dx, dy); (el_ust and POZ[sag]) and koy(a, uzuv_ust(sag), 0, dy * .4)
 @FC(8)
 def uzuv_ust(p):
     b = bos(); P, r = POZ[p]; ust(b, uzuv(P[-3:], r[-3:])); ust(b, yumruk_el(*P[-1])); return b
@@ -309,3 +315,35 @@ def mutfak():
             for x in range(9): X, Y = x * 44 - 14, 250 + y * 44; d.rectangle([X, Y, X + 42, Y + 42], fill=C("#e8f0f4"), outline=C("#8aa0b4")); c = C("#2a6ab0") if (x + y) % 2 else C("#1a9aa0"); d.polygon([(X + 21, Y + 5), (X + 37, Y + 21), (X + 21, Y + 37), (X + 5, Y + 21)], fill=c); d.polygon([(X + 21, Y + 13), (X + 29, Y + 21), (X + 21, Y + 29), (X + 13, Y + 21)], fill=C("#d8403a")); [d.rectangle([X + i, Y + j, X + i + 5, Y + j + 5], fill=c) for i, j in ((1, 1), (36, 1), (1, 36), (36, 36))]
         d.rectangle([-1, 150, 361, 160], fill=C("#8a5a30"), outline=INK); [(d.ellipse([20 + i * 60, 104, 60 + i * 60, 150], fill=C(c), outline=INK, width=2), d.rectangle([28 + i * 60, 96, 52 + i * 60, 108], fill=C("#c8a060"), outline=INK, width=2)) for i, c in enumerate(("#c23a3a", "#e0a030", "#6a9a3a", "#b0582a", "#c23a3a", "#e8c860"))]
     boyar(a, g); return a
+def cizgi(a, Y, c, w=4, k=3): boyar(a, lambda d: (d.line(Y, fill=INK, width=w + k), d.line(Y, fill=c, width=w)))
+@FC(6)
+def yilan(agiz=0, k=0):
+    """engerek, başı sağda; 240x150"""
+    w, h = 240, 150; a = np.zeros((h, w, 4), np.uint8); Y = spl([(8, 128), (40, 104), (76, 124), (112, 100 + 4 * k), (140, 122), (166, 92), (160, 58), (184, 44)], 10, False); rs = [3 + 13 * math.sin(min(1, i / (len(Y) - 1) * 1.25) * 1.6) for i in range(len(Y))]
+    def u(s): m = s[..., 3] > 0; a[m] = s[m]
+    u(sekil(hat(Y, rs, 2), 15, ramp("#a89868"), w=w, h=h)); im = Image.fromarray(a); d = ImageDraw.Draw(im)
+    for i in range(6, len(Y) - 6, 7): x, y = Y[i]; z = 7 if i % 2 else -7; d.polygon([(x - 7, y - 3), (x, y - 9), (x + 7, y - 3), (x, y + 4)], fill=C("#4a3418"))
+    a = np.array(im); u(sekil(spl([(168, 40), (184, 22), (210, 22), (232, 36), (226, 46), (196, 58), (176, 58)]), 14, ramp("#b8a870"), w=w, h=h))
+    if agiz: u(sekil(spl([(184, 52), (214, 50), (228, 66), (216, 74), (190, 66)]), 10, ramp("#d87a80"), w=w, h=h))
+    im = Image.fromarray(a); d = ImageDraw.Draw(im); d.ellipse([202, 28, 212, 38], fill=C("#ffd24a"), outline=INK); d.line([207, 29, 207, 37], fill=INK, width=2)
+    if agiz: [d.polygon([(x, 44), (x + 6, 43), (x + 4, 60)], fill=(255, 255, 245), outline=INK) for x in (206, 218)]
+    else: d.line([(230, 40), (240, 38)], fill=C("#d8203a"), width=2)
+    return np.asarray(im)
+@FC(8)
+def sivri(k=0, dolu=0):
+    """sivrisinek, başı solda; 170x130"""
+    w, h = 170, 130; im = Image.new("RGBA", (w, h)); d = ImageDraw.Draw(im)
+    for i, (x, dx) in enumerate(((58, -26), (66, -4), (74, 22), (70, 46))): d.line([(x, 66), (x + dx * .7, 40 if i % 2 else 48), (x + dx * 1.3, 122)], fill=INK, width=3)
+    for s in ((-1, 1)[k % 2],): d.polygon([(66, 50), (120, 14 + s * 9), (142, 26 + s * 9), (84, 56)], fill=(200, 226, 250, 210), outline=(*C("#4a5a7a"), 255))
+    a = np.array(im); u = lambda s: a.__setitem__(s[..., 3] > 0, s[s[..., 3] > 0])
+    u(sekil(hat([(76, 60), (108, 76), (146, 92)], [8, 10 + 6 * dolu, 5]), 13, ramp("#c8283a" if dolu else "#7a6a5a"), [([(96 + i * 14, 62), (90 + i * 14, 92)], 2, 4) for i in range(4)], w=w, h=h)); u(sekil(spl([(50, 58), (62, 44), (80, 48), (84, 62), (68, 72)]), 14, ramp("#5a5048"), w=w, h=h)); u(sekil(spl([(36, 62), (42, 52), (54, 54), (54, 68), (42, 72)]), 9, ramp("#6a5c50"), w=w, h=h)); im = Image.fromarray(a); d = ImageDraw.Draw(im); d.ellipse([36, 54, 46, 64], fill=C("#ff5a4a"), outline=INK); d.line([(38, 70), (22, 112)], fill=INK, width=4); d.line([(38, 70), (22, 112)], fill=C("#c8a080"), width=2); d.line([(36, 58), (18, 48), (10, 52)], fill=INK, width=2); return np.asarray(im)
+def damlalar(a, t, n, f, c="#8ad8ff", r=4):
+    """f(i,u)->(x,y)"""
+    for i in range(n): u = (t + i / n) % 1; x, y = f(i, u); top(a, x, y, r, C(c))
+def kartlar(f, t, L, bg):
+    """L: (zaman, yazı, çiz(a,x,y), carpi?)"""
+    f.a[:] = (bg * .55).astype(np.uint8); n = len(L)
+    for i, (t0, ad, ciz, x_) in enumerate(L):
+        q = eout((t - t0) / .4)
+        if q <= 0: continue
+        y = 112 + i * 134; x = lerp(400, 30, q); boyar(f.a, lambda e: e.rounded_rectangle([x, y, x + 300, y + 120], 10, fill=C("#26204a"), outline=(255, 255, 255), width=3)); ciz(f.a, x + 62, y + 60); q > .6 and x_ and carpi(f.a, x + 62, y + 60, 30); q > .9 and yaz(f.h, 212, y + 40, ad, (255, 255, 255), 40, True)

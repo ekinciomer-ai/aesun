@@ -290,7 +290,7 @@ def mikrop(kare=0, renk="#7ac83a"):
     for x in (13, 21): d.rectangle([x - 2, 14, x + 1, 17], fill=(255, 255, 255, 255)); d.rectangle([x - 1, 15, x, 17], fill=INK)
     d.line([13, 13, 17, 14], fill=INK); d.line([17, 14, 21, 13], fill=INK); d.line([14, 22, 20, 22], fill=INK, width=2); return np.asarray(im)
 def simsek(a, p0, p1, t, c=(255, 240, 90), n=9, g=16, w=3):
-    r = np.random.default_rng(int(t * 18)); q = [(lerp(p0[0], p1[0], i / n) + (r.uniform(-g, g) if 0 < i < n else 0), lerp(p0[1], p1[1], i / n) + (r.uniform(-g, g) if 0 < i < n else 0)) for i in range(n + 1)]; boyar(a, lambda d: (d.line(q, fill=INK, width=w + 4), d.line(q, fill=c, width=w), d.line(q, fill=(255, 255, 255), width=1)))
+    r = np.random.default_rng(abs(int(t * 18))); q = [(lerp(p0[0], p1[0], i / n) + (r.uniform(-g, g) if 0 < i < n else 0), lerp(p0[1], p1[1], i / n) + (r.uniform(-g, g) if 0 < i < n else 0)) for i in range(n + 1)]; boyar(a, lambda d: (d.line(q, fill=INK, width=w + 4), d.line(q, fill=c, width=w), d.line(q, fill=(255, 255, 255), width=1)))
 def carpi(a, x, y, r=26, c="#ff3a4a", w=9): boyar(a, lambda d: [(d.line([x - r, y - r * s, x + r, y + r * s], fill=INK, width=w + 5), d.line([x - r, y - r * s, x + r, y + r * s], fill=C(c), width=w)) for s in (-1, 1)])
 def cubuk(h, x, y, w, p, ad, c):
     """yazı katmanına dolum göstergesi"""

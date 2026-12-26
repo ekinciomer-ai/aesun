@@ -28,7 +28,7 @@ def miks(b, SES, FON, cik):
     N = int(b.top * SR); vox, fon, fx = (np.zeros((N, 2), np.float32) for _ in range(3)); B = b.b
     def koy(k, x, t, g=1., gir=.005, cik_=.03):
         x = x * g; a, c = int(gir * SR), int(cik_ * SR); a = min(a, len(x) // 2); c = min(c, len(x) // 2); x[:a] *= np.linspace(0, 1, a)[:, None]; x[len(x) - c:] *= np.linspace(1, 0, c)[:, None]; i = int(max(0, t) * SR); x = x[:max(0, N - i)]; k[i:i + len(x)] += x
-    def ef(n): i, s, t, f, p = EF[n]; return nrm(kirp(oku(f"{CC}/{i}.mp3", s, t, f), .004), p)
+    def ef(n): i, s, t, f, p = EF[n]; x = nrm(oku(f"{CC}/{i}.mp3", s, t, f), 1); return nrm(kirp(x, .012), p)
     for i in range(1, 11): x = satir(b.no, i); koy(vox, x * (.11 / np.sqrt((x ** 2)[np.abs(x).max(1) > .02].mean())), B[i - 1] + b.bas[i - 1])
     for a, c, n, g in FON:
         i, s, f, p = OR[n]; t0, t1 = B[a - 1] - .2 * (a > 1), B[c]; x = oku(f"{CC}/{i}.mp3", s, t1 - t0, f)

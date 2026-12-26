@@ -90,7 +90,7 @@ def siradaki(f, t, d, k, ciz, ad):
     """kapanış kalıbı: Kemal + büyüyen pencere; ciz(a) sonraki konunun resmi"""
     a = f.a; a[:] = avlu(); adam(a, "rahat" if t < 1 else "bak", dy=1.5 * math.sin(t * 4)); g = ease((t - .4) / .7)
     if g > 0:
-        x0, x1, y0, y1 = 214, 344, int(lerp(560, 300, g)), 531; h_ = y1 - y0; b = _res(ciz); s_ = np.asarray(Image.fromarray(b).resize((130, 231), Image.BOX)); a[y0:y1, x0:x1] = s_[:h_]; boyar(a, lambda q: (q.rectangle([x0 - 3, y0 - 3, x1 + 2, y1 + 2], outline=INK, width=2), q.rectangle([x0 - 1, y0 - 1, x1, y1], outline=(255, 255, 255), width=2)))
+        x0, x1, y0, y1 = 214, 344, int(lerp(560, 300, g)), 531; h_ = y1 - y0; b = _res(ciz); s_ = np.asarray(Image.fromarray(b).resize((130, 231), Image.BOX)); h_ > 3 and np.copyto(a[y0:y1, x0:x1], s_[:h_]); h_ > 3 and boyar(a, lambda q: (q.rectangle([x0 - 3, y0 - 3, x1 + 2, y1 + 2], outline=INK, width=2), q.rectangle([x0 - 1, y0 - 1, x1, y1], outline=(255, 255, 255), width=2)))
     z = ease((t - 1.1) / 1.4); f.cam = (lerp(200, 279, z), lerp(300, 415, z), 1.05 + 1.45 * z + .03 * math.sin(t * 6) * (z > .9), *sars(t - 1.3, 4)); f.et(ad, 180, 130, 279, 380, ac(t, 2.1), MAV)
     if t > k("Sıradaki"): f.uyari("SIRADAKİ BÖLÜM", 1, "#1c50b8")
 @FC(4)

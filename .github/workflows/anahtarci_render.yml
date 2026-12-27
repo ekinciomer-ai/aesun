@@ -1,0 +1,44 @@
+name: Dört Anahtar · Blender render
+# YAYINLAMAZ. video/anahtarci/motor/film.py karelerini ücretsiz GitHub makinelerinde işler. isler: ["c01 0 30", ...] (çekim, ilk, son)
+# Kareler ana dala değil "anahtarci-kare-<çalışma no>" önizleme dalına konur.
+on:
+  workflow_dispatch:
+    inputs:
+      isler: {description: "iş listesi (JSON)", required: true}
+      ornek: {description: "örnek sayısı", required: false, default: "16"}
+      olcek: {description: "ölçek %", required: false, default: "75"}
+permissions: {contents: write}
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: {is: "${{ fromJSON(inputs.isler) }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "video/anahtarci\nicerik/cibali1633/M900.ttf", sparse-checkout-cone-mode: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxkbcommon0 libsm6 libgl1 libxrender1 libxxf86vm1 libxfixes3 ffmpeg >/dev/null
+          pip install -q bpy==5.3.1 numpy
+      - env: {IS: "${{ matrix.is }}", ORN: "${{ inputs.ornek }}", OLC: "${{ inputs.olcek }}"}
+        run: |
+          case "$IS$ORN$OLC" in *[!a-z0-9\ ]*) echo "::error::geçersiz girdi"; exit 1;; esac
+          set -- $IS; python video/anahtarci/motor/film.py kare $1 $2 $3 $ORN $OLC | grep "KUR\|KARE"; mkdir -p cikti
+          for f in kare/*.png; do ffmpeg -loglevel error -y -i $f -q:v 1 -qmin 1 -pix_fmt yuvj444p cikti/$(basename $f .png).jpg; done; [ "$(ls cikti | wc -l)" = "$(( $3 - $2 ))" ]
+      - uses: actions/upload-artifact@v4
+        with: {name: "an-${{ strategy.job-index }}", path: cikti/*, retention-days: 3}
+  topla:
+    needs: render
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: "an-*", path: /tmp/p, merge-multiple: true}
+      - env: {TOK: "${{ github.token }}", DAL: "anahtarci-kare-${{ github.run_number }}"}
+        run: |
+          cd /tmp/p && ls | wc -l && git init -q && git config user.name aesun-yayin && git config user.email yayin@users.noreply.github.com
+          git checkout -q --orphan x && git add . && git commit -qm "$DAL" && git push -q "https://x-access-token:${TOK}@github.com/${{ github.repository }}" "HEAD:refs/heads/$DAL"

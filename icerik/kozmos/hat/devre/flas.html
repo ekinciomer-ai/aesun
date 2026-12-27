@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Kozmos Lab · Devre Atölyesi · Fotoğraf flaşı</title>
+<link rel="stylesheet" href="stil.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<style>.sub{background:none}.sub:not(:empty){width:max-content;max-width:1000px;left:50%!important;right:auto!important;translate:-50% 0;background:rgba(249,242,229,.94);border:3px solid #18213d;border-radius:18px;padding:8px 26px}</style>
+</head><body>
+<canvas id="c"></canvas><svg id="leaders"></svg><div id="ov"></div>
+<div class="hdr"><div class="logo"><svg width="56" height="56" viewBox="0 0 40 40"><circle cx="20" cy="20" r="7" fill="#e8842a"/><ellipse cx="20" cy="20" rx="17" ry="7" fill="none" stroke="#18213d" stroke-width="3" transform="rotate(-25 20 20)"/></svg></div>
+ <div><h1 id="bas">DEVRE ATÖLYESİ</h1><small id="alt">KUR · DENE · ÖĞREN</small></div></div>
+<div class="prog"><b id="konu">Fotoğraf flaşı</b><div class="row"><div class="tr"><i id="pbar"></i></div><span id="pnum">0/4</span></div></div>
+<div class="hook" id="hook"><h2 id="hk"></h2><p id="hp"></p></div>
+<div class="card" id="card"><div class="step" id="step"></div><h3 id="h3"></h3><p id="p"></p><div class="sema" id="sema"></div></div>
+<div class="outro" id="outro"><div class="r" id="o1"></div><div class="r" id="o2"></div><p id="o3"></p><div class="nx" id="o4"></div></div>
+<div class="chips" id="chips"></div>
+<script type="module">
+import {THREE, kur, mat, RENK, E, seg, tahta, yuvarlakKutu, kablo, parilti, integral, etiketKatmani, altyazi} from './motor.js';
+const EN = /_en\.html$/.test(location.pathname), KONU = EN ? 'flas_en' : 'flas';
+const M = EN ? {
+  konu:'Camera flash', bas:'CIRCUIT WORKSHOP', alt:'BUILD · TEST · LEARN',
+  hk:'Small batteries.<br><em>A giant flash!</em>', hp:'So where does the power come from?',
+  beats:[['STEP 1 · BOOSTING','A few volts become hundreds','The batteries have a <b>low voltage</b>. A small circuit <b>boosts</b> it.'],
+         ['STEP 2 · STORING','It fills like a bucket','Electricity <b>builds up slowly</b>. When it is full, the <b>ready light</b> turns on.'],
+         ['STEP 3 · THE FLASH','The bucket empties at once','The stored energy rushes through a <b>gas-filled tube</b>. The gas <b>glows white</b>.'],
+         ['STEP 4 · WAITING','Why do you wait?','The flash is <b>shorter than a blink</b>. Then the bucket has to <b>fill up again</b>.']],
+  chips:['Boost','Store','Flash','Wait'],
+  o1:'<i>PHONE</i> → small LED', o2:'<i>CAMERA</i> → glass tube', o3:'<b>Never open an old flash.</b> It can shock you even with the batteries out.', o4:'KOZMOS LAB › CIRCUIT WORKSHOP',
+  tg:{flas:'Flash!',pil:'Small batteries',dusuk:'Low voltage',devre:'Boost circuit',volt:'Hundreds of volts',kon:'Capacitor',kova:'Fills like a bucket',hazir:'Ready light',bas:'Press!',bos:'Empties at once',tup:'Tube filled with gas',parlar:'Bright white',yeni:'Filling up again',led:'Small LED',acma:'Do NOT open'},
+  s:{pil:'BATTERY',cik:'OUTPUT',dol:'BUCKET',isik:'LIGHT',haz:'READY',goz:'BLINK',fl:'FLASH',az:'a few volts',cok:'hundreds of volts'}
+} : {
+  konu:'Fotoğraf flaşı', bas:'DEVRE ATÖLYESİ', alt:'KUR · DENE · ÖĞREN',
+  hk:'Küçücük piller.<br><em>Kocaman bir ışık!</em>', hp:'Peki bu güç nereden geliyor?',
+  beats:[['ADIM 1 · YÜKSELTME','Birkaç volttan yüzlerce volta','Pillerin <b>gerilimi düşük</b>. Küçük bir devre bunu <b>yükseltir</b>.'],
+         ['ADIM 2 · BİRİKTİRME','Kondansatör kova gibi dolar','Elektrik <b>yavaş yavaş birikir</b>. Dolunca <b>hazır ışığı</b> yanar.'],
+         ['ADIM 3 · PARLAMA','Kova bir anda boşalır','Biriken enerji <b>gaz dolu tüpten</b> geçer. Gaz <b>bembeyaz</b> parlar.'],
+         ['ADIM 4 · BEKLEME','Neden beklersin?','Parlama <b>göz kırpmaktan kısa</b> sürer. Sonra kova <b>yeniden dolar</b>.']],
+  chips:['Yükselt','Biriktir','Parlat','Bekle'],
+  o1:'<i>TELEFON</i> → küçük led', o2:'<i>FOTOĞRAF MAKİNESİ</i> → cam tüp', o3:'<b>Eski flaşın içini açma.</b> Pili çıksa bile çarpabilir.', o4:'KOZMOS LAB › DEVRE ATÖLYESİ',
+  tg:{flas:'Flaş!',pil:'Küçük piller',dusuk:'Düşük gerilim',devre:'Yükseltici devre',volt:'Yüzlerce volt',kon:'Kondansatör',kova:'Kova gibi dolar',hazir:'Hazır ışığı',bas:'Bas!',bos:'Bir anda boşalır',tup:'İçi gaz dolu tüp',parlar:'Bembeyaz ışık',yeni:'Yeniden doluyor',led:'Küçük led',acma:'Sakın AÇMA'},
+  s:{pil:'PİL',cik:'ÇIKIŞ',dol:'KOVA',isik:'IŞIK',haz:'HAZIR',goz:'GÖZ KIRPMA',fl:'FLAŞ',az:'birkaç volt',cok:'yüzlerce volt'}
+};
+if (EN) document.documentElement.lang='en';
+for (const k of ['konu','bas','alt','hk','hp','o1','o2','o3','o4']) document.getElementById(k).innerHTML=M[k];
+
+await Promise.all(['700 64px SofiaCond','600 20px SofiaCond','400 20px SofiaSans','600 20px SofiaSans','500 20px JBM','700 20px JBM'].map(f=>document.fonts.load(f,'ğüşİıöç')));
+const K = kur({cy:760, zoom:15, az:14, el:34, target:[2,8,0]});
+const S = K.scene;
+const gol = g=>{ g.traverse(m=>{ if(m.isMesh){ m.castShadow=true; m.receiveShadow=true; }}); return g; };
+const silindir=(r,h,m,n=32)=>new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,n), m);
+const blok=(x0,x1,y0,y1,z0,z1,m,g)=>{ const b=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),m); b.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2); g.add(b); return b; };
+const zSil=(r,h,m,z,g,n=48)=>{ const o=silindir(r,h,m,n); o.rotation.x=Math.PI/2; o.position.z=z; g.add(o); return o; };
+const PX=-25, YX=-7, CX=10.5, FX=27;                     // pil, yükseltici, kondansatör, flaş başlığı (x)
+const tz = tahta(76,44,3); tz.position.set(1,-3,2); S.add(tz);
+const koyu=mat('#2b2f38',.5), metal=mat('#aab3be',.3,.75), krem=mat('#f3efe4',.45), teal=mat('#17a398',.4), kir=mat('#e2352c',.4);
+// ---- iki kalem pil ve yuvası
+const pil=new THREE.Group(); pil.position.set(PX,0,2); S.add(pil); { const k=yuvarlakKutu(17,1.6,12.5,1.6,koyu); pil.add(k);
+  for (const [z,y] of [[-2.9,1],[2.9,-1]]){ const g=new THREE.Group(); g.position.set(0,3.6,z); g.rotation.z=-Math.PI/2*y; pil.add(g); const a=silindir(2.3,8.4,mat('#22a06b',.4)); a.position.y=-1.6; g.add(a); const b=silindir(2.3,3.2,mat('#d9a441',.35,.3)); b.position.y=4.2; g.add(b); const c=silindir(.8,.9,metal,20); c.position.y=6.2; g.add(c); }
+  for (const x of [-7.6,7.6]) blok(x-.4,x+.4,1.2,6.2,-5.6,5.6,metal,pil); }
+gol(pil);
+// ---- yükseltici devre: küçük kart, trafo, transistör
+const yk=new THREE.Group(); yk.position.set(YX,0,2); S.add(yk); const BOB=mat('#e0a030',.4,.1,{emissive:'#ff8a1a',emissiveIntensity:0});
+{ const k=yuvarlakKutu(14,1,14,1,mat('#1f8a4c',.5)); yk.add(k); blok(-4.6,3.0,1,2.2,-5,1.6,koyu,yk); blok(-4.6,-3.2,2.2,7.6,-5,1.6,koyu,yk); blok(1.6,3.0,2.2,7.6,-5,1.6,koyu,yk); blok(-4.6,3.0,7.0,8.2,-5,1.6,koyu,yk);
+  for(let i=0;i<7;i++){ const o=new THREE.Mesh(new THREE.TorusGeometry(2.7,.42,10,40),BOB); o.rotation.y=Math.PI/2; o.position.set(-2.8+i*.66,4.7,-1.7); yk.add(o); }
+  blok(3.8,6.0,1,5.2,2.6,4.0,koyu,yk); blok(3.8,6.0,5.2,7.0,2.6,3.1,metal,yk);
+  for(const [x,c] of [[-4.6,'#c9a35a'],[-1.2,'#5a8fd0']]){ const r=silindir(.65,2.6,mat(c,.5),16); r.rotation.z=Math.PI/2; r.position.set(x,1.7,4.6); yk.add(r); } }
+gol(yk);
+// ---- kondansatör: saydam kova, içinde yükselen enerji
+const kon=new THREE.Group(); kon.position.set(CX,0,0); S.add(kon); const KH=15, KR_=4.4; const SIVI=new THREE.MeshStandardMaterial({color:'#ffc21f',emissive:'#ff9a00',emissiveIntensity:.55,roughness:.3}); let sivi;
+{ const t=silindir(KR_+.5,1.6,koyu,48); t.position.y=.8; kon.add(t); const a=silindir(KR_+.35,.9,metal,48); a.position.y=KH+2.1; kon.add(a); for(const x of [-1.7,1.7]){ const u=silindir(.55,1.7,metal,16); u.position.set(x,KH+3.2,0); kon.add(u); }
+  for(const q of [0,2.094,4.189]){ const d=silindir(.28,KH,metal,10); d.position.set((KR_+.1)*Math.sin(q+.55),KH/2+1.6,(KR_+.1)*Math.cos(q+.55)); kon.add(d); }
+  gol(kon); sivi=silindir(KR_-.35,1,SIVI,48); kon.add(sivi);
+  const cam=new THREE.Mesh(new THREE.CylinderGeometry(KR_,KR_,KH,48,1,true),new THREE.MeshStandardMaterial({color:'#9cc7ee',transparent:true,opacity:.26,roughness:.1,side:THREE.DoubleSide,depthWrite:false})); cam.position.y=KH/2+1.6; cam.layers.set(1); cam.renderOrder=2; kon.add(cam); }
+// ---- hazır ışığı
+const HZK=new THREE.Group();
+const beyazTex=(()=>{ const c=document.createElement('canvas'); c.width=c.height=256; const g=c.getContext('2d'), q=g.createRadialGradient(128,128,0,128,128,128); q.addColorStop(0,'rgba(255,255,255,1)'); q.addColorStop(.3,'rgba(255,255,255,.85)'); q.addColorStop(.6,'rgba(250,252,255,.38)'); q.addColorStop(1,'rgba(245,250,255,0)'); g.fillStyle=q; g.fillRect(0,0,256,256); const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t; })();
+const beyaz=(ana,b)=>{ const q=parilti(ana,'#ffffff',b); q.material.map=beyazTex; return q; };
+const HZM=mat('#8a3b2a',.3,0,{emissive:'#ff4a1a',emissiveIntensity:0}); { const g=HZK; g.position.set(CX,0,13); S.add(g); g.add(yuvarlakKutu(6,1.6,5,1,krem)); const l=silindir(1.2,1.6,HZM,24); l.position.y=2.3; g.add(l); const u=new THREE.Mesh(new THREE.SphereGeometry(1.2,24,14,0,Math.PI*2,0,Math.PI/2),HZM); u.position.y=3.1; g.add(u); gol(g); }
+const HG=parilti(S,'#ff7a3a',12); HG.position.set(CX,3.4,13);
+// ---- flaş başlığı: yansıtıcı oluk + cam tüp
+const bas_=new THREE.Group(); bas_.position.set(FX,0,-5); S.add(bas_); const YAN=mat('#dfe4ea',.18,.55,{emissive:'#ffffff',emissiveIntensity:0,side:THREE.DoubleSide}), TUP=new THREE.MeshBasicMaterial({color:'#cfe4f4',transparent:true,opacity:.55,depthWrite:false}), PLZ=new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:0});
+{ blok(-2,2,0,8,-3,0,koyu,bas_); const P=[]; for(let i=0;i<=24;i++){ const a=-1.25+2.5*i/24; P.push(new THREE.Vector2(6.6*Math.sin(a),-6.2*Math.cos(a)*1.0+4.2)); }
+  const n=P.length, v=[], id=[]; for(const x of [-8,8]) for(const p of P) v.push(x,13+p.x,p.y); for(let i=0;i<n-1;i++) id.push(i,i+1,n+i,i+1,n+i+1,n+i); const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(v,3)); g.setIndex(id); g.computeVertexNormals(); bas_.add(new THREE.Mesh(g,YAN));
+  for(const k of [-1,1]){ const s=new THREE.Shape(); P.forEach((p,i)=>i?s.lineTo(-p.y,p.x):s.moveTo(-p.y,p.x)); const o=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:.7,bevelEnabled:false}),koyu); o.rotation.y=Math.PI/2; o.position.set(k>0?8:-8.7,13,0); bas_.add(o); }
+  for(const k of [-1,1]){ const o=silindir(1.05,1.8,metal,24); o.rotation.z=Math.PI/2; o.position.set(k*6.9,13,.8); bas_.add(o); }
+  gol(bas_); const t=silindir(.95,12.4,TUP,24); t.rotation.z=Math.PI/2; t.position.set(0,13,.8); t.layers.set(1); t.renderOrder=3; bas_.add(t); const q=silindir(.6,12.2,PLZ,20); q.rotation.z=Math.PI/2; q.position.set(0,13,.8); q.layers.set(1); q.renderOrder=4; bas_.add(q); }
+const FG=[beyaz(S,60),beyaz(S,90)]; FG.forEach(q=>q.position.set(FX,13,-3));
+// ---- basma düğmesi
+const dg=new THREE.Group(); dg.position.set(FX,0,14); S.add(dg); dg.add(yuvarlakKutu(10,3,8,1.8,krem)); const tus=silindir(2.7,2.6,kir,40); tus.position.y=4; dg.add(tus); gol(dg);
+// ---- teller
+const y1=1.0, TEL={
+  gir:kablo(S,[[PX+7.6,3,-1],[PX+11,3,-1],[PX+11,1.6,-1],[YX-6.6,1.6,-1]],RENK.live,{r:.55}),
+  yuk:kablo(S,[[YX+6.4,1.6,-3],[YX+9,1.6,-3],[YX+9,KH+6.4,-3],[CX-1.7,KH+6.4,-3],[CX-1.7,KH+6.4,0],[CX-1.7,KH+3.6,0]],RENK.live,{r:.6}),
+  cik:kablo(S,[[CX+1.7,KH+3.6,0],[CX+1.7,KH+6.4,0],[FX-10.6,KH+6.4,0],[FX-10.6,13,-4.2],[FX-7.6,13,-4.2]],RENK.yellow,{r:.6}),
+  dug:kablo(S,[[FX+7.6,13,-4.2],[FX+10.4,13,-4.2],[FX+10.4,y1,-4.2],[FX+10.4,y1,14],[FX+4.8,y1,14]],RENK.yellow,{r:.55}),
+  don:kablo(S,[[FX-4.8,y1,14],[CX+6,y1,14],[CX+6,y1,19],[PX-11,y1,19],[PX-11,y1,2],[PX-11,3,2],[PX-7.6,3,2]],RENK.neutral,{r:.55}),
+  haz:kablo(S,[[CX,1,4.6],[CX,1,10.8]],RENK.earth,{r:.45})};
+// ---- açılış: karanlık oda maketi + fotoğraf makinesi (sonra yukarı kalkar)
+const oda=new THREE.Group(); S.add(oda); const OM=[]; const om=(c,r=.7)=>{ const m=mat(c,r); OM.push([m,new THREE.Color(c)]); return m; };
+{ const dv=om('#f0d9b0'), dv2=om('#e8c999'), ze=om('#b98352'), ka=om('#3f8fb5'), ka2=om('#5aa9cc'), ha=om('#d9674a'), ye=om('#3d9a55'), sk=om('#a9683a'), be=om('#fdf6e6');
+  blok(-32,32,0,1.4,-17,19,ze,oda); blok(-32,32,1.4,31,-18.4,-17,dv,oda); blok(-33.4,-32,0,31,-18.4,19,dv2,oda); blok(-20,14,1.4,1.8,-8,14,ha,oda);
+  const kt=(x0,x1,y0,y1,z0,z1,m)=>{ const k=yuvarlakKutu(x1-x0,y1-y0,z1-z0,1.2,m); k.position.set((x0+x1)/2,y0,(z0+z1)/2); oda.add(k); };
+  kt(-23,3,2.6,7,-14,-3,ka); kt(-23,3,5,15,-16.6,-12.4,ka); kt(-25.6,-22,2.6,10,-15,-3,ka2); kt(2,5.6,2.6,10,-15,-3,ka2); kt(-20,-13,7,12,-12,-9,be); kt(-8,-1,7,12,-12,-9,ha);
+  blok(-16,-4,19,27,-17,-16.4,sk,oda); blok(-15,-5,20,26,-16.6,-16.1,be,oda); const g1=silindir(1.8,.3,ha,24); g1.rotation.x=Math.PI/2; g1.position.set(-8,24,-16); oda.add(g1); blok(-14,-6,20.4,22,-16.3,-15.9,ye,oda);
+  const sp=silindir(2.6,5,sk,24); sp.position.set(12,3.9,-12); oda.add(sp); for(let i=0;i<7;i++){ const a=i/7*Math.PI*2, y=new THREE.Mesh(new THREE.SphereGeometry(1.5,14,10),ye); y.scale.set(.6,2.9,.6); y.position.set(12+1.9*Math.cos(a),10.2+(i%2)*1.4,-12+1.9*Math.sin(a)); y.rotation.set(.45*Math.sin(a),0,-.45*Math.cos(a)); oda.add(y); } }
+const mk=new THREE.Group(); mk.position.set(21,1.4,9); mk.rotation.y=-2.55; oda.add(mk); const FLM=mat('#e9edf2',.2,.2,{emissive:'#ffffff',emissiveIntensity:0});
+{ for(const a of [0,2.09,4.19]){ const b=silindir(.45,13,koyu,12); b.position.set(2.6*Math.sin(a),6,2.6*Math.cos(a)); b.rotation.set(-.38*Math.cos(a),0,.38*Math.sin(a)); mk.add(b); } const g=new THREE.Group(); g.position.y=12; mk.add(g); g.add(yuvarlakKutu(12,8,5.4,1.2,mat('#3a4150',.5))); const s=yuvarlakKutu(12.2,2,5.6,1.2,teal); s.position.y=5.4; g.add(s);
+  const l=silindir(3,3.4,koyu,36); l.rotation.x=Math.PI/2; l.position.set(0,3.6,3.8); g.add(l); const l2=silindir(2.2,.4,mat('#5d8fc4',.1,.4),36); l2.rotation.x=Math.PI/2; l2.position.set(0,3.6,5.5); g.add(l2); const f=yuvarlakKutu(6.4,3.4,3.4,.8,koyu); f.position.set(0,8,0); g.add(f); const fc=new THREE.Mesh(new THREE.BoxGeometry(5.4,2.4,.5),FLM); fc.position.set(0,9.7,1.8); g.add(fc); }
+gol(oda);
+const OG=[beyaz(oda,34),beyaz(oda,84)]; OG.forEach(q=>q.position.set(19,23,7));
+// ---- telefon (kapanış)
+const tel_=new THREE.Group(); S.add(tel_); const LEDM=mat('#fff3c4',.3,0,{emissive:'#fff1b0',emissiveIntensity:0}); { const k=yuvarlakKutu(11,21,1.6,.8,mat('#3f5a86',.4)); tel_.add(k); const b=yuvarlakKutu(5.4,5.4,.9,.45,koyu); b.position.set(-2,14.4,1.1); tel_.add(b); for(const [x,y] of [[-3.2,18.4],[-3.2,15.8]]){ const o=silindir(1.05,.7,mat('#5d8fc4',.1,.4),28); o.rotation.x=Math.PI/2; o.position.set(x,y,1.8); tel_.add(o); } const l=silindir(.75,.6,LEDM,24); l.rotation.x=Math.PI/2; l.position.set(-.7,17.1,1.8); tel_.add(l); }
+gol(tel_); const LG=beyaz(S,10);
+const T=etiketKatmani();
+for (const k of Object.keys(M.tg)) T.tag(k, M.tg[k], ['flas','volt','hazir','parlar'].includes(k)?'val':(k==='acma'?'val bad':''));
+const OLD=[0,8,16,26,36,45], END=57;
+const Z = await fetch(`zaman_${KONU}.json`).then(r=>r.ok?r.json():null).catch(()=>null);
+const ENDR = Z? Z.end : END;
+function warp(tr){
+  if(!Z) return tr;
+  const a=[...Z.seg, Z.end], o=[...OLD, END];
+  for (let k=0;k<a.length-1;k++) if (tr<a[k+1] || k===a.length-2) return o[k]+(Math.min(tr,a[k+1])-a[k])*(o[k+1]-o[k])/(a[k+1]-a[k]);
+}
+document.getElementById('chips').innerHTML=M.chips.map((c,i)=>`<div class="chip" id="ch${i}"><i>${i+1}</i>${c}</div>`).join('');
+const ar=(t,a,b,g=.8,c=.8)=>E.inOutCubic(seg(t,a,a+g))*(1-E.inOutCubic(seg(t,b,b+c)));
+function Z_(k,u){ const s=[...OLD,END]; return s[k]+u*(s[k+1]-s[k]); }
+// olay anları (bölüm içi oran, dile göre): söz ile aynı an
+const U=EN?{isik:0.30,pil:0.52,guc:0.80,dusuk:0.30,devre:0.55,volt:0.82,kon:0.32,kova:0.50,dol:0.62,hazir:0.86,bas:0.14,bos:0.36,tup:0.66,parlar:0.86,kisa:0.18,yeni:0.55,bekle:0.80,led:0.32,acma:0.55}:{isik:0.36,pil:0.55,guc:0.85,dusuk:0.24,devre:0.48,volt:0.80,kon:0.26,kova:0.52,dol:0.66,hazir:0.85,bas:0.10,bos:0.28,tup:0.62,parlar:0.88,kisa:0.28,yeni:0.55,bekle:0.85,led:0.30,acma:0.58};
+const at=(k,u)=>Z_(k,U[u]);
+const IS=at(0,'isik'), PL=at(0,'pil'), DU=at(1,'dusuk'), DV=at(1,'devre'), VO=at(1,'volt'), KN=at(2,'kon'), KV=at(2,'kova'), DL=at(2,'dol'), HZ=at(2,'hazir'), BS=at(3,'bas'), BO=at(3,'bos'), TP=at(3,'tup'), PR=at(3,'parlar'), YN=at(4,'yeni'), BK=at(4,'bekle'), LD=at(5,'led'), AC=at(5,'acma');
+const yol=(t,K)=>{ let v=K[0][1]; for(let i=1;i<K.length;i++) if(t>=K[i-1][0]) v=K[i-1][1]+(K[i][1]-K[i-1][1])*E.inOutCubic(seg(t,K[i-1][0],K[i][0])); return v; };
+// kova doluluğu (0..1), düğme basılı mı, flaş parlaklığı, odanın aydınlığı
+const dolu=t=>yol(t,[[0,0],[KN-.2,0],[HZ-.1,1],[BO-.3,1],[BO+.5,0],[YN-.2,0],[45.2,1],[57,1]]);
+const basi=t=>seg(t,BS-.1,BS+.15)*(1-seg(t,PR+.8,PR+1.2));
+const flas=t=>Math.max(seg(t,BO-.25,BO-.1)*(1-.75*seg(t,BO+.2,BO+1.2)), .25*(t>BO?1:0), seg(t,PR-.35,PR-.15))*(1-seg(t,PR+.9,35.9))*(t<36?1:0);
+const oIsik=t=>seg(t,IS-.05,IS+.03)*(1-.62*E.outCubic(seg(t,IS+.5,IS+1.8)));
+function sema(k, t){
+  const y=(s,x,yy,c='#18213d',n=30,an='start')=>`<text x="${x}" y="${yy}" text-anchor="${an}" font-family="JBM" font-size="${n}" fill="${c}">${s}</text>`, s=M.s;
+  const bar=(yy,ad,v,c,yz='')=>y(ad,0,yy+27)+`<rect x="215" y="${yy}" width="560" height="34" rx="10" fill="#fdf9f1" stroke="#18213d" stroke-width="4"/>`+(v>.004?`<rect x="219" y="${yy+4}" width="${Math.max(6,552*Math.min(1,v))}" height="26" rx="${v<.03?2:7}" fill="${c}"/>`:'')+(yz?y(yz,v>.6?495:260,yy+27,v>.6?'#ffffff':'#18213d',26,v>.6?'middle':'start'):'');
+  const b0='<svg width="800" height="140" viewBox="0 0 800 140">';
+  if (k===0){ const v=E.inOutCubic(seg(t,DV,VO+.3)); return b0+bar(12,s.pil,.035,'#e8842a',s.az)+bar(82,s.cik,.98*v,'#e2352c',v>.9?s.cok:'')+'</svg>'; }
+  if (k<3){ const d=dolu(t); return b0+bar(12,s.dol,d,'#f0a81a',d>.97?s.haz:'')+bar(82,s.isik,k===2?flas(t):0,'#4d8dff')+'</svg>'; }
+  return b0+bar(12,s.goz,.97*E.outCubic(seg(t,36.4,37.9)),'#2f7fd8')+bar(82,s.fl,t>36.6?.008:0,'#e2352c')+'</svg>';
+}
+const pop=(t,a,b)=>{ const x=seg(t,a,b); return x<=0?0:E.outBack(x); };
+let lastBeat=-2;
+const ALT = await altyazi(KONU);
+window.kare = async (tr)=>{
+  ALT(tr);
+  const t = warp(tr);
+  const d=dolu(t), f=flas(t), oi=oIsik(t), kalk=E.inCubic(seg(t,PL-1.3,PL-.1)), sar=t>=8&&d<.995?1:0, bos=t>BO-.3&&t<BO+1.4?1:0;
+  const yk1=ar(t,8.2,15.6,1.3,1.1), yk2=ar(t,16.4,25.7,1.3,1.1), yk3=ar(t,BO-1.2,35.6,1.2,1.1);
+  K.view.az=(16+8*tr/ENDR)*Math.PI/180; K.view.el=(32+3*Math.sin(tr*.25))*Math.PI/180;
+  K.view.zoom=12.9+3.6*yk1+4*yk2+3.4*yk3; K.view.target.set(1-13*yk1+9*yk2+19*yk3,9.5+.5*yk1+1*yk2+2*yk3,0);
+  oda.position.y=80*kalk; oda.visible=kalk<.99; const L=.13+.95*oi; OM.forEach(([m,c])=>m.color.copy(c).multiplyScalar(Math.min(1,L)).lerp(new THREE.Color('#141a35'),.35*(1-Math.min(1,oi*1.6)))); FLM.emissiveIntensity=2.5*oi;
+  const op=seg(t,IS-.05,IS+.03)*(1-seg(t,IS+.35,IS+1.3)); OG.forEach((q,i)=>{ q.material.opacity=op*(i?.75:1); q.visible=op>.02; });
+  const cik=kalk>.12; for (const g of [pil,yk,kon,bas_,dg,HZK]) g.visible=cik;
+  sivi.scale.y=Math.max(.01,d*(KH-.5)); sivi.position.y=1.65+d*(KH-.5)/2; sivi.visible=d>.01; SIVI.emissiveIntensity=.5+.15*Math.sin(tr*5);
+  const hz=d>.985&&t<45.5||d>.985?1:0; HZM.emissiveIntensity=1.8*hz; HZM.color.set(hz?'#ff5a2a':'#8a3b2a'); HG.material.opacity=.75*hz*(.8+.2*Math.sin(tr*6)); HG.visible=hz>0;
+  tus.position.y=4-1.3*basi(t); BOB.emissiveIntensity=(t>DV-.2||t>16)&&sar&&t>=8?.45+.25*Math.sin(tr*14):0;
+  PLZ.opacity=Math.min(1,f*1.5); PLZ.visible=f>.02; YAN.emissiveIntensity=.85*f; FG.forEach((q,i)=>{ q.material.opacity=(i?.7:1)*f; q.scale.setScalar((i?95:48)*(.55+.45*f)); q.visible=f>.02; });
+  for (const q in TEL) TEL[q].ciz(cik?1:0); const dl=t>=KN-.3?1:0; TEL.gir.akis(tr*7,t>=8.3&&sar?.9:0); TEL.yuk.akis(tr*7,(t>DV&&t<16||dl&&t<BO-.3||t>YN-.2)&&sar?.9:0); TEL.cik.akis(tr*34,bos*.95); TEL.dug.akis(tr*34,bos*.95); TEL.don.akis(tr*(bos?34:7),bos?.9:(t>=8.3&&sar?.8:0)); TEL.haz.akis(tr*7,hz*.9);
+  const tg=1-E.outCubic(seg(t,LD-1.1,LD-.1)); tel_.position.set(-7,70*tg,14); tel_.rotation.y=.2; tel_.visible=t>LD-1.1; LEDM.emissiveIntensity=t>LD?1.6:0; LG.position.set(-7.3,17.1,16.6); LG.visible=t>LD; LG.material.opacity=.9*seg(t,LD,LD+.25);
+  K.render();
+  const P=(x,y,z)=>K.ekran(new THREE.Vector3(x,y,z));
+  const G=(a,b)=>pop(t,a,a+.5)*(1-seg(t,b-.4,b));
+  T.yer('flas', P(19,24,7), [-60,-200], G(IS,PL-1.0));
+  T.yer('pil', P(PX,6,2), [90,-280], G(PL-.1,8.1));
+  T.yer('dusuk', P(PX,6,2), [70,-250], G(DU-.3,DV-.1));
+  T.yer('devre', P(YX-1,8.2,0), [-120,-260], G(DV-.2,16.1));
+  T.yer('volt', P(YX+9,KH+4,-1), [-30,-190], G(VO-.2,16.1));
+  T.yer('kon', P(CX+2,KH+2,2), [180,-250], G(KN-.2,KV-.1));
+  T.yer('kova', P(CX+3,10,3), [260,-120], G(KV-.1,HZ-.4));
+  T.yer('hazir', P(CX,4,13), [-250,40], G(HZ-.1,26.1));
+  T.yer('bas', P(FX,6,14), [60,-190], G(BS-.1,BO-.2));
+  T.yer('bos', P(CX+2,11,3), [-150,-230], G(BO-.1,TP-.2));
+  T.yer('tup', P(FX-3,13,-4), [-190,-330], G(TP-.2,PR-.3));
+  T.yer('parlar', P(FX,14,-4), [-120,-360], G(PR-.2,36));
+  T.yer('yeni', P(CX+1,12,3), [-90,-330], G(YN-.1,45));
+  T.yer('led', P(-7.3,17.1,16), [-150,-130], G(LD,AC-.2));
+  T.yer('acma', P(CX,KH+3,0), [90,-230], G(AC-.1,58));
+  let bi=-1; for (let i=0;i<4;i++) if (t>=OLD[i+1]) bi=i; if (t>=OLD[5]) bi=-1;
+  if (bi!==lastBeat){ lastBeat=bi; if(bi>=0){ const b=M.beats[bi]; step.textContent=b[0]; h3.textContent=b[1]; p.innerHTML=b[2]; } }
+  if (bi>=0) document.getElementById('sema').innerHTML=sema(bi,t);
+  const bt = bi>=0? OLD[bi+1]:0, nx = bi>=0? OLD[bi+2]:0;
+  const ca = bi<0?0: Math.min(seg(t,bt,bt+.45), 1-seg(t,nx-.35,nx));
+  card.style.opacity=ca; card.style.transform=`translateY(${(1-E.outCubic(Math.min(1,seg(t,bt,bt+.5))))*40}px)`;
+  hook.style.opacity=seg(t,0,.35)*(1-seg(t,7.3,7.8)); hook.style.transform=`translateY(${(1-E.outCubic(seg(t,0,.6)))*30}px)`;
+  for (let i=0;i<4;i++) document.getElementById('ch'+i).className='chip'+(i===bi?' on':(i<bi||t>=OLD[5]?' ok':''));
+  const n = t>=OLD[5]?4:Math.max(0,bi+1);
+  pnum.textContent=`${n}/4`; pbar.style.transform=`scaleX(${n/4})`;
+  const oa=seg(t,45.2,45.8); outro.style.opacity=oa; outro.style.transform=`translateY(${(1-E.outCubic(oa))*40}px)`;
+  return true;
+};
+await document.fonts.ready;
+const q=new URLSearchParams(location.search);
+await window.kare(parseFloat(q.get('t')||'28'));
+document.body.dataset.ready='1';
+</script>
+</body></html>

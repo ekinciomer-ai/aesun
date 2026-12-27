@@ -1,0 +1,77 @@
+{
+ "not": "Motoru duran helikopter (28.12.2026). TR+EN aynı kareler; montaj süreyi sese göre esnetir. Pervane hızlı döndüğü için adim 1 (24 kare/sn).",
+ "sahneler": [
+  {
+   "kod": "k1_acilis",
+   "kare": "acilis",
+   "sure": 8,
+   "kam_bas": "4.0,-9.6,4.6",
+   "hedef_bas": "-0.3,0,2.5",
+   "kam_son": "2.9,-8.6,3.7",
+   "hedef": "-0.35,0,2.6",
+   "adim": "1",
+   "olcek": "0.75",
+   "render_sure": 8
+  },
+  {
+   "kod": "k2_normal",
+   "kare": "normal",
+   "sure": 9,
+   "kam_bas": "3.2,-9.9,4.0",
+   "hedef_bas": "-0.3,0,2.7",
+   "kam_son": "2.0,-9.2,3.2",
+   "hedef": "-0.25,0,2.75",
+   "adim": "1",
+   "olcek": "0.75",
+   "render_sure": 9
+  },
+  {
+   "kod": "k3_kavrama",
+   "kare": "kavrama",
+   "sure": 11,
+   "kam_bas": "1.5,-7.0,3.1",
+   "hedef_bas": "0,0,1.9",
+   "kam_son": "0.5,-6.0,2.3",
+   "hedef": "0,0,1.9",
+   "adim": "1",
+   "olcek": "0.75",
+   "render_sure": 11
+  },
+  {
+   "kod": "k4_hava",
+   "kare": "hava",
+   "sure": 11,
+   "kam_bas": "3.2,-9.9,3.8",
+   "hedef_bas": "-0.2,0,2.6",
+   "kam_son": "1.9,-9.3,2.7",
+   "hedef": "-0.1,0,2.4",
+   "adim": "1",
+   "olcek": "0.75",
+   "render_sure": 11
+  },
+  {
+   "kod": "k5_inis",
+   "kare": "inis",
+   "sure": 10,
+   "kam_bas": "3.9,-9.9,3.5",
+   "hedef_bas": "-0.3,0,2.0",
+   "kam_son": "2.9,-8.9,2.6",
+   "hedef": "-0.3,0,1.65",
+   "adim": "1",
+   "olcek": "0.75",
+   "render_sure": 10
+  },
+  {
+   "kod": "k6_sart",
+   "kare": "sart",
+   "sure": 12,
+   "kam_bas": "2.9,-10.2,3.8",
+   "hedef_bas": "0,0,2.4",
+   "kam_son": "1.6,-9.5,3.0",
+   "hedef": "0,0,2.4",
+   "adim": "1",
+   "olcek": "0.75",
+   "render_sure": 12
+  }
+ ]
+}

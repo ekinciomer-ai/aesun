@@ -17,6 +17,12 @@ E_ = dict(kart=card, cekmece=drawer, zil=ring, tik=lambda: tahta(520), vur=lambd
     deklansor=deklansor, tahta=tahta, kapi=lambda: tahta(150), boru=boru, saat=saat, duduk=dudukf, adim=lambda: tahta(95), dugme=lambda: tikla(1200, .05), pop=lambda: (lambda s: np.sin(2 * np.pi * np.cumsum(np.linspace(300, 720, len(s))) / SR) * np.sin(np.pi * s / .09) ** 2)(T(.09)))
 fx = np.zeros(N)
 for tip, p, k, kay, g in C.get('efekt', []): put(fx, max(0, zam(p, k) + kay), E_[tip](), g)
+NOT = {n: i for i, n in enumerate('C C# D D# E F F# G G# A A# B'.split())}
+def pnota(n, d=1.1):  # kodla piyano: '-' es; ad+oktav (C4)
+    f = 440 * 2 ** ((NOT[n[:-1]] + 12 * int(n[-1]) - 57) / 12); s = T(d); return sum(a * sn(f * m * (1 + .0004 * m * m), s) * np.exp(-s * (2.6 + 1.1 * m)) for m, a in ((1, 1), (2, .5), (3, .28), (4, .14), (5, .07))) * np.minimum(1, s / .004) * np.minimum(1, (d - s) / .08)
+for p, k, kay, dizi, adim, g in C.get('melodi', []):   # [parça, kelime, kayma, "C4 E4 -", nota arası sn, güç]
+    for i, n in enumerate(dizi.split()):
+        if n != '-': put(fx, zam(p, k) + kay + i * adim, pnota(n), g)
 def dalga(d): t = T(d); return band(rng.standard_normal(len(t)), 70, 420) * (.45 + .55 * np.sin(2 * np.pi * .16 * t - 1) ** 2) * 6
 def kus(d):
     g = np.zeros(int(d * SR)); u = .3

@@ -222,11 +222,11 @@ elif ad in('TS','YS'):
         for i,(x,y) in enumerate(((LX+8.,4.6),(LX+6.6,6.2),(LX+9.3,-5.2))):kisi_=insan(x,y,.0,-pi/2+.3*i-.3,('k1','mor','krem')[i],93+i,((.1,.75),(.1,-.5)),1.68,0,.04,1.0)
     else:
         a=LX-31;adam(a-.1,-3.5,0,pi/2-.15,'k2',90,4);adam(a+1.0,-3.7,0,-pi/2-.15,'k3',91,4)
-        dx,dy,dg=a+4.6,-1.2,-.5;adam(dx,dy,0,dg,'krem',92,2);n=T();n.torna([(.01,-.02),(.17,0),(.01,.02)],0,0,18);q=yer(dx,dy,dg,(.27,.62,1.53));n.v=[(q[0]+X,q[1]+Z*.8+Y*.5,q[2]+Y) for X,Y,Z in n.v];n.ob('bronz',92)
+        dx,dy,dg=a+3.9,-4.5,-.6;adam(dx,dy,0,dg,'krem',92,2);n=T();n.torna([(.01,-.02),(.17,0),(.01,.02)],0,0,18);q=yer(dx,dy,dg,(.27,.62,1.53));n.v=[(q[0]+X,q[1]+Z*.8+Y*.5,q[2]+Y) for X,Y,Z in n.v];n.ob('bronz',92)
         cx,cy,cg=a+2.2,2.4,-pi/2-.25;adam(cx,cy,0,cg,'k4',93,3);t=T();kapsul(t,yer(cx,cy,cg,(.27,-1.0,1.78)),yer(cx,cy,cg,(.27,1.2,1.66)),.018,.018,7);t.ob('ahsap',93)
         for i in range(5):kosucu(a+12+i*2.2,-5.+i*.9,-pi/2,i+1)
         insan(a+2.6,-6.6,0,2.3,'mor',95,((.55,.1),(.1,-.5)),1.7,0,.04,1.0);T().kutu(a+4,a+4.9,7.6,8.2,0,.9).ob('mer17',50)
-    bitir(dict(tunel=(LX+R0+NT*DY-.2,0,5.4),agiz=(LX+R0+4,0,2.4),gures=(LX-30.5,-3.7,1.4),disk=(LX-26.4,-1.2,1.5),cirit=(LX-28.8,2.4,1.8),kosu=(LX-16,-3.6,1.5),halk=(LX+4,R0+4,6),orta=(LX,0,1)),**G)
+    bitir(dict(tunel=(LX+R0+NT*DY-.2,0,5.4),agiz=(LX+R0+4,0,2.4),gures=(LX-30.5,-3.7,1.4),disk=(LX-27.1,-4.5,1.6),cirit=(LX-28.8,2.4,1.8),kosu=(LX-16,-3.6,1.5),halk=(LX+4,R0+4,6),orta=(LX,0,1)),**G)
 elif ad=='BS':   # yazılı basamaklar: düz kesit, dudaklı oturma taşları
     kam((-1.0,-5.6,3.1),(.05,1.7,1.45),40,900);r=random.Random(19);t=T();t2=T();T().kutu(-30,30,-20,-.35,-2,-.02).ob('pist',5)
     dy,dz=.74,.44

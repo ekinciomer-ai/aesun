@@ -1,4 +1,5 @@
 """tr_ses.py BOLUM : vox mp3'lerini cümle gruplarına böler, whisper ile denetler, dil başına kare sayılarını yazar (render uzunluğu ayrı: kareler.json).
+Bölüm JSON'unda sahneye "kirp": {"M": [baş, son]} = M. cümlenin bitmiş wav'ında tutulacak aralık (sn).
 Seçenek: --tut v3=0.2:5.1  (yalnız o aralığı kullan)"""
 import sys,json,os,glob,subprocess,re,difflib,numpy as np,soundfile as sf
 B=sys.argv[1];H=os.path.dirname(os.path.abspath(__file__));R=os.path.abspath(H+'/../../../..');SD=os.environ.get('SES','/home/user/v/ses')+'/'+B;d=json.load(open(f'{H}/bolum/{B}.json'));os.makedirs(SD,exist_ok=True)
@@ -46,7 +47,7 @@ for s,x in d['sahneler'].items():
         ek=sorted(glob.glob(f'{R}/sunucu/vox_kuyruk/cikti/*kozmos_vucut_{B}_{s}y{m}{x.get("yeniden",{}).get(str(m),"a")}_tr*.mp3')) if str(m) in x.get('yeniden',{}) else []
         y=a[max(0,sin[2*m]-int(.04*sr)):sin[2*m+1]+int(.10*sr)].copy()
         if ek:subprocess.run(['ffmpeg','-v','error','-y','-i',ek[-1],'-ac','1','-ar','24000',w],check=True);y=sf.read(w)[0]
-        y=temizle(y,sr);f=np.ones(len(y));f[-int(.04*sr):]=np.linspace(1,0,int(.04*sr));y=y*f;sf.write(f'{SD}/{s}_tr_{m}.wav',y,sr);hizla(f'{SD}/{s}_tr_{m}.wav');h=asr(y,sr);o=difflib.SequenceMatcher(None,sad(x['tr'][m]),sad(h)).ratio();T.append(len(y)/sr/HIZ);print(s,m,round(len(y)/sr/HIZ,2),round(o,2),'' if o>.86 else '<<<',h)
+        y=temizle(y,sr);kp=x.get('kirp',{}).get(str(m));y=y[int(kp[0]*HIZ*sr):int(kp[1]*HIZ*sr)] if kp else y;f=np.ones(len(y));f[-int(.04*sr):]=np.linspace(1,0,int(.04*sr));y=y*f;sf.write(f'{SD}/{s}_tr_{m}.wav',y,sr);hizla(f'{SD}/{s}_tr_{m}.wav');h=asr(y,sr);o=difflib.SequenceMatcher(None,sad(x['tr'][m]),sad(h)).ratio();T.append(len(y)/sr/HIZ);print(s,m,round(len(y)/sr/HIZ,2),round(o,2),'' if o>.86 else '<<<',h)
         if o<=.86:kot.append(f'{s}_{m}')
 for l in('tr','en'):
     K={}

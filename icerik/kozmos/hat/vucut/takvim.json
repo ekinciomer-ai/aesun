@@ -82,9 +82,9 @@
    "gorunen": "Akım kas liflerini kilitler, kalbin ritmi bozulur",
    "tr": "2027-01-01 12:00",
    "en": "2027-01-01 16:00",
-   "durum": "ses_bekliyor",
+   "durum": "render",
    "kaynak_denetimi": "tamam",
-   "not": "27.12 sabah: metin, EN ses ve 12 sahne hazır, deneme kareleri kontrol edildi. TR sesler kuyrukta. Render gönderilmedi (sıra dolu); 05 ve 06'dan sonra gönder. Kare sayıları bolum/07_kareler.json → $SES/07_elektrik/kareler.json; EN wav'lar /mnt/project-files/vucut-serisi/ses_en/07_elektrik/. 27.12 20:37: TR sesler geldi; v7 ilk cümle bozuk, 07_yeniden.json (a/b) kuyrukta."
+   "not": "28.12 01:00: 12 sahne hazır. TR ve EN ses temiz (tr_ses.py 07_elektrik). RENDER HENÜZ GÖNDERİLMEDİ: bekleyen koşu yoksa gonder_render.sh 07_elektrik. Kare sayıları bolum/07_kareler.json → $SES/07_elektrik/kareler.json; EN wav'lar /mnt/project-files/vucut-serisi/ses_en/07_elektrik/."
   },
   {
    "no": "08",
@@ -93,9 +93,9 @@
    "gorunen": "Hortum damarı arar, tükürük histamin salgılatır",
    "tr": "2027-01-01 22:00",
    "en": "2027-01-02 00:00",
-   "durum": "ses_bekliyor",
+   "durum": "render",
    "kaynak_denetimi": "tamam",
-   "not": "27.12 sabah: metin, EN ses ve 12 sahne hazır, deneme kareleri kontrol edildi. TR sesler kuyrukta. Render gönderilmedi (sıra dolu); 05 ve 06'dan sonra gönder. Kare sayıları bolum/08_kareler.json → $SES/08_sivrisinek/kareler.json; EN wav'lar /mnt/project-files/vucut-serisi/ses_en/08_sivrisinek/. 27.12 20:37: TR sesler geldi; v3/1, v6/0, v7/0, v7/1 bozuk, 08_yeniden.json (a/b) kuyrukta."
+   "not": "28.12 01:00: 12 sahne hazır. TR ve EN ses temiz (tr_ses.py 08_sivrisinek). RENDER HENÜZ GÖNDERİLMEDİ, 07'den sonra. Kare sayıları bolum/08_kareler.json → $SES/08_sivrisinek/kareler.json; EN wav'lar /mnt/project-files/vucut-serisi/ses_en/08_sivrisinek/."
   },
   {
    "no": "09",
@@ -106,7 +106,7 @@
    "en": "2027-01-02 16:00",
    "durum": "ses_bekliyor",
    "kaynak_denetimi": "tamam",
-   "not": "27.12 20:37: metin, EN ses ve 12 sahne hazır, deneme kareleri kontrol edildi. TR sesler kuyrukta. Render gönderilmedi (sıra dolu); 05-08'den sonra. Kare sayıları bolum/09_kareler.json → $SES/09_donma/kareler.json; EN wav'lar /mnt/project-files/vucut-serisi/ses_en/09_donma/."
+   "not": "28.12 01:00: 12 sahne hazır. TR sesler geldi; v6/0 ve v7/1 için 09_yeniden.json (a/b) kuyrukta, kalanı temiz. Kare sayıları bolum/09_kareler.json → $SES/09_donma/kareler.json; EN wav'lar /mnt/project-files/vucut-serisi/ses_en/09_donma/."
   },
   {
    "no": "10",
@@ -117,7 +117,7 @@
    "en": "2027-01-03 00:00",
    "durum": "ses_bekliyor",
    "kaynak_denetimi": "tamam",
-   "not": "27.12 20:37: metin, EN ses ve 12 sahne hazır, deneme kareleri kontrol edildi. TR sesler kuyrukta. Render gönderilmedi (sıra dolu); 05-08'den sonra. Kare sayıları bolum/10_kareler.json → $SES/10_kas/kareler.json; EN wav'lar /mnt/project-files/vucut-serisi/ses_en/10_kas/."
+   "not": "28.12 01:00: 12 sahne hazır. TR sesler geldi; v3/0, v4/1, v13/0 için 10_yeniden.json (a/b) kuyrukta, kalanı temiz (kirp ile). Kare sayıları bolum/10_kareler.json → $SES/10_kas/kareler.json; EN wav'lar /mnt/project-files/vucut-serisi/ses_en/10_kas/."
   },
   {
    "no": "11",

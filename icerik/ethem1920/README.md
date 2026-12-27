@@ -16,3 +16,6 @@ Sıra: Ethem, Timur, Vahdettin, Voyvoda, Enver, Kolomb, Abdülhamid, Napolyon, B
 **Ad kuralı (Ömer 27.12.2026):** kişi her yerde (ses, altyazı, etiket, belge, başlık) "Çerkez Ethem" diye geçer, yalnız "Ethem" denmez.
 
 **Ses kuralı (Ömer 27.12.2026):** fon müziği dinî/tasavvufî tınlamasın (ney, koro, ilahi havası yok), tarihî ve destansı olsun. Efektlerde "tıs" hışırtısı yok: gürültüyle üretilen rüzgâr, kâğıt, buhar, sönen mum, kılıç sesi kullanılmaz. Geçerli dosyalar: `efekt3.py`, `miks2.py`, `bitir.sh <muzik>`.
+
+## Bölüm 1 son müzik (27.12.2026)
+`kahraman_hain_destan_1.mp3`. Tizi fazla olduğu için mikse girmeden kısıldı: `ffmpeg -i destan.mp3 -af "highshelf=f=4500:g=-12:t=q:w=0.7,lowpass=f=7500:p=2" destan_y.wav`, sonra `bash bitir.sh destan_y.wav`.

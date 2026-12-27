@@ -1,0 +1,587 @@
+{
+ "no": "07",
+ "ad": "elektrik",
+ "sahneler": {
+  "v1": {
+   "tr": [
+    "Elektriğe tutulan el, teli bırakamayabilir.",
+    "Kasları artık beyni değil, akımı dinler."
+   ],
+   "en": [
+    "A hand that grabs a live wire may not be able to let go.",
+    "Its muscles now follow the current, not the brain."
+   ],
+   "etiket": [
+    [
+     "kas",
+     "kilitlenen kas",
+     "locked muscle",
+     0.5,
+     0.94,
+     -60,
+     -380
+    ]
+   ],
+   "efekt": [
+    [
+     0.14,
+     "vurus"
+    ],
+    [
+     0.2,
+     "isik"
+    ]
+   ]
+  },
+  "v2": {
+   "tr": [
+    "İlk engel deridir. Kuru ve kalın deri, akımı zorlar.",
+    "Islak deride direnç onlarca kat düşer. Akım içeri dolar."
+   ],
+   "en": [
+    "Skin is the first barrier. When it's dry and thick, it resists the current.",
+    "When it's wet, that resistance drops dozens of times over. Current pours in."
+   ],
+   "etiket": [
+    [
+     "der",
+     "üst deri",
+     "outer skin",
+     0.08,
+     0.36,
+     140,
+     360
+    ]
+   ],
+   "efekt": [
+    [
+     0.46,
+     "islak"
+    ],
+    [
+     0.6,
+     "isik"
+    ]
+   ],
+   "sayac": [
+    [
+     0.1,
+     0.44,
+     [
+      "20.000 Ω",
+      "kuru deri, cm² başına"
+     ],
+     [
+      "20,000 Ω",
+      "dry skin, per cm²"
+     ]
+    ],
+    [
+     0.54,
+     0.96,
+     [
+      "500 Ω",
+      "ıslak, ince deri"
+     ],
+     [
+      "500 Ω",
+      "moist, thin skin"
+     ],
+     "#7fd4ff"
+    ]
+   ]
+  },
+  "v3": {
+   "tr": [
+    "Normalde sinir, kasa kısa sinyaller yollar. Kas kasılır, sonra gevşer.",
+    "Prizdeki akım saniyede elli kez dalgalanır. Kasa mola vermez."
+   ],
+   "en": [
+    "Normally, a nerve sends short signals. The muscle contracts, then relaxes.",
+    "Household current swings fifty or sixty times a second. No breaks."
+   ],
+   "etiket": [
+    [
+     "sinir",
+     "sinir",
+     "nerve",
+     0.08,
+     0.42,
+     120,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "tik"
+    ],
+    [
+     0.28,
+     "tik"
+    ],
+    [
+     0.52,
+     "isik"
+    ]
+   ],
+   "sayac": [
+    [
+     0.56,
+     0.97,
+     [
+      "50 Hz",
+      "saniyede 50 dalga"
+     ],
+     [
+      "50–60 Hz",
+      "waves per second"
+     ],
+     "#7fd4ff"
+    ]
+   ]
+  },
+  "v8": {
+   "tr": [
+    "Her uyarı, kas hücresinin içine kalsiyum salar.",
+    "Kalsiyum geri toplanamadan yenisi gelir. Gevşeme aşaması kaybolur."
+   ],
+   "en": [
+    "Each signal releases calcium inside the muscle cell.",
+    "Before it can be pumped back, more arrives. The relaxing phase disappears."
+   ],
+   "etiket": [
+    [
+     "ca",
+     "kalsiyum",
+     "calcium",
+     0.2,
+     0.92,
+     120,
+     -360
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "isik"
+    ],
+    [
+     0.5,
+     "tik"
+    ],
+    [
+     0.62,
+     "tik"
+    ],
+    [
+     0.74,
+     "tik"
+    ]
+   ]
+  },
+  "v4": {
+   "tr": [
+    "Kalsiyum gelince, miyozin kolları aktin ipliklerini çeker.",
+    "Uyarı kesilmediği için çekiş de bitmez. Lif kısa ve sert kalır."
+   ],
+   "en": [
+    "With calcium around, myosin arms pull on threads of actin.",
+    "The signal never stops, so neither does the pull. The fiber stays short and hard."
+   ],
+   "etiket": [
+    [
+     "mi",
+     "miyozin",
+     "myosin",
+     0.08,
+     0.42,
+     -130,
+     -360
+    ],
+    [
+     "ak",
+     "aktin",
+     "actin",
+     0.5,
+     0.92,
+     120,
+     380
+    ]
+   ],
+   "efekt": [
+    [
+     0.2,
+     "tik"
+    ],
+    [
+     0.35,
+     "tik"
+    ],
+    [
+     0.6,
+     "islak"
+    ]
+   ]
+  },
+  "v5": {
+   "tr": [
+    "Ön kolda parmakları kapatan kaslar, açanlardan güçlüdür.",
+    "İkisi birden kasılınca kapatanlar kazanır. Parmaklar tele kenetlenir."
+   ],
+   "en": [
+    "In your forearm, the muscles that close the fingers are stronger than those that open them.",
+    "When both fire at once, closing wins. The fingers clamp on."
+   ],
+   "etiket": [
+    [
+     "kap",
+     "kapatan kaslar",
+     "closing muscles",
+     0.08,
+     0.46,
+     -120,
+     380
+    ],
+    [
+     "ac",
+     "açan kaslar",
+     "opening muscles",
+     0.14,
+     0.46,
+     120,
+     -380
+    ]
+   ],
+   "efekt": [
+    [
+     0.56,
+     "vurus"
+    ]
+   ],
+   "sayac": [
+    [
+     0.56,
+     0.97,
+     [
+      "≈15 mA",
+      "ortalama bırakma sınırı"
+     ],
+     [
+      "≈15 mA",
+      "average let-go limit"
+     ]
+    ]
+   ]
+  },
+  "v11": {
+   "tr": [
+    "Acı, omurilikten beyne ulaşır. Beyin, elini aç der.",
+    "Ama akım kol kaslarını uyarmaya devam eder. Emir gelir, el açılmaz."
+   ],
+   "en": [
+    "Pain climbs the spinal cord to the brain. The brain says, let go.",
+    "But the current keeps driving the arm muscles. The order arrives, and the hand stays shut."
+   ],
+   "etiket": [
+    [
+     "beyin",
+     "beyin: bırak!",
+     "brain: let go!",
+     0.34,
+     0.56,
+     -40,
+     -330
+    ],
+    [
+     "kol",
+     "akım altındaki kaslar",
+     "muscles under current",
+     0.7,
+     0.94,
+     -200,
+     -340
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "isik"
+    ],
+    [
+     0.4,
+     "tik"
+    ],
+    [
+     0.66,
+     "isik"
+    ]
+   ],
+   "yakin": false
+  },
+  "v6": {
+   "tr": [
+    "Kalp de elektrikle çalışır. Her atımda düzenli bir dalga yayılır.",
+    "Göğüsten geçen akım bu dalgayı parçalayabilir. Kalp atmaz, titrer."
+   ],
+   "en": [
+    "Your heart runs on electricity too. Each beat is one orderly wave.",
+    "Current crossing the chest can break that wave apart. The heart just quivers."
+   ],
+   "etiket": [
+    [
+     "dal",
+     "düzenli dalga",
+     "orderly wave",
+     0.1,
+     0.42,
+     -140,
+     -380
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "vurus"
+    ],
+    [
+     0.27,
+     "vurus"
+    ],
+    [
+     0.5,
+     "isik"
+    ],
+    [
+     0.54,
+     "yirt"
+    ]
+   ],
+   "sayac": [
+    [
+     0.58,
+     0.97,
+     [
+      "≈100 mA",
+      "kalbi titretebilen akım"
+     ],
+     [
+      "≈100 mA",
+      "can make the heart quiver"
+     ],
+     "#ff8a7a"
+    ]
+   ]
+  },
+  "v12": {
+   "tr": [
+    "Titreyen kalp kan pompalayamaz. Beyne kan gitmez, kişi bayılır.",
+    "Akım göğüs kaslarını da kilitleyebilir. O sırada nefes durur."
+   ],
+   "en": [
+    "A quivering heart can't pump. No blood reaches the brain, and the person collapses.",
+    "Current can lock the chest muscles too. Meanwhile, breathing stops."
+   ],
+   "etiket": [
+    [
+     "kalp",
+     "kalp titriyor",
+     "heart quivers",
+     0.06,
+     0.26,
+     130,
+     340
+    ],
+    [
+     "beyin",
+     "beyne kan gitmez",
+     "no blood to the brain",
+     0.32,
+     0.5,
+     -40,
+     -330
+    ],
+    [
+     "akciger",
+     "nefes durur",
+     "breathing stops",
+     0.66,
+     0.94,
+     -120,
+     380
+    ]
+   ],
+   "efekt": [
+    [
+     0.05,
+     "vurus"
+    ],
+    [
+     0.34,
+     "islak"
+    ],
+    [
+     0.6,
+     "vurus"
+    ]
+   ],
+   "yakin": false
+  },
+  "v9": {
+   "tr": [
+    "Akım, geçtiği dokuyu ısıtır.",
+    "Deride küçük bir iz görünse bile, alttaki kas ağır hasar almış olabilir."
+   ],
+   "en": [
+    "Current heats the tissue it passes through.",
+    "Even if the skin shows only a small mark, the muscle below may be badly damaged."
+   ],
+   "etiket": [
+    [
+     "iz",
+     "küçük iz",
+     "small mark",
+     0.36,
+     0.62,
+     -60,
+     -330
+    ],
+    [
+     "kas",
+     "ısınan kas",
+     "heated muscle",
+     0.66,
+     0.95,
+     120,
+     360
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "isik"
+    ],
+    [
+     0.3,
+     "islak"
+    ]
+   ]
+  },
+  "v13": {
+   "tr": [
+    "Hasarlı kas, kana potasyum ve miyoglobin sızdırır. Fazla potasyum kalp ritmini bozar.",
+    "Miyoglobin böbreğin ince kanallarını tıkar. İdrar koyulaşır, böbrek iflas edebilir."
+   ],
+   "en": [
+    "Damaged muscle leaks potassium and myoglobin. Too much potassium upsets the heart's rhythm.",
+    "Myoglobin clogs fine tubes in the kidneys. Urine turns dark, and they can fail."
+   ],
+   "etiket": [
+    [
+     "kol",
+     "hasarlı kas",
+     "damaged muscle",
+     0.04,
+     0.2,
+     -200,
+     -340
+    ],
+    [
+     "kalp",
+     "potasyum: ritim bozulur",
+     "potassium: rhythm upset",
+     0.34,
+     0.5,
+     60,
+     340
+    ],
+    [
+     "bobrek",
+     "miyoglobin: kanallar tıkanır",
+     "myoglobin: tubes clog",
+     0.68,
+     0.96,
+     -60,
+     380
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "islak"
+    ],
+    [
+     0.36,
+     "vurus"
+    ],
+    [
+     0.66,
+     "islak"
+    ]
+   ],
+   "yakin": false
+  },
+  "v7": {
+   "tr": [
+    "Elektriğe kapılan birine sakın dokunma. Önce sigortayı kapat.",
+    "Sonra yüz on ikiyi ara. Kişi iyi görünse bile doktora gitmeli."
+   ],
+   "en": [
+    "Never touch someone who's being shocked. Switch off the power first.",
+    "Then call emergency services. Even if they seem fine, they should see a doctor."
+   ],
+   "etiket": [
+    [
+     "sig",
+     "sigorta",
+     "breaker",
+     0.1,
+     0.42,
+     130,
+     -340
+    ]
+   ],
+   "efekt": [
+    [
+     0.32,
+     "kir"
+    ],
+    [
+     0.36,
+     "vurus"
+    ]
+   ]
+  }
+ },
+ "baslik": {
+  "tr": "Elektrik çarpınca el neden bırakamaz? ⚡ #shorts",
+  "en": "Why you can't let go of a live wire ⚡ #shorts"
+ },
+ "aciklama": {
+  "tr": "Şebeke akımı kasa ara vermeden uyarı gönderir: kalsiyum toplanamaz, kas gevşeyemez. Ön kolda parmakları kapatan kaslar daha güçlü olduğu için el tele kenetlenir. Akım göğüsten geçerse kalp titrer, beyne kan gitmez, nefes durabilir; hasarlı kastan sızan miyoglobin böbreği yorar.\n\nElektrik çarpan birine dokunma, önce akımı kes, sonra 112'yi ara.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Değerler ortalamadır, kişiye ve koşula göre değişir. Bilgilendirme amaçlıdır, tıbbi tavsiye değildir.\nKaynaklar: Merck Manual (Electrical Injuries), PMC2763825 (Conduction of Electrical Current to and Through the Human Body), OpenStax Anatomy and Physiology, PMC1175909 (rhabdomyolysis), MedlinePlus (Ventricular fibrillation), St John Ambulance, Better Health Channel.",
+  "en": "Household current signals the muscle without a pause: calcium can't be cleared and the muscle can't relax. The muscles that close the fingers are stronger, so the hand clamps onto the wire. If current crosses the chest, the heart quivers, the brain gets no blood and breathing can stop; myoglobin leaking from damaged muscle strains the kidneys.\n\nNever touch someone who is being shocked. Cut the power first, then call emergency services.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. Values are averages and vary with person and conditions. For information only, not medical advice.\nSources: Merck Manual (Electrical Injuries), PMC2763825 (Conduction of Electrical Current to and Through the Human Body), OpenStax Anatomy and Physiology, PMC1175909 (rhabdomyolysis), MedlinePlus (Ventricular fibrillation), St John Ambulance, Better Health Channel."
+ },
+ "etiketler": {
+  "tr": [
+   "elektrik çarpması",
+   "kas nasıl kasılır",
+   "kalp ritmi",
+   "insan vücudu",
+   "biyoloji",
+   "ilk yardım",
+   "3d animasyon",
+   "kozmos lab"
+  ],
+  "en": [
+   "electric shock",
+   "muscle contraction",
+   "ventricular fibrillation",
+   "human body",
+   "biology",
+   "first aid",
+   "3d animation",
+   "kozmos lab"
+  ]
+ },
+ "ton": -2
+}

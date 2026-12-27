@@ -1,0 +1,556 @@
+{
+ "no": "08",
+ "ad": "sivrisinek",
+ "sahneler": {
+  "v1": {
+   "tr": [
+    "Sivrisinek ısırığını kaşındıran şey iğne değil.",
+    "Sivrisineğin derine bıraktığı tükürük."
+   ],
+   "en": [
+    "The needle isn't what makes a mosquito bite itch.",
+    "It's the saliva she leaves in your skin."
+   ],
+   "etiket": [
+    [
+     "tuk",
+     "tükürük",
+     "saliva",
+     0.5,
+     0.95,
+     130,
+     340
+    ]
+   ],
+   "efekt": [
+    [
+     0.2,
+     "tik"
+    ],
+    [
+     0.5,
+     "islak"
+    ]
+   ]
+  },
+  "v2": {
+   "tr": [
+    "Yalnızca dişiler ısırır. Seni nefesindeki karbondioksitten fark eder.",
+    "Sonra derinin kokusuna ve sıcaklığına doğru uçar."
+   ],
+   "en": [
+    "Only females bite. They notice the carbon dioxide in your breath.",
+    "Then they follow the smell and warmth of your skin."
+   ],
+   "etiket": [
+    [
+     "co",
+     "karbondioksit",
+     "carbon dioxide",
+     0.14,
+     0.5,
+     120,
+     -340
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "isik"
+    ],
+    [
+     0.6,
+     "islak"
+    ]
+   ]
+  },
+  "v3": {
+   "tr": [
+    "Hortumu tek iğne değildir. Kılıfın içinde altı ince iğne saklıdır.",
+    "İkisi testere gibi dişlidir, deriyi keser. İkisi dokuyu aralar."
+   ],
+   "en": [
+    "Her mouthpart isn't one needle. Six thin needles hide inside a sheath.",
+    "Two have teeth like a saw, and cut the skin. Two more hold the tissue apart."
+   ],
+   "etiket": [
+    [
+     "kil",
+     "kılıf",
+     "sheath",
+     0.08,
+     0.36,
+     -130,
+     -360
+    ],
+    [
+     "tes",
+     "dişli iğne",
+     "toothed needle",
+     0.56,
+     0.92,
+     130,
+     360
+    ]
+   ],
+   "efekt": [
+    [
+     0.14,
+     "tik"
+    ],
+    [
+     0.56,
+     "yirt"
+    ]
+   ],
+   "sayac": [
+    [
+     0.12,
+     0.5,
+     [
+      "6 iğne",
+      "tek hortumun içinde"
+     ],
+     [
+      "6 needles",
+      "inside one mouthpart"
+     ]
+    ]
+   ]
+  },
+  "v8": {
+   "tr": [
+    "Emici iğne, ucundaki algılayıcılarla kan damarını arar.",
+    "Ucu neredeyse dik açıyla bükülebilir. Damarı bulunca içine girer."
+   ],
+   "en": [
+    "Sensors on the feeding needle's tip hunt for a blood vessel.",
+    "The tip can bend almost at a right angle. When it finds a vessel, it goes in."
+   ],
+   "etiket": [
+    [
+     "uc",
+     "arayan uç",
+     "searching tip",
+     0.1,
+     0.62,
+     130,
+     340
+    ],
+    [
+     "dam",
+     "damar",
+     "blood vessel",
+     0.74,
+     0.97,
+     -140,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.2,
+     "islak"
+    ],
+    [
+     0.5,
+     "islak"
+    ],
+    [
+     0.82,
+     "tik"
+    ]
+   ]
+  },
+  "v4": {
+   "tr": [
+    "Başka bir iğneden tükürük akar. Tükürük, kanın pıhtılaşmasını engeller.",
+    "Kan akmayı sürdürür. Sivrisinek ortalama dört dakika içer."
+   ],
+   "en": [
+    "Another needle drips saliva. The saliva keeps your blood from clotting.",
+    "So the blood keeps flowing. On average, she drinks for about four minutes."
+   ],
+   "etiket": [
+    [
+     "tuk",
+     "tükürük",
+     "saliva",
+     0.08,
+     0.46,
+     -130,
+     -340
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "islak"
+    ],
+    [
+     0.55,
+     "islak"
+    ]
+   ],
+   "sayac": [
+    [
+     0.6,
+     0.97,
+     [
+      "≈4 dakika",
+      "ortalama emme süresi"
+     ],
+     [
+      "≈4 minutes",
+      "average feeding time"
+     ]
+    ]
+   ]
+  },
+  "v9": {
+   "tr": [
+    "Bağışıklık sistemin, tükürükteki proteinleri yabancı sayar.",
+    "Antikorlar onları yakalar. Mast hücresi, içindeki histamini boşaltır."
+   ],
+   "en": [
+    "Your immune system treats the proteins in that saliva as foreign.",
+    "Antibodies catch them. A mast cell dumps out the histamine it was storing."
+   ],
+   "etiket": [
+    [
+     "pr",
+     "tükürük proteini",
+     "saliva protein",
+     0.08,
+     0.44,
+     120,
+     -360
+    ],
+    [
+     "his",
+     "histamin",
+     "histamine",
+     0.62,
+     0.95,
+     -120,
+     380
+    ]
+   ],
+   "efekt": [
+    [
+     0.4,
+     "tik"
+    ],
+    [
+     0.52,
+     "patla"
+    ]
+   ]
+  },
+  "v5": {
+   "tr": [
+    "Histamin damarları genişletir. Dokuya sıvı sızar ve deri kabarır.",
+    "Kabarıklık, yirmi ile otuz dakika içinde en büyük haline ulaşır."
+   ],
+   "en": [
+    "Histamine widens the blood vessels. Fluid leaks into the tissue, and the skin swells.",
+    "The bump reaches its peak in twenty to thirty minutes."
+   ],
+   "etiket": [
+    [
+     "dam",
+     "genişleyen damar",
+     "widening vessel",
+     0.08,
+     0.46,
+     130,
+     340
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "islak"
+    ],
+    [
+     0.5,
+     "islak"
+    ]
+   ],
+   "sayac": [
+    [
+     0.56,
+     0.97,
+     [
+      "20–30 dk",
+      "kabarıklığın zirvesi"
+     ],
+     [
+      "20–30 min",
+      "peak of the bump"
+     ]
+    ]
+   ]
+  },
+  "v6": {
+   "tr": [
+    "Histamin, ince sinir uçlarındaki algılayıcılara tutunur.",
+    "Bu sinirler sinyali çok yavaş taşır. Omuriliğe giden haber: kaşın."
+   ],
+   "en": [
+    "Histamine locks onto receptors on fine nerve endings.",
+    "These nerves are very slow. Their message to the spinal cord: itch."
+   ],
+   "etiket": [
+    [
+     "his",
+     "histamin",
+     "histamine",
+     0.08,
+     0.44,
+     -120,
+     -360
+    ],
+    [
+     "sin",
+     "kaşıntı siniri",
+     "itch nerve",
+     0.56,
+     0.94,
+     120,
+     360
+    ]
+   ],
+   "efekt": [
+    [
+     0.24,
+     "tik"
+    ],
+    [
+     0.36,
+     "tik"
+    ],
+    [
+     0.5,
+     "isik"
+    ]
+   ]
+  },
+  "v11": {
+   "tr": [
+    "Sinyal beyne varır, beyin kaşımaya hazırlanır. Kaşımak hafif bir acı doğurur.",
+    "Beyin acıya serotoninle karşılık verir. Farelerde serotonin, kaşıntıyı daha da artırdı."
+   ],
+   "en": [
+    "The signal arrives, and your brain gets ready to scratch. Scratching hurts a little.",
+    "The brain answers pain with serotonin. In mice, that serotonin made the itch even worse."
+   ],
+   "etiket": [
+    [
+     "beyin",
+     "beyin: kaşı!",
+     "brain: scratch!",
+     0.3,
+     0.5,
+     -40,
+     -330
+    ],
+    [
+     "omurilik",
+     "serotonin",
+     "serotonin",
+     0.66,
+     0.94,
+     -220,
+     -340
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "isik"
+    ],
+    [
+     0.36,
+     "tik"
+    ],
+    [
+     0.62,
+     "isik"
+    ]
+   ],
+   "yakin": false
+  },
+  "v12": {
+   "tr": [
+    "Histamini kim temizler? Onu parçalayan enzimler, karaciğerde ve böbrekte bolca bulunur.",
+    "Bağırsakta da böyle bir enzim çalışır."
+   ],
+   "en": [
+    "Who clears the histamine? The liver and kidneys are rich in an enzyme that breaks it down.",
+    "Another one works in your gut."
+   ],
+   "etiket": [
+    [
+     "karaciger",
+     "karaciğer",
+     "liver",
+     0.2,
+     0.44,
+     -40,
+     -380
+    ],
+    [
+     "bobrek",
+     "böbrek",
+     "kidney",
+     0.44,
+     0.66,
+     120,
+     360
+    ],
+    [
+     "bagirsak",
+     "bağırsak",
+     "gut",
+     0.76,
+     0.96,
+     -60,
+     400
+    ]
+   ],
+   "efekt": [
+    [
+     0.2,
+     "isik"
+    ],
+    [
+     0.46,
+     "isik"
+    ],
+    [
+     0.76,
+     "isik"
+    ]
+   ],
+   "yakin": false
+  },
+  "v13": {
+   "tr": [
+    "Çok nadiren, tepki bütün vücuda yayılır. Tansiyon düşer, kalp hızlanır.",
+    "Hava yolları daralır, nefes zorlaşır. Bu, acil bir durumdur."
+   ],
+   "en": [
+    "Very rarely, the reaction spreads through the whole body. Blood pressure drops, and the heart races.",
+    "Airways tighten, and breathing gets hard. That is an emergency."
+   ],
+   "etiket": [
+    [
+     "kalp",
+     "kalp hızlanır",
+     "heart races",
+     0.36,
+     0.54,
+     130,
+     340
+    ],
+    [
+     "akciger",
+     "hava yolu daralır",
+     "airways tighten",
+     0.64,
+     0.94,
+     -120,
+     380
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "islak"
+    ],
+    [
+     0.34,
+     "tik"
+    ],
+    [
+     0.41,
+     "tik"
+    ],
+    [
+     0.48,
+     "tik"
+    ],
+    [
+     0.62,
+     "vurus"
+    ]
+   ],
+   "yakin": false
+  },
+  "v7": {
+   "tr": [
+    "Isırığı kaşıma, mikrop kapabilir. Üstüne soğuk ve ıslak bir bez koy.",
+    "Nefesin daralırsa ya da dilin şişerse, hemen yüz on ikiyi ara."
+   ],
+   "en": [
+    "Don't scratch the bite. It can get infected. Put a cold, wet cloth on it.",
+    "If you struggle to breathe, or your tongue swells, call emergency services right away."
+   ],
+   "etiket": [
+    [
+     "bez",
+     "soğuk, ıslak bez",
+     "cold, wet cloth",
+     0.3,
+     0.6,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.3,
+     "islak"
+    ],
+    [
+     0.6,
+     "isik"
+    ]
+   ]
+  }
+ },
+ "baslik": {
+  "tr": "Sivrisinek ısırığı neden kaşınır? 🦟 #shorts",
+  "en": "Why mosquito bites itch 🦟 #shorts"
+ },
+ "aciklama": {
+  "tr": "Dişi sivrisinek karbondioksiti izler, altı iğneli hortumuyla damarı arar ve kan aksın diye tükürük bırakır. Bağışıklık sistemi tükürüğe histaminle karşılık verir: damarlar genişler, deri kabarır, ince sinirler beyne kaşıntı haberi yollar. Karaciğer, böbrek ve bağırsaktaki enzimler histamini parçalar.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Serotonin bulgusu fare deneylerindendir. Bilgilendirme amaçlıdır, tıbbi tavsiye değildir.\nKaynaklar: KQED Deep Look, National Geographic (Choumet), PMC4007582 (CO2), PMC9532860 (mosquito bite itch), PMC2991051 ve PMC3651029 (itch), Washington University (serotonin), PMC7463562 (histamine enzymes), Merck Manual (Anaphylaxis), NHS (Insect bites and stings).",
+  "en": "A female mosquito follows carbon dioxide, hunts for a vessel with a six-needle mouthpart and leaves saliva to keep the blood flowing. Your immune system answers with histamine: vessels widen, skin swells and fine nerves tell the brain to itch. Enzymes in the liver, kidneys and gut break histamine down.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. The serotonin finding comes from studies in mice. For information only, not medical advice.\nSources: KQED Deep Look, National Geographic (Choumet), PMC4007582 (CO2), PMC9532860 (mosquito bite itch), PMC2991051 and PMC3651029 (itch), Washington University (serotonin), PMC7463562 (histamine enzymes), Merck Manual (Anaphylaxis), NHS (Insect bites and stings)."
+ },
+ "etiketler": {
+  "tr": [
+   "sivrisinek",
+   "sivrisinek ısırığı",
+   "kaşıntı",
+   "histamin",
+   "mast hücresi",
+   "insan vücudu",
+   "biyoloji",
+   "3d animasyon",
+   "kozmos lab"
+  ],
+  "en": [
+   "mosquito",
+   "mosquito bite",
+   "itch",
+   "histamine",
+   "mast cell",
+   "human body",
+   "biology",
+   "3d animation",
+   "kozmos lab"
+  ]
+ },
+ "ton": 3
+}

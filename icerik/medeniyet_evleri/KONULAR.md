@@ -16,7 +16,7 @@ Durum: boş → üretimde → onay bekliyor (video Ömer'e gönderildi) → plan
 | 28.12 12:30 | AS_ME_11_DERINKUYU | Derinkuyu: bugünkü köyün altındaki şehir (kesit) | derinlik, kat sayısı, kişi sayısı | planlı (https://youtube.com/shorts/FA7TLPIc9iI) |
 | 28.12 21:30 | AS_ME_12_ANI | Ani: boş ovadan İpek Yolu şehrine | surlar, katedral, köprü | planlı (https://youtube.com/shorts/BR3fW6HzaR8) |
 | 29.12 12:30 | AS_ME_13_TROYA | Troya: üst üste dokuz şehir, katman katman geriye | katman tarihleri | planlı (https://youtube.com/shorts/MDAa8M3LK1k) |
-| 29.12 21:30 | AS_ME_14_OTAG | Oğuz otağı: bozkırda kurulan ev | keçe, ağaç iskelet, kurulum süresi | üretimde |
+| 29.12 21:30 | AS_ME_14_OTAG | Oğuz otağı: bozkırda kurulan ev | keçe, ağaç iskelet, kurulum süresi | planlı (https://youtube.com/shorts/79FKxj47zH4) |
 | 30.12 12:30 | AS_ME_15_UR | Ur zigguratı ve Sümer evi: çölden dolu şehre | yapım tarihi, ölçüler | üretimde |
 | 30.12 21:30 | AS_ME_16_HAYAT | Osmanlı hayatlı evi: Safranbolu'dan geriye | plan, tarih | boş |
 

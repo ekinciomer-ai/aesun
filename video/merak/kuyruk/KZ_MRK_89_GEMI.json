@@ -1,0 +1,217 @@
+{
+ "kod": "KZ_MRK_89_GEMI",
+ "no": "MERAK #89",
+ "tema": "acik",
+ "ses": "charon",
+ "ses_modu": "enerji",
+ "soru": {
+  "ust": "MERAK LAB",
+  "t": "ÇELİK BATAR, GEMİ<br><i>NEDEN BATMAZ?</i>"
+ },
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "gemi",
+   "p": {
+    "mod": "soru"
+   },
+   "metin": "Bir ton çelik suya atılınca taş gibi batar. Peki binlerce tonluk çelik gemiler nasıl yüzüyor?",
+   "ekran": []
+  },
+  {
+   "id": "s02",
+   "sahne": "gemi",
+   "p": {
+    "mod": "yogun",
+    "kart": 57
+   },
+   "metin": "Bir litre su bir kilo gelir; bir litre çelik ise yaklaşık yedi virgül sekiz beş kilo.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "1 L su = 1 kg 💧",
+     "k": "kilo"
+    },
+    {
+     "tip": "sayi",
+     "ust": "1 L ÇELİK",
+     "say": 7.85,
+     "dec": 2,
+     "on": "≈ ",
+     "ek": " kg",
+     "k": "yedi"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "sahne": "gemi",
+   "p": {
+    "mod": "kup",
+    "kart": 57
+   },
+   "metin": "Bir ton çeliği küp yaparsan, bir kenarı yalnızca elli santim olur.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "1 ton çelik ≈ 127 litre",
+     "k": "küp"
+    },
+    {
+     "tip": "sayi",
+     "ust": "KENAR",
+     "say": 50,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": " cm",
+     "k": "elli"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "sahne": "gemi",
+   "p": {
+    "mod": "itme",
+    "kart": 57
+   },
+   "metin": "Arşimet ilkesi: su, bir cismi, yerinden ettiği suyun ağırlığı kadar yukarı iter.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "itme = yer değiştiren suyun ağırlığı",
+     "k": "yerinden"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "sahne": "gemi",
+   "p": {
+    "mod": "hesap",
+    "kart": 57
+   },
+   "metin": "Küp yüz yirmi yedi litre su iter: yüz yirmi yedi kilo itme, bin kilo ağırlık. Batar.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "127 kg <em>&lt;</em> 1.000 kg",
+     "k": "yüz"
+    },
+    {
+     "tip": "etiket",
+     "y": "BATAR ⬇️",
+     "k": "Batar"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "sahne": "gemi",
+   "p": {
+    "mod": "kutu",
+    "kart": 57
+   },
+   "metin": "Aynı çelikten, yaklaşık bir santimlik sacla açık bir kutu yap: iki metreye iki metre, bir metre yüksek.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "2 × 2 × 1 m · sac ≈ 1 cm",
+     "k": "iki"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "sahne": "gemi",
+   "p": {
+    "mod": "su",
+    "kart": 57
+   },
+   "metin": "Kutu yirmi beş santim batınca bir metreküp su iter; bu bir ton, yani elli üç damacana. Yüzer!",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "BATMA",
+     "say": 25,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": " cm",
+     "k": "yirmi"
+    },
+    {
+     "tip": "etiket",
+     "y": "1 m³ su = 1 ton ≈ 53 damacana 💧",
+     "k": "elli"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "sahne": "gemi",
+   "p": {
+    "mod": "yuk",
+    "kart": 57
+   },
+   "metin": "Kenarına kadar dört ton su itebilir; yani üstüne üç ton yük koysan bile batmaz.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "4 ton <em>−</em> 1 ton",
+     "k": "dört"
+    },
+    {
+     "tip": "sayi",
+     "ust": "EK YÜK",
+     "say": 3,
+     "dec": 0,
+     "ek": " ton",
+     "k": "üç"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "sahne": "gemi",
+   "p": {
+    "mod": "son",
+    "kart": 61
+   },
+   "metin": "Cevap: gemiyi yüzdüren, gövdesindeki hava; ortalaması sudan hafif. Sence en ağır gemi kaç ton? Yorumlara yaz.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "çelik + hava &lt; su 🚢",
+     "k": "Cevap:"
+    },
+    {
+     "tip": "etiket",
+     "y": "Yorumlara yaz 👇",
+     "k": "Yorumlara"
+    }
+   ]
+  }
+ ],
+ "yayin": {
+  "baslik": "1 ton çelik batar, aynı çelikten kutu neden yüzer? 🚢 #shorts",
+  "aciklama": "Çeliğin yoğunluğu ≈ 7.850 kg/m³, suyunki ≈ 1.000 kg/m³: 1 litre çelik ≈ 7,85 kg.\n\n1 ton çelik = 1.000 ÷ 7.850 ≈ 0,127 m³ (127 litre); küp yapılırsa kenarı ≈ 50 cm. Arşimet ilkesine göre su, cismi yerinden ettiği suyun ağırlığı kadar iter: küp yalnız 127 kg itme alır, 1.000 kg ağırlığında olduğu için batar.\n\nAynı 1 ton çelik 2 m × 2 m × 1 m açık bir kutuya (alan 12 m², sac ≈ 1 cm) dönüşünce 25 cm batınca 1 m³ (1 ton) su iter ve yüzer. Kenarına kadar 4 m³ su itebilir: üstüne 3 ton yük daha alabilir. 1 m³ su ≈ 53 damacana (19 L). Gemiler de böyle: gövdenin içi çoğunlukla hava, ortalama yoğunluk sudan düşük. (Tatlı su için; deniz suyu biraz daha yoğundur, gemi biraz daha az batar.)\n\nSence en ağır gemi kaç ton? Yorumlara yaz 👇\n\nAnimasyon şematiktir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: NASA Glenn Research Center – Archimedes' Principle; EN 1991-1-1 Tablo A.4 / EN 1993-1-1 (yapı çeliği ≈ 7.850 kg/m³, EurocodeApplied özeti).\n\n#kozmoslab #mühendislik #fizik #arşimet #gemi #bilim #merak #shorts",
+  "etiketler": [
+   "gemi",
+   "arşimet",
+   "kaldırma kuvveti",
+   "yoğunluk",
+   "çelik",
+   "mühendislik",
+   "fizik",
+   "merak lab",
+   "kozmos lab",
+   "shorts"
+  ]
+ },
+ "kaynaklar": [
+  "NASA Glenn Research Center – Archimedes' Principle (grc.nasa.gov/www/K-12/WindTunnel/Activities/buoy_Archimedes.html): 'the buoyant force on a submerged object is equal to the weight of the fluid that is displaced by the object.'",
+  "EurocodeApplied – Steel design properties (EN 1993-1-1 §3.2.6; EN 1991-1-1 Table A.4: 77,0–78,5 kN/m³): yapı çeliği yoğunluğu ρ ≈ 7.850 kg/m³",
+  "Su yoğunluğu ≈ 1.000 kg/m³ (1 L ≈ 1 kg); damacana 19 L (önceki bölümlerle aynı varsayım)",
+  "Hesap: 1.000 ÷ 7.850 = 0,1274 m³ (127 L); ∛0,1274 = 0,503 m; kutu alanı 2×2 + 4×(2×1) = 12 m² → sac 0,1274 ÷ 12 ≈ 1,06 cm; 1 ton ÷ (1 t/m³ × 4 m²) = 0,25 m; kenara kadar 4 m³ = 4 t → 4 − 1 = 3 t ek yük; 1.000 ÷ 19 ≈ 52,6 damacana"
+ ]
+}

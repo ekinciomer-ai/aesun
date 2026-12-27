@@ -12,10 +12,10 @@ def ham(t):
     elif i == 1: d.update(set=2)
     elif i == 2: d.update(kap=1. if u < .42 else 0.)
     elif i == 4: d.update(don=3.6 * sm(.05, .95, u), kiv=.55 if .08 < u < .95 else 0., par=1.)
-    elif i == 5: q = (s % 1.7) / 1.7; d.update(don=4.5 * (int(s / 1.7) + eo(0, .5, q)), kiv=1. if q < .74 else 0., par=1.)
-    elif i == 6: d.update(don=2.2 * eo(.0, .12, u), par=1., bas=sm(.22, .44, u))
-    elif i == 7: d.update(par=1., bas=sm(.40, .50, u))
-    elif i == 8: d.update(par=1. if u < .62 else 0., don=5 * eo(.04, .14, u), kiv=1. if .04 < u < .17 else 0., bas=sm(.08, .14, u) * (1 - sm(.56, .62, u)), alev=eo(.13, .22, u) * (1 - sm(.60, .66, u)))
+    elif i == 5: q = (s % 1.7) / 1.7; d.update(don=4.5 * (int(s / 1.7) + eo(0, .5, q)), kiv=1. if q < .90 else 0., par=1.)
+    elif i == 6: d.update(don=2.2 * eo(.0, .12, u), par=1., bas=sm(.42, .60, u))
+    elif i == 7: d.update(par=1., bas=sm(.58, .68, u))
+    elif i == 8: d.update(par=1. if u < .66 else 0., don=5 * eo(.10, .22, u), kiv=1. if .10 < u < .26 else 0., bas=sm(.15, .22, u) * (1 - sm(.60, .66, u)), alev=eo(.22, .32, u) * (1 - sm(.66, .72, u)))
     elif i == 9: d.update(set=3, tor=s, kiv=1.)
     elif i == 10: q = sm(.40, .55, u); d.update(set=4, cek=q if u < .62 else 1., kiv=0.)
     elif i == 11: d.update(set=5, isi=sm(.05, .60, u))
@@ -125,7 +125,7 @@ ortam(); yuzey_uygula(haric=('zemin', 'duvar', 'ten', 'sac', 'beyaz', 'cizgi', '
 KAM[:] = [(0, 0, .42, (4, -92, 60), (-2, -2, 49), (3, -84, 58), (-2, -2, 49), 44, 44, 12), (0, .42, 1, (3, -84, 58), (-2, -2, 49), (5, -46, 53), (0, -4, 49), 44, 42, 12), (1, 0, 1, (-6, -84, 42), (0, 2, 24), (6, -74, 36), (0, 2, 23.6), 44, 44, 11),
  (2, 0, 1, (-24, -96, Z + 24), (0, 0, Z - .5), (-10, -90, Z + 14), (0, 0, Z - .5), 46, 46, 11), (3, 0, 1, (-10, -80, Z + 12), (0, 0, Z + .2), (4, -72, Z + 8), (0, 0, Z + .2), 46, 46, 11), (4, 0, 1, (0, -44, Z + 16), (1, 0, Z + 13), (3, -32, Z + 15), (1.6, 0, Z + 13), 46, 46, 9), (5, 0, 1, (-2, -40, Z + 18), (-1, 0, Z + 14.6), (1, -36, Z + 16), (-1, 0, Z + 14.6), 46, 46, 9),
  (6, 0, 1, (2, -44, Z + 16), (1.4, 0, Z + 11), (-1, -38, Z + 13), (.6, 0, Z + 10.6), 46, 46, 10), (7, 0, 1, (-8, -66, Z + 6), (-1, 0, Z + 1), (-6, -50, Z + 8), (-2, 0, Z + 5), 46, 46, 10), (8, 0, 1, (2, -62, Z + 22), (0, 0, Z + 14), (-3, -56, Z + 19), (0, 0, Z + 14.6), 46, 46, 11),
- (9, 0, 1, (8, -96, 52), (-1, 4, 33), (4, -80, 46), (0, 2, 32), 46, 46, 12), (10, 0, .36, (-8, -98, 46), (2, 0, 36), (2, -84, 46), (4, 0, 38), 46, 46, 11), (10, .36, .58, (10, -50, 52), (9, 0, 47), (8, -44, 51), (8, 0, 46.4), 46, 46, 10), (10, .58, 1, (4, -78, 44), (0, 0, 34), (-8, -70, 36), (-6, 0, 25), 46, 46, 11),
+ (9, 0, 1, (8, -96, 52), (-1, 4, 33), (4, -80, 46), (0, 2, 32), 46, 46, 12), (10, 0, .40, (-8, -98, 46), (2, 0, 36), (2, -84, 46), (4, 0, 38), 46, 46, 11), (10, .40, .69, (10, -50, 52), (9, 0, 47), (8, -44, 51), (8, 0, 46.4), 46, 46, 10), (10, .69, 1, (4, -78, 44), (0, 0, 34), (-8, -70, 36), (-6, 0, 25), 46, 46, 11),
  (11, 0, .55, (6, -98, 52), (0, 8, 44), (6, -86, 48), (1, 8, 38), 46, 46, 12), (11, .55, 1, (6, -86, 48), (1, 8, 38), (8, -60, 36), (6, 6, 23.5), 46, 46, 12), (12, 0, 1, (-12, -88, Z + 16), (0, 0, Z + 3), (6, -82, Z + 12), (0, 0, Z + 3), 46, 46, 11)]
 grup('ortam', True)
 def kivilcim(d, t, kok, yon, boy, yay_, yer=None):
@@ -139,7 +139,7 @@ def alev_kur(b, t, yer, olc):
     b = max(.01, b); fl = 1 + .10 * math.sin(t * 23) + .06 * math.sin(t * 41); AL.location = yer; AL.scale = (olc * b * (2 - fl), olc * b * (2 - fl), olc * b * fl); AL.rotation_euler = (0, .07 * math.sin(t * 9), 0)
 def kur(f):
     d = S[f]; i, u, s = d['i'], d['u'], d['s']; se = d['set']; k = se == 1 and not d['kap']; t = f / FPS; bas = d['bas']
-    for g, v in dict(k=k, altlik=se == 1, par=k and d['par'] > 0, kiv=d['kiv'] > 0 and se != 1 or (k and d['kiv'] > 0), toz=k and i == 4, balon=k and bas > .1 and i in (6, 7, 8, 12), gazt=k and bas > .3, alev=d['alev'] > .02, d=se == 1 and d['kap'] > 0, pas=se == 0, muma=se == 0 and u > .44, oca=se == 4 and u > .70, tas2=se == 2, atl=se == 3, och=se == 4, arkg=se == 4 and .55 < u, arkg2=se == 4 and .55 < u < .66, arb=se == 5, isig=se == 5 and u > .12, ortam=se in (1, 2, 4)).items(): grup(g, bool(v))
+    for g, v in dict(k=k, altlik=se == 1, par=k and d['par'] > 0, kiv=d['kiv'] > 0 and se != 1 or (k and d['kiv'] > 0), toz=k and i == 4, balon=k and bas > .1 and i in (6, 7, 8, 12), gazt=k and bas > .3, alev=d['alev'] > .02, d=se == 1 and d['kap'] > 0, pas=se == 0, muma=se == 0 and u > .44, oca=se == 4 and u > .80, tas2=se == 2, atl=se == 3, och=se == 4, arkg=se == 4 and .70 < u, arkg2=se == 4 and .70 < u < .80, arb=se == 5, isig=se == 5 and u > .12, ortam=se in (1, 2, 4)).items(): grup(g, bool(v))
     if k:
         CRK.rotation_euler = (0, d['don'], 0); KOL.rotation_euler = (0, .12 * bas, 0); MEM.location.z = .62 * bas; GZI.hide_render = bas < .5
         if i in (4, 5, 6, 8, 12) or True:
@@ -160,14 +160,14 @@ def kur(f):
         y = -1 + 6.5 * math.sin(d['tor'] * 9); TRP.location = (3.2, y, 36.6); d['kiv'] = .55 + .45 * abs(math.cos(d['tor'] * 9)); kivilcim(d, t, (3, -1.5, 36), -120, 12, 120)
         KF3.rotation_euler = (.22, 0, .30 + .05 * math.sin(s * 3)); kol_ayar(KL3[0], (-2, 15, 27), (3.2, y - 13, 37), (2, -8, -6)); kol_ayar(KL3[1], (-16, 15, 27), (-2, -4, 35.4), (-3, -8, -2))
     if se == 4:
-        c = d['cek']; ger = sm(.10, .38, u) if u < .40 else 1 - c if u < .62 else 0; x0 = 7.5 + 6.5 * ger if u < .40 else 7.5 + 6.5 * (1 - eo(.44, .50, u)); CEK.location.x = x0; DGM.location.z = 2.0 * sm(.08, .36, u) * (1 - .0)
+        x0 = 7.5 + 6.5 * sm(.10, .38, u) * (1 - eo(.64, .69, u)); CEK.location.x = x0; DGM.location.z = 2.0 * sm(.08, .36, u) * (1 - .0)
         for j, p in enumerate(os_.points): a = 2 * PI * 8 * j / 119; p.co = (lerp(x0 + 3.6, 26.5, j / 119), .3 + 1.25 * math.cos(a), 1.25 * math.sin(a), 1)
         bpy.context.view_layer.update(); uc = OCK.matrix_world @ Vector((-26.6, -.5, 0)); u2 = OCK.matrix_world @ Vector((-30.2, -.5, 1.2)); r_ = np.random.default_rng(f // 2)
         for n, o in enumerate(AR):
             for q, p in zip(np.linspace(0, 1, 9), o.data.splines[0].points): j = (r_.random(3) - .5) * (1.7 if 0 < q < 1 else 0) * (1 + n * .5); v = uc.lerp(u2, q); p.co = (v.x + j[0], v.y - .4, v.z + j[2] * 1.0, 1)
             o.hide_render = GRY.get('arkg') is not True or (r_.random() < .25)
-        for n, e in enumerate(OA): b = max(.01, sm(.70, .76, u)); e.scale = (b, b, b * (1 + .13 * math.sin(t * 29 + n * 2)))
-        q = sm(.55, .64, u); SM[0].scale.x = 2.4; SM[0].location.x = lerp(0, -26, q); 
+        for n, e in enumerate(OA): b = max(.01, sm(.80, .87, u)); e.scale = (b, b, b * (1 + .13 * math.sin(t * 29 + n * 2)))
+        q = sm(.70, .78, u); SM[0].scale.x = 2.4; SM[0].location.x = lerp(0, -26, q); 
     if se == 5:
         w = d['isi']; KP5.location.x = 7 + (.10 * math.sin(t * 60) if w > .9 else 0); KP5.scale = (.55 * (1 + .05 * w * (1 + math.sin(t * 6)) / 2),) * 3
         for n, o in enumerate(ISI):
@@ -177,5 +177,5 @@ def kur(f):
     return d
 def stilli(d):
     i, s, dd = d['i'], d['s'], D[d['i']]
-    return (i == 3 and s > 1.5) or (i == 4 and 1.5 < s < dd - .8) or (i == 6 and s > 1.4) or (i == 7 and s > 1.4) or (i == 9 and s > 1.1) or (i == 10 and s > .60 * dd + .8) or (i == 12 and s < 1.9)
+    return (i == 3 and s > 1.5) or (i == 4 and 1.5 < s < dd - .8) or (i == 6 and s > 1.4) or (i == 7 and s > 1.4) or (i == 9 and s > 1.1) or (i == 10 and s > .72 * dd + .7) or (i == 12 and s < 1.9)
 if __name__ == '__main__': calistir(kur, stilli, ('set', 'don', 'kiv', 'bas', 'alev', 'isi', 'cek'))

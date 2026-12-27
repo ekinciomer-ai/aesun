@@ -13,13 +13,13 @@ def ham(t):
     elif i == 2: d.update(kap=1. if u < .42 else 0., th=.05)
     elif i == 3: d.update(th=.12 + .0 * s)
     elif i == 4: d.update(th=.5 + .5 * sm(.06, .94, u))
-    elif i == 5: d.update(th=.0 + .5 * sm(.30, .96, u))
+    elif i == 5: d.update(th=.0 + .5 * sm(.14, .96, u))
     elif i == 6: d.update(th=.1 + .42 * s)
     elif i == 7: d.update(th=.2 + .34 * s)
     elif i == 8: d.update(th=.1 + .75 * s)
-    elif i == 9: q = sm(.40, .96, u); d.update(set=1 if u < .42 else 2, th=.4 * s + (0 if u < .1 else 0), dol=q, tur=833 * q)
-    elif i == 10: hz = lambda x: x; k = min(u, .30); d.update(set=0, kombi=sm(.02, .08, u) * (1 - sm(.32, .37, u)), th=1.3 * k * T + (.35 * max(0, u - .56) * T), kap=0.)
-    elif i == 11: d.update(set=0, koku=1 - sm(.62, .92, u), vana=sm(.42, .52, u), cam=sm(.54, .68, u), th=0.)
+    elif i == 9: q = sm(.47, .90, u); d.update(set=1 if u < .47 else 2, th=.4 * s + (0 if u < .1 else 0), dol=q, tur=833 * q)
+    elif i == 10: k = min(u, .34); d.update(set=0, kombi=sm(.02, .08, u) * (1 - sm(.30, .35, u)), th=1.3 * k * T + (.35 * max(0, u - .54) * T), kap=0.)
+    elif i == 11: d.update(set=0, koku=1 - sm(.66, .94, u), vana=sm(.50, .58, u), cam=sm(.63, .73, u), th=0.)
     elif i == 12: d.update(th=.5 * s)
     a = 2 * PI * d['th']; d['xl'] = STR * math.cos(a); d['xr'] = STR * math.sin(a); d['vl'] = -math.sin(a); d['vr'] = math.cos(a); return d
 S = [ham(f / FPS) for f in range(NF)]
@@ -140,8 +140,8 @@ ortam(); yuzey_uygula(haric=('zemin', 'duvar', 'ten', 'sac', 'beyaz', 'cizgi', '
 KAM[:] = [(0, 0, .46, (-10, -118, 46), (-13, 6, 34), (-6, -110, 45), (-10, 6, 35), 45, 45, 12), (0, .46, 1, (-6, -110, 45), (-10, 6, 35), (18, -62, 48), (MX - 1, MY, MZ + 6), 45, 43, 12), (1, 0, 1, (18, -58, 50), (MX, MY, MZ + 6), (26, -48, 47), (MX, MY, MZ + 7), 44, 42, 11),
  (2, 0, 1, (-30, -112, Z + 34), (0, 0, Z + 13), (-12, -106, Z + 24), (0, 0, Z + 13), 46, 46, 11), (3, 0, 1, (-12, -106, Z + 22), (0, 0, Z + 14), (4, -102, Z + 18), (0, 0, Z + 14), 46, 46, 11), (4, 0, 1, (-14, -62, Z + 10), (-7, 0, Z + 4), (-8, -56, Z + 8), (-6.6, 0, Z + 4), 46, 46, 10), (5, 0, 1, (-6, -56, Z + 12), (-6.6, 0, Z + 5), (-10, -58, Z + 8), (-6.6, 0, Z + 4), 46, 46, 10),
  (6, 0, 1, (-20, -106, Z + 20), (0, 0, Z + 15), (6, -92, Z + 18), (0, 0, Z + 13), 46, 46, 11), (7, 0, 1, (12, -84, Z + 12), (0, 0, Z + 7), (-6, -74, Z + 12), (0, 0, Z + 8), 46, 46, 10), (8, 0, 1, (-10, -62, Z + 24), (0, 0, Z + 19), (8, -52, Z + 26), (0, 0, Z + 22.5), 46, 46, 10),
- (9, 0, .42, (8, -56, Z + 18), (0, 0, Z + 15), (-4, -48, Z + 20), (0, 0, Z + 18), 46, 46, 10), (9, .42, 1, (-20, -112, 34), (-3, 4, 24), (-6, -108, 32), (-3, 4, 24), 46, 46, 12), (10, 0, .34, (6, -112, 50), (4, 6, 46), (8, -104, 50), (6, 6, 46), 46, 46, 12), (10, .34, 1, (18, -58, 52), (MX, MY, MZ + 8), (24, -38, 50), (MX, MY, MZ + 11), 44, 42, 10),
- (11, 0, .40, (0, -86, 44), (0, 6, 37), (8, -76, 42), (4, 6, 36), 46, 46, 12), (11, .40, .54, (26, -72, 62), (MX + 9, MY, 62), (30, -64, 62), (MX + 11, MY, 63), 46, 46, 11), (11, .54, 1, (-14, -112, 48), (-22, 6, 42), (-20, -106, 46), (-24, 6, 42), 46, 46, 12), (12, 0, 1, (-20, -108, Z + 22), (0, 0, Z + 13), (10, -102, Z + 18), (0, 0, Z + 13), 46, 46, 11)]
+ (9, 0, .47, (8, -56, Z + 18), (0, 0, Z + 15), (-4, -48, Z + 20), (0, 0, Z + 18), 46, 46, 10), (9, .47, 1, (-20, -112, 34), (-3, 4, 24), (-6, -108, 32), (-3, 4, 24), 46, 46, 12), (10, 0, .34, (6, -112, 50), (4, 6, 46), (8, -104, 50), (6, 6, 46), 46, 46, 12), (10, .34, 1, (18, -58, 52), (MX, MY, MZ + 8), (24, -38, 50), (MX, MY, MZ + 11), 44, 42, 10),
+ (11, 0, .47, (0, -86, 44), (0, 6, 37), (8, -76, 42), (4, 6, 36), 46, 46, 12), (11, .47, .61, (26, -72, 62), (MX + 9, MY, 62), (30, -64, 62), (MX + 11, MY, 63), 46, 46, 11), (11, .61, 1, (-14, -112, 48), (-22, 6, 42), (-20, -106, 46), (-24, 6, 42), 46, 46, 12), (12, 0, 1, (-20, -108, Z + 22), (0, 0, Z + 13), (10, -102, Z + 18), (0, 0, Z + 13), 46, 46, 11)]
 grup('ortam', True)
 def yolda(P_, q):
     q = cl(q) * (len(P_) - 1); k = min(len(P_) - 2, int(q)); w = q - k; return tuple(a + (b - a) * w for a, b in zip(P_[k], P_[k + 1]))
@@ -156,7 +156,7 @@ def sayac_ayar(DR, v):
     for k in range(6, -1, -1): n = int(v // 10 ** (6 - k)) % 10; DR[k].rotation_euler = (2 * PI * (n + tas) / 10, 0, 0); tas = tas if n == 9 else 0.
 def kur(f):
     d = S[f]; i, u, s = d['i'], d['u'], d['s']; se = d['set']; k = se == 1 and not d['kap']; t = f / FPS; mut = se == 0
-    for g, v in dict(k=k, tane=k and i not in (3,), ayak=se == 1, d=(se == 1 and d['kap'] > 0) or mut, mut=mut, adam=mut and i in (0, 1, 11) and not (i == 11 and .40 < u < .54), alev=mut and d['ocak'] > .02, kled=mut and d['kombi'] > .1, koku=mut and d['koku'] > .02, mkup=se == 2, ortam=se != 0).items(): grup(g, bool(v))
+    for g, v in dict(k=k, tane=k and i not in (3,), ayak=se == 1, d=(se == 1 and d['kap'] > 0) or mut, mut=mut, adam=mut and i in (0, 1, 11) and not (i == 11 and .47 < u < .61), alev=mut and d['ocak'] > .02, kled=mut and d['kombi'] > .1, koku=mut and d['koku'] > .02, mkup=se == 2, ortam=se != 0).items(): grup(g, bool(v))
     a = 2 * PI * d['th']
     if mut: DIS.location = (MX, MY, MZ); DIS.scale = (MS_,) * 3; sayac_ayar(DRD, VL[f])
     else: DIS.location = (0, 0, Z); DIS.scale = (1,) * 3; sayac_ayar(DRD, VL[f])
@@ -180,14 +180,14 @@ def kur(f):
         for e, z in zip(AL, fl): b = max(.01, d['ocak']); e.scale = (b, b, b * z)
         VAN.rotation_euler = (0, d['vana'] * PI / 2, 0); PEN.rotation_euler = (0, 0, -1.15 * d['cam'])
         el = Vector((-16, -.4, 16)); w0 = Vector((-30, -6, 0)); r = .62
-        if i == 11 and u > .54: w0 = Vector((-20, -8, 0)); r = -.1
+        if i == 11 and u > .61: w0 = Vector((-20, -8, 0)); r = -.1
         elif i == 11: w0 = Vector((-14, -6, 0)); r = .5
         ADM.location = w0; ADM.rotation_euler = (0, 0, r); KFM.rotation_euler = (.12, 0, .10 * math.sin(s * 2)); c_, s_ = math.cos(r), math.sin(r); om = lambda sx: w0 + Vector((sx * 7 * c_, sx * 7 * s_, 18.4))
         if i == 0: g_ = sm(.0, .06, u); h1 = el
-        elif i == 11 and u < .40: h1 = Vector((lerp(2, 7.6, sm(.05, .2, u)), 13, lerp(26, 34, sm(.05, .2, u)))) + Vector((-3.4 * sm(.24, .32, u), -3 * sm(.24, .32, u), 0))
+        elif i == 11 and u < .47: h1 = Vector((lerp(2, 7.6, sm(.05, .2, u)), 13, lerp(26, 34, sm(.05, .2, u)))) + Vector((-3.4 * sm(.24, .32, u), -3 * sm(.24, .32, u), 0))
         elif i == 11: h1 = om(1) + Vector((8, -7, 8 + 1.2 * math.sin(s * 7)))
         else: h1 = om(1) + Vector((5, -6, -7))
-        kol_ayar(KL[0], om(1), h1, (0, 0, -2)); kol_ayar(KL[1], om(-1), Vector((-34, 13, 46)) if i == 11 and u > .54 else om(-1) + Vector((-4, -6, -9)), (-2, 0, 0))
+        kol_ayar(KL[0], om(1), h1, (0, 0, -2)); kol_ayar(KL[1], om(-1), Vector((-34, 13, 46)) if i == 11 and u > .61 else om(-1) + Vector((-4, -6, -9)), (-2, 0, 0))
         for o, (x, y, z, h) in zip(KB, KBF): o.location = (x + 3 * math.sin(t * .7 + h) - 26 * d['cam'] * (1 - d['koku']), y, z + 1.5 * math.sin(t + h)); 
         for o in KB: b = max(.01, d['koku']); o.scale = tuple(v * b for v in o.get('b', (0, 0, 0)))
     if se == 2:
@@ -198,5 +198,5 @@ def kur(f):
 for o in KB: o['b'] = tuple(o.scale)
 def stilli(d):
     i, s, dd = d['i'], d['s'], D[d['i']]
-    return (i == 3 and s > 1.5) or (i == 4 and 1.5 < s < dd - .8) or (i == 5 and s > 1.4) or (i == 7 and s > 1.4) or (i == 8 and s > 1.4) or (i == 9 and s > .42 * dd + .8) or (i == 12 and s < 1.9)
+    return (i == 3 and s > 1.5) or (i == 4 and 1.5 < s < dd - .8) or (i == 5 and s > 1.4) or (i == 7 and s > 1.4) or (i == 8 and s > 1.4) or (i == 9 and s > .47 * dd + .8) or (i == 12 and s < 1.9)
 if __name__ == '__main__': calistir(kur, stilli, ('set', 'th', 'tur', 'dol', 'vl', 'vr'))

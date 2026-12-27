@@ -10,7 +10,7 @@ def hibrit(im, f, k):
     elif i == 6: return ara(im, 'kagit', f, s, .7, 1.3, 'capraz')
     elif i == 7: return ara(im, 'tahta', f, s, .7, 1.3, 'yan')
     elif i == 9: return ara(im, 'sessizfilm', f, s, .5, 1.0, 'yan')
-    elif i == 10: return ara(im, 'roman', f, s, d * .60 + .2, d * .60 + .7, 'capraz')
+    elif i == 10: return ara(im, 'roman', f, s, d * .72 + .1, d * .72 + .6, 'capraz')
     elif i == 12: return montaj(im, f, s, d)
     return im
 def damga(L, yz, renk, q, y=80, b=92, h=130):
@@ -48,20 +48,20 @@ def katman(L, f, k):
     elif i == 7:
         ac = s > Q('acl'); damga(L, 'BASINÇ ALTINDA: SIVI', MAVI, B(.2, .3) * (not ac), 80, 82); damga(L, 'YOL AÇILDI: KAYNAR', TURC, B(Q('acl'), .25), 80, 84); etiket(L, N('sivi'), 40, 1290, 'Sıvı gaz', '', B(.10 * d) * (not ac), MAVI, 56); etiket(L, N('gaz'), 560, 330, 'Gaza dönüşür', '', B(Q('gzd')), TURC, 54)
     elif i == 8:
-        if .13 * d < s < .13 * d + 1: patlama(L, 'PUF!', 800, 420, s - .13 * d, 130)
-        damga(L, 'KIVILCIM + GAZ = ALEV', TURC, B(.24 * d, .3) * (u < .56), 80, 84); damga(L, 'PARMAĞINI ÇEK: YOL KAPANIR', BEY, B(.57 * d, .3), 80, 80); etiket(L, N('kapak'), 40, 1290, 'Kapak kapandı', '', B(.64 * d), KIR, 54)
+        if .22 * d < s < .22 * d + 1: patlama(L, 'PUF!', 800, 420, s - .22 * d, 130)
+        damga(L, 'KIVILCIM + GAZ = ALEV', TURC, B(.40 * d, .3) * (u < .59), 80, 84); damga(L, 'PARMAĞINI ÇEK: YOL KAPANIR', BEY, B(.60 * d, .3), 80, 80); etiket(L, N('kapak'), 40, 1290, 'Kapak kapandı', '', B(.68 * d), KIR, 54)
     elif i == 9:
-        q = cl(s / .3) * cik; L.ciz(lambda c: panel(c, 60, 70, 960, 250, q, SARI)); L.yazi('1903', 540, 165, 160, SARI, q, 900, 'mm'); L.yazi('kıvılcım çıkaran metal', 540, 278, 50, BEY, q, 700, 'mm'); etiket(L, N('cub'), 560, 420, 'Eğe değince kıvılcım', '', B(Q('ege')), TURC, 52)
+        q = cl(s / .3) * cik; L.ciz(lambda c: panel(c, 60, 70, 960, 250, q, SARI)); L.yazi('1903', 540, 165, 160, SARI, q, 900, 'mm'); L.yazi('kıvılcım çıkaran metal', 540, 278, 50, BEY, q, 700, 'mm'); etiket(L, N('cub'), 560, 420, 'Törpü sürünce kıvılcım', '', B(Q('ege')), TURC, 52)
     elif i == 10:
-        if u < .36: damga(L, 'TAŞ YOK', KIR, B(Q('yok'), .3) * (u < .35), 80, 110); etiket(L, N('dugme'), 520, 1290, 'Düğme yayı gerer', '', B(.12 * d) * (u < .35), SARI, 50)
-        elif u < .58:
-            etiket(L, N('kcek'), 560, 300, 'Çekiç', '', B(.37 * d, .3) * (u < .57), BEY, 56); etiket(L, N('kris'), 40, 1230, 'Kristal', '', B(Q('kri'), .3) * (u < .57), (.75, .5, 1), 58)
-            if .47 * d < s < .58 * d: patlama(L, 'TAK!', 300, 480, s - .47 * d, 120)
-        else: damga(L, 'ELEKTRİK KIVILCIMI', MAVI, B(.60 * d, .3), 80, 88); etiket(L, N('uc'), 480, 1120, 'Ucunda atlar', '', B(.64 * d), SARI, 54)
+        if u < .40: damga(L, 'TAŞ YOK', KIR, B(Q('yok'), .3) * (u < .39), 80, 110); etiket(L, N('dugme'), 520, 1290, 'Düğme yayı gerer', '', B(.12 * d) * (u < .39), SARI, 50)
+        elif u < .69:
+            etiket(L, N('kcek'), 560, 300, 'Çekiç', '', B(.42 * d, .3) * (u < .68), BEY, 56); etiket(L, N('kris'), 40, 1230, 'Kristal', '', B(Q('kri'), .3) * (u < .68), (.75, .5, 1), 58)
+            if .645 * d < s < .72 * d: patlama(L, 'TAK!', 300, 480, s - .645 * d, 120)
+        else: damga(L, 'ELEKTRİK KIVILCIMI', MAVI, B(.72 * d, .3), 80, 88); etiket(L, N('uc'), 480, 1120, 'Ucunda atlar', '', B(.75 * d), SARI, 54)
     elif i == 11:
         w = k['isi']; gosterge(L, 24 + 36 * w, 60, KIR if 24 + 36 * w > 50 else SARI, 'araba güneşte ısınıyor', B(.2, .3) * (s < Q('coc') - .1)); x, y = a['cak']; q = B(Q('elli'), .25) * (s < Q('coc') - .1)
         if q > 0: L.ciz(lambda c: carpi(c, x, y, 190, q)); damga(L, '50°C ÜSTÜ TEHLİKELİ', KIR, q, 335, 84)
         damga(L, 'ÇOCUKLARDAN UZAK TUT', SARI, B(Q('coc'), .25), 80, 80, 150)
         L.ciz(lambda c: (c.set_source_rgba(*KIR, max(0, .75 * math.sin(s * 9)) * max(0, 1 - s / 1.4)), c.set_line_width(46), c.rectangle(0, 0, W, H), c.stroke()))
     elif i == 12: kapanis(L, s)
-KZ = dict(ner=.62, asl=.48, met=.72, cark=.10, tas=.32, yay=.52, siv=.78, hav=.60, toz=.36, bin=.32, son=.80, kol=.24, kalk=.48, cik=.72, acl=.52, gzd=.72, ege=.60, yok=.16, kri=.44, elli=.46, coc=.78)
+KZ = dict(ner=0.72, asl=0.57, met=0.79, cark=0.14, tas=0.38, yay=0.62, siv=0.84, hav=0.72, toz=0.38, bin=0.34, son=0.74, kol=0.24, kalk=0.55, cik=0.76, acl=0.6, gzd=0.82, ege=0.68, yok=0.2, kri=0.56, elli=0.47, coc=0.77)

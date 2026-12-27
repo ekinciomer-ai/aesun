@@ -11,7 +11,7 @@ def hibrit(im, f, k):
     elif i == 6: return ara(im, 'hologram', f, s, d * KZ['bas'] - .3, d * KZ['bas'] + .2, 'daire', d - .6, d - .1, 'daire', tuple(a['giris']))
     elif i == 7: return ara(im, 'piksel', f, s, .7, 1.3, 'piksel')
     elif i == 8: return ara(im, 'tahta', f, s, .7, 1.3, 'yan')
-    elif i == 9: return ara(im, 'roman', f, s, d * .42 + .25, d * .42 + .75, 'capraz')
+    elif i == 9: return ara(im, 'roman', f, s, d * .47 + .25, d * .47 + .75, 'capraz')
     elif i == 12: return montaj(im, f, s, d)
     return im
 def damga(L, yz, renk, q, y=80, b=92, h=130):
@@ -55,7 +55,7 @@ def katman(L, f, k):
         if q > 0: L.ciz(lambda c: ok2(c, x - 190 + z, y - 60, x - 45 + z, y - 60, 26, BEY, q))
         etiket(L, N('zarl'), 60, 1290, 'Körük yana gider', '', B(Q('it') + .2), KIR, 54)
     elif i == 5:
-        etiket(L, N('svl'), 560, 250, 'Kapak kayar', '', B(.30 * d), YES, 54); damga(L, 'ŞİMDİ SAĞDAN DOLUYOR', MAVI, B(Q('otk'), .3), 80, 80)
+        etiket(L, N('svl'), 560, 250, 'Kapak kayar', '', B(.16 * d), YES, 54); damga(L, 'ŞİMDİ SAĞDAN DOLUYOR', MAVI, B(Q('otk'), .3), 80, 80)
         x, y = a['zarl']; q = B(Q('geri'), .3); z = 26 * math.sin(s * 7)
         if q > 0: L.ciz(lambda c: ok2(c, x + 190 - z, y - 60, x + 45 - z, y - 60, 26, BEY, q))
         etiket(L, N('zarl'), 60, 1290, 'Körük geri gelir', '', B(Q('geri') + .2), KIR, 54)
@@ -73,9 +73,9 @@ def katman(L, f, k):
     elif i == 8:
         etiket(L, N('disli'), 610, 1270, 'Küçük dişliler', '', B(Q('dis')), SARI, 52); etiket(L, N('rk0'), 40, 250, 'Rakamlar', '', B(Q('rak')), BEY, 54); damga(L, '1 TUR = HEP AYNI GAZ', YES, B(Q('tur'), .3), 80, 84)
     elif i == 9:
-        if u < .42: damga(L, '1 TUR ≈ 1,2 LİTRE', MAVI, B(.2, .3) * (u < .41), 80, 100, 140)
+        if u < .47: damga(L, '1 TUR ≈ 1,2 LİTRE', MAVI, B(.2, .3) * (u < .46), 80, 100, 140)
         else:
-            q = B(d * .43, .3); L.ciz(lambda c: panel(c, 60, 70, 960, 270, q, SARI)); L.yazi(f'{int(round(k["tur"]))} TUR', 540, 175, 150, SARI, q, 900, 'mm'); L.yazi('1 metreküp gaz için', 540, 292, 50, BEY, q, 700, 'mm')
+            q = B(d * .48, .3); L.ciz(lambda c: panel(c, 60, 70, 960, 270, q, SARI)); L.yazi(f'{int(round(k["tur"]))} TUR', 540, 175, 150, SARI, q, 900, 'mm'); L.yazi('1 metreküp gaz için', 540, 292, 50, BEY, q, 700, 'mm')
     elif i == 10:
         if u < .34: damga(L, 'KOMBİ YANIYOR', TURC, B(.1, .3) * (u < .32), 80, 96); etiket(L, N('dgos'), 560, 1230, 'Hızlı döner', '', B(.10 * d), SARI, 52)
         elif s < Q('her'): damga(L, 'KOMBİ KAPALI', BEY, 1, 80, 96); damga(L, 'SAYAÇ DURDU', YES, B(.40 * d, .25), 225, 92)
@@ -83,11 +83,11 @@ def katman(L, f, k):
             damga(L, 'HER ŞEY KAPALI', BEY, B(Q('her'), .3), 80, 92); damga(L, 'RAKAM İLERLİYOR MU?', SARI, B(Q('ilr'), .3), 225, 80); damga(L, 'KAÇAK OLABİLİR!', KIR, B(Q('kac'), .25), 1270, 104, 145); x, y = a['dsag']; x0, y0 = a['dsol']; q = B(Q('ilr'), .3)
             if q > 0: L.ciz(lambda c: (rr(c, x0 - 14, y0 - 12, x - x0 + 28, y - y0 + 24, 16), c.set_source_rgba(*SARI, q * (.55 + .45 * math.sin(s * 9))), c.set_line_width(10), c.stroke()))
     elif i == 11:
-        if u < .42:
+        if u < .47:
             damga(L, 'DÜĞMEYE DOKUNMA', KIR, B(.14 * d, .3), 80, 100); x, y = a['anah']; q = B(Q('dug'), .25)
             if q > 0: L.ciz(lambda c: carpi(c, x, y, 105, q, 26))
-        elif s < Q('cam'): damga(L, '1 · VANAYI KAPAT', SARI, B(.41 * d, .25), 80, 100); etiket(L, N('vana'), 60, 1250, 'Gaz vanası', '', B(.42 * d, .3), KIR, 52)
+        elif s < Q('cam'): damga(L, '1 · VANAYI KAPAT', SARI, B(.47 * d, .25), 80, 100); etiket(L, N('vana'), 60, 1250, 'Gaz vanası', '', B(.49 * d, .3), KIR, 52)
         else: damga(L, '2 · CAMI AÇ', SARI, B(Q('cam'), .25), 80, 100); damga(L, '3 · DIŞARI ÇIK, ARA:', SARI, B(Q('dis11'), .25), 225, 76); damga(L, '187', YES, B(Q('y187'), .25), 370, 190, 220)
         L.ciz(lambda c: (c.set_source_rgba(*KIR, max(0, .75 * math.sin(s * 9)) * max(0, 1 - s / 1.4)), c.set_line_width(46), c.rectangle(0, 0, W, H), c.stroke()))
     elif i == 12: kapanis(L, s)
-KZ = dict(kutu=.45, bil=.74, asl=.48, kor=.14, oda=.36, kap=.60, kol=.82, it=.30, kar=.52, otk=.42, geri=.76, mot=.20, elk=.34, bas=.50, kol7=.68, dis=.18, rak=.34, tur=.52, her=.50, ilr=.62, kac=.82, dug=.22, cam=.54, dis11=.66, y187=.78)
+KZ = dict(kutu=0.53, bil=0.79, asl=0.51, kor=0.16, oda=0.33, kap=0.69, kol=0.86, it=0.29, kar=0.55, otk=0.52, geri=0.8, mot=0.24, elk=0.37, bas=0.56, kol7=0.61, dis=0.17, rak=0.31, tur=0.56, her=0.51, ilr=0.67, kac=0.84, dug=0.27, cam=0.62, dis11=0.73, y187=0.83)

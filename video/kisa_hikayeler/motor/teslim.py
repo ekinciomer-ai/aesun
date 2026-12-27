@@ -1,0 +1,13 @@
+# Bölümü havuza hazırlar: kart + karar + sunucu işlemi + video.  python3 motor/teslim.py 02 "/yol/film.mp4"
+# <bolum>/yayin.json: {"aciklama": "2-3 cümle, sonu söylemeden", "etiketler": [...]}.  Yayın günü: 31 Aralık 2026 + (no-2), 10:30
+import json, sys, os, shutil, datetime as D
+os.chdir(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, '.'); from metin import oku
+no, film = sys.argv[1:3]; film = os.path.abspath(film) if os.path.isabs(film) else film; os.chdir('../../..'); d = None
+os.chdir('video/kisa_hikayeler'); d = oku()[no]; os.chdir('../..'); b = f"video/kh_{no}_{d['ad']}"; Y = json.load(open(b + '/yayin.json', encoding='utf-8')); kod = f"OD_HIKAYE_{no}_{d['ad'].upper()}"; g = D.date(2026, 12, 31) + D.timedelta(int(no) - 2); zaman = Y.get('zaman') or f'{g}T10:30+03:00'
+ac = Y['aciklama'] + '\n\n' + d['soru'] + ' Yorumlara yazın.\n\n*(Özgün kurgu hikâyedir. Görüntüler kodla üretilmiş animasyondur, sesler yapay zekâ seslendirmesidir.)*\n\n#ömürdediğin #hikaye #kısahikaye #aile #shorts'
+j = lambda p, o: json.dump(o, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+j(f'sunucu/havuz/teslim/{kod}.json', dict(kod=kod, kanal='OD', platformlar=['youtube'], format='Short', seri='Kısa Hikâyeler', dil='tr', kategori='24', sentetik=True, ekran_yazisi='tasarim', ureten='Claude', sira=int(no), konu=d['baslik'], amac='Ömür Dediğin günlük kısa hikâye serisi (30 bölüm), hibrit çizim', baslik=d['baslik'], aciklama=ac, etiketler=['ömür dediğin', 'kısa hikaye', 'duygusal hikaye', 'aile', 'nostalji', 'animasyon', 'shorts'] + Y.get('etiketler', []), kaynaklar=['Metin, kişiler ve sahneler özgün kurgu'],
+    lisans=dict(muzik='ACE Music V1 Flash (Müzik Üret), kendi üretimimiz; efektler kodla üretildi', gorsel='tamamı kodla üretilmiş çizim (three.js MIT)', ses='yapay zekâ seslendirme (Chatterbox, MIT)'), kaynak_dosya=f'/opt/aesun/video_bekleyen/{kod}_kaynak.mp4'))
+j(f'sunucu/havuz/karar/{kod}.json', {'kod': kod, 'karar': 'evet', 'not': "Ömer 27.12.2026: 'benzer özgün tarzda, 30 seri olsun, her gün bir adet yayınlayalım' (kalite denetiminden geçti)", 'yayin_zamani': zaman})
+s = open('sunucu/islem_havuz_od_hikaye_01.sh', encoding='utf-8').read().replace('OD_HIKAYE_01_KAPANMAYAN_HAT', kod).replace('Hikâyeler #1', f'Hikâyeler #{int(no)}').replace("Ömer'in onayını", "Ömer'in seri onayını"); open(f'sunucu/islem_havuz_od_hikaye_{no}.sh', 'w', encoding='utf-8').write(s); os.chmod(f'sunucu/islem_havuz_od_hikaye_{no}.sh', 0o755)
+shutil.copy(film, f'sunucu/havuz/gelen/{kod}.mp4'); print(kod, zaman, 'islem=havuz_od_hikaye_' + no); print(f"git add -f sunucu/havuz/gelen/{kod}.mp4 sunucu/havuz/teslim/{kod}.json sunucu/havuz/karar/{kod}.json sunucu/islem_havuz_od_hikaye_{no}.sh")

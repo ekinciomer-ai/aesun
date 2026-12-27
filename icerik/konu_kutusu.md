@@ -119,3 +119,7 @@ Yazım: `- [tarih verildi] konu · (varsa not)`
 - [26.12.2026] KAAN P1 ilk uçuşu ↔ Nuri Demirağ uçak fabrikası 1936, Nu.D.36 / Nu.D.38 · AS_GT_DEMIRAG1936 · önerilen 27.12 13:00 (gündem, otomatik, 2D)
 - [26.12.2026] Arda Güler'in yarı sezon karnesi ↔ Lefter'in Fiorentina transferi 1951 · AS_SP_LEFTER1951 · önerilen 27.12 16:30 (gündem, otomatik, eskiz)
 - [26.12.2026] Grip pozitifliği %8 → %22 ↔ 1918 "İspanyol nezlesi" İstanbul'da · AS_GT_GRIP1918 · önerilen 27.12 19:30 (gündem, otomatik, 2D)
+- [27.12.2026] Uludağ'da telesiyejde 64 kişi mahsur ↔ Türkiye'nin ilk teleferiği, Bursa 29 Ekim 1963 · AS_GT_TELEFERIK1963 · önerilen 28.12 10:00 (gündem, otomatik, eskiz)
+- [27.12.2026] Güney Kore nükleer denizaltı tasarımı 2027 ↔ Abdülhamid denizaltısı 1886, su altından ilk gerçek torpido 1888 · AS_GT_DENIZALTI1886 · önerilen 28.12 13:00 (gündem, otomatik, 2D)
+- [27.12.2026] Dünya Hızlı ve Yıldırım Satranç Şampiyonası İstanbul ↔ ilk satranç saatleri, Londra 1883 · AS_SP_SATRANC1883 · önerilen 28.12 16:30 (gündem, otomatik, eskiz)
+- [27.12.2026] Belçika sahte sanat eseri soruşturması ↔ Han van Meegeren ve sahte Vermeer'ler 1945–1947 · AS_TB_MEEGEREN1945 · önerilen 28.12 19:30 (gündem, otomatik, 2D)

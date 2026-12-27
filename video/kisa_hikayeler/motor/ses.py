@@ -5,7 +5,7 @@ import json, os, re, subprocess, sys, numpy as np
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..', sys.argv[1])); Z = json.load(open('zaman.json')); C = json.load(open('ses.json', encoding='utf-8')); PT = Z['parca']; DUR = Z['DUR']; SR = 48000; N = int(DUR * SR); rng = np.random.default_rng(4); KH = '../kapanmayan-hat/mix.py'
 src = open(KH, encoding='utf-8').read(); W = PT; exec(src[src.index('def load('):src.index('fx = np.zeros')])
 kc = lambda s: s.replace('I', 'ı').replace('İ', 'i').lower()
-def zam(p, k): return PT[p][0] if k is None else PT[p][1] if k == '~' else next(w['start'] for w in Z['words'] if w['part'] == p and kc(w['word']).startswith(k))
+def zam(p, k): return PT[p][0] if k is None else PT[p][1] if k == "~" else next(w['start'] for w in Z['words'] if w['part'] == p and kc(w['word']).startswith(k))
 sn = lambda f, s: np.sin(2 * np.pi * f * s)
 def tikla(f=1900, d=.03): s = T(d); return (sn(f, s) + .5 * sn(f * 1.7, s)) * np.exp(-s * 190)
 def tahta(f=210): s = T(.18); return (sn(f, s) + .45 * sn(f * 2.7, s) + .2 * sn(f * 5.1, s)) * np.exp(-s * 38)
@@ -15,6 +15,12 @@ def saat(): x = np.zeros(int(.1 * SR)); put(x, 0, tikla(2600, .02), .8); put(x, 
 def dudukf(): s = T(.75); return sn(1, np.cumsum(2150 + 70 * np.sign(np.sin(2 * np.pi * 24 * s))) / SR) * np.minimum(1, np.minimum(s / .03, (.75 - s) / .12)) * .6
 E_ = dict(kart=card, cekmece=drawer, zil=ring, tik=lambda: tahta(520), vur=lambda: (lambda s: np.sin(2 * np.pi * 110 * s * (1 - .2 * s)) * np.exp(-s * 22))(T(.22)), kalem=lambda: (lambda s: np.sin(2 * np.pi * np.cumsum(np.linspace(210, 150, len(s))) / SR) * np.sin(np.pi * s / .3) ** 2)(T(.3)),
     deklansor=deklansor, tahta=tahta, kapi=lambda: tahta(150), boru=boru, saat=saat, duduk=dudukf, adim=lambda: tahta(95), dugme=lambda: tikla(1200, .05), pop=lambda: (lambda s: np.sin(2 * np.pi * np.cumsum(np.linspace(300, 720, len(s))) / SR) * np.sin(np.pi * s / .09) ** 2)(T(.09)))
+def anahtarlar():     # anahtar şıngırtısı
+    x = np.zeros(int(.5 * SR))
+    for u, f, g in ((0, 3100, 1), (.045, 4200, .7), (.10, 3600, .8), (.17, 4700, .45), (.25, 3300, .3)): s = T(.22); put(x, u, (sn(f, s) + .6 * sn(f * 1.47, s) + .3 * sn(f * 2.09, s)) * np.exp(-s * 26), g)
+    return x
+def koy(): x = np.zeros(int(.4 * SR)); put(x, 0, tahta(260), .6); put(x, .004, anahtarlar()[:int(.35 * SR)], .5); return x      # metal anahtar tahtaya konur
+E_.update(anahtar=anahtarlar, koy=koy)
 fx = np.zeros(N)
 for tip, p, k, kay, g in C.get('efekt', []): put(fx, max(0, zam(p, k) + kay), E_[tip](), g)
 NOT = {n: i for i, n in enumerate('C C# D D# E F F# G G# A A# B'.split())}

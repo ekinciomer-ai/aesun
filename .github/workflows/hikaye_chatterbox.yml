@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       proje: { description: 'video/<proje> klasörü', required: true }
+      metin: { description: 'metin dosyası (uzantısız)', default: 'metin_tr' }
 permissions: { contents: write }
 concurrency: { group: 'hikaye-cb-${{ inputs.proje }}', cancel-in-progress: false }
 jobs:
@@ -22,8 +23,8 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -q chatterbox-tts soundfile faster-whisper "av==13.1.0"
-      - env: { PROJE: '${{ inputs.proje }}', HF_HUB_DISABLE_TELEMETRY: '1' }
-        run: python sunucu/hikaye_ses/cb.py "video/$PROJE/metin_tr.json" /tmp/cik ${{ matrix.tohum }}
+      - env: { PROJE: '${{ inputs.proje }}', METIN: '${{ inputs.metin }}', HF_HUB_DISABLE_TELEMETRY: '1' }
+        run: python sunucu/hikaye_ses/cb.py "video/$PROJE/$METIN.json" /tmp/cik ${{ matrix.tohum }}
       - uses: actions/upload-artifact@v4
         with: { name: 'oku-${{ matrix.tohum }}', path: /tmp/cik, retention-days: 2 }
   kaydet:
@@ -35,9 +36,9 @@ jobs:
         with: { sparse-checkout: "video/${{ inputs.proje }}" }
       - uses: actions/download-artifact@v4
         with: { pattern: 'oku-*', path: /tmp/oku, merge-multiple: true }
-      - env: { PROJE: '${{ inputs.proje }}' }
+      - env: { PROJE: '${{ inputs.proje }}', METIN: '${{ inputs.metin }}' }
         run: |
-          mkdir -p "video/$PROJE/ses"; cp /tmp/oku/* "video/$PROJE/ses/"
+          mkdir -p "video/$PROJE/ses/$METIN"; cp /tmp/oku/* "video/$PROJE/ses/$METIN/"
           git config user.name "aesun-yayin"; git config user.email "yayin@aksarayenerji.net"
           git add "video/$PROJE/ses"; git diff --cached --quiet && exit 0
           git commit -qm "Hikâye sesi (Chatterbox): $PROJE"

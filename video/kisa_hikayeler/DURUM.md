@@ -1,11 +1,11 @@
 # Durum
 | No | Başlık | Yayın | Durum |
 |---|---|---|---|
-| 01 | Annem Öleli İki Yıl Oldu, Telefonu Hâlâ Her Gece Çalıyor | 30.12 10:30 | Yüklendi |
-| 02 | Aile Albümünde Babam Hiç Yoktu | 31.12 10:30 | Yüklendi (Planlı kontrolü bekliyor) |
-| 03 | Emekli Saatçinin Saati Hep On Dakika Geriydi | 01.01 10:30 | Havuza teslim edildi, YouTube kartı bekliyor |
-| 04 | Alt Komşu Her Akşam Süpürgeyle Tavana Vuruyordu | 02.01 10:30 | Film hazır (bolum.js tamam), kendi müziği bekleniyor |
-| 05 | Babamın Ayakkabıları Hep İki Numara Büyüktü | 03.01 10:30 | Ses hazırlanıyor, çizim yok |
+| 01 | Annem Öleli İki Yıl Oldu, Telefonu Hâlâ Her Gece Çalıyor | 30.12 10:30 | Planlı |
+| 02 | Aile Albümünde Babam Hiç Yoktu | 31.12 10:30 | Planlı |
+| 03 | Emekli Saatçinin Saati Hep On Dakika Geriydi | 01.01 10:30 | YouTube yükleme sırasında |
+| 04 | Alt Komşu Her Akşam Süpürgeyle Tavana Vuruyordu | 02.01 10:30 | Havuza teslim edildi, YouTube kartı bekliyor |
+| 05 | Babamın Ayakkabıları Hep İki Numara Büyüktü | 03.01 10:30 | Ses hazır (metin_ek), çizim yok |
 | 06 | Her Gece Saat Onda Kalorifer Borusuna Üç Kez Vuruluyordu | 04.01 10:30 | Sırada |
 | 07 | Annem Köyden Hiç Çıkmadı, Ama Dünyayı Yürüdü | 05.01 10:30 | Sırada |
 | 08 | O Kış Her Sabah Birisi Kapımızın Karını Kürüyordu | 06.01 10:30 | Sırada |

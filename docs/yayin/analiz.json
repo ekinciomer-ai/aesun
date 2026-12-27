@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-27T15:59+03:00",
+ "olusturma": "2026-12-27T16:09+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -98,7 +98,7 @@
   "Kozmos Lab": {
    "gunluk_short_kotasi": 2,
    "seri_dagilimi": {
-    "Kozmos Lab · Science in 3D": 2
+    "Kozmos Lab · Inside the Body": 2
    },
    "durdurulan": [
     "Kozmos Lab · Drawing Set",
@@ -129,9 +129,10 @@
   "LVL MAX": {
    "gunluk_short_kotasi": 1,
    "seri_dagilimi": {
-    "Tarihin Patileri": 1
+    "Gündem + Tarih": 1
    },
    "durdurulan": [
+    "Tarihin Patileri",
     "Sheet Bounce 3D",
     "Tablo Serisi"
    ]
@@ -617,11 +618,11 @@
    "kanal": "Kozmos Lab",
    "seri": "Did you know?",
    "karar": "SÜRDÜR",
-   "neden": "tutma oranı %32",
+   "neden": "tutma oranı %27",
    "olculen": 22,
    "erken": 2,
    "medyan_48sa": 80,
-   "tutma_orani": 32,
+   "tutma_orani": 27,
    "izlenme_yuzde": 52,
    "en_iyi": {
     "baslik": "On Venus, a day is longer than a year ☀️ #shorts",
@@ -680,16 +681,16 @@
   {
    "kanal": "Kozmos Lab",
    "seri": "Kozmos Lab · Inside the Body",
-   "karar": "DENE",
-   "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
-   "olculen": 2,
-   "erken": 2,
-   "medyan_48sa": 460,
-   "tutma_orani": 100,
+   "karar": "ARTIR",
+   "neden": "videoların %67'i tuttu (eşik 251 izlenme / 48 sa)",
+   "olculen": 3,
+   "erken": 1,
+   "medyan_48sa": 669,
+   "tutma_orani": 67,
    "izlenme_yuzde": 57,
    "en_iyi": {
-    "baslik": "Let's Build a Small Intestine From Scratch 🧬 #shorts",
-    "i48": 669
+    "baslik": "Let's Build a Pair of Lungs From Scratch 🫁 #shorts",
+    "i48": 1203
    },
    "kaydirmadan_izleme_yuzde": 48
   },
@@ -697,9 +698,9 @@
    "kanal": "Kozmos Lab",
    "seri": "Kozmos Lab · Science in 3D",
    "karar": "ARTIR",
-   "neden": "videoların %83'i tuttu (eşik 230 izlenme / 48 sa)",
+   "neden": "videoların %83'i tuttu (eşik 251 izlenme / 48 sa)",
    "olculen": 6,
-   "erken": 0,
+   "erken": 1,
    "medyan_48sa": 475,
    "tutma_orani": 83,
    "izlenme_yuzde": 78,
@@ -1036,12 +1037,12 @@
    "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 1,
    "erken": 0,
-   "medyan_48sa": 509,
+   "medyan_48sa": 510,
    "tutma_orani": 100,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "Kablo makarasını sarılıyken kullanma! ⚡ #shorts",
-    "i48": 509
+    "i48": 510
    }
   },
   {
@@ -1051,12 +1052,12 @@
    "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 2,
    "erken": 2,
-   "medyan_48sa": 325,
+   "medyan_48sa": 324,
    "tutma_orani": 50,
    "izlenme_yuzde": 85,
    "en_iyi": {
     "baslik": "Ham petrol benzine nasıl dönüşür? Rafineri kesiti 📐 #shorts",
-    "i48": 438
+    "i48": 437
    },
    "kaydirmadan_izleme_yuzde": 21
   },
@@ -1207,11 +1208,11 @@
   {
    "kanal": "LVL MAX",
    "seri": "Tarihin Patileri",
-   "karar": "DENE",
-   "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
-   "olculen": 2,
-   "erken": 1,
-   "medyan_48sa": 20,
+   "karar": "DURDUR",
+   "neden": "son 3 videonun hiçbiri tutmadı, tutma oranı %0",
+   "olculen": 3,
+   "erken": 0,
+   "medyan_48sa": 30,
    "tutma_orani": 0,
    "izlenme_yuzde": 98,
    "en_iyi": {
@@ -1243,7 +1244,7 @@
    "neden": "videoların %92'i tuttu (eşik 261 izlenme / 48 sa)",
    "olculen": 12,
    "erken": 3,
-   "medyan_48sa": 992,
+   "medyan_48sa": 988,
    "tutma_orani": 92,
    "izlenme_yuzde": 46,
    "en_iyi": {
@@ -1701,18 +1702,18 @@
   }
  ],
  "esikler": {
-  "Ömür Dediğin": 285,
+  "Ancient Studio": 219,
   "Nasıl Yapıldı": 261,
   "Kozmos Lab TR": 333,
-  "Wild Path": 50,
-  "Yolu Seç !": 75573,
-  "Antik Stüdyo": 637,
-  "Kozmos Lab": 230,
   "Camino Salvaje": 50,
   "LVL MAX": 3315,
-  "Ancient Studio": 219,
+  "Ömür Dediğin": 285,
   "TL_TR": 50,
-  "Estudio Antiguo": 238
+  "Antik Stüdyo": 637,
+  "Yolu Seç !": 75573,
+  "Estudio Antiguo": 238,
+  "Kozmos Lab": 251,
+  "Wild Path": 50
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1734,7 +1735,7 @@
    },
    "12:00": {
     "n": 6,
-    "medyan": 618
+    "medyan": 622
    },
    "13:00": {
     "n": 10,
@@ -1897,8 +1898,8 @@
   },
   "Kozmos Lab": {
    "00:00": {
-    "n": 2,
-    "medyan": 460
+    "n": 3,
+    "medyan": 669
    },
    "02:00": {
     "n": 15,
@@ -1922,7 +1923,7 @@
    },
    "18:00": {
     "n": 4,
-    "medyan": 197
+    "medyan": 196
    },
    "19:00": {
     "n": 1,
@@ -1952,7 +1953,7 @@
    },
    "22:00": {
     "n": 4,
-    "medyan": 50
+    "medyan": 52
    }
   },
   "Yolu Seç !": {
@@ -2025,8 +2026,8 @@
   },
   "LVL MAX": {
    "00:00": {
-    "n": 11,
-    "medyan": 3
+    "n": 12,
+    "medyan": 4
    },
    "02:00": {
     "n": 1,
@@ -2694,6 +2695,13 @@
    "vid": "",
    "baslik": "Yüzlerine GLADYATÖR TERİ süren zengin kadınlar?! ⚔️🏺 (Antik Roma Kremi)",
    "neden": "2026-11-05 20:00 planlıydı, hâlâ yayında görünmüyor"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "LVL MAX",
+   "vid": "wfd64oqdUa4",
+   "baslik": "Gülme Garantili! Yaramaz Kedilerin En Komik Pusu ve Güreş Anları #shorts",
+   "neden": "'Tarihin Patileri' serisi durduruldu; bu slotu Gündem + Tarih kullanır"
   }
  ],
  "bulgular": [
@@ -2702,7 +2710,7 @@
   "Antik Stüdyo: son 6 Short'tan 3 tanesi tuttu (eşik 637 izlenme / 48 sa).",
   "Camino Salvaje: son 6 Short'tan 0 tanesi tuttu (eşik 50 izlenme / 48 sa).",
   "Estudio Antiguo: son 6 Short'tan 2 tanesi tuttu (eşik 238 izlenme / 48 sa).",
-  "Kozmos Lab: son 6 Short'tan 5 tanesi tuttu (eşik 230 izlenme / 48 sa).",
+  "Kozmos Lab: son 6 Short'tan 4 tanesi tuttu (eşik 251 izlenme / 48 sa).",
   "Kozmos Lab TR: son 6 Short'tan 4 tanesi tuttu (eşik 333 izlenme / 48 sa).",
   "LVL MAX: son 6 Short'tan 0 tanesi tuttu (eşik 3315 izlenme / 48 sa).",
   "Nasıl Yapıldı: son 6 Short'tan 4 tanesi tuttu (eşik 261 izlenme / 48 sa).",
@@ -2723,7 +2731,8 @@
   "Estudio Antiguo · İnanç & Kültür Tarihi: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
   "Kozmos Lab · Energy Sources: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Kozmos Lab · Kozmos Lab · Drawing Set: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
-  "Kozmos Lab · Kozmos Lab · Science in 3D: ARTIR — videoların %83'i tuttu (eşik 230 izlenme / 48 sa).",
+  "Kozmos Lab · Kozmos Lab · Inside the Body: ARTIR — videoların %67'i tuttu (eşik 251 izlenme / 48 sa).",
+  "Kozmos Lab · Kozmos Lab · Science in 3D: ARTIR — videoların %83'i tuttu (eşik 251 izlenme / 48 sa).",
   "Kozmos Lab TR · 8-Bit Bilim: Hayatımızdaki Sistemler: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
   "Kozmos Lab TR · 8-Bit Bilim: Vücudumuzda Ne Oluyor?: ARTIR — videoların %100'i tuttu (eşik 333 izlenme / 48 sa).",
   "Kozmos Lab TR · ASCII Sistem Turu: ARTIR — videoların %50'i tuttu (eşik 333 izlenme / 48 sa).",
@@ -2738,6 +2747,7 @@
   "Kozmos Lab TR · Çizim Seti: Büyük Sistemler: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %8.",
   "LVL MAX · Sheet Bounce 3D: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "LVL MAX · Tablo Serisi: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
+  "LVL MAX · Tarihin Patileri: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Nasıl Yapıldı · Bilgi Şıklı Soru: ARTIR — videoların %90'i tuttu (eşik 261 izlenme / 48 sa).",
   "Nasıl Yapıldı · Düğüm Nasıl Atılır?: ARTIR — videoların %92'i tuttu (eşik 261 izlenme / 48 sa).",
   "Nasıl Yapıldı · En İlginç Bilgiler: ARTIR — videoların %100'i tuttu (eşik 261 izlenme / 48 sa).",
@@ -2763,7 +2773,7 @@
   "Ancient Studio: en iyi yayın saati şimdilik 23:00 (medyan 213 izlenme, 2 video).",
   "Estudio Antiguo: en iyi yayın saati şimdilik 18:00 (medyan 158 izlenme, 12 video).",
   "Kozmos Lab TR: en iyi yayın saati şimdilik 14:00 (medyan 1075 izlenme, 3 video).",
-  "Kozmos Lab: en iyi yayın saati şimdilik 00:00 (medyan 460 izlenme, 2 video).",
+  "Kozmos Lab: en iyi yayın saati şimdilik 00:00 (medyan 669 izlenme, 3 video).",
   "Ömür Dediğin: en iyi yayın saati şimdilik 11:00 (medyan 832 izlenme, 20 video).",
   "Yolu Seç !: en iyi yayın saati şimdilik 12:00 (medyan 6912 izlenme, 3 video).",
   "Nasıl Yapıldı: en iyi yayın saati şimdilik 13:00 (medyan 1012 izlenme, 39 video).",
@@ -2776,7 +2786,7 @@
   "Antik Stüdyo: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %42 (hedef ≥%70).",
   "Estudio Antiguo: tutan Short'lar ortalama %74 izleniyor, tutmayanlar %75 → izleyen bitiriyor; sorun dağıtımda (konu/başlık ilgisi), kanca değil.",
   "Estudio Antiguo: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %35 (hedef ≥%70).",
-  "Kozmos Lab: tutan Short'lar ortalama %65 izleniyor, tutmayanlar %50 → sorun ilk saniyelerde (kanca/kapak); izleyici videoyu bırakıyor.",
+  "Kozmos Lab: tutan Short'lar ortalama %66 izleniyor, tutmayanlar %51 → sorun ilk saniyelerde (kanca/kapak); izleyici videoyu bırakıyor.",
   "Kozmos Lab: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %33 (hedef ≥%70).",
   "Kozmos Lab TR: tutan Short'lar ortalama %60 izleniyor, tutmayanlar %55 → izleyen bitiriyor; sorun dağıtımda (konu/başlık ilgisi), kanca değil.",
   "Kozmos Lab TR: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %37 (hedef ≥%70).",

@@ -146,6 +146,44 @@ for jf in sorted(glob.glob(os.path.join(KQ, "*.json")), key=_yayin_sirasi):
                                          method="PUT", headers={"Authorization": f"Bearer {toklar[dil]}", "Content-Type": "application/json"})
             urllib.request.urlopen(req, timeout=30).read()
             print(f"NOT: {eski} planı kaldırıldı (Gizli)"); sonuc.append({"kod": kod, "durum": "plan kaldırıldı", "eski": eski}); continue
+        if it.get("islem") == "gizle":
+            # yayındaki (public) videoyu silmeden Gizli'ye (private) alır, tam yedeğini saklar;
+            # yenisi aynı başlıkla yüklenecekse eski gizli kopyanın başlığına [ARŞİV] ön eki ekler.
+            cid = KANAL[dil]
+            if dil not in toklar:
+                toklar[dil] = token(cid); mevcut[dil] = basliklar(toklar[dil], cid)
+            hv = it["vid"]
+            u = f"https://www.googleapis.com/youtube/v3/videos?part=snippet,status,contentDetails&id={hv}"
+            with urllib.request.urlopen(urllib.request.Request(u, headers={"Authorization": f"Bearer {toklar[dil]}"}), timeout=30) as r:
+                m = json.load(r)["items"][0]
+            json.dump(m, open(os.path.join(D, "yedek", f"gizle_{hv}.json"), "w", encoding="utf-8"), ensure_ascii=False)
+            st = m["status"]; sn = m["snippet"]
+            st.pop("publishAt", None)
+            for k in ("uploadStatus", "failureReason", "rejectionReason", "madeForKids"): st.pop(k, None)
+            st["privacyStatus"] = "private"
+            eski_b = sn.get("title", "")
+            if it.get("arsiv_onek", True) and not eski_b.startswith("[ARŞİV] "):
+                sn["title"] = f"[ARŞİV] {eski_b}"[:100]
+            for k in ("thumbnails", "localized", "channelTitle", "publishedAt", "channelId"): sn.pop(k, None)
+            req = urllib.request.Request("https://www.googleapis.com/youtube/v3/videos?part=snippet,status", data=json.dumps({"id": hv, "snippet": sn, "status": st}).encode(),
+                                         method="PUT", headers={"Authorization": f"Bearer {toklar[dil]}", "Content-Type": "application/json"})
+            urllib.request.urlopen(req, timeout=30).read()
+            if eski_b in mevcut.get(dil, {}): mevcut[dil].pop(eski_b, None)
+            print(f"NOT: {hv} yayından Gizli'ye alındı (licensed={m.get('contentDetails',{}).get('licensedContent')}) → {sn['title']}")
+            sonuc.append({"kod": kod, "durum": "gizlendi", "vid": hv, "eski_baslik": eski_b}); continue
+        if it.get("islem") == "telif_kontrol":
+            cid = KANAL[dil]
+            if dil not in toklar:
+                toklar[dil] = token(cid); mevcut[dil] = basliklar(toklar[dil], cid)
+            vids = it.get("vids") or list(mevcut[dil].values())[:50]
+            for _i in range(0, len(vids), 50):
+                u = "https://www.googleapis.com/youtube/v3/videos?part=snippet,status,contentDetails&id=" + ",".join(vids[_i:_i+50])
+                with urllib.request.urlopen(urllib.request.Request(u, headers={"Authorization": f"Bearer {toklar[dil]}"}), timeout=30) as r:
+                    for v2 in json.load(r).get("items", []):
+                        cd = v2.get("contentDetails", {})
+                        if cd.get("licensedContent") or cd.get("regionRestriction"):
+                            print(f"NOT: TELIF_BULUNDU {v2['id']} ({v2['status'].get('privacyStatus')}) licensed={cd.get('licensedContent')} | {v2['snippet'].get('title','')[:65]}")
+            sonuc.append({"kod": kod, "durum": "telif kontrol tamam"}); continue
         if it.get("islem") == "planla":
             cid = KANAL[dil]
             if dil not in toklar:

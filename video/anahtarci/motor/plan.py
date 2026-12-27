@@ -1,6 +1,6 @@
 # Çekim listesi + ses zamanları -> plan.json. python plan.py [ses klasörü]; ses yoksa tahmini süreyle (deneme) kurar.
 import json, os, sys
-K = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); M = {a: (t, k) for a, t, _, k in json.load(open(K + '/metin_tr.json'))['parcalar']}
+K = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); M = {q[0]: (q[1], q[3]) for q in json.load(open(K + '/metin_tr.json'))['parcalar'] if q[0][0] != 'X'}
 # (çekim, [(replik, önünde boşluk)], sonunda boşluk)
 S = [('c01', [('R1', .55)], .30), ('c02', [('N1', .30)], .25), ('c03', [('R2', .25)], .45), ('c04', [('T1', .50)], .25), ('c05', [('R3', .45)], .60), ('c06', [], 1.7), ('c07', [('T2', .15)], .25), ('c08', [('R4', .40)], .85),
      ('c09', [], 1.9), ('c10', [('R5', .25)], .30), ('c11', [('N2', .35), ('T3', .30), ('N3', .30)], .55), ('g1', [('N4', .9)], .25), ('g2', [], 1.9), ('e1', [], 2.5), ('e2', [], 2.5), ('e3', [], 2.5), ('e4', [], 2.8),

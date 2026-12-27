@@ -310,3 +310,9 @@ Her parti: 3 konu kartı + 3 TTS metni + 3 önizleme isteği tek commit. Ömer �
 - Not: Gordion büyük tümülüsünün sahibi (Midas/Gordios), tümülüs sayısı, tiftik keçisinin %75'inin Ankara'da olduğu, Van kedisinin "yüzmeyi seven tek kedi" olduğu, misket elmasının iki yılda bir ürün vermesi çelişkili/tek kaynaklı, kullanılmadı.
 - Not: BL_24 ilk okumada s05 hizalaması bozuk çıktı (0,6 sn, render hazırla adımı ffprobe N/A ile düştü); s05 sadeleştirilip yeniden okutuldu, ikinci denemede tam. BL_24 başlığı 72 karakterdi, 64'e indirilip yeniden final istendi.
 - Not: Süreler 58/50/59 sn (Gemini Puck/Charon/Puck), render 30 işin hepsi başarılı; havuza teslim, plan atanmadı ("PLAN None", onay bekliyor).
+
+## Parti 44 — Karışık formatlar (2026-12-27)
+- [~] NY_EN_25_KONUT · En çok konut satılan 3 il (TÜİK Konut Satış 2025): İzmir 96.998, Ankara 152.534, İstanbul 280.262 (Türkiye 1.688.910, Cumhuriyet tarihinin rekoru; en az Ardahan 727) — kanca: "2025'te satılan her 6 evden 1'i tek bir ilde"
+- [~] NY_HF_27_AKIL · Görsel hafıza "Rengi aklında tut": Edirne, Adıyaman, Trabzon (+Kastamonu, Malatya) — mavi/turuncu/yeşil soruldu; bilgiler Kırkpınar (UNESCO 2010), Nemrut Dağı taş başları, Sümela Manastırı
+- [~] NY_BL_25_KELIME · Dünyaya adını veren yerler: Truva atı → trojan (Çanakkale), parşömen ← Pergamon (İzmir/Bergama), menderes ← Büyük Menderes (Aydın) → mozole ← Mausolos'un mezarı (Muğla/Bodrum) — kanca: "'Mozole' kelimesi hangi ilimizden çıktı?"
+- Not: Konutta 4./5. sıra (Antalya 86.730, Mersin 57.821) tek kaynakta, liste 3'le sınırlandı. Parşömenin icat tarihi ve papirüs rekabeti hikâyesi, Kırkpınar'ın başlangıç yılı, Sümela yüksekliği kullanılmadı. Angora (Ankara) BL_24 ile çakışmasın diye alınmadı. Yerel kontrolde EN birimi "KONUT" harita etiketiyle çakıştı, "EV" yapıldı.

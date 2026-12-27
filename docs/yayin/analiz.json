@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-27T04:05+03:00",
+ "olusturma": "2026-12-27T04:36+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -56,7 +56,7 @@
    "gunluk_short_kotasi": 4,
    "seri_dagilimi": {
     "Tablo Serisi": 2,
-    "Medeniyet Evleri": 2
+    "Gece Yasakları": 2
    },
    "durdurulan": [
     "Tarihin Patileri"
@@ -350,11 +350,11 @@
    "kanal": "Antik Stüdyo",
    "seri": "Medeniyet Evleri",
    "karar": "ARTIR",
-   "neden": "videoların %100'i tuttu (eşik 637 izlenme / 48 sa)",
-   "olculen": 3,
-   "erken": 4,
-   "medyan_48sa": 1039,
-   "tutma_orani": 100,
+   "neden": "videoların %75'i tuttu (eşik 637 izlenme / 48 sa)",
+   "olculen": 4,
+   "erken": 3,
+   "medyan_48sa": 847,
+   "tutma_orani": 75,
    "izlenme_yuzde": 61,
    "en_iyi": {
     "baslik": "Bu Evin Kapısı Çatıda! 🏠 9 Bin Yıllık Çatalhöyük Evi #shorts",
@@ -973,11 +973,11 @@
    "kanal": "Kozmos Lab TR",
    "seri": "Kozmos Lab · 3B Bilim Kesiti",
    "karar": "ARTIR",
-   "neden": "videoların %75'i tuttu (eşik 333 izlenme / 48 sa)",
-   "olculen": 4,
-   "erken": 2,
-   "medyan_48sa": 454,
-   "tutma_orani": 75,
+   "neden": "videoların %80'i tuttu (eşik 333 izlenme / 48 sa)",
+   "olculen": 5,
+   "erken": 1,
+   "medyan_48sa": 564,
+   "tutma_orani": 80,
    "izlenme_yuzde": 62,
    "en_iyi": {
     "baslik": "Sivrisinek Seni 1 İğneyle Değil, 6 Ayrı Mikro-Neşterle Sokuyor! 🦟🔬 #shorts",
@@ -1686,18 +1686,18 @@
   }
  ],
  "esikler": {
-  "Camino Salvaje": 50,
-  "Kozmos Lab": 230,
-  "Ömür Dediğin": 285,
-  "Wild Path": 50,
-  "Estudio Antiguo": 238,
-  "Nasıl Yapıldı": 261,
-  "TL_TR": 50,
-  "LVL MAX": 3315,
   "Ancient Studio": 219,
+  "Nasıl Yapıldı": 261,
+  "Wild Path": 50,
+  "Antik Stüdyo": 637,
+  "Ömür Dediğin": 285,
+  "Estudio Antiguo": 238,
+  "Camino Salvaje": 50,
+  "LVL MAX": 3315,
+  "TL_TR": 50,
   "Kozmos Lab TR": 333,
-  "Yolu Seç !": 75573,
-  "Antik Stüdyo": 637
+  "Kozmos Lab": 230,
+  "Yolu Seç !": 75573
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1718,8 +1718,8 @@
     "medyan": 804
    },
    "12:00": {
-    "n": 5,
-    "medyan": 655
+    "n": 6,
+    "medyan": 611
    },
    "13:00": {
     "n": 10,
@@ -1844,8 +1844,8 @@
     "medyan": 410
    },
    "12:00": {
-    "n": 11,
-    "medyan": 264
+    "n": 12,
+    "medyan": 302
    },
    "13:00": {
     "n": 3,
@@ -2684,7 +2684,7 @@
  "bulgular": [
   "Dün (2026-12-26) 97659 izlenme geldi; bir önceki gün 104403.",
   "Ancient Studio: son 6 Short'tan 0 tanesi tuttu (eşik 219 izlenme / 48 sa).",
-  "Antik Stüdyo: son 6 Short'tan 4 tanesi tuttu (eşik 637 izlenme / 48 sa).",
+  "Antik Stüdyo: son 6 Short'tan 3 tanesi tuttu (eşik 637 izlenme / 48 sa).",
   "Camino Salvaje: son 6 Short'tan 0 tanesi tuttu (eşik 50 izlenme / 48 sa).",
   "Estudio Antiguo: son 6 Short'tan 2 tanesi tuttu (eşik 238 izlenme / 48 sa).",
   "Kozmos Lab: son 6 Short'tan 4 tanesi tuttu (eşik 230 izlenme / 48 sa).",
@@ -2699,7 +2699,7 @@
   "Ancient Studio · Tarihi Magazin: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Ancient Studio · Tarihin Patileri: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Antik Stüdyo · Gece Yasakları: ARTIR — videoların %60'i tuttu (eşik 637 izlenme / 48 sa).",
-  "Antik Stüdyo · Medeniyet Evleri: ARTIR — videoların %100'i tuttu (eşik 637 izlenme / 48 sa).",
+  "Antik Stüdyo · Medeniyet Evleri: ARTIR — videoların %75'i tuttu (eşik 637 izlenme / 48 sa).",
   "Antik Stüdyo · Spor + Tarih: ARTIR — videoların %67'i tuttu (eşik 637 izlenme / 48 sa).",
   "Antik Stüdyo · Tablo Serisi: ARTIR — videoların %61'i tuttu (eşik 637 izlenme / 48 sa).",
   "Antik Stüdyo · Tarihin Patileri: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
@@ -2717,7 +2717,7 @@
   "Kozmos Lab TR · Bu Matematik Hayatında Nerede?: ARTIR — videoların %64'i tuttu (eşik 333 izlenme / 48 sa).",
   "Kozmos Lab TR · Drone Nerede Çalışır?: ARTIR — videoların %67'i tuttu (eşik 333 izlenme / 48 sa).",
   "Kozmos Lab TR · Gezegen Kartları: ARTIR — videoların %60'i tuttu (eşik 333 izlenme / 48 sa).",
-  "Kozmos Lab TR · Kozmos Lab · 3B Bilim Kesiti: ARTIR — videoların %75'i tuttu (eşik 333 izlenme / 48 sa).",
+  "Kozmos Lab TR · Kozmos Lab · 3B Bilim Kesiti: ARTIR — videoların %80'i tuttu (eşik 333 izlenme / 48 sa).",
   "Kozmos Lab TR · Türkiye'nin Ormanları: ARTIR — videoların %80'i tuttu (eşik 333 izlenme / 48 sa).",
   "Kozmos Lab TR · Uzay Akışı: ARTIR — videoların %75'i tuttu (eşik 333 izlenme / 48 sa).",
   "Kozmos Lab TR · Çizim Seti: Büyük Sistemler: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %8.",

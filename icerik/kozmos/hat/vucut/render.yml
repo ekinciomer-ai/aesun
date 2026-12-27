@@ -19,18 +19,54 @@ jobs:
         run: |
           set -o pipefail
           B=$(jq -r .bolum is.json); O=$(jq -r .olcek is.json); N=$(jq -r .ornek is.json)
-          for s in $(jq -r '.kare|keys[]' is.json); do n=$(jq -r ".kare.$s" is.json)
-            python bolum/$B.py $s ${{ matrix.i }} $n 14 $n $O kare $N 2>&1 | grep -E "^(v[0-9]|kur)|Error|error"; done
+          SON=$(( $(date +%s) + 17400 ))   # 4 sa 50 dk: yavaş makine süre sınırına takılmadan durur, kalanı 'eksik' işi tamamlar
+          for s in $(jq -r '.kare|keys[]' is.json); do n=$(jq -r ".kare.$s" is.json); K=$(( SON - $(date +%s) )); [ $K -gt 60 ] || break
+            timeout $K python bolum/$B.py $s ${{ matrix.i }} $n 14 $n $O kare $N 2>&1 | grep -E "^(v[0-9]|kur)|Error|error" || true; done
+          for f in kare/*.jpg; do [ -s "${f%.jpg}.json" ] || rm -f "$f"; done
           ls kare/*.jpg | wc -l
       - uses: actions/upload-artifact@v4
         with: {name: "k${{ matrix.i }}", path: kare, retention-days: 2}
-  topla:
+  eksik:
     needs: render
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: {fail-fast: false, max-parallel: 13, matrix: {i: [0,1,2,3,4,5,6,7,8,9,10,11,12]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: kare, merge-multiple: true, pattern: 'k*'}
+      - id: say
+        run: |
+          mkdir -p kare; E=0; for s in $(jq -r '.kare|keys[]' is.json); do n=$(jq -r ".kare.$s" is.json); for ((f=${{ matrix.i }};f<n;f+=13)); do p=kare/${s}_$(printf %04d $f); [ -s $p.jpg ] && [ -s $p.json ] || { rm -f $p.jpg; E=$((E+1)); }; done; done
+          echo "eksik $E"; echo "n=$E" >> $GITHUB_OUTPUT; touch isaret
+      - if: steps.say.outputs.n != '0'
+        uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - if: steps.say.outputs.n != '0'
+        run: sudo apt-get -qq update; sudo apt-get -qq install -y libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 >/dev/null; pip install -q bpy numpy scipy scikit-image
+      - if: steps.say.outputs.n != '0'
+        name: Eksik kareler
+        env: {SEK: "1"}
+        run: |
+          set -o pipefail
+          B=$(jq -r .bolum is.json); O=$(jq -r .olcek is.json); N=$(jq -r .ornek is.json)
+          for s in $(jq -r '.kare|keys[]' is.json); do n=$(jq -r ".kare.$s" is.json)
+            python bolum/$B.py $s ${{ matrix.i }} $n 13 $n $O kare $N 2>&1 | grep -E "^(v[0-9]|kur)|Error|error" || true; done
+          mkdir yeni; find kare -newer isaret -type f -exec mv {} yeni/ \;; ls yeni/*.jpg | wc -l
+      - if: steps.say.outputs.n != '0'
+        uses: actions/upload-artifact@v4
+        with: {name: "e${{ matrix.i }}", path: yeni, retention-days: 2}
+  topla:
+    needs: [render, eksik]
+    if: ${{ !cancelled() && needs.eksik.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: {path: kare, merge-multiple: true}
+      - run: |
+          for s in $(jq -r '.kare|keys[]' is.json); do n=$(jq -r ".kare.$s" is.json); v=$(ls kare/${s}_*.jpg | wc -l); echo "$s $v/$n"; [ $v -eq $n ] || exit 1; done
       - run: |
           sudo apt-get -qq update; sudo apt-get -qq install -y ffmpeg >/dev/null; mkdir -p cikti; ls kare/*.jpg | wc -l
           for s in $(jq -r '.kare|keys[]' is.json); do for q in 14 16 18 20; do ffmpeg -v error -y -framerate 30 -i kare/${s}_%04d.jpg -vf scale=1440:2560:flags=lanczos -c:v libx264 -preset slow -crf $q -pix_fmt yuv420p cikti/$s.mp4; [ $(stat -c %s cikti/$s.mp4) -lt 95000000 ] && break; done; done

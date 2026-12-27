@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-27T16:57+03:00",
+ "olusturma": "2026-12-27T17:07+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -1052,12 +1052,12 @@
    "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 2,
    "erken": 2,
-   "medyan_48sa": 325,
+   "medyan_48sa": 324,
    "tutma_orani": 50,
    "izlenme_yuzde": 85,
    "en_iyi": {
     "baslik": "Ham petrol benzine nasıl dönüşür? Rafineri kesiti 📐 #shorts",
-    "i48": 438
+    "i48": 435
    },
    "kaydirmadan_izleme_yuzde": 21
   },
@@ -1131,8 +1131,8 @@
    "karar": "SÜRDÜR",
    "neden": "kanalın ana izlenme/saat lokomotifi (son 3 video eşik altında, en yüksek izlenmeli konular öncelikli)",
    "olculen": 30,
-   "erken": 2,
-   "medyan_48sa": 47,
+   "erken": 3,
+   "medyan_48sa": 48,
    "tutma_orani": 10,
    "izlenme_yuzde": 48,
    "en_iyi": {
@@ -1593,11 +1593,11 @@
    "seri": "Yaban Hayatı",
    "karar": "SÜRDÜR",
    "neden": "kanalın ana izlenme/saat lokomotifi (son 3 video eşik altında, en yüksek izlenmeli konular öncelikli)",
-   "olculen": 24,
+   "olculen": 23,
    "erken": 1,
-   "medyan_48sa": 4138,
-   "tutma_orani": 8,
-   "izlenme_yuzde": 80,
+   "medyan_48sa": 4101,
+   "tutma_orani": 9,
+   "izlenme_yuzde": 81,
    "en_iyi": {
     "baslik": "Boynuz Savunmasıyla Gelen İnanılmaz Final! Vahşi Doğa 🏔️ #shorts",
     "i48": 785758
@@ -1702,18 +1702,18 @@
   }
  ],
  "esikler": {
-  "Wild Path": 50,
-  "Kozmos Lab TR": 333,
-  "Ömür Dediğin": 285,
-  "Nasıl Yapıldı": 261,
-  "TL_TR": 50,
-  "Ancient Studio": 219,
-  "Camino Salvaje": 50,
-  "Estudio Antiguo": 238,
   "Kozmos Lab": 252,
-  "Antik Stüdyo": 637,
+  "Ancient Studio": 219,
+  "TL_TR": 50,
+  "Wild Path": 50,
+  "Camino Salvaje": 50,
   "LVL MAX": 3315,
-  "Yolu Seç !": 75573
+  "Nasıl Yapıldı": 261,
+  "Kozmos Lab TR": 333,
+  "Estudio Antiguo": 238,
+  "Antik Stüdyo": 637,
+  "Yolu Seç !": 75573,
+  "Ömür Dediğin": 285
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1759,7 +1759,7 @@
    },
    "18:00": {
     "n": 22,
-    "medyan": 673
+    "medyan": 674
    },
    "19:00": {
     "n": 22,
@@ -1986,8 +1986,8 @@
     "medyan": 470
    },
    "18:00": {
-    "n": 13,
-    "medyan": 1655
+    "n": 12,
+    "medyan": 1470
    },
    "19:00": {
     "n": 5,
@@ -2131,25 +2131,25 @@
   {
    "kanal": "Antik Stüdyo",
    "tarih": "2026-12-27",
-   "planli_short": 3,
+   "planli_short": 4,
    "hedef_kota": 4,
-   "eksik": 1,
+   "eksik": 0,
    "uyari": "19:00 Gündem+Tarih slotu BOŞ"
   },
   {
    "kanal": "Antik Stüdyo",
    "tarih": "2026-12-28",
-   "planli_short": 3,
+   "planli_short": 5,
    "hedef_kota": 4,
-   "eksik": 1,
+   "eksik": 0,
    "uyari": "19:00 Gündem+Tarih slotu BOŞ"
   },
   {
    "kanal": "Antik Stüdyo",
    "tarih": "2026-12-29",
-   "planli_short": 3,
+   "planli_short": 4,
    "hedef_kota": 4,
-   "eksik": 1,
+   "eksik": 0,
    "uyari": "19:00 Gündem+Tarih slotu BOŞ"
   },
   {
@@ -2234,15 +2234,15 @@
    "uzun_izlenme": 14,
    "baglanacak_shortlar": [
     {
-     "vid": "xl6JbbkKKks",
-     "baslik": "The Actress in This Famous Painting Nearly Froze to Death! ❄️🖼️ #shorts",
-     "izlenme": 573,
+     "vid": "6Lulg8zVy18",
+     "baslik": "The Famous Couple in 'American Gothic' Aren't Even Married! 🏡🎨 #shorts",
+     "izlenme": 709,
      "durum": "Yayında"
     },
     {
-     "vid": "6Lulg8zVy18",
-     "baslik": "The Famous Couple in 'American Gothic' Aren't Even Married! 🏡🎨 #shorts",
-     "izlenme": 522,
+     "vid": "xl6JbbkKKks",
+     "baslik": "The Actress in This Famous Painting Nearly Froze to Death! ❄️🖼️ #shorts",
+     "izlenme": 573,
      "durum": "Yayında"
     },
     {
@@ -2456,15 +2456,15 @@
      "durum": "Yayında"
     },
     {
-     "vid": "_epFSy2zg20",
-     "baslik": "Venüs gerçekte ayakta duramazdı 🐚 #shorts",
-     "izlenme": 1529,
+     "vid": "TkHPfx33Jqg",
+     "baslik": "Mona Lisa'ya kaş çizdik 🖌️ #shorts",
+     "izlenme": 2629,
      "durum": "Yayında"
     },
     {
-     "vid": "mBBJnS3kPsE",
-     "baslik": "Van Gogh bu tabloyu akıl hastanesinde yaptı 🌌 #shorts",
-     "izlenme": 1426,
+     "vid": "FvZCiJBoMyg",
+     "baslik": "Bu Rembrandt 36 yıldır kayıp 🕵️ #shorts",
+     "izlenme": 2200,
      "durum": "Yayında"
     }
    ],
@@ -2648,25 +2648,25 @@
     {
      "vid": "kPTI9BRTA-s",
      "baslik": "Tahta Sandalyeler, Gazoz ve Yıldızların Altındaki Eski Yazlık Sinemalar 🎬✨",
-     "izlenme": 1067,
+     "izlenme": 1068,
      "durum": "Yayında"
     },
     {
      "vid": "M4BapNSeq98",
      "baslik": "Cebinde Her Zaman Ütülü Kumaş Mendil Taşıyan Eski Beyefendi Babalarımız 🤍👔",
-     "izlenme": 1014,
+     "izlenme": 1015,
      "durum": "Yayında"
     },
     {
      "vid": "ej1fKZjxuUk",
      "baslik": "Yangından sadece o eski ceviz sandığı kurtaran ninenin sırrı! 📦😢",
-     "izlenme": 977,
+     "izlenme": 979,
      "durum": "Yayında"
     },
     {
      "vid": "0eKZHk3Sq40",
      "baslik": "Okumadan attığı o tek imza iki kardeşi 40 yıl nasıl küstürdü? 📜😢",
-     "izlenme": 449,
+     "izlenme": 451,
      "durum": "Yayında"
     },
     {
@@ -2686,7 +2686,7 @@
    "vid": "GpSv51y2BAE",
    "kalan": "BlkhWKDkfC0",
    "baslik": "Masada Kadını İten Zorba Adam, Arkadaşından Hayatının Dersini Aldı! #shorts",
-   "neden": "tekrar: asıl video BlkhWKDkfC0 (22 izl) kalır, bu kopya Gizli'ye alınır (silme yok)"
+   "neden": "tekrar: asıl video BlkhWKDkfC0 (40 izl) kalır, bu kopya Gizli'ye alınır (silme yok)"
   },
   {
    "tur": "KONTROL",
@@ -2695,13 +2695,6 @@
    "vid": "",
    "baslik": "Yüzlerine GLADYATÖR TERİ süren zengin kadınlar?! ⚔️🏺 (Antik Roma Kremi)",
    "neden": "2026-11-05 20:00 planlıydı, hâlâ yayında görünmüyor"
-  },
-  {
-   "tur": "ERTELE",
-   "kanal": "LVL MAX",
-   "vid": "wfd64oqdUa4",
-   "baslik": "Gülme Garantili! Yaramaz Kedilerin En Komik Pusu ve Güreş Anları #shorts",
-   "neden": "'Tarihin Patileri' serisi durduruldu; bu slotu Gündem + Tarih kullanır"
   }
  ],
  "bulgular": [
@@ -2786,7 +2779,7 @@
   "Antik Stüdyo: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %42 (hedef ≥%70).",
   "Estudio Antiguo: tutan Short'lar ortalama %74 izleniyor, tutmayanlar %75 → izleyen bitiriyor; sorun dağıtımda (konu/başlık ilgisi), kanca değil.",
   "Estudio Antiguo: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %35 (hedef ≥%70).",
-  "Kozmos Lab: tutan Short'lar ortalama %66 izleniyor, tutmayanlar %51 → sorun ilk saniyelerde (kanca/kapak); izleyici videoyu bırakıyor.",
+  "Kozmos Lab: tutan Short'lar ortalama %65 izleniyor, tutmayanlar %51 → sorun ilk saniyelerde (kanca/kapak); izleyici videoyu bırakıyor.",
   "Kozmos Lab: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %33 (hedef ≥%70).",
   "Kozmos Lab TR: tutan Short'lar ortalama %60 izleniyor, tutmayanlar %55 → izleyen bitiriyor; sorun dağıtımda (konu/başlık ilgisi), kanca değil.",
   "Kozmos Lab TR: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %37 (hedef ≥%70).",
@@ -2798,7 +2791,7 @@
   "Yolu Seç !: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %40 (hedef ≥%70).",
   "Ömür Dediğin: tutan Short'lar ortalama %54 izleniyor, tutmayanlar %44 → izleyen bitiriyor; sorun dağıtımda (konu/başlık ilgisi), kanca değil.",
   "Ömür Dediğin: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %38 (hedef ≥%70).",
-  "Uzun videolar (31 yayında): medyan 19 izlenme → özel kapak (telefon doğrulaması) ve Shorts 'İlgili Video' köprüsü (14 eşleşme hazır) kritik.",
+  "Uzun videolar (29 yayında): medyan 24 izlenme → özel kapak (telefon doğrulaması) ve Shorts 'İlgili Video' köprüsü (14 eşleşme hazır) kritik.",
   "TAKViM UYARISI · Antik Stüdyo 19:00 Gündem+Tarih slotu şu günlerde boş: 2026-12-27, 2026-12-28, 2026-12-29."
  ],
  "en_iyi": [

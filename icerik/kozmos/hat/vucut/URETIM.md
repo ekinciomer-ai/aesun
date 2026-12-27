@@ -41,7 +41,7 @@ Depo herkese açık: e-posta, hesap, kanal kimliği, şifre yazma.
 8. **TR ses denetimi:** (yenilenen cümle: iş adı `..._vKyMa_tr` / `b`, JSON'da `"yeniden":{"M":"a"}`; örnek 03) `tr_ses.py NN_ad` (puan ≤0,86 = bozuk). Bozuk cümleyi SÖZÜNÜ DEĞİŞTİREREK yeniden okut; aynı metin aynı sesi verir. 0,8 sn'den uzun ses düşüşü de bozuktur.
 9. **Kurgu:** `kurgu.py NN_ad tr|en KAYNAK CIKTI 1440`. Kareler dile göre yayılır, render yenilemek gerekmez. Bitmiş dosyada: altyazı, etiket taşması, ses (whisper), süre.
 10. **Teslim:** `araclar/teslim.sh VUCUT_NN_AD NN` (kopya, 540p, whisper dökümü, kare panosu). `/mnt/project-files/vucut-serisi/`; Drive klasörü "Kozmos Lab - Vücut Serisi önizleme"ye 540p faststart önizleme (<7 MB, dosya /home/user altında). Kullanıcı sohbetteki mp4'ü telefonda açamıyor, Drive bağlantısı ver.
-11. **Sıra (yalnız `kanal` doluysa):** video dalı `tam/` parçaları → `orman_video.yml adim=sunucuya` → `sunucu/yt_kuyruk/<KOD>.json`. Örnek kart: proje dosyalarında `5to3-hucre/kaynak/KZEN_5TO3_06_KALP.json`. Saatler takvimdeki `tr` ve `en`. Kanal başına günde 8 yükleme.
+11. **Sıra (yalnız `kanal` doluysa):** video dalı `tam/` parçaları → `orman_video.yml adim=sunucuya` → `sunucu/yt_kuyruk/<KOD>.json`. Örnek kart: proje dosyalarında `5to3-hucre/kaynak/KZEN_5TO3_06_KALP.json`. Kartları `python3 araclar/kart.py NN` yazar (takvimde durum `hazir` olmalı, sonra `sirada` yapar); kartı video sunucuya ulaştıktan SONRA push et. Video dalı adı `kozmos-vucut-yayin-NN`, dosya adları `KZ_VUCUT_NN_AD.mp4` ve `KZEN_VUCUT_NN_AD.mp4`, parçalar 95 MB. Saatler takvimdeki `tr` ve `en`. Kanal başına günde 8 yükleme.
 
 ## Kurallar
 - Kan ve yara stilize; gerçek yaralanma görüntüsü, kendine zarar tarifi yok. Sağlık sonu: "doktora git / 112".

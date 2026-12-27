@@ -2,9 +2,10 @@
 Kullanım: python cb.py <metin_tr.json> <cikti> <tohum>   Çıktı: <P..>_<tohum>.mp3 + rapor_<tohum>.json (döküm, kelime zamanı, benzerlik, perde)"""
 import sys, json, os, re, difflib, subprocess, numpy as np, soundfile as sf, torch
 metin, cik, tohum = sys.argv[1], sys.argv[2], int(sys.argv[3]); os.makedirs(cik, exist_ok=True)
+KAY = lambda ad: next((p for p in (os.path.join(os.path.dirname(metin), 'ref', ad + '.mp3'),) if os.path.exists(p)), f'sunucu/ses_atolyesi/tohum/{ad}.mp3')     # önce projenin kendi karakter sesi
 def ref(ad):  # sunucu/ses_atolyesi/tohum/<ad>.mp3 (parçanın 4. alanı; yoksa gm_charon)
     y = f"/tmp/ref_{ad}.wav"
-    if not os.path.exists(y): subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", f"sunucu/ses_atolyesi/tohum/{ad}.mp3", "-ac", "1", "-ar", "24000", y], check=True)
+    if not os.path.exists(y): subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", KAY(ad), "-ac", "1", "-ar", "24000", y], check=True)
     return y
 from chatterbox.mtl_tts import ChatterboxMultilingualTTS
 from faster_whisper import WhisperModel
@@ -21,7 +22,7 @@ def perde(x):
 R = {}
 for k, (ad, m, _, *ses) in enumerate(json.load(open(metin, encoding="utf-8"))["parcalar"]):
     torch.manual_seed(tohum * 100 + k)
-    with torch.inference_mode(): x = M.generate(m, language_id="tr", audio_prompt_path=ref(ses[0] if ses else "gm_charon"), exaggeration=.42, cfg_weight=.5).squeeze(0).cpu().numpy().astype(np.float32)
+    with torch.inference_mode(): x = M.generate(m, language_id="tr", audio_prompt_path=ref(ses[0] if ses else "gm_charon"), exaggeration=ses[1] if len(ses) > 1 else .42, cfg_weight=.5).squeeze(0).cpu().numpy().astype(np.float32)
     ham = f"{cik}/{ad}_{tohum}.wav"; sf.write(ham, x, SR); s, _ = W.transcribe(ham, language="tr", word_timestamps=True)
     w = [[q.word.strip(), round(q.start, 2), round(q.end, 2)] for g in s for q in g.words]; d = " ".join(q[0] for q in w)
     R[ad] = dict(dokum=d, kelime=w, sure=round(len(x) / SR, 2), benzer=round(difflib.SequenceMatcher(None, "".join(sade(m)), "".join(sade(d))).ratio(), 3), perde=perde(x))

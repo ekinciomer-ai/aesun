@@ -48,13 +48,15 @@ def hesapla(kartlar, son, kayitlar, simdi, canli=None):   # canli: {kanal adı: 
     return {'zaman': simdi.isoformat(timespec='minutes'), 'son_tur': son.get('zaman'), 'sirada': sum(k['sirada'] for k in kanallar), 'bugun': sum(gunluk.values()), 'hazir': hazir, 'bekletilen': bekletilen,
             'sorun_sayisi': len({s['kod'] for s in sorun}), 'bitis': max((k['bitis'] for k in kanallar if k['bitis']), default=None), 'kanallar': kanallar, 'sorunlar': sorun}
 if __name__ == '__main__':
-    K = []
+    K = []; kayit = oku('docs/yayin/yayin.json', {}).get('kayitlar', []); yuklu = {(x.get('kanal'), x.get('baslik')) for x in kayit if x.get('vid')}
     for f in sorted(glob.glob('sunucu/yt_kuyruk/*.json')):
         k = oku(f, None)
         if not isinstance(k, dict): K.append({'kod': os.path.basename(f)[:-5], 'baslik': 'Kart okunamadı', 'publishAt': None}); continue
         if k.get('islem'): continue   # başlık/tarih değiştirme gibi işler video değildir
+        t = oku(f.replace('yt_kuyruk/', 'yt_kuyruk/tamam/'), None)   # yüklenmiş işin kartı kuyruğa geri konmuşsa sayma (27.12.2026)
+        if isinstance(t, dict) and all(t.get(a) == k.get(a) for a in ('kanal', 'baslik', 'publishAt')) and (AD.get(k.get('kanal'), k.get('kanal')), k.get('baslik')) in yuklu: continue
         k['kod'] = os.path.basename(f)[:-5]; k['_dosya'] = os.path.exists(f[:-5] + '.mp4') or bool(k.get('sunucu_video')); K.append(k)
     an = oku('docs/yayin/analitik.json', {}); canli = {a: set(b.get('videolar', {})) for g in ('kanallar', 'salt_kanallar') for a, b in an.get(g, {}).items()}
-    s = hesapla(K, oku('docs/yayin/kuyruk_son.json', {}), oku('docs/yayin/yayin.json', {}).get('kayitlar', []), datetime.now(IST), canli)
+    s = hesapla(K, oku('docs/yayin/kuyruk_son.json', {}), kayit, datetime.now(IST), canli)
     json.dump(s, open('docs/yayin/sayac.json.tmp', 'w', encoding='utf-8'), ensure_ascii=False, indent=1); os.replace('docs/yayin/sayac.json.tmp', 'docs/yayin/sayac.json')
     print(f"sayaç: sırada {s['sirada']}, bugün yüklenen {s['bugun']}, hazır {s['hazir']}, sorun {s['sorun_sayisi']}, bitiş {s['bitis']}")

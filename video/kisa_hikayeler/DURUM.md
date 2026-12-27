@@ -4,7 +4,7 @@
 | 01 | Annem Öleli İki Yıl Oldu, Telefonu Hâlâ Her Gece Çalıyor | 30.12 10:30 | Planlı |
 | 02 | Aile Albümünde Babam Hiç Yoktu | 31.12 10:30 | Planlı |
 | 03 | Emekli Saatçinin Saati Hep On Dakika Geriydi | 01.01 10:30 | YouTube yükleme sırasında |
-| 04 | Alt Komşu Her Akşam Süpürgeyle Tavana Vuruyordu | 02.01 10:30 | Havuza teslim edildi, YouTube kartı bekliyor |
+| 04 | Alt Komşu Her Akşam Süpürgeyle Tavana Vuruyordu | 02.01 10:30 | YouTube yükleme sırasında |
 | 05 | Babamın Ayakkabıları Hep İki Numara Büyüktü | 03.01 10:30 | Ses hazır (metin_ek), çizim yok |
 | 06 | Her Gece Saat Onda Kalorifer Borusuna Üç Kez Vuruluyordu | 04.01 10:30 | Sırada |
 | 07 | Annem Köyden Hiç Çıkmadı, Ama Dünyayı Yürüdü | 05.01 10:30 | Sırada |

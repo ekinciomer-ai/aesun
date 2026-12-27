@@ -43,6 +43,9 @@ Depo herkese açık: e-posta, hesap, kanal kimliği, şifre yazma.
 10. **Teslim:** `araclar/teslim.sh VUCUT_NN_AD NN` (kopya, 540p, whisper dökümü, kare panosu). `/mnt/project-files/vucut-serisi/`; Drive klasörü "Kozmos Lab - Vücut Serisi önizleme"ye 540p faststart önizleme (<7 MB, dosya /home/user altında). Kullanıcı sohbetteki mp4'ü telefonda açamıyor, Drive bağlantısı ver.
 11. **Sıra (yalnız `kanal` doluysa):** video dalı `tam/` parçaları → `orman_video.yml adim=sunucuya` → `sunucu/yt_kuyruk/<KOD>.json`. Örnek kart: proje dosyalarında `5to3-hucre/kaynak/KZEN_5TO3_06_KALP.json`. Dalı ve aktarmayı `araclar/yayina.sh NN VUCUT_NN_AD` tek seferde yapar. Kartları `python3 araclar/kart.py NN` yazar (takvimde durum `hazir` olmalı, sonra `sirada` yapar); kartı video sunucuya ulaştıktan SONRA push et. Video dalı adı `kozmos-vucut-yayin-NN`, dosya adları `KZ_VUCUT_NN_AD.mp4` ve `KZEN_VUCUT_NN_AD.mp4`, parçalar 95 MB. Saatler takvimdeki `tr` ve `en`. Kanal başına günde 8 yükleme.
 
+## Ortak parçalar
+`ortak.py` (kit ve govde'den sonra yükle; 09_donma.py ve 10_kas.py örnek): `Toplu` (çok sayıda tanecik), `boru`/`tek`/`uclu` (keskin dönüşte boğulmayan boru), `akim_*` (parlayan yol), `El`, `Simsek`, `Kabarcik`, `kristal`, `DamarDar`, `renk_yaz`, `yon`. Kol modeli `Kol` ve kas demeti `cubuk`/`serit` 10_kas.py'de. Kısaltmaların ekrandaki yazımı kurgu.py `KIS` sözlüğünde (em tor → mTOR).
+
 ## Kurallar
 - Kan ve yara stilize; gerçek yaralanma görüntüsü, kendine zarar tarifi yok. Sağlık sonu: "doktora git / 112".
 - YouTube açıklamasında yapay zekâ seslendirmesi ve kodla çizim belirtilir.

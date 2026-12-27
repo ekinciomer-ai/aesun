@@ -15,16 +15,27 @@ def esler(x):
     return r
 hece=lambda w:max(1,sum(c in 'aeıioöuüAEIİOÖUÜ' for c in w))
 SAY={'−17':5,'−15':4,'7':2,'100':1,'°C':0,'50':3,'−1,6':7,'3-4':2}
-alt=[]
-for i,(m,x) in enumerate(zip(ALT,SES)):          # m: "|" ile öbekler; öbek sınırı seste sessizliğe oturur
-    ob=[q.split() for q in m.split('|')];n=np.array([sum(SAY.get(w,hece(w)) for w in q)+.6 for q in ob]);L=len(x)/SR;ce=np.cumsum(n)/n.sum()*L;es=esler(x);a=0
+alt=[];ELLE={1:[1.33,2.66]}
+for i,(m,x) in enumerate(zip(ALT,SES)):          # "|" öbek sınırı: en iyi bölme (süre beklentisi + sessizlik ödülü, noktalamada uzun sessizlik)
+    ob=[q.split() for q in m.split('|')];n=np.array([sum(SAY.get(w,hece(w)) for w in q)+.5 for q in ob]);L=len(x)/SR;es=esler(x);K=len(ob)
+    ne=n/n.sum()*(L-sum(e-s for s,e in es));AD=[(0,0,0)]+sorted([(s,e,e-s) for s,e in es if s>.2 and e<L-.2]+[(g,g,0) for g in np.arange(.3,L-.2,.05)])+[(L,L,0)]
+    ic=lambda a,b:(b-a)-sum(max(0,min(b,e)-max(a,s)) for s,e in es)
+    M=len(AD);C=np.full((K+1,M),1e9);Q=np.zeros((K+1,M),int);C[0,0]=0
+    for j in range(1,K+1):
+        nokta=ob[j-1][-1][-1] in '.?!,'
+        for t in(range(1,M-1) if j<K else[M-1]):
+            g=AD[t][2];od=0 if j==K else((2.2*min(g,.3)/.3-(.9 if g==0 else 0)) if nokta else(.5*min(g,.15)/.15))
+            for p in range(t):
+                if C[j-1,p]>1e8 or AD[t][0]-AD[p][1]<.25:continue
+                d=ic(AD[p][1],AD[t][0]);c=C[j-1,p]+((d-ne[j-1])/ne[j-1])**2*4-od
+                if c<C[j,t]:C[j,t]=c;Q[j,t]=p
+    t=M-1;S=[t]
+    for j in range(K,0,-1):t=Q[j,t];S.append(t)
+    S=S[::-1]
+    if i in ELLE:AD=[(0,0,0)]+[(z,z,0) for z in ELLE[i]]+[(L,L,0)];S=list(range(K+1))
     for j,q in enumerate(ob):
-        if j==len(ob)-1:b=nx=L
-        else:
-            ad=[s for s in es if s[0]>a+.25 and abs(sum(s)/2-ce[j])<max(.6,.13*L)]
-            b,nx=min(ad,key=lambda s:abs(sum(s)/2-ce[j])-1.2*(s[1]-s[0])) if ad else (max(a+.3,ce[j]),)*2
-        h=np.array([max(.4,SAY.get(w,hece(w))) for w in q]);c=np.r_[0,np.cumsum(h)/h.sum()]*(b-a)+a+T0[i]+.12
-        alt.append([c[0],nx+T0[i]+.12+(.25 if j==len(ob)-1 else 0),[[w,c[k],c[k+1]] for k,w in enumerate(q)]]);a=nx
+        a=AD[S[j]][1];b,nx=AD[S[j+1]][:2];h=np.array([max(.4,SAY.get(w,hece(w))) for w in q]);c=np.r_[0,np.cumsum(h)/h.sum()]*(b-a)+a+T0[i]+.12
+        alt.append([c[0],nx+T0[i]+.12+(.25 if j==K-1 else 0),[[w,c[k],c[k+1]] for k,w in enumerate(q)]])
 json.dump({'D':D,'ALT':alt},open('plan.json','w'),ensure_ascii=False);print('süre',round(TOT,2),[round(d,2) for d in D])
 r=np.random.default_rng(4);N=int(TOT*SR);v=np.zeros(N);fx=np.zeros(N)
 for i,x in enumerate(SES):a=int((T0[i]+.12)*SR);v[a:a+len(x)]+=x[:N-a]
@@ -43,10 +54,10 @@ def ruzgar(d):q=tt(d);return bp(gur(q),180,900)*(.55+.45*np.sin(2*np.pi*.35*q+1)
 def damla():q=tt(.12);return np.sin(2*np.pi*(700*q+3800*q*q))*np.exp(-q*34)*.5
 for i in range(1,10):ek(i,-.2/D[i],wh(),.55)
 ek(0,.02,pp(420),.6);ek(1,0,ruzgar(D[1]),.55);ek(0,0,ruzgar(D[0]),.22)
-for s,u,f in[(1,.12,430),(1,.6,520),(2,.12,480),(2,.52,620),(3,.1,560),(3,.55,700),(4,.08,520),(5,.45,600),(6,.03,360),(8,.12,560),(8,.33,340),(9,.12,520)]:ek(s,u,pp(f),.7)
-ek(2,.8,cn(1180),.6);ek(4,.76,cn(1320),.7);ek(5,.5,cn(1050),.6);ek(5,.2,wh(.4),.5);ek(9,.35,wh(.4),.5)
-for k in range(22):ek(6,.22+.52*(k/21)**.9,tik(1500+30*k),.4)
-ek(6,.79,ds(),.8);ek(7,.24,catla(),1.);ek(7,.33,catla(),.7)
+for s,u,f in[(1,.12,430),(1,.5,520),(2,.12,480),(2,.52,620),(3,.1,560),(3,.55,700),(4,.08,520),(5,.45,600),(6,.03,360),(8,.12,560),(8,.33,340),(9,.12,520)]:ek(s,u,pp(f),.7)
+ek(2,.8,cn(1180),.6);ek(4,.84,cn(1320),.7);ek(4,.69,ds(),.55);ek(5,.5,cn(1050),.6);ek(5,.2,wh(.4),.5);ek(9,.35,wh(.4),.5)
+for k in range(22):ek(6,.34+.34*(k/21)**.9,tik(1500+30*k),.4)
+ek(6,.72,ds(),.8);ek(7,.24,catla(),1.);ek(7,.33,catla(),.7)
 for k in range(4):ek(7,.55+.33*k/4,tik(900),.9)
 ek(7,.82,ds(),.7)
 for k in np.arange(.6,.98,.045):ek(8,k,damla()*r.uniform(.5,1),.4)

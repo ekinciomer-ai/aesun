@@ -97,7 +97,7 @@ const KM=[[0,0,[-8,12.5,33],[0,4.6,-2]],[0,.6,[-2.4,8.6,23],[0,3.9,0]],[0,1,[-.8
 [1,.22,[-3.2,14.5,17],[0,11.2,-1]],[1,1,[-1.8,13.2,15],[0,10.6,-.4]],
 [2,.18,[0,8,15.5],[0,5.6,0]],[2,.62,[0,1.3,10.8],[0,-.1,0]],[2,1,[.2,1.0,9.8],[0,-.15,0]],
 [3,.2,[1.0,4.6,8.4],[0,3.5,0]],[3,1,[-.9,3.8,8.8],[0,2.7,0]],
-[4,.14,[.5,-.2,6.8],[0,-.95,0]],[4,.42,[.2,-.2,5.8],[0,-.95,0]],[4,.72,[-.8,1.4,11.5],[0,.55,0]],[4,1,[-.5,1.1,10.6],[0,.5,0]],
+[4,.14,[.5,-.2,6.8],[0,-.95,0]],[4,.42,[.2,-.2,5.8],[0,-.95,0]],[4,.60,[-.0,-.2,5.8],[0,-.95,0]],[4,.80,[-.8,1.4,11.5],[0,.55,0]],[4,1,[-.5,1.1,10.6],[0,.5,0]],
 [5,.2,[1.3,3.2,14.5],[.4,1.1,0]],[5,1,[.9,2.4,12.6],[.4,.85,0]],
 [6,.16,[-2.6,6.5,20],[0,3.9,0]],[6,.55,[-1,3.2,12.5],[0,1.9,0]],[6,1,[0,1.9,9.2],[0,1.0,0]],
 [7,.18,[2.4,4.2,15],[.5,.9,0]],[7,.6,[1.5,1.7,11.6],[.72,.2,0]],[7,1,[.9,1.0,10.4],[.7,-.1,0]],
@@ -113,13 +113,13 @@ function dunya(t){let s=0;while(s<9&&t>=B[s+1])s++;const u=(t-B[s])/D[s],at=(i,q
  let h=mix(6.2,10.4,k(t,at(1,-.06),at(1,.2)));h=mix(h,1.4,k(t,at(5,.02),at(5,.42)));h=mix(h,8.4,k(t,at(6,.0),at(6,.24)));h=mix(h,0,k(t,at(7,.05),at(7,.32)));
  const kars=s==8?k(t,at(8,0),at(8,.10)):0;let ikili=null;if(s==8){const e=k(t,at(8,.55),at(8,.9));ikili=[0,mix(0,5,kars)*(1-e*.75),0]}if(s==9)h=mix(0,6.4,k(t,at(9,-.05),at(9,.22)));
  karYap(h,ikili);const mv=s==3?k(t,at(3,.02),at(3,.2))*(1-k(t,at(3,.93),at(3,1))):0;karFM.color=ren(0xffffff,0x5f9fdc,mv);karFM.emissive=ren(0xbcd9f8,0x3f7fc4,mv);
- const soguk=s==1?1:s==0?.35:s==2?1-k(t,at(2,0),at(2,.5)):s==7?.55:.3, ilik=s==4?k(t,at(4,.45),at(4,.8)):s>=8?.8:0;
+ const soguk=s==1?1:s==0?.35:s==2?1-k(t,at(2,0),at(2,.5)):s==7?.55:.3, ilik=s==4?k(t,at(4,.72),at(4,.95)):s>=8?.8:0;
  gok.material.uniforms.a.value=ren(ren(0x4f97d6,0x54708f,soguk),0x4aa3ea,ilik);gok.material.uniforms.b.value=ren(ren(0xdcecf7,0xaebfce,soguk),0xffe9c9,ilik);S.fog.color.copy(gok.material.uniforms.b.value);
  gun.intensity=mix(3.1,1.7,soguk)+ilik*.5;gun.color=ren(0xfff0d8,0xcfe0ff,soguk*.8);hemi.intensity=mix(1.55,1.75,soguk);hemi.color=ren(0xdcecff,0xb9d2f2,soguk);
  // buz
  const bz=s==7?k(t,at(7,.22),at(7,.42)):s==8?1:0;buz.visible=bz>.01;const kal=1.0*bz;buz.scale.y=Math.max(.01,kal);buz.position.set(s==8?30.1:0,kal*.5,-16.75);if(s==8)buz.position.x=30.1+mix(0,0,kars);cat.forEach((m,i)=>{m.visible=bz>.7&&(s!=8||m.geometry.boundingSphere?.center.x>.4||(m.geometry.computeBoundingSphere(),m.geometry.boundingSphere.center.x>.4))});
  // yüzler
- const kaf=s==0||s==2||(s==6)||(s==8)||s==9||s==1;karYz.g.visible=kaf&&s!=1;{let y=h*.56,x=0,g=.9,uy=0,ks=0,b=0,o1=1;if(s==0){y=3.9;const q=Math.sin(u*9);g=q>0?.9:-.7;ks=q>0?-.25:.8;b=Math.sin(u*4)*.8;o1=1.15}if(s==2){y=6.6;x=0;uy=1;g=.8}if(s==6){const q=k(t,at(6,.12),at(6,.3));y=4.75;o1=.95*(1-k(t,at(6,.5),at(6,.6)));g=mix(.8,-.8,q);ks=mix(-.2,.95,q)}if(s==8){x=-1.55;y=3.75;uy=0;g=1;ks=-.3;o1=.85*Math.min(1,kars)*(1-k(t,at(8,.53),at(8,.6)))}if(s==9){y=h*.6;g=1;ks=-.3;b=-.3}karYz.g.position.set(x,y,.22);karYz.g.scale.setScalar(Math.max(.01,o1));karYz.ayar(g,uy,ks,b,s==0?-.4:0)}
+ const kaf=s==0||s==2||(s==6)||(s==8)||s==9||s==1;karYz.g.visible=kaf&&s!=1;{let y=h*.56,x=0,g=.9,uy=0,ks=0,b=0,o1=1;if(s==0){y=3.9;const q=Math.sin(u*9);g=q>0?.9:-.7;ks=q>0?-.25:.8;b=Math.sin(u*4)*.8;o1=1.15}if(s==2){y=6.6;x=0;uy=1;g=.8}if(s==6){const q=k(t,at(6,.12),at(6,.3));y=4.75;o1=.95*(1-k(t,at(6,.27),at(6,.33)));g=mix(.8,-.8,q);ks=mix(-.2,.95,q)}if(s==8){x=-1.55;y=3.75;uy=0;g=1;ks=-.3;o1=.85*Math.min(1,kars)*(1-k(t,at(8,.53),at(8,.6)))}if(s==9){y=h*.6;g=1;ks=-.3;b=-.3}karYz.g.position.set(x,y,.22);karYz.g.scale.setScalar(Math.max(.01,o1));karYz.ayar(g,uy,ks,b,s==0?-.4:0)}
  buzYz.g.visible=bz>.5;buzYz.g.position.set(s==8?.78:1.52,.55,.5);buzYz.g.scale.setScalar((s==8?.42:.5)*pop((bz-.5)*2));buzYz.ayar(-.7,0,1,Math.sin(t*1.4)*.7,-.3);
  // buğday duyguları
  const N={gul:.8,sok:0,titre:0,uyku:0,soguk:0,hasta:0,yan:0,kuf:0,yeni:0,bak:[0,0],kar:h>1?1:0};const d={...N};
@@ -127,7 +127,7 @@ function dunya(t){let s=0;while(s<9&&t>=B[s+1])s++;const u=(t-B[s])/D[s],at=(i,q
  if(s==1){d.titre=.7;d.soguk=.5}
  if(s==2){const q=k(t,at(2,.45),at(2,.75));d.gul=mix(-.4,1,q);d.titre=(1-q)*.8;d.soguk=(1-q)*.5;d.bak=[0,mix(.8,.1,q)];d.uyku=t>at(2,.86)?1:0}
  if(s==3){d.uyku=1;d.gul=.9}
- if(s==4){const y=k(t,at(4,.44),at(4,.6)),n=k(t,at(4,.74),at(4,.97));d.yan=.95*y;d.yeni=n;d.gul=mix(mix(.9,-.3,y),1,n);d.sok=y>.3&&n<.1?.7:0;d.bak=[0,mix(.1,.95,y)]}
+ if(s==4){const y=k(t,at(4,.64),at(4,.76)),n=k(t,at(4,.82),at(4,1.0));d.yan=.95*y;d.yeni=n;d.gul=mix(mix(.9,-.3,y),1,n);d.sok=y>.3&&n<.1?.7:0;d.bak=[0,mix(.1,.95,y)]}
  if(s==5){d.gul=1;d.bak=[.8*k(t,at(5,.3),at(5,.5)),.5]}
  if(s==6){const q=k(t,at(6,.4),at(6,.95));d.kuf=q*.95;d.hasta=q;d.gul=mix(.4,-1,q);d.bak=[0,.8]}
  if(s==7){const q=k(t,at(7,.35),at(7,.95));d.kuf=.0;d.yan=.35*q;d.soguk=.85*q;d.gul=mix(.2,-1,q);d.sok=q>.25?.8:0;d.titre=q*.6;d.bak=[0,.9]}
@@ -152,16 +152,16 @@ function yaz(s,x,y,n,renk='#fff',o={}){X.save();X.font=F(n,o.a||800);X.textAlign
 function kutu(x,y,w,h,r,renk,al=1){X.save();X.globalAlpha=al;X.fillStyle=renk;X.shadowColor='rgba(0,0,0,.35)';X.shadowBlur=18*q1;X.shadowOffsetY=6*q1;X.beginPath();X.roundRect(x,y,w,h,r);X.fill();X.restore()}
 function cip(s,x,y,n,zem,renk,a,ok){if(a<=.01)return;X.save();X.font=F(n);const w=X.measureText(s).width+56*q1,h=n*1.75*q1;if(ok){X.globalAlpha=Math.min(1,a);X.strokeStyle='#fff';X.lineWidth=5*q1;X.setLineDash([12*q1,9*q1]);X.beginPath();X.moveTo(x,y);X.lineTo(...ok);X.stroke();X.setLineDash([]);X.fillStyle='#fff';X.beginPath();X.arc(...ok,10*q1,0,7);X.fill()}X.translate(x,y);X.scale(a,a);kutu(-w/2,-h/2,w,h,h/2,zem);X.restore();X.save();X.translate(x,y);X.scale(a,a);yaz(s,0,n*.05*q1,n,renk,{k:0});X.restore()}
 function baslik(a,b,t,t0,rb='#ffd54a'){const p=pop((t-t0)/.55);if(p<=0||t<t0)return;X.save();X.translate(W/2,285*q1);X.scale(p,p);X.font=F(78);const n=Math.min(78,78*960*q1/Math.max(X.measureText(a).width,X.measureText(b||'').width));yaz(a,0,b?-.58*n*q1:0,n,b?'#fff':rb);b&&yaz(b,0,.62*n*q1,n,rb);X.restore()}
-function altyazi(t){for(const p of P.ALT){if(t<p[0]||t>=p[1])continue;const w=p[2],y=1395*q1;X.font=F(62);const ar=X.measureText(' ').width,sat=[[]];let gen=0;for(const z of w){const g=X.measureText(z[0]).width;if(gen+g>880*q1&&sat.at(-1).length){sat.push([]);gen=0}sat.at(-1).push([...z,g]);gen+=g+ar}sat.forEach((st,i)=>{let top=st.reduce((a,z)=>a+z[3]+ar,-ar),x=W/2-top/2;for(const z of st){const ak=t>=z[1]&&t<z[2];yaz(z[0],x+z[3]/2,y+i*84*q1,62,ak?'#ffd54a':'#ffffff');x+=z[3]+ar}})}}
+function altyazi(t){for(const p of P.ALT){if(t<p[0]||t>=p[1])continue;let sn=0;while(sn<9&&p[0]+.05>=B[sn+1])sn++;const u0=(p[0]-B[sn])/D[sn],w=p[2],y=({2:1490,4:u0>.5?1185:1395,5:1185,7:1490,8:1010}[sn]||1395)*q1;X.font=F(62);const ar=X.measureText(' ').width,sat=[[]];let gen=0;for(const z of w){const g=X.measureText(z[0]).width;if(gen+g>880*q1&&sat.at(-1).length){sat.push([]);gen=0}sat.at(-1).push([...z,g]);gen+=g+ar}sat.forEach((st,i)=>{let top=st.reduce((a,z)=>a+z[3]+ar,-ar),x=W/2-top/2;for(const z of st){const ak=t>=z[1]&&t<z[2];yaz(z[0],x+z[3]/2,y+i*84*q1,62,ak?'#ffd54a':'#ffffff');x+=z[3]+ar}})}}
 const vir=(x,n=1)=>x.toFixed(n).replace('.',',').replace('-','−');
 function hud(){const{s,u,t,h,at}=KNC;
  if(s==0){baslik('KAR, BUĞDAYIN','YORGANI MI, DÜŞMANI MI?'.slice(0,99),t,-.3)}
- if(s==1){cip('HAVA  −17 °C',W*.5,310*q1,66,'#2f6fb5','#fff',pop((t-at(1,.12))/.5));const a=pr(1.2,h+.1,0);cip('KARIN ÜSTÜ  −15 °C',W*.5,a[1]+190*q1,56,'#eaf4ff','#1d4e86',pop((t-at(1,.6))/.5),a)}
+ if(s==1){cip('HAVA  −17 °C',W*.5,310*q1,66,'#2f6fb5','#fff',pop((t-at(1,.12))/.5));const a=pr(1.2,h+.1,0);cip('KARIN ÜSTÜ  −15 °C',W*.5,a[1]+190*q1,56,'#eaf4ff','#1d4e86',pop((t-at(1,.5))/.5),a)}
  if(s==2){const a=pr(-1.35,.02,.2),p=pop((t-at(2,.52))/.5);const g=k(t,at(2,.5),at(2,.8));cip(`TOPRAK YÜZÜ  ${vir(mix(-15,-1.6,g))} °C`,W*.5,310*q1,62,'#ff8a3c','#fff',p,p>.5?[a[0],a[1]]:null);const c=pr(-2.1,5.2,.2);cip('52 CM KAR',W*.5,760*q1,48,'#ffffff','#1d4e86',pop((t-at(2,.12))/.5)*(1-k(t,at(2,.44),at(2,.5))))}
  if(s==3){baslik('KARIN İÇİ','HAVA DOLU',t,at(3,.1),'#8fd4ff');cip('ISI İÇERİDE KALIR',W*.5,455*q1,50,'#ff8a3c','#fff',pop((t-at(3,.55))/.5))}
- if(s==4){const a=pr(.3,-.62,.75);if(u<.44)cip('KÖK BOĞAZI',W*.5,330*q1,66,'#ffd54a','#4a2c10',pop((t-at(4,.08))/.5),[a[0],a[1]]);if(u>=.46&&u<.74)baslik('YAPRAK YANSA BİLE','',t,at(4,.47));if(u>=.75)baslik('YENİDEN SÜRER','',t,at(4,.76),'#9be15d')}
+ if(s==4){const a=pr(.3,-.62,.75);if(u<.6)cip('KÖK BOĞAZI',W*.5,330*q1,66,'#ffd54a','#4a2c10',pop((t-at(4,.08))/.5),[a[0],a[1]]);if(u>=.68&&u<.83)baslik('YAPRAK YANSA BİLE','',t,at(4,.69));if(u>=.83)baslik('YENİDEN SÜRER','',t,at(4,.84),'#9be15d')}
  if(s==5){baslik('YAKLAŞIK','7 CM YETEBİLİR',t,at(5,.45));const p=pop((t-at(5,.5))/.4),a=pr(1.54,1.4,.7),b=pr(2.3,1.4,.7);if(p>0){X.save();X.strokeStyle='#e23b2e';X.lineWidth=11*q1;X.beginPath();X.moveTo(...a);X.lineTo(a[0]+(b[0]-a[0])*Math.min(1,p),b[1]);X.stroke();X.restore()}}
- if(s==6){const g=Math.round(100*k(t,at(6,.22),at(6,.74)));if(u<.2)baslik('NE ZAMAN','DÜŞMAN OLUR?',t,at(6,.03),'#ff7a6b');else{cip(`${g}. GÜN`,W*.5,300*q1,84,g>85?'#d9483b':'#ffffff',g>85?'#fff':'#1d3556',pop((t-at(6,.2))/.4));if(u>.78)cip('KAR KÜFÜ',W*.5,450*q1,60,'#f3c3cc','#6a1f30',pop((t-at(6,.79))/.45))}}
+ if(s==6){const g=Math.round(100*k(t,at(6,.34),at(6,.68)));if(u<.31)baslik('NE ZAMAN','DÜŞMAN OLUR?',t,at(6,.03),'#ff7a6b');else{cip(`${g}. GÜN`,W*.5,300*q1,84,g>85?'#d9483b':'#ffffff',g>85?'#fff':'#1d3556',pop((t-at(6,.31))/.4));if(u>.71)cip('KAR KÜFÜ',W*.5,450*q1,60,'#f3c3cc','#6a1f30',pop((t-at(6,.72))/.45))}}
  if(s==7){if(u<.5)baslik('BUZ KABUĞU','HAVA GEÇİRMEZ',t,at(7,.24),'#8fd4ff');else{const g=1+Math.min(3,Math.floor(4*c01((u-.55)/.33)));cip(`${g}. HAFTA`,W*.5,300*q1,84,g>2?'#d9483b':'#ffffff',g>2?'#fff':'#1d3556',pop((t-at(7,.52))/.4))}}
  if(s==8){const e=1-k(t,at(8,.56),at(8,.62));cip('KAR: YORGAN',W*.27,330*q1,50,'#3fa34d','#fff',pop((t-at(8,.12))/.45)*e);cip('BUZ: DÜŞMAN',W*.74,330*q1,50,'#d9483b','#fff',pop((t-at(8,.33))/.45)*e);cip('100 günü aşarsa riskli',W*.27,425*q1,31,'#ffffff','#23622d',pop((t-at(8,.22))/.45)*e);cip('3–4 hafta sürerse boğar',W*.74,425*q1,31,'#ffffff','#8e2419',pop((t-at(8,.42))/.45)*e);if(u>.62)baslik('ERİYEN KAR','TARLAYA SU OLUR',t,at(8,.63),'#8fd4ff')}
  if(s==9){baslik('SİZİN TARLADA','KAÇ SANTİM KAR VAR?',t,at(9,.12))}

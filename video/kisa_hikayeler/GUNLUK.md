@@ -39,3 +39,10 @@
 
 ## 7. Kurallar
 Ücretli araç yok, vidIQ yok, Ömer'in bilgisayarına bir şey kurulmaz. Depo HERKESE AÇIK: e-posta, hesap, kanal kimliği, şirket bilgisi yazma. Zorla push yok (`git pull --rebase --autostash` + yeniden dene). Başka serilere dokunma. Marka, gerçek kişi, tanınan karakter yok. ffmpeg'i arka planda `</dev/null` ile çalıştır.
+
+## 8. Öğrenilenler
+- 27.12: "Film hazır" yazan bölüm yeniden ÇİZİLMEZ: müziği gelince `muzik.mp3` + `ses.py` + `film.sh` + `teslim.py` yeter.
+- 27.12: Yanlış okunan parça için `metin_ek.json` (yalnız o parçalar) + iş akışına `-f "inputs[metin]=metin_ek"`; `zaman.py` onları kendiliğinden kullanır (okuma no 5-8). Anlamı ters çeviren okumaya dikkat ("gelmesin" / "gelmesini"); olmuyorsa cümleyi SENARYOLAR'da sadeleştir. Döküm benzerliği yetmez, dökümü oku.
+- 27.12: `esya.js` hazır eşyalar: saat, kadran, kolsaati, bardak, otobus, pencere, sandalye, piyano, supurge, nota. Yeni eşyayı buraya ekle. `stil.js`'i içe aktarma (kilitlenir).
+- 27.12: El hedefi yüze ya da boyna çok yakınsa kol bozulur; eli yanağa koymak için `{h:[±112,-52],ka:1}`. `ses.json` `melodi` ile kodla piyano çalınır.
+- 27.12: Yerel sunucu bazen kapanır ("CONNECTION_REFUSED"): `setsid nohup python3 -m http.server 8140` ile yeniden aç.

@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-27T19:26+03:00",
+ "olusturma": "2026-12-27T22:09+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -209,7 +209,7 @@
    "karar": "DEĞİŞTİR",
    "neden": "son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir",
    "olculen": 33,
-   "erken": 3,
+   "erken": 4,
    "medyan_48sa": 51,
    "tutma_orani": 30,
    "izlenme_yuzde": 60,
@@ -365,7 +365,7 @@
    "karar": "ARTIR",
    "neden": "videoların %80'i tuttu (eşik 637 izlenme / 48 sa)",
    "olculen": 5,
-   "erken": 3,
+   "erken": 4,
    "medyan_48sa": 1039,
    "tutma_orani": 80,
    "izlenme_yuzde": 61,
@@ -616,11 +616,23 @@
   },
   {
    "kanal": "Kozmos Lab",
+   "seri": "ASCII System Tour",
+   "karar": "DENE",
+   "neden": "0 ölçülmüş video var, karar için en az 3 gerekli",
+   "olculen": 0,
+   "erken": 1,
+   "medyan_48sa": null,
+   "tutma_orani": null,
+   "izlenme_yuzde": null,
+   "en_iyi": null
+  },
+  {
+   "kanal": "Kozmos Lab",
    "seri": "Did you know?",
    "karar": "SÜRDÜR",
    "neden": "tutma oranı %27",
    "olculen": 22,
-   "erken": 3,
+   "erken": 4,
    "medyan_48sa": 80,
    "tutma_orani": 27,
    "izlenme_yuzde": 52,
@@ -988,7 +1000,7 @@
    "karar": "ARTIR",
    "neden": "videoların %83'i tuttu (eşik 333 izlenme / 48 sa)",
    "olculen": 6,
-   "erken": 1,
+   "erken": 2,
    "medyan_48sa": 770,
    "tutma_orani": 83,
    "izlenme_yuzde": 62,
@@ -1037,12 +1049,12 @@
    "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 1,
    "erken": 0,
-   "medyan_48sa": 515,
+   "medyan_48sa": 519,
    "tutma_orani": 100,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "Kablo makarasını sarılıyken kullanma! ⚡ #shorts",
-    "i48": 515
+    "i48": 519
    }
   },
   {
@@ -1051,13 +1063,13 @@
    "karar": "DENE",
    "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 2,
-   "erken": 2,
+   "erken": 3,
    "medyan_48sa": 326,
    "tutma_orani": 50,
    "izlenme_yuzde": 85,
    "en_iyi": {
     "baslik": "Ham petrol benzine nasıl dönüşür? Rafineri kesiti 📐 #shorts",
-    "i48": 439
+    "i48": 440
    },
    "kaydirmadan_izleme_yuzde": 21
   },
@@ -1131,7 +1143,7 @@
    "karar": "SÜRDÜR",
    "neden": "kanalın ana izlenme/saat lokomotifi (son 3 video eşik altında, en yüksek izlenmeli konular öncelikli)",
    "olculen": 30,
-   "erken": 3,
+   "erken": 4,
    "medyan_48sa": 48,
    "tutma_orani": 10,
    "izlenme_yuzde": 48,
@@ -1522,7 +1534,7 @@
     "baslik": "Kör kuyunun ucunda 7 yıllık ses cihazı buldun: Alır mısın, kuyuya mı inersin? 💾🐍 #shorts",
     "i48": 673
    },
-   "kaydirmadan_izleme_yuzde": 40
+   "kaydirmadan_izleme_yuzde": 39
   },
   {
    "kanal": "Yolu Seç !",
@@ -1594,7 +1606,7 @@
    "karar": "SÜRDÜR",
    "neden": "kanalın ana izlenme/saat lokomotifi (son 3 video eşik altında, en yüksek izlenmeli konular öncelikli)",
    "olculen": 23,
-   "erken": 2,
+   "erken": 3,
    "medyan_48sa": 4101,
    "tutma_orani": 9,
    "izlenme_yuzde": 81,
@@ -1674,7 +1686,7 @@
    "karar": "DEĞİŞTİR",
    "neden": "son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir",
    "olculen": 43,
-   "erken": 5,
+   "erken": 6,
    "medyan_48sa": 254,
    "tutma_orani": 44,
    "izlenme_yuzde": 48,
@@ -1702,18 +1714,18 @@
   }
  ],
  "esikler": {
-  "Estudio Antiguo": 238,
-  "Ömür Dediğin": 285,
-  "Antik Stüdyo": 637,
-  "Nasıl Yapıldı": 261,
-  "Kozmos Lab TR": 333,
-  "LVL MAX": 3315,
-  "TL_TR": 50,
-  "Yolu Seç !": 75573,
-  "Kozmos Lab": 252,
   "Wild Path": 50,
+  "Kozmos Lab": 252,
   "Ancient Studio": 219,
-  "Camino Salvaje": 50
+  "TL_TR": 50,
+  "Camino Salvaje": 50,
+  "Nasıl Yapıldı": 261,
+  "LVL MAX": 3315,
+  "Kozmos Lab TR": 333,
+  "Yolu Seç !": 75573,
+  "Antik Stüdyo": 637,
+  "Estudio Antiguo": 238,
+  "Ömür Dediğin": 285
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1759,7 +1771,7 @@
    },
    "18:00": {
     "n": 22,
-    "medyan": 674
+    "medyan": 677
    },
    "19:00": {
     "n": 22,
@@ -1771,7 +1783,7 @@
    },
    "21:00": {
     "n": 4,
-    "medyan": 1057
+    "medyan": 1058
    },
    "22:00": {
     "n": 5,
@@ -1801,7 +1813,7 @@
    },
    "18:00": {
     "n": 3,
-    "medyan": 12
+    "medyan": 13
    },
    "20:00": {
     "n": 5,
@@ -1923,7 +1935,7 @@
    },
    "18:00": {
     "n": 4,
-    "medyan": 200
+    "medyan": 205
    },
    "19:00": {
     "n": 1,
@@ -1931,7 +1943,7 @@
    },
    "21:00": {
     "n": 6,
-    "medyan": 84
+    "medyan": 86
    },
    "22:00": {
     "n": 6,
@@ -2147,7 +2159,7 @@
   {
    "kanal": "Antik Stüdyo",
    "tarih": "2026-12-29",
-   "planli_short": 4,
+   "planli_short": 5,
    "hedef_kota": 4,
    "eksik": 0,
    "uyari": "19:00 Gündem+Tarih slotu BOŞ"
@@ -2203,10 +2215,10 @@
   {
    "kanal": "Yolu Seç !",
    "tarih": "2026-12-27",
-   "planli_short": 1,
+   "planli_short": 2,
    "hedef_kota": 4,
-   "eksik": 3,
-   "uyari": "3 Short slotu boş"
+   "eksik": 2,
+   "uyari": "2 Short slotu boş"
   },
   {
    "kanal": "Yolu Seç !",
@@ -2236,7 +2248,7 @@
     {
      "vid": "6Lulg8zVy18",
      "baslik": "The Famous Couple in 'American Gothic' Aren't Even Married! 🏡🎨 #shorts",
-     "izlenme": 709,
+     "izlenme": 708,
      "durum": "Yayında"
     },
     {
@@ -2282,7 +2294,7 @@
     {
      "vid": "LYZZ8R-Qo8A",
      "baslik": "How Did Mehmed II Lock the Bosphorus in Just 139 Days? 🏰 (1452) #shorts",
-     "izlenme": 272,
+     "izlenme": 274,
      "durum": "Yayında"
     },
     {
@@ -2520,7 +2532,7 @@
     {
      "vid": "VBtqroj1X5M",
      "baslik": "El secreto desgarrador en El 3 de Mayo de 1808 de Goya en el Prado! 🎨🇪🇸 #shorts",
-     "izlenme": 559,
+     "izlenme": 560,
      "durum": "Yayında"
     },
     {
@@ -2592,7 +2604,7 @@
     {
      "vid": "7naXMebQd70",
      "baslik": "One blade longer than a football pitch: the 26 MW wind turbine 🌀 #shorts",
-     "izlenme": 28,
+     "izlenme": 29,
      "durum": "Yayında"
     }
    ],
@@ -2654,7 +2666,7 @@
     {
      "vid": "M4BapNSeq98",
      "baslik": "Cebinde Her Zaman Ütülü Kumaş Mendil Taşıyan Eski Beyefendi Babalarımız 🤍👔",
-     "izlenme": 1015,
+     "izlenme": 1017,
      "durum": "Yayında"
     },
     {
@@ -2666,7 +2678,7 @@
     {
      "vid": "0eKZHk3Sq40",
      "baslik": "Okumadan attığı o tek imza iki kardeşi 40 yıl nasıl küstürdü? 📜😢",
-     "izlenme": 451,
+     "izlenme": 452,
      "durum": "Yayında"
     },
     {
@@ -2686,7 +2698,7 @@
    "vid": "GpSv51y2BAE",
    "kalan": "BlkhWKDkfC0",
    "baslik": "Masada Kadını İten Zorba Adam, Arkadaşından Hayatının Dersini Aldı! #shorts",
-   "neden": "tekrar: asıl video BlkhWKDkfC0 (40 izl) kalır, bu kopya Gizli'ye alınır (silme yok)"
+   "neden": "tekrar: asıl video BlkhWKDkfC0 (42 izl) kalır, bu kopya Gizli'ye alınır (silme yok)"
   },
   {
    "tur": "KONTROL",
@@ -2695,6 +2707,13 @@
    "vid": "",
    "baslik": "Yüzlerine GLADYATÖR TERİ süren zengin kadınlar?! ⚔️🏺 (Antik Roma Kremi)",
    "neden": "2026-11-05 20:00 planlıydı, hâlâ yayında görünmüyor"
+  },
+  {
+   "tur": "ERTELE",
+   "kanal": "LVL MAX",
+   "vid": "wfd64oqdUa4",
+   "baslik": "Gülme Garantili! Yaramaz Kedilerin En Komik Pusu ve Güreş Anları #shorts",
+   "neden": "'Tarihin Patileri' serisi durduruldu; bu slotu Gündem + Tarih kullanır"
   }
  ],
  "bulgular": [
@@ -2791,7 +2810,7 @@
   "Yolu Seç !: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %40 (hedef ≥%70).",
   "Ömür Dediğin: tutan Short'lar ortalama %54 izleniyor, tutmayanlar %44 → izleyen bitiriyor; sorun dağıtımda (konu/başlık ilgisi), kanca değil.",
   "Ömür Dediğin: Shorts kaydırmadan izleme oranı (Viewed vs Swiped) ortalama %38 (hedef ≥%70).",
-  "Uzun videolar (29 yayında): medyan 24 izlenme → özel kapak (telefon doğrulaması) ve Shorts 'İlgili Video' köprüsü (14 eşleşme hazır) kritik.",
+  "Uzun videolar (28 yayında): medyan 25 izlenme → özel kapak (telefon doğrulaması) ve Shorts 'İlgili Video' köprüsü (14 eşleşme hazır) kritik.",
   "TAKViM UYARISI · Antik Stüdyo 19:00 Gündem+Tarih slotu şu günlerde boş: 2026-12-27, 2026-12-28, 2026-12-29."
  ],
  "en_iyi": [

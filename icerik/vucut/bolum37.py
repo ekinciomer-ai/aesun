@@ -66,6 +66,6 @@ def sonraki(a): from bolum38 import ucakta; ucakta(a, 0)
 def s10(f, t, d, k): siradaki(f, t, d, k, sonraki, "UÇAKTA KULAK")
 
 
-SES = [(1, .1, "davul", .9), (1, "Eve", "cinla", .8), (1, "İçeride", "agir", .8), (2, .4, "davul", .5), (2, "Üç", "pit", .9), (3, .3, "fokur", .7), (4, "Dalga", "su_akis", .6), (5, .4, "elektrik", .7), (6, .2, "davul", 1), (6, "kırılır", "kopus", .9, -.3), (7, "Ama", "agir", .8), (8, .2, "pit", .8), (8, "tıkacı", "pit", .8), (8, "sesini", "pit", .8), (9, "bekleme,", "agir", .8)]
+SES = [(1, .1, "davul", .5), (1, "Eve", "cinla", .5), (1, "İçeride", "agir", .8), (2, .4, "davul", .5), (2, "Üç", "pit", .9), (3, .3, "fokur", .7), (4, "Dalga", "su_akis", .6), (5, .4, "elektrik", .7), (6, .2, "davul", 1), (6, "kırılır", "kopus", .9, -.3), (7, "Ama", "agir", .8), (8, .2, "pit", .8), (8, "tıkacı", "pit", .8), (8, "sesini", "pit", .8), (9, "bekleme,", "agir", .8)]
 FON = [(1, 1, "carsi", 1), (2, 7, "ugultu", .9), (8, 9, "kus", .7), (10, 10, "ucak", .8)]
 if __name__ == "__main__": B.calis(SES, FON)

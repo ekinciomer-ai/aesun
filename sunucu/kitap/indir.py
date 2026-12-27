@@ -66,8 +66,12 @@ def giris():
     _, b = al("/login/login", {"login": kasa("ekitapligim_eposta"), "password": kasa("ekitapligim_sifre"),
                                "remember": "1", "_xfToken": token(h), "_xfRedirect": SITE + "/"})
     h = b.decode("utf-8", "ignore")
-    if "/logout/" not in h and "Premium üyeliğin aktif" not in h:
+    if not any(c.name == "xf_user" for c in cj) and "/logout/" not in h:
         raise SystemExit("NOT: HATA siteye giriş yapılamadı (kasadaki e-posta/şifreyi kontrol edin)")
+    # Site Aralık 2026'da değişti: Premium yoksa indirme düğmesi /premium-required'a gider.
+    _, b = al("/konular/dunyalar-savasi-h-g-wells.37453/")
+    if "/premium-required" in b.decode("utf-8", "ignore") and "download-ebook" not in b.decode("utf-8", "ignore"):
+        raise SystemExit("NOT: HATA giriş tamam ama site indirme için Premium üyelik istiyor (hesapta Premium görünmüyor)")
 
 
 def limit():

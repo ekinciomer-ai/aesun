@@ -142,6 +142,9 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 111. Yayanın ışığı kırmızıya döndüyse geçitteki yaya artık senin sorunun değildir — KK_MIT_106 · teslim 26.12 (Yargıtay 12. CD E.2024/53 K.2024/2361, onama: yaya yeşilde başladı, ortada ışık döndü, hızlı yaklaşan sürücü asli kusurlu; 7.500 TL adli para cezası + ehliyet 5 ay) https://lexara.com.tr/karar/413837
 112. Kazada sürücü alkollüyse kasko asla ödemez — KK_MIT_107 · teslim 26.12 (Yargıtay 17. HD E.2015/6563 K.2015/14261, düzelterek onama: tanıklar dinlendi, dava kabul, 26.820 TL kaskodan) https://lexara.com.tr/karar/3237712
 113. Kavşakta uyarı levhası yoksa kazanın faturası idareye çıkar — KK_MIT_108 · teslim 26.12 (Danıştay 15. D E.2013/8772 K.2016/3178, onama: gündüz görüş açık, sürücü %100, idare kusursuz, 19.403 TL rücu reddi) https://lexara.com.tr/karar/18747146
+114. Alkollü kazada yaralı yoksa hapis yok, sadece trafik cezası — KK_MIT_109 · teslim 27.12 (Yargıtay 12. CD E.2024/662 K.2024/8086, onama: 2,10 promil, çift taraflı maddi hasarlı kaza, TCK 179/3, 10 ay hapis, infaz 8 ay 10 gün üzerinden) https://lexara.com.tr/karar/294389
+115. Destek tazminatını sadece eş ve çocuk alır, anne babaya çıkmaz — KK_MIT_110 · teslim 27.12 (Yargıtay 17. HD E.2015/17676 K.2018/9220, onama: anne 27.058 TL + baba 25.408 TL destek tazminatı) https://lexara.com.tr/karar/10598598
+116. Dere taştı, sel aracını sürükledi: doğal afettir, kimse ödemez — KK_MIT_111 · teslim 27.12 (Danıştay İDDK E.2023/1047 K.2024/668, onama: dere ıslahı/yağmur suyu sistemi yok, 59.980 TL'nin tamamı idarelerden) https://lexara.com.tr/karar/19013908
 
 ## Bekleyen (öncelik sırası)
 6. Park halindeki araca çarpıp gitmek önemsizdir — park halindeki araca çarpıp kaçma, tazminat/ceza (not 15.12: #79 KK_MIT_74 rücu açısını yaptı; bu konu yalnız ceza/KTK 81-e not bırakma açısıyla yapılmalı)
@@ -155,3 +158,6 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 47. Kırmızıda yaya geçidinde bekleyen araca arkadan çarpan tek suçludur — yaya geçidi, duran araç, zincirleme kaza (09.12 eklendi; not 14.12: Yargıtay 17. HD E.2016/3728 K.2016/6514 uygun ama #39 KK_MIT_34'e çok benziyor)
 54. Rüzgârla yola devrilen ağaca çarptıysan kimse ödemez — devrilen ağaç, idare, yolun açık tutulması (18.12 eklendi; not: Danıştay 15. D E.2014/440 K.2017/76 bozma, kesin sonuç yok; onama kararı ara; 20.12: Danıştay 15. D'de araca ağaç devrilmesi onama kararı yine bulunamadı)
 59. Park halindeki araca çarpan sürücünün kasko şirketi her zaman öder — park halindeki araç, kasko/trafik sigortası, rücu (20.12 eklendi)
+60. Tünelde yola sarkan kabloya çarparsan kimse ödemez — tünel, otoyol, elektrik kablosu, idare (27.12 eklendi; aday: Danıştay 15. D E.2014/434 K.2017/69 onama, 8.169 TL tamamı idareden; ayrıntı az, ipucu için benzer karar ara; tünel sahnesi yok, yeni sahne gerekir)
+61. Yol kenarında korkuluk yoksa yoldan çıkan sürücü tek suçludur — korkuluk, keskin viraj, levha, idare (27.12 eklendi; aday: Danıştay 15. D E.2015/4215 K.2017/1841 onama: sürücü %60, idare %40 levha eksikliği; #22/#101'e benzememesi için korkuluk açısı net başka karar ara)
+62. Kazada ölen kişinin kardeşi tazminat isteyemez — manevi tazminat, kardeş, trafik kazası (27.12 eklendi)

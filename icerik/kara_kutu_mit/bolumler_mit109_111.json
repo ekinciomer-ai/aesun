@@ -1,0 +1,197 @@
+[
+ {
+  "N": 110,
+  "kod": "KK_MIT_109",
+  "havuz": "KK_MIT_109_ALKOL_MADDI_HASAR",
+  "hookNo": "MİT #109",
+  "src": "Yargıtay",
+  "sahne": "S[3].upd9 (#79 ile aynı TEMSİLİ sahne: gece bölünmüş yol; alkollü sürücünün beyaz otomobili yalpalar, sağ şeritteki kamyonun arkasına çarpar; kararda yalnız 'çift taraflı maddi hasarlı kaza, saat 21:00' var, yeri/biçimi TEMSİLİ; çarpma siyah ekran)",
+  "pollQ": "ALKOLLÜ SÜRÜCÜYE NE OLDU?",
+  "opts": [
+   [
+    "A",
+    "Sadece idari para cezası"
+   ],
+   [
+    "B",
+    "Kimse yaralanmadı, beraat"
+   ],
+   [
+    "C",
+    "Hapis cezası"
+   ]
+  ],
+  "dogru": "Doğru şık: C",
+  "sonuc": "SONUÇ: 10 AY HAPİS · İNFAZ 8 AY 10 GÜN ÜZERİNDEN",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Ölçüm: 2,10 promil"
+   ],
+   [
+    "İkinci ipucu",
+    "Yasa: kaza şartı yok"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Kısa yoldan cezaya itiraz"
+   ]
+  ],
+  "reasons": [
+   [
+    "kimsenin yaralanmaması",
+    "Yaralanma yok ≠ suç yok"
+   ],
+   [
+    "trafik güvenliğini tehlikeye",
+    "TCK 179/3 · trafik güvenliğini tehlikeye sokma"
+   ]
+  ],
+  "hukumKey": "on ay hapis",
+  "ders1": "Alkollü direksiyon <b style=\"color:#ffb15c\">kaza olmasa da suç.</b>",
+  "ders2": "⚠️ İçtiysen<br><b style=\"color:#34c759\">direksiyona geçme.</b>",
+  "black": "MADDİ HASARLI<br><span style=\"color:#ff453a\">KAZA</span>",
+  "sc": 3,
+  "upd": "upd9",
+  "tiL": 6.0,
+  "impKey": "kaza yapıyor",
+  "camKaza": "{const cz=Math.min(st.car.position.z,sc.M80.zT0+sc.M80.vT*sc.M80.ti-12);P=new THREE.Vector3(5,9,cz-16);L=new THREE.Vector3(-4.5,0,cz+14);f=50;}",
+  "camRest": "{const cz=Math.min(st.car.position.z,sc.M80.zT0+sc.M80.vT*sc.M80.ti-12);P=new THREE.Vector3(5,9,cz-16);L=new THREE.Vector3(-4.5,0,cz+14);f=50;}",
+  "camKarar": "{const cz=Math.min(st.car.position.z,sc.M80.zT0+sc.M80.vT*sc.M80.ti-12);P=new THREE.Vector3(5,9,cz-16);L=new THREE.Vector3(-4.5,0,cz+14);f=50;}",
+  "chips": "",
+  "tagsK": "tg+=tag3(st.T,4.4,'DİĞER ARAÇ','#ff7a00','#111');tg+=tag3(st.car,1.9,'2,10 PROMİL ALKOLLÜ','#ffd60a','#111')",
+  "tagsS": "tg+=tag3(st.car,1.9,'HAPİS Mİ, CEZA MI?','#ff453a')",
+  "hookMain": "“ALKOLLÜ KAZADA<br>YARALI YOKSA<br><span style=\"color:#ffb15c;font-size:1.25em\">HAPİS YOK</span><br>SADECE CEZA”"
+ },
+ {
+  "N": 111,
+  "kod": "KK_MIT_110",
+  "havuz": "KK_MIT_110_ANNE_BABA_DESTEK",
+  "hookNo": "MİT #110",
+  "src": "Yargıtay",
+  "sahne": "S[42].upd2 (#95 ile aynı TEMSİLİ sahne: buildS43 caddesi; gri otomobil yolda yayaya çarpar; kararda yalnız 'aracın çarpması sonucu öldü' var, yeri/biçimi/yaşı TEMSİLİ; çarpma siyah ekran)",
+  "pollQ": "ANNE BABA TAZMİNAT ALDI MI?",
+  "opts": [
+   [
+    "A",
+    "Hayır, sadece eş ve çocuk alır"
+   ],
+   [
+    "B",
+    "Sadece cenaze gideri"
+   ],
+   [
+    "C",
+    "Evet, ikisine ayrı ayrı"
+   ]
+  ],
+  "dogru": "Doğru şık: C",
+  "sonuc": "SONUÇ: ANNEYE 27.058 TL · BABAYA 25.408 TL",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Ölen, davacıların evladı"
+   ],
+   [
+    "İkinci ipucu",
+    "Zarar bilirkişiyle hesaplandı"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Anne ve baba ayrı ayrı"
+   ]
+  ],
+  "reasons": [
+   [
+    "davayı kabul etti",
+    "Dava kabul edildi"
+   ],
+   [
+    "Anne için",
+    "Anne ve babaya ayrı destek tazminatı"
+   ]
+  ],
+  "hukumKey": "yirmi beş bin dört yüz sekiz lira",
+  "ders1": "Destek tazminatı <b style=\"color:#ffb15c\">yalnız eşin ve çocuğun değil.</b>",
+  "ders2": "⚠️ Evladını kaybeden<br><b style=\"color:#34c759\">anne baba da hak arayabilir.</b>",
+  "black": "OTOMOBİL<br><span style=\"color:#ff453a\">YAYAYA ÇARPTI</span>",
+  "sc": 42,
+  "upd": "upd2",
+  "tiL": 11.0,
+  "v3pre": 3.0,
+  "impKey": "yayaya çarpıyor",
+  "camKaza": "{const k=sm((t-T111.kaza)/1.5);P=new THREE.Vector3(2.5,lerp(11,13,k),lerp(27,20,k));L=new THREE.Vector3(-5.2,0,-9);f=58;}",
+  "camRest": "{const k=sm((t-T111.kaza)/1.5);P=new THREE.Vector3(2.5,lerp(11,13,k),lerp(27,20,k));L=new THREE.Vector3(-5.2,0,-9);f=58;}",
+  "camKarar": "P=new THREE.Vector3(2.5,13,20);L=new THREE.Vector3(-5.2,0,-9);f=58;",
+  "chips": "",
+  "tagsK": "tg+=tag3(st.ped,2.1,'YAYA','#ffd60a','#111')",
+  "tagsS": "tg+=tag3(st.ped,2.1,'ANNE BABAYA TAZMİNAT?','#ff453a')",
+  "hookMain": "“DESTEK TAZMİNATINI<br>SADECE EŞ VE<br><span style=\"color:#ffb15c;font-size:1.25em\">ÇOCUK</span><br>ALIR”"
+ },
+ {
+  "N": 112,
+  "kod": "KK_MIT_111",
+  "havuz": "KK_MIT_111_SEL_DERE",
+  "hookNo": "MİT #111",
+  "src": "Danıştay",
+  "stamp": "'<span style=\"display:block;background:rgba(0,0,0,.72);padding:.1em .25em\">DANIŞTAY<br>ONADI</span>'",
+  "sahne": "S[48].upd2 (27.12 yeni: buildS49 şehir içi dört şeritli bulvar + ara sokak; yağmur, ara sokaktan taşan dere suyu caddeyi basar (su seviyesi yükselir); kaskolu kırmızı otomobil yavaşlar, sel sularına kapılıp yana sürüklenir; aracın türü/rengi ve suyun yönü kararda yok, TEMSİLİ; yaralanma yok, sürüklenme gösterilir)",
+  "pollQ": "İDARE ÖDEDİ Mİ?",
+  "opts": [
+   [
+    "A",
+    "Doğal afet, dava reddedilir"
+   ],
+   [
+    "B",
+    "Zarar yarı yarıya paylaşılır"
+   ],
+   [
+    "C",
+    "İdareler tamamını öder"
+   ]
+  ],
+  "dogru": "Doğru şık: C",
+  "sonuc": "SONUÇ: 59.980 TL'NİN TAMAMI İDARELERDEN",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Dere ıslahı yapılmamış"
+   ],
+   [
+    "İkinci ipucu",
+    "Yağmur suyu sistemi yetersiz"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Asıl neden: alınmayan önlem"
+   ]
+  ],
+  "reasons": [
+   [
+    "Mahkemeye göre idareler",
+    "Su baskınında önlem alınmadı"
+   ],
+   [
+    "gerekli önlemleri almamıştı",
+    "İdarelerin hizmet kusuru"
+   ]
+  ],
+  "hukumKey": "Elli dokuz bin dokuz yüz seksen liranın",
+  "ders1": "Sel <b style=\"color:#ffb15c\">her zaman kader değil.</b>",
+  "ders2": "⚠️ Ama su basmış yola<br><b style=\"color:#34c759\">asla girme.</b>",
+  "black": "SU CADDEYİ<br><span style=\"color:#ff453a\">BASTI</span>",
+  "sc": 48,
+  "upd": "upd2",
+  "tiL": 8.0,
+  "v3pre": 3.0,
+  "impKey": "sel sularına kapılıp",
+  "camKaza": "{const c=st.car.position;P=new THREE.Vector3(c.x+12,14,c.z-18);L=new THREE.Vector3(c.x-6,0,c.z+6);f=50;}",
+  "camRest": "{const c=st.car.position;P=new THREE.Vector3(c.x+12,14,c.z-18);L=new THREE.Vector3(c.x-6,0,c.z+6);f=50;}",
+  "camKarar": "{const c=st.car.position;P=new THREE.Vector3(c.x+12,14,c.z-18);L=new THREE.Vector3(c.x-6,0,c.z+6);f=50;}",
+  "chips": "",
+  "tagsK": "tg+=tag3(st.car,1.9,'KASKOLU ARAÇ','#5ac8fa','#111');if(st.h>-.15)tg+=tag3(st.DERE,1.4,'TAŞAN DERE','#ff7a00','#111')",
+  "tagsS": "tg+=tag3(st.car,1.9,'İDARE ÖDER Mİ?','#ff453a')",
+  "hookMain": "“DERE TAŞTI,<br>SEL SÜRÜKLEDİ:<br><span style=\"color:#ffb15c;font-size:1.25em\">KADER</span><br>KİMSE ÖDEMEZ”"
+ }
+]

@@ -27,6 +27,7 @@ mk_tl.DISP.update({'beş yüz on bin lira':'510.000 lira','yetmiş bin lira':'70
 mk_tl.DISP.update({'altı yıl sekiz ay':'6 yıl 8 ay','On beş gün':'15 gün','on beş gün':'15 gün','bin iki yüz lira':'1.200 lira','on sekiz bin lira':'18.000 lira','altmış bir bin liranın':'61.000 liranın','sekizde üç':'sekizde üç (3/8)','yirmi üç bin yüz yirmi sekiz lira':'23.128 lira','sekiz parçaya':'8 parçaya'})
 mk_tl.DISP.update({'beş yıl hapse':'5 yıl hapse','yirmi dakikadır':'20 dakikadır','dört bin altı yüz kırk üç lirayı':'4.643 lirayı','yirmi beş bin üç yüz altmış dört lira':'25.364 lira','Yirmi beş bin üç yüz altmış dört lira':'25.364 lira'})
 mk_tl.DISP.update({'Yedi bin beş yüz lira':'7.500 lira','beş ay süreyle':'5 ay süreyle','yirmi altı bin sekiz yüz yirmi lira':'26.820 lira','Yirmi altı bin sekiz yüz yirmi lira':'26.820 lira','on dokuz bin dört yüz üç lirayı':'19.403 lirayı','On dokuz bin dört yüz üç liralık':'19.403 liralık'})
+mk_tl.DISP.update({'iki virgül on promil':'2,10 promil','on ay hapis':'10 ay hapis','sekiz ay on gün':'8 ay 10 gün','altı aydan iki yıla':'6 aydan 2 yıla','saat dokuz':'saat 21.00','yirmi yedi bin elli sekiz lira':'27.058 lira','yirmi beş bin dört yüz sekiz lira':'25.408 lira','elli dokuz bin dokuz yüz seksen lira':'59.980 lira','Elli dokuz bin dokuz yüz seksen liranın':'59.980 liranın'})
 mk_tl.DISP=dict(sorted(mk_tl.DISP.items(),key=lambda kv:-len(kv[0])))
 def disp(x):
   for a,b in mk_tl.DISP.items(): x=x.replace(a,b)

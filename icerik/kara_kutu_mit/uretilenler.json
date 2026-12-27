@@ -1,6 +1,6 @@
 {
- "son_mit_no": 108,
- "son_render_no": 109,
+ "son_mit_no": 111,
+ "son_render_no": 112,
  "not": "Yeni bölüm: mit_no=son_mit_no+1 (ekrandaki MİT #), render_no=son_render_no+1 (renderMit<N>, tl/mit<N>_tl.json), TTS kodu KK_MIT_<mit_no 2 hane> | 24.11.2026: MİT #15-17 için render_no 16-18 kullanıldı (iptal edilen eski #15/#16'nın render 16/17 numaraları sahnede hiç kullanılmamıştı); TTS kodları KK_MIT_15/16/17 (tamam/ içindeki eski KK_MIT_15.json üzerine yazıldı).",
  "bolumler": [
   {
@@ -1027,11 +1027,41 @@
    "sahne": "S[38].upd2 (26.12 yeni: buildS39 kavşağı sinyalizasyonsuz ve levhasız; gündüz, görüş açık; mavi sigortalı araç hızını azaltmadan kavşağa girer, yan yoldan gelen araçla çarpışır; kazanın biçimi kararda yok, TEMSİLİ; çarpma siyah ekran)",
    "ses": "KK_MIT_108__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 7/7)",
    "teslim": "2026-12-26 (islem_havuz_kk_gunluk_20261226)"
+  },
+  {
+   "kaynak": "Yargıtay 12. Ceza Dairesi, E. 2024/662, K. 2024/8086 (T. 25.12.2024) — onama (saat 21:00 sıralarında çift taraflı maddi hasarlı kaza, 2,10 promil; TCK 179/3-2; genel hükümlerle 10 ay hapis, infaz 8 ay 10 gün üzerinden; kazanın yeri/biçimi kararda yok, TEMSİLİ) — https://lexara.com.tr/karar/294389",
+   "kod": "KK_MIT_109_ALKOL_MADDI_HASAR",
+   "mit": "Alkollü kazada yaralı yoksa hapis yok, sadece trafik cezası",
+   "mit_no": 109,
+   "render_no": 110,
+   "sahne": "S[3].upd9 (#79 ile aynı TEMSİLİ sahne: gece bölünmüş yol; alkollü sürücünün beyaz otomobili yalpalar, kamyonun arkasına çarpar; çarpma siyah ekran)",
+   "ses": "KK_MIT_109__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 7/7)",
+   "teslim": "2026-12-27 (islem_havuz_kk_gunluk_20261227)"
+  },
+  {
+   "kaynak": "Yargıtay 17. Hukuk Dairesi, E. 2015/17676, K. 2018/9220 (T. 17.10.2018) — onama (ZMSS'li aracın çarptığı evlat öldü; anne 27.058,19 TL + baba 25.408,36 TL destekten yoksun kalma; yaş ve kazanın biçimi kararda yok, TEMSİLİ yaya) — https://lexara.com.tr/karar/10598598",
+   "kod": "KK_MIT_110_ANNE_BABA_DESTEK",
+   "mit": "Destek tazminatını sadece eş ve çocuk alır, anne babaya çıkmaz",
+   "mit_no": 110,
+   "render_no": 111,
+   "sahne": "S[42].upd2 (#95 ile aynı TEMSİLİ sahne, kamera daha geniş: f58, L(-5.2,0,-9); gri otomobil yayaya çarpar; çarpma siyah ekran)",
+   "ses": "KK_MIT_110__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 7/7)",
+   "teslim": "2026-12-27 (islem_havuz_kk_gunluk_20261227)"
+  },
+  {
+   "kaynak": "Danıştay İDDK, E. 2023/1047, K. 2024/668 (T. 21.03.2024) — ısrar kararının onanması, oyçokluğu (bulvarda ilerleyen kaskolu araç taşan derenin sel sularına kapıldı; dere ıslahı yok, yağmur suyu sistemi yetersiz; 59.980 TL'nin tamamı idarelerden) — https://lexara.com.tr/karar/19013908",
+   "kod": "KK_MIT_111_SEL_DERE",
+   "mit": "Dere taştı, sel aracını sürükledi: doğal afettir, kimse ödemez",
+   "mit_no": 111,
+   "render_no": 112,
+   "sahne": "S[48].upd2 (27.12 yeni: buildS49 bulvarı + ara sokak; yağmur (LineSegments), ara sokaktan taşan su + yükselen kahverengi su düzlemi, köpük şeritleri; kaskolu kırmızı otomobil yavaşlar, sele kapılıp yana sürüklenir; yaralanma yok, siyah ekran kaldırıldı (renderMit112 içinde blk satırı yamalı, gen_gunluk yeniden çalışırsa yamayı tekrarla); TEMSİLİ)",
+   "ses": "KK_MIT_111__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 7/7)",
+   "teslim": "2026-12-27 (islem_havuz_kk_gunluk_20261227)"
   }
  ],
  "ertelenen": [],
  "ertelenen_not": "10.12.2026: #55-#57 tamamlandı ve teslim edildi.",
- "son_gun": "2026-12-26: 3 yeni bölüm (#106-#108) teslim edildi.",
+ "son_gun": "2026-12-27: 3 yeni bölüm (#109-#111) teslim edildi.",
  "iptal": [
   {
    "kod": "KK_MIT_15_KACMAK",

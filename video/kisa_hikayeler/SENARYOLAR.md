@@ -59,13 +59,13 @@ gorsel: ayakkabı yakın plan her stilde; gazete kâğıdı kolajı; kar
 P01 Babamın ayakkabıları hep iki numara büyüktü. Yürürken şap şap ses çıkarırdı.
 P02 Mahallede takılırlardı. Usta, ağabeyinden mi kaldı? Babam güler geçerdi.
 P03 Ben utanırdım. Okul kapısına gelmesin isterdim.
-P04 On dört yaşımda boyum birden uzadı. Kışın ortasında ayakkabım patladı.
+P04 On dört yaşıma geldim, boyum birden uzadı. Kışın ortasında ayakkabım patladı.
 P05 O akşam babam ayakkabılarını sildi, boyadı, önüme koydu. Dene bakalım.
 P06 Tam oldu. Sanki bana alınmıştı.
 P07 Burnunda bir şey hissettim. Elimi soktum, bir tomar gazete kâğıdı çıktı. Sonra bir tane daha.
 P08 Gazetenin tarihine baktım. İki yıl öncesinin kışı.
 P09 Babam o ayakkabıyı alırken kendi ayağını ölçmemişti. Benim büyüyecek ayağımı ölçmüştü.
-P10 Ertesi sabah işe eski lastikleriyle gitti. Bahar geldi, dedi. Dışarıda kar yağıyordu.
+P10 Ertesi sabah işe eski lastikleriyle gitti. Bahar geldi, dedi. Dışarıda lapa lapa kar vardı.
 P11 Şimdi oğlum on iki yaşında. Geçen gün ayakkabı aldım.
 P12 Tezgâhtar, iki numara büyük bu size, dedi. Biliyorum, dedim.
 

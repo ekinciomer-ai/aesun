@@ -4,6 +4,10 @@ import json, subprocess, numpy as np, os, re, sys
 K = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..', sys.argv[1]); os.chdir(K); SR = 48000; TAS = '--taslak' in sys.argv
 A = json.load(open('metin_tr.json', encoding='utf-8'))['parcalar']; Y = json.load(open('ayar.json')) if os.path.exists('ayar.json') else {}; n = lambda z: max(1, len(re.sub(r'\W', '', z)))
 D = next((d for d in ('ses/metin_tr', 'ses') if os.path.exists(f'{d}/rapor_1.json')), None); R = {} if TAS else {s: json.load(open(f'{D}/rapor_{s}.json')) for s in (1, 2, 3, 4) if os.path.exists(f'{D}/rapor_{s}.json')}
+for s in (1, 2, 3, 4):      # yeniden okunan parçalar (metin_ek.json): okuma no 5-8, yalnız bunlar kullanılır
+    if R and os.path.exists(f'ses/metin_ek/rapor_{s}.json'):
+        for k, v in json.load(open(f'ses/metin_ek/rapor_{s}.json')).items():
+            R.setdefault(4 + s, {})[k] = v; [R[q].pop(k, None) for q in (1, 2, 3, 4)]
 if R: PM = np.median([r[k]['perde'] for r in R.values() for k in r])
 def al(yol, r):
     x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', yol, '-af', 'highpass=f=65', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32).astype(float)
@@ -20,8 +24,8 @@ out = [np.zeros(int(.25 * SR))]; t = .25; W = []; PT = {}
 for k, m, gap in A:
     gap = Y.get('bos', {}).get(k, gap)
     if R:
-        sm = np.median([r[k]['sure'] for r in R.values()]); puan = lambda s: R[s][k]['benzer'] - 1.2 * abs(R[s][k]['perde'] / PM - 1) - .25 * abs(R[s][k]['sure'] / sm - 1)
-        s = Y.get('sec', {}).get(k) or max(R, key=puan); r = R[s][k]['kelime']; y, a, b = al(f'{D}/{k}_{s}.mp3', r); w = dok(m, r, a, b, t, k); b_ = R[s][k]
+        sm = np.median([r[k]['sure'] for r in R.values() if k in r]); puan = lambda s: R[s][k]['benzer'] - 1.2 * abs(R[s][k]['perde'] / PM - 1) - .25 * abs(R[s][k]['sure'] / sm - 1)
+        s = Y.get('sec', {}).get(k) or max((q for q in R if k in R[q]), key=puan); r = R[s][k]['kelime']; y, a, b = al(f'{D}/{k}_{s}.mp3' if s < 5 else f'ses/metin_ek/{k}_{s - 4}.mp3', r); w = dok(m, r, a, b, t, k); b_ = R[s][k]
         print(k, 'okuma', s, 'benzer', b_['benzer'], 'perde', b_['perde'], 'sure', b_['sure'], '' if b_['benzer'] > .94 and abs(b_['perde'] / PM - 1) < .09 else '  <-- KONTROL: ' + b_['dokum'])
     else:
         w = []; u = t + .05

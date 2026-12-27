@@ -13,6 +13,7 @@ jobs:
     timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }
       - name: İş var mı
         id: k
         run: echo "n=$(ls sunucu/muzik_kuyruk/*.json 2>/dev/null | wc -l)" >> $GITHUB_OUTPUT
@@ -37,24 +38,6 @@ jobs:
         run: |
           git clone -q --depth 1 https://github.com/ACE-Music/ACE-Music-V1-Flash.git /tmp/acem
           python3 /tmp/acem/src/tools/audiocpp/install.py --backend cpu --jobs 4 --families ace_music --models /tmp/modeller --add flash-q4 2>&1 | tail -5
-      - name: Üret
+      - name: Üret (her parça bitince hemen depoya yazılır)
         if: steps.k.outputs.n != '0'
-        run: |
-          K=sunucu/muzik_kuyruk
-          for f in $K/*.json; do
-            read -r ad sure seed <<< "$(python3 -c "import json,re;j=json.load(open('$f'));a=re.sub(r'[^A-Za-z0-9_-]','_',j.get('ad') or '$(basename $f .json)');print(a, min(180,max(5,float(j.get('sure',30)))), int(j.get('seed',42)))")"
-            python3 -c "import json;j=json.load(open('$f'));open('/tmp/aciklama.txt','w').write(j['aciklama']);open('/tmp/soz.txt','w').write(j.get('soz',''))"
-            SOZ=""; [ -s /tmp/soz.txt ] && SOZ="--soz /tmp/soz.txt"
-            bas=$(date +%s)
-            if python3 $K/uret.py /tmp/modeller/audio.cpp/flash-q4.json /tmp/$ad.wav "$(cat /tmp/aciklama.txt)" $SOZ --sure $sure --seed $seed 2>&1 | grep '^NOT:' | sed 's/^NOT: *//' | while IFS= read -r l; do echo "::notice::$l"; done; [ -s /tmp/$ad.wav ]; then
-              ffmpeg -loglevel error -y -i /tmp/$ad.wav -af loudnorm=I=-16:TP=-1.5 -b:a 192k $K/cikti/$ad.mp3
-              echo "::notice::$ad hazır · $(( $(date +%s)-bas )) sn"
-            else echo "::warning::$ad üretilemedi"; fi
-            git mv "$f" $K/tamam/ 2>/dev/null || mv "$f" $K/tamam/
-          done
-      - name: Sonuçları depoya yaz
-        if: ${{ always() && steps.k.outputs.n != '0' }}
-        run: |
-          git config user.name "aesun-muzik"; git config user.email "muzik@users.noreply.github.com"
-          git add -A sunucu/muzik_kuyruk && git commit -qm "Müzik Üret: çıktılar" || exit 0
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
+        run: cp sunucu/muzik_kuyruk/calistir.sh /tmp/calistir.sh && bash /tmp/calistir.sh

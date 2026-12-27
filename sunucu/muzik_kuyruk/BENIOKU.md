@@ -12,3 +12,6 @@ Komut: Claude'a **"müzik üret: …"** yazılır. Claude buraya bir iş dosyas�
 
 Hız: işlemcide 30 sn müzik ≈ 20 dk (müziğin süresinin ~40 katı). Sunucuya yük binmez.
 Lisans: kod Apache-2.0; model ağırlıkları ACE Music v1 Flash Community License — kendi kanallarımızda ticari kullanım serbest; müzik üretimini **başkalarına hizmet olarak** sunmak ayrı lisans ister (CutkodA/Sosyal Stüdyo müşterileri için kullanılmaz).
+
+## Kayıp önleme (27.12.2026)
+`calistir.sh` her parçayı biter bitmez depoya yazar, her seferinde kuyruğun güncel hâlini okur ve biten parçayı yeniden üretmez. Parça yazılamaz ya da üretilemezse iş kırmızı biter.

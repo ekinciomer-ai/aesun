@@ -1,0 +1,554 @@
+{
+ "no": "09",
+ "ad": "donma",
+ "sahneler": {
+  "v1": {
+   "tr": [
+    "Donan parmak bir süre sonra acımaz, uyuşur.",
+    "O sırada, hücrelerin arasında buz büyür."
+   ],
+   "en": [
+    "A freezing finger stops hurting after a while. It goes numb.",
+    "Meanwhile, ice is growing between its cells."
+   ],
+   "etiket": [
+    [
+     "buz",
+     "buz kristali",
+     "ice crystal",
+     0.5,
+     0.95,
+     140,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "isik"
+    ],
+    [
+     0.5,
+     "kir"
+    ]
+   ]
+  },
+  "v2": {
+   "tr": [
+    "Deri iki derece soğuyunca bile damarlar büzülür.",
+    "Sıcak kan gövdeye çekilir. Parmağa çok az kan gider."
+   ],
+   "en": [
+    "When skin cools by just two degrees, its vessels tighten.",
+    "Warm blood retreats to your core. Very little reaches the finger."
+   ],
+   "etiket": [
+    [
+     "dam",
+     "büzülen damar",
+     "narrowing vessel",
+     0.14,
+     0.5,
+     130,
+     340
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "isik"
+    ],
+    [
+     0.5,
+     "islak"
+    ]
+   ],
+   "sayac": [
+    [
+     0.52,
+     0.97,
+     [
+      "−2 °C",
+      "damarlar büzülmeye başlar"
+     ],
+     [
+      "−2 °C",
+      "vessels start to tighten"
+     ]
+    ]
+   ]
+  },
+  "v11": {
+   "tr": [
+    "Soğuk haberi beyne ulaşır. Hipotalamus, kaslara titreme emri yollar.",
+    "Titreyen kaslar, dinlenmeye göre beş kata kadar çok ısı üretir."
+   ],
+   "en": [
+    "The cold signal reaches your brain. The hypothalamus orders you to shiver.",
+    "Shivering muscles can make up to five times your resting heat."
+   ],
+   "etiket": [
+    [
+     "hipotalamus",
+     "hipotalamus",
+     "hypothalamus",
+     0.28,
+     0.52,
+     -60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "isik"
+    ],
+    [
+     0.34,
+     "tik"
+    ],
+    [
+     0.6,
+     "vurus"
+    ]
+   ],
+   "sayac": [
+    [
+     0.62,
+     0.97,
+     [
+      "5 kata kadar",
+      "daha çok ısı"
+     ],
+     [
+      "up to 5×",
+      "more heat"
+     ]
+    ]
+   ],
+   "yakin": false
+  },
+  "v8": {
+   "tr": [
+    "Beş on dakika sonra, parmaktaki damarlar kısa süreliğine açılır.",
+    "Sıcak kan dalga dalga gelir. Ama soğuk sürerse bu koruma yetmez."
+   ],
+   "en": [
+    "After five to ten minutes, the finger's vessels open again for a moment.",
+    "Warm blood comes in waves. But if the cold goes on, that isn't enough."
+   ],
+   "etiket": [
+    [
+     "dam",
+     "açılan damar",
+     "opening vessel",
+     0.12,
+     0.46,
+     -130,
+     340
+    ]
+   ],
+   "efekt": [
+    [
+     0.14,
+     "islak"
+    ],
+    [
+     0.5,
+     "islak"
+    ]
+   ],
+   "sayac": [
+    [
+     0.5,
+     0.95,
+     [
+      "5–10 dk",
+      "sonra ilk ısınma dalgası"
+     ],
+     [
+      "5–10 min",
+      "until the first warm wave"
+     ]
+    ]
+   ]
+  },
+  "v3": {
+   "tr": [
+    "Isı düşmeye devam eder ve dokudaki su donar.",
+    "Yavaş donmada ilk kristaller, hücrelerin içinde değil, arasında büyür."
+   ],
+   "en": [
+    "The temperature keeps falling, and water in the tissue freezes.",
+    "In slow freezing, the first crystals grow between the cells, not inside them."
+   ],
+   "etiket": [
+    [
+     "huc",
+     "hücre",
+     "cell",
+     0.08,
+     0.4,
+     -130,
+     -350
+    ],
+    [
+     "buz",
+     "buz",
+     "ice",
+     0.5,
+     0.95,
+     130,
+     350
+    ]
+   ],
+   "efekt": [
+    [
+     0.3,
+     "kir"
+    ],
+    [
+     0.56,
+     "kir"
+    ]
+   ]
+  },
+  "v4": {
+   "tr": [
+    "Buz yalnızca suyu alır. Geriye çok tuzlu bir sıvı kalır.",
+    "Bu sıvı, hücrenin içindeki suyu dışarı çeker. Hücre büzüşür."
+   ],
+   "en": [
+    "Ice takes only the water. What's left behind is a very salty fluid.",
+    "That fluid pulls water out of the cell, and the cell shrivels."
+   ],
+   "etiket": [
+    [
+     "tuz",
+     "tuzlu sıvı",
+     "salty fluid",
+     0.12,
+     0.46,
+     130,
+     -350
+    ],
+    [
+     "huc",
+     "büzüşen hücre",
+     "shrinking cell",
+     0.56,
+     0.95,
+     -130,
+     360
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "isik"
+    ],
+    [
+     0.52,
+     "islak"
+    ]
+   ]
+  },
+  "v5": {
+   "tr": [
+    "Kristaller hücre zarlarını da yaralar.",
+    "Doku sertleşir. Deri soluk, soğuk ve hissiz kalır."
+   ],
+   "en": [
+    "The crystals wound the cell membranes too.",
+    "The tissue hardens. The skin turns pale, cold and numb."
+   ],
+   "etiket": [
+    [
+     "buz",
+     "buz kristalleri",
+     "ice crystals",
+     0.08,
+     0.46,
+     130,
+     340
+    ],
+    [
+     "der",
+     "sert, soluk deri",
+     "hard, pale skin",
+     0.54,
+     0.95,
+     -120,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "kir"
+    ],
+    [
+     0.5,
+     "kir"
+    ]
+   ]
+  },
+  "v12": {
+   "tr": [
+    "Sinirler noradrenalin salar. Damarlar daralır, tansiyon yükselir.",
+    "Bütün vücut aşırı soğursa, kalp ve nefes yavaşlar, bilinç bulanır."
+   ],
+   "en": [
+    "Nerves release noradrenaline. Vessels tighten, and blood pressure climbs.",
+    "If the whole body gets too cold, heart and breathing slow down, and thinking gets cloudy."
+   ],
+   "etiket": [
+    [
+     "omurilik",
+     "noradrenalin",
+     "noradrenaline",
+     0.08,
+     0.36,
+     -170,
+     -330
+    ],
+    [
+     "kalp",
+     "kalp yavaşlar",
+     "heart slows",
+     0.58,
+     0.86,
+     130,
+     350
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "isik"
+    ],
+    [
+     0.56,
+     "tik"
+    ],
+    [
+     0.72,
+     "tik"
+    ],
+    [
+     0.9,
+     "tik"
+    ]
+   ],
+   "yakin": false
+  },
+  "v13": {
+   "tr": [
+    "Kan gövdede toplanınca, vücut bunu fazla sıvı gibi algılar.",
+    "Böbrekler daha çok idrar üretir. Üşüyünce tuvalete koşman biraz bundandır."
+   ],
+   "en": [
+    "With blood packed into your core, the body reads it as too much fluid.",
+    "So the kidneys make more urine, and you need the bathroom."
+   ],
+   "etiket": [
+    [
+     "bobrek",
+     "böbrek",
+     "kidney",
+     0.44,
+     0.72,
+     120,
+     -340
+    ],
+    [
+     "mesane",
+     "mesane",
+     "bladder",
+     0.74,
+     0.97,
+     -130,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "islak"
+    ],
+    [
+     0.46,
+     "isik"
+    ],
+    [
+     0.72,
+     "islak"
+    ]
+   ],
+   "yakin": false
+  },
+  "v9": {
+   "tr": [
+    "Buz çözülürken ikinci hasar başlar. Kan geri döner, damar duvarı iltihaplanır.",
+    "Küçük pıhtılar ince damarları tıkar. Doku yine kansız kalır."
+   ],
+   "en": [
+    "Thawing brings a second wave of damage. Blood returns, and vessel walls become inflamed.",
+    "Tiny clots plug the smallest vessels. The tissue is starved of blood again."
+   ],
+   "etiket": [
+    [
+     "duv",
+     "iltihaplı duvar",
+     "inflamed wall",
+     0.16,
+     0.48,
+     -130,
+     -350
+    ],
+    [
+     "pih",
+     "pıhtı",
+     "clot",
+     0.6,
+     0.95,
+     130,
+     350
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "islak"
+    ],
+    [
+     0.6,
+     "tik"
+    ]
+   ]
+  },
+  "v6": {
+   "tr": [
+    "Donan yeri ovma, ateşe tutma. Hastanede ılık suya konur.",
+    "Yeniden donma tehlikesi varsa çözme. İkinci donma daha çok zarar verir."
+   ],
+   "en": [
+    "Don't rub it, and don't hold it near a fire. Hospitals use warm water.",
+    "If it could freeze again, don't thaw it. Refreezing does even more harm."
+   ],
+   "etiket": [
+    [
+     "su",
+     "ılık su",
+     "warm water",
+     0.3,
+     0.6,
+     130,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.24,
+     "islak"
+    ],
+    [
+     0.6,
+     "kir"
+    ]
+   ],
+   "sayac": [
+    [
+     0.3,
+     0.6,
+     [
+      "37–39 °C",
+      "ılık su"
+     ],
+     [
+      "37–39 °C",
+      "warm water"
+     ]
+    ]
+   ]
+  },
+  "v7": {
+   "tr": [
+    "Kabarcıklar saatler sonra çıkabilir. Hasarın sınırı, günler sonra belli olur.",
+    "Deri sert ve donmuşsa bekleme. Hemen yüz on ikiyi ara."
+   ],
+   "en": [
+    "Blisters can appear hours later. The full damage may only show after days.",
+    "If the skin is hard and frozen, don't wait. Call emergency services."
+   ],
+   "etiket": [
+    [
+     "kab",
+     "kabarcık",
+     "blister",
+     0.14,
+     0.5,
+     120,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "islak"
+    ],
+    [
+     0.62,
+     "isik"
+    ]
+   ],
+   "sayac": [
+    [
+     0.12,
+     0.46,
+     [
+      "4–6 saat",
+      "kabarcıkların çıkması"
+     ],
+     [
+      "4–6 hours",
+      "until blisters form"
+     ]
+    ]
+   ]
+  }
+ },
+ "baslik": {
+  "tr": "Parmak donunca içeride ne olur? 🧊 #shorts",
+  "en": "What happens inside a freezing finger 🧊 #shorts"
+ },
+ "aciklama": {
+  "tr": "Soğukta damarlar büzülür, beyin titreme emri verir, hücrelerin arasında buz büyür ve hücrelerin suyunu çeker. Buz çözülürken de iltihap ve küçük pıhtılar yeni hasar yapar. Kalp, akciğer ve böbrekler de soğuğa tepki verir.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Bilgilendirme amaçlıdır, tıbbi tavsiye değildir. Donma şüphesinde sağlık yardımı al.\nKaynaklar: MSD Manual (Frostbite, Hypothermia), NHS (Frostbite), PMC8465633 ve PMC4650908 (donma), PMC9467591 ve PMC11837704 (soğuğa tepki, titreme), Daanen 2003 (parmakta soğuk damar açılması).",
+  "en": "In the cold, vessels tighten, the brain orders shivering, and ice grows between cells and pulls the water out of them. Thawing brings inflammation and tiny clots. The heart, lungs and kidneys respond to cold too.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. For information only, not medical advice. Get medical help if you suspect frostbite.\nSources: MSD Manual (Frostbite, Hypothermia), NHS (Frostbite), PMC8465633 and PMC4650908 (frostbite), PMC9467591 and PMC11837704 (cold responses, shivering), Daanen 2003 (cold-induced vasodilation)."
+ },
+ "etiketler": {
+  "tr": [
+   "donma",
+   "soğuk ısırığı",
+   "buz kristali",
+   "titreme",
+   "hipotalamus",
+   "insan vücudu",
+   "biyoloji",
+   "3d animasyon",
+   "kozmos lab"
+  ],
+  "en": [
+   "frostbite",
+   "ice crystals",
+   "cold",
+   "shivering",
+   "hypothalamus",
+   "human body",
+   "biology",
+   "3d animation",
+   "kozmos lab"
+  ]
+ },
+ "ton": 2
+}

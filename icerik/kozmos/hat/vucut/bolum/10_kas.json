@@ -1,0 +1,577 @@
+{
+ "no": "10",
+ "ad": "kas",
+ "sahneler": {
+  "v1": {
+   "tr": [
+    "Kas, ağırlık kaldırırken değil, sonrasında büyür.",
+    "Yeni protein, antrenman bittikten sonra saatlerce örülür."
+   ],
+   "en": [
+    "Muscle doesn't grow while you lift. It grows afterward.",
+    "New protein keeps being built for hours after the workout."
+   ],
+   "etiket": [
+    [
+     "paz",
+     "pazı kası",
+     "biceps",
+     0.12,
+     0.5,
+     -140,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "vurus"
+    ],
+    [
+     0.55,
+     "isik"
+    ]
+   ]
+  },
+  "v2": {
+   "tr": [
+    "Kas, demet demet liflerden oluşur. Her lif, tek bir uzun hücredir.",
+    "Lifin içi, miyofibril denen kasılan ipliklerle doludur."
+   ],
+   "en": [
+    "Muscle is made of bundles of fibers. Each fiber is one long cell.",
+    "Inside, it's packed with contracting threads called myofibrils."
+   ],
+   "etiket": [
+    [
+     "lif",
+     "kas lifi",
+     "muscle fiber",
+     0.14,
+     0.5,
+     -130,
+     -350
+    ],
+    [
+     "mf",
+     "miyofibril",
+     "myofibril",
+     0.58,
+     0.95,
+     130,
+     340
+    ]
+   ],
+   "efekt": [
+    [
+     0.14,
+     "tik"
+    ],
+    [
+     0.58,
+     "tik"
+    ]
+   ]
+  },
+  "v11": {
+   "tr": [
+    "Emir beyinden gelir. Ağırlık arttıkça daha çok sinir hücresi devreye girer.",
+    "İlk haftalarda gücün en çok bu sinir ayarıyla artar."
+   ],
+   "en": [
+    "The order comes from your brain. Heavier weight calls up more nerve cells.",
+    "In the first weeks, much of your new strength comes from this tuning."
+   ],
+   "etiket": [
+    [
+     "beyin",
+     "emir",
+     "command",
+     0.06,
+     0.26,
+     -60,
+     -330
+    ],
+    [
+     "omurilik",
+     "sinir hücreleri",
+     "nerve cells",
+     0.32,
+     0.6,
+     -200,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "isik"
+    ],
+    [
+     0.36,
+     "tik"
+    ],
+    [
+     0.46,
+     "tik"
+    ],
+    [
+     0.56,
+     "tik"
+    ]
+   ],
+   "yakin": false
+  },
+  "v3": {
+   "tr": [
+    "Ağırlık, lifi iki uçtan gerer.",
+    "Hücrenin zarı ve iskeleti bu gerilmeyi algılar, içeriye sinyal yollar."
+   ],
+   "en": [
+    "The weight pulls the fiber from both ends.",
+    "The cell's membrane and skeleton sense that tension, and send a signal inside."
+   ],
+   "etiket": [
+    [
+     "alg",
+     "gerilme algılayıcısı",
+     "tension sensor",
+     0.42,
+     0.94,
+     120,
+     -350
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "vurus"
+    ],
+    [
+     0.46,
+     "isik"
+    ]
+   ]
+  },
+  "v8": {
+   "tr": [
+    "Sinyal, em tor adlı protein anahtarını açar.",
+    "Ribozomlar çalışmaya başlar. Amino asitleri tek tek dizip yeni protein yapar."
+   ],
+   "en": [
+    "The signal switches on a protein called em-tor.",
+    "Ribosomes get to work. They link amino acids one by one, into new protein."
+   ],
+   "etiket": [
+    [
+     "mtor",
+     "mTOR",
+     "mTOR",
+     0.08,
+     0.4,
+     -120,
+     -350
+    ],
+    [
+     "rib",
+     "ribozom",
+     "ribosome",
+     0.5,
+     0.94,
+     130,
+     350
+    ]
+   ],
+   "efekt": [
+    [
+     0.14,
+     "tik"
+    ],
+    [
+     0.44,
+     "isik"
+    ]
+   ]
+  },
+  "v4": {
+   "tr": [
+    "Dört saat sonra protein yapımı yüzde elli artar. Bir gün sonra iki katına çıkar.",
+    "Otuz altıncı saatte neredeyse normale döner."
+   ],
+   "en": [
+    "Four hours later, protein building is up fifty percent. After a day, it has doubled.",
+    "By hour thirty-six, it's almost back to normal."
+   ],
+   "etiket": [
+    [
+     "pro",
+     "yeni protein",
+     "new protein",
+     0.1,
+     0.4,
+     130,
+     360
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "tik"
+    ],
+    [
+     0.36,
+     "tik"
+    ],
+    [
+     0.68,
+     "islak"
+    ]
+   ],
+   "sayac": [
+    [
+     0.06,
+     0.34,
+     [
+      "+%50",
+      "4 saat sonra"
+     ],
+     [
+      "+50%",
+      "after 4 hours"
+     ]
+    ],
+    [
+     0.36,
+     0.64,
+     [
+      "+%109",
+      "24 saat sonra"
+     ],
+     [
+      "+109%",
+      "after 24 hours"
+     ]
+    ],
+    [
+     0.68,
+     0.97,
+     [
+      "≈ normal",
+      "36 saat sonra"
+     ],
+     [
+      "≈ normal",
+      "after 36 hours"
+     ]
+    ]
+   ]
+  },
+  "v5": {
+   "tr": [
+    "Yeni proteinler, yeni miyofibriller kurar.",
+    "Yedi haftalık bir çalışmada, hızlı liflerdeki iplikler yüzde on iki arttı. Lif kalınlaştı."
+   ],
+   "en": [
+    "The new proteins form new myofibrils.",
+    "In a seven-week study, fast fibers gained twelve percent more of them, and got thicker."
+   ],
+   "etiket": [
+    [
+     "yeni",
+     "yeni miyofibril",
+     "new myofibril",
+     0.12,
+     0.48,
+     130,
+     350
+    ]
+   ],
+   "efekt": [
+    [
+     0.14,
+     "tik"
+    ],
+    [
+     0.26,
+     "tik"
+    ],
+    [
+     0.52,
+     "isik"
+    ]
+   ],
+   "sayac": [
+    [
+     0.52,
+     0.97,
+     [
+      "+%12",
+      "miyofibril, 7 haftada"
+     ],
+     [
+      "+12%",
+      "myofibrils in 7 weeks"
+     ]
+    ]
+   ]
+  },
+  "v9": {
+   "tr": [
+    "Lifin kenarında yedek hücreler bekler. Bunlara uydu hücre denir.",
+    "Zorlanınca uyanıp çoğalır, life katılır ve yeni çekirdek verirler."
+   ],
+   "en": [
+    "Backup cells wait at the edge of the fiber. They're called satellite cells.",
+    "Strain wakes them. They multiply, join the fiber, and give it new nuclei."
+   ],
+   "etiket": [
+    [
+     "uy",
+     "uydu hücre",
+     "satellite cell",
+     0.1,
+     0.46,
+     -130,
+     -350
+    ],
+    [
+     "cek",
+     "yeni çekirdek",
+     "new nucleus",
+     0.7,
+     0.96,
+     130,
+     350
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "isik"
+    ],
+    [
+     0.5,
+     "tik"
+    ],
+    [
+     0.72,
+     "islak"
+    ]
+   ]
+  },
+  "v12": {
+   "tr": [
+    "Kalp hızlanır, nefes sıklaşır. Kan, çalışan kasa yönlendirilir.",
+    "Hipofiz bezi büyüme hormonu salar. Bir saatte eski düzeyine iner."
+   ],
+   "en": [
+    "Your heart and breathing speed up. Blood is sent to the working muscle.",
+    "The pituitary releases growth hormone. Within an hour, it's back down."
+   ],
+   "etiket": [
+    [
+     "kalp",
+     "kalp hızlanır",
+     "heart speeds up",
+     0.08,
+     0.34,
+     130,
+     -340
+    ],
+    [
+     "hipofiz",
+     "hipofiz: büyüme hormonu",
+     "pituitary: growth hormone",
+     0.58,
+     0.95,
+     -40,
+     -340
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "tik"
+    ],
+    [
+     0.14,
+     "tik"
+    ],
+    [
+     0.22,
+     "tik"
+    ],
+    [
+     0.58,
+     "isik"
+    ]
+   ],
+   "yakin": false
+  },
+  "v13": {
+   "tr": [
+    "Zorlanan kas laktat üretir. Kalp ve kaslar bunun çoğunu yakıt olarak kullanır.",
+    "Kalanını karaciğer yeniden şekere çevirir."
+   ],
+   "en": [
+    "Working muscle makes lactate. The heart and muscles burn most of it as fuel.",
+    "The liver turns the rest back into sugar."
+   ],
+   "etiket": [
+    [
+     "kalp",
+     "laktat yakar",
+     "burns lactate",
+     0.26,
+     0.5,
+     130,
+     340
+    ],
+    [
+     "karaciger",
+     "laktattan şeker",
+     "lactate to sugar",
+     0.6,
+     0.95,
+     -60,
+     -360
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "islak"
+    ],
+    [
+     0.3,
+     "tik"
+    ],
+    [
+     0.62,
+     "isik"
+    ]
+   ],
+   "yakin": false
+  },
+  "v6": {
+   "tr": [
+    "Lif sayın pek artmaz. Var olan lifler kalınlaşır.",
+    "Bunun tuğlası, yediğin proteinden gelen amino asitlerdir."
+   ],
+   "en": [
+    "You don't really gain more fibers. The ones you have get thicker.",
+    "The bricks are amino acids, from the protein you eat."
+   ],
+   "etiket": [
+    [
+     "lif",
+     "kalınlaşan lif",
+     "thickening fiber",
+     0.12,
+     0.48,
+     -130,
+     -350
+    ],
+    [
+     "am",
+     "amino asit",
+     "amino acid",
+     0.6,
+     0.95,
+     130,
+     350
+    ]
+   ],
+   "efekt": [
+    [
+     0.14,
+     "islak"
+    ],
+    [
+     0.58,
+     "tik"
+    ]
+   ]
+  },
+  "v7": {
+   "tr": [
+    "Kas yapmak için önerilen protein, günde kilo başına yaklaşık bir virgül altı gramdır.",
+    "Aynı kası her gün zorlama, dinlendir. Ağrı keskinse dur."
+   ],
+   "en": [
+    "To build muscle, aim for about one point six grams of protein per kilo a day.",
+    "Don't push the same muscle every day. Rest it, and stop if the pain is sharp."
+   ],
+   "etiket": [
+    [
+     "paz",
+     "dinlenen kas",
+     "resting muscle",
+     0.56,
+     0.95,
+     -140,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "isik"
+    ],
+    [
+     0.52,
+     "vurus"
+    ]
+   ],
+   "sayac": [
+    [
+     0.08,
+     0.48,
+     [
+      "≈1,6 g/kg",
+      "günlük protein"
+     ],
+     [
+      "≈1.6 g/kg",
+      "protein per day"
+     ]
+    ]
+   ]
+  }
+ },
+ "baslik": {
+  "tr": "Kas aslında ne zaman büyür? 💪 #shorts",
+  "en": "When does muscle actually grow? 💪 #shorts"
+ },
+ "aciklama": {
+  "tr": "Ağırlık kas lifini gerer, hücre bu gerilmeyi algılar, mTOR anahtarı açılır ve ribozomlar yeni protein yapar. Bu yapım 24. saatte zirveye çıkar. Uydu hücreler life yeni çekirdek verir, lif kalınlaşır. Beyin, kalp, hipofiz ve karaciğer de işin içindedir.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Bilgilendirme amaçlıdır, kişisel antrenman ya da beslenme tavsiyesi değildir.\nKaynaklar: MacDougall 1995 (protein yapımı zamanı), PMC10625844 (kas büyümesi derlemesi), eLife 92674 (miyofibril sayısı), PMC6441907 (motor nöronlar), PMC7844366 (hormonlar), PMC7461129 (laktat ve karaciğer), PMC5852756 (protein miktarı).",
+  "en": "Weight stretches the muscle fiber, the cell senses the tension, mTOR switches on and ribosomes build new protein, peaking around 24 hours. Satellite cells donate new nuclei and the fiber thickens. The brain, heart, pituitary and liver all take part.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. For information only, not personal training or diet advice.\nSources: MacDougall 1995 (time course of protein synthesis), PMC10625844 (hypertrophy review), eLife 92674 (myofibril number), PMC6441907 (motor neurons), PMC7844366 (hormones), PMC7461129 (lactate and liver), PMC5852756 (protein intake)."
+ },
+ "etiketler": {
+  "tr": [
+   "kas",
+   "kas nasıl büyür",
+   "antrenman",
+   "protein",
+   "mTOR",
+   "uydu hücre",
+   "insan vücudu",
+   "biyoloji",
+   "3d animasyon",
+   "kozmos lab"
+  ],
+  "en": [
+   "muscle growth",
+   "hypertrophy",
+   "workout",
+   "protein",
+   "mTOR",
+   "satellite cells",
+   "human body",
+   "biology",
+   "3d animation",
+   "kozmos lab"
+  ]
+ },
+ "ton": 4
+}

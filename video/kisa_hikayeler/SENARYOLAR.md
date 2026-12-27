@@ -58,7 +58,7 @@ muzik: warm acoustic guitar and soft strings, humble, winter mood, gentle hope
 gorsel: ayakkabı yakın plan her stilde; gazete kâğıdı kolajı; kar
 P01 Babamın ayakkabıları hep iki numara büyüktü. Yürürken şap şap ses çıkarırdı.
 P02 Mahallede takılırlardı. Usta, ağabeyinden mi kaldı? Babam güler geçerdi.
-P03 Ben utanırdım. Okul kapısına gelmesin isterdim.
+P03 Ben utanırdım. Baba, derdim, okulun kapısına gelme.
 P04 On dört yaşıma geldim, boyum birden uzadı. Kışın ortasında ayakkabım patladı.
 P05 O akşam babam ayakkabılarını sildi, boyadı, önüme koydu. Dene bakalım.
 P06 Tam oldu. Sanki bana alınmıştı.

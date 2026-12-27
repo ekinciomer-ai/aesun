@@ -26,7 +26,7 @@ s('s03','Şekline dikkat et. İki ucu da yuvarlak ve kapalı. Uzun kenarlar bile
   c('PS',(735,1370,.86),(650,1370,1.12),[['hafif kavis',*KAV[4],-190,-60,.9,99,'n']],kelime='Uzun',sert=1,cizgi=[[list(q) for q in KAV],.1,0])),
 s('s04','Yarışçılar, uçlardaki kemerli tünellerden çıkıyor. Koşu, güreş, disk, cirit.',
   c('TS',(765,1330,.86),P('TS','agiz',1.25,0,60),[E('TS','kemerli tünel','tunel',60,-260,'kemerli')]),
-  c('YS',(720,1420,1.0),(760,1420,1.12),[E('YS','güreş','gures',140,180,'güreş,'),E('YS','disk','disk',160,-190,'disk,'),E('YS','cirit','cirit',-60,-210,'cirit.')],kelime='güreş,')),
+  c('YS',(850,1400,.86),(860,1420,.92),[E('YS','güreş','gures',140,180,'güreş,'),E('YS','disk','disk',160,-190,'disk,'),E('YS','cirit','cirit',-60,-210,'cirit.')],kelime='güreş,')),
 s('s05','Şimdi basamaklara yaklaşalım. Taşlara yazılar kazınmış. Burası kuyumcuların yeri, şurası dericilerin. Yani koltuklar, o gün de ayrılmış.',
   c('BS',(765,1330,.78),(765,1400,1.0)),
   c('BS',P('BS','kuyum',1.7,150,30),P('BS','kuyum',1.95,100,20),[['topos: yer',N('BS','kuyum')[0],N('BS','kuyum')[1]+62,120,240,.5,99,'n']],kelime='Taşlara',sert=1),

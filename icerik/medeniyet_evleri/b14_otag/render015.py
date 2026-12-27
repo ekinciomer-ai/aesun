@@ -7,6 +7,11 @@ M['alev']=mat('alev',(1.,.62,.16),.6);karis('cayir',(.52,.60,.26),(.38,.50,.20),
 GO_=dict(gunes=(-.52,-.62,.58),guc=4.0,gg=.9)
 REN=('bordo','lacivert','sari','kahve','yesil','turkuaz')
 KOL=(((.15,-.5),(.1,-.5)),((.8,.0),(.1,-.5)),((.5,-.2),(.5,-.2)),((.8,-.55),(.8,-.55)),((.75,.25),(.75,.25)),((.1,-.5),(.6,.55)))
+def sac_ac(x,y,z,g,b,n0):   # kadın ve çocukta saçın çeneyi kaplayan önünü aç
+    import bmesh
+    for o in OB[n0:]:
+        if o.data.materials[0]!=M['sac']:continue
+        bm=bmesh.new();bm.from_mesh(o.data);c,s=cos(g),sin(g);bmesh.ops.delete(bm,geom=[v for v in bm.verts if -(v.co.x-x)*s+(v.co.y-y)*c<b*.020 and v.co.z-z<b*.950],context='VERTS');bm.to_mesh(o.data);bm.free()
 def yuz(x,y,z,g,b):
     t=L();[t.torna([(.001,-.011),(.011,0),(.001,.011)],s*b*.0185,-b*.0525,8) for s in(-1,1)];t.v=[(X,Y,Z+b*.922) for X,Y,Z in t.v]
     for s in(-1,1):t.kutu(*sorted((s*b*.008,s*b*.032)),-b*.0555,-b*.046,b*.9345,b*.9385)
@@ -18,10 +23,10 @@ def giysi(x,y,z,g,i,b,yk):   # börk ya da başörtü, kaftan şeridi, kollar
         t.torna([(b*.066,b*.940),(b*.072,b*.965),(b*.066,b*.985)],0,0,16);t.tasi(x,y,z,g).ob('kahve',90+i%6,False);t=L();t.torna([(b*.060,b*.98),(b*.040,b*1.05),(.008,b*1.10)],0,0,16);t.tasi(x,y,z,g).ob(REN[(i+2)%6],90+i%6)
 def kisi(x,y,z,g,i=0,k=0,b=1.64,e=0,yk=False):
     if yk:yuz(x,y,z,g,b)
-    insan(x,y,z,g,REN[i%6],90+i%6,KOL[k],b,e,.08,.98 if i%2 else .82);giysi(x,y,z,g,i,b,yk) if not e else None
+    n0=len(OB);insan(x,y,z,g,REN[i%6],90+i%6,KOL[k],b,e,.08,.98 if i%2 else .82);(sac_ac(x,y,z,g,b,n0) if i%2 and not e else 0);giysi(x,y,z,g,i,b,yk) if not e else None
 def oturan(x,y,z,g,i=0,k=2,b=1.64,yk=True):   # bağdaş kurmuş kişi
     dz=-b*.40;t=L();t.torna([(.10,.0),(.40,.03),(.42,.12),(.30,.24),(.16,.32)],0,-.10,22,lambda a,q:1+.10*abs(cos(a))+.03*sin(9*a));t.tasi(x,y,z,g).ob(REN[i%6],90+i%6)
-    n0=len(OB);insan(x,y,z+dz,g,REN[i%6],90+i%6,KOL[k],b,0,.0,.45);giysi(x,y,z+dz,g,i,b,yk)
+    n0=len(OB);insan(x,y,z+dz,g,REN[i%6],90+i%6,KOL[k],b,0,.0,.45);(sac_ac(x,y,z+dz,g,b,n0) if i%2 else 0);giysi(x,y,z+dz,g,i,b,yk)
     for o in OB[n0:]:   # zemin altında kalan bacakları at
         me=o.data;import bmesh;bm=bmesh.new();bm.from_mesh(me);bmesh.ops.delete(bm,geom=[v for v in bm.verts if v.co.z<z+.02],context='VERTS');bm.to_mesh(me);bm.free()
     if yk:yuz(x,y,z+dz,g,b)
@@ -218,14 +223,16 @@ SON=((-14,-72,27),(2,24,1.),47);Yw=lambda u:(lambda a:((-14-26*a,-72-34*a,27+15*
 if ad in('VO','GO','UO'):
     kam(*SON,20000);genisO(ad=='UO')
     bitir(dict(mer=(4,24,5),ev=(4,20,5),otag=(4,24,11 if ad=='UO' else 7),suru=(-22,-34,1),at=(30,-44,2),y1=(-6,9,3),y2=(17,11,3),y3=(-12,40,8),y4=(35,34,8),y5=(-24,40,8)),**GO_,YOL=Yw if len(sys.argv)>4 else None)
-elif ad in('K0','K1','K2','K3','K4','BK'):   # BK: bugün, ziyaretçilerle
-    BG=ad=='BK'   # aynı kamera: ev adım adım kurulur
-    r=random.Random(5);kam((-3.2,-10.6,3.7),(.1,0,1.55),31);h0=lambda x,y:.05*noise.noise(Vector((x*.4,y*.4,1)))-.03+max(0,y-14)*.02;d_=9 if BG else int(ad[1])
+elif ad in('K0','K1','K2','K3','K4','BK','KX'):   # BK: bugün, ziyaretçilerle
+    BG=ad=='BK';BOS=ad=='KX'   # KX: göçten sonra boş yer
+      # aynı kamera: ev adım adım kurulur
+    r=random.Random(5);kam((-3.2,-10.6,3.7),(.1,0,1.55),31);h0=lambda x,y:.05*noise.noise(Vector((x*.4,y*.4,1)))-.03+max(0,y-14)*.02;d_=9 if BG else 0 if BOS else int(ad[1])
     v=[];n=120;[v.append((x,y,h0(x,y))) for y in(-16+i*136/(n-1) for i in range(n)) for x in(-60+j*120/(n-1) for j in range(n))];ob('z',v,[(j*n+i,j*n+i+1,j*n+n+i+1,j*n+n+i) for j in range(n-1) for i in range(n-1)],'cayiry',6,False);dag_kar()
     T().torna([(3.12,-.05),(3.12,.012),(.01,.014)],0,0,40).ob('toprakd',7)
-    if d_:yurt(0,0,.012,0,2.9,30,{1:1,2:2,3:3,4:9,9:9}[d_],True)
-    for i,(x,y,g) in enumerate(((-13,20,.7),(12,24,-.6),(-24,34,.5),(24,36,-.7),(3,42,0))):yurt(x,y,h0(x,y),g,2.9,120+i*32 if i<4 else 90+0*i,9,False,('kece','kece2')[i%2],1.,('bordo','lacivert')[i%2])
+    if d_:yurt(0,0,.012,0,2.9,40,{1:1,2:2,3:3,4:9,9:9}[d_],True)
+    for i,(x,y,g) in () if BOS else enumerate(((-13,20,.7),(12,24,-.6),(-24,34,.5),(24,36,-.7),(3,42,0))):yurt(x,y,h0(x,y),g,2.9,120+i*32 if i<4 else 90+0*i,9,False,('kece','kece2')[i%2],1.,('bordo','lacivert')[i%2])
     # yerdeki malzeme (kullanıldıkça azalır)
+    if BOS:d_=9
     if d_<2:
         t=T();[kapsul(t,(3.7+.05*(i%3),-3.4+i*.045,.05+.05*(i%4)),(5.1+.05*(i%3),-3.3+i*.045,.05+.05*(i%4)),.02,.02,6) for i in range(30)];t.ob('odun2',15)
     if d_<3:t=T();[kapsul(t,(-6.1,-2.4+i*.05,.04+.05*(i%4)),(-3.7,-2.9+i*.05,.04+.05*(i%4)),.022,.022,6) for i in range(34)];t.ob('kizil',16);cember_(-3.6,-4.3,.08,.2,.66,'kizil',17)
@@ -235,8 +242,9 @@ elif ad in('K0','K1','K2','K3','K4','BK'):   # BK: bugün, ziyaretçilerle
         t.ob('kece',18,False)
     if d_<1:t=T().kutu(-1.9,-.6,-4.9,-4.8,.0,.10);t.ob('kizil',19) if 0 else None
     for i,(x,y,g) in enumerate(((-3.9,-3.4,pi-.7),(-4.8,-2.7,pi-.9),(1.9,-4.6,pi+.4),(4.6,-2.2,1.9),(-9.4,3.2,.7))):(bb.turist(x,y,0,i,g) if BG else 0)
-    for x,y,g,i,k,e in () if BG else ((-4.6,-1.2,-1.9+pi,0,2,0),(4.7,-.8,1.7+pi,1,2,0),(-2.7,-5.6,2.6,3,1,0),(2.6,-5.9,-2.6,2,1,0),(-5.6,-4.7,2.2,4,0,0)):kisi(x,y,0,g,i,k,1.64,e,True)
-    P=[(r.uniform(-26,-9),r.uniform(12,30)) for _ in range(12)]+[(r.uniform(8,26),r.uniform(10,18)) for _ in range(12)];suru([(x,y,h0(x,y),r.random()*6,1.) for x,y in P]);at(6.6,6.4,0,.9,1);at(8.4,7.6,0,1.3,0)
+    for x,y,g,i,k,e in () if BG or BOS else ((-4.6,-1.2,-1.9+pi,0,2,0),(4.7,-.8,1.7+pi,1,2,0),(-2.7,-5.6,2.6,3,1,0),(2.6,-5.9,-2.6,2,1,0),(-5.6,-4.7,2.2,4,0,0)):kisi(x,y,0,g,i,k,1.64,e,True)
+    if BOS:t=T();[tirtik(t,.5*cos(a)-.1,.5*cos(a)+.1,.5*sin(a)-.1,.5*sin(a)+.1,0,.16,r,.02) for a in np.arange(0,6.2,.5)];t.ob('kaya',36)
+    P=[] if BOS else [(r.uniform(-26,-9),r.uniform(12,30)) for _ in range(12)]+[(r.uniform(8,26),r.uniform(10,18)) for _ in range(12)];suru([(x,y,h0(x,y),r.random()*6,1.) for x,y in P]);([at(6.6,6.4,0,.9,1),at(8.4,7.6,0,1.3,0)] if not BOS else 0)
     otlar([(x,y,h0(x,y)) for x,y in((r.uniform(-16,16),r.uniform(-13,26)) for _ in range(1500)) if math.hypot(x,y)>3.4],r,.22)
     bitir(dict(kapi=(0,-2.9,1.2),kafes=(-2.3,-1.7,1.0),cember=(0,0,3.35),cubuk=(-1.3,-1.1,2.6),kece=(1.8,-2.2,1.),kusak=(-1.9,-2.2,1.28),mer=(0,0,1.7),cati=(1.1,-1.3,2.7)),gunes=(-.60,-.62,.52),guc=4.0,gg=.9)
 elif ad=='EO':   # keçe yapımı
@@ -269,7 +277,7 @@ elif ad=='IO':   # içerisi: kapıdan bakış
             for j in range(ny):X,Y=x0+.25+(i+.5)*(x1-x0-.5)/nx,y0+.25+(j+.5)*(y1-y0-.5)/ny;k=len(t.v);t.v+=[(X-.15,Y,.034),(X,Y-.15,.034),(X+.15,Y,.034),(X,Y+.15,.034)];t.f.append((k,k+1,k+2,k+3))
         D_(t,m3)
     hali(-1.5,1.5,1.35,2.95,'bordo','sari','lacivert',12);hali(-2.9,-1.15,-1.2,1.1,'kizil','kece','kahve',13,.05);hali(1.15,2.9,-1.2,1.1,'lacivert','kece','bordo',14,-.05)
-    hali(-1.55,1.55,-2.75,-1.05,'kahve','kece','sari',11)
+    hali(-1.55,1.55,-2.75,-1.42,'kahve','kece','sari',11)
     # ocak: taş çember, üç ayak, kazan
     t=T();[tirtik(t,.62*cos(a)-.11,.62*cos(a)+.11,.62*sin(a)-.10,.62*sin(a)+.10,0,.14,r,.02) for a in np.arange(0,2*pi,.38)];t.ob('kaya',15);T().torna([(.55,.01),(.3,.05),(.01,.06)],0,0,20).ob('kul',16);t=T();[kapsul(t,(.36*cos(a),.36*sin(a),.06),(-.12*cos(a),-.12*sin(a),.12),.045,.035,8) for a in(.3,1.5,2.7,3.9,5.1)];t.ob('odun',17);t=T();k=T()
     for i in range(9):a=i*.7;(t if i%2 else k).torna([(.03,.10),(.085,.20),(.05,.34),(.01,.52+.06*(i%3))],.17*cos(a),.17*sin(a),9,lambda q,u:1+.15*sin(3*q+u*9))

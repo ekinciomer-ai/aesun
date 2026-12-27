@@ -7,6 +7,11 @@ M['alev']=mat('alev',(1.,.62,.16),.6);karis('colU',(.84,.71,.50),(.75,.61,.41),.
 GU_=dict(gunes=(-.52,-.60,.60),guc=4.1,gg=.88)
 KOL=(((.15,-.5),(.1,-.5)),((.8,.0),(.1,-.5)),((.55,-.15),(.55,-.15)),((.8,-.55),(.8,-.55)),((.1,.75),(.1,-.5)),((.35,.42),(.35,.42)))
 REN=('keten','bordo','keten2','lacivert','sari','yesil')
+def sac_ac(x,y,z,g,b,n0):   # kadın ve çocukta saçın çeneyi kaplayan önünü aç
+    import bmesh
+    for o in OB[n0:]:
+        if o.data.materials[0]!=M['sac']:continue
+        bm=bmesh.new();bm.from_mesh(o.data);c,s=cos(g),sin(g);bmesh.ops.delete(bm,geom=[v for v in bm.verts if -(v.co.x-x)*s+(v.co.y-y)*c<b*.020 and v.co.z-z<b*.950],context='VERTS');bm.to_mesh(o.data);bm.free()
 def yuz(x,y,z,g,b):
     t=L();[t.torna([(.001,-.011),(.011,0),(.001,.011)],s*b*.0185,-b*.0525,8) for s in(-1,1)];t.v=[(X,Y,Z+b*.922) for X,Y,Z in t.v]
     for s in(-1,1):t.kutu(*sorted((s*b*.008,s*b*.032)),-b*.0555,-b*.046,b*.9345,b*.9385)
@@ -14,7 +19,7 @@ def yuz(x,y,z,g,b):
 def kisi(x,y,z,g,i=0,k=0,b=1.62,e=0,yk=False):   # çift: üstü açık, saçaklı etekli erkek; tek: tek omuz sargılı kadın
     if yk and not e:yuz(x,y,z,g,b)
     if i%2:
-        insan(x,y,z,g,REN[i%6],90+i%6,KOL[k],b,e,.06,.98);t=L();t.torna([(b*.078,b*.76),(b*.080,b*.84),(b*.072,b*.93)],0,b*.026,14,lambda a,q:1 if sin(a)>-.35 else .55);(t.tasi(x,y,z,g).ob('sac',90+i%6) if not e else None)
+        n0=len(OB);insan(x,y,z,g,REN[i%6],90+i%6,KOL[k],b,e,.06,.98);(sac_ac(x,y,z,g,b,n0) if not e else 0);t=L();t.torna([(b*.078,b*.76),(b*.080,b*.84),(b*.072,b*.93)],0,b*.026,14,lambda a,q:1 if sin(a)>-.35 else .55);(t.tasi(x,y,z,g).ob('sac',90+i%6) if not e else None)
     else:
         insan(x,y,z,g,'ten',90+i%6,KOL[k],b,e,.08,.10);t=L()
         for q in range(4):t.torna([(b*(.150-.010*q),b*(.17+.095*q)),(b*(.136-.010*q),b*(.27+.095*q))],0,0,26,lambda a,u:(1-.24*abs(sin(a)))*(1+.05*sin(17*a)),False)
@@ -54,9 +59,9 @@ def zig(o,rot,eski,p=30,n=34,r=None,det=False):
     t=L();U=30.;HT=H1
     for i in range(n):z=(i+1)*HT/n;y=yt-3.2-U+i*U/n;t.kutu(-2.4,2.4,y,yt+1,-.5 if i==0 else z-HT/n-.8,z)
     for s in(-1,1):
-        t.kutu(*sorted((s*2.4,s*3.3)),yt-3.4-U,yt-3.,-.5,.9);j=(s*2.4,s*3.3);a,b=sorted(j);k_=len(t.v);P=[(yt-3.4-U,0),(yt-3.,0),(yt-3.,HT+.9),(yt-3.4-U,.9)];t.v+=[(a,y,z) for y,z in P]+[(b,y,z) for y,z in P];t.f+=[(k_,k_+1,k_+2,k_+3),(k_+7,k_+6,k_+5,k_+4)]+[(k_+i,k_+4+i,k_+4+(i+1)%4,k_+(i+1)%4) for i in range(4)]
+        j=(s*2.4,s*3.3);a,b=sorted(j);k_=len(t.v);P=[(yt-3.4-U,-.6),(yt-3.,-.6),(yt-3.,HT+.9),(yt-3.4-U,.9)];t.v+=[(a,y,z) for y,z in P]+[(b,y,z) for y,z in P];t.f+=[(k_,k_+1,k_+2,k_+3),(k_+7,k_+6,k_+5,k_+4)]+[(k_+i,k_+4+i,k_+4+(i+1)%4,k_+(i+1)%4) for i in range(4)]
         for i in range(n):z=(i+1)*HT/n;x=s*(31.5-i*27./n);t.kutu(*sorted((x,s*3.8)),yt-4.2,yt-.9+ (z*0),z-HT/n-.02 if i else -.5,z) if 0 else t.kutu(*sorted((x,x-s*27./n-s*.02)),yt-4.6,yt+.4,-.5,z)
-        k_=len(t.v);P=[(s*31.7,0),(s*4.,0),(s*4.,HT+.9),(s*31.7,.9)];t.v+=[(x,yt-5.4,z) for x,z in P]+[(x,yt-4.5,z) for x,z in P];t.f+=[(k_,k_+1,k_+2,k_+3),(k_+7,k_+6,k_+5,k_+4)]+[(k_+i,k_+4+i,k_+4+(i+1)%4,k_+(i+1)%4) for i in range(4)]
+        k_=len(t.v);P=[(s*31.7,-.6),(s*3.98,-.6),(s*3.98,HT+.9),(s*31.7,.9)];t.v+=[(x,yt-5.4,z) for x,z in P]+[(x,yt-4.5,z) for x,z in P];t.f+=[(k_,k_+1,k_+2,k_+3),(k_+7,k_+6,k_+5,k_+4)]+[(k_+i,k_+4+i,k_+4+(i+1)%4,k_+(i+1)%4) for i in range(4)]
     t.kutu(-4.,4.,yt-5.4,yt+1.5,-.5,HT);C(t,'tugla2',p+2)
     if eski:
         t=L();[t.kutu(*sorted((s*2.,s*4.2)),yt-5.6,yt+.8,HT-.01,HT+5.4) for s in(-1,1)];t.kutu(-2.02,2.02,yt-5.4,yt+.6,HT+3.7,HT+5.38);[t.kutu(-4.3+q*1.24,-3.55+q*1.24,yt-5.65,yt-5.0,HT+5.38,HT+6.0) for q in range(8)];C(t,'kerpic3',p+3)
@@ -222,7 +227,7 @@ elif ad=='BU':   # kerpiç çekirdek, pişmiş tuğla, zift
     r=random.Random(7);kam((-4.6,-7.4,3.4),(.35,.6,1.35),31);h0=lambda x,y:.05*noise.noise(Vector((x*.5,y*.5,1)))-.03;n=90;v=[(x,y,h0(x,y)) for y in(-10+i*60/(n-1) for i in range(n)) for x in(-30+j*60/(n-1) for j in range(n))];ob('z',v,[(j*n+i,j*n+i+1,j*n+n+i+1,j*n+n+i) for j in range(n-1) for i in range(n-1)],'colY',6,False);ob('uf',[(-900,48,-.2),(900,48,-.2),(900,3000,-.2),(-900,3000,-.2)],[(0,1,2,3)],'ovaU',6)
     kt,kh,kz=.155,.40,.045;t=T();t2=T();b=T();Z=17   # pişmiş tuğla kaplama y 0..1.6, x -5..2.2 ; çekirdek arkada
     for k in range(Z):
-        z=k*(kt+kz);y0=.0+k*.022;xs=2.4 if k<9 else 2.4-(k-8)*.42;b.kutu(-6,xs-.01,y0+.015,1.6,z-kz,z+.001);b.kutu(-6,xs-.02,y0+.03,1.58,z,z+kt)
+        z=k*(kt+kz);y0=.0+k*.022;xs=1.3 if k<9 else 1.3-(k-8)*.42;b.kutu(-6,xs-.01,y0+.015,1.6,z-kz,z+.001);b.kutu(-6,xs-.02,y0+.03,1.58,z,z+kt)
         for j in range(4):
             x=-6-(k%2)*kh/2-(j%2)*.1
             while x<xs-.05:
@@ -238,10 +243,10 @@ elif ad=='BU':   # kerpiç çekirdek, pişmiş tuğla, zift
     t=T();[tirtik(t,3.7+.55*cos(a)-.14,3.7+.55*cos(a)+.14,-2.2+.55*sin(a)-.12,-2.2+.55*sin(a)+.12,0,.26,r,.03) for a in np.arange(0,6.2,.55)];t.ob('kaya',24);t=T();t.torna([(.10,.26),(.40,.32),(.52,.55),(.48,.78),(.54,.82)],3.7,-2.2,24);t.ob('bakir',25,False);T().torna([(.47,.74),(.01,.745)],3.7,-2.2,24).ob('zift',26);t=T();[t.torna([(.05,.02),(.13,.16),(.05,.34),(.01,.44)],3.7+.3*cos(q),-2.2+.3*sin(q),8) for q in(0,1.3,2.6,3.9,5.2)];t.ob('alev',27,False)
     for cx,cy,q in((-3.6,-2.2,5),(-2.6,-2.9,3)):
         t=T();[t.kutu(cx+i*.42,cx+i*.42+.39,cy+j*.42,cy+j*.42+.39,k*.165,k*.165+.155) for i in range(2) for j in range(2) for k in range(q)];t.ob('tugla',28)
-    kisi(1.0,.62,8*.2+.12,.25+pi*0,0,3,1.62,.62);kisi(2.9,-1.6,0,-1.1,2,2,1.62,0,True);kisi(-1.1,-1.5,0,pi-.4,4,2,1.62,0,True);kisi(-4.6,-1.7,0,1.8,1,0,1.56,0,True);kisi(5.,1.6,0,-1.9,3,0,1.56,0,True);t=T();[t.kutu(-1.42+.0,-1.02,-1.12+.0,-.74,.98+k*.165,1.13+k*.165) for k in range(2)];t.ob('tugla',29)
+    kisi(.45,.62,8*.2+.12,.25+pi*0,0,3,1.62,.62);kisi(2.9,-1.6,0,-1.1,2,2,1.62,0,True);kisi(-1.1,-1.5,0,pi-.4,4,2,1.62,0,True);kisi(-4.6,-1.7,0,1.8,1,0,1.56,0,True);kisi(5.,1.6,0,-1.9,3,0,1.56,0,True);t=T();[t.kutu(-1.42+.0,-1.02,-1.12+.0,-.74,.98+k*.165,1.13+k*.165) for k in range(2)];t.ob('tugla',29)
     t=T();[t.kutu(-6,3.3,1.75+.02*i,1.78+.02*i,1.9,1.92) for i in range(0)];zg=T();palm([(9,16,0,8),(12,20,0,7),(-14,24,0,8),(16,13,0,6)])
     t=T();[t.kutu(x-w/2,x+w/2,y-3,y+3,0,h) for x,y,w,h in((14,30,9,5),(24,34,10,6),(-20,34,10,5),(5,38,9,4.5))];t.ob('kerpic3',40)
-    bitir(dict(tugla=(-1.2,.12,1.5),zift=(.6,.1,1.0),cekirdek=(3.,1.6,1.05),kazan=(3.7,-2.2,.8),mer=(0,.2,1.2)),gunes=(-.60,-.62,.50),guc=4.1,gg=.9)
+    bitir(dict(tugla=(-1.2,.12,1.5),zift=(.3,.1,.85),cekirdek=(2.3,1.6,.95),kazan=(3.7,-2.2,.8),mer=(0,.2,1.2)),gunes=(-.60,-.62,.50),guc=4.1,gg=.9)
 elif ad=='SU':   # dar sokak
     r=random.Random(9);kam((-1.45,-12.6,1.95),(.62,4,2.3),25);T().kutu(-40,40,-20,70,-.4,0).ob('sokakU',6)
     kv=lambda y:1.5*math.sin((y+3)*.13)
@@ -287,7 +292,7 @@ elif ad in('EU','KU'):   # avlulu iki katlı ev; EU üst kat kimlik 30
     G_('koyu',40).torna([(.16,.05),(.01,.062)],5.2,5.4,16);t=G_('kerpic2',41)   # merdiven (sol oda)
     for i in range(11):t.kutu(.6,1.65,.7+i*.24,3.1,0,.20*(i+1))
     # tuvalet: taban, yarık, basamaklar (avlunun sağı)
-    G_('tugla',42).kutu(7.75,W-k,3.75,5.0,.012,.12);G_('koyu',43).kutu(8.35,9.35,4.30,4.44,.12,.128);G_('siva',42).kutu(7.75,W-k,5.02,5.14,0,1.6);kup_(G_('kup',44),7.98,4.75,.12,.62)
+    G_('tugla',42).kutu(7.75,W-k,3.75,6.3,.012,.12);G_('koyu',43).kutu(8.30,9.40,5.62,5.80,.12,.128);G_('siva',43).kutu(8.2,8.29,5.3,6.1,.12,.20).kutu(9.41,9.5,5.3,6.1,.12,.20);G_('siva',42).kutu(7.75,W-k,6.32,6.44,0,1.6);kup_(G_('kup',44),8.0,6.05,.12,.62)
     # mutfak: fırın, ocak, öğütme taşı (sağ ön)
     t=G_('kerpic2',45);t.torna([(.62,0),(.66,.4),(.52,.85),(.30,1.05),(.24,1.0)],9.2,2.4,20);G_('koyu',46).kutu(8.62,8.68,2.2,2.6,.1,.5);G_('kaya',47).kutu(7.35,8.0,.85,1.25,.0,.4);t=G_('ekmek',48);[t.torna([(.13,.40),(.16,.45),(.01,.52)],7.5+.32*i,1.05,12) for i in range(2)];t=G_('alev',49);[t.torna([(.04,.1),(.10,.24),(.02,.5)],9.05+.12*i,2.05,8) for i in range(2)]
     [kup_(G_('kup2',50),7.35+.0*i,2.75-.0*i,.012,1.1) for i in(0,)];[kup_(G_('kup',44),4.+.55*i,.95,.012,1.05) for i in range(4)];G_('hasir',51).kutu(3.7,6.2,1.7,2.9,.012,.03)
@@ -304,7 +309,7 @@ elif ad in('EU','KU'):   # avlulu iki katlı ev; EU üst kat kimlik 30
         for q in((x,x+w,y,y+.3),(x,x+w,y+d-.3,y+d),(x,x+.3,y+.3,y+d-.3),(x+w-.3,x+w,y+.3,y+d-.3)):t.kutu(*q,h-.01,h+.5)
         t.ob(m,p);t=T();[t.kutu(x+w*q-.5,x+w*q+.5,y-.05,y+.05,0,2.) for q in(.3,)];[t.kutu(x+w*q-.3,x+w*q+.3,y-.05,y+.05,h-1.8,h-1.1) for q in(.2,.55,.85)];t.ob('koyu',p+1);t=T();[t.kutu(x+.5+i*1.,x+.65+i*1.,y-.35,y+.05,h-.7,h-.55) for i in range(int(w-1))];t.ob('ahsap',p+1)
     for i,(x,y,w,d,h) in enumerate(((-12.2,-1,9.8,11,5.9),(-12.4,12.5,10,10,3.4),(-.6,13.4,10.2,10,5.8),(11.8,13,10.5,11,6.1),(12.8,-1.2,10,12,3.5),(-13,-16.5,10,11,3.5),(-.5,-16.8,11,10.8,5.8) if 0 else (12.6,-16.5,10,11,3.6),(-26,0,11,12,5.8),(-26,14,11,12,6),(25,0,11,12,6),(-13,25,11,11,6),(0,26,11,11,3.5),(13,26,11,11,5.9),(25,14,11,11,3.5),(-26,-15,11,11,5.9))):komsu(x,y,w,d,h,70+i*2,('kerpic3','siva','kerpic')[i%3],i)
-    bitir(dict(avlu=(5.2,5.6,.1),tuvalet=(8.85,4.37,.15),mutfak=(9.2,2.4,1.),sunak=(8.5,10.1,1.2),merdiven=(1.1,2.2,1.4),konuk=(4.2,8.95,.5),gider=(5.2,5.4,.06),mer=(5.2,5.5,0),kapi=(1.5,0,1.6),yatak=(1.5,5.5,.2)),gunes=(-.46,-.52,.72),guc=4.3,gg=.98)
+    bitir(dict(avlu=(5.2,5.6,.1),tuvalet=(8.85,5.7,.15),mutfak=(9.2,2.4,1.),sunak=(8.5,10.1,1.2),merdiven=(1.1,2.2,1.4),konuk=(4.2,8.95,.5),gider=(5.2,5.4,.06),mer=(5.2,5.5,0),kapi=(1.5,0,1.6),yatak=(1.5,5.5,.2)),gunes=(-.46,-.52,.72),guc=4.3,gg=.98)
 elif ad=='MU':   # zeminin altı: tonozlu tuğla mezar kesiti
     r=random.Random(12);kam((-1.6,-15.5,2.4),(.1,1.0,-.55),47);W_=9.;ZD=-6.2;TX,TW,TZ,TH=.4,2.5,-4.3,1.55   # mezar: merkez, yarım genişlik, taban, düz duvar boyu
     n=22;P=[(TX-TW,TZ),(TX-TW,TZ+TH)]+[(TX-TW*cos(pi*i/n),TZ+TH+1.35*sin(pi*i/n)) for i in range(1,n)]+[(TX+TW,TZ+TH),(TX+TW,TZ)]
@@ -332,10 +337,10 @@ elif ad=='MU':   # zeminin altı: tonozlu tuğla mezar kesiti
     m=len(P);v=[(x,0,z) for x,z in P]+[(x,d,z) for x,z in P];ob('mz',v,[(i,m+i,m+i+1,i+1) for i in range(m-1)],'tugla2',20);ob('ar',[(x,d,z) for x,z in P],[tuple(range(m))],'tugla',20);ob('tb',[(TX-TW,0,TZ),(TX+TW,0,TZ),(TX+TW,d,TZ),(TX-TW,d,TZ)],[(0,1,2,3)],'toprakd',21);t=T()
     for i in range(24):   # kemer taşları (ön halka)
         a,b=pi*i/24,pi*(i+1)/24-.012;j=len(t.v)
-        for y in(-.06,.25):t.v+=[(TX-(TW+q)*cos(e),y,TZ+TH+(1.35+q)*sin(e)) for q,e in((0,a),(0,b),(.34,b),(.34,a))]
+        for y in(-.06,.25):t.v+=[(TX-(TW+q)*cos(e),y,TZ+TH+(1.35+q)*sin(e)) for q,e in((.02,a),(.02,b),(.34,b),(.34,a))]
         t.f+=[(j,j+1,j+2,j+3),(j+7,j+6,j+5,j+4),(j,j+4,j+5,j+1),(j+3,j+2,j+6,j+7),(j,j+3,j+7,j+4),(j+1,j+5,j+6,j+2)]
     for s in(-1,1):
-        for k in range(10):t.kutu(*sorted((TX+s*TW,TX+s*(TW+.34))),-.06,.25,TZ+k*.155,TZ+k*.155+.145)
+        for k in range(10):t.kutu(*sorted((TX+s*(TW+.02),TX+s*(TW+.34))),-.06,.25,TZ+k*.155,TZ+k*.155+.145)
     t.ob('tugla',22);t=T();[t.kutu(TX-TW*1.,TX+TW*1.,d-.02,d-.005,TZ+k*.16,TZ+k*.16+.018) for k in range(10)];t.ob('zift',20)
     for i,(x,y,g) in enumerate(((TX-1.1,1.5,.10),(TX-1.0,3.2,-.05))):   # hasıra sarılı, kapalı bohça hâlinde yatanlar
         t=L();t.torna([(.05,-.95),(.17,-.90),(.25,-.45),(.27,.1),(.22,.55),(.14,.72),(.17,.88),(.08,1.02)],0,0,18);t.v=[(c,a*.9,b*.72+.21) for a,b,c in t.v];t.tasi(x,y,TZ,g).ob(('kefen','hasir')[i],24+i,False);t=L();[halka_(t,c) for c in()];[t.kutu(c-.02,c+.02,-.26,.26,.0,.41) for c in(-.6,-.1,.4)];t.tasi(x,y,TZ,g).ob('kahve_' if 0 else 'ahsap',24+i)

@@ -1,0 +1,34 @@
+name: Kozmos hikâye serisi render (Blender)
+# Ücretsiz bulutta paralel render. is.json: {"no","sahneler":[..],"olcek","ornek"} → kozmos-hikaye-cikti-NO dalına sahne başına mp4
+on: {push: {branches: ["kozmos-hikaye-render-*"]}}
+concurrency: {group: kozmos-hikaye-render, cancel-in-progress: false}
+permissions: {contents: write}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy: {fail-fast: false, matrix: {i: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: sudo apt-get -qq update; sudo apt-get -qq install -y libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 >/dev/null; pip install -q bpy numpy
+      - name: Render
+        run: |
+          O=$(jq -r .olcek is.json); N=$(jq -r .ornek is.json); mkdir -p kare
+          for s in $(jq -r '.sahneler[]' is.json); do python sahne.py $s ${{ matrix.i }} 99999 16 $O kare $N 2>&1 | grep -E "^(s[0-9]|kur)|Error|yok" || true; done; ls kare | wc -l
+      - uses: actions/upload-artifact@v4
+        with: {name: "k${{ matrix.i }}", path: kare, retention-days: 2}
+  topla:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: kare, merge-multiple: true}
+      - run: |
+          sudo apt-get -qq update; sudo apt-get -qq install -y ffmpeg >/dev/null; mkdir -p cikti
+          for s in $(jq -r '.sahneler[]' is.json); do n=$(jq -r ".$s.n" zaman.json); v=$(ls kare/${s}_*.jpg | wc -l); echo "$s $v/$n"; [ $v = $n ] || echo "EKSIK $s $v/$n" >> cikti/eksik.txt
+          ffmpeg -v error -y -framerate 30 -pattern_type glob -i "kare/${s}_*.jpg" -c:v libx264 -preset slow -crf 13 -pix_fmt yuv420p cikti/$s.mp4; done
+          D=kozmos-hikaye-cikti-$(jq -r .no is.json); ls -la cikti; cd cikti; git init -q -b $D; git add -A; git -c user.name=kozmos-bot -c user.email=bot@users.noreply.github.com commit -q -m "sahneler"
+          git push -q -f https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} $D

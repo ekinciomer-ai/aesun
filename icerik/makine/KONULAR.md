@@ -15,8 +15,8 @@ Yayınlanan ya da üretilen bölüm "Durum" sütununa yazılır. Aynı mekanizma
 | 9 | Bisiklet vitesi | Zincir nasıl atlar | planlı 26.12.2026 19:00 |
 | 10 | Sabunluk pompası | Basınca sabun neden geri kaçmaz | planlı 27.12.2026 13:00 |
 | 11 | Otomatik kapı kapatıcı | Kapı neden çarpmaz | planlı 27.12.2026 19:00 |
-| 12 | Doğalgaz sayacı | Görünmeyen gazı kim ölçüyor | |
-| 13 | Çakmak | Kıvılcım nasıl doğar | |
+| 12 | Doğalgaz sayacı | Görünmeyen gazı kim ölçüyor | üretimde 28.12.2026 13:00 |
+| 13 | Çakmak | Kıvılcım nasıl doğar | üretimde 28.12.2026 19:00 |
 | 14 | Silecek | Tek yöne dönen motor nasıl sağa sola siler | |
 | 15 | Debriyaj | Pedala basınca ne ayrılır | |
 | 16 | Şifreli asma kilit | Doğru şifreyi nereden biliyor | |

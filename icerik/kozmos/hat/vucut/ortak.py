@@ -130,3 +130,54 @@ class DamarDar:
         o.b=b;o.c=np.concatenate(R);o.ilmek=np.zeros(len(v));o.ilmek[len(v)-n3:]=1;o.ilmek[n1:len(v)-n3]=.5;assert len(o.c)==len(v)
     def kur(o,k,ki=None,fn=lambda v:v):
         ki=k if ki is None else ki;q=(k*(1-o.ilmek)+ki*o.ilmek)[:,None];o.b.dmr.def_(lambda v:fn(o.c+(v-o.c)*q))
+# ---------- ayak bileği (cm). Dış yan kameraya (-y), parmaklar +x, z yukarı, eklem (0,0,0) ----------
+class Bag:
+    """lifli bağ şeridi, tek mesh. kare(A,B,en,kop,dalga,isi_): kop lif başına 0..1 (kopup geri çekilme), dalga kolajen kıvrımı"""
+    def __init__(o,n=60,gen=.75,kal=.22,r=.075,tohum=1,renk=('#f6e8d6','#e8c4b0'),K=22,m=None,orta=.5,sac=.10,ns=6):
+        g=np.random.default_rng(tohum);o.n,o.K,o.r,o.ns=n,K,r*g.uniform(.8,1.25,n),ns;o.w=g.uniform(-1,1,n)*gen;o.t=g.uniform(-1,1,n)*kal*np.sqrt(np.clip(1.05-(o.w/gen)**2,.05,1));o.sc=np.clip(orta+g.normal(0,sac,n),.2,.8);o.ph=g.uniform(0,6.28,(n,3));o.d=g.normal(0,1,(n,2,3));o.q=np.linspace(0,1,K);o.bi=g.random(n)
+        o.m=m or akim_kat(vet('#ffffff',.5,.3,.08,.1,2.,.8),1.,('#5a1000','#ff6a20','#ffe0a0'));v,f=boru(np.zeros((2*n,K,3))+o.q[None,:,None],.1,ns);k=np.repeat(np.tile(g.random(n),2),K*ns)[:,None];o.o=ob(mesh('bag',v,f,o.m,col=C(renk[0])*(1-k)+C(renk[1])*k));akim_ac(o.o)
+    def kare(o,A,B,en,kop=0.,dalga=0.,isi_=0.,cek=.55,frek=26.):
+        A,B,en=(np.asarray(x,float) for x in(A,B,en));L=B-A;Lb=np.linalg.norm(L);e=L/Lb;en=en-e*(en@e);en/=np.linalg.norm(en);no=np.cross(e,en);kop=np.broadcast_to(np.asarray(kop,float),(o.n,));P=np.zeros((2*o.n,o.K,3));R=np.zeros((2*o.n,o.K))
+        for h in(0,1):
+            s=o.sc[:,None]*o.q[None] if h==0 else 1-(1-o.sc[:,None])*o.q[None];u=o.q[None];ce=1-cek*kop[:,None]*(.6+.4*o.bi[:,None]);s=s*ce if h==0 else 1-(1-s)*ce;ya=1+.35*np.abs(2*s-1)**3;dl=dalga*np.minimum(1,np.minimum(s,1-s)*8);p=A+L*s[...,None]+en*((o.w[:,None]*ya+dl*.35*np.sin(s*frek+.35*o.ph[:,:1]))[...,None])+no*((o.t[:,None]*ya+dl*.5*np.cos(s*frek+.35*o.ph[:,:1]))[...,None]);p=p+(o.d[:,h][:,None]*.26*Lb*.35*(kop[:,None]*u**2.2)[...,None]);P[h*o.n:(h+1)*o.n]=p;R[h*o.n:(h+1)*o.n]=o.r[:,None]*(1-.85*kop[:,None]*u**5)
+        upd(o.o,boru(P,R,o.ns)[0]);akim_yaz(o.o,np.repeat(np.tile(np.broadcast_to(np.asarray(isi_,float),(o.n,)),2),o.K*o.ns));o.P=P
+class Ayak:
+    """kemikli saydam ayak + alt bacak. kare(ic, uc, sis): ic içe dönme, uc parmak ucuna bükülme (radyan), sis şişlik 0..1"""
+    PIV=np.array([0,0,-.6]);UC=dict(atfl=((-.2,-3.05,-1.2),(2.9,-.75,-2.1)),cfl=((-1.,-3.35,-2.3),(-2.9,-1.5,-5.0)),ptfl=((-1.8,-3.,-1.5),(-2.7,-1.0,-2.1)))
+    def __init__(o,h=.42,kas=True,ten=.62,alfa=.13,bag=True,etli=False):
+        km=et('kem','#f2e4ca','#d8bc94','#fffaf0',.5,.36,ic=.10,lek=.45,tb=.2,to=1.6);o.km=km
+        tib=lambda P:_sm(_sm(_kap(P,(.2,1.,36),(.2,.7,3.4),1.35,1.75),_el(P,(.2,.5,1.9),(2.5,2.2,1.5)),1.),_el(P,(.2,2.7,.2),(1.4,.75,1.7)),.7)
+        fib=lambda P:_sm(_kap(P,(-1.6,-2.2,36),(-1.1,-2.8,2.4),.62,.72),_el(P,(-.9,-3.05,-.4),(1.15,.75,2.2)),.8)
+        o.bac=[ob(mesh('tib',*_ag(tib,((-4,5),(-3.4,4.4),(-2.4,37)),.26),km)),ob(mesh('fib',*_ag(fib,((-4,2),(-5,0),(-3.6,37)),.24),km))]
+        def fk(P):
+            D=_sm(_sm(_el(P,(.2,0,-1.2),(2.5,1.85,1.75)),_kap(P,(1.6,.2,-1.7),(3.7,.5,-2.3),1.35,1.35),.7),_el(P,(-2.,.1,-2.),(1.1,1.1,.8)),.5);k=_sm(_sm(_el(P,(-2.4,-.1,-4.7),(3.6,1.6,1.7)),_el(P,(-5.1,0,-5.2),(1.9,1.8,2.2)),1.),_kap(P,(-.5,-.5,-4.4),(3.4,-1.1,-4.6),1.3,1.25),.8);D=np.minimum(D,k);D=np.minimum(D,_el(P,(5.35,.9,-2.9),(.72,1.65,1.4)));D=np.minimum(D,_el(P,(5.3,-1.6,-4.7),(1.5,1.25,1.15)))
+            for y,z in((1.7,-3.5),(.4,-3.2),(-.7,-3.5)):D=np.minimum(D,_el(P,(7.0,y,z),(.95,.62,1.1)))
+            for i in range(5):
+                a=np.array([8.1-.35*i,1.75-.95*i,-3.8-.36*i]);b=np.array([13.2-.42*i,2.6-1.28*i,-6.3]);r=.62 if i==0 else .42;D=np.minimum(D,_sm(_sm(_kap(P,a,b,r*.95,r*.85),_el(P,a,(r*1.35,)*3),.3),_el(P,b,(r*1.45,)*3),.3));c_=b+[.65,0,-.05]
+                for L_ in((1.9,1.4) if i==0 else (1.45,.75,.6)):e=c_+[L_,.03*(2-i),-.12];D=np.minimum(D,_kap(P,c_+[.25,0,0],e-[.1,0,0],r*.72,r*.62));c_=e+[.22,0,0]
+            return D
+        o.F=bpy.data.objects.new('ayk',None);S.collection.objects.link(o.F);o.F.rotation_mode='QUATERNION';q=ob(mesh('aykk',*_ag(fk,((-7.6,18.4),(-5,4.4),(-8.2,.8)),.21),km));q.parent=o.F
+        o.tm=mat('ten','#c9745c','#ffc4a8',ten,.35,ic=.10,camsi=True,alfa=alfa,attr=True);n=o.tm.node_tree.nodes;L=o.tm.node_tree.links;n['CAM'].inputs[4].default_value=.60;a=n.new('ShaderNodeAttribute');a.attribute_name='Op';mx=n.new('ShaderNodeMath');mx.operation='MAXIMUM';s_=n['ALFA'].inputs[0].links[0].from_socket;L.new(s_,mx.inputs[0]);L.new(a.outputs['Fac'],mx.inputs[1]);L.new(mx.outputs[0],n['ALFA'].inputs[0])
+        o.g=[np.arange(a,b,h,dtype=np.float32) for a,b in((-9.5,19.5),(-9,8.5),(-15.5,31))];o.h=h;o.P=np.stack(np.meshgrid(*o.g,indexing='ij'),-1);P=o.P;D=_kap(P,(-.6,.3,36),(-.5,.1,5),5.2,3.2);D=_sm(D,_el(P,(-1.6,.2,24),(5.4,5.2,11)),3);D=_sm(D,_el(P,(-.4,-.2,.6),(3.3,3.5,3.6)),2.);D=_sm(D,_el(P,(-.9,-3.2,-.3),(1.3,.95,1.9)),.8);o.D0=D;o.ten=ob(bpy.data.meshes.new('ten'));o.ten.visible_shadow=False;o.bg={}
+        if bag:
+            for k,(nn,ge,ka) in dict(atfl=(70,.62,.20),cfl=(56,.45,.22),ptfl=(46,.42,.2)).items():o.bg[k]=Bag(nn,ge,ka,.085,len(k)+nn)
+        o.kas=None
+        if kas:
+            o.q=np.linspace(0,1,80);v,f=boru(np.zeros((2,80,3))+o.q[None,:,None],.5,20);w=np.tile(np.repeat(o.q,20),2);a=np.tile(np.arange(20),160);te=ss_(w,.44,.56)[:,None];st=1-.22*(np.sin(a*2*math.pi/20*7+w*4)>.35)[:,None];o.ks=akim_kat(vet('#ff9a88',.5,.26,.10,.16,2.,.95));o.kas=ob(mesh('kas',v,f,o.ks,col=(C('#c4353a')*(1-te)+C('#f4e2d2')*te)*st));o.w=w;akim_ac(o.kas)
+        o.etli=etli;o.kare()
+    def R(o,ic,uc):return np.array(Matrix.Rotation(ic,3,'X')@Matrix.Rotation(uc,3,'Y'))
+    def don(o,p):return o.PIV+(np.asarray(p,float)-o.PIV)@o.M.T
+    def ayak_sdf(o,Q):
+        D=_sm(_el(Q,(-3.9,0,-4.7),(3.7,2.9,3.1)),_kap(Q,(-.6,0,-2.4),(8.2,.3,-4.5),3.2,2.3),2.);D=_sm(D,_el(Q,(10.8,.1,-5.7),(4.4,4.1,1.95)),2.)
+        for i in range(5):b=np.array([13.4-.42*i,2.75-1.36*i,-6.4]);r=1.12 if i==0 else .84-.03*i;D=_sm(D,_kap(Q,b-[1,0,-.1],b+[3.7 if i==0 else 3.1-.12*i,.02*(2-i),-.2],r,r*.86),.45)
+        return -_sm(-D,Q[...,2]+7.6,.5)
+    def kare(o,ic=0.,uc=0.,sis=0.,mor=0.,kop=0.,cfl=0.,dalga=0.,kasil=0.,isi_=0.,ten=True,op=0.,boya=None):
+        """isi_: sayı (ön bağ) ya da {'atfl':k,'cfl':k,'ptfl':k}; boya(v,c,op)->(c,op) deri rengi ve örtücülüğü"""
+        o.M=o.R(ic,uc);o.F.rotation_quaternion=Matrix(o.M.tolist()).to_quaternion();o.F.location=Vector(o.PIV-o.M@o.PIV);e=np.array([0,0,1.])
+        for k,b in o.bg.items():A,B=o.UC[k];B=o.don(B);b.kare(A,B,e if k!='cfl' else [1,0,0],kop if k=='atfl' else cfl if k=='cfl' else 0.,dalga,isi_.get(k,0.) if isinstance(isi_,dict) else isi_ if k=='atfl' else 0.);setattr(o,k,(np.array(A)+B)/2+[0,-.35,0])
+        if o.kas:
+            q=o.q;Y=[_yolk([(-2.2,-2.6,31),(-2.6-.2*kasil,-3.4,21),(-2.5,-3.0,10),(-2.5,-3.3,1.),(-1.9,-3.5,-2.2),tuple(o.don((1.6,-3.0,-4.2))),tuple(o.don((5.,-3.0,-5.)))],80),_yolk([(-3.4,-1.8,31),(-3.7,-2.4,20),(-3.1,-2.4,10),(-2.9,-2.7,1.),(-2.3,-3.1,-2.6),tuple(o.don((1.4,-2.4,-5.2))),tuple(o.don((4.4,-1.6,-6.)))],80)];r=.30+(1.55+.35*kasil)*np.exp(-np.abs((q-.20)/(.20-.02*kasil))**2.6);upd(o.kas,boru(np.array(Y),np.array([r,r*.9]),20)[0]);akim_yaz(o.kas,kasil*.6*(1-ss_(o.w,.4,.6)));o.kp=Y[0][16]+[0,-1.7,0]
+        if not ten:o.ten.hide_render=True;return
+        Q=(o.P-o.PIV)@o.M.astype(np.float32)+o.PIV;D=_sm(o.D0,o.ayak_sdf(Q),1.6)
+        if sis>.01:D=_sm(D,_el(o.P,(.6,-3.0,-1.3),(2.2+2.4*sis,.4+2.3*sis,2.+2.2*sis)),1.4)
+        v,f,_,_=_mc(np.pad(D,1,constant_values=9.),0,spacing=(o.h,)*3);v=v-o.h+np.array([x[0] for x in o.g]);k=np.exp(-np.linalg.norm((v-[1.2,-4.2,-2.4])/[4.4,3.2,3.2],axis=1)**2.2)*mor*(1+.5*np.sin(v[:,0]*1.3+v[:,2]*1.1)*.5);c=C('#c9745c')*(1-k[:,None])+C('#5a1a5e')*k[:,None];old=o.ten.data;z=np.maximum(k*.62,op*(v[:,2]<30));c,z=boya(v,c,z) if boya else (c,z);me=mesh('ten',v,f[:,::-1].copy(),o.tm,col=np.clip(c,0,1));me.attributes.new('Op','FLOAT','POINT').data.foreach_set('value',np.clip(z,0,1).astype(np.float32));o.ten.data=me;bpy.data.meshes.remove(old);o.v=v

@@ -27,8 +27,8 @@ def tapinak(ox,oy,a,b,nx,ny,h,r,pid,cati=True,ic=True,k=20,friz=True):
     for x,y in P:kor(t,ox+x,oy+y,z,h,r,k)
     for s in(-1,1):kor(t,ox+a-2.2*sp,oy+s*sp*.5,z,h,r*.92,k)
     t.ob('mer18',pid+1);x0,x1=-a+sp*1.4,a-sp*2.1;w=T()   # kutsal oda
-    w.kutu(ox+x0,ox+x1,oy-cb,oy-cb+.7,z,z+h).kutu(ox+x0,ox+x1,oy+cb-.7,oy+cb,z,z+h).kutu(ox+x0,ox+x0+.7,oy-cb,oy+cb,z,z+h);xk=x1-sp*.9
-    w.kutu(ox+xk-.7,ox+xk,oy-cb,oy-1.5,z,z+h).kutu(ox+xk-.7,ox+xk,oy+1.5,oy+cb,z,z+h).kutu(ox+xk-.7,ox+xk,oy-1.5,oy+1.5,z+6.2,z+h);w.ob('kesme',pid+2)
+    w.kutu(ox+x0,ox+x1,oy-cb,oy-cb+.7,z,z+h).kutu(ox+x0,ox+x1,oy+cb-.7,oy+cb,z,z+h).kutu(ox+x0,ox+x0+.7,oy-cb+.7,oy+cb-.7,z,z+h);xk=x1-sp*.9
+    w.kutu(ox+xk-.7,ox+xk,oy-cb+.7,oy-1.5,z,z+h).kutu(ox+xk-.7,ox+xk,oy+1.5,oy+cb-.7,z,z+h).kutu(ox+xk-.7,ox+xk,oy-1.5,oy+1.5,z+6.2,z+h);w.ob('kesme',pid+2)
     if ic:
         T().kutu(ox+x0+.7,ox+xk-.7,oy-cb+.7,oy+cb-.7,z,z+.06).ob('zemin',pid+3);q=ox+x0+3.0;T().kutu(q-1.5,q+1.5,oy-1.5,oy+1.5,z,z+1.5).kutu(q-1.7,q+1.7,oy-1.7,oy+1.7,z+1.5,z+1.75).ob('mer18',pid+4)
         figur(q,oy,z+1.75,6.4,'heykel',pid+5,pi/2,True,(.5,.9))
@@ -252,7 +252,7 @@ elif ad in('TS','TR','CT','CE','CS'):
         for _ in range(40):x,y=r.uniform(-16,13),r.uniform(-8,9);tirtik(q,x,x+r.uniform(.8,2.6),y,y+r.uniform(.6,1.1),-.2,r.uniform(.4,1.2),r,.06)
         t.ob('mer18',58,False);q.ob('mer2',59)
         for i,(x,y,g) in enumerate(((-20,-4,1.6),(-22,4,1.6),(-23.5,10,1.4),(-25,12,1.7),(-18,14,1.5),(6,-10,1),(-6,11,.4),(-2,12,-2),(-26,-9,1.5))):kisi(x,y,.08,g,i)
-    bitir(dict(cati=(2,-4,15),on=(A+.6,0,8.),yan=(0,-B-.6,6.),oda=(-3,0,1.3),heykel=(-7.1,0,6.5),sunak=(24.5,0,2.),kilise=(-30,11,13),tas=(-1,-3,1),f0=(A+.75,-B-.7,1.2),f1=(A+.75,B+.7,1.2),y0=(-A-.75,-B-.75,1.2),y1=(A+.75,-B-.75,1.2),mer=(0,0,0)),**G)
+    bitir(dict(cati=(2,-4,15),on=(A+.6,0,8.),yan=(0,-B-.6,6.),oda=(-1.5,2.7,1.3),heykel=(-7.1,0,6.5),sunak=(24.5,0,2.),kilise=(-30,11,13),tas=(-1,-3,1),f0=(A+.75,-B-.7,1.2),f1=(A+.75,B+.7,1.2),y0=(-A-.75,-B-.75,1.2),y1=(A+.75,-B-.75,1.2),mer=(0,0,0)),**G)
 elif ad=='AS':   # ön meydan: sunak ve bayram alayı
     kam((38.5,-15.8,3.1),(16.5,-2.2,5.0),33,20000);r=random.Random(48);dunya(True);doseme(r,-22,38.4,-22,40);tapinak(0,0,A,B,11,6,H,R,40,True,True,28);tapinak(*OA,16.0,8.2,12,6,9.6,.56,70);sunakt()
     y=-9.4;i=0
@@ -267,7 +267,7 @@ elif ad=='AS':   # ön meydan: sunak ve bayram alayı
             else:d.torna([(.12,1.36),(.19,1.52),(.20,1.56),(.16,1.54),(.10,1.44)],x+.05,y,14);g.torna([(.15,1.52),(.12,1.62),(.02,1.68)],x+.05,y,10)
     d.ob('ahsap',98);g.ob('yesil',98,False);insan(26.9,-1.2,.35,-pi/2,'beyaz',95,((.7,.3),(.6,.5)),1.74,0,.03,1.0);insan(22.6,3.6,.08,.2,'mor',94,((.1,-.5),(.5,.1)),1.66,0,.03,1.0);insan(21.4,-3.4,.08,1.3,'k4',93,((.5,.1),(.1,-.5)),1.7,0,.03,1.0)
     for i,(x,y,a) in enumerate(((49,34,.4),)):gemi(x,y,a,200,1.1)
-    bitir(dict(alay=(27.2,-6.2,1.7),sunak=(24.5,-2,1.8),k0=(A,-B,Z0),k1=(A,-B,Z0+H),kose=(A+.5,-B,ZE+.8),alin=(A+.8,0,ZC+1.4),ath=(15.5,20,9)),**G)
+    bitir(dict(alay=(27.2,-6.2,1.7),sunak=(24.5,0,2.5),k0=(A,-B,Z0),k1=(A,-B,Z0+H),kose=(A+.5,-B,ZE+.8),alin=(A+.8,0,ZC+1.4),ath=(15.5,20,9)),**G)
 elif ad=='MS':   # Medusa frizi yakın
     kam((-1.3,-B-6.4,9.3),(.12,-B-.4,ZE+.72),56,20000);r=random.Random(58);t=T();e=.62
     for i in range(-3,5):kor(t,i*2.8-1.4,-B,Z0,H,R,24,1)

@@ -29,15 +29,21 @@ def film(kd, cik):
             if d.textlength((a + ' ' + w).strip(), f) > 930: L.append(a); a = w
             else: a = (a + ' ' + w).strip()
         L.append(a)
-        if len(L) == 2 and s not in ('x',):
+        if '\n' in s: L = s.split('\n')
+        elif len(L) == 2 and s not in ('x',):
             W = s.split(); L = min(([' '.join(W[:i]), ' '.join(W[i:])] for i in range(1, len(W))), key=lambda q: max(d.textlength(z, f) for z in q))
         for i, z in enumerate(L): d.text((540, y + (i - (len(L) - 1) / 2) * f.size * 1.16), z, font=f, fill=renk, anchor='mm', stroke_width=9, stroke_fill='#2a1712')
         bel[k] = im; return im
     def parca(r):      # repliği okunur parçalara böl (≈26 harf), kelime zamanına oturt
-        W = r['metin'].split(); K = r.get('kel') or []; n = len(W); T = [K[i][1] if len(K) == n else r['sure'] * sum(len(q) + 1 for q in W[:i]) / (len(r['metin']) + 1) for i in range(n)]; O, a = [], []
+        W = r['metin'].split(); K = r.get('kel') or []; n = len(W); T = [K[i][1] if len(K) == n else r['sure'] * sum(len(q) + 1 for q in W[:i]) / (len(r['metin']) + 1) for i in range(n)]; O, C = [], [[]]
         for i, w in enumerate(W):
-            if a and (len(' '.join(W[j] for j in a)) + len(w) > 30 or (W[a[-1]][-1] in '.?!' and len(' '.join(W[j] for j in a)) > 9)): O.append(a); a = []
-            a.append(i)
+            C[-1].append(i)
+            if w[-1] in '.?!' and i < n - 1 and len(' '.join(W[k] for k in C[-1])) > 7: C.append([])
+        for c in C:      # uzun cümleyi dengeli böl; tek kelime artmasın
+            uz = lambda a: len(' '.join(W[k] for k in a))
+            if uz(c) <= 38: O.append(c)
+            else: k = min(range(1, len(c)), key=lambda k: abs(uz(c[:k]) - uz(c[k:]))); O += [c[:k], c[k:]]
+        a = O.pop()
         O.append(a); return [(max(0, T[a[0]]) if j else 0, ' '.join(W[i] for i in a)) for j, a in enumerate(O)]
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-r', '12', '-i', '-', '-i', 'mix.wav', '-vf', 'fps=24', '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-shortest', '-movflags', '+faststart', cik], stdin=subprocess.PIPE)
     for c in P['cekim']:
@@ -50,7 +56,7 @@ def film(kd, cik):
             et = {'g1': 'O GECE', 'p1': 'PAZAR SABAHI'}.get(c['id'])
             if et and .15 < t < (1.5 if et == 'O GECE' else 1.7): k = yazi(et, FK, 330, '#FFE9A8'); im.paste(k, (0, 0), k)
             if c['id'] == 's2' and t > .5:
-                k = yazi('Annenizin, babanızın evinin anahtarı hâlâ sizde mi?', FB, 1130, '#FFF6E0'); g = min(1, (t - .5) / .4)
+                k = yazi('Annenizin,\nbabanızın evinin\nanahtarı\nhâlâ sizde mi?', FB, 1130, '#FFF6E0'); g = min(1, (t - .5) / .4)
                 if g < 1: k = k.copy(); k.putalpha(k.getchannel('A').point(lambda v: int(v * g)))
                 im.paste(k, (0, 0), k)
             p.stdin.write(im.tobytes())

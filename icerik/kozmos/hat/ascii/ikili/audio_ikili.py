@@ -2,6 +2,7 @@
 import numpy as np, wave, sys
 SR = 44100
 import os
+EN = os.environ.get('DIL') == 'en'
 ST = [float(v) for v in os.environ['STARTS'].split(',')]
 T = ST[-1]
 n = int(SR * T)
@@ -78,14 +79,14 @@ def tin(ts, f, g=0.05, u=0.10):
     i0 = int(ts*SR); L = min(int(u*3*SR), n-i0); dt = np.arange(L)/SR
     creak[i0:i0+L] += np.sin(2*np.pi*f*dt)*np.exp(-dt/u*2)*g
 A = lambda s, o: ST[s]+(ST[s+1]-ST[s])*o
-tin(A(0, 0.36), 1040, 0.09, 0.2)
-for i in range(6): tin(A(1, 0.22+0.045*i), 660, 0.06)
+tin(A(0, 0.31), 1040, 0.09, 0.2)
+for i in range(6): tin(A(1, 0.20+0.045*i), 660, 0.06)
 for i in range(70): tin(A(1, 0.50+0.40*(i/70)**0.6), 440+(i % 5)*55, 0.02, 0.05)
-tin(A(2, 0.12), 780, 0.08); tin(A(2, 0.66), 390, 0.09, 0.2)
-for i, o in enumerate((0.42, 0.56, 0.64, 0.68, 0.72, 0.76, 0.80, 0.84)): tin(A(3, o), 880*2**(-i/12*1.5), 0.07)
+tin(A(2, 0.22 if EN else 0.17), 780, 0.08); tin(A(2, 0.72 if EN else 0.76), 390, 0.09, 0.2)
+for i, o in enumerate(((0.44, 0.555, 0.61, 0.64, 0.67, 0.70, 0.73, 0.76) if EN else (0.47, 0.62, 0.66, 0.69, 0.715, 0.74, 0.765, 0.79))): tin(A(3, o), 880*2**(-i/12*1.5), 0.07)
 tin(A(3, 0.88), 1318, 0.10, 0.3)
-for i in range(15): tin(A(4, 0.44)+0.05*i, 330+(i*7 % 11)*60, 0.035)
-for i in range(20): tin(A(5, 0.20+0.32*i/20), 990*2**(-i/12), 0.05)
+for i in range(15): tin(A(4, 0.58 if EN else 0.47)+0.05*i, 330+(i*7 % 11)*60, 0.035)
+for i in range(20): tin(A(5, (0.33+0.33*i/20) if EN else (0.34+0.30*i/20)), 990*2**(-i/12), 0.05)
 # --- geçiş whoosh ---
 wh = np.zeros(n)
 for b in BOUNDS:

@@ -84,7 +84,7 @@ class Tarla(Scene):
     def genis(self, a=0.0): return ((9.0*math.sin(a), 17.6, 17.0*math.cos(a)), (0, 0, 3.4))
 
 class S1(Tarla):  # açılış: 1000 sayı, biri seçilir
-    dur = 9.0; SEC = 0.36
+    dur = 9.0; SEC = 0.31
     def alan(self, t):
         g = np.clip(t*2.2+0.9-0.05*(self.NO-1)/25, 0.12, 1); B = self.TEMEL*g; M = self.RENKLER.copy()
         i, j = (GIZLI-1) % 25, (GIZLI-1)//25; u = ease((t-self.dur*self.SEC)/0.6); B = B.copy(); B[i, j] += 1.9*u
@@ -96,7 +96,7 @@ class S1(Tarla):  # açılış: 1000 sayı, biri seçilir
         x, z = self.yer(GIZLI); return [(np.array([x, 3.1, z]), _t("TUTTUĞUN SAYI: 687"))] if t > self.dur*self.SEC+0.3 else []
 
 class S2(Tarla):  # tek tek sormak: kötü şansta 1000 soru
-    dur = 12.0; BAS, SON = 0.22, 0.90
+    dur = 12.0; BAS, SON = 0.20, 0.88
     def soru(self, t):
         u = min(1.0, max(0.0, (t/self.dur-self.BAS)/(self.SON-self.BAS)))
         return int(min(1000, 6*u*(1 if u > 0 else 0)/0.4 if u < 0.4 else 6+994*((u-0.4)/0.6)**1.8))
@@ -120,7 +120,7 @@ def kalanlar(self, k):
     return (1, 1000) if k == 0 else SORU[k-1][1:]
 
 class S3(Tarla):  # ortayı sor: yarısı elenir
-    dur = 11.0; SOR, ELE = 0.12, 0.66
+    dur = 11.0; SOR, ELE = (0.22, 0.72) if EN else (0.17, 0.76)
     def alan(self, t):
         u = ease((t-self.dur*self.ELE)/0.9); el = self.NO <= 500; B = np.where(el, self.TEMEL*(1-u), self.TEMEL); M = np.where(el & (u > 0.5), 26, self.RENKLER).astype(np.int32)
         i, j = (GIZLI-1) % 25, (GIZLI-1)//25; B[i, j] += 1.9; M[i, j] = 21
@@ -135,7 +135,7 @@ class S3(Tarla):  # ortayı sor: yarısı elenir
         return [(np.array([-1.2, 0.1, 2.6]), _t("YARISI ELENDİ"))]
 
 class S4(Tarla):  # yarıla, yarıla: 10. soruda tek sayı
-    dur = 14.0; ORAN = (0.42, 0.56, 0.64, 0.68, 0.72, 0.76, 0.80, 0.84, 0.88) if not EN else (0.46, 0.58, 0.68, 0.71, 0.74, 0.77, 0.80, 0.83, 0.86)
+    dur = 14.0; ORAN = (0.44, 0.555, 0.61, 0.64, 0.67, 0.70, 0.73, 0.76, 0.79) if EN else (0.47, 0.62, 0.66, 0.69, 0.715, 0.74, 0.765, 0.79, 0.82)
     def durum(self, t):
         k = 1; u = 1.0
         for i, o in enumerate(self.ORAN):
@@ -169,7 +169,7 @@ class S4(Tarla):  # yarıla, yarıla: 10. soruda tek sayı
         return []
 
 class S5(Scene):  # şart: sıralı olmalı
-    dur = 11.0; BOY = 2.9; YU = 4.3; N_ = 15; P = 0.62; KAR = 0.44
+    dur = 11.0; BOY = 2.9; YU = 4.3; N_ = 15; P = 0.62; KAR = 0.58 if EN else 0.47
     H = np.arange(1, 16)/15.0; PER = np.array([9, 3, 12, 0, 10, 5, 14, 7, 1, 11, 4, 13, 2, 8, 6])       # sütun e -> karışık sıradaki yeri
     def sdf(self, x, y, z, t):
         n = self.N_; XS = np.array([(i-(n-1)/2)*self.P for i in range(n)]); d, m = np.full(x.shape, 99.0), full(x, 24)
@@ -191,7 +191,7 @@ class S5(Scene):  # şart: sıralı olmalı
         return L
 
 class S6(Scene):  # bir milyon sayı: 20 soru + kapanış
-    dur = 12.0; BAS, SON = 0.20, 0.52; P = 0.46; BOY = 5.6
+    dur = 12.0; BAS, SON = (0.33, 0.66) if EN else (0.34, 0.64); P = 0.46; BOY = 5.6
     def adim(self, t): return min(20.0, max(0.0, (t/self.dur-self.BAS)/(self.SON-self.BAS)*20))
     def sdf(self, x, y, z, t):
         a = self.adim(t); d, m = np.full(x.shape, 99.0), full(x, 24)

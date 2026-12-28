@@ -96,8 +96,8 @@ def dion(x,y,z,s,yon,pid,det=0):
     tel(t,[J(-.10,.02,1.06),J(-.08,.03,1.25),J(-.03,.01,1.48),J(.0,.0,1.60)],.190*s,.235*s,18);kapsul(t,J(-.20,.02,1.02),J(.03,.02,1.02),.150*s,.150*s,14);kapsul(t,J(-.24,.0,1.63),J(.24,.0,1.59),.130*s,.125*s,14)
     for q in(-1,1):kapsul(t,J(-.02+q*.09,.135,1.55),J(-.02+q*.13,.13,1.53),.085*s,.075*s,12)
     kapsul(t,J(-.07,.15,1.12),J(-.06,.15,1.34),.075*s,.08*s,12);kapsul(t,J(.0,.0,1.70),J(.03,.02,1.86),.075*s,.068*s,12)
-    tel(t,[J(-.27,.0,1.62),J(-.45,.03,1.86),J(-.46,.03,1.92),J(-.26,.02,2.20),J(-.04,.0,2.25)],.092*s,.050*s,12)   # sağ kol başın üstünde
-    tel(t,[J(.24,.0,1.62),J(.46,-.05,1.42),J(.80,-.06,1.27)],.092*s,.060*s,12);tel(t,[J(.80,-.06,1.27),J(.88,.02,1.22),J(.88,.11,1.12)],.055*s,.035*s,9)   # sol kol satirin omzunda
+    tel(t,[J(-.27,.0,1.62),J(-.45,.03,1.86),J(-.46,.03,1.92),J(-.26,.02,2.20),J(-.04,.0,2.25)],.105*s,.058*s,14)   # sağ kol başın üstünde
+    tel(t,[J(.24,.0,1.62),J(.46,-.05,1.42),J(.80,-.06,1.27)],.092*s,.060*s,12);tel(t,[J(.80,-.06,1.27),J(.89,.04,1.20),J(.88,.15,1.10)],.066*s,.046*s,10)   # sol kol satirin omzunda
     # satir
     tel(t,[J(.62,.0,.72),J(.68,.12,.40),J(.64,.0,.10)],.10*s,.055*s,12);kapsul(t,J(.64,.0,.05),J(.68,.20,.04),.055*s,.045*s,9);tel(t,[J(.76,.0,.72),J(.86,.06,.38),J(.86,-.06,.10)],.10*s,.055*s,12);kapsul(t,J(.86,-.05,.05),J(.92,.13,.04),.055*s,.045*s,9)
     tel(t,[J(.69,.0,.72),J(.68,.02,.92),J(.66,.0,1.12)],.145*s,.165*s,14);kapsul(t,J(.54,.0,1.18),J(.80,.0,1.16),.085*s,.08*s,12);kapsul(t,J(.66,.0,1.22),J(.64,.03,1.34),.058*s,.055*s,10);tel(t,[J(.54,.0,1.17),J(.34,.10,1.14),J(.10,.16,1.18)],.055*s,.038*s,10);tel(t,[J(.82,.0,1.15),J(.98,.08,.96),J(.90,.22,.86)],.055*s,.038*s,10)
@@ -198,7 +198,7 @@ if ad in('VS','GS','US'):
     else:
         for i in range(30):x,y=r.uniform(-19,19),r.uniform(-42,-6.6);bb.turist(x,y,.04,i,r.random()*6.3 if i%3 else pi)
     bitir(dict(mer=(0,-3,0),ces=(0,-2,7.6),su=(0,0,3),orta=(0,-2,4),l0=(-14.3,-4.7,.0),l1=(14.3,-4.7,.0),onur=(-18.5,-6.5,12),mey=(0,-24,0)),**G,YOL=YS_ if ad=='VS' and len(sys.argv)>4 else None)
-elif ad in('K0','K1','K2','K3','K4','RB','RT','KZ','YS'):
+elif ad in('K0','K1','K2','K3','K4','RE','RB','RT','KZ','YS'):
     kam(*KK,20000);r=random.Random(29);bu=ad in('RT','KZ','YS','RB');dag3(not bu);meydan(r,.14 if ad in('KZ','YS') else 0)
     k={'K0':0,'K1':1,'K2':2,'K3':3,'K4':9,'YS':9}.get(ad)
     r=random.Random(39);cevre(not bu,r);onur(not bu or ad=='YS',r) if not bu else onur(False,r) if ad in('YS','KZ') else None
@@ -211,7 +211,7 @@ elif ad in('K0','K1','K2','K3','K4','RB','RT','KZ','YS'):
     if ad=='YS':
         for i,(x,y,g) in enumerate(((-8.8,-7.2,pi),(-7.7,-7.4,pi),(-2.4,-8.4,2.8),(1.4,-7.6,pi),(2.4,-7.9,3.),(7,-9,2.4),(-14.4,-12.6,2.4),(-13.3,-13.1,2.6),(10,-8,2.))):bb.turist(x,y,.04,i,g)
         t=T();[kapsul(t,(x,-6.3,0),(x,-6.3,.95),.035,.035,8) for x in(-14+q*3.5 for q in range(9))];[kapsul(t,(-14+q*3.5,-6.3,.88),(-10.5+q*3.5,-6.3,.88),.018,.018,6) for q in range(8)];t.ob('celik',98)
-    if ad=='RB':
+    if ad in('RB','RE'):
         enkaz(r)
     if ad=='RT':   # yamaçtan inen toprak
         n=60;v=[];
@@ -221,7 +221,7 @@ elif ad in('K0','K1','K2','K3','K4','RB','RT','KZ','YS'):
         t=T()
         for _ in range(26):x,y=r.uniform(-13,13),r.uniform(-7,3);s=r.uniform(.5,1.2);tirtik(t,x,x+s*1.5,y,y+s*.8,hz(x,y)-.4,hz(x,y)+s*.35,r,.12)
         t.ob('kirec',80);t=T();[kapsul(t,(x,y,hz(x,y)-.1),(x+1.3,y+.5,hz(x,y)+.35),.28,.25,14) for x,y in((-7,-5),(3,-3.4),(9,-5.6))];t.ob('kahve',82,False)
-        otlar([(x,y,hz(x,y)) for x,y in((r.uniform(-17,17),r.uniform(-10,6)) for _ in range(900))]+[(x,y,0) for x,y in((r.uniform(-22,22),r.uniform(-30,-11)) for _ in range(900))],r,.5);agac([(-11,1.5,hz(-11,1.5),2.6),(6.5,2.5,hz(6.5,2.5),3.1),(13.5,-2,hz(13.5,-2),2.2),(-3,-8,hz(-3,-8),1.6)])
+        otlar([(x,y,hz(x,y)) for x,y in((r.uniform(-17,17),r.uniform(-10,6)) for _ in range(320))]+[(x,y,0) for x,y in((r.uniform(-22,22),r.uniform(-30,-11)) for _ in range(300))],r,.34);agac([(-11,1.5,hz(-11,1.5),2.6),(6.5,2.5,hz(6.5,2.5),3.1),(13.5,-2,hz(13.5,-2),2.2),(-3,-8,hz(-3,-8),1.6)])
     if ad=='KZ':   # birleştirme: soldaki bölmeler ayakta, iskele, dizili parçalar
         cesme(2,False,False,sec=(0,1,2,3));t=T()
         for x in(-9.9,-6.6,-3.3,0,3.3,6.6,9.9):[kapsul(t,(x,y,1.2 if y>-4 else 0),(x,y,9.2),.05,.05,7) for y in(-3.2,-1.7)]

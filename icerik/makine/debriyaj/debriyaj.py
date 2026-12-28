@@ -12,16 +12,16 @@ def ham(t):
     elif i == 1: d.update(set=0, ped=.5 - .5 * math.cos(s * 2.6), wd=0., hd=0.)
     elif i == 2: d.update(set=0 if u < .42 else 1, wd=0.)
     elif i == 3: d.update(wm=w * s * .6, wd=w * s * .6)
-    elif i == 4: d.update(set=2, ac=1 - eo(.12, .24, u), wd=w * T * _int(u, .16, .26), hd=sm(.16, .26, u))
+    elif i == 4: d.update(set=2, ac=1 - eo(.28, .40, u), wd=w * T * _int(u, .40, .54), hd=sm(.40, .54, u))
     elif i == 5: d.update(ped=sm(.22, .62, u), wd=0.)
     elif i == 6: d.update(set=2, ped=1., ac=.62 * eo(.02, .14, u), wd=w * T * (.16 - .0) * (1 - (1 - cl(u / .32)) ** 2), hd=1 - sm(0, .32, u))
-    elif i == 7: d.update(set=2, ped=1 - sm(.05, .45, u), ac=.62 * (1 - sm(.05, .42, u)), wd=w * T * _int(u, .34, .82), hd=sm(.34, .82, u), sars=.05 * sm(.36, .5, u) * (1 - sm(.7, .82, u)))
+    elif i == 7: d.update(set=2, ped=1 - sm(.05, .36, u), ac=.62 * (1 - sm(.05, .30, u)), wd=w * T * _int(u, .28, .68), hd=sm(.28, .68, u), sars=.05 * sm(.30, .42, u) * (1 - sm(.56, .68, u)))
     elif i == 8: d.update(set=3, wd=.55 * s, sal=math.sin(s * 7.) * (.35 + .65 * abs(math.sin(s * 1.3))))
     elif i == 9: q = sm(.16, .40, u) if u < .80 else 1 - .0; d.update(ped=q, wd=0.)
     elif i == 10:
         if u < .48: d.update(set=0, egim=1., ped=.45 + .05 * math.sin(s * 5), wd=0., hd=0.)
         else: d.update(set=2, ped=.45, ac=.16, wd=w * .12 * s, hd=.12, isi=sm(.50, .86, u), sars=.03)
-    elif i == 11: d.update(set=0, isik=1., ped=1 - sm(.22, .36, u), wd=0., hd=0., isi=sm(.62, .8, u))
+    elif i == 11: d.update(set=0, isik=1., ped=1 - sm(.64, .76, u), wd=0., hd=0.)
     elif i == 12: q = .5 - .5 * math.cos(s * 2 * PI / max(2., T)); d.update(set=2, ac=q, wm=w * s, wd=w * s)
     return d
 def _int(u, a, b): return 0. if u < a else ((u - a) ** 2 / (2 * (b - a)) if u < b else (b - a) / 2 + u - b)   # a..b arasında hızlanan disk
@@ -168,7 +168,7 @@ def kur(f):
     if se == 0:
         eg = -.24 * d['egim']; ti = .05 * math.sin(t * 60); MT0.location = (0, 0, ti); KS0.rotation_euler = (t * 14, 0, 0); VL0.rotation_euler = (t * 14, 0, 0); DS0.location = (-17.9 + .55 * p, 0, 16.6); PL0.location = (-16.7 + 1.5 * p, 0, 16.6); pa = -.30 * p; pb = [pa, 0, 0]
         for o, q in zip(PD0, pb): o.rotation_euler = (0, -q, 0)
-        kalk = 1 - sm(.36, .5, u) if False else (sm(.36, .48, u) if i == 11 else 0); px, pz = -6.6 - 8.8 * math.sin(-pa) + 1.0, 23.4 - 8.8 * math.cos(pa); fx, fz = lerp(px + 1.2, 1.5, kalk), lerp(pz - .3, 11.8, kalk); AY0.location = (fx, -4.8, fz); AY0.rotation_euler = (0, lerp(.75, 0, kalk), 0); kol_ayar(BC, (14.6, -4.4, 20.6), (fx + 1.6, -4.8, fz + .9), (-1.2, -.3, 5.2)); [kol_ayar(k, (14.4, y * 1.05, 30), (2.6, y, 31.5), (0, y * .3, -2.4)) for k, y in zip(KL, (-4.6, 4.6))]
+        kalk = (sm(.78, .92, u) if i == 11 else 0); px, pz = -6.6 - 8.8 * math.sin(-pa) + 1.0, 23.4 - 8.8 * math.cos(pa); fx, fz = lerp(px + 1.2, 1.5, kalk), lerp(pz - .3, 11.8, kalk); AY0.location = (fx, -4.8, fz); AY0.rotation_euler = (0, lerp(.75, 0, kalk), 0); kol_ayar(BC, (14.6, -4.4, 20.6), (fx + 1.6, -4.8, fz + .9), (-1.2, -.3, 5.2)); [kol_ayar(k, (14.4, y * 1.05, 30), (2.6, y, 31.5), (0, y * .3, -2.4)) for k, y in zip(KL, (-4.6, 4.6))]
         KF.rotation_euler = (.04, 0, .06 * math.sin(s * 2) + (.55 if i == 11 and u < .3 else 0.)); ARB.rotation_euler = (0, -eg, 0); YRD.rotation_euler = (0, -eg, 0); ARB.location = (.35 * math.sin(s * 5) * d['egim'], 0, 0); TK0.rotation_euler = (0, .04 * math.sin(s * 5) * d['egim'], 0)
     O.kamera(d, .97, d['sars']); bpy.context.view_layer.update(); W = lambda x, z, y=-.3: (x, y, Z + z); xv, xd, xp, xy, xb = xs; A_ = lambda x, y, z: tuple(ARB.matrix_world @ Vector((x, y, z))); kk = lerp(KB, KA, p)
     ANK.clear(); ANK.update(volan=W(xv - 1.8, 13.5), disk=W(xd, 11.5), plaka=W(xp + 1.2, 9), yay=W(xy + kk * (RPV - 6), 6), yayalt=W(xy + kk * (RPV - 6), -6), bilezik=W(xb + 2, 3.2), uc=W(xb, 3.4), kenar=W(xy + kk * (RPV - RDS), RDS), dayan=W(xy, RPV), boslukust=W(-7.4 + .5 * max(p, .01), 11), catal=W(CP.x, -14), pedal=(PP.x - 1.5, -2, 8), motor=(-24, -9, Z + 2), teker=(23.6, -9, Z), tdisk=(xd, -13.8, Z), tvolan=(xv - 1.7, -17, Z), tplaka=(xp + 1.2, -14, Z), gobek=(0, -2, Z + 5.4), dskm=(0, -1.5, Z), pedal0=A_(-6, -5, 14.5), deb0=A_(-17, -6, 17), motor0=A_(-27, -6, 18), kafa0=A_(14, -5, 36), tek0=A_(-27, -18, 8), isik=(-22, 21, 60.2), vites0=A_(1.5, -3, 28), silin=(-11, -1, ZM), silin2=(-1, -1, YP_))

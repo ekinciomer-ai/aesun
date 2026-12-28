@@ -16,19 +16,19 @@ def ham(t):
     """set 0 yağmurda araba · 1 stüdyo · 2 tramvay 1903 | don: krank açısı (rad), 2π = bir gidiş-geliş"""
     i, u, s = seg(t); T = D[i]; w = 2 * PI / 1.333; d = dict(i=i, u=u, s=s, set=1, don=w * s, vid=9., buz=0., kap=0., akim=1., sars=0., bek=1.)
     if i in (0, 1): d.update(set=0)
-    elif i == 2: d.update(set=0 if u < .42 else 1, don=0. if u >= .42 else w * (T_[1] + s) * 0, kap=sm(.10, .40, u))
+    elif i == 2: d.update(set=0 if u < .42 else 1, don=0., kap=sm(.10, .40, u))
     elif i == 3: d.update(don=.9 + .5 * u)
     elif i == 4: d.update(don=1.2 + 2 * PI * .44 * u, vid=50.)
-    elif i == 5: d.update(don=2 * PI / 2.0 * s)
+    elif i == 5: d.update(don=2 * PI * ((s - 4.49) / 1.76 + 3))    # 'bir iter' / 'bir çeker' sözleriyle aynı anda
     elif i in (6, 7): d.update(don=2 * PI / 1.8 * s)
     elif i == 8:
-        n = 2 * PI; b = .24; h0 = 2 * PI / 1.8; top = h0 * T * .60; hed = math.ceil(top / n) * n; q = min(1, u / .60); d.update(don=hed * q - (hed - top) * 0, akim=1. if u < .60 else 0., bek=1. if u < b else 0.)
+        n = 2 * PI; b = .24; h0 = 2 * PI / 1.8; hed = round(h0 * T * .80 / n) * n; q = min(1, u / .80); d.update(don=hed * q, akim=1. if u < .80 else 0., bek=1. if u < b else 0.)
     elif i == 9: d.update(set=2, don=2 * PI / 1.9 * s)
     elif i == 10: d.update(set=0)
-    elif i == 11: d.update(set=0, buz=1., don=.16 + .05 * math.sin(s * 60) * (.25 < u < .62), sars=.05 if .25 < u < .62 else 0.)
+    elif i == 11: d.update(set=0, buz=1., don=.16 + .05 * math.sin(s * 60) * (.14 < u < .40), sars=.05 if .14 < u < .40 else 0.)
     elif i == 12: d.update(don=w * s)
     return d
-T_ = T0; S = [ham(f / FPS) for f in range(NF)]
+S = [ham(f / FPS) for f in range(NF)]
 def saydam(ad, c, al, em=0., ro=.08):
     m, b = mat(ad, c, 0, ro, .5, em); b.inputs['Alpha'].default_value = al; return m
 CAMS = saydam('cams', (.45, .75, .95), .13); DAMLA = saydam('damla', (.72, .88, 1.), .46); YAG = saydam('yag', (.80, .90, 1.), .42, .3); KARM = mat('karm', (.93, .95, .98), 0, .7)[0]; BUZM = saydam('buzm', (.78, .90, 1.), .42, 0, .35)

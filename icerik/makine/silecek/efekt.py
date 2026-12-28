@@ -18,9 +18,9 @@ h = T[2] + D[2] * .42; ascii_(h - .6, 1.3); ekle(hus(1.0, 200, 2400), h, .3); ek
 for b in ('motor', 'sonsuz', 'dişli', 'kısa', 'uzun'): ekle(bip(1250, .09), KE(3, b), .16); ekle(tik(), KE(3, b), .05)
 ekle(cizik(.6), T[3] + .75, .22, -.3); motor(T[4], D[4], 140, .05); [ekle(tik(), z, .05) for z in np.arange(T[4], T[5] - .1, .12)]
 for i in (5, 6, 7): motor(T[i], D[i], 95, .025)
-motor(T[8], D[8] * .60, 95, .035); ekle(tik(), KE(8, 'kapatınca'), .7); ekle(tik(), T[8] + D[8] * .60, 1.); ekle(vur(90, .3), T[8] + D[8] * .60, .5)
+motor(T[8], D[8] * .80, 95, .035); ekle(tik(), KE(8, 'kapatınca'), .7); ekle(tik(), T[8] + D[8] * .80, 1.); ekle(vur(90, .3), T[8] + D[8] * .80, .5)
 projektor(T[9] + .8, D[9] - .9); q = tt(D[9]); ekle(bant(R.normal(0, 1, len(q)), 200, 900) * (.6 + .4 * np.sin(2 * np.pi * .4 * q)), T[9], .06); ekle(bip(300, .4), KE(9, 'motor'), .35)
-[ekle(bip(700 + 25 * j, .05), KE(10, 'dakikada') + .06 * j, .08) for j in range(16)]; [ekle(bip(900 + 25 * j, .05), KE(10, 'saatlik') + .06 * j, .08) for j in range(24)]
+[ekle(bip(700 + 25 * j, .05), KE(10, 'dakikada') + .06 * j, .08) for j in range(16)]; [ekle(bip(900 + 25 * j, .05), KE(10, 'saat') + .06 * j, .08) for j in range(24)]
 for z in (0, .7): ekle(bip(880, .35) + .5 * bip(1320, .35), T[11] + z, .22)
-q = tt(D[11] * .37); ekle((np.sign(np.sin(2 * np.pi * 60 * q)) * .4 + .6 * bant(R.normal(0, 1, len(q)), 200, 1200)) * (np.sin(2 * np.pi * 10 * q) > -.3), T[11] + D[11] * .25, .10)
+q = tt(D[11] * .26); ekle((np.sign(np.sin(2 * np.pi * 60 * q)) * .4 + .6 * bant(R.normal(0, 1, len(q)), 200, 1200)) * (np.sin(2 * np.pi * 10 * q) > -.3), T[11] + D[11] * .14, .10)
 ekle(bip(1046, .2), KE(11, 'önce'), .3); q = tt(D[11]); ekle(bant(R.normal(0, 1, len(q)), 250, 800) * (.6 + .4 * np.sin(2 * np.pi * .5 * q)), T[11], .05); kapanis_s(12)

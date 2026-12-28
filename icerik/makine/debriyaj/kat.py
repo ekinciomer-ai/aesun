@@ -50,7 +50,7 @@ def katman(L, f, k):
         if x > 0: L.ciz(lambda c: carpi(c, 540, 145, 115, x))
         damga(L, 'İKİ DÜZ YÜZEY!', YES, B(Q('birbirine'), .3), 80, 100); etiket(L, N('deb0'), 500, 1290, 'Debriyaj', '', B(Q('birbirine') + .2), SARI, 56)
     elif i == 3:
-        etiket(L, N('volan'), 40, 400, 'Volan', '', B(Q('volan')), BEY, 54); etiket(L, N('disk'), 330, 270, 'Disk', '', B(Q('disk')), TURC, 54); etiket(L, N('plaka'), 620, 400, 'Baskı plakası', '', B(Q('baskı')), MAVI, 54); etiket(L, N('yayalt'), 620, 1290, 'Büyük yay', '', B(Q('yay')), SARI, 54)
+        etiket(L, N('volan'), 40, 400, 'Volan', '', B(Q('volan')), BEY, 54); etiket(L, N('disk'), 330, 270, 'Disk', '', B(Q('disk')), TURC, 54); etiket(L, N('plaka'), 620, 400, 'Baskı plakası', '', B(Q('baskı')), MAVI, 54); etiket(L, N('yayalt'), 620, 1290, 'Büyük yay', '', B(Q('onları')), SARI, 54)
     elif i == 4:
         ikili(L, .8, .8 * k['hiz'], B(.2, .3)); g = B(Q('bastırır') - .3, .3) * (s < Q('hepsi')); damga(L, 'YAY SIKIŞTIRIR', SARI, g, 340, 90, 120); damga(L, 'TEK PARÇA GİBİ', YES, B(Q('hepsi'), .3) * (s < Q('güç')), 340, 90, 120); damga(L, 'GÜÇ TEKERLEĞE GİDER', YES, B(Q('güç'), .3), 340, 84, 120)
     elif i == 5:
@@ -59,7 +59,7 @@ def katman(L, f, k):
     elif i == 6:
         ikili(L, .8, .8 * k['hiz'], B(.2, .3)); damga(L, 'DİSK BOŞTA', TURC, B(Q('disk'), .3) * (s < Q('motor')), 340, 96, 120); damga(L, 'GÜÇ GEÇMEZ!', KIR, B(Q('güç'), .25), 340, 100, 120)
     elif i == 7:
-        ikili(L, .8 - .10 * math.sin(math.pi * cl((u - .34) / .3)), .8 * k['hiz'], B(.2, .3)); damga(L, 'ÖNCE KAYAR', TURC, B(Q('önce'), .3) * (s < Q('sonra')), 340, 96, 120); damga(L, 'SONRA YETİŞİR', YES, B(Q('sonra'), .3), 340, 96, 120)
+        ikili(L, .8 - .10 * math.sin(math.pi * cl((u - .28) / .3)), .8 * k['hiz'], B(.2, .3)); damga(L, 'ÖNCE KAYAR', TURC, B(Q('önce'), .3) * (s < Q('sonra')), 340, 96, 120); damga(L, 'SONRA YETİŞİR', YES, B(Q('sonra'), .3), 340, 96, 120)
     elif i == 8:
         etiket(L, N('gobek'), 60, 330, 'Göbek yayları', '', B(Q('küçük')), SARI, 58); damga(L, 'SARSINTIYI YUTAR', YES, B(Q('sarsıntısını'), .3), 80, 92)
         q = B(Q('motorun'), .3)
@@ -68,18 +68,12 @@ def katman(L, f, k):
                 for j, (gn, r, y) in enumerate(((46, KIR, 1190), (9, YES, 1310))): c.set_source_rgba(*r, q); c.set_line_width(9); [(c.move_to if n == 0 else c.line_to)(400 + n * 6, y + gn * math.sin(n * .36 + t * 14)) for n in range(98)]; c.stroke()
             L.ciz(lambda c: panel(c, 60, 1120, 960, 250, q, SARI)); L.ciz(fn); L.yazi('MOTOR', 100, 1190, 52, KIR, q); L.yazi('ARABA', 100, 1310, 52, YES, q)
     elif i == 9:
-        p = k['ped']; b8 = Q('sekiz'); sayac(L, tr(8 * p) + ' mm', 'yayın ortası ilerler', TRK, B(.2, .3) * (s < Q('plaka')), 70, 150); sayac(L, tr(2 * p) + ' mm', 'plaka yalnızca bu kadar açılır', SARI, B(Q('plaka'), .3), 70, 150); etiket(L, N('boslukust'), 40, 1290, 'Ayıran boşluk', '', B(Q('motoru')), KIR, 54); damga(L, 'KAMYON DEBRİYAJI ÖRNEĞİ', BEY, B(.3, .3), 335, 56, 90)
+        p = k['ped']; sayac(L, tr(8 * p) + ' mm', 'yayın ortası ilerler', TRK, B(.2, .3) * (s < Q('plaka')), 70, 150); sayac(L, tr(2 * p) + ' mm', 'plaka yalnızca bu kadar açılır', SARI, B(Q('plaka'), .3), 70, 150); etiket(L, N('boslukust'), 40, 1290, 'Ayıran boşluk', '', B(Q('motoru')), KIR, 54); damga(L, 'KAMYON DEBRİYAJI ÖRNEĞİ', BEY, B(.3, .3), 335, 56, 90)
     elif i == 10:
         if u < .47: damga(L, 'YOKUŞTA DEBRİYAJLA TUTMA', KIR, B(Q('yokuşta') + .3, .3), 80, 80, 140)
         else: damga(L, 'DİSK KAYIYOR', TURC, B(.50 * d, .25) * (s < Q('ısınır') - .05), 80, 100); damga(L, 'ISINIR', KIR, B(Q('ısınır') - .05, .25), 80, 110); damga(L, 'HIZLA İNCELİR', BEY, B(Q('hızla'), .25), 225, 90, 120)
     elif i == 11:
-        x, y = a['isik']; q = B(Q('kırmızı') - .1, .25) * (s < Q('yanık'))
-        damga(L, 'IŞIKTA BOŞA AL', YES, B(Q('boşa'), .25) * (s < Q('yanık')), 80, 100, 140); damga(L, 'AYAĞINI PEDALDAN ÇEK', SARI, B(Q('ayağını'), .25) * (s < Q('yanık')), 235, 76, 120); damga(L, 'YANIK KOKUSU?', KIR, B(Q('yanık'), .25), 80, 104, 140); damga(L, 'DİSK KAYIYOR OLABİLİR', BEY, B(Q('disk'), .25), 235, 76, 120)
-        w = k['isi'] * cik
-        if w > 0:
-            x0, y0 = a['deb0']
-            def dm(c):
-                for n in range(7): z = (t * .55 + n / 7) % 1; c.set_source_rgba(.55, .55, .58, .8 * w * (1 - z)); c.new_sub_path(); c.arc(x0 + 34 * math.sin(n * 2.1 + t * 2) + 60 * z * math.sin(n), y0 - 60 - 420 * z, 26 + 70 * z, 0, 7); c.fill()
-            L.ciz(dm)
+        x, y = a['isik']; q = B(Q('kırmızı') - .1, .25)
+        damga(L, 'IŞIKTA BOŞA AL', YES, B(Q('boşa'), .25), 80, 100, 140); damga(L, 'AYAĞINI PEDALDAN ÇEK', SARI, B(Q('ayağını'), .25), 235, 76, 120)
         L.ciz(lambda c: (c.set_source_rgba(*KIR, max(0, .75 * math.sin(s * 9)) * max(0, 1 - s / 1.4)), c.set_line_width(46), c.rectangle(0, 0, W, H), c.stroke()))
     elif i == 12: kapanis(L, s)

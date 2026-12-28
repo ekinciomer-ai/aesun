@@ -29,7 +29,7 @@ def hibrit(im, f, k):
     elif i == 6: return ara(im, 'suluboya', f, s, .8, 1.4, 'daire', None, None, 'daire', tuple(a['dip']))
     elif i == 7: return ara(im, 'kagit', f, s, .7, 1.3, 'capraz')
     elif i == 9: return ara(im, 'sessizfilm', f, s, .5, 1.0, 'yan')
-    elif i == 10: return ara(im, 'roman', f, s, KE(10, 'saatlik') - .5, KE(10, 'saatlik'), 'capraz')
+    elif i == 10: return ara(im, 'roman', f, s, KE(10, 'saat') - .5, KE(10, 'saat'), 'capraz')
     elif i == 12: return montaj(im, f, s, d)
     return im
 def katman(L, f, k):
@@ -47,7 +47,7 @@ def katman(L, f, k):
         q = B(m, .3)
         if q > 0: L.ciz(lambda c: (panel(c, 190, 70, 700, 330, q, YES), donok(c, 540, 196, 78, 28, YES, q, t * 6))); L.yazi('HEP AYNI YÖNE!', 540, 355, 56, YES, q, 900, 'mm')
     elif i == 3:
-        etiket(L, N('motor'), 40, 1290, 'Motor', '', B(Q('motor')), MAVI, 54); etiket(L, N('vida'), 560, 1290, 'Sonsuz vida', '', B(Q('sonsuz')), BEY, 54); etiket(L, N('cark'), 700, 1130, 'Çark', '', B(Q('dişli')), SARI, 54); etiket(L, N('kol'), 640, 800, 'Kısa kol', '', B(Q('kısa')), KIR, 54); etiket(L, N('cub1'), 60, 720, 'Uzun çubuklar', '', B(Q('uzun')), TRK, 54)
+        etiket(L, N('motor'), 40, 1290, 'Motor', '', B(Q('motor')), MAVI, 54); etiket(L, N('vida'), 560, 1290, 'Sonsuz vida', '', B(Q('sonsuz')), BEY, 54); etiket(L, N('cark'), 860, 640, 'Çark', '', B(Q('dişli')), SARI, 54); etiket(L, N('kol'), 560, 760, 'Kısa kol', '', B(Q('kısa')), KIR, 54); etiket(L, N('cub1'), 60, 720, 'Uzun çubuklar', '', B(Q('uzun')), TRK, 54)
     elif i == 4:
         o = k['tur'] * 50 - KB4; q = B(.2, .3)
         L.ciz(lambda c: panel(c, 60, 70, 960, 270, q, SARI)); L.yazi(nk(max(0, o)), 290, 170, 140, MAVI, q, 900, 'mm'); L.yazi('motor turu', 290, 285, 44, BEY, q, 700, 'mm'); L.yazi(tr(max(0, o) / 50), 790, 170, 140, KIR, q, 900, 'mm'); L.yazi('kısa kol turu', 790, 285, 44, BEY, q, 700, 'mm')
@@ -63,11 +63,11 @@ def katman(L, f, k):
         etiket(L, N('cub2o'), 60, 1290, 'İkinci çubuk', '', B(.15), TRK, 56); damga(L, '1 MOTOR = 2 SİLECEK', SARI, B(Q('tek'), .3), 80, 90)
     elif i == 8:
         ac = k['akim'] > .5; h = Q('gizli') if any(w['t'].lower().startswith('gizli') for g in ALTY for w in g['w']) else Q('içerideki'); damga(L, 'DÜĞME: KAPALI', KIR, B(Q('kapatınca') - .2, .3) * (s < h), 80, 100); damga(L, 'AKIM HÂLÂ VAR' if ac else 'AKIM KESİLDİ', YES if ac else KIR, B(h, .3), 80, 100)
-        etiket(L, N('parmak'), 620, 1330, 'Park anahtarı', '', B(h + .3), SARI, 50); damga(L, 'SİLECEK EN ALTTA', BEY, B(.62 * d, .3), 225, 84)
+        etiket(L, N('parmak'), 620, 1330, 'Park anahtarı', '', B(h + .3), SARI, 50); damga(L, 'SİLECEK EN ALTTA', BEY, B(.82 * d, .3), 225, 84)
     elif i == 9:
         q = cl(s / .3) * cik; sayac(L, '1903', 'cam silecek patenti · Mary Anderson, ABD', SARI, q, 70, 150); etiket(L, N('tkol'), 560, 1280, 'Elde çevrilir', '', B(Q('elde')), TURC, 54); damga(L, 'MOTOR YOK!', KIR, B(Q('motor'), .25), 335, 100)
     elif i == 10:
-        m = Q('saatlik') - .35; sayac(L, nk(45 * eo(Q('dakikada'), Q('kez') + .1, s)), 'dakikada en az · hızlı kademe', MAVI, B(Q('dakikada') - .2, .3) * (s < m)); sayac(L, nk(2700 * eo(m + .3, Q('iki') + 1.1, s)), 'bir saatte gidiş-geliş (45 × 60)', SARI, B(m, .3))
+        m = Q('saat') - .35; sayac(L, nk(45 * eo(Q('dakikada'), Q('kez') + .1, s)), 'dakikada en az · hızlı kademe', MAVI, B(Q('dakikada') - .2, .3) * (s < m)); sayac(L, nk(2700 * eo(m + .3, Q('2.700') + .4, s)), 'bir saatte gidiş-geliş (45 × 60)', SARI, B(m, .3))
     elif i == 11:
         x, y = a['lastik']; q = B(Q('çalıştırma'), .25) * (s < Q('önce')); damga(L, 'CAMA DONDUYSA ÇALIŞTIRMA', KIR, B(Q('silecek'), .25) * (s < Q('önce')), 80, 80, 150)
         if q > 0: L.ciz(lambda c: carpi(c, 540, y - 60, 190, q))

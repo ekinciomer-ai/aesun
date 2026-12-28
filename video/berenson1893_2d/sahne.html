@@ -84,7 +84,7 @@ function person(x,y,s,o){o=Object.assign({robe:'#3f6b4a',robe2:null,skin:SKIN,he
 
 // ---------- başlık, sayaç, altyazı ----------
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const LATW=['xx'];const trU=s=>s.split(' ').map(w=>LATW.some(a=>w.toLowerCase().replace(/[^a-z]/g,'').startsWith(a))?w.toUpperCase():w.replace(/i/g,'İ').replace(/ı/g,'I').toUpperCase()).join(' ');
+const LATW=['xx','smith'];const trU=s=>s.split(' ').map(w=>LATW.some(a=>w.toLowerCase().replace(/[^a-z]/g,'').startsWith(a))?w.toUpperCase():w.replace(/i/g,'İ').replace(/ı/g,'I').toUpperCase()).join(' ');
 function baslik(s,ts,op){const a=ease(ts/0.4)*op;let o='';let y=210;
  if(s.etiket){const w=s.etiket.length*21+50;o+=`<g opacity="${a}"><rect x="${540-w/2}" y="${y-48}" width="${w}" height="56" rx="14" fill="${INK}"/><text x="540" y="${y-10}" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="34" fill="${GOLD}">${esc(s.etiket)}</text></g>`;y+=78}
  const t1=trU(s.b1),t2=trU(s.b2),f1=Math.min(96,1750/Math.max(10,t1.length)),f2=Math.min(84,1650/Math.max(10,t2.length));
@@ -413,7 +413,7 @@ const SAHNE={
  skor(ts,u,t){return salon1893()+skor(540,820,1.0*pop(ts/0.4),'5','4')+oyuncuK(300,1350,0.7,1,{a1:150,a2:-150,mouth:'laugh'})+oyuncuK(780,1350,0.7,3,{mouth:'o'})},
  kural(ts,u,t){return `<rect x="-10" y="420" width="1100" height="1000" fill="#e3cfa2" stroke="${INK}" stroke-width="${W}"/>`+bolgeSaha(ts/1.6,t)},
  kapma(ts,u,t){return salon1893()+oyuncuK(380,1350,0.95,1,{a2:-70})+oyuncuK(700,1350,0.95,3,{a1:70,mouth:'o'})+topB(540,1020,1)+(ts>0.4?carpiD(540,1000,1.2,(ts-0.4)/0.5):'')},
- bugun(ts,u,t){return salonK(t)+parke(1180)+pota(950,1250,0.8)+[0,1,2,3].map(i=>oyuncuB(180+((i*230+ts*160)%760),1360,0.75,['#3d6d9a','#b8442e'][i%2],{a1:40*Math.sin(t*8+i),a2:-40*Math.sin(t*8+i)})).join('')+topB(560+Math.sin(t*2)*200,1000+Math.abs(Math.sin(t*6))*-80,0.9)},
+ bugun(ts,u,t){return salonK(t)+parke(1180)+pota(950,1250,0.8)+[0,1,2,3].map(i=>oyuncuB(180+((i*230+ts*160)%760),1360,0.75,['#3d6d9a','#b8442e'][i%2],{hair:'curly',a1:40*Math.sin(t*8+i),a2:-40*Math.sin(t*8+i)})).join('')+topB(560+Math.sin(t*2)*200,1000+Math.abs(Math.sin(t*6))*-80,0.9)},
  final2(ts,u,t){return salon1893()+sepetD(260,1250,0.9)+topB(260,1000,0.8)+qmark(780,900,0.85,t)}
 };
 

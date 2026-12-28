@@ -46,6 +46,7 @@ Depo herkese açık: e-posta, hesap, kanal kimliği, şifre yazma.
 
 ## Ortak parçalar
 `ortak.py` (kit ve govde'den sonra yükle; 09_donma.py ve 10_kas.py örnek): `Toplu` (çok sayıda tanecik), `boru`/`tek`/`uclu` (keskin dönüşte boğulmayan boru), `akim_*` (parlayan yol), `El`, `Simsek`, `Kabarcik`, `kristal`, `DamarDar`, `renk_yaz`, `yon`. Kol modeli `Kol` ve kas demeti `cubuk`/`serit` 10_kas.py'de. Kısaltmaların ekrandaki yazımı kurgu.py `KIS` sözlüğünde (em tor → mTOR).
+`Ayak` (kemikli, bağlı, kaslı saydam ayak bileği; dönme, şişlik, morluk, `boya` ile deri lekesi) ve `Bag` (tek tek kopan lifli bağ) da ortak.py'de; örnek 13_burkulma.py. `Kabarcik(sev=.5)` yarığı kök katın üstünde, üst derinin ortasında açar. 14_nasir.py'den alınabilir: `Taban` (ayakkabı içi takozu), `ayakkabi(Y)` (ayağa oturan kesit ayakkabı), `makas`/`topla` (katman kaydırma), `mikrop`, `kutu_kure` + köprü (dikensi hücreler), `ter_ayak` (beyinden organa giden emir).
 Başka bölümlerden alınabilir: `11_ari.py` (`Ari`, `Igne`, `Damla`, `kab`/`kizar`, zarda gözenek), `12_curuk.py` (`Dis` kesitli ya da bütün, `Prizma`, `kup`, `zincir`; `YER['agiz']` ile ağızdan beyne sinir ve kana yol). Biçimi değişen doku (çukur) için SDF her karede yeniden örülür: `Dis.oy(k)`.
 
 ## Kurallar

@@ -96,17 +96,18 @@ def uclu(ad,renk,r,ic=.35):
 def protein(ad,renk,r,tohum=1,ic=.28):v,f=kure(1,4);return mesh(ad,v*(1+gur(v+tohum*7,1.5,.42)+gur(v+tohum*3,3.6,.14))[:,None]*r,f,mat(ad,renk,'#f6ffe0',.8,.25,ic=ic,tane=.3,tolc=3./r))
 class Kabarcik:
     """üst deriyi alt deriden ayırır, araya sıvı koyar"""
-    def __init__(o,b,R=6.6,y0=2.2):
-        o.b,o.R,o.y0=b,R,y0
-        yuz_sil(b.on,lambda q:(np.abs(q[...,0]).max(1)<R)&((q[...,2]-zpap(q[...,0])).max(1)>-.03)&((q[...,2]-zpap(q[...,0])).min(1)<.03));x=np.linspace(-R,R,120)
-        o.x=x;m=mat('sivi','#ffd98a','#fff8e0',1.,.06,ic=.16,camsi=True,alfa=.42);m.node_tree.nodes['P'].inputs['Coat Weight'].default_value=1;o.s=ob(mesh('sivi',np.zeros((120*24,3)),izgara(120,24),m));y=np.linspace(0,16,40);X,Y=np.meshgrid(np.linspace(-W,W,150),y,indexing='ij');v=np.c_[X.ravel(),Y.ravel(),zpap(X.ravel())-.04+.10*np.sin(Y.ravel()*2.1)];o.t=ob(mesh('tab',v,izgara(150,40),et('tab','#f08a80','#d9605e','#ffd8cc',.5,.28,ic=.10,lek=.8,tb=.3)))
+    def __init__(o,b,R=6.6,y0=2.2,sev=1.,renk='#ffd98a'):
+        # sev: ayrılma düzeyi; 1 kök katın altı, .5 üst derinin ortası
+        o.b,o.R,o.y0,o.zs=b,R,y0,lambda x:zpap(x)*sev
+        yuz_sil(b.on,lambda q:(np.abs(q[...,0]).max(1)<R)&((q[...,2]-o.zs(q[...,0])).max(1)>-.03)&((q[...,2]-o.zs(q[...,0])).min(1)<.03));x=np.linspace(-R,R,120)
+        o.x=x;m=mat('sivi',renk,'#fff8e0',1.,.06,ic=.16,camsi=True,alfa=.42);m.node_tree.nodes['P'].inputs['Coat Weight'].default_value=1;o.s=ob(mesh('sivi',np.zeros((120*24,3)),izgara(120,24),m));y=np.linspace(0,16,40);X,Y=np.meshgrid(np.linspace(-W,W,150),y,indexing='ij');v=np.c_[X.ravel(),Y.ravel(),o.zs(X.ravel())-.04+.10*sev*np.sin(Y.ravel()*2.1)];o.t=ob(mesh('tab',v,izgara(150,40),et('tab','#f08a80','#d9605e','#ffd8cc',.5,.28,ic=.10,lek=.8,tb=.3)))
         g=np.random.default_rng(3);me=damla('pz','#ffe08a',.10,.5);o.P=[(ob(me),g.uniform(-.85,.85),g.random(),g.uniform(.5,1.6),g.uniform(0,6)) for _ in range(90)]
     def yuk(o,x,y):return np.clip(1-(x/o.R)**2-((y-o.y0)/(o.R*1.05))**2,0,1)**.62
     def kur(o,H,t,ek=lambda v:v.copy()):
         def fn(v):
-            w=ek(v);u_=ss_(v[:,2],zpap(v[:,0])-.02,zpap(v[:,0])+.03);h=o.yuk(v[:,0],np.maximum(v[:,1],0));w[:,2]+=H*h*u_*(1+.02*math.sin(t*3));w[:,0]+=.10*H*h*u_*v[:,0]/o.R;return w
-        o.b.kur(fn);p=o.b.ep;nv=42;c_=p.v.reshape(-1,nv,3).mean(1);h=H*o.yuk(c_[:,0],0*c_[:,0]);w=ek(p.v).reshape(-1,nv,3)+np.stack([.10*h*c_[:,0]/o.R,0*h,h+.02],-1)[:,None];p.def_(lambda v:w.reshape(-1,3));z0=zpap(o.x)-.03;h=H*o.yuk(o.x,0*o.x);s=np.linspace(0,1,24)[None];Z=z0[:,None]+(h[:,None]+.05)*s;upd(o.s,np.stack([np.repeat(o.x[:,None],24,1),-.05-.42*np.sin(s*math.pi)*np.minimum(1,h[:,None]),Z],-1).reshape(-1,3))
-        for q,x,f,s_,a in o.P:X=x*o.R;hh=H*float(o.yuk(np.array([X]),np.array([0.]))[0]);q.location=(X+.2*math.sin(t+a),-.25-.2*math.sin(f*9),float(zpap(np.array([X]))[0])+hh*(.12+.76*((f+.04*t)%1)));q.scale=(s_*min(1,hh)+1e-3,)*3
+            w=ek(v);u_=ss_(v[:,2],o.zs(v[:,0])-.02,o.zs(v[:,0])+.03);h=o.yuk(v[:,0],np.maximum(v[:,1],0));w[:,2]+=H*h*u_*(1+.02*math.sin(t*3));w[:,0]+=.10*H*h*u_*v[:,0]/o.R;return w
+        o.b.kur(fn);p=o.b.ep;nv=42;c_=p.v.reshape(-1,nv,3).mean(1);h=H*o.yuk(c_[:,0],0*c_[:,0])*(c_[:,2]>o.zs(c_[:,0]));w=ek(p.v).reshape(-1,nv,3)+np.stack([.10*h*c_[:,0]/o.R,0*h,h+.02],-1)[:,None];p.def_(lambda v:w.reshape(-1,3));z0=o.zs(o.x)-.03;h=H*o.yuk(o.x,0*o.x);s=np.linspace(0,1,24)[None];Z=z0[:,None]+(h[:,None]+.05)*s;upd(o.s,np.stack([np.repeat(o.x[:,None],24,1),-.05-.42*np.sin(s*math.pi)*np.minimum(1,h[:,None]),Z],-1).reshape(-1,3))
+        for q,x,f,s_,a in o.P:X=x*o.R;hh=H*float(o.yuk(np.array([X]),np.array([0.]))[0]);q.location=(X+.2*math.sin(t+a),-.25-.2*math.sin(f*9),float(o.zs(np.array([X]))[0])+hh*(.12+.76*((f+.04*t)%1)));q.scale=(s_*min(1,hh)+1e-3,)*3
 def renk_yaz(o,c):o.data.color_attributes['Col'].data.foreach_set('color',np.c_[c,np.ones(len(c))].astype(np.float32).ravel());o.data.update()
 def norm_(o):o.data.update();n=np.zeros(len(o.data.vertices)*3,np.float32);o.data.vertices.foreach_get('normal',n);return n.reshape(-1,3)
 def kristal(n=9,tohum=1,yari=False,boy=1.):

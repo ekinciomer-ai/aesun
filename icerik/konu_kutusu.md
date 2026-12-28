@@ -123,3 +123,7 @@ Yazım: `- [tarih verildi] konu · (varsa not)`
 - [27.12.2026] Güney Kore nükleer denizaltı tasarımı 2027 ↔ Abdülhamid denizaltısı 1886, su altından ilk gerçek torpido 1888 · AS_GT_DENIZALTI1886 · önerilen 28.12 13:00 (gündem, otomatik, 2D)
 - [27.12.2026] Dünya Hızlı ve Yıldırım Satranç Şampiyonası İstanbul ↔ ilk satranç saatleri, Londra 1883 · AS_SP_SATRANC1883 · önerilen 28.12 16:30 (gündem, otomatik, eskiz)
 - [27.12.2026] Belçika sahte sanat eseri soruşturması ↔ Han van Meegeren ve sahte Vermeer'ler 1945–1947 · AS_TB_MEEGEREN1945 · önerilen 28.12 19:30 (gündem, otomatik, 2D)
+- [28.12.2026] Atatürk'ün Ankara'ya gelişinin 107. yılı ↔ Sivas–Ankara yolculuğu 18–27 Aralık 1919, Kızılca Gün · AS_GT_ANKARA1919 · önerilen 29.12 10:00 (gündem, otomatik, eskiz)
+- [28.12.2026] Gümüşte 2026'da ~%40 kayıp ↔ Hunt kardeşler, Gümüş Perşembe 27.03.1980 · AS_GT_GUMUS1980 · önerilen 29.12 13:00 (gündem, otomatik, 2D)
+- [28.12.2026] 2027–2031 Ulusal İSG Politika Belgesi ↔ Dilaver Paşa Nizamnamesi 8 Mayıs 1867 · AS_GT_DILAVER1867 · önerilen 29.12 16:30 (gündem, otomatik, eskiz)
+- [28.12.2026] Kadınlar Basketbol Türkiye Kupası finali ↔ ilk resmî kadın kolej maçı, Smith Koleji 22.03.1893 · AS_SP_BERENSON1893 · önerilen 29.12 19:30 (gündem, otomatik, 2D)

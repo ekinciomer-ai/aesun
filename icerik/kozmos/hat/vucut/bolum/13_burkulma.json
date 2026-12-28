@@ -1,0 +1,607 @@
+{
+ "no": "13",
+ "ad": "burkulma",
+ "sahneler": {
+  "v1": {
+   "tr": [
+    "Ayak bileğin bir anda içe döner.",
+    "Bağın zarar görmesi, saniyenin yirmide biri kadar sürer."
+   ],
+   "en": [
+    "Your ankle suddenly rolls inward.",
+    "The damage to your ligament takes about one twentieth of a second."
+   ],
+   "etiket": [
+    [
+     "atfl",
+     "gerilen bağ",
+     "stretched ligament",
+     0.56,
+     0.96,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.3,
+     "vurus"
+    ],
+    [
+     0.36,
+     "yirt"
+    ]
+   ],
+   "sayac": [
+    [
+     0.58,
+     0.97,
+     [
+      "50 ms",
+      "burkulma anı"
+     ],
+     [
+      "50 ms",
+      "to sprain an ankle"
+     ]
+    ]
+   ]
+  },
+  "v2": {
+   "tr": [
+    "Bileğin dış yanını üç bağ tutar.",
+    "En zayıfı öndekidir. Yan burkulmaların çoğunda o yaralanır."
+   ],
+   "en": [
+    "Three ligaments hold the outside of your ankle.",
+    "The front one is the weakest. It's the one most sprains injure."
+   ],
+   "etiket": [
+    [
+     "ptfl",
+     "arka bağ",
+     "back ligament",
+     0.1,
+     0.46,
+     -60,
+     -330
+    ],
+    [
+     "cfl",
+     "topuk bağı",
+     "heel ligament",
+     0.16,
+     0.46,
+     -80,
+     330
+    ],
+    [
+     "atfl",
+     "ön bağ: en zayıfı",
+     "front ligament: weakest",
+     0.54,
+     0.96,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "tik"
+    ],
+    [
+     0.54,
+     "isik"
+    ]
+   ]
+  },
+  "v8": {
+   "tr": [
+    "Bağ, dalgalı kolajen liflerinden örülür. Hafif çekince düzleşirler.",
+    "Yük artarsa düzleşen lifler tek tek kopmaya başlar."
+   ],
+   "en": [
+    "A ligament is woven from wavy collagen fibers. A light pull straightens the waves.",
+    "Pull harder, and the straightened fibers start to snap, one by one."
+   ],
+   "etiket": [
+    [
+     "lif",
+     "dalgalı kolajen",
+     "wavy collagen",
+     0.08,
+     0.36,
+     -60,
+     -340
+    ],
+    [
+     "kop",
+     "kopan lif",
+     "torn fiber",
+     0.62,
+     0.96,
+     90,
+     340
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "isik"
+    ],
+    [
+     0.56,
+     "yirt"
+    ],
+    [
+     0.68,
+     "yirt"
+    ],
+    [
+     0.8,
+     "yirt"
+    ]
+   ]
+  },
+  "v3": {
+   "tr": [
+    "Bacağının yanındaki kaslar ayağı geri çekmeye çalışır.",
+    "Ama tepkileri altmış milisaniyeden sonra başlar. Bağ çoktan gerilmiştir."
+   ],
+   "en": [
+    "Muscles along your lower leg try to pull the foot back.",
+    "But they need at least sixty milliseconds to react. By then, it's too late."
+   ],
+   "etiket": [
+    [
+     "kas",
+     "yan bacak kası",
+     "outer leg muscle",
+     0.08,
+     0.46,
+     -60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "isik"
+    ],
+    [
+     0.56,
+     "vurus"
+    ]
+   ],
+   "sayac": [
+    [
+     0.54,
+     0.97,
+     [
+      "60–90 ms",
+      "kasın tepki süresi"
+     ],
+     [
+      "60–90 ms",
+      "muscle reaction time"
+     ]
+    ]
+   ]
+  },
+  "v4": {
+   "tr": [
+    "Hafif burkulmada yırtık gözle görülmez. Ortada, bağın bir kısmı kopar.",
+    "Ağır olanda bağ ikiye ayrılır."
+   ],
+   "en": [
+    "In a mild sprain, the tears are microscopic. In a moderate one, part of the ligament tears.",
+    "In a severe one, it splits in two."
+   ],
+   "etiket": [
+    [
+     "b1",
+     "hafif",
+     "mild",
+     0.04,
+     0.96,
+     0,
+     -300
+    ],
+    [
+     "b2",
+     "orta",
+     "moderate",
+     0.26,
+     0.96,
+     0,
+     -300
+    ],
+    [
+     "b3",
+     "ağır",
+     "severe",
+     0.56,
+     0.96,
+     0,
+     -300
+    ]
+   ],
+   "efekt": [
+    [
+     0.05,
+     "tik"
+    ],
+    [
+     0.28,
+     "yirt"
+    ],
+    [
+     0.58,
+     "kir"
+    ]
+   ],
+   "yakin": false
+  },
+  "v11": {
+   "tr": [
+    "Acı sinyali omurilikten geçip beyne tırmanır.",
+    "Eklemdeki konum algılayıcıları da zarar görebilir. Beyin, ayağın yerini zor kestirir."
+   ],
+   "en": [
+    "The pain signal climbs through your spinal cord to your brain.",
+    "Position sensors in the joint can be hurt too. Your brain loses track of your foot."
+   ],
+   "etiket": [
+    [
+     "omurilik",
+     "omurilik",
+     "spinal cord",
+     0.24,
+     0.42,
+     -170,
+     -330
+    ],
+    [
+     "beyin",
+     "beyin: ayak nerede?",
+     "brain: where's my foot?",
+     0.62,
+     0.96,
+     -40,
+     400
+    ]
+   ],
+   "efekt": [
+    [
+     0.04,
+     "isik"
+    ],
+    [
+     0.3,
+     "tik"
+    ],
+    [
+     0.52,
+     "isik"
+    ]
+   ],
+   "yakin": false
+  },
+  "v5": {
+   "tr": [
+    "Yırtılan küçük damarlardan kan sızar. Çevredeki damarlar da sıvı kaçırır.",
+    "Bilek bu yüzden şişer ve morarır."
+   ],
+   "en": [
+    "Small torn vessels leak blood. The vessels around them let fluid out too.",
+    "That's why your ankle swells and bruises."
+   ],
+   "etiket": [
+    [
+     "dam",
+     "sızan kan ve sıvı",
+     "leaking blood and fluid",
+     0.1,
+     0.5,
+     60,
+     -340
+    ],
+    [
+     "sis",
+     "şişlik ve morluk",
+     "swelling and bruise",
+     0.6,
+     0.96,
+     -80,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "islak"
+    ],
+    [
+     0.52,
+     "islak"
+    ]
+   ]
+  },
+  "v12": {
+   "tr": [
+    "Acı, sempatik sinirleri uyarır. Kalp hızlanabilir, tansiyon yükselebilir.",
+    "Kemik iliğinden çıkan nötrofiller, yaraya ilk koşan savunma hücreleridir."
+   ],
+   "en": [
+    "Pain wakes up your sympathetic nerves. Your heart can speed up, and blood pressure can rise.",
+    "Neutrophils, made in your bone marrow, are the first defenders to reach the injury."
+   ],
+   "etiket": [
+    [
+     "kalp",
+     "kalp hızlanır",
+     "heart speeds up",
+     0.18,
+     0.42,
+     130,
+     -330
+    ],
+    [
+     "ilik",
+     "kemik iliği",
+     "bone marrow",
+     0.56,
+     0.76,
+     -190,
+     -300
+    ],
+    [
+     "aybilek",
+     "nötrofiller",
+     "neutrophils",
+     0.84,
+     0.98,
+     -200,
+     -300
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "isik"
+    ],
+    [
+     0.18,
+     "tik"
+    ],
+    [
+     0.28,
+     "tik"
+    ],
+    [
+     0.54,
+     "isik"
+    ]
+   ],
+   "yakin": false
+  },
+  "v13": {
+   "tr": [
+    "Yaralı dokunun saldığı haberci, karaciğere ulaşır. Karaciğer savunma proteinleri üretir.",
+    "İbuprofen ağrı kimyasallarını azaltır. Ama böbreğin kan akışını da etkileyebilir."
+   ],
+   "en": [
+    "A messenger from the injured tissue reaches your liver, which makes defense proteins.",
+    "Ibuprofen cuts down pain chemicals. But it can affect blood flow in your kidneys too."
+   ],
+   "etiket": [
+    [
+     "karaciger",
+     "karaciğer: savunma proteini",
+     "liver: defense proteins",
+     0.26,
+     0.48,
+     60,
+     -340
+    ],
+    [
+     "bobrek",
+     "böbrek",
+     "kidney",
+     0.72,
+     0.97,
+     110,
+     -340
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "isik"
+    ],
+    [
+     0.28,
+     "islak"
+    ],
+    [
+     0.56,
+     "tik"
+    ],
+    [
+     0.74,
+     "islak"
+    ]
+   ],
+   "yakin": false
+  },
+  "v9": {
+   "tr": [
+    "Birkaç gün sonra hücreler, kopuk yere dağınık kolajen lifleri örmeye başlar.",
+    "Bağ, üç haftada gücünün yaklaşık yüzde altmışını, üç ayda tamamını kazanabilir."
+   ],
+   "en": [
+    "Within days, cells start weaving messy new collagen across the tear.",
+    "The ligament may regain about sixty percent of its strength in three weeks, and all of it in three months."
+   ],
+   "etiket": [
+    [
+     "fib",
+     "onarım hücresi",
+     "repair cell",
+     0.1,
+     0.46,
+     -60,
+     -340
+    ],
+    [
+     "lif",
+     "yeni kolajen",
+     "new collagen",
+     0.56,
+     0.96,
+     70,
+     340
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "islak"
+    ],
+    [
+     0.52,
+     "isik"
+    ]
+   ],
+   "sayac": [
+    [
+     0.52,
+     0.97,
+     [
+      "3 hafta: ≈%60",
+      "bağın gücü"
+     ],
+     [
+      "3 weeks: ≈60%",
+      "ligament strength"
+     ]
+    ]
+   ]
+  },
+  "v6": {
+   "tr": [
+    "İlk iki üç gün bileği koru. Havluya sarılı buz koy, sar, yüksekte tut.",
+    "Sonra, ağrı izin verdikçe hareket ettir. Yoksa eklem sertleşir."
+   ],
+   "en": [
+    "For the first two or three days, protect it. Wrapped ice, a bandage, and keep it raised.",
+    "Then, as the pain allows, start moving it, so it doesn't stiffen."
+   ],
+   "etiket": [
+    [
+     "buz",
+     "buz",
+     "ice",
+     0.12,
+     0.46,
+     70,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "islak"
+    ],
+    [
+     0.3,
+     "tik"
+    ],
+    [
+     0.56,
+     "isik"
+    ]
+   ],
+   "sayac": [
+    [
+     0.1,
+     0.48,
+     [
+      "en çok 20 dk",
+      "buz, 2–3 saatte bir"
+     ],
+     [
+      "up to 20 min",
+      "ice, every 2–3 hours"
+     ],
+     "#8fdcff"
+    ]
+   ]
+  },
+  "v7": {
+   "tr": [
+    "Üzerine basamıyorsan ya da kırılma sesi duyduysan, bekleme.",
+    "Ayak uyuşuyor, soğuyor ya da şekli bozuluyorsa, hemen acile git."
+   ],
+   "en": [
+    "If you can't put weight on it, or you heard a crack, don't wait.",
+    "If your foot goes numb, cold, or changes shape, go to the emergency room now."
+   ],
+   "etiket": [
+    [
+     "kem",
+     "kırık olabilir",
+     "could be a fracture",
+     0.16,
+     0.52,
+     -60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "vurus"
+    ],
+    [
+     0.56,
+     "isik"
+    ]
+   ]
+  }
+ },
+ "baslik": {
+  "tr": "Ayak bileği burkulunca içeride ne kopar? 🦶 #shorts",
+  "en": "What actually tears when you sprain an ankle 🦶 #shorts"
+ },
+ "aciklama": {
+  "tr": "Ayak içe dönünce bileğin dış yanındaki ön bağ gerilir, kolajen lifleri tek tek kopar. Kaslar yetişemez. Kan ve sıvı sızar, bilek şişer. Beyin, kalp, kemik iliği, karaciğer ve böbrek de bu olaya katılır. Süreler ve iyileşme oranları ortalamadır, kişiden kişiye değişir.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Bilgilendirme amaçlıdır, tıbbi tavsiye değildir.\nKaynaklar: AAOS OrthoInfo (Sprained Ankle), NHS (Sprains and strains), PMC3259913 (bağ iyileşmesi), PMC5367574 (ön bağ), PMC7382667 (tepki süresi), PMC4337667 (kolajen dalgası), PMC4927631 (ağrı ve sempatik sinirler), PMC6597202 (nötrofiller), PMC4176007 (interlökin 6), PMC4508078 (ibuprofen türü ilaçlar).",
+  "en": "When the foot rolls inward, the front outer ligament stretches and its collagen fibers snap one by one. The muscles can't react in time. Blood and fluid leak out and the ankle swells. The brain, heart, bone marrow, liver and kidneys join in too. Times and recovery figures are typical values and vary between people.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. For information only, not medical advice.\nSources: AAOS OrthoInfo (Sprained Ankle), NHS (Sprains and strains), PMC3259913 (ligament healing), PMC5367574 (ATFL), PMC7382667 (reaction time), PMC4337667 (collagen crimp), PMC4927631 (pain and sympathetic nerves), PMC6597202 (neutrophils), PMC4176007 (interleukin-6), PMC4508078 (NSAIDs)."
+ },
+ "etiketler": {
+  "tr": [
+   "ayak bileği burkulması",
+   "bağ yırtığı",
+   "burkulma",
+   "kolajen",
+   "spor sakatlığı",
+   "insan vücudu",
+   "biyoloji",
+   "3d animasyon",
+   "kozmos lab"
+  ],
+  "en": [
+   "ankle sprain",
+   "torn ligament",
+   "sprain",
+   "collagen",
+   "sports injury",
+   "human body",
+   "biology",
+   "3d animation",
+   "kozmos lab"
+  ]
+ },
+ "ton": -1
+}

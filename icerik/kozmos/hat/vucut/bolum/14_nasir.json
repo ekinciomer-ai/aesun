@@ -1,0 +1,555 @@
+{
+ "no": "14",
+ "ad": "nasir",
+ "sahneler": {
+  "v1": {
+   "tr": [
+    "Yeni ayakkabın derini yüzeyden aşındırıyor sanırsın.",
+    "Asıl yırtık, derinin içinde açılır."
+   ],
+   "en": [
+    "You'd think new shoes rub your skin away from the outside.",
+    "But the real tear opens inside your skin."
+   ],
+   "etiket": [
+    [
+     "yar",
+     "içerideki yarık",
+     "tear inside the skin",
+     0.54,
+     0.96,
+     80,
+     360
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "vurus"
+    ],
+    [
+     0.52,
+     "yirt"
+    ]
+   ]
+  },
+  "v2": {
+   "tr": [
+    "Her adımda topuk kemiğin öne arkaya kayar.",
+    "Ama dış derin, ayakkabıya tutunur ve geride kalır."
+   ],
+   "en": [
+    "With every step, your heel bone slides back and forth.",
+    "But your outer skin grips the shoe, and lags behind."
+   ],
+   "etiket": [
+    [
+     "kemik",
+     "topuk kemiği",
+     "heel bone",
+     0.08,
+     0.46,
+     -60,
+     -360
+    ],
+    [
+     "deri",
+     "tutunan deri",
+     "skin that grips",
+     0.56,
+     0.96,
+     60,
+     340
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "tik"
+    ],
+    [
+     0.3,
+     "tik"
+    ],
+    [
+     0.56,
+     "vurus"
+    ]
+   ]
+  },
+  "v8": {
+   "tr": [
+    "Arada kalan katmanlar bir o yana, bir bu yana esner.",
+    "Buna makaslama denir. Tek adım zarar vermez, tekrarı verir."
+   ],
+   "en": [
+    "The layers in between get stretched one way, then the other.",
+    "It's called shear. One step does no harm. Repetition does."
+   ],
+   "etiket": [
+    [
+     "mak",
+     "makaslama",
+     "shear",
+     0.5,
+     0.94,
+     80,
+     360
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "islak"
+    ],
+    [
+     0.3,
+     "islak"
+    ],
+    [
+     0.54,
+     "islak"
+    ],
+    [
+     0.76,
+     "islak"
+    ]
+   ]
+  },
+  "v3": {
+   "tr": [
+    "Üst derinin ortasında, hücreler birbirine küçük köprülerle tutunur.",
+    "Köprüler kopunca kat ikiye ayrılır. Alttaki kök kat çoğunlukla sağlam kalır."
+   ],
+   "en": [
+    "In the middle of your outer skin, cells hold on to each other with tiny bridges.",
+    "When those bridges break, the layer splits. The base layer below mostly survives."
+   ],
+   "etiket": [
+    [
+     "kop",
+     "hücre köprüsü",
+     "cell bridge",
+     0.1,
+     0.46,
+     80,
+     -340
+    ],
+    [
+     "baz",
+     "sağlam kök kat",
+     "intact base layer",
+     0.62,
+     0.96,
+     -60,
+     340
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "isik"
+    ],
+    [
+     0.5,
+     "yirt"
+    ],
+    [
+     0.62,
+     "yirt"
+    ]
+   ]
+  },
+  "v4": {
+   "tr": [
+    "Yarığa, alttaki dokudan berrak bir sıvı dolar.",
+    "Yaklaşık iki saatte kabarcık şişer. Bu sıvı plazmaya benzer, ama proteini daha azdır."
+   ],
+   "en": [
+    "Clear fluid from the tissue below fills the gap.",
+    "In about two hours, the blister is full. It's like plasma, but with less protein."
+   ],
+   "etiket": [
+    [
+     "kab",
+     "berrak sıvı",
+     "clear fluid",
+     0.4,
+     0.95,
+     -50,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "islak"
+    ],
+    [
+     0.46,
+     "islak"
+    ]
+   ],
+   "sayac": [
+    [
+     0.5,
+     0.97,
+     [
+      "≈2 saat",
+      "kabarcığın dolması"
+     ],
+     [
+      "≈2 hours",
+      "for a blister to fill"
+     ]
+    ]
+   ]
+  },
+  "v5": {
+   "tr": [
+    "Hafif nemli deri, kuru deriden daha çok tutunur.",
+    "Terleyen ayakta sürtünme bu yüzden artar, su toplama kolaylaşır."
+   ],
+   "en": [
+    "Slightly damp skin grips more than dry skin.",
+    "So a sweaty foot means more friction, and more blisters."
+   ],
+   "etiket": [
+    [
+     "ter",
+     "ter damlası",
+     "sweat drop",
+     0.12,
+     0.5,
+     70,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "islak"
+    ],
+    [
+     0.54,
+     "islak"
+    ]
+   ]
+  },
+  "v11": {
+   "tr": [
+    "Isındığında beynindeki hipotalamus, ter bezlerine emir yollar.",
+    "Ayak tabanı bu bezlerin en sık olduğu yerlerden biridir. Heyecan da orayı terletir."
+   ],
+   "en": [
+    "When you heat up, the hypothalamus in your brain switches on your sweat glands.",
+    "Your soles have some of the densest sweat glands on your body. Stress makes them sweat too."
+   ],
+   "etiket": [
+    [
+     "hipotalamus",
+     "hipotalamus",
+     "hypothalamus",
+     0.1,
+     0.32,
+     -60,
+     -330
+    ],
+    [
+     "ayak",
+     "ter bezleri",
+     "sweat glands",
+     0.72,
+     0.97,
+     -190,
+     -300
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "isik"
+    ],
+    [
+     0.34,
+     "tik"
+    ],
+    [
+     0.7,
+     "islak"
+    ]
+   ],
+   "sayac": [
+    [
+     0.6,
+     0.97,
+     [
+      "250–550",
+      "cm² başına ter bezi"
+     ],
+     [
+      "250–550",
+      "sweat glands per cm²"
+     ]
+    ]
+   ],
+   "yakin": false
+  },
+  "v12": {
+   "tr": [
+    "Kalp hızlanır ve ısıyı dışarı atmak için deriye daha çok kan yollar.",
+    "Kabarcık acıdıkça, sinyali omurilikten beyne çıkar."
+   ],
+   "en": [
+    "Your heart beats faster, and sends more blood to the skin to shed heat.",
+    "As the blister hurts, its signal travels up the spinal cord to the brain."
+   ],
+   "etiket": [
+    [
+     "kalp",
+     "kalp hızlanır",
+     "heart speeds up",
+     0.1,
+     0.34,
+     130,
+     -330
+    ],
+    [
+     "beyin",
+     "beyin: acı",
+     "brain: pain",
+     0.8,
+     0.98,
+     -40,
+     400
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "tik"
+    ],
+    [
+     0.18,
+     "tik"
+    ],
+    [
+     0.28,
+     "tik"
+    ],
+    [
+     0.56,
+     "isik"
+    ]
+   ],
+   "yakin": false
+  },
+  "v13": {
+   "tr": [
+    "Uzun yürüyüşte terle su kaybedersin. Beyin, su tutma hormonunu salar.",
+    "Böbrekler suyu geri emer. Daha az ve daha koyu idrar yaparsın."
+   ],
+   "en": [
+    "On a long walk, you lose water as sweat. Your brain releases a save-water hormone.",
+    "Your kidneys pull water back. You make less urine, and it's darker."
+   ],
+   "etiket": [
+    [
+     "hipofiz",
+     "hipofiz: su tut hormonu",
+     "pituitary: save-water hormone",
+     0.2,
+     0.44,
+     -40,
+     400
+    ],
+    [
+     "bobrek",
+     "böbrek: suyu geri emer",
+     "kidney: pulls water back",
+     0.62,
+     0.97,
+     60,
+     -340
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "islak"
+    ],
+    [
+     0.22,
+     "isik"
+    ],
+    [
+     0.6,
+     "islak"
+    ]
+   ],
+   "yakin": false
+  },
+  "v9": {
+   "tr": [
+    "Bir gün içinde, kabarcığın tabanındaki hücreler hızla bölünür.",
+    "İki günde yeni bir ara kat, beş günde yeni bir dış kat oluşur."
+   ],
+   "en": [
+    "Within a day, cells at the base of the blister are dividing fast.",
+    "In two days there's a new middle layer. In five, a new outer layer."
+   ],
+   "etiket": [
+    [
+     "bol",
+     "bölünen hücreler",
+     "dividing cells",
+     0.08,
+     0.46,
+     -60,
+     340
+    ],
+    [
+     "kat",
+     "yeni dış kat",
+     "new outer layer",
+     0.66,
+     0.96,
+     70,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "islak"
+    ],
+    [
+     0.54,
+     "isik"
+    ],
+    [
+     0.74,
+     "isik"
+    ]
+   ],
+   "sayac": [
+    [
+     0.52,
+     0.97,
+     [
+      "5 gün",
+      "yeni dış kat"
+     ],
+     [
+      "5 days",
+      "new outer layer"
+     ]
+    ]
+   ]
+  },
+  "v6": {
+   "tr": [
+    "Kabarcığı patlatma. Üstündeki deri, mikroplara karşı hazır bir örtüdür.",
+    "Temiz tut, yumuşak bir pansumanla kapat. O ayakkabıyı iyileşene dek giyme."
+   ],
+   "en": [
+    "Don't pop it. The skin on top is a ready-made cover against germs.",
+    "Keep it clean, and cover it with a soft dressing. Leave those shoes until it heals."
+   ],
+   "etiket": [
+    [
+     "mik",
+     "mikroplar",
+     "germs",
+     0.12,
+     0.48,
+     70,
+     -330
+    ],
+    [
+     "pan",
+     "yumuşak pansuman",
+     "soft dressing",
+     0.6,
+     0.96,
+     -60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "tik"
+    ],
+    [
+     0.56,
+     "islak"
+    ]
+   ]
+  },
+  "v7": {
+   "tr": [
+    "İçi yeşil ya da sarı irinle dolarsa, çevresi ısınıp kızarırsa, doktora git.",
+    "Şeker hastasıysan acıyı duymayabilirsin. Ayaklarına her gün bak."
+   ],
+   "en": [
+    "If it fills with green or yellow pus, or the skin around it turns hot and red, see a doctor.",
+    "If you have diabetes, you may not feel it. Check your feet every day."
+   ],
+   "etiket": [
+    [
+     "irin",
+     "irin",
+     "pus",
+     0.08,
+     0.46,
+     -60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "vurus"
+    ],
+    [
+     0.56,
+     "isik"
+    ]
+   ]
+  }
+ },
+ "baslik": {
+  "tr": "Yeni ayakkabı neden su toplatır? 👟 #shorts",
+  "en": "Why new shoes give you blisters 👟 #shorts"
+ },
+ "aciklama": {
+  "tr": "Topuk kemiği her adımda kayar, dış deri ayakkabıya tutunur, aradaki hücre köprüleri kopar ve boşluğa berrak bir sıvı dolar. Ter sürtünmeyi artırır. Beyin, kalp ve böbrekler de yürüyüşe tepki verir. Taban hücreleri birkaç günde yeni deri örer.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Mavi damar, oksijeni az kanı göstermek içindir. Bilgilendirme amaçlıdır, tıbbi tavsiye değildir.\nKaynaklar: NHS (Blisters), DermNet (Friction blister), PMC10783477 (makaslama), Knapik 1995 (sürtünme kabarcıkları), MDedge (Hand blisters in pitchers: iyileşme süreleri), PMC6773238 (ter bezleri), Johnson 1992 (egzersizde deri kan akışı), OpenStax (Water Balance), CDC (Your Feet and Diabetes).",
+  "en": "Your heel bone slides with every step while the outer skin grips the shoe. The bridges between cells break, and clear fluid fills the gap. Sweat adds friction. Your brain, heart and kidneys respond to the walk too. Cells at the base rebuild the skin within days.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. Blue marks oxygen-poor blood for clarity. For information only, not medical advice.\nSources: NHS (Blisters), DermNet (Friction blister), PMC10783477 (shear), Knapik 1995 (friction blisters), MDedge (Hand blisters in pitchers: healing times), PMC6773238 (sweat glands), Johnson 1992 (skin blood flow in exercise), OpenStax (Water Balance), CDC (Your Feet and Diabetes)."
+ },
+ "etiketler": {
+  "tr": [
+   "su toplaması",
+   "ayakkabı vurması",
+   "su kabarcığı",
+   "ayak sağlığı",
+   "deri",
+   "insan vücudu",
+   "biyoloji",
+   "3d animasyon",
+   "kozmos lab"
+  ],
+  "en": [
+   "blister",
+   "friction blister",
+   "new shoes",
+   "foot care",
+   "skin",
+   "human body",
+   "biology",
+   "3d animation",
+   "kozmos lab"
+  ]
+ },
+ "ton": 3
+}

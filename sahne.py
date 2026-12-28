@@ -263,31 +263,40 @@ KAM_=[
  (B('s15_1')-.12,(.10,.26,.72),(.20,DY,.50),(.16,.30,.66),(.20,DY,.42),35,0),
  (B('s15_2')-.15,(.10,.52,.60),(.14,DY,.36),(.20,.62,.52),(.17,DY,.33),35,0),
  (B('s16_0')-.2,(.34,-.58,.22),(.40,-.14,.085),(.38,-.50,.19),(.40,-.14,.085),35,.1),
- (S('s16_1')-.10,(.08,-1.0,.40),(.0,.05,.14),*A0,35,0)]
+ (B('s17_0')-.2,(.40,.42,.62),(.13,DY,.47),(.36,.50,.58),(.15,DY,.43),35,.1),
+ (B('s18_0')-.2,(.31,-.60,.25),(.40,-.14,.105),(.34,-.52,.22),(.40,-.14,.105),35,.1),
+ (B('s19_0')-.2,(.05,-.06,.66),(.03,DY,.46),(.04,.06,.64),(.03,DY,.45),35,.1),
+ (B('s19_1')-.15,(.07,-.90,.34),(.0,.0,.24),(.0,-.98,.36),(.0,.02,.24),35,.1)]
 kamera_plan(KAM_,SON)
-GIZ=[EL,CB,LV,KD,IP,GZ,UC,AY,GO,*RAY,*GM,KV,HZ,PAR,MCE,*OL,*AD,HK,KUS,BD,CARPI,TIK,ALTC,AM,AS,*TFH]
+TFC=yazi('tf3','94 cm',.030,(0,.062,.0052),mat('byz'),'PatrickHand-Regular',don=YD,kal=.0001,ata=TF)
+GIZ=[TFC,EL,CB,LV,KD,IP,GZ,UC,AY,GO,*RAY,*GM,KV,HZ,PAR,MCE,*OL,*AD,HK,KUS,BD,CARPI,TIK,ALTC,AM,AS,*TFH]
 KOY=1.15;TUT=lambda p:V(p)+V((0,0,.17))
 SU_=(-.62,.72,-.30);AV_=(-.2,.3,-.92)
 def titre(t,t0,g=.1):return g*sin((t-t0)*18)*math.exp(-(t-t0)*5) if t>t0 else 0
 def yazdir(o,s,a,b,t):
     n=int(round(len(s)*lin(a,b,t)));goster(n>0,o)
     if n and o.data.body!=s[:n]:o.data.body=s[:n]
-def kur(t):
+def kur(t):                                  # bölüm sonu (s17, s19_0) maket sahnesini aynı kurallarla, zamanı eşleyerek kullanır
+    kamera_yaz(t);g=t;gec=B('s15_2')-.1;a,b,c=B('s17_0'),B('s17_1'),B('s18_0')
+    if a-.05<t<c-.02:
+        u=gec-.02-B('s15_1');t=B('s15_1')+min(u,.35+(g-a)*.62) if g<b-.05 else min(B('s16_0')-.15,gec+.02+(g-b+.05))
+    elif B('s19_0')-.02<=t<B('s19_1')+.02:t=B('s16_0')-.15
+    kur_(t,g)
+def kur_(t,G):
+    uc=G>B('s17_0')-.05;ke=B('s19_1')+.02
     for o in GIZ:goster(False,o)
     for o in YZ.values():goster(False,o)
-    kamera_yaz(t);gun(VAR);NK.data.energy=0;bg.inputs[1].default_value=.75
+    gun(VAR);NK.data.energy=0;bg.inputs[1].default_value=.75
     H0=V((CX,CY,DISK))
     # --- A: çubuğu dik
     bas=lambda q:rota(q,(0,(.055,-.36,.13)),(KOY-.25,H0+V((0,0,.05))),(KOY,H0))
-    q=t if t<KOY+1.1 else (t-SON if t>S('s16_1')+.0 else None)
-    if t<KOY+1.1 or t>S('s16_1')-.02:
-        if t<KOY+1.1:p=bas(t);h=TUT(p) if t<KOY+.12 else rota(t,(KOY+.12,TUT(H0)),(KOY+.75,(.50,-.62,.34)))
-        else:p=rota(t,(SON-.55,(.52,-.80,.26)),(SON+.0,(.055,-.36,.13)));h=TUT(p)
-        goster(True,CB);CB.location=p;CB.rotation_euler=(0,.35*(1-yum(.2,KOY-.2,t)) if t<KOY+1.1 else .35,0)
+    if t<KOY+1.1:
+        p=bas(t);h=TUT(p) if t<KOY+.12 else rota(t,(KOY+.12,TUT(H0)),(KOY+.75,(.50,-.62,.34)))
+        goster(True,CB);CB.location=p;CB.rotation_euler=(0,.35*(1-yum(.2,KOY-.2,t)),0)
         M=Matrix.Rotation(CB.rotation_euler.y,3,'Y')
-        if t<KOY+.12 or t>5:h=p+M@V((0,0,.17))
+        if t<KOY+.12:h=p+M@V((0,0,.17))
         el(h,SU_,AV_,'tut')
-    elif t<S('s16_1')-.02 and not B('s16_0')-.1<t:goster(True,CB);CB.location=H0;CB.rotation_euler=(0,0,0)
+    elif not B('s16_0')-.1<t or t>=ke:goster(True,CB);CB.location=H0;CB.rotation_euler=(0,0,0)
     if B('s01_1')-.05<t<B('s02_0')-.05:
         goster(True,LV);LV.location=(-.10,.20,.0+.6*(1-yum(B('s01_1')-.05,B('s01_1')+.28,t))**2);LV.rotation_euler=(titre(t,B('s01_1')+.25),0,.06)
     # --- B: saat
@@ -298,19 +307,26 @@ def kur(t):
     # --- C: telefon
     son=t>40;TFY[0].data.body='3. ÇUBUK' if son else 'ARKADAŞ';TFY[1].data.body='4 000 km kuzey' if son else '800 km güney'
     b0=B('s16_0') if son else B('s03_0');TFG.rotation_euler=(0,0,t*.8)
-    if b0-.25<t<(SON-.5 if son else B('s03_1')):
+    if b0-.25<t<(S('s16_1')+.6 if son else B('s03_1')):
         M=TF.matrix_world if 0 else Matrix.Translation(TF.location)@TF.rotation_euler.to_matrix().to_4x4();q=M@V((0,.038,.007));nn=(M.to_3x3()@V((0,0,1)));u=b0+.15
         el(rota(t,(u-.2,q+V((.16,-.24,.03))),(u+.35,q+nn*.02),(u+.47,q),(u+.62,q+nn*.02),(u+1.3,q+V((.18,-.26,.02)))),(-.38,.88,-.05),(-.15,-.1,-1),'isaret')
         for i,o in enumerate(TFH):
             f=((t-u-.47)*1.3-i/3)
             if f>0:f%=1;goster(True,o);r=.014+.030*f;o.scale=(r,r,r*.6*(1-f)+.001)
         TFB.scale=(1.15,1.15,1) if abs(t-u-.5)<.09 else (1,1,1)
+    cev=t>B('s18_0')-.2 and t<ke;goster(not cev,TFG,TFB)
+    if cev:
+        k_=yay(B('s18_0')+.85,t)*(1+.25*yay(B('s18_1')+.05,t));TFC.scale=(max(k_,.001),)*3;goster(k_>.01,TFC)
+        if t>B('s18_1')-.05:simge_koy(TIK,(.462,-.15,.115),yay(B('s18_1')+.75,t),.5)
+    if t>=ke:
+        k_=yay(ke+.1,t,.45);p=V((CX,CY,H+.085));goster(True,BD,KUS);BD.location=p;BD.scale=(.62*k_,)*3;BD.rotation_euler=(.2,0,t*.9);KUS.location=p;KUS.rotation_euler=(.2,0,0);KUS.scale=(.068*k_,)*3
+        havada('son','40 000 km',(CX,CY-.02,H+.205),.056,kirmizi,yay(ke+1.0,t))
     # --- D: maket
     k=1.;ac=(1,1,0);a3=B('s03_1')
     if t<a3+2:ac=(yay(a3+.30,t),1,0)
     s5,s6=B('s05_2'),B('s06_1');k=1-yum(s5-.05,s5+.55,t)+yum(s6-.05,s6+.5,t)
     s14,s15=B('s14_0'),B('s15_1');gec=B('s15_2')-.1
-    if t>s14-.3:k=1-yum(s14+.75,s14+1.35,t)+yum(gec,gec+.5,t);ac=(1,1,yay(s15+.2,t) if t<S('s16_1')-.1 else 0)
+    if t>s14-.3:k=1-yum(s14+.75,s14+1.35,t)+yum(gec,gec+.5,t);ac=(1,1,yay(s15+.2,t))
     maket(t,k,ac)
     if a3-.2<t<B('s07_0')-.1 or s14-.3<t<B('s16_0')-.1:
         fx,fz,_=yuz(0,k);yx=(0,0,1);gun(yx,4.0);SUNZ=ZT+h3+GHN
@@ -350,11 +366,12 @@ def kur(t):
             if s14+4.2<t<s15-.1:havada('esit','aynı gölge',(-.05,MY-.09,.385),.052,beyaz,yay(s14+4.2,t))
             if B('s15_0')-.05<t<B('s15_0')+1.45:simge_koy(TIK,(.105,MY-.09,.385),yay(B('s15_0')+.5,t),.62)
             elif B('s15_0')+1.45<=t<s15-.1:simge_koy(CARPI,(.105,MY-.09,.385),yay(B('s15_0')+1.5,t),.62)
-            if t>s15+.9:golge_yaz(GM[1],SS[2],0,True,yum(s15+.9,s15+1.3,t));havada('dz2','düz',(.22,MY-.09,.38),.06,beyaz,yay(s15+1.0,t))
+            if t>s15+.9:golge_yaz(GM[1],SS[2],0,True,yum(s15+.9,s15+1.3,t));havada('dz2','düz: 76 cm' if uc else 'düz',(.22,MY-.09,.38) if not uc else (.16,MY-.17,.40),.06 if not uc else .050,beyaz,yay(s15+1.0,t))
         if t>=gec+.05 and t<B('s16_0')-.1 and t>40:
             if t>gec+.5:
                 g=yum(gec+.5,gec+.95,t);golge_yaz(GM[0],SS[2],1,False,g);x,z,f=yuz(SS[2],1);e=SS[2]+h3*SS[2]/GHN;ps=[yuz(SS[2]+(e-SS[2])*u,1) for u in np.linspace(0,1,10)]
-                goster(True,GM[1]);boru_yaz(GM[1],[(x,MY-.022,z+.002) for x,z,_ in ps]);havada('yv','yuvarlak',(.075,MY-.09,.305),.050,beyaz,yay(gec+.6,t));simge_koy(TIK,(.075,MY-.09,.225),yay(gec+1.0,t),.7)
+                goster(True,GM[1]);boru_yaz(GM[1],[(x,MY-.022,z+.002) for x,z,_ in ps]);havada('yv','yuvarlak: 94 cm' if uc else 'yuvarlak',(.075,MY-.09,.305) if not uc else ((.105,MY-.17,.31) if G<B('s19_0')-.1 else (.0,MY-.10,.325)),.050 if not uc else (.036 if G<B('s19_0')-.1 else .050),beyaz,yay(gec+.6,t))
+                if not uc or G>B('s19_0')-.1:simge_koy(TIK,(.075,MY-.09,.225) if not uc else (-.01,MY-.10,.245),yay(gec+1.0,t) if not uc else yay(B('s19_0')+.7,G),.7)
     # --- E: Mısır
     if B('s07_0')-.3<t<B('s09_0'):
         gun((-.30,-.35,1));goster(True,MCE);wp=V((EX+wx-.01,EY-.10,TZ0+.034))
@@ -422,7 +439,7 @@ def kur(t):
 if __name__=='__main__':
     a=sys.argv;cik=a[1];gen=int(a[2]);orn=int(a[3]);kar_=a[4:]
     os.makedirs(cik,exist_ok=True);render_ayar(gen,gen*16//9,orn)
-    if kar_[0]=='dilim':i,n=int(kar_[1]),int(kar_[2]);fr=list(range(i,int(SON*FPS+.999),n))
+    if kar_[0]=='dilim':i,n=int(kar_[1]),int(kar_[2]);fr=list(range((int(kar_[3]) if len(kar_)>3 else 0)+i,int(SON*FPS+.999),n))
     else:fr=[int(round(float(x)*FPS)) for x in kar_]
     import time
     for f in fr:

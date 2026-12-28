@@ -1,0 +1,118 @@
+{
+ "kanal": "NY",
+ "seri": "Bilgi Şıklı Soru",
+ "dil": "tr",
+ "kod": "NY_SQ_27_GOLLER",
+ "baslik_bant": "BU GÖL HANGİ İLDE?",
+ "tip": "quiz",
+ "abartma": 11,
+ "tema": "illustre",
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "4. GÖL",
+   "ust": "TÜRKİYE'NİN EN BÜYÜK",
+   "alt": "HANGİ İLDE? CEVAP SONDA",
+   "alt_kelime": "dördüncü"
+  },
+  {
+   "id": "s02",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "ABANT GÖLÜ HANGİ İLDE?",
+   "siklar": [
+    "Bolu",
+    "Düzce",
+    "Zonguldak",
+    "Karabük"
+   ],
+   "dogru": 0,
+   "bekle": 3,
+   "il": "Bolu"
+  },
+  {
+   "id": "s03",
+   "sahne": "q_cevap",
+   "il": "Bolu"
+  },
+  {
+   "id": "s04",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "HAZAR GÖLÜ HANGİ İLDE?",
+   "siklar": [
+    "Malatya",
+    "Elazığ",
+    "Diyarbakır",
+    "Tunceli"
+   ],
+   "dogru": 1,
+   "bekle": 3,
+   "il": "Elazığ"
+  },
+  {
+   "id": "s05",
+   "sahne": "q_cevap",
+   "il": "Elazığ"
+  },
+  {
+   "id": "s06",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "EĞİRDİR GÖLÜ HANGİ İLDE?",
+   "siklar": [
+    "Burdur",
+    "Afyonkarahisar",
+    "Isparta",
+    "Konya"
+   ],
+   "dogru": 2,
+   "bekle": 3,
+   "il": "Isparta"
+  },
+  {
+   "id": "s07",
+   "sahne": "q_cevap",
+   "il": "Isparta"
+  },
+  {
+   "id": "s08",
+   "sahne": "kapanis",
+   "cta": "KAÇ DOĞRU YAPTIN?",
+   "cta_alt": "PUANINI YORUMA YAZ ↓"
+  }
+ ],
+ "kaynaklar": [
+  "MTA Dergisi – E. Lahn, Türkiye gölleri: 'Abant Gölü (Bolu) ... Kuzey Anadolu Deprem Şeridi içindeki tektonik göllerin birisidir' https://dergi.mta.gov.tr/files/articles/1688/tr/20160714130418_1688_2279640c.pdf",
+  "KÜRE Ansiklopedi – Abant Gölü: Bolu ili, Mudurnu'nun kuzeydoğusu; 'tektonik ve heyelan kökenli bir göl' https://kureansiklopedi.com/tr/detay/abant-golu-0c1b6",
+  "NTV – 'Göller diyarı' Bolu: Abant Gölü https://www.ntv.com.tr/seyahat/goller-diyari-bolu-ziyaretcilerini-bekliyor,MYrkyWM-DUSgyW_ZEHSMdA",
+  "NTV (20.07.2021) – Elazığ'ın Sivrice ilçesinde, halk arasında 'Doğu'nun gizli denizi' olarak adlandırılan Hazar Gölü https://www.ntv.com.tr/seyahat/galeri-dogunun-gizli-denizi-hazar-golu,wy4VG3yhkk6RajGcsvy8Qw",
+  "CNN Türk (21.11.2022) – Elazığ'da 'doğunun gizli denizi' olarak bilinen Hazar Gölü, tektonik oluşumlu https://cnnturk.com/seyahat/dogunun-gizli-denizi-hazar-golunde-sonbahar-guzelligi-1861206",
+  "Habertürk (04.12.2020) – Elazığ'ın Sivrice ilçesindeki Hazar Gölü https://www.haberturk.com/hazar-golu-sonbaharin-renkleriyle-buyuluyor-2891882",
+  "Bengütürk (17.03.2025) – Eğirdir Gölü, Isparta; 'Türkiye'nin dördüncü büyük gölü' https://www.benguturk.com/turkiye/egirdir-golu-hakkinda-bilgi-211963h",
+  "Türkiye Gazetesi – Eğirdir Gölü Türkiye'nin dördüncü büyük gölü https://www.turkiyegazetesi.com.tr/yasam/egirdir-golu-ziyaretcilerini-kendine-hayran-birakiyor-649396",
+  "Not: Abant'ın heyelan set gölü olduğu (KÜRE) MTA kaynağıyla çelişiyor, yalnız 'tektonik' kullanıldı. Eğirdir'in 'ikinci büyük tatlı su gölü' olduğu ve yüzölçümü (479/482/517/626 km²), Hazar'ın 'en derin 2. göl' iddiası ve Batık Şehir anlatısı çelişkili/tek kaynaklı, kullanılmadı. Sapanca (Sakarya-Kocaeli ortak) iki ile bölündüğü için soruya alınmadı.",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Türkiye'nin 4. büyük gölü hangi ilde? 3 soruda bil!",
+  "aciklama": "3 göl, 3 soru: deprem kuşağında oluşmuş bir göl, halkın 'Doğu'nun gizli denizi' dediği bir göl ve Türkiye'nin dördüncü büyük gölü. Hangisi hangi ilde? Cevaplar videoda.\n\n💬 Kaç doğru yaptın? Puanını yorumlara yaz.",
+  "etiketler": [
+   "bilgi yarışması",
+   "göller",
+   "abant gölü",
+   "hazar gölü",
+   "eğirdir gölü",
+   "türkiye coğrafyası",
+   "hangi ilde",
+   "quiz",
+   "shorts"
+  ],
+  "tiktok_metin": "Türkiye'nin 4. büyük gölü hangi ilde? 🌊 #türkiye #coğrafya #quiz",
+  "amac": "Bilgi Şıklı Soru serisi (göl hangi ilde); izleyici katılımı + puan yorumu",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

@@ -1,0 +1,140 @@
+{
+ "kanal": "NY",
+ "seri": "Görsel Hafıza",
+ "dil": "tr",
+ "kod": "NY_HF_28_HARITA",
+ "baslik_bant": "5 SANİYE: RENKLİ HARİTA",
+ "tip": "quiz",
+ "abartma": 11,
+ "tema": "illustre",
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "5 SANİYE",
+   "ust": "5 İL · 5 RENK",
+   "alt": "KAÇINI HATIRLAYACAKSIN?",
+   "alt_kelime": "hatırlayacaksın"
+  },
+  {
+   "id": "s02",
+   "sahne": "h_goster",
+   "iller": [
+    {
+     "ad": "Eskişehir",
+     "renk": "#3f8cff"
+    },
+    {
+     "ad": "Balıkesir",
+     "renk": "#ffd23f"
+    },
+    {
+     "ad": "Sivas",
+     "renk": "#2fe05a"
+    },
+    {
+     "ad": "Van",
+     "renk": "#b45cff"
+    },
+    {
+     "ad": "Mardin",
+     "renk": "#ff8a1f"
+    }
+   ],
+   "bekle": 5
+  },
+  {
+   "id": "s03",
+   "sahne": "h_sor",
+   "soru": "YEŞİL OLAN İL HANGİSİYDİ?",
+   "siklar": [
+    "Tokat",
+    "Sivas",
+    "Yozgat",
+    "Kayseri"
+   ],
+   "dogru": 1,
+   "bekle": 3
+  },
+  {
+   "id": "s04",
+   "sahne": "q_cevap",
+   "il": "Sivas"
+  },
+  {
+   "id": "s05",
+   "sahne": "h_sor",
+   "soru": "MAVİ OLAN İL HANGİSİYDİ?",
+   "siklar": [
+    "Eskişehir",
+    "Kütahya",
+    "Bilecik",
+    "Afyonkarahisar"
+   ],
+   "dogru": 0,
+   "bekle": 3
+  },
+  {
+   "id": "s06",
+   "sahne": "q_cevap",
+   "il": "Eskişehir"
+  },
+  {
+   "id": "s07",
+   "sahne": "h_sor",
+   "soru": "TURUNCU OLAN İL HANGİSİYDİ?",
+   "siklar": [
+    "Batman",
+    "Şırnak",
+    "Siirt",
+    "Mardin"
+   ],
+   "dogru": 3,
+   "bekle": 3
+  },
+  {
+   "id": "s08",
+   "sahne": "q_cevap",
+   "il": "Mardin"
+  },
+  {
+   "id": "s09",
+   "sahne": "kapanis",
+   "cta": "KAÇINI BİLDİN?",
+   "cta_alt": "PUANINI YORUMA YAZ ↓"
+  }
+ ],
+ "kaynaklar": [
+  "UNESCO Dünya Miras Komitesi kararı 9 COM X.A (1985) – Great Mosque and Hospital of Divriği, no 358 https://whc.unesco.org/en/decisions/3866",
+  "Habertürk (30.11.2020) – Divriği Ulu Camii ve Darüşşifası, Sivas; taç kapılar, taş 'adeta bir dantel gibi' işlenmiş https://www.haberturk.com/turkiye-nin-benzersiz-dunya-mirasi-2886919",
+  "Kültür Envanteri – Divriği Ulu Camii: Sivas, Divriği; kuzey, batı, Darüşşifa ve Şah taç kapıları https://kulturenvanteri.com/en/yer/divrigi-ulu-camii/",
+  "Para Dergi (28.07.2025) – Eskişehir lületaşı; en yaygın kullanım pipo; yeraltı galerilerinden çıkarılıyor https://www.paradergi.com.tr/sektorler/2025/07/28/bir-beyaz-altin-hikayesi",
+  "Milliyet (30.10.2024) – Eskişehir'de yerin 65 metre altında lületaşı ocağı; tespih, pipo, ağızlık https://www.milliyet.com.tr/gundem/eskisehirde-yerin-65-metre-altinda-kazarak-ilerliyorlar-dunyada-bilinen-buyuk-rezerv-burada-7221758",
+  "KÜRE Ansiklopedi – Eskişehir Lüle Taşı: menşe adı (no 26), pipo yapımında kullanılır https://kureansiklopedi.com/tr/detay/eskisehir-lule-tasi-b45bb",
+  "Hürriyet (16.12.2020) – Mimari harikası Mardin evleri: tepenin güney yamacı, kireçli taş, 'Mezopotamya ovasına açılan kapılar' https://www.hurriyet.com.tr/seyahat/mimari-harikasi-mardin-evleri-41689947",
+  "CNN Türk (31.10.2022) – Taşın dile geldiği şehir Mardin: kalker taşından evler, 'Kapıları Mezopotamya ovasına bakan Mardin evleri' https://cnnturk.com/yazarlar/guncel/nilgun-mihcioglu/tasin-dile-geldigi-sehir-mardin-1853350",
+  "Not: Lületaşı için 'dünyanın en büyük rezervi' ve 'beyaz altın' (tek kaynak), Divriği için 'ilk mimari yapı' iddiası ve yapım yılı (1228/1229), Mardin taşının rengi (sarı/ak) çelişkili/tek kaynaklı, kullanılmadı. Balıkesir ve Van haritada tuzak renk.",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "5 saniye bak! Yeşil olan ili hatırlayabilecek misin?",
+  "aciklama": "Haritada 5 il, 5 renk. Sadece 5 saniye bak, sonra 3 soruyu cevapla! Cevaplarda dantel gibi taş kapıları olan bir UNESCO mirası, pipoların taşı lületaşı ve Mezopotamya'ya bakan taş evler var.\n\n💬 Kaçını bildin? Puanını yorumlara yaz.",
+  "etiketler": [
+   "hafıza testi",
+   "harita",
+   "türkiye haritası",
+   "iller",
+   "sivas",
+   "eskişehir",
+   "mardin",
+   "divriği",
+   "lületaşı",
+   "shorts"
+  ],
+  "tiktok_metin": "Sadece 5 saniye bak 🧠 Yeşil olan ili hatırlayabilecek misin? #türkiye #hafızatesti #harita",
+  "amac": "Görsel Hafıza serisi; izleyici katılımı + puan yorumu",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

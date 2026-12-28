@@ -1,0 +1,121 @@
+{
+ "kanal": "NY",
+ "seri": "İllere Göre Yemekler",
+ "dil": "tr",
+ "kod": "NY_YM_24_SAFRAN",
+ "baslik_bant": "TESCİLLİ LEZZET HANGİ İLİN?",
+ "tip": "quiz",
+ "abartma": 11,
+ "tema": "illustre",
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "SAFRAN",
+   "ust": "BU BAHARAT BİR İLÇEYE",
+   "alt": "ADINI VERDİ. HANGİ İL?",
+   "alt_kelime": "adını"
+  },
+  {
+   "id": "s02",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU TATLI HANGİ İLİN?",
+   "siklar": [
+    "Adana",
+    "Mersin",
+    "Hatay",
+    "Antalya"
+   ],
+   "dogru": 1,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/kerebic.jpg"
+  },
+  {
+   "id": "s03",
+   "sahne": "q_cevap",
+   "il": "Mersin"
+  },
+  {
+   "id": "s04",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU FISTIK HANGİ İLİN?",
+   "siklar": [
+    "Kilis",
+    "Hatay",
+    "Kahramanmaraş",
+    "Gaziantep"
+   ],
+   "dogru": 3,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/antep_fistigi.jpg"
+  },
+  {
+   "id": "s05",
+   "sahne": "q_cevap",
+   "il": "Gaziantep"
+  },
+  {
+   "id": "s06",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU BAHARAT HANGİ İLİN?",
+   "siklar": [
+    "Kastamonu",
+    "Bartın",
+    "Karabük",
+    "Zonguldak"
+   ],
+   "dogru": 2,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/safran.jpg"
+  },
+  {
+   "id": "s07",
+   "sahne": "q_cevap",
+   "il": "Karabük"
+  },
+  {
+   "id": "s08",
+   "sahne": "kapanis",
+   "cta": "KAÇ DOĞRU YAPTIN?",
+   "cta_alt": "PUANINI YORUMA YAZ ↓"
+  }
+ ],
+ "kaynaklar": [
+  "Habertürk (21.05.2019) – Mersin'in kerebici tescillendi; fıstıklı ya da cevizli, üzerine çöven otu köklerinden yapılan kaymak dökülerek servis ediliyor https://www.haberturk.com/mersin-in-kerebici-tescillendi-2470798",
+  "KÜRE Ansiklopedi – Mersin Kerebici: irmikli hamur, iç harç; çöven kökünden köpük; mahreç işareti 11.04.2019, no 426 (MTSO) https://kureansiklopedi.com/tr/detay/mersin-kerebici-1fbd2",
+  "CNN Türk (04.05.2021) – Mersin'in kerebiç tatlısı; çöven köpüğü https://cnnturk.com/ramazan/iftar-sahur/mersinin-kerebic-tatlisi-ramazanin-vazgecilmezi-1650846",
+  "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret – Antep Fıstığı, menşe adı, tescil 17.05.2000, no 27 https://ci.gaziantep.bel.tr/cografi-isaretli-urunler/antep-fistigi",
+  "AB Türkiye Delegasyonu (31.07.2025) – Gaziantep Baklavası 2013'te AB PGI; yüksek kaliteli Antep fıstığı ile yapılıyor https://www.eeas.europa.eu/delegations/t%C3%BCrkiye/miras%C4%B1n-tad%C4%B1-gaziantepin-ikonik-lezzetleri-ab-korumas%C4%B1-alt%C4%B1nda_tr",
+  "TDV İslâm Ansiklopedisi – Safranbolu: Karabük iline bağlı ilçe; 'Kasabaya adını veren za‘feran/safran bitkisi bölgede bol miktarda yetiştirilir' https://islamansiklopedisi.org.tr/safranbolu",
+  "AB Türkiye Delegasyonu (17.01.2024) – Karabük'ün 'Safranbolu Safranı' AB tarafından tanındı (PDO); 'İlçeye adını veren safran'; hasat elle yapılıyor https://www.eeas.europa.eu/delegations/t%C3%BCrkiye/karab%C3%BCk%E2%80%99%C3%BCn-safranbolu-safran%C4%B1-ab-taraf%C4%B1ndan-tan%C4%B1nd%C4%B1_tr",
+  "NTV (21.01.2024) – AB coğrafi işaret tescilli Safranbolu safranı https://www.ntv.com.tr/ntvpara/ab-cografi-isaret-tescilli-safranbolu-safrani-markalasma-yolunda-ilerleyecek,rpU9_lm1xUaGAj-14LB8Wg",
+  "KÜRE Ansiklopedi – Safranbolu Safranı: çiçekler sabah gonca halindeyken elle toplanır; coğrafi sınır Safranbolu, Karabük https://kureansiklopedi.com/tr/detay/safranbolu-safrani-44fb7",
+  "Not: Antep fıstığının AB tescil yılı okunan kaynaklarda yok, kullanılmadı (Şanlıurfa/Siirt de büyük üretici olduğu için şıklara konmadı). Safran için kilo başına çiçek sayısı tek kaynakta, kullanılmadı; Safranbolu adının eski biçimleri tartışmalı (TDV), yalnız safranın adı verdiği bilgisi kullanıldı.",
+  "Fotoğraflar: Wikimedia Commons (lisanslar açıklamada)",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Bu baharat bir ilçeye adını verdi! Hangi ilin? 3 soruda bil",
+  "aciklama": "3 tescilli lezzet, 3 soru: üstüne çöven köpüğü dökülen bir tatlı, baklavanın vazgeçilmez fıstığı ve bir ilçeye adını veren baharat. Hangisi hangi ilin? Cevaplar videoda.\n\n💬 Kaç doğru yaptın? Puanını yorumlara yaz.",
+  "etiketler": [
+   "bu yemek hangi ilin",
+   "safran",
+   "safranbolu",
+   "antep fıstığı",
+   "kerebiç",
+   "coğrafi işaret",
+   "yöresel lezzetler",
+   "türk mutfağı",
+   "quiz",
+   "shorts"
+  ],
+  "tiktok_metin": "Bu baharat bir ilçeye adını verdi 🌸 Hangi ilin? #yemek #türkiye #quiz",
+  "amac": "İllere göre yemekler serisi; tahmin + yorum etkileşimi",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

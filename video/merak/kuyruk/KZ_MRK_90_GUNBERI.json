@@ -1,0 +1,248 @@
+{
+ "kod": "KZ_MRK_90_GUNBERI",
+ "no": "MERAK #90",
+ "tema": "acik",
+ "ses": "charon",
+ "ses_modu": "uzay",
+ "soru": {
+  "ust": "MERAK LAB",
+  "t": "GÜNEŞ'E EN YAKINKEN<br><i>NEDEN KIŞ?</i>"
+ },
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "mevsim",
+   "p": {
+    "mod": "soru"
+   },
+   "metin": "Dünya her yıl ocak başında Güneş'e en yakın noktaya gelir. Ama biz tam o sırada kıştayız. Neden? Tahminini aklında tut.",
+   "ekran": []
+  },
+  {
+   "id": "s02",
+   "sahne": "mevsim",
+   "p": {
+    "mod": "mesafe",
+    "kart": 57
+   },
+   "metin": "Ocakta Güneş'e uzaklık yaklaşık yüz kırk yedi milyon kilometre; temmuzda yüz elli iki milyon.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "OCAK",
+     "say": 147,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": "milyon km",
+     "k": "yüz"
+    },
+    {
+     "tip": "sayi",
+     "ust": "TEMMUZ",
+     "say": 152,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": "milyon km",
+     "k": "temmuzda"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "sahne": "mevsim",
+   "p": {
+    "mod": "fark",
+    "kart": 57
+   },
+   "metin": "Aradaki fark beş milyon kilometre; Dünya ile Ay arasındaki yolun on üç katı.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "FARK",
+     "say": 5,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": "milyon km",
+     "k": "beş"
+    },
+    {
+     "tip": "etiket",
+     "y": "= 13 × Dünya–Ay yolu 🌙",
+     "k": "on"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "sahne": "mevsim",
+   "p": {
+    "mod": "isik",
+    "kart": 57
+   },
+   "metin": "Işık uzaklığın karesiyle azalır; ocakta Dünya'ya yaklaşık yüzde yedi fazla güneş ışığı düşer.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "(152 <em>÷</em> 147)² ≈ 1,07",
+     "k": "karesiyle"
+    },
+    {
+     "tip": "sayi",
+     "ust": "OCAKTA FAZLA IŞIK",
+     "say": 7,
+     "dec": 0,
+     "on": "+%",
+     "ek": "",
+     "k": "yüzde"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "sahne": "mevsim",
+   "p": {
+    "mod": "eksen",
+    "kart": 57
+   },
+   "metin": "Asıl sebep eksen eğikliği: Dünya yirmi üç virgül dört derece yatık döner.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "EĞİKLİK",
+     "say": 23.4,
+     "dec": 1,
+     "on": "",
+     "ek": "°",
+     "k": "yirmi"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "sahne": "mevsim",
+   "p": {
+    "mod": "aci",
+    "kart": 57
+   },
+   "metin": "Aralıkta İstanbul'da öğle Güneşi yalnızca yirmi altı derece yükselir; haziranda yetmiş iki derece.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "ARALIK ÖĞLE",
+     "say": 26,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": "°",
+     "k": "yirmi"
+    },
+    {
+     "tip": "sayi",
+     "ust": "HAZİRAN ÖĞLE",
+     "say": 72,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": "°",
+     "k": "haziranda"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "sahne": "mevsim",
+   "p": {
+    "mod": "yayil",
+    "kart": 57
+   },
+   "metin": "Yatık gelen ışık, el feneri gibi geniş alana yayılır: metrekareye düşen ışık yarıdan az.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "🔦 aynı ışık, daha geniş alan",
+     "k": "el"
+    },
+    {
+     "tip": "sayi",
+     "ust": "KIŞIN 1 m²'YE",
+     "say": 45,
+     "dec": 0,
+     "on": "≈ %",
+     "ek": "",
+     "k": "yarıdan"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "sahne": "mevsim",
+   "p": {
+    "mod": "gun",
+    "kart": 57
+   },
+   "metin": "Üstelik gün kısa: İstanbul'da aralıkta gündüz dokuz saat, haziranda on beş saat.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "ARALIK GÜNDÜZ",
+     "say": 9,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": "sa",
+     "k": "dokuz"
+    },
+    {
+     "tip": "sayi",
+     "ust": "HAZİRAN GÜNDÜZ",
+     "say": 15,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": "sa",
+     "k": "haziranda"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "sahne": "mevsim",
+   "p": {
+    "mod": "son",
+    "kart": 61
+   },
+   "metin": "Cevap: mevsimleri mesafe değil, eğiklik yapar. Güney yarımkürede ocak yazdır! Sence orada yılbaşı nasıl kutlanır? Yorumlara yaz.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "mevsim = eğiklik, mesafe değil 🌍",
+     "k": "Cevap:"
+    },
+    {
+     "tip": "etiket",
+     "y": "Yorumlara yaz 👇",
+     "k": "Yorumlara"
+    }
+   ]
+  }
+ ],
+ "yayin": {
+  "baslik": "Dünya Güneş'e en yakınken neden kış oluyor? 🌍☀️ #shorts",
+  "aciklama": "Dünya her yıl ocak başında günberiye (Güneş'e en yakın nokta) gelir: 2027'de 3 Ocak'ta ≈ 147,1 milyon km. Temmuz başındaki günötede uzaklık ≈ 152,1 milyon km. Fark ≈ 5 milyon km ≈ 13 kez Dünya–Ay yolu (384.400 km).\n\nIşık uzaklığın karesiyle azalır: (152,1 ÷ 147,1)² ≈ 1,07 → ocakta ≈ %7 fazla güneş ışığı. Yine de kuzey yarımkürede kış yaşanır, çünkü mevsimlerin sebebi Dünya'nın ≈ 23,4° eksen eğikliğidir.\n\nİstanbul (≈ 41° kuzey) için öğle Güneşi: aralıkta ≈ 90 − 41 − 23,4 ≈ 26°, haziranda ≈ 72°. Yatık gelen ışık daha geniş alana yayılır: 1 m²'ye düşen ışık sin 26° ÷ sin 72° ≈ 0,45 (atmosfer hariç). Gündüz süresi aralıkta ≈ 9 sa, haziranda ≈ 15 sa (hesap). Güney yarımkürede ocak yazdır.\n\nSence orada yılbaşı nasıl kutlanır? Yorumlara yaz 👇\n\nAnimasyon şematiktir, uzaklıklar ölçeksizdir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: NASA Space Place – What Causes the Seasons?; ABD Deniz Rasathanesi (USNO) – The Seasons and the Earth's Orbit; EarthSky – Earth comes closest to the sun every year in early January (2027 günberi); NASA NSSDC – Moon Fact Sheet.\n\n#kozmoslab #uzay #astronomi #mevsimler #günberi #bilim #merak #shorts",
+  "etiketler": [
+   "günberi",
+   "mevsimler",
+   "eksen eğikliği",
+   "dünya",
+   "güneş",
+   "kış",
+   "astronomi",
+   "merak lab",
+   "kozmos lab",
+   "shorts"
+  ]
+ },
+ "kaynaklar": [
+  "NASA Space Place – What Causes the Seasons? (spaceplace.nasa.gov/seasons): 'Earth's tilted axis causes the seasons'; perihelion (January) 91.400.000 mil ≈ 147,1 milyon km, aphelion (July) 94.500.000 mil ≈ 152,1 milyon km; mesafe mevsimlerin sebebi değil",
+  "USNO – The Seasons and the Earth's Orbit (aa.usno.navy.mil/faq/seasons_orbit): 'the seasons are caused by the 23.4° angular offset (obliquity)'; günberi uzaklığı günötedekinden ≈ %3 az",
+  "EarthSky – Earth comes closest to sun every year in early January: 2027 günberi 3 Ocak 03 UTC, 147.104.592 km; 'More direct sunlight = summer'",
+  "NASA NSSDC Moon Fact Sheet: Dünya–Ay ortalama uzaklık 384.400 km",
+  "Hesap: 152,1 − 147,1 = 5,0 milyon km; 5.000.000 ÷ 384.400 ≈ 13,0; (152,1 ÷ 147,1)² ≈ 1,069; İstanbul enlemi ≈ 41,0° → öğle yüksekliği 90 − 41 ∓ 23,4 = 25,6° / 72,4°; sin 25,6° ÷ sin 72,4° ≈ 0,432 ÷ 0,953 ≈ 0,45; gündüz cos H = −tan φ tan δ → ≈ 9,0 / 15,0 sa (kırılma ile ≈ 9 sa 15 dk / 15 sa 5 dk)"
+ ]
+}

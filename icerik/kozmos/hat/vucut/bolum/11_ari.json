@@ -1,0 +1,585 @@
+{
+ "no": "11",
+ "ad": "ari",
+ "sahneler": {
+  "v1": {
+   "tr": [
+    "Arı seni sokup gider. İğnesi sende kalır.",
+    "Üstelik o iğne, arı gittikten sonra da çalışır."
+   ],
+   "en": [
+    "The bee flies away. Her stinger stays in you.",
+    "And it keeps working without her."
+   ],
+   "etiket": [
+    [
+     "igne",
+     "kalan iğne",
+     "stinger left behind",
+     0.56,
+     0.95,
+     150,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "yirt"
+    ],
+    [
+     0.36,
+     "islak"
+    ],
+    [
+     0.62,
+     "tik"
+    ]
+   ]
+  },
+  "v2": {
+   "tr": [
+    "İğnenin iki testeresi var. Her birinde yaklaşık on çengel bulunur.",
+    "Çengeller geriye bakar. Zıpkın gibi kolay girer, zor çıkar."
+   ],
+   "en": [
+    "The stinger has two tiny saws. Each one carries about ten barbs.",
+    "The barbs point backward. Like a harpoon, they slide in easily, and hold tight."
+   ],
+   "etiket": [
+    [
+     "cen",
+     "çengel",
+     "barb",
+     0.52,
+     0.94,
+     -130,
+     -340
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "tik"
+    ],
+    [
+     0.52,
+     "tik"
+    ]
+   ],
+   "sayac": [
+    [
+     0.12,
+     0.48,
+     [
+      "≈10 çengel",
+      "her testerede"
+     ],
+     [
+      "≈10 barbs",
+      "on each saw"
+     ]
+    ]
+   ]
+  },
+  "v3": {
+   "tr": [
+    "Testereler sırayla kayar. Biri tutunurken, öbürü ilerler.",
+    "Böylece iğne kendini alt deriye kadar çeker."
+   ],
+   "en": [
+    "The saws take turns sliding. While one grips, the other moves ahead.",
+    "That's how the stinger pulls itself deeper."
+   ],
+   "etiket": [
+    [
+     "tes",
+     "sırayla kayan testereler",
+     "saws taking turns",
+     0.06,
+     0.46,
+     150,
+     -330
+    ],
+    [
+     "uc",
+     "alt deri",
+     "deeper skin",
+     0.62,
+     0.95,
+     -150,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "yirt"
+    ],
+    [
+     0.3,
+     "yirt"
+    ],
+    [
+     0.52,
+     "yirt"
+    ],
+    [
+     0.72,
+     "yirt"
+    ]
+   ]
+  },
+  "v4": {
+   "tr": [
+    "Deri kalındır, çengeller takılı kalır. Arı uçunca iğne karnından kopar.",
+    "Zehir kesesi, kaslar ve bir sinir düğümü de iğneyle kalır."
+   ],
+   "en": [
+    "Your skin is thick, so the barbs stay stuck. When she pulls away, the stinger tears out.",
+    "The venom sac, the muscles and a nerve center stay with it."
+   ],
+   "etiket": [
+    [
+     "kes",
+     "zehir kesesi",
+     "venom sac",
+     0.58,
+     0.96,
+     150,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.3,
+     "yirt"
+    ],
+    [
+     0.46,
+     "kir"
+    ],
+    [
+     0.6,
+     "tik"
+    ]
+   ]
+  },
+  "v5": {
+   "tr": [
+    "Sinir düğümü kaslara emir vermeyi sürdürür. Kese zehir pompalar.",
+    "Güçlü pompalama, on beş ile yetmiş saniye sürer."
+   ],
+   "en": [
+    "That nerve center keeps giving orders to the muscles. The sac keeps pumping venom.",
+    "The strong pumping lasts fifteen to seventy seconds."
+   ],
+   "etiket": [
+    [
+     "sd",
+     "sinir düğümü",
+     "nerve center",
+     0.08,
+     0.46,
+     -150,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "isik"
+    ],
+    [
+     0.3,
+     "islak"
+    ],
+    [
+     0.55,
+     "islak"
+    ],
+    [
+     0.8,
+     "islak"
+    ]
+   ],
+   "sayac": [
+    [
+     0.54,
+     0.97,
+     [
+      "15–70 sn",
+      "güçlü pompalama"
+     ],
+     [
+      "15–70 sec",
+      "of strong pumping"
+     ]
+    ]
+   ]
+  },
+  "v6": {
+   "tr": [
+    "İğnenin dibinden bir alarm kokusu yayılır.",
+    "Bu koku öbür arılara hedefi gösterir. Önce oradan uzaklaş."
+   ],
+   "en": [
+    "An alarm scent spreads from the base of the stinger.",
+    "It shows the other bees where to attack. So get away first."
+   ],
+   "etiket": [
+    [
+     "koku",
+     "alarm kokusu",
+     "alarm scent",
+     0.12,
+     0.56,
+     150,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "isik"
+    ],
+    [
+     0.5,
+     "tik"
+    ],
+    [
+     0.62,
+     "tik"
+    ]
+   ]
+  },
+  "v8": {
+   "tr": [
+    "Zehrin yarısı kadarı, melittin adlı küçük bir protein.",
+    "Hücre zarında gözenek açar. Hücrenin içi dışarı akar."
+   ],
+   "en": [
+    "About half of the venom is a small protein called melittin.",
+    "It opens holes in cell membranes, and the cell leaks."
+   ],
+   "etiket": [
+    [
+     "mel",
+     "melittin",
+     "melittin",
+     0.08,
+     0.46,
+     -140,
+     -350
+    ],
+    [
+     "goz",
+     "açılan gözenek",
+     "open hole",
+     0.64,
+     0.96,
+     150,
+     340
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "tik"
+    ],
+    [
+     0.46,
+     "yirt"
+    ],
+    [
+     0.66,
+     "islak"
+    ]
+   ],
+   "sayac": [
+    [
+     0.1,
+     0.46,
+     [
+      "%40–60",
+      "zehirdeki payı"
+     ],
+     [
+      "40–60%",
+      "of the venom"
+     ]
+    ]
+   ]
+  },
+  "v9": {
+   "tr": [
+    "Melittin, ağrı sinirlerini de uyarır.",
+    "Açtığı kanallar normalde sıcağı haber verir. Belki bu yüzden sokulan yer yanar."
+   ],
+   "en": [
+    "Melittin also fires up your pain nerves.",
+    "The channels it opens normally report heat. That may be why a sting burns."
+   ],
+   "etiket": [
+    [
+     "kan",
+     "sıcak algılayıcısı",
+     "heat channel",
+     0.46,
+     0.94,
+     150,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.24,
+     "tik"
+    ],
+    [
+     0.46,
+     "isik"
+    ]
+   ]
+  },
+  "v11": {
+   "tr": [
+    "Acı haberi beyne varır. Böbreküstü bezleri adrenalin salar.",
+    "Kalbin hızlanır, nefesin sıklaşır."
+   ],
+   "en": [
+    "The pain reaches your brain. Your adrenal glands release adrenaline.",
+    "Your heart beats faster. You breathe faster."
+   ],
+   "etiket": [
+    [
+     "beyin",
+     "beyin",
+     "brain",
+     0.18,
+     0.36,
+     -40,
+     -330
+    ],
+    [
+     "adrenal",
+     "adrenalin",
+     "adrenaline",
+     0.48,
+     0.68,
+     130,
+     -330
+    ],
+    [
+     "kalp",
+     "kalp hızlanır",
+     "heart speeds up",
+     0.78,
+     0.97,
+     -150,
+     350
+    ]
+   ],
+   "efekt": [
+    [
+     0.04,
+     "isik"
+    ],
+    [
+     0.24,
+     "tik"
+    ],
+    [
+     0.5,
+     "isik"
+    ],
+    [
+     0.74,
+     "tik"
+    ],
+    [
+     0.8,
+     "tik"
+    ],
+    [
+     0.86,
+     "tik"
+    ]
+   ],
+   "yakin": false
+  },
+  "v12": {
+   "tr": [
+    "Arı alerjin varsa, tepki dakikalar içinde bütün vücuda yayılır.",
+    "Hava yolları daralır, tansiyon düşer. Bu, acil bir durumdur."
+   ],
+   "en": [
+    "If you're allergic, the reaction can spread through your body within minutes.",
+    "Airways narrow, and blood pressure falls. This is an emergency."
+   ],
+   "etiket": [
+    [
+     "akciger",
+     "hava yolu daralır",
+     "airways narrow",
+     0.46,
+     0.66,
+     -120,
+     380
+    ],
+    [
+     "kalp",
+     "tansiyon düşer",
+     "blood pressure falls",
+     0.7,
+     0.95,
+     130,
+     360
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "islak"
+    ],
+    [
+     0.44,
+     "vurus"
+    ],
+    [
+     0.72,
+     "tik"
+    ],
+    [
+     0.78,
+     "tik"
+    ],
+    [
+     0.84,
+     "tik"
+    ]
+   ],
+   "yakin": false
+  },
+  "v13": {
+   "tr": [
+    "Elliden fazla arı sokarsa, zehir alyuvarları ve kasları parçalayabilir.",
+    "Kalıntılar böbreklere yığılır. Böbrekler durabilir."
+   ],
+   "en": [
+    "After fifty stings or more, venom can break apart red blood cells and muscle.",
+    "The debris clogs the kidneys, and they can shut down."
+   ],
+   "etiket": [
+    [
+     "bobrek",
+     "böbrek",
+     "kidney",
+     0.56,
+     0.95,
+     130,
+     350
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "yirt"
+    ],
+    [
+     0.24,
+     "islak"
+    ],
+    [
+     0.6,
+     "vurus"
+    ]
+   ],
+   "sayac": [
+    [
+     0.08,
+     0.46,
+     [
+      "50+",
+      "iğne: böbrek riski"
+     ],
+     [
+      "50+",
+      "stings: kidney risk"
+     ]
+    ]
+   ],
+   "yakin": false
+  },
+  "v7": {
+   "tr": [
+    "İğneyi tırnağınla hemen yana sıyır. Her saniye daha çok zehir girer.",
+    "Nefesin daralırsa ya da dilin şişerse, hemen yüz on ikiyi ara."
+   ],
+   "en": [
+    "Scrape the stinger out sideways, right away. Every second lets in more venom.",
+    "If you struggle to breathe, or your tongue swells, call emergency services."
+   ],
+   "etiket": [
+    [
+     "igne",
+     "hemen çıkar",
+     "get it out fast",
+     0.08,
+     0.42,
+     150,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.3,
+     "yirt"
+    ],
+    [
+     0.4,
+     "tik"
+    ],
+    [
+     0.62,
+     "isik"
+    ]
+   ]
+  }
+ },
+ "baslik": {
+  "tr": "Arı gitti, iğnesi hâlâ çalışıyor 🐝 #shorts",
+  "en": "The bee is gone. Her stinger isn't done 🐝 #shorts"
+ },
+ "aciklama": {
+  "tr": "Bal arısının iğnesinde geriye bakan çengelli iki testere vardır. İğne deride takılır, arının karnından zehir kesesi, kaslar ve sinir düğümüyle birlikte kopar ve arı gittikten sonra da zehir pompalar. Zehirdeki melittin hücre zarını deler ve ağrı sinirlerini uyarır; acı, beyni ve böbreküstü bezlerini alarma geçirir.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Bilgilendirme amaçlıdır, tıbbi tavsiye değildir.\nKaynaklar: PMC10359947 (iğne anatomisi), UNSW Sydney 2026 (pompalama süresi), Live Science, UC Riverside (Visscher), NHS (Insect bites and stings), PMC6720840 ve PMC5563768 (melittin), PMC8314743 ve PMC5459532 (çoklu sokma ve böbrek), Merck Manual (Anaphylaxis), Cleveland Clinic (Adrenaline).",
+  "en": "A honeybee's stinger has two saws with backward-facing barbs. It gets stuck in skin, tears out with the venom sac, muscles and a nerve center, and keeps pumping venom after the bee is gone. Melittin in the venom punches holes in cell membranes and fires pain nerves, and the pain puts your brain and adrenal glands on alert.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. For information only, not medical advice.\nSources: PMC10359947 (stinger anatomy), UNSW Sydney 2026 (pumping time), Live Science, UC Riverside (Visscher), NHS (Insect bites and stings), PMC6720840 and PMC5563768 (melittin), PMC8314743 and PMC5459532 (multiple stings and kidneys), Merck Manual (Anaphylaxis), Cleveland Clinic (Adrenaline)."
+ },
+ "etiketler": {
+  "tr": [
+   "arı",
+   "arı sokması",
+   "arı iğnesi",
+   "bal arısı",
+   "melittin",
+   "zehir",
+   "insan vücudu",
+   "biyoloji",
+   "3d animasyon",
+   "kozmos lab"
+  ],
+  "en": [
+   "bee",
+   "bee sting",
+   "honeybee",
+   "stinger",
+   "melittin",
+   "venom",
+   "human body",
+   "biology",
+   "3d animation",
+   "kozmos lab"
+  ]
+ },
+ "ton": 5
+}

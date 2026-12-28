@@ -1,0 +1,582 @@
+{
+ "no": "12",
+ "ad": "curuk",
+ "sahneler": {
+  "v1": {
+   "tr": [
+    "Dişini delen şey şeker değil.",
+    "Şekeri yiyen bakterilerin bıraktığı asit."
+   ],
+   "en": [
+    "Sugar isn't what drills into your tooth.",
+    "It's the acid left by the bacteria that eat it."
+   ],
+   "etiket": [
+    [
+     "asit",
+     "asit",
+     "acid",
+     0.52,
+     0.95,
+     150,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "tik"
+    ],
+    [
+     0.24,
+     "tik"
+    ],
+    [
+     0.54,
+     "islak"
+    ]
+   ]
+  },
+  "v2": {
+   "tr": [
+    "Dişin üstünde yapışkan bir tabaka büyür. Adı plak, içi bakteri dolu.",
+    "Şeker gelince bakteriler onu dakikalar içinde aside çevirir."
+   ],
+   "en": [
+    "A sticky film grows on your teeth. It's called plaque, and it's full of bacteria.",
+    "When sugar arrives, they turn it into acid within minutes."
+   ],
+   "etiket": [
+    [
+     "bak",
+     "bakteri",
+     "bacteria",
+     0.08,
+     0.44,
+     -140,
+     -340
+    ],
+    [
+     "asit",
+     "asit",
+     "acid",
+     0.62,
+     0.95,
+     150,
+     340
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "islak"
+    ],
+    [
+     0.46,
+     "tik"
+    ],
+    [
+     0.52,
+     "tik"
+    ],
+    [
+     0.66,
+     "islak"
+    ]
+   ]
+  },
+  "v8": {
+   "tr": [
+    "Karşısında mine var. Vücudun en sert dokusu, neredeyse tamamen mineral.",
+    "Ama içinde canlı hücre yok. Kaybolan mine yeniden büyümez."
+   ],
+   "en": [
+    "Enamel stands in its way. It's the hardest tissue in your body, almost pure mineral.",
+    "But it has no living cells. Lost enamel never grows back."
+   ],
+   "etiket": [
+    [
+     "mine",
+     "mine",
+     "enamel",
+     0.1,
+     0.46,
+     150,
+     -330
+    ],
+    [
+     "dentin",
+     "dentin",
+     "dentin",
+     0.6,
+     0.94,
+     -150,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.16,
+     "tik"
+    ],
+    [
+     0.5,
+     "isik"
+    ]
+   ],
+   "sayac": [
+    [
+     0.12,
+     0.48,
+     [
+      "%95+",
+      "mineral"
+     ],
+     [
+      "95%+",
+      "mineral"
+     ]
+    ]
+   ]
+  },
+  "v3": {
+   "tr": [
+    "Asit güçlenince, mine kristalleri çözülmeye başlar.",
+    "Kalsiyum ve fosfat, dişten kopup gider."
+   ],
+   "en": [
+    "When the acid gets strong enough, enamel crystals start to dissolve.",
+    "Calcium and phosphate break away from the tooth."
+   ],
+   "etiket": [
+    [
+     "min",
+     "kalsiyum ve fosfat",
+     "calcium and phosphate",
+     0.5,
+     0.95,
+     -60,
+     -340
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "islak"
+    ],
+    [
+     0.5,
+     "kir"
+    ]
+   ],
+   "sayac": [
+    [
+     0.1,
+     0.46,
+     [
+      "pH 5,5",
+      "mine çözülme sınırı"
+     ],
+     [
+      "pH 5.5",
+      "enamel starts dissolving"
+     ]
+    ]
+   ]
+  },
+  "v4": {
+   "tr": [
+    "Tükürük asidi zayıflatır, mineral taşır. Bu, yarım saatle bir saat sürer.",
+    "Sürekli atıştırırsan, diş onarıma fırsat bulamaz."
+   ],
+   "en": [
+    "Saliva neutralizes the acid, and brings minerals back. That takes thirty to sixty minutes.",
+    "Keep snacking, and your teeth never get to repair."
+   ],
+   "etiket": [
+    [
+     "tuk",
+     "tükürük",
+     "saliva",
+     0.06,
+     0.44,
+     150,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "islak"
+    ],
+    [
+     0.36,
+     "isik"
+    ],
+    [
+     0.62,
+     "tik"
+    ],
+    [
+     0.72,
+     "tik"
+    ]
+   ],
+   "sayac": [
+    [
+     0.16,
+     0.52,
+     [
+      "30–60 dk",
+      "asidin geçme süresi"
+     ],
+     [
+      "30–60 min",
+      "for the acid to clear"
+     ]
+    ]
+   ]
+  },
+  "v9": {
+   "tr": [
+    "İlk işaret, küçük beyaz bir lekedir. Çürük burada durabilir, hatta geri dönebilir.",
+    "Florür, minenin mineral kaybını yavaşlatır."
+   ],
+   "en": [
+    "The first sign is a small white spot. Here, decay can still stop, or even reverse.",
+    "Fluoride slows the loss of minerals."
+   ],
+   "etiket": [
+    [
+     "leke",
+     "beyaz leke",
+     "white spot",
+     0.08,
+     0.46,
+     150,
+     -330
+    ],
+    [
+     "flo",
+     "florür",
+     "fluoride",
+     0.66,
+     0.95,
+     -150,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "tik"
+    ],
+    [
+     0.62,
+     "isik"
+    ]
+   ]
+  },
+  "v5": {
+   "tr": [
+    "Mine çökerse çukur açılır. Altındaki dentin, mineden daha zayıftır.",
+    "İçindeki incecik kanallar, bakterileri dişin özüne götürür."
+   ],
+   "en": [
+    "If the enamel caves in, a cavity opens. The dentin below is weaker.",
+    "Its tiny tunnels lead bacteria toward the core of the tooth."
+   ],
+   "etiket": [
+    [
+     "cuk",
+     "çukur",
+     "cavity",
+     0.1,
+     0.46,
+     -150,
+     -330
+    ],
+    [
+     "kanal",
+     "dentin kanalları",
+     "dentin tunnels",
+     0.6,
+     0.95,
+     150,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "kir"
+    ],
+    [
+     0.16,
+     "kir"
+    ],
+    [
+     0.56,
+     "islak"
+    ]
+   ]
+  },
+  "v6": {
+   "tr": [
+    "Dişin özünde damarlar ve sinirler var. İltihaplanınca şişmek ister.",
+    "Ama etrafı sert duvar. Kan akışı bozulur, öz ölebilir."
+   ],
+   "en": [
+    "The core holds blood vessels and nerves. Once inflamed, it tries to swell.",
+    "But the walls around it are rigid. Blood flow suffers, and the core can die."
+   ],
+   "etiket": [
+    [
+     "oz",
+     "diş özü",
+     "tooth pulp",
+     0.08,
+     0.44,
+     150,
+     -330
+    ],
+    [
+     "duv",
+     "sert duvar",
+     "rigid wall",
+     0.54,
+     0.8,
+     -150,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "vurus"
+    ],
+    [
+     0.26,
+     "vurus"
+    ],
+    [
+     0.42,
+     "vurus"
+    ],
+    [
+     0.62,
+     "vurus"
+    ]
+   ]
+  },
+  "v11": {
+   "tr": [
+    "Ağrı, trigeminal sinirle beyne ulaşır.",
+    "Tükürüğü de sinirler yönetir. Uykuda tükürük azalır, diş korumasız kalır."
+   ],
+   "en": [
+    "The pain travels to your brain along the trigeminal nerve.",
+    "Nerves run your saliva, too. It drops during sleep, and your teeth lose their guard."
+   ],
+   "etiket": [
+    [
+     "beyin",
+     "beyin",
+     "brain",
+     0.18,
+     0.44,
+     -40,
+     -330
+    ],
+    [
+     "agiz",
+     "uykuda az tükürük",
+     "less saliva in sleep",
+     0.62,
+     0.95,
+     -60,
+     360
+    ]
+   ],
+   "efekt": [
+    [
+     0.04,
+     "isik"
+    ],
+    [
+     0.22,
+     "tik"
+    ],
+    [
+     0.56,
+     "islak"
+    ]
+   ],
+   "yakin": false
+  },
+  "v12": {
+   "tr": [
+    "Diş apsesi kendiliğinden geçmez. Yayılırsa ateşin çıkar, kalbin hızlanır.",
+    "Kana karışan bakteriler, nadiren kalp kapakçıklarına yerleşir."
+   ],
+   "en": [
+    "A tooth abscess won't go away on its own. If it spreads, you get a fever, and your heart speeds up.",
+    "In rare cases, bacteria in the blood settle on the heart valves."
+   ],
+   "etiket": [
+    [
+     "agiz",
+     "apse",
+     "abscess",
+     0.06,
+     0.26,
+     -60,
+     -330
+    ],
+    [
+     "kalp",
+     "kalp kapakçığı",
+     "heart valve",
+     0.62,
+     0.95,
+     130,
+     350
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "vurus"
+    ],
+    [
+     0.34,
+     "tik"
+    ],
+    [
+     0.42,
+     "tik"
+    ],
+    [
+     0.5,
+     "tik"
+    ],
+    [
+     0.64,
+     "islak"
+    ]
+   ],
+   "yakin": false
+  },
+  "v13": {
+   "tr": [
+    "Karaciğer alarmı alır, kana savunma proteini salar.",
+    "Enfeksiyon sepsise dönerse, karaciğer ve böbrekler çökebilir."
+   ],
+   "en": [
+    "Your liver picks up the alarm, and releases defense protein.",
+    "If the infection turns into sepsis, the liver and kidneys can fail."
+   ],
+   "etiket": [
+    [
+     "karaciger",
+     "karaciğer: CRP",
+     "liver: CRP",
+     0.18,
+     0.46,
+     -40,
+     -360
+    ],
+    [
+     "bobrek",
+     "böbrek",
+     "kidney",
+     0.68,
+     0.95,
+     120,
+     360
+    ]
+   ],
+   "efekt": [
+    [
+     0.18,
+     "isik"
+    ],
+    [
+     0.6,
+     "vurus"
+    ]
+   ],
+   "yakin": false
+  },
+  "v7": {
+   "tr": [
+    "Günde iki kez florürlü macunla fırçala. Şekeri bütün güne yayma.",
+    "Yüzün şişer ya da yutkunmakta zorlanırsan, hemen yüz on ikiyi ara."
+   ],
+   "en": [
+    "Brush twice a day with fluoride toothpaste. Don't spread sugar across the day.",
+    "If your face swells, or you struggle to swallow, call emergency services."
+   ],
+   "etiket": [
+    [
+     "fir",
+     "florürlü macun",
+     "fluoride toothpaste",
+     0.1,
+     0.44,
+     150,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "islak"
+    ],
+    [
+     0.26,
+     "islak"
+    ],
+    [
+     0.6,
+     "isik"
+    ]
+   ]
+  }
+ },
+ "baslik": {
+  "tr": "Dişini delen şeker değil 🦷 #shorts",
+  "en": "Sugar doesn't rot your teeth. This does 🦷 #shorts"
+ },
+ "aciklama": {
+  "tr": "Plaktaki bakteriler şekeri aside çevirir. Asit mineden kalsiyum ve fosfat koparır, tükürük bunları geri taşır. Denge bozulursa beyaz leke çukura döner, bakteriler dentin kanallarından dişin özüne ilerler. Tedavi edilmeyen enfeksiyon kana karışıp kalbi, karaciğeri ve böbrekleri etkileyebilir.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Bilgilendirme amaçlıdır, tıbbi tavsiye değildir.\nKaynaklar: NIDCR (Tooth Decay Process), PMC9375036 ve PMC2898091 (diyet, plak ve kritik pH), BDJ Team 2015 (tükürük), PMC5034904 ve PMC10137518 (mine ve dentin), PMC11554472 (diş özü iltihabı), Merck Manual (Pulpitis, Bacteremia), Wimpole Street Dental (Stephan eğrisi), NHS (Dental abscess), Sepsis Alliance, Cleveland Clinic (Saliva).",
+  "en": "Bacteria in plaque turn sugar into acid. The acid pulls calcium and phosphate out of enamel, and saliva brings them back. When the balance tips, a white spot becomes a cavity and bacteria follow dentin tunnels to the core of the tooth. An untreated infection can reach the blood and affect the heart, liver and kidneys.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. For information only, not medical advice.\nSources: NIDCR (Tooth Decay Process), PMC9375036 and PMC2898091 (diet, plaque and critical pH), BDJ Team 2015 (saliva), PMC5034904 and PMC10137518 (enamel and dentin), PMC11554472 (pulp inflammation), Merck Manual (Pulpitis, Bacteremia), Wimpole Street Dental (Stephan curve), NHS (Dental abscess), Sepsis Alliance, Cleveland Clinic (Saliva)."
+ },
+ "etiketler": {
+  "tr": [
+   "diş çürüğü",
+   "diş",
+   "çürük",
+   "plak",
+   "mine",
+   "florür",
+   "insan vücudu",
+   "biyoloji",
+   "3d animasyon",
+   "kozmos lab"
+  ],
+  "en": [
+   "tooth decay",
+   "cavity",
+   "teeth",
+   "plaque",
+   "enamel",
+   "fluoride",
+   "human body",
+   "biology",
+   "3d animation",
+   "kozmos lab"
+  ]
+ },
+ "ton": 2
+}

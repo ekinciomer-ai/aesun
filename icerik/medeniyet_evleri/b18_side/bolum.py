@@ -14,7 +14,7 @@ def L_(g,a,b_,n=9):(xa,ya),(xb,yb)=N(g,a),N(g,b_);return [[xa+(xb-xa)*i/(n-1),ya
 S=[
 s('s01','Burası bugünkü Side, Antalya. Denizin hemen kıyısında, beş sütun. Yan yana duruyorlar, üstlerinde kırık bir alınlık. Peki gerisi nerede?',
   c('VS',TAM,TAM,anim=ANIM('VS'),yil=[2026,2026,0,0]),
-  c('BS',(765,1400,.74),P('BS','orta',.98,-60,40),kelime='Yan',sert=1,etiket_=0),
+  c('BS',(765,1400,.74),P('BS','orta',.98,-60,40),kelime='beş',sert=1),
   c('BS',P('BS','alin',1.35,-10,120),P('BS','alin',1.5,0,90),[E('BS','kırık alınlık','alin',90,-190,.25)],kelime='üstlerinde',sert=1),
   c('GS',P('GS','bes',1.35,-40,60),P('GS','bes',1.10,-40,40),kelime='Peki',sert=1)),
 s('s02','Zamanı 1.900 yıl geri saralım. Burası, Apollon Tapınağı. Önünde 6, yanında 11 sütun. Her biri, 9 metreye yakın.',
@@ -33,7 +33,7 @@ s('s04','Şimdi yukarıya bakalım. Saçağın altında, sıra sıra Medusa baş
   c('TS',(760,1290,.90),(740,1240,.84),[E('TS','Apollon mu, Athena mı?','cati',-20,-250,.5,None,'x')],kelime='Bazıları,',sert=1)),
 s('s05','Çatıyı kaldıralım. Ortada tek bir oda. İçinde, tanrının heykeli. Törenler ise dışarıda, sunağın önünde.',
   c('TS',(740,1250,.86),(740,1250,.92),ozel='kaldir',alt='TR',ids=[30,31]),
-  c('TR',(740,1250,.92),P('TR','oda',1.5,0,20),[E('TR','kutsal oda','oda',190,190,.25)],kelime='Ortada',sert=1),
+  c('TR',(740,1250,.92),P('TR','oda',1.5,0,20),[['kutsal oda',(N('TR','oda')[0]+N('TR','heykel')[0])/2+30,(N('TR','oda')[1]+N('TR','heykel')[1])/2+10,230,250,.25,99,'n']],kelime='Ortada',sert=1),
   c('TR',P('TR','heykel',1.7,60,60),P('TR','heykel',2.1,30,40),[E('TR','tanrı heykeli','heykel',-40,-220,.2)],kelime='İçinde,',sert=1),
   c('AS',P('AS','sunak',1.5,0,-60),P('AS','sunak',1.7,0,-30),[E('AS','sunak','sunak',-170,-230,.6)],kelime='Törenler',sert=1)),
 s('s06','Yüzyıllar sonra, buraya büyük bir kilise yapıldı. Tapınak yıkıldı, taşları dağıldı.',

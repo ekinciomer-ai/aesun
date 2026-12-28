@@ -1,0 +1,45 @@
+{
+ "kod": "KZ_MRK_91_DOGALGAZ",
+ "kanal": "KZ_TR",
+ "platformlar": [
+  "youtube"
+ ],
+ "format": "Short",
+ "seri": "Merak Lab",
+ "dil": "tr",
+ "kategori": "27",
+ "sentetik": true,
+ "ekran_yazisi": "tasarim",
+ "ureten": "Claude",
+ "hedef_kitle": "Türkiye, 16-45, bilim/teknoloji/enerji meraklıları",
+ "konu": "1 metreküp doğalgazda kaç kWh enerji var? 🔥 #shorts",
+ "grup": "KZ_MRK",
+ "amac": "Merak Lab serisi: soru kancası + 3D mekanizma + adım adım hesap + net cevap (chionglab formatının Kozmos Lab uyarlaması). Ölçüt: izlemeyi seçme ≥%55, ortalama izleme ≥%70, yorum sayısı.",
+ "baslik": "1 metreküp doğalgazda kaç kWh enerji var? 🔥 #shorts",
+ "aciklama": "ABD Enerji Bilgi İdaresi'ne (EIA) göre tüketiciye verilen doğalgazın ısıl değeri 2023–2025'te ≈ 1.036 Btu/ft³ (üst ısıl değer).\n\n1 m³ = 35,31 ft³ → ≈ 36.600 Btu ≈ 38,6 milyon jul (MJ) → ÷ 3,6 ≈ 10,7 kWh. (Gazın bileşimine göre ülkeden ülkeye biraz değişir; Türkiye'deki faturalarda da m³ ısıl değerle kWh'e çevrilir.)\n\nKarşılaştırmalar: 2.000 W su ısıtıcısı ≈ 5 sa 20 dk; 19 Wh'lik telefon ≈ 560 kez; yılda 181 kWh harcayan buzdolabı (AB 2020 ortalaması) ≈ 21 gün; 1 L suyu 20 → 100 °C ısıtmak ≈ 93 Wh → kayıpsız ≈ 115 L ≈ 6 damacana (19 L). 1 m³ = 1.000 L ≈ 53 damacana.\n\nSence evin kışın bir günde kaç metreküp yakıyor? Yorumlara yaz 👇\n\nAnimasyon şematiktir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: U.S. EIA – Heat Content of Natural Gas Deliveries to Consumers (Btu/ft³); NIST birim dönüşümleri (1 Btu = 1.055,06 J, 1 kWh = 3,6 MJ); Avrupa Komisyonu – buzdolabı ortalama tüketimi.\n\n#kozmoslab #enerji #doğalgaz #kwh #kombi #bilim #merak #shorts",
+ "etiketler": [
+  "doğalgaz",
+  "kwh",
+  "kombi",
+  "ısıl değer",
+  "enerji",
+  "fatura",
+  "mühendislik",
+  "merak lab",
+  "kozmos lab",
+  "shorts"
+ ],
+ "kaynaklar": [
+  "U.S. EIA – U.S. Heat Content of Natural Gas Deliveries to Consumers (eia.gov/dnav/ng/hist/nga_epg0_vgth_nus_btucfa.htm, 30.09.2026): 2023 1.036, 2024 1.037, 2025 1.036 Btu/ft³",
+  "NIST SP 811 dönüşümleri: 1 ft³ = 0,0283168 m³; 1 Btu(IT) = 1.055,056 J; 1 kWh = 3,6 MJ",
+  "Avrupa Komisyonu (önceki #26 bölümü): 2020 yeni buzdolabı ortalaması 181 kWh/yıl ≈ 0,5 kWh/gün; telefon pili ≈ 19 Wh (önceki bölümlerle aynı varsayım); damacana 19 L",
+  "Hesap: 1.036 × 35,3147 = 36.586 Btu × 1.055,06 = 38,60 MJ ÷ 3,6 = 10,72 kWh; 10,72 ÷ 2 kW = 5,36 sa ≈ 5 sa 21 dk; 10.720 ÷ 19 ≈ 564; 10,72 ÷ (181/365) ≈ 21,6 gün; 4.186 × 80 = 334,9 kJ ≈ 93 Wh/L → 10.720 ÷ 93 ≈ 115 L ≈ 6,05 damacana; 1.000 ÷ 19 ≈ 52,6"
+ ],
+ "lisans": {
+  "muzik": "özgün, kodla sentez (numpy) atmosfer + efektler, telif yok",
+  "gorsel": "kodla üretilmiş özgün 3D animasyon (three.js); gezegen dokuları kodla üretildi (kara maskesi: global-land-mask/GLOBE, kamu malı veri)",
+  "ses": "Google Gemini TTS (onaylı ses kütüphanesi), yapay zekâ sesi"
+ },
+ "kaynak_dosya": "/opt/aesun/video_bekleyen/KZ_MRK_91_DOGALGAZ.mp4",
+ "kaynak_url": "https://raw.githubusercontent.com/ekinciomer-ai/aesun/video-onizleme/KZ_MRK_91_DOGALGAZ.mp4"
+}

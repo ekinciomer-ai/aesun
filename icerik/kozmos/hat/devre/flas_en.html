@@ -123,7 +123,7 @@ document.getElementById('chips').innerHTML=M.chips.map((c,i)=>`<div class="chip"
 const ar=(t,a,b,g=.8,c=.8)=>E.inOutCubic(seg(t,a,a+g))*(1-E.inOutCubic(seg(t,b,b+c)));
 function Z_(k,u){ const s=[...OLD,END]; return s[k]+u*(s[k+1]-s[k]); }
 // olay anları (bölüm içi oran, dile göre): söz ile aynı an
-const U=EN?{isik:0.22,pil:0.49,guc:0.83,dusuk:0.19,devre:0.50,volt:0.80,kon:0.23,kova:0.46,dol:0.57,hazir:0.84,bas:0.09,bos:0.28,tup:0.60,parlar:0.84,kisa:0.14,yeni:0.48,bekle:0.71,led:0.27,acma:0.40}:{isik:0.36,pil:0.55,guc:0.85,dusuk:0.24,devre:0.48,volt:0.80,kon:0.26,kova:0.52,dol:0.66,hazir:0.85,bas:0.10,bos:0.28,tup:0.62,parlar:0.88,kisa:0.28,yeni:0.55,bekle:0.85,led:0.30,acma:0.58};
+const U=EN?{isik:0.22,pil:0.49,guc:0.83,dusuk:0.19,devre:0.50,volt:0.80,kon:0.23,kova:0.46,dol:0.57,hazir:0.84,bas:0.09,bos:0.28,tup:0.60,parlar:0.84,kisa:0.14,yeni:0.48,bekle:0.71,led:0.27,acma:0.40}:{isik:0.26,pil:0.47,guc:0.80,dusuk:0.17,devre:0.42,volt:0.77,kon:0.18,kova:0.43,dol:0.60,hazir:0.83,bas:0.10,bos:0.26,tup:0.61,parlar:0.84,kisa:0.16,yeni:0.55,bekle:0.74,led:0.29,acma:0.49};
 const at=(k,u)=>Z_(k,U[u]);
 const IS=at(0,'isik'), PL=at(0,'pil'), DU=at(1,'dusuk'), DV=at(1,'devre'), VO=at(1,'volt'), KN=at(2,'kon'), KV=at(2,'kova'), DL=at(2,'dol'), HZ=at(2,'hazir'), BS=at(3,'bas'), BO=at(3,'bos'), TP=at(3,'tup'), PR=at(3,'parlar'), YN=at(4,'yeni'), BK=at(4,'bekle'), LD=at(5,'led'), AC=at(5,'acma');
 const yol=(t,K)=>{ let v=K[0][1]; for(let i=1;i<K.length;i++) if(t>=K[i-1][0]) v=K[i-1][1]+(K[i][1]-K[i-1][1])*E.inOutCubic(seg(t,K[i-1][0],K[i][0])); return v; };

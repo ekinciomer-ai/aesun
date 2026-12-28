@@ -53,7 +53,7 @@ TUR = "&H0028A0FF&"; sat = []
 b1, b2 = ("Motoru duran helikopter", "nasıl iner") if dil == "tr" else ("Helicopter with no engine:", "how does it land")
 ust_y = "ASLINDA NASIL ÇALIŞIR" if dil == 'tr' else "SO THAT'S HOW"
 sat.append(f"Dialogue: 1,{ts(0.15)},{ts(3.2)},Ust,,0,0,0,,{{\\fad(200,250)}}{ust_y}")
-sat.append(f"Dialogue: 1,{ts(0.15)},{ts(3.2)},Baslik,,0,0,0,,{{\\fad(200,250)\\pos(62,215)\\an7}}{b1}\\N{b2}{{\\c{TUR}}}?")
+sat.append(f"Dialogue: 1,{ts(0.15)},{ts(3.2)},Baslik,,0,0,0,,{{\\fad(200,250)\\pos(62,215)\\an7\\fs{98 if dil == 'tr' else 88}}}{b1}\\N{b2}{{\\c{TUR}}}?")
 for ti in range(len(P)):
     ws = [x for x in W if x[0] == ti]; g = []; G = []
     for x in ws:

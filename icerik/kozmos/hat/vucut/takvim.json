@@ -126,9 +126,9 @@
    "gorunen": "Çengelli iğne ve zehir kesesi pompalamaya devam eder",
    "tr": "2027-01-03 12:00",
    "en": "2027-01-03 16:00",
-   "durum": "ses_bekliyor",
+   "durum": "render",
    "kaynak_denetimi": "tamam",
-   "not": "28.12 10:40: 12 sahne, EN ses ve TR ses temiz; tek bozuk cümle v13/1 iki seçenekle (11_yeniden.json) kuyrukta. Gelince: seçileni JSON'a yaz (tr + yeniden), tr_ses.py 11_ari, durum=render. Kare sayıları bolum/11_kareler.json; EN wav'lar /mnt/project-files/vucut-serisi/ses_en/11_ari/."
+   "not": "28.12 13:45: 12 sahne ve bütün sesler temiz (tr_ses.py'de v5_1 yalnız sayı yazımı yüzünden düşük). RENDER HENÜZ GÖNDERİLMEDİ, 10'dan sonra. Kare sayıları bolum/11_kareler.json → $SES/11_ari/kareler.json; EN wav'lar /mnt/project-files/vucut-serisi/ses_en/11_ari/."
   },
   {
    "no": "12",
@@ -137,9 +137,9 @@
    "gorunen": "Bakteri asidi mineyi deler, sinire ulaşır",
    "tr": "2027-01-03 22:00",
    "en": "2027-01-04 00:00",
-   "durum": "ses_bekliyor",
+   "durum": "render",
    "kaynak_denetimi": "tamam",
-   "not": "28.12 10:40: 12 sahne, EN ses ve TR ses temiz; tek bozuk cümle v8/0 (araya gürültü girmiş) iki seçenekle (12_yeniden.json) kuyrukta. Gelince: seçileni JSON'a yaz (tr + yeniden), tr_ses.py 12_curuk, durum=render. Kare sayıları bolum/12_kareler.json; EN wav'lar /mnt/project-files/vucut-serisi/ses_en/12_curuk/."
+   "not": "28.12 13:45: 12 sahne ve bütün sesler temiz (tr_ses.py'de v7_1 yalnız 112 yazımı yüzünden düşük). RENDER HENÜZ GÖNDERİLMEDİ, 11'den sonra. Kare sayıları bolum/12_kareler.json → $SES/12_curuk/kareler.json; EN wav'lar /mnt/project-files/vucut-serisi/ses_en/12_curuk/."
   },
   {
    "no": "13",

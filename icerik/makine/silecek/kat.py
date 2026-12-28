@@ -54,7 +54,7 @@ def katman(L, f, k):
         damga(L, 'HIZ 50 KAT AZALIR', MAVI, B(Q('düşürür', 0) - .5, .3) * (s < Q('çevirme')), 365, 84); damga(L, 'KUVVET 50 KAT ARTAR', TURC, B(Q('çevirme'), .3), 365, 84); etiket(L, N('vida'), 560, 1330, 'Sonsuz vida', '', B(Q('sonsuz')), BEY, 54)
     elif i == 5:
         damga(L, 'ASIL HİLE BURADA', SARI, B(.0, .25) * (s < Q('kısa') - .1), 80, 100); x, y = a['merkez']; q = B(Q('tam') - .2, .3) * (s < Q('ucundaki') - .05); damga(L, 'KISA KOL: TAM TUR', KIR, B(Q('kısa'), .3) * (s < Q('ucundaki') - .05), 80, 88)
-        if q > 0: L.ciz(lambda c: donok(c, x, y, 270, 24, KIR, q, -t * 0 - 1.2, 4.6))
+        if q > 0: L.ciz(lambda c: (c.save(), c.translate(2 * x, 0), c.scale(-1, 1), donok(c, x, y, 270, 24, KIR, q, -1.2, 4.6), c.restore()))   # kol ekranda saat yönünün tersine döner
         it = Q('bir', 0); ce = Q('bir', 1); cx, cy = a['cub1']; r = B(it, .2); yon = 1 if math.sin(k['don'] + .6) > 0 else -1
         if r > 0: dx, dy = a['dip'][0] - a['kol'][0], a['dip'][1] - a['kol'][1]; n = math.hypot(dx, dy); dx, dy = dx / n * yo5(k), dy / n * yo5(k); L.ciz(lambda c: ok2(c, cx - dx * 110 - 20, cy - dy * 110 - 90, cx + dx * 130 - 20, cy + dy * 130 - 90, 30, TURC, r)); damga(L, 'İTER' if yo5(k) > 0 else 'ÇEKER', TURC, r, 80, 110)
     elif i == 6:

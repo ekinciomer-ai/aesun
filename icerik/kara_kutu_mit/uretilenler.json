@@ -1,6 +1,6 @@
 {
- "son_mit_no": 111,
- "son_render_no": 112,
+ "son_mit_no": 114,
+ "son_render_no": 115,
  "not": "Yeni bölüm: mit_no=son_mit_no+1 (ekrandaki MİT #), render_no=son_render_no+1 (renderMit<N>, tl/mit<N>_tl.json), TTS kodu KK_MIT_<mit_no 2 hane> | 24.11.2026: MİT #15-17 için render_no 16-18 kullanıldı (iptal edilen eski #15/#16'nın render 16/17 numaraları sahnede hiç kullanılmamıştı); TTS kodları KK_MIT_15/16/17 (tamam/ içindeki eski KK_MIT_15.json üzerine yazıldı).",
  "bolumler": [
   {
@@ -1057,11 +1057,41 @@
    "sahne": "S[48].upd2 (27.12 yeni: buildS49 bulvarı + ara sokak; yağmur (LineSegments), ara sokaktan taşan su + yükselen kahverengi su düzlemi, köpük şeritleri; kaskolu kırmızı otomobil yavaşlar, sele kapılıp yana sürüklenir; yaralanma yok, siyah ekran kaldırıldı (renderMit112 içinde blk satırı yamalı, gen_gunluk yeniden çalışırsa yamayı tekrarla); TEMSİLİ)",
    "ses": "KK_MIT_111__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 7/7)",
    "teslim": "2026-12-27 (islem_havuz_kk_gunluk_20261227)"
+  },
+  {
+   "kaynak": "Yargıtay 12. Ceza Dairesi, E. 2023/6185, K. 2026/52 (T. 05.01.2026) — onama, oybirliği (gündüz yoğun sis, yerleşim dışı okul geçidi + 50 levhalı tek yönlü yolda gizli buzlanma; önce bir otomobil kaydı, yardıma gelenlerin bulunduğu yere sanığın yolcu minibüsü kayıp savruldu, devrildi; 1 ölü 2 nitelikli yaralı; 4 tekerden yalnız 2'si kış lastiği; bilinçli taksir, asli kusur; TCK 85/2, 22/3: 3 yıl … gün hapis, kazanılmış hak nedeniyle infaz 21.200 TL adli para cezası üzerinden, ehliyet 1 yıl; zincirleme kazadaki üçüncü araç videoda gösterilmedi; araç renkleri/konumlar TEMSİLİ) — https://lexara.com.tr/karar/21293227",
+   "kod": "KK_MIT_112_BUZLU_YOL",
+   "mit": "Buzlu yolda kayıp kaza yaptıysan suç senin değil, buzun",
+   "mit_no": 112,
+   "render_no": 113,
+   "sahne": "S[53].upd (28.12 yeni buildS54: gündüz yoğun sis, yerleşim dışı tek yönlü 2 şeritli yol (yön okları), gizli buzlanma, sağda kaldırım + boş arazi, 50 ve okul geçidi levhası; beyaz otomobil buzda kayıp kaldırıma çarpar, takla atıp araziye düşer; 3 kişi yardıma koşar; arkadan gelen yolcu minibüsü kayıp kaza yerine savrulur, sol yanına devrilir; çarpma siyah ekran, sonrasında kişiler gösterilmez; araç renkleri ve konumlar TEMSİLİ)",
+   "ses": "KK_MIT_112__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 7/7)",
+   "teslim": "2026-12-28 (islem_havuz_kk_gunluk_20261228)"
+  },
+  {
+   "kaynak": "Yargıtay 17. Hukuk Dairesi, E. 2016/9452, K. 2019/4195 (T. 04.04.2019) — onama, oybirliği (davacının kardeşi kullandığı araçla davalı sürücünün yönetimindeki diğer davalıya ait araçla çarpıştı ve öldü; davacıya göre davalı sürücü %100 kusurlu; davalılardan ayrı ayrı 5.000 TL, toplam 10.000 TL manevi tazminat, olay tarihinden yasal faiz; kazanın yeri/biçimi kararda yok, videoda virajda karşılıklı çarpışma TEMSİLİ) — https://lexara.com.tr/karar/2225243",
+   "kod": "KK_MIT_113_KARDES_MANEVI",
+   "mit": "Kazada ölen kişinin kardeşi tazminat isteyemez",
+   "mit_no": 113,
+   "render_no": 114,
+   "sahne": "S[11].upd2 (Mit15 hareketi: kuru gündüz virajlı iki yönlü yol; karşı yönden gelen mavi otomobil kayarak şeride girer, kendi şeridindeki beyaz otomobille çarpışır; kararda yalnız iki aracın çarpıştığı ve davacıya göre karşı sürücünün %100 kusurlu olduğu var; yer/biçim TEMSİLİ; çarpma siyah ekran)",
+   "ses": "KK_MIT_113__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 7/7)",
+   "teslim": "2026-12-28 (islem_havuz_kk_gunluk_20261228)"
+  },
+  {
+   "kaynak": "Danıştay 8. Daire, E. 2019/8888, K. 2021/3929 (T. 16.09.2021) — kısmen onama (oyçokluğu), kısmen bozma (virajlı inişte yoldan çıkan araç korkuluğun bulunmadığı bölümden 15-20 m'lik istinat duvarının yanına düşüp ters döndü, sürücü %98 malul; bir viraj uyarısı dışında levha yok, öncesinde benzer pek çok kaza, otokorkuluk yokluğu kazayı ağırlaştırdı; idare %25 tali kusurlu; 216.858,70 TL iş göremezlik + sürücüye 50.000 TL, babasına 25.000 TL manevi tazminat onandı; ıslahla artan kısmın faiz başlangıcı düzeltildi; bakıcı gideri hakkında 'karar verilmesine yer olmadığı' kısmı bozuldu, yeniden görülecek; yokuş eğimi ve araç türü videoda gösterilmedi/TEMSİLİ) — https://lexara.com.tr/karar/18817043",
+   "kod": "KK_MIT_114_KORKULUK",
+   "mit": "Yol kenarında korkuluk yoksa yoldan çıkan sürücü tek suçludur",
+   "mit_no": 114,
+   "render_no": 115,
+   "sahne": "S[11].upd7 (28.12 yeni: virajlı yolun dış kenarı 16 m'lik beton istinat duvarı, korkuluk yok, yalnız 1 viraj uyarı levhası; gri sedan virajda yoldan çıkıp duvardan aşağı düşer, ters döner; yokuş eğimi gösterilmedi; düşüş siyah ekran; sürücü gösterilmez; TEMSİLİ)",
+   "ses": "KK_MIT_114__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 7/7)",
+   "teslim": "2026-12-28 (islem_havuz_kk_gunluk_20261228)"
   }
  ],
  "ertelenen": [],
  "ertelenen_not": "10.12.2026: #55-#57 tamamlandı ve teslim edildi.",
- "son_gun": "2026-12-27: 3 yeni bölüm (#109-#111) teslim edildi.",
+ "son_gun": "2026-12-28: 3 yeni bölüm (#112-#114) teslim edildi.",
  "iptal": [
   {
    "kod": "KK_MIT_15_KACMAK",

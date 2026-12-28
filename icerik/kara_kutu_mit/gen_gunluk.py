@@ -28,6 +28,7 @@ mk_tl.DISP.update({'altı yıl sekiz ay':'6 yıl 8 ay','On beş gün':'15 gün',
 mk_tl.DISP.update({'beş yıl hapse':'5 yıl hapse','yirmi dakikadır':'20 dakikadır','dört bin altı yüz kırk üç lirayı':'4.643 lirayı','yirmi beş bin üç yüz altmış dört lira':'25.364 lira','Yirmi beş bin üç yüz altmış dört lira':'25.364 lira'})
 mk_tl.DISP.update({'Yedi bin beş yüz lira':'7.500 lira','beş ay süreyle':'5 ay süreyle','yirmi altı bin sekiz yüz yirmi lira':'26.820 lira','Yirmi altı bin sekiz yüz yirmi lira':'26.820 lira','on dokuz bin dört yüz üç lirayı':'19.403 lirayı','On dokuz bin dört yüz üç liralık':'19.403 liralık'})
 mk_tl.DISP.update({'iki virgül on promil':'2,10 promil','on ay hapis':'10 ay hapis','sekiz ay on gün':'8 ay 10 gün','altı aydan iki yıla':'6 aydan 2 yıla','saat dokuz':'saat 21.00','yirmi yedi bin elli sekiz lira':'27.058 lira','yirmi beş bin dört yüz sekiz lira':'25.408 lira','elli dokuz bin dokuz yüz seksen lira':'59.980 lira','Elli dokuz bin dokuz yüz seksen liranın':'59.980 liranın'})
+mk_tl.DISP.update({'elli kilometre':'50 km','elliydi':"50'ydi",'dört tekerinden':'4 tekerinden','dört teker':'4 teker','ehliyeti bir yıl':'ehliyeti 1 yıl','Bir kişi':'1 kişi','beş bin':'5.000','on bin lira':'10.000 lira','on bin lira manevi':'10.000 lira manevi','yirmi beş bin lira manevi':'25.000 lira manevi','on beş, yirmi metre':'15-20 metre','elli bin,':'50.000,'})
 mk_tl.DISP=dict(sorted(mk_tl.DISP.items(),key=lambda kv:-len(kv[0])))
 def disp(x):
   for a,b in mk_tl.DISP.items(): x=x.replace(a,b)
@@ -84,4 +85,7 @@ for e in E:
   ders=('<div id="card" style="top:20%;opacity:${o}"><div class="hd">MİT ÇÖKTÜ</div><div style="font-size:calc(var(--W)*0.047);font-weight:700;line-height:1.3">'+e['ders1']+
    '</div><div style="margin-top:.8em;padding:.6em .7em;border-radius:10px;background:rgba(52,199,89,.15);border:1px solid #34c759;opacity:${n};font-size:calc(var(--W)*0.042);font-weight:800">'+e['ders2']+'</div></div>')
   s=mk_ep.mk(s,str(N),e['sc'],e['upd'],e['hookNo'],e['hookMain'],'Peki mahkeme<br><span style="color:#ff453a">ne dedi?</span>',e['pollQ'],str(e['opts']),e.get('verdHd','MAHKEMENİN GEREKÇESİ'),e['sonuc'],e['dogru'],ders,'if(t<T'+str(N)+'.kaza){'+e['camKaza']+'}',e['camRest'],e['camKarar'],e.get('chips','').replace('TN','T'+str(N)),e['black'],e['tagsK'],e['tagsS'],src=e['src'],stamp=e.get('stamp'))
+  if e.get('kararRest'):  # 28.12: karar bölümünde kaza yavaş çekimde yeniden oynamasın; sahne son (dinlenme) hâlinde dursun
+    k0=s.index(f"function lt{N}(");k1=s.index(f"return l2+(t-T{N}.karar)*.15}}",k0)
+    s=s[:k1]+f"return T{N}.map[T{N}.map.length-1][1]+3}}"+s[k1+len(f"return l2+(t-T{N}.karar)*.15}}"):]
 open('scene.html','w').write(s);print('scene.html yazıldı')

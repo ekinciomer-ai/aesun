@@ -1,0 +1,200 @@
+[
+ {
+  "N": 113,
+  "kod": "KK_MIT_112",
+  "havuz": "KK_MIT_112_BUZLU_YOL",
+  "hookNo": "MİT #112",
+  "src": "Yargıtay",
+  "sahne": "S[53].upd (28.12 yeni buildS54: gündüz yoğun sis, yerleşim dışı tek yönlü 2 şeritli yol (yön okları), gizli buzlanma, sağda kaldırım + boş arazi, 50 ve okul geçidi levhası; beyaz otomobil buzda kayıp kaldırıma çarpar, takla atıp araziye düşer; 3 kişi yardıma koşar; arkadan gelen yolcu minibüsü kayıp kaza yerine savrulur, sol yanına devrilir; çarpma siyah ekran, sonrasında kişiler gösterilmez; araç renkleri ve konumlar TEMSİLİ)",
+  "pollQ": "SÜRÜCÜ CEZA ALDI MI?",
+  "opts": [
+   [
+    "A",
+    "Buz kaderdir, beraat"
+   ],
+   [
+    "B",
+    "Kusur idarenin, ceza yok"
+   ],
+   [
+    "C",
+    "Asli kusur, mahkûmiyet"
+   ]
+  ],
+  "dogru": "Doğru şık: C",
+  "sonuc": "SONUÇ: 21.200 TL CEZA, EHLİYET 1 YIL",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "4 tekerden yalnız 2'si kış lastiği"
+   ],
+   [
+    "İkinci ipucu",
+    "Yoğun sis, hız sınırı 50"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Öndeki araç aynı yerde kaymıştı"
+   ]
+  ],
+  "reasons": [
+   [
+    "dört teker de kış lastiği",
+    "4 teker de kış lastiği olmalıydı"
+   ],
+   [
+    "bilinçli taksirle",
+    "Bilinçli taksir, asli kusur"
+   ]
+  ],
+  "hukumKey": "Taksirle öldürmeden mahkûm",
+  "ders1": "Buz, <b style=\"color:#ffb15c\">kusuru silmez.</b>",
+  "ders2": "⚠️ Buzlu yolda<br><b style=\"color:#34c759\">yavaşla, lastiğini hazırla.</b>",
+  "black": "MİNİBÜS KAZA YERİNE<br><span style=\"color:#ff453a\">SAVRULDU</span>",
+  "sc": 53,
+  "upd": "upd",
+  "tiL": 12.0,
+  "v3pre": 7.0,
+  "impKey": "kaza yerine savruluyor",
+  "camKaza": "{const z=Math.min(st.A.position.z,84);P=new THREE.Vector3(5,12,z-18);L=new THREE.Vector3(-6,0,z+8);f=50;}",
+  "camRest": "{const z=Math.min(st.A.position.z,84);P=new THREE.Vector3(5,12,z-18);L=new THREE.Vector3(-6,0,z+8);f=50;}",
+  "camKarar": "P=new THREE.Vector3(5,12,66);L=new THREE.Vector3(-6,0,92);f=50;",
+  "chips": "",
+  "tagsK": "if(st.dt<-5)tg+=tag3(st.A,1.9,'OTOMOBİL','#ffd60a','#111');if(st.dt>-3)tg+=tag3(st.B,2.6,'YOLCU MİNİBÜSÜ','#ff453a')",
+  "tagsS": "tg+=tag3(st.B,2.6,'KIŞ LASTİĞİ?','#ffd60a','#111')",
+  "hookMain": "“BUZDA KAYDIYSAN<br>SUÇ SENİN DEĞİL,<br><span style=\"color:#ffb15c;font-size:1.25em\">BUZUN</span>”",
+  "kararRest": true
+ },
+ {
+  "N": 114,
+  "kod": "KK_MIT_113",
+  "havuz": "KK_MIT_113_KARDES_MANEVI",
+  "hookNo": "MİT #113",
+  "src": "Yargıtay",
+  "sahne": "S[11].upd2 (Mit15 hareketi: kuru gündüz virajlı iki yönlü yol; karşı yönden gelen mavi otomobil kayarak şeride girer, kendi şeridindeki beyaz otomobille çarpışır; kararda yalnız iki aracın çarpıştığı ve davacıya göre karşı sürücünün %100 kusurlu olduğu var; yer/biçim TEMSİLİ; çarpma siyah ekran)",
+  "pollQ": "KARDEŞ TAZMİNAT ALDI MI?",
+  "opts": [
+   [
+    "A",
+    "Kardeşin dava hakkı yok"
+   ],
+   [
+    "B",
+    "Yalnız anne baba alabilir"
+   ],
+   [
+    "C",
+    "Kardeşe manevi tazminat"
+   ]
+  ],
+  "dogru": "Doğru şık: C",
+  "sonuc": "SONUÇ: KARDEŞE 10.000 TL TAZMİNAT",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Dava: kardeş kaybının acısı"
+   ],
+   [
+    "İkinci ipucu",
+    "İddia: diğer sürücü %100 kusurlu"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Dava: sürücü + araç sahibi"
+   ]
+  ],
+  "reasons": [
+   [
+    "Mahkeme davayı kabul",
+    "Mahkeme davayı kabul etti"
+   ],
+   [
+    "Sürücüden beş bin",
+    "Sürücü ve araç sahibi: 5.000'er TL"
+   ]
+  ],
+  "hukumKey": "toplam on bin lira",
+  "ders1": "Kardeş de <b style=\"color:#ffb15c\">manevi tazminat isteyebilir.</b>",
+  "ders2": "⚠️ Bu hak yalnız<br><b style=\"color:#34c759\">eşe ve çocuğa ait değil.</b>",
+  "black": "İKİ ARAÇ<br><span style=\"color:#ff453a\">ÇARPIŞTI</span>",
+  "sc": 11,
+  "upd": "upd2",
+  "tiL": 7.0,
+  "v3pre": 0.8,
+  "impKey": "çarpışıyor",
+  "camKaza": "{const c=st.car.position;const x=Math.min(c.x,3),z=Math.min(c.z,10);P=new THREE.Vector3(x-10,15,z-18);L=new THREE.Vector3(x+4,0,z+10);f=50;}",
+  "camRest": "{const c=st.car.position;const x=Math.min(c.x,3),z=Math.min(c.z,10);P=new THREE.Vector3(x-10,15,z-18);L=new THREE.Vector3(x+4,0,z+10);f=50;}",
+  "camKarar": "P=new THREE.Vector3(-7,15,-8);L=new THREE.Vector3(7,0,20);f=50;",
+  "chips": "",
+  "tagsK": "tg+=tag3(st.car,1.9,'KARDEŞİN ARACI','#5ac8fa','#111');tg+=tag3(st.O,1.9,'DİĞER ARAÇ','#ff453a')",
+  "tagsS": "tg+=tag3(st.car,1.9,'KARDEŞ TAZMİNAT İSTER Mİ?','#ff453a')",
+  "hookMain": "“KAZADA ÖLENİN<br>KARDEŞİ TAZMİNAT<br><span style=\"color:#ffb15c;font-size:1.25em\">İSTEYEMEZ</span>”",
+  "kararRest": true
+ },
+ {
+  "N": 115,
+  "kod": "KK_MIT_114",
+  "havuz": "KK_MIT_114_KORKULUK",
+  "hookNo": "MİT #114",
+  "src": "Danıştay",
+  "stamp": "'<span style=\"display:block;background:rgba(0,0,0,.72);padding:.1em .25em\">DANIŞTAY<br>ONADI</span>'",
+  "sahne": "S[11].upd7 (28.12 yeni: virajlı yolun dış kenarı 16 m'lik beton istinat duvarı, korkuluk yok, yalnız 1 viraj uyarı levhası; gri sedan virajda yoldan çıkıp duvardan aşağı düşer, ters döner; yokuş eğimi gösterilmedi; düşüş siyah ekran; sürücü gösterilmez; TEMSİLİ)",
+  "pollQ": "İDARE ÖDEDİ Mİ?",
+  "opts": [
+   [
+    "A",
+    "Sürücü tek kusurlu, ret"
+   ],
+   [
+    "B",
+    "İdare de kusurlu, öder"
+   ],
+   [
+    "C",
+    "Zararın tamamı idareden"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: %25 KUSUR · 216.858 TL + MANEVİ",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Tek levha: viraj uyarısı"
+   ],
+   [
+    "İkinci ipucu",
+    "Aynı yerde çok sayıda kaza"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Korkuluk yok, kaza ağırlaştı"
+   ]
+  ],
+  "reasons": [
+   [
+    "yüzde yirmi beş",
+    "İdarenin %25 hizmet kusuru"
+   ],
+   [
+    "iş göremezlik",
+    "Sürücüye iş göremezlik tazminatı"
+   ]
+  ],
+  "hukumKey": "manevi tazminat verildi",
+  "ders1": "Korkuluk ve levha eksikse <b style=\"color:#ffb15c\">idare de öder.</b>",
+  "ders2": "⚠️ Ama virajda<br><b style=\"color:#34c759\">hızını mutlaka düşür.</b>",
+  "black": "ARAÇ 15-20 METRE<br><span style=\"color:#ff453a\">AŞAĞI DÜŞTÜ</span>",
+  "sc": 11,
+  "upd": "upd7",
+  "tiL": 8.6,
+  "impKey": "yoldan çıkıyor",
+  "camKaza": "{const c=st.car.position;if(c.z<-5){P=new THREE.Vector3(c.x-12,11,c.z-14);L=new THREE.Vector3(c.x+2,-2,c.z+10);f=50}else{P=new THREE.Vector3(46,8,58);L=new THREE.Vector3(27,-6,22);f=50}}",
+  "camRest": "{const c=st.car.position;if(c.z<-5){P=new THREE.Vector3(c.x-12,11,c.z-14);L=new THREE.Vector3(c.x+2,-2,c.z+10);f=50}else{P=new THREE.Vector3(46,8,58);L=new THREE.Vector3(27,-6,22);f=50}}",
+  "camKarar": "P=new THREE.Vector3(46,8,58);L=new THREE.Vector3(27,-6,22);f=50;",
+  "chips": "",
+  "tagsK": "tg+=tag3(st.car,1.9,'SÜRÜCÜ','#5ac8fa','#111');if(st.dt<-.5&&st.car.position.z>-5)tg+=tag3(st.nok,.4,'KORKULUK YOK','#ff7a00','#111')",
+  "tagsS": "tg+=tag3(st.nok,-5,'İDARE DE KUSURLU MU?','#ff453a')",
+  "hookMain": "“KORKULUK YOKSA<br>YOLDAN ÇIKAN<br><span style=\"color:#ffb15c;font-size:1.25em\">TEK SUÇLUDUR</span>”",
+  "kararRest": true
+ }
+]

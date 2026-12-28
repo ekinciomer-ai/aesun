@@ -146,8 +146,8 @@ def sahne(c):      # -> kare(t) fonksiyonu
         else:      # s1
             def f(t):
                 a, b2, k = bas['T4'], bas['T5'], yy((t - bit['N7'] + .25) / .75); siler = yy((t - .1) / .2) - yy((t - .55) / .2); sap = yy((t - bit['T4']) / .2) - yy((t - bas['N6'] - .5) / .25); cep = yy((t - b2 + .2) / .25)
-                kl = ara(ara(SAG, ((.62, -.35, 1.25), (.16, -.62, 1.62), (-2.7, 0, -.5)), siler), COK, max(sap * .8, cep * .9)); oyna(T, c, 'tolga', t, sus='tebes' if t < b2 else 'gul', yas=t < bit['T4'] + .3, kas=(.3, 0), bx=-.25 * yy((t - a) / .3), eg=(.06 * siler, .05 * sin(t * 5) * siler, -.10), kol=(SOL, kl), dx=2.6 * k, dz=.10 * abs(sin(t * 13)) * (k > 0) * (k < 1), yon=-.12 + 1.0 * yy((t - bit['N7'] + .35) / .2)); Y.location.z = 0 if cep > .5 and k < 1 else -20
-                oyna(N, c, 'nazli', t, sus='gul', yas=t > bas['N6'] - .3, bx=.36, eg=(0, .05, .18), kas=(.24, .04), **(dict(kirp=True) if t > bit['N7'] + .5 else {})); kam(K, (0, -6.7 + .35 * t / sure, 2.3), (0, 0, 1.98), 56)
+                kl = ara(ara(SAG, ((.62, -.35, 1.25), (.16, -.62, 1.62), (-2.7, 0, -.5)), siler), ((.64, -.25, 1.06), (.44, -.62, 1.22), (-2.75, 0, .12)), max(sap * .3, cep)); oyna(T, c, 'tolga', t, sus='tebes' if t < b2 else 'gul', yas=t < bit['T4'] + .3, kas=(.3, 0), bx=-.25 * yy((t - a) / .3), eg=(.06 * siler, .05 * sin(t * 5) * siler, -.10), kol=(SOL, kl), dx=2.6 * k, dz=.10 * abs(sin(t * 13)) * (k > 0) * (k < 1), yon=-.12 + 1.0 * yy((t - bit['N7'] + .35) / .2)); Y.location.z = 0 if cep > .5 and k < 1 else -20
+                oyna(N, c, 'nazli', t, sus='gul', yas=t > bas['N6'] - .3, bx=.36, eg=(0, .05, .18), kas=(.24, .04), **(dict(kirp=True) if t > bit['N7'] + .5 else {})); kam(K, (.12, -6.7 + .35 * t / sure, 2.3), (.12, 0, 1.98), 55)
             Yk = anahtar((0, -.10, -.16), .75, ALTIN(), T['el'][1], (0, .1, 0)); Y = bos((0, 0, 0), T['el'][1]); Yk.parent = Y
         return f
     if i[0] == 'g':
@@ -159,7 +159,7 @@ def sahne(c):      # -> kare(t) fonksiyonu
         else:
             kutu((0, -.8, .965), (6, 5, .05), mat('#9a6238', 'ahsap')); Z = [zarf(((-.36, .36)[j % 2], (-.42, -1.02)[j // 2], 1.0), RK[j], None, (0, 0, (.08, -.06, -.05, .07)[j])) for j in range(4)]; KY = [anahtar((z.location.x, z.location.y + .10, 1.07), .52, ALTIN(), None, (PI / 2, 0, .5 - .3 * j)) for j, z in enumerate(Z)]
             def f(t):
-                for j, a in enumerate(KY): k = yy((t - .1 - j * .28) / .22); a.location.z = 1.055 + .9 * (1 - k); a.rotation_euler[2] = .5 - .3 * j + 1.6 * (1 - k)
+                for j, a in enumerate(KY): k = yy((t - .1 - j * .28) / .22); a.location.z = 1.055 + .9 * (1 - k) if k > 0 else -5; a.rotation_euler[2] = .5 - .3 * j + 1.6 * (1 - k)
                 kam(K, (0, -2.35 + .15 * t / sure, 4.1), (0, -.78, 1.0), 45)
         return f
     if i[0] == 'e':

@@ -1,6 +1,6 @@
 # Nasıl Yapıldı · Makinenin İçinde — format ve üretim tarifi
 Ömer 22.12.2026: "Bu formatı kaydet, böyle devam et, içerik üret ve yayınla, günde 2 video." Ücretli kredi hiç kullanılmaz.
-Format: dikey 1080×1920, 24 kare/sn, 65–70 sn, 13 bölüm. Gerçekçi Blender 3D + parçalarına ayırma + kesit; üstüne kodla çizim stilleri, canlı göstergeler, kelime vurgulu altyazı. Örnek bölümler: `kriko/`, `kemer/`, `asansor/`, `pompa/`, `koltuk/`, `dikis/`, `cam/`, `sayac_su/`, `vites/`, `sabunluk/`, `kapi/`, `gaz/`, `cakmak/`.
+Format: dikey 1080×1920, 24 kare/sn, 65–70 sn, 13 bölüm. Gerçekçi Blender 3D + parçalarına ayırma + kesit; üstüne kodla çizim stilleri, canlı göstergeler, kelime vurgulu altyazı. Örnek bölümler: `kriko/`, `kemer/`, `asansor/`, `pompa/`, `koltuk/`, `dikis/`, `cam/`, `sayac_su/`, `vites/`, `sabunluk/`, `kapi/`, `gaz/`, `cakmak/`, `silecek/`, `debriyaj/`.
 
 ## Bölüm iskeleti (K00–K12)
 0 kanca (ilk 2 saniyede olay + patlama yazısı) · 1 yanlış bilineni çürüt · 2 "içini açalım" (ASCII tarama) · 3 parça adları (mavi kopya) · 4–8 çalışma adım adım, her adım ayrı stil · 9 şaşırtan sayı ya da tarih · 10 günlük hayattaki karşılığı · 11 güvenlik uyarısı · 12 "Sırada hangi makineyi açalım? Yorumlara yaz!" (stil geçidi + Fourier soru işareti; ses hazır: `ortak_kapanis.mp3`).
@@ -34,3 +34,6 @@ Kare üstü üst yazılar için `sayac_su/kat.py` ve `vites/kat.py` içindeki `d
 `makine_yayin` işi "ön yedek alınamadı" diye durursa yedeği atlatma, işi yeniden başlat (26.12.2026'da ikinci denemede geçti).
 `gaz/`: her karede biçim değiştiren zar ve gaz hacmi (`Donel`), iki körük + sürgülü kapak + kol zinciri, ocaklı/kombili mutfak, pencere · `cakmak/`: dişli çark, kıvılcım (`kivilcim`), alev, kristalli ocak çakmağı, pasta masası, araba içi.
 Bir cümle tek denemede temiz çıkmazsa iki denemenin temiz yarıları birleştirilebilir (27.12.2026: iki bölümde K09/K11 böyle yapıldı). Parlak metal suluboya ve kâğıt stilinde beyaza patlar; çizimle kaplanacak metalin rengini koyu seç. Sığ klonda `git pull --rebase` çok uzun sürebiliyor: `git fetch origin main` + `git reset --keep origin/main` kullan.
+`silecek/`: krank + çubuk + sallanan kol hesabı (`bag`), camda silinip yeniden oluşan damlalar (`_boy`), yağmur, donmuş cam, tramvay · `debriyaj/`: yarım kesit ve tam dönen takım aynı işlevden (`parcalar`), eğimi değişen parmaklı yay (`Diyafram`), hidrolik pedal, araba kesiti.
+Etiket anlarını elle oran yazmak yerine `kat.py` içindeki `KE(bölüm, 'kelime')` ile alt.json'dan al (`silecek/`, `debriyaj/`); sayı `rakam.json` ile rakama çevrildiyse rakamı ara. Cümlesi 3 denemede de bozuk çıkan ses için en hızlı çözüm bozuk cümleyi kesmek (28.12.2026, debriyaj K11).
+`makine_yayin` günlüğünde "video indirilemedi: 503" geçici GitHub hatasıdır; işi yeniden başlat. Dönüş oku çizerken yönü kontrol et: sahnede açı saat yönünün tersine artar, ekranda (cairo) saat yönünde.

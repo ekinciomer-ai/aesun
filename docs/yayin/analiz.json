@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-28T04:34+03:00",
+ "olusturma": "2026-12-28T05:05+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -1267,9 +1267,9 @@
    "seri": "Düğüm Nasıl Atılır?",
    "karar": "ARTIR",
    "neden": "videoların %92'i tuttu (eşik 261 izlenme / 48 sa)",
-   "olculen": 12,
-   "erken": 4,
-   "medyan_48sa": 992,
+   "olculen": 13,
+   "erken": 3,
+   "medyan_48sa": 984,
    "tutma_orani": 92,
    "izlenme_yuzde": 46,
    "en_iyi": {
@@ -1346,11 +1346,11 @@
    "kanal": "Nasıl Yapıldı",
    "seri": "Makinenin İçinde",
    "karar": "ARTIR",
-   "neden": "videoların %86'i tuttu (eşik 261 izlenme / 48 sa)",
-   "olculen": 7,
-   "erken": 4,
-   "medyan_48sa": 877,
-   "tutma_orani": 86,
+   "neden": "videoların %75'i tuttu (eşik 261 izlenme / 48 sa)",
+   "olculen": 8,
+   "erken": 3,
+   "medyan_48sa": 873,
+   "tutma_orani": 75,
    "izlenme_yuzde": 29,
    "en_iyi": {
     "baslik": "Tek Elle 2 Ton Nasıl Kalkar? 🔧 Hidrolik Krikonun İçi #shorts",
@@ -1727,18 +1727,18 @@
   }
  ],
  "esikler": {
-  "Camino Salvaje": 50,
-  "Antik Stüdyo": 637,
-  "Kozmos Lab": 252,
-  "Nasıl Yapıldı": 261,
-  "Ömür Dediğin": 285,
-  "Kozmos Lab TR": 333,
-  "LVL MAX": 3315,
-  "Estudio Antiguo": 238,
-  "TL_TR": 50,
-  "Ancient Studio": 219,
   "Yolu Seç !": 75573,
-  "Wild Path": 50
+  "Kozmos Lab": 252,
+  "Ancient Studio": 219,
+  "Estudio Antiguo": 238,
+  "Kozmos Lab TR": 333,
+  "Antik Stüdyo": 637,
+  "LVL MAX": 3315,
+  "TL_TR": 50,
+  "Camino Salvaje": 50,
+  "Nasıl Yapıldı": 261,
+  "Wild Path": 50,
+  "Ömür Dediğin": 285
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -2037,8 +2037,8 @@
   },
   "Nasıl Yapıldı": {
    "13:00": {
-    "n": 39,
-    "medyan": 1012
+    "n": 41,
+    "medyan": 1006
    },
    "16:00": {
     "n": 1,
@@ -2786,7 +2786,7 @@
   "Nasıl Yapıldı · Düğüm Nasıl Atılır?: ARTIR — videoların %92'i tuttu (eşik 261 izlenme / 48 sa).",
   "Nasıl Yapıldı · En İlginç Bilgiler: ARTIR — videoların %100'i tuttu (eşik 261 izlenme / 48 sa).",
   "Nasıl Yapıldı · Görsel Hafıza: ARTIR — videoların %100'i tuttu (eşik 261 izlenme / 48 sa).",
-  "Nasıl Yapıldı · Makinenin İçinde: ARTIR — videoların %86'i tuttu (eşik 261 izlenme / 48 sa).",
+  "Nasıl Yapıldı · Makinenin İçinde: ARTIR — videoların %75'i tuttu (eşik 261 izlenme / 48 sa).",
   "Nasıl Yapıldı · Sistem Nasıl Çalışır?: ARTIR — videoların %83'i tuttu (eşik 261 izlenme / 48 sa).",
   "Nasıl Yapıldı · Türkiye'nin En'leri: ARTIR — videoların %100'i tuttu (eşik 261 izlenme / 48 sa).",
   "Nasıl Yapıldı · İllere Göre Yemekler: ARTIR — videoların %100'i tuttu (eşik 261 izlenme / 48 sa).",
@@ -2810,7 +2810,7 @@
   "Kozmos Lab: en iyi yayın saati şimdilik 00:00 (medyan 671 izlenme, 3 video).",
   "Ömür Dediğin: en iyi yayın saati şimdilik 11:00 (medyan 726 izlenme, 21 video).",
   "Yolu Seç !: en iyi yayın saati şimdilik 12:00 (medyan 6912 izlenme, 3 video).",
-  "Nasıl Yapıldı: en iyi yayın saati şimdilik 13:00 (medyan 1012 izlenme, 39 video).",
+  "Nasıl Yapıldı: en iyi yayın saati şimdilik 13:00 (medyan 1006 izlenme, 41 video).",
   "LVL MAX: en iyi yayın saati şimdilik 05:00 (medyan 8 izlenme, 2 video).",
   "Wild Path: en iyi yayın saati şimdilik 03:00 (medyan 0 izlenme, 2 video).",
   "Camino Salvaje: en iyi yayın saati şimdilik 04:00 (medyan 0 izlenme, 2 video).",

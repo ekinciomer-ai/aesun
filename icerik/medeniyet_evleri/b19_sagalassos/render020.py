@@ -2,7 +2,7 @@
 RB yıkıntı, RT toprak altında, KZ kazı ve birleştirme, YS bugün (hepsi aynı kamera); SU şelale yakın, DI Dionysos yakın. +y kuzey (dağ), çeşme ön yüzü -Y. Çevre yapılar temsilî."""
 from klasik import *
 for a,c in dict(kahve=(.62,.40,.26),yesl=(.36,.50,.38),kap=(.50,.57,.66),siyah=(.40,.38,.38),kirec=(.90,.85,.75),duvar19=(.70,.66,.55),kaplama=(.62,.60,.50),suk=(.86,.95,.98),kaya19=(.58,.52,.43),yag=(.50,.36,.22),sari=(.92,.66,.10)).items():M[a]=mat(a,c,.8,'damar' if a in('kahve','yesl','kap','siyah') else None,o=.8)
-M['su']=mat('su',(.18,.50,.60),.3,o=.4);karis('dagy',(.62,.57,.42),(.48,.50,.27),.035);karis('ova19',(.58,.56,.32),(.44,.50,.22),.03);karis('mey',(.72,.65,.50),(.62,.58,.36),.12)
+M['suk2']=mat('suk2',(.52,.80,.90),.4,o=.3);M['su']=mat('su',(.18,.50,.60),.3,o=.4);karis('dagy',(.62,.57,.42),(.48,.50,.27),.035);karis('ova19',(.58,.56,.32),(.44,.50,.22),.03);karis('mey',(.72,.65,.50),(.62,.58,.36),.12)
 AX=(-12.1,-7.35,-3.15,3.15,7.35,12.1);W2=(2.05,1.35,1.30,1.30,1.35,2.05);ZP=2.0;HS=4.55;ZK=ZP+HS;HK=1.05;YD=2.6
 RENK=(('kap','kap'),('kahve','yesl'),('siyah','yesl'),('yesl','siyah'),('yesl','kahve'),('kap','kap'))
 def prizma(t,P,y0,y1):   # x-z çokgenini y boyunca uzat
@@ -11,11 +11,12 @@ def cesme(kat=9,su=True,heyk=True,bugun=False,det=0,sec=None):
     """kat: 1 havuz+kaide, 2 +sütunlar+arka duvar, 3 +üst; sec: yalnız bu bölmeler"""
     r=random.Random(9);B9=[i for i in range(6) if sec is None or i in sec]
     if kat>=1:
-        t=T();t.kutu(-10.0,10.0,-1.2,YD,0,ZP-.2).kutu(-10.0,10.0,-1.32,YD,ZP-.2,ZP).kutu(-10.0,10.0,-1.3,-1.1,0,.3)
+        t=T();t.kutu(-1.8,1.8,YD-.03,YD+.4,0,ZP-.01)
+        for s in(-1,1):a,b=sorted((s*1.75,s*10.0));t.kutu(a,b,-1.2,YD,0,ZP-.2).kutu(a+(.0 if s<0 else -.12),b+(.12 if s<0 else 0),-1.32,YD+.01,ZP-.2,ZP)
         for s in(-1,1):a,b=sorted((s*10.0,s*14.3));t.kutu(a,b,-4.7,YD,0,.35).kutu(a+.06,b-.06,-4.62,YD,.35,ZP-.22).kutu(a-.03,b+.03,-4.78,YD+.02,ZP-.22,ZP+.003)
         t.ob('kirec',40);t=T();t.kutu(-9.98,9.98,-4.75,-4.3,0,.25).kutu(-9.98,9.98,-4.68,-4.40,.25,1.32).kutu(-9.98,9.98,-4.78,-4.28,1.32,1.50);n=9
         for i in range(n+1):x=-9.7+i*19.4/n;t.kutu(x-.18,x+.18,-4.80,-4.6,.2,1.40)
-        t.ob('mer18',41);T().kutu(-9.98,9.98,-4.4,-1.2,0,.12).ob('kaplama',41)
+        t.ob('mer18',41);T().kutu(-9.98,9.98,-4.4,-1.2,0,.12).kutu(-1.74,1.74,-1.21,YD-.04,0,.12).ob('kaplama',41)
         q=T();[q.kutu(-9.7+i*19.4/n+.42,-9.7+(i+1)*19.4/n-.42,-4.72,-4.66,.45,1.12) for i in range(n)];q.ob('kaplama',41)
     if kat>=2:
         t=T();t.duvar(-14.2,14.2,ZP,ZK+HK+.02,[(-1.7,1.7,ZP,6.95)]+[(x-.65,x+.65,ZP+.55,5.3) for x in(-9.4,-5.25,5.25,9.4)],YD,YD+.5);t.ob('duvar19',43)
@@ -73,13 +74,14 @@ def cesme(kat=9,su=True,heyk=True,bugun=False,det=0,sec=None):
             if bugun and i in(1,3):continue
             T().kutu(x-.45,x+.45,.55,1.45,ZP,ZP+.45).kutu(x-.52,x+.52,.48,1.52,ZP+.45,ZP+.55).ob('kirec',60+i);figur(x,1.0,ZP+.55,2.75,'heykel',60+i,0,True,((.5,.9),(.9,-.3),(.6,.5),(-.3,.8))[i-1])
     if su and kat>=1:
-        T().kutu(-9.95,9.95,-4.45,-1.22,.12,1.18).ob('su',42);r2=random.Random(5);t=T();s=T()
-        for k in range(34):   # şelale
-            u=k/33;x0=-.98+1.96*u;P=[];sp=r2.uniform(-.03,.03);w=r2.uniform(.035,.075)
-            for q in range(15):v=q/14;P.append((x0*(1+.28*v)+sp*q*.3+.02*sin(q*1.3+k),YD-1.18-.95*v**.5-.0*v,zs_-(zs_-1.16)*v**1.6))
-            for a,b in zip(P,P[1:]):
-                T_=t if k%3 else s;n=len(T_.v);T_.v+=[(a[0]-w,a[1]-.035*(k%4),a[2]),(a[0]+w,a[1]-.035*(k%4),a[2]),(b[0]+w,b[1]-.035*(k%4),b[2]),(b[0]-w,b[1]-.035*(k%4),b[2])];T_.f.append((n,n+1,n+2,n+3))
-        t.ob('suk',42,False);s.ob('su',42,False);n=T();n.v=[(-1.22,YD-1.95,1.15),(1.22,YD-1.95,1.15),(.98,YD-1.16,zs_),(-.98,YD-1.16,zs_),(-1.1,YD-1.75,3.2),(1.1,YD-1.75,3.2)];n.f=[(0,1,5,4),(4,5,2,3)];n.ob('suk',42)
+        T().kutu(-9.95,9.95,-4.45,-1.22,.12,1.18).kutu(-1.74,1.74,-1.22,YD-.05,.12,1.18).ob('su',42);r2=random.Random(5);t=T();s=T();NA,NB=44,18;V=[]   # şelale: tek yüzey, çizgileri renkle
+        for q in range(NB+1):
+            v=q/NB
+            for k in range(NA+1):u=k/NA*2-1;V.append((u*(1.02+.26*v)+.015*sin(q*1.1+k*.8)*v,YD-1.17-.95*v**.5-.035*sin(k*.9+.4*sin(q*.5))*min(1,v*3),zs_-(zs_-1.16)*v**1.6+(0 if q else .02)))
+        t.v=list(V);s.v=list(V);sr=[r2.random() for _ in range(NA)]
+        for k in range(NA):
+            for q in range(NB):(s if sr[k]<.30 or(sr[k]<.45 and q%7>2) else t).f.append((q*(NA+1)+k,q*(NA+1)+k+1,(q+1)*(NA+1)+k+1,(q+1)*(NA+1)+k))
+        t.ob('suk',42,False);s.ob('suk2',42,False)
         f=T()
         for _ in range(60):a=r2.random()*6.3;R_=r2.random()**.5;x,y=1.7*R_*cos(a),YD-2.2+.75*R_*sin(a);q=r2.uniform(.08,.20);f.torna([(q,1.17),(q*.9,1.17+q*.45),(.01,1.17+q*.8)],x,y,9)
         f.ob('suk',42,False);g=T()

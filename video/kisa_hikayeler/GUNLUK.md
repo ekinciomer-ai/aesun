@@ -46,3 +46,4 @@
 - 27.12: `esya.js` hazır eşyalar: saat, kadran, kolsaati, bardak, otobus, pencere, sandalye, piyano, supurge, nota. Yeni eşyayı buraya ekle. `stil.js`'i içe aktarma (kilitlenir).
 - 27.12: El hedefi yüze ya da boyna çok yakınsa kol bozulur; eli yanağa koymak için `{h:[±112,-52],ka:1}`. `ses.json` `melodi` ile kodla piyano çalınır.
 - 27.12: Yerel sunucu bazen kapanır ("CONNECTION_REFUSED"): `setsid nohup python3 -m http.server 8140` ile yeniden aç.
+- 28.12: `esya.js`'e ayakkabi, ayakIzi (röntgen), adimla (yürüyen bacak+ayakkabı), gazete, tomar eklendi; `ses.py`'ye sap, patla. Ayakta duran kişide kol hedefi yetişkinde y≈392, çocukta y≈268 (daha kısası dirseği şişirir); üzgün kaş `uz` artı, kızgın eksi. Öndeki nesnenin üstünden geçen sağ kol için `yalnizKol:1`.

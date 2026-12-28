@@ -20,7 +20,9 @@ def anahtarlar():     # anahtar şıngırtısı
     for u, f, g in ((0, 3100, 1), (.045, 4200, .7), (.10, 3600, .8), (.17, 4700, .45), (.25, 3300, .3)): s = T(.22); put(x, u, (sn(f, s) + .6 * sn(f * 1.47, s) + .3 * sn(f * 2.09, s)) * np.exp(-s * 26), g)
     return x
 def koy(): x = np.zeros(int(.4 * SR)); put(x, 0, tahta(260), .6); put(x, .004, anahtarlar()[:int(.35 * SR)], .5); return x      # metal anahtar tahtaya konur
-E_.update(anahtar=anahtarlar, koy=koy)
+def sap(): x = np.zeros(int(.3 * SR)); put(x, 0, tahta(105), .9); put(x, .075, tahta(290), .75); put(x, .082, tikla(900, .04), .3); return x      # bol ayakkabı: topuk iner, taban çarpar
+def patla(): x = np.zeros(int(.4 * SR)); put(x, 0, tahta(80), 1); put(x, .006, tikla(1300, .05), .8); put(x, .02, tahta(340), .6); return x
+E_.update(anahtar=anahtarlar, koy=koy, sap=sap, patla=patla)
 fx = np.zeros(N)
 for tip, p, k, kay, g in C.get('efekt', []): put(fx, max(0, zam(p, k) + kay), E_[tip](), g)
 NOT = {n: i for i, n in enumerate('C C# D D# E F F# G G# A A# B'.split())}

@@ -148,9 +148,9 @@
    "gorunen": "Bağ lifleri tek tek kopar, sıvı dolar",
    "tr": "2027-01-04 12:00",
    "en": "2027-01-04 16:00",
-   "durum": "ses_bekliyor",
+   "durum": "render",
    "kaynak_denetimi": "tamam",
-   "not": "28.12 21:10: 12 sahne kuruldu, deneme kareleri denetlendi; EN ses tamam. TR ses kuyrukta (koşu 52351355087): gelince tr_ses.py, bozuk cümleyi yeniden okut, kare.py → bolum/13_kareler.json, sonra render (12'den sonra)."
+   "not": "28.12 23:40: 12 sahne ve EN ses tamam. TR ses geldi, kuşkulu cümleler yeniden kuyrukta (bolum/13_yeniden.json: v1_1 v2_1 v8_1 v4_0 v5_0 v5_1); gelince a/b'den iyisini bölüm JSON'una 'yeniden' olarak yaz, metni de değiştir, tr_ses.py. Kare sayıları bolum/13_kareler.json. RENDER HENÜZ GÖNDERİLMEDİ, 12'den sonra."
   },
   {
    "no": "14",
@@ -159,9 +159,9 @@
    "gorunen": "Deri katmanları ayrılır, araya sıvı sızar",
    "tr": "2027-01-04 22:00",
    "en": "2027-01-05 00:00",
-   "durum": "ses_bekliyor",
+   "durum": "render",
    "kaynak_denetimi": "tamam",
-   "not": "28.12 21:10: 12 sahne kuruldu, deneme kareleri denetlendi; EN ses tamam. TR ses kuyrukta (koşu 52351355087): gelince tr_ses.py, bozuk cümleyi yeniden okut, kare.py → bolum/14_kareler.json, sonra render (13'ten sonra)."
+   "not": "28.12 23:40: 12 sahne ve EN ses tamam. TR ses geldi, kuşkulu cümleler yeniden kuyrukta (bolum/14_yeniden.json: v4_0 v12_0); gelince a/b'den iyisini bölüm JSON'una 'yeniden' olarak yaz, metni de değiştir, tr_ses.py. Kare sayıları bolum/14_kareler.json. RENDER HENÜZ GÖNDERİLMEDİ, 13'ten sonra."
   },
   {
    "no": "15",

@@ -46,6 +46,7 @@ Depo herkese açık: e-posta, hesap, kanal kimliği, şifre yazma.
 
 ## Ortak parçalar
 `ortak.py` (kit ve govde'den sonra yükle; 09_donma.py ve 10_kas.py örnek): `Toplu` (çok sayıda tanecik), `boru`/`tek`/`uclu` (keskin dönüşte boğulmayan boru), `akim_*` (parlayan yol), `El`, `Simsek`, `Kabarcik`, `kristal`, `DamarDar`, `renk_yaz`, `yon`. Kol modeli `Kol` ve kas demeti `cubuk`/`serit` 10_kas.py'de. Kısaltmaların ekrandaki yazımı kurgu.py `KIS` sözlüğünde (em tor → mTOR).
+Başka bölümlerden alınabilir: `11_ari.py` (`Ari`, `Igne`, `Damla`, `kab`/`kizar`, zarda gözenek), `12_curuk.py` (`Dis` kesitli ya da bütün, `Prizma`, `kup`, `zincir`; `YER['agiz']` ile ağızdan beyne sinir ve kana yol). Biçimi değişen doku (çukur) için SDF her karede yeniden örülür: `Dis.oy(k)`.
 
 ## Kurallar
 - Kan ve yara stilize; gerçek yaralanma görüntüsü, kendine zarar tarifi yok. Sağlık sonu: "doktora git / 112".

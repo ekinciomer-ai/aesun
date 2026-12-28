@@ -17,8 +17,8 @@ Yayınlanan ya da üretilen bölüm "Durum" sütununa yazılır. Aynı mekanizma
 | 11 | Otomatik kapı kapatıcı | Kapı neden çarpmaz | planlı 27.12.2026 19:00 |
 | 12 | Doğalgaz sayacı | Görünmeyen gazı kim ölçüyor | planlı 28.12.2026 13:00 |
 | 13 | Çakmak | Kıvılcım nasıl doğar | planlı 28.12.2026 19:00 |
-| 14 | Silecek | Tek yöne dönen motor nasıl sağa sola siler | üretimde (29.12.2026 13:00 için) |
-| 15 | Debriyaj | Pedala basınca ne ayrılır | üretimde (29.12.2026 19:00 için) |
+| 14 | Silecek | Tek yöne dönen motor nasıl sağa sola siler | planlı 29.12.2026 13:00 |
+| 15 | Debriyaj | Pedala basınca ne ayrılır | planlı 29.12.2026 19:00 |
 | 16 | Şifreli asma kilit | Doğru şifreyi nereden biliyor | |
 | 17 | Mutfak tartısı | Bir tutam tuzu nasıl hisseder | |
 | 18 | Yangın tüpü | Pimi çekince ne olur | |

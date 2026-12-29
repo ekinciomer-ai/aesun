@@ -67,7 +67,7 @@ def katman(L, f, k):
     elif i == 3:
         etiket(L, N('cubuk'), 420, 1240, 'Delikli çubuk', '', B(Q('delikli')), SARI, 54); etiket(L, N('sabit'), 50, 1120, 'Gövdeye bağlı', '', B(Q('gövdeye')), MAVI, 54); etiket(L, N('tabakuc'), 560, 400, 'Tabağa bağlı', '', B(Q('tabağa')), YES, 54); etiket(L, N('tel'), 60, 520, 'İnce teller', '', B(Q('incecik')), TURC, 54)
     elif i == 4:
-        etiket(L, N('uc'), 560, 1240, 'Bu uç iner', '', B(Q('ucu')) * (s < Q('çubuk') - .05), SARI, 56); damga(L, 'GÖZÜN FARK ETMEZ', YES, B(Q('gözün'), .3), 80, 92); damga(L, 'bükülme büyütülerek gösterildi', BEY, B(.45 * d, .3), 1260, 44, 80)
+        etiket(L, N('uc'), 640, 420, 'Bu uç iner', '', B(Q('ucu')) * (s < Q('çubuk') - .05), SARI, 56); damga(L, 'GÖZÜN FARK ETMEZ', YES, B(Q('gözün'), .3), 80, 92); damga(L, 'bükülme büyütülerek gösterildi', BEY, B(.45 * d, .3), 1260, 44, 80)
     elif i == 5:
         etiket(L, N('us'), 50, 330, 'Uzar', '', B(Q('uzar')), KIR, 66); etiket(L, N('ug'), 480, 330, 'Kısalır', '', B(Q('kısalır')), MAVI, 66); etiket(L, N('as_'), 60, 1230, 'Kısalır', '', B(Q('teller')), MAVI, 58); etiket(L, N('ag'), 560, 1230, 'Uzar', '', B(Q('teller') + .15), KIR, 58)
     elif i == 6:

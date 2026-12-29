@@ -30,6 +30,9 @@ def hedef(b,sira=-1):
         if all('b0' in p for p in ps):  # işaretli etiketlerin yazısı kadraja tam sığsın (gerekirse zoom azalır)
             x0=max(0,min(min(p['b0'],p['x']-30) for p in ps)-14)*S; x1=min(W,max(max(p['b1'],p['x']+30) for p in ps)+14)*S
             z=max(1.0,min(z,SW/(x1-x0)/1.015)); g=SW/2/z/1.015
+            yan={p['cx'] for p in ps}; ko=[q for q in anc[b['kare']].values() if q['cx'] in yan]  # aynı yandaki komşu etiketler de kırpılmasın
+            y0=max(0,min(q['b0'] for q in ko)-10)*S; y1=min(W,max(q['b1'] for q in ko)+10)*S
+            if max(x1,y1)-min(x0,y0)<=2*g: x0,x1=min(x0,y0),max(x1,y1)
             cx=min(max(cx,x1-g),x0+g) if x1-x0<=2*g else (x0+x1)/2
     else: cx,cy=SW/2,SH/2
     hw,hh=SW/2/z,SH/2/z

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Kozmos Lab · Çizim Seti · Doğrulama kodu</title>
+<link rel="stylesheet" href="lib/pafta.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head><body>
+<script type="module">
+import {pafta} from './lib/pafta.js';
+const KQ=new URLSearchParams(location.search).get('kare')||'kapak';
+const P = pafta({ad:'Doğrulama Kodu', no:'KZ-KOD-001', kart:'GİRİŞ KODU · İNTERNETSİZ', golge:46, zemin:KQ==='kapak'?-.5:-10.2,
+  fazlar:[['ANAHTAR','--in'],['SAAT','--co'],['HESAPLA','--blue'],['EŞLEŞ','--pw']], ticks:['karekod','anahtar','saat','6 hane','giriş']}, {
+  kapak:{on:[2,3], ortho:52, cam:[26,40,62], look:[-.6,5,1], sheet:'1 / 3', scale:'TEMSİLİ',
+    h1:'Kod gelmez, <em>oluşur</em>.',
+    lede:'Kimse sana bu kodu göndermez. Telefon ve site aynı hesabı ayrı ayrı yapar, sonra sayılar karşılaştırılır.',
+    figtag:'FIG. 01', figtxt:'Doğrulama kodu · genel görünüş', figshow:'AKIŞ · KOD', pn:'01–04', pt:'İki hesap', pq:'"ayrı hesapla, aynı bul"'},
+  esles:{on:[0,1,2], cam:[2,3,27], look:[.2,-1.2,0], fov:44, sheet:'2 / 3', scale:'TEMSİLİ',
+    h1:'Anahtar ve <em>saat</em>.',
+    lede:'Gizli anahtar yalnız kurulumda, karekodla verilir. Sonrasında ortak saat yeter: karışımdan altı hane çıkar.',
+    figtag:'FIG. 02', figtxt:'Kodun üretimi · iç düzen', figshow:'KESİT · HESAP', pn:'01–04', pt:'Karıştırma', pq:'"anahtar + saat = kod"'},
+  sure:{on:[1,3], dark:true, cam:[2,3,27], look:[.2,-1.2,0], fov:44, sheet:'3 / 3', scale:'TEMSİLİ',
+    h1:'Ömrü <em>otuz</em> saniye.',
+    lede:'Süre dolunca kod değişir, eskisi işe yaramaz. Ama sahte siteye yazılan kod, süresi dolmadan kullanılabilir.',
+    figtag:'FIG. 03', figtxt:'Kodun süresi ve tuzak · gece paftası', figshow:'ZAMAN · RİSK', pn:'01–04', pt:'Süre', pq:'"yenile, ama kimseye verme"'},
+});
+const {THREE, KARE, M, box, cyl, rod, pipe, ghost, arrow, heat, mat, add} = P, T=window.__T;
+let LBL=[], NOTES=[]; let _r=23; const rnd=()=>((_r=(_r*16807)%2147483647)/2147483647);
+const ZA=[Math.PI/2,0,0], isik=(c,k=.8)=>mat(c,{emissive:c,emissiveIntensity:k}), GC=KARE==='sure', ek=(c,k=.3,o={})=>mat(c,{roughness:.45,...o,...(GC?{emissive:c,emissiveIntensity:k}:{})});
+const beyaz=ek(0xf8fafc,.25), mavi=ek(0x2563eb), tur=ek(0xf08a1c), sari=ek(0xfbbf24), krem=ek(0xfde68a), yesil=ek(0x22c55e), kirmizi=ek(0xe2482d), gri=ek(0x94a3b8,.15), koyu=mat(0x1f2937,{roughness:.6}), altin=mat(0xf5b301,{metalness:.55,roughness:.3,...(GC?{}:{emissive:0x8a5a00,emissiveIntensity:.25})}), KOD='482 913';
+function grup(x,y,z,rot=[0,0,0],s=1){ const g=new THREE.Group(); P.S.add(g); g.position.set(x,y,z); g.rotation.set(...rot); g.scale.setScalar(s); return g; }
+const kut=(g,w,h,d,m,p,e=.7)=>add(new THREE.BoxGeometry(w,h,d),m,p,{edge:e,parent:g});
+const sil=(g,r,h,m,p,e=.7)=>add(new THREE.CylinderGeometry(r,r,h,44),m,p,{rot:ZA,edge:e,thr:40,parent:g});
+function yazi(g,txt,w,h,p,renk='#0f1b2d'){ const c=document.createElement('canvas'); c.width=Math.round(w/h*160); c.height=160; const q=c.getContext('2d'); q.fillStyle=renk; q.textAlign='center'; q.textBaseline='middle'; let b=128; do{ q.font=`700 ${b}px "Geist Mono","DejaVu Sans Mono",monospace`; b-=6; }while(q.measureText(txt).width>c.width*.94&&b>20); q.fillText(txt,c.width/2,86); const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8; return add(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}),p,{edge:0,shadow:false,parent:g}); }
+const sekil=(g,pts,d,m,p,rot=[0,0,0],s=1)=>{ const sh=new THREE.Shape(); pts.forEach((q,i)=>sh[i?'lineTo':'moveTo'](q[0]*s,q[1]*s)); sh.closePath(); return add(new THREE.ExtrudeGeometry(sh,{depth:d,bevelEnabled:false}),m,p,{rot,edge:.6,parent:g}); };
+const UCAK=[[0,1.5],[.22,1.15],[.24,.45],[1.5,-.25],[1.5,-.58],[.24,-.2],[.2,-.95],[.58,-1.25],[.58,-1.5],[0,-1.32],[-.58,-1.5],[-.58,-1.25],[-.2,-.95],[-.24,-.2],[-1.5,-.58],[-1.5,-.25],[-.24,.45],[-.22,1.15]];
+function disli(g,r,n,d,m,p,a0=0){ const q=[]; for(let i=0;i<n;i++){ const a=a0+i/n*6.283,w=6.283/n; for(const [u,k] of [[0,.84],[.22,.84],[.3,1],[.62,1],[.7,.84]]) q.push([Math.cos(a+u*w)*r*k,Math.sin(a+u*w)*r*k]); } sekil(g,q,d,m,p); sil(g,r*.3,d+.12,M.steel,[p[0],p[1],p[2]+d/2],.7); }
+function telefon(x,y,z,s=1,rot=[0,0,0]){ const g=grup(x,y,z,rot,s); kut(g,3.8,7,.42,koyu,[0,0,0],1); kut(g,3.4,6.4,.06,beyaz,[0,0,.23],.6); kut(g,1,.16,.05,koyu,[0,2.95,.28],0); return g; }
+function plaka(x,y,z,t,w=4,h=1.1,m=krem,rot=[0,0,0],renk='#0f1b2d',s=1){ const g=grup(x,y,z,rot,s); kut(g,w,h,.24,m,[0,0,0],1); yazi(g,t,w*.92,h*.84,[0,0,.15],renk); return g; }
+function saat(x,y,z,s,rot,sa,dk,cer=M.steel){ const g=grup(x,y,z,rot,s); add(new THREE.TorusGeometry(2,.26,16,64),cer,[0,0,0],{edge:0,parent:g}); sil(g,1.95,.3,beyaz,[0,0,-.12],.6); for(let i=0;i<12;i++){ const a=i/12*6.283; kut(g,.12,i%3?.24:.44,.05,koyu,[Math.sin(a)*1.55,Math.cos(a)*1.55,.1],0).rotation.z=-a; } const kol=(a,L,w,m,zz)=>{ kut(g,w,L,.08,m,[Math.sin(a)*L*.42,Math.cos(a)*L*.42,zz],.4).rotation.z=-a; }; kol((sa+dk/60)/12*6.283,1.05,.22,koyu,.16); kol(dk/60*6.283,1.5,.15,mat(0xe2482d,{emissive:0xe2482d,emissiveIntensity:.3}),.24); sil(g,.18,.2,koyu,[0,0,.24],0); return g; }
+function anahtar(x,y,z,s,rot,m=altin){ const g=grup(x,y,z,rot,s); add(new THREE.TorusGeometry(.8,.27,16,44),m,[0,0,0],{edge:.6,thr:50,parent:g}); add(new THREE.CylinderGeometry(.21,.21,3,20),m,[2.4,0,0],{rot:[0,0,Math.PI/2],edge:.6,thr:40,parent:g}); kut(g,.34,.85,.3,m,[3.6,-.5,0],.7); kut(g,.34,.6,.3,m,[2.95,-.4,0],.7); return g; }
+// karekoda benzeyen, okutulamayan temsili desen
+function karekod(x,y,z,s,rot){ const g=grup(x,y,z,rot,s), N=17, u=4.2/N; kut(g,5,5,.3,beyaz,[0,0,0],1); const c=document.createElement('canvas'); c.width=c.height=N*32; const q=c.getContext('2d'); q.fillStyle='#f8fafc'; q.fillRect(0,0,c.width,c.height); q.fillStyle='#0f1b2d'; const goz=(i,j)=>(i<6&&j<6)||(i>N-7&&j<6)||(i<6&&j>N-7), ort=(i,j)=>Math.abs(i-8)<3&&Math.abs(j-8)<3; for(let i=0;i<N;i++) for(let j=0;j<N;j++) if(!goz(i,j)&&!ort(i,j)&&rnd()<.5) q.fillRect(i*32,j*32,32,32); for(const [a,b] of [[0,0],[N-5,0],[0,N-5]]){ q.fillRect(a*32,b*32,160,160); q.fillStyle='#f8fafc'; q.fillRect(a*32+32,b*32+32,96,96); q.fillStyle='#0f1b2d'; q.fillRect(a*32+56,b*32+56,48,48); } const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8; add(new THREE.PlaneGeometry(4.3,4.3),new THREE.MeshBasicMaterial({map:t}),[0,0,.17],{edge:0,shadow:false,parent:g}); return g; }
+function sayfa(x,y,z,s=1,rot=[0,0,0],bas=mavi){ const g=grup(x,y,z,rot,s); kut(g,5.6,4.6,.24,beyaz,[0,0,0],1); kut(g,5.6,.7,.3,bas,[0,1.95,0],.7); for(let i=0;i<3;i++) sil(g,.13,.06,beyaz,[-2.4+i*.42,1.95,.18],0); return g; }
+function carpi(x,y,z,L,k=.75,r=.24){ const c=isik(0xe2482d,.7); for(const s of [-1,1]){ const o=box(r,L,.16,c,[x,y,z],{edge:.4}); o.rotation.z=s*k; } }
+
+if (KARE==='kapak'){
+  box(50,.5,25,M.slab,[-.5,-.25,0],{edge:.4});
+  // telefon: uçak modu, kodu kendi içinde hesaplar
+  { const g=telefon(-15.6,8.8,3,2.05,[0,.36,0]); kut(g,2.7,.95,.08,ek(0xe0f2fe),[0,2.05,.29],.7); sekil(g,UCAK,.08,mavi,[-.75,2.05,.34],[0,0,-1.571],.27); yazi(g,T('UÇAK MODU'),1.55,.4,[.5,2.05,.35]); kut(g,3,1.35,.1,krem,[0,-2,.3],.8); yazi(g,KOD,2.8,1,[0,-2,.37],'#b91c1c'); disli(g,.95,12,.22,tur,[-.42,.42,.3]); disli(g,.6,8,.22,mavi,[.95,-.5,.3],.2); arrow([-15.6+.2,8.8-2.35,4.2],[0,-1,0],'co',.6); box(9,1.6,6,M.concrete,[-15.6,.8,2.4],{edge:.9}); }
+  // kesik internet kablosu
+  { const c=mat(0x94a3b8); pipe([[-22.5,.5,-11],[-16,.5,-11.4],[-12,.6,-10.4]],.32,c,40); pipe([[-7.4,.6,-10.6],[-3,.5,-11.6],[4,.5,-11.6]],.32,c,40); const k=isik(0xe2482d,.6); for(const s of [-1,1]){ const o=box(.6,4.4,.5,k,[-9.6,2.2,-10.6],{edge:.6}); o.rotation.z=s*.75; } }
+  // site: sayfa + sunucu, aynı hesap
+  { const X=15; box(10.5,1.6,8,M.concrete,[X,.8,-1],{edge:.9}); const g=grup(X,7,-3.4); kut(g,8.6,10.8,3,mat(0xdbe3ee),[0,0,0],1); for(let r=0;r<2;r++){ kut(g,7.4,1.3,.12,koyu,[0,4.3-r*1.7,1.55],.6); for(let k=0;k<4;k++) add(new THREE.SphereGeometry(.17,12,8),isik(0x22c55e,1),[2-k*.0+k*.45-.4,4.3-r*1.7,1.68],{edge:0,parent:g}); kut(g,2.6,.16,.06,gri,[-1.9,4.3-r*1.7,1.64],0); } disli(g,1.9,12,.4,tur,[-1.1,-2.9,1.6]); disli(g,1.2,8,.4,mavi,[1.75,-3.7,1.6],.2); kut(g,6.6,1.9,.3,krem,[0,.4,1.75],.9); yazi(g,KOD,6.2,1.6,[0,.4,1.94],'#b91c1c'); }
+  // ortada: karşılaştırma ve kapı
+  { const X=0,Z=2; box(9,.5,5,M.concrete,[X,.25,Z],{edge:.8}); for(const s of [-1,1]) box(.7,9.4,1,M.motor,[X+s*3.2,5.2,Z],{edge:.9}); box(7.1,.8,1,M.motor,[X,10.2,Z],{edge:.9}); box(5.6,9,.2,isik(0x86efac,.5),[X,5,Z-.3],{edge:.3}); const g=grup(X-2.8,5,Z+.2,[0,-1.05,0]); kut(g,5.4,9,.4,yesil,[2.7,0,0],1); sil(g,.34,.4,altin,[4.7,-.2,.4],.7); for(const y of [2.2,-2.2]) kut(g,3.8,3.2,.1,mat(0x16a34a),[2.6,y,.25],.6);
+    plaka(X-3.7,13,Z,KOD,6.4,1.9,krem,[0,.2,0],'#b91c1c'); plaka(X+4.3,13,Z,KOD,6.4,1.9,krem,[0,.2,0],'#b91c1c'); for(const y of [-.32,.32]) box(.8,.26,.3,isik(0x16a34a,.4),[X+.35,13+y,Z+.1],{edge:.4}); rod([X,10.6,Z],[X,12,Z],.24,M.steel,{edge:.5}); }
+  pipe([[-10.8,4.6,4.4],[-8,5,5],[-6.4,9,4],[-5.6,11.8,2.6]],.26,sari,50); pipe([[10.8,3,-.2],[8.8,4.4,2],[7,9,3],[5.6,11.8,2.6]],.26,sari,50); arrow([-7.1,7.4,4.5],[.25,1,-.1],'co',.7); arrow([7.7,7,2.7],[-.25,1,.1],'co',.7);
+  LBL=[{n:1,t:'İnternet yok',a:[-16.4,13.2,4.6]},{n:2,t:'Telefonun hesabı',a:[-15.4,8.6,4.8]},{n:3,t:'Sitenin hesabı',a:[13.6,11.6,-1.6]},{n:4,t:'Aynıysa açılır',a:[2.2,.6,4.6]}];
+}
+if (KARE==='esles'){
+  // solda karekod, içinden çıkan gizli anahtar
+  karekod(-6.3,5.6,0,1.18,[0,.16,0]); { const g=grup(-6.3,5.6,.5,[0,.16,0]); kut(g,1.5,1.5,.14,krem,[0,0,-.1],.8); } anahtar(-6.75,5.6,.9,.34,[0,.16,0]);
+  arrow([-2.75,2.6,.9],[0,-1,0],'co',.5);
+  anahtar(-4.3,1.05,.9,.78,[0,.1,-.12]);
+  // sağda saat
+  saat(6.2,5.7,.2,1.42,[0,-.14,0],10,9); arrow([3.15,2.6,.9],[0,-1,0],'co',.5); plaka(3.3,1.15,.9,'10:09',3.6,1.4,beyaz,[0,-.1,0]);
+  // karıştırıcı: iki ağızlı huni, camdan görünen dişliler
+  { const g=grup(.2,-3.3,0); for(const s of [-1,1]){ const o=add(new THREE.CylinderGeometry(1.7,.8,1.6,44,1,true),mat(0xcbd5e1,{metalness:.7,roughness:.3,side:THREE.DoubleSide}),[s*3,2.7,0],{edge:.9,thr:40,parent:g}); kut(g,1.5,.6,1.5,M.frame,[s*3,1.75,0],.6); } kut(g,10,4.2,2.6,mat(0x2563eb,{metalness:.2,roughness:.45}),[0,-.5,0],1); kut(g,8.6,3.2,.12,mat(0xe0ecff),[0,-.5,1.32],.8); disli(g,1.35,12,.4,tur,[-2.5,-.45,1.45]); disli(g,1.05,10,.4,sari,[-.2,-.95,1.45],.15); disli(g,1.35,12,.4,yesil,[2.15,-.3,1.45],.1); kut(g,2.4,.9,1.8,M.frame,[0,-3,0],.8); }
+  // çıkan altı hane
+  arrow([.2,-7.05,.9],[0,-1,0],'pw',.42); [...'482913'].forEach((c,i)=>{ const x=-4.3+i*1.72+(i>2?.5:0); const g=grup(x,-8.5,.8); kut(g,1.5,1.8,.5,krem,[0,0,0],1); yazi(g,c,1.3,1.5,[0,0,.28],'#b91c1c'); }); box(12.4,.3,2.4,M.concrete,[.2,-9.6,.6],{edge:.7});
+  plaka(.1,5.7,.4,'+',1.7,1.7,beyaz,[0,0,0],'#c2410c');
+  LBL=[{n:1,t:'Gizli anahtar',a:[-4.9,.6,1]},{n:2,t:'Karekod',a:[-6.8,2.5,.4]},{n:3,t:'Ortak saat',a:[6.4,2.55,.4]},{n:4,t:'Altı haneli kod',a:[5.2,-8,.9]}];
+}
+if (KARE==='sure'){
+  // üst: zaman şeridi
+  const Y=6.2, K=[[-7,'105 773',ek(0x475569,.2),'#cbd5e1'],[.2,KOD,krem,'#b91c1c'],[7.4,'760 218',ek(0x1e3a5f,.3),'#7dd3fc']];
+  K.forEach(([x,t,m,r],i)=>plaka(x,Y+(i===1?.2:0),.3,t,i===1?6:4.6,i===1?2:1.5,m,[0,0,0],r)); for(let i=0;i<2;i++) arrow([-3.9+i*7.9,Y+.1,.4],[1,0,0],0xf59e0b,.42); carpi(-7,Y,.7,2.4,1.1,.2);
+  { const g=grup(.2,3.3,.3); kut(g,6,.5,.3,ek(0x1e293b,.2),[0,0,0],.8); kut(g,4,.44,.36,isik(0x22c55e,.5),[-.98,0,.02],.4); } 
+  P.lines([[-10.4,1.7,.4],[10.6,1.7,.4]],0x475569,2.5,.9);
+  // orta: doğru saat, yanlış saat
+  { const g=telefon(-2.6,-1.15,.2,.62,[0,.1,0]); kut(g,3,1.3,.1,ek(0xfecaca),[0,-1.7,.3],.7); yazi(g,'319 046',2.8,1,[0,-1.7,.37],'#7f1d1d'); saat(-2.6,-.7,.55,.44,[0,.1,0],7,24); }
+  saat(3.5,-1.1,.2,.98,[0,-.08,0],10,9); { const g=grup(.6,-1.1,.6); const c=isik(0xe2482d,.7); for(const y of [-.24,.24]) kut(g,1,.18,.12,c,[0,y,0],0); const o=kut(g,.16,1.3,.12,c,[0,0,.05],0); o.rotation.z=-.5; }
+  P.lines([[-10.4,-4.05,.4],[10.6,-4.05,.4]],0x475569,2.5,.9);
+  // alt: sahte site, hırsız, gerçek site
+  { const g=sayfa(-3.4,-7,0,.86,[0,.12,0],kirmizi); kut(g,4.2,1.1,.1,krem,[0,-.9,.18],.8); yazi(g,KOD,3.8,.95,[0,-.9,.25],'#b91c1c'); kut(g,3,.22,.06,gri,[0,.95,.16],0); kut(g,2.2,.22,.06,gri,[0,.45,.16],0); 
+    // olta kancası
+    const o=new THREE.Mesh(new THREE.TorusGeometry(.6,.12,12,30,Math.PI*1.15),M.steel); o.position.set(1.9,1.0,.5); o.rotation.z=Math.PI*.93; g.add(o); add(new THREE.CylinderGeometry(.12,.12,1.9,12),M.steel,[2.48,2,.5],{edge:0,parent:g}); }
+  arrow([-.35,-7.6,.6],[1,0,0],0xf59e0b,.42);
+  { const g=grup(2.4,-7.4,.4,[0,.1,0],.98), de=mat(0xe8b48c,{emissive:0x7a4a2a,emissiveIntensity:.35}), si=mat(0x334155,{roughness:.7,emissive:0x1e293b,emissiveIntensity:.4}); add(new THREE.CapsuleGeometry(1.05,1,10,30),si,[0,-.9,0],{edge:0,parent:g}); add(new THREE.SphereGeometry(.92,32,24),de,[0,1.05,.1],{edge:0,parent:g}); add(new THREE.SphereGeometry(1.0,32,16,0,6.284,0,1.25),si,[0,1.12,.05],{edge:.4,thr:50,parent:g}); add(new THREE.CylinderGeometry(.96,.96,.42,36,1,true,-1.3,2.6),mat(0x0b1220,{side:THREE.DoubleSide}),[0,1.05,.1],{edge:0,parent:g}); for(const s of [-1,1]) add(new THREE.SphereGeometry(.17,16,12),isik(0xffffff,.7),[s*.34,1.06,.98],{edge:0,parent:g}); for(const s of [-1,1]) add(new THREE.SphereGeometry(.08,10,8),mat(0x05080f),[s*.34+.05,1.04,1.13],{edge:0,parent:g}); }
+  arrow([4.35,-7.6,.6],[1,0,0],0xf59e0b,.42);
+  { const g=sayfa(7.9,-7,0,.86,[0,-.12,0],mavi); kut(g,3.4,2.6,.1,ek(0xbbf7d0,.3),[0,-.45,.16],.7); add(new THREE.TorusGeometry(.5,.14,12,30,Math.PI),M.steel,[.0,.1,.3],{edge:0,parent:g}).position.set(.32,.18,.3); kut(g,1.5,1.2,.3,altin,[0,-.6,.3],.8); }
+  NOTES=[{a:[-7,4.75,.4],t:'ESKİ KOD',c:'--ex',dy:0},{a:[7.4,4.75,.4],t:'SIRADAKİ',c:'--in',dy:0},{a:[.2,2.3,.4],t:'30 SANİYE',c:'--co',dy:0}];
+  LBL=[{n:1,t:'Eski kod geçmez',a:[-7.4,3.6,.5]},{n:2,t:'Yanlış saat',a:[-3.5,-.9,.8]},{n:3,t:'Sahte site',a:[-4.8,-4.75,.4]},{n:4,t:'Hırsız',a:[3.1,-5.2,.9]}];
+}
+P.bitir(LBL, NOTES);
+</script>
+</body></html>

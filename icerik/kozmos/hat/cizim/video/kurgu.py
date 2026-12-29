@@ -17,12 +17,20 @@ for b in B['bloklar']:
         anc[k]={a['n']:a for a in json.load(open(f"{KR}/{B['onek']}_{k}.json"))}
 SW,SH = src[B['bloklar'][0]['kare']].size; S = SW/W   # 2.0
 
-def hedef(b):
-    """kamera durumu: (merkez x,y kaynak px, zoom)"""
+def ikili(b):
+    ps=[anc[b['kare']][n] for n in b.get('isaret',[])]
+    return len(ps)>1 and all('b0' in p for p in ps) and W/(max(p['b1'] for p in ps)-min(p['b0'] for p in ps)+28)<min(1.3,b.get('z',1.0))
+def hedef(b,sira=-1):
+    """kamera durumu: (merkez x,y kaynak px, zoom). Etiketler iki yandaysa kamera işaretleri sırayla gezer (sira=0,1..)"""
+    if ikili(b): b=dict(b,isaret=[b['isaret'][sira]])
     z=b.get('z',1.0)
     if 'isaret' in b:
         ps=[anc[b['kare']][n] for n in b['isaret']]
         cx=sum(p['x'] for p in ps)/len(ps)*S; cy=sum(p['y'] for p in ps)/len(ps)*S+ SH*0.06/z
+        if all('b0' in p for p in ps):  # işaretli etiketlerin yazısı kadraja tam sığsın (gerekirse zoom azalır)
+            x0=max(0,min(min(p['b0'],p['x']-30) for p in ps)-14)*S; x1=min(W,max(max(p['b1'],p['x']+30) for p in ps)+14)*S
+            z=max(1.0,min(z,SW/(x1-x0)/1.015)); g=SW/2/z/1.015
+            cx=min(max(cx,x1-g),x0+g) if x1-x0<=2*g else (x0+x1)/2
     else: cx,cy=SW/2,SH/2
     hw,hh=SW/2/z,SH/2/z
     return (min(max(cx,hw),SW-hw), min(max(cy,hh),SH-hh), z)
@@ -145,14 +153,19 @@ kartlar=[kart(b['yazi']) for b in bl]; son=sonkart(B['son'])
 olaylar=[]  # ses için
 def durum(i_b, u):
     """blok içinde u(0..1): önceki hedeften bu hedefe geçiş ilk 0.9 sn"""
-    b=bl[i_b]; h1=hedef(b)
+    b=bl[i_b]; h1=hedef(b,0)
     gecis=min(0.9,b['sure']*0.3)/b['sure']
     yeni = i_b==0 or bl[i_b-1]['kare']!=b['kare']
     if yeni: h0=h1
     else: h0=hedef(bl[i_b-1])
     e=ease(min(u/gecis,1)); lz=math.log(h0[2])+(math.log(h1[2])-math.log(h0[2]))*e
+    x,y=h0[0]+(h1[0]-h0[0])*e, h0[1]+(h1[1]-h0[1])*e
+    if ikili(b):  # sıradaki işarete kay
+        m=len(b['isaret'])
+        for j in range(1,m):
+            h=hedef(b,j); q=ease(min(max((u-j/m+0.04)/(0.8/b['sure']),0),1)); x+=(h[0]-x)*q; y+=(h[1]-y)*q; lz+=(math.log(h[2])-lz)*q
     z=math.exp(lz)*(1+0.015*u)  # hafif sürüklenme
-    return (h0[0]+(h1[0]-h0[0])*e, h0[1]+(h1[1]-h0[1])*e, z), e
+    return (x,y,z), e
 def kare_ciz(i_b,u):
     b=bl[i_b]; (cx,cy,z),e=durum(i_b,u); im=src[b['kare']]; z=max(z,1.0)
     hw,hh=SW/2/z,SH/2/z; cx=min(max(cx,hw),SW-hw); cy=min(max(cy,hh),SH-hh)

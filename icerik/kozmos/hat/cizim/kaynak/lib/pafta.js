@@ -156,12 +156,12 @@ export function pafta(meta, KARELER){
         if (L>=0 && (lines[L]+' '+w).length<=13) lines[L]+=' '+w; else lines.push(w); }
       lines.forEach((ln,j)=>{
         const t=el('text',{x:left?circX-36:circX+36, y:c.y+10+(j-(lines.length-1)/2)*34, 'text-anchor':left?'end':'start', class:'lbl'}, ln);
-        const bb=t.getBBox(); ov.insertBefore(el('rect',{x:bb.x-8,y:bb.y-3,width:bb.width+16,height:bb.height+6,fill:lblbg}), t);
+        const bb=t.getBBox(); c.b0=Math.min(c.b0??1e9,bb.x-8,circX-24); c.b1=Math.max(c.b1??-1e9,bb.x+bb.width+8,circX+24); ov.insertBefore(el('rect',{x:bb.x-8,y:bb.y-3,width:bb.width+16,height:bb.height+6,fill:lblbg}), t);
       });
     }
     for (const n of NOTES){ const p=proj(n.a); const t=el('text',{x:p[0]+(n.dx||0),y:p[1]+(n.dy||0),'text-anchor':'middle',class:'num',style:`fill:${CSS(n.c||'--blue')};font-size:20px`}, n.t);
       const bb=t.getBBox(); ov.insertBefore(el('rect',{x:bb.x-6,y:bb.y-2,width:bb.width+12,height:bb.height+4,fill:lblbg}), t); }
-    const A=[]; for (const k of ['L','R']) for (const c of sides[k]) A.push({n:c.n,t:c.t,x:c.p[0],y:c.p[1],cx:k==='L'?262:818,cy:c.y});
+    const A=[]; for (const k of ['L','R']) for (const c of sides[k]) A.push({n:c.n,t:c.t,x:c.p[0],y:c.p[1],cx:k==='L'?262:818,cy:c.y,b0:c.b0,b1:c.b1});
     document.body.dataset.anchors=JSON.stringify(A);
     document.body.dataset.eksik=JSON.stringify([...window.__EKSIK]);
     document.body.dataset.ready='1';

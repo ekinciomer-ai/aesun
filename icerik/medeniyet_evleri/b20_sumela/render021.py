@@ -5,7 +5,7 @@ for a,c in dict(sva=(.86,.80,.68),sva2=(.80,.71,.56),tasd=(.64,.58,.48),kaya20=(
 karis('orman',(.20,.32,.14),(.32,.40,.18),.06);karis('kayak',(.66,.61,.53),(.52,.48,.42),.05);M['su']=mat('su',(.30,.52,.55),.3,o=.2)
 def isiyan(ad_,c,g):
     m=bpy.data.materials.new(ad_);m.use_nodes=True;b=m.node_tree.nodes['Principled BSDF'];b.inputs['Base Color'].default_value=(*c,1);b.inputs['Emission Color'].default_value=(*c,1);b.inputs['Emission Strength'].default_value=g;M[ad_]=m
-isiyan('isik',(1.,.66,.25),1.6)
+isiyan('isik',(1.,.66,.25),1.6);isiyan('alev1',(.90,.20,.03),.9);isiyan('alev2',(1.,.48,.06),1.);isiyan('alev3',(1.,.82,.30),1.1)
 def doku():
     p=next(q for q in(os.path.dirname(os.path.abspath(__file__))+'/fresk.jpg',os.environ.get('GITHUB_WORKSPACE','.')+'/icerik/medeniyet_evleri/b20_sumela/fresk.jpg') if os.path.exists(q))
     m=bpy.data.materials.new('fre');m.use_nodes=True;n=m.node_tree;b=n.nodes['Principled BSDF'];b.inputs['Roughness'].default_value=.9;t=n.nodes.new('ShaderNodeTexImage');t.image=bpy.data.images.load(p);n.links.new(t.outputs[0],b.inputs['Base Color']);M['fre']=m
@@ -110,6 +110,16 @@ def onyapi(hal):   # hal: 0 1870'ler, 1 bugün, 2 yanık, 3 gece
             for i in range(16):x=rr_.uniform(1,37);kapsul(u,(x,rr_.uniform(0,6),rr_.uniform(2,11)),(x+rr_.uniform(-4,4),rr_.uniform(0,6),rr_.uniform(9,14)),.16,.12,6)
             for i in range(9):x=1.5+i*4.4;kapsul(u,(x,-.9,ZT0+4*KH-.1),(x+rr_.uniform(-.3,.3),-2.,ZT0+4*KH-.2-rr_.random()),.09,.07,6)
             t.ob('islik',33);u.ob('islik',32)
+def alev():   # yangın: çatıda ve balkonlarda alevler
+    r=random.Random(12);D=[T(),T(),T()]
+    for i in range(150):
+        x=r.uniform(XA,XB)
+        if i%3:y=r.uniform(-2.6,6.6);z=ZT1+3.6*(1-abs(y-2.3)/5.0)-.4;h=r.uniform(1.6,5.2)*(1.25-abs(x-20)/38)
+        else:y=-2.6;z=ZT0+r.choice((3,4,5))*KH+.2;h=r.uniform(1.2,2.9)
+        w=h*r.uniform(.17,.26);ph=r.random()*6;ex=r.uniform(-.25,.35)*h
+        for k,o in enumerate((1.,.66,.36)):
+            t=T();hh=h*o;ww=w*o;t.torna([(ww*.55,0),(ww,hh*.18),(ww*.86,hh*.42),(ww*.45,hh*.72),(.02,hh)],0,0,9,lambda a,q:1+.14*sin(3*a+ph));n=len(D[k].v);D[k].v+=[(x+a+ex*(c/h)**1.6+.12*h*sin(c/h*5+ph)*c/h,y+b-.25*k*w-.02*k,z+c) for a,b,c in t.v];D[k].f+=[tuple(n+e for e in f) for f in t.f]
+    [q.ob(m,32,False) for q,m in zip(D,('alev1','alev2','alev3'))];[isik((x,-5,10),1500,1.,(1,.45,.12)) for x in(6,19,32)]
 def kucukcati(x0,x1,y0,y1,z,h,pid,al=False):
     t=L()
     if al:cati2(t,y0,y1,-x1,-x0,z,h,.5,.4);t.v=[(-b,a,c) for a,b,c in t.v]
@@ -181,17 +191,18 @@ if ad in('VS','GS','US','RS','FG','HS'):
         t=T();c=T();A=[(4,46,30),(14,50,24),(25,44,20),(34,52,33),(-8,48,27)]
         for i,(x,za,zb) in enumerate(A):
             P=[(x+.3*sin(q),ky(x,za+(zb-za)*q/8)-1.0-.2*(q>0),za+(zb-za)*q/8) for q in range(9)];tel(t,P,.09,.09,6);y=P[-1][1]-.5;bb.turist(x,y,zb-1.7,i*3+1,pi);q=T();q.torna([(.17,zb),(.18,zb+.08),(.12,zb+.24),(.01,zb+.29)],x,y,12);q.ob('turuncu',90+i%6,False)
-        for i in range(23):x=-14+i*2.6;tel(c,[(x,ky(x,z)-.7,z) for z in range(20,48,4)],.035,.035,5)
-        for j in range(12):z=20+j*2.3;tel(c,[(-14+q*3.,ky(-14+q*3.,z)-.7,z) for q in range(20)],.035,.035,5)
+        for i in range(8):x=9+i*3.4;tel(c,[(x,ky(x,z)-.7,z) for z in range(22,44,3)],.03,.03,5)
+        for j in range(7):z=22+j*3.4;tel(c,[(9+q*2.4,ky(9+q*2.4,z)-.7,z) for q in range(11)],.03,.03,5)
         t.ob('turuncu',98);c.ob('celik',97)
         for i in range(7):bb.turist(-60+i*6.5,4.7,patika(-60+i*6.5)+.02,i*3+1,1.5)
     g=G if ad!='FG' else dict(gunes=(.45,-.60,.66),guc=.55,gok=(.30,.40,.75),gg=.22)
     if ad=='FG':[isik((x,-4,z),260,.6) for x in(6,19,32) for z in(-2,8)];isik((-5,0,6),160,.5)
     bitir(dict(mer=(18,0,ZT0),cep=(19,-1,3),cepu=(19,-1,ZT1+2),balkon=(28,-2.5,ZT0+5*KH),p0=(8,-1,1),kem=(-42,7,8),kapi=(-5,1,6),v0=(18,-150,-299),v1=(18,-1,ZT0-2),ag=(20,ky(20,34),34),isci=(14,ky(14,24),24),dere=(-20,-236,-299)),**g,YOL=YS_ if ad=='VS' and len(sys.argv)>4 else None)
-elif ad in('KB','KC','KY'):
+elif ad in('KB','KC','KY','KF'):
     kam((3,-43,38),(17.0,8,-.2),43,20000);kaya();r=random.Random(20);ladinler_yakin(r);altyapi();kapi(0);yol();kemer();avlu(0 if ad!='KY' else 2)
-    if ad!='KC':onyapi(0 if ad=='KB' else 2)
-    if ad!='KY':
+    if ad!='KC':onyapi(0 if ad in('KB','KF') else 2)
+    if ad=='KF':alev()
+    if ad not in('KY','KF'):
         for i,(x,y,g) in enumerate(((3.6,13.9,2.8),(7.8,10.2,.8),(13.6,11.,-2.),(14.8,10.6,1.4),(19.,14.5,.4),(26,11.4,-1.2),(31,10.2,2.2),(22.6,9.4,.2))):kesis(x,y,.02,g,i)
         for i,(x,c) in enumerate(((16.,'k2'),(29.5,'k4'),(34,'mavi'))):kisi(x,12.4 if i else 12.8,.02,1.5*i,i+1)
     bitir(dict(avlu=(20,11.5,0),magara=(4,15.6,5.),kilise=(8,15.5,7.),apsis=(10.2,11.7,4.6),konuk=(31,14,6),cati=(19,2,ZT1+3),b0=(XA,-2.6,ZT0+4*KH),pen=[19,-1,2][0:3],mer=(18,0,ZT0),a1=(10,-1,10),a2=(24,-1,6),a3=(32,-1,11),a4=(5,-1,4),a5=(18,-1,13)),**G)

@@ -12,6 +12,7 @@ TAM=(765,1360,.708)
 YER='SÜMELA · TRABZON'
 def L_(g,a,b_,n=9):(xa,ya),(xb,yb)=N(g,a),N(g,b_);return [[xa+(xb-xa)*i/(n-1),ya+(yb-ya)*i/(n-1)] for i in range(n)]
 YAN=[[*N('KB',k),r] for k,r in(('a1',300),('a2',260),('a3',320),('a4',220),('a5',280))]
+DUM=[[N('KB','cati')[0]+q*95,N('KB','cati')[1]-30-q%2*40] for q in range(-4,5)]
 S=[
 s('s01','Burası bugünkü Sümela, Trabzon. Dik bir kayalıkta, taştan bir cephe. Vadiden 300 metre yukarıda. Peki, içinde ne saklı?',
   c('VS',TAM,TAM,anim=ANIM('VS'),yil=[2026,2026,0,0]),
@@ -20,7 +21,7 @@ s('s01','Burası bugünkü Sümela, Trabzon. Dik bir kayalıkta, taştan bir cep
 s('s02','Zamanı 150 yıl geri saralım. Cephede ahşap balkonlar, üstünde kocaman bir çatı. Tam 72 oda. Keşişler ve misafirler burada kalıyordu.',
   c('GS',P('GS','cep',1.0,-60,40),P('GS','cep',1.12,-50,40),ozel='yuksel',alt='US',mer=N('US','mer'),b0=.2,sur=2.2,yil=[2026,1876,.2,2.1]),
   c('US',P('US','cep',1.3,-20,40),P('US','cep',1.55,20,10),[E('US','ahşap balkonlar','balkon',-60,330,.3),E('US','çatı','cepu',-120,-200,'çatı.')],kelime='Cephede'),
-  c('KB',(765,1240,.84),(765,1240,.92),[E('KB','72 oda','a5',60,-330,.2)],kelime='Tam',sert=1),
+  c('KB',(765,1240,.84),(765,1240,.92),[['72 oda',N('KB','a4')[0]+60,N('KB','a4')[1]-10,240,330,.2,99,'n']],kelime='Tam',sert=1),
   c('KB',P('KB','a2',1.35,-60,20),P('KB','a2',1.55,20,20),kelime='Keşişler',sert=1)),
 s('s03','Şimdi bu cepheyi kaldıralım. Arkasında, gizli bir avlu var. Her şeyin kalbi ise, şu mağara. Ağzına duvar örülmüş, içi kilise olmuş.',
   c('KB',(765,1240,.86),(765,1230,.92),ozel='kaldir',alt='KC',ids=[30,31,32,33]),
@@ -35,8 +36,8 @@ s('s05','Su da, kayaya yaslanan kemerlerle geliyordu. Eski fotoğraflarda, on ka
   c('AQ',P('AQ','goz',1.15,60,40),P('AQ','orta',1.4,60,20),[E('AQ','su kemeri','goz',120,-300,.3)],kelime='Eski',sert=1)),
 s('s06','1923\'te, manastır boşaldı. Sonra bir yangın çıktı. Ahşap ne varsa, yok oldu.',
   c('AM',(740,1400,.95),P('AM','kuyruk',1.35,120,-120),yil=[1923,1923,0,0]),
-  c('KB',(765,1230,.92),(765,1230,.96),kelime='Sonra',sert=1,ates=YAN,duman=[q[:2] for q in YAN]),
-  c('KB',(765,1230,.96),(765,1230,1.0),ozel='gece',alt='KY',kelime='Ahşap',sert=1,ates=YAN,duman=[q[:2] for q in YAN],sonme=2.2)),
+  c('KB',(765,1230,.92),(765,1230,.96),kelime='Sonra',sert=1,ozel='gece',alt='KF',ates=YAN,duman=DUM),
+  c('KF',(765,1230,.96),(765,1230,1.0),ozel='gece',alt='KY',kelime='Ahşap',sert=1,ates=YAN,duman=DUM,sonme=2.0)),
 s('s07','Son onarımda, yamaçtan 4.000 ton kaya temizlendi. Sence, burada bir gece kalabilir miydin?',
   c('RS',P('RS','ag',1.0,0,160),P('RS','ag',1.35,-20,60),[E('RS','çelik ağ','ag',150,-260,.5)]),
   c('US',P('US','cep',.95,-40,40),P('US','cep',1.35,-20,30),ozel='gece',alt='FG',kelime='Sence,',sert=1))]

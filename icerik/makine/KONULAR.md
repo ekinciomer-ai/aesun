@@ -19,7 +19,7 @@ Yayınlanan ya da üretilen bölüm "Durum" sütununa yazılır. Aynı mekanizma
 | 13 | Çakmak | Kıvılcım nasıl doğar | planlı 28.12.2026 19:00 |
 | 14 | Silecek | Tek yöne dönen motor nasıl sağa sola siler | planlı 29.12.2026 13:00 |
 | 15 | Debriyaj | Pedala basınca ne ayrılır | planlı 29.12.2026 19:00 |
-| 16 | Şifreli asma kilit | Doğru şifreyi nereden biliyor | üretimde (30.12.2026 19:00) |
+| 16 | Şifreli asma kilit | Doğru şifreyi nereden biliyor | planlı 30.12.2026 19:00 |
 | 17 | Mutfak tartısı | Bir tutam tuzu nasıl hisseder | planlı 30.12.2026 13:00 |
 | 18 | Yangın tüpü | Pimi çekince ne olur | |
 | 19 | Manuel vites (senkromeç) | Dişliler neden kırılmaz | |

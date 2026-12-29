@@ -22,6 +22,6 @@ Durum: boş → üretimde → onay bekliyor (video Ömer'e gönderildi) → plan
 | 31.12 12:30 | AS_ME_17_AFRODISIAS | Afrodisias stadyumu: ot bürümüş basamaklardan dolu tribünlere | boy, sıra, kapasite, arena | planlı (https://youtube.com/shorts/eztxWVxLeyc) |
 | 31.12 21:30 | AS_ME_18_SIDE | Side Apollon Tapınağı: beş sütundan tam tapınağa | plan, sütun boyu, Medusa frizi, ayağa kaldırma yılı | planlı (https://youtube.com/shorts/sc4Y1km2OOA) |
 | 01.01 12:30 | AS_ME_19_SAGALASSOS | Sagalassos Antoninler Çeşmesi: suyu yeniden akan çeşme | ölçü, havuz, taş çeşidi, deprem, 2010 | planlı (https://youtube.com/shorts/vsy3TOz2SCw) |
-| 01.01 21:30 | AS_ME_20_SUMELA | Sümela Manastırı: kayalıktaki cephenin arkasındaki mağara kilise | yükseklik, 72 oda, su kemeri, 1923, yangın, onarım | üretimde |
+| 01.01 21:30 | AS_ME_20_SUMELA | Sümela Manastırı: kayalıktaki cephenin arkasındaki mağara kilise | yükseklik, 72 oda, su kemeri, 1923, yangın, onarım | planlı (https://youtube.com/shorts/E-Ocz0s2Lqw) |
 
 Yedek: Bergama Asklepion · Perge · Kültepe · Alacahöyük.

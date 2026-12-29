@@ -1,6 +1,6 @@
 {
- "son_mit_no": 114,
- "son_render_no": 115,
+ "son_mit_no": 117,
+ "son_render_no": 118,
  "not": "Yeni bölüm: mit_no=son_mit_no+1 (ekrandaki MİT #), render_no=son_render_no+1 (renderMit<N>, tl/mit<N>_tl.json), TTS kodu KK_MIT_<mit_no 2 hane> | 24.11.2026: MİT #15-17 için render_no 16-18 kullanıldı (iptal edilen eski #15/#16'nın render 16/17 numaraları sahnede hiç kullanılmamıştı); TTS kodları KK_MIT_15/16/17 (tamam/ içindeki eski KK_MIT_15.json üzerine yazıldı).",
  "bolumler": [
   {
@@ -1087,11 +1087,41 @@
    "sahne": "S[11].upd7 (28.12 yeni: virajlı yolun dış kenarı 16 m'lik beton istinat duvarı, korkuluk yok, yalnız 1 viraj uyarı levhası; gri sedan virajda yoldan çıkıp duvardan aşağı düşer, ters döner; yokuş eğimi gösterilmedi; düşüş siyah ekran; sürücü gösterilmez; TEMSİLİ)",
    "ses": "KK_MIT_114__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 7/7)",
    "teslim": "2026-12-28 (islem_havuz_kk_gunluk_20261228)"
+  },
+  {
+   "kaynak": "Yargıtay 12. Ceza Dairesi, E. 2021/10125, K. 2024/5384 (T. 16.10.2024) — onama, oybirliği (halk otobüsü meskûn mahalde 9 m genişliğinde tek yönlü, düz, kuru yolda gündüz ters yönde seyrederken kavşakta ters yönde bulunduğu sokağa dönen otomobille çarpıştı, otobüs yolcusu koltuktan koridora düşüp öldü; bilinçli taksir, tam kusur; ilk derece 3 yıl 9 ay + ehliyet 1 yıl, BAM istinafı kabul edip TCK 85/1, 22/3, 62/1 ile 4 yıl 5 ay 10 gün hapis + ehliyet 2 yıl; Yargıtay temyizleri esastan reddedip onadı; araç renkleri/konumları ve levhalar TEMSİLİ) — https://lexara.com.tr/karar/1156044",
+   "kod": "KK_MIT_115_TERS_YON",
+   "mit": "Ters yöne girmek sadece trafik cezasıdır",
+   "mit_no": 115,
+   "render_no": 116,
+   "sahne": "S[54].upd (29.12 yeni buildS55: gündüz şehir içi tek yönlü iki şeritli cadde, yön okları, GİRİLMEZ + TEK YÖN levhaları; halk otobüsü ters yönde ilerler, soldaki sokaktan sağa dönüp caddeye giren otomobille kavşakta çarpışır; otobüs içi/yolcunun düşmesi gösterilmez; çarpma siyah ekran; araç renkleri ve konumlar TEMSİLİ)",
+   "ses": "KK_MIT_115__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 7/7)",
+   "teslim": "2026-12-29 (islem_havuz_kk_gunluk_20261229)"
+  },
+  {
+   "kaynak": "Yargıtay 17. Hukuk Dairesi, E. 2019/6371, K. 2020/6812 (T. 10.11.2020) — onama, oybirliği (ferdi kaza sigortalı 1,76 promil yaya, yaya geçidi olmayan yerde orta refüjde bekleyip yola indi, orta ve sağ şeritteyken sağdan gelen motosikleti fark edip koştu, motosiklet çarptı, vefat; bilirkişi: yaya %75, ıslak zeminde hızını ayarlamayan motosikletli %25; sigortacı Genel Şartlar 4-d aşikâr sarhoşluk savunması reddedildi, kaza teminat kapsamında; itirazın 96.000 TL asıl alacak üzerinden iptali + %20 icra inkâr tazminatı; BAM istinafı esastan reddetti, Yargıtay onadı; gündüz/saat ve araç rengi TEMSİLİ) — https://lexara.com.tr/karar/1651076",
+   "kod": "KK_MIT_116_ALKOL_FERDI_KAZA",
+   "mit": "Alkollüyken kazada ölürsen ferdi kaza sigortası ödemez",
+   "mit_no": 116,
+   "render_no": 117,
+   "sahne": "S[55].upd (29.12 yeni buildS56: bulutlu gündüz, ıslak zemin, orta refüjlü 2+2 şehir yolu, yaya geçidi yok; yaya refüjde bekler, yola inip yürür, sağdan gelen motosikleti görünce koşar; motosiklet sağ şeritte çarpar; gündüz/saat kararda yok TEMSİLİ; çarpma siyah ekran, sonrasında yaya gösterilmez)",
+   "ses": "KK_MIT_116__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 7/7)",
+   "teslim": "2026-12-29 (islem_havuz_kk_gunluk_20261229)"
+  },
+  {
+   "kaynak": "Danıştay 8. Daire, E. 2020/6525, K. 2024/3670 (T. 11.06.2024) — onama, oybirliği, kesin (davacı mahalle muhtarlığı önüne araç park edilmesini engellemek için çekilen zincire takılıp düşerek yaralandı; 50.000 TL maddi + 400.000 TL manevi istendi; idare mahkemesi 29.210,99 TL maddi + 20.000 TL manevi, toplam 49.210,99 TL, her idare 1/2 oranında müştereken sorumlu; istinaf reddi; İçişleri Bakanlığı ve belediyenin temyizi reddedildi; davacının yaya olduğu ve düşüş biçimi kararda yok, TEMSİLİ) — https://lexara.com.tr/karar/19021229",
+   "kod": "KK_MIT_117_ZINCIR",
+   "mit": "Yola çekilmiş zincire takılıp düştüysen kimse ödemez",
+   "mit_no": 117,
+   "render_no": 118,
+   "sahne": "S[56].upd (29.12 yeni buildS57: gündüz mahalle sokağı, MUHTARLIK binası önünde kaldırımın bittiği yerde asfalta iki direk arası park engeli zinciri; yaya zincire takılır; kişinin yaya olduğu ve düşüş biçimi kararda yok, TEMSİLİ; düşme anı siyah ekran, sonrasında kişi gösterilmez)",
+   "ses": "KK_MIT_117__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 7/7)",
+   "teslim": "2026-12-29 (islem_havuz_kk_gunluk_20261229)"
   }
  ],
  "ertelenen": [],
  "ertelenen_not": "10.12.2026: #55-#57 tamamlandı ve teslim edildi.",
- "son_gun": "2026-12-28: 3 yeni bölüm (#112-#114) teslim edildi.",
+ "son_gun": "2026-12-29: 3 yeni bölüm (#115-#117) teslim edildi.",
  "iptal": [
   {
    "kod": "KK_MIT_15_KACMAK",

@@ -1,0 +1,211 @@
+[
+ {
+  "N": 116,
+  "kod": "KK_MIT_115",
+  "havuz": "KK_MIT_115_TERS_YON",
+  "hookNo": "MİT #115",
+  "src": "Yargıtay",
+  "sahne": "S[54].upd (29.12 yeni buildS55: gündüz şehir içi tek yönlü iki şeritli cadde, yön okları, GİRİLMEZ + TEK YÖN levhaları; halk otobüsü ters yönde ilerler, soldaki sokaktan sağa dönüp caddeye giren otomobille kavşakta çarpışır; otobüs içi/yolcunun düşmesi gösterilmez; çarpma siyah ekran; araç renkleri ve konumlar TEMSİLİ)",
+  "pollQ": "ŞOFÖR NE CEZA ALDI?",
+  "opts": [
+   [
+    "A",
+    "Sadece trafik cezası"
+   ],
+   [
+    "B",
+    "Kusur otomobilde, beraat"
+   ],
+   [
+    "C",
+    "Hapis + ehliyete el koyma"
+   ]
+  ],
+  "dogru": "Doğru şık: C",
+  "sonuc": "SONUÇ: 4 YIL 5 AY 10 GÜN HAPİS, EHLİYET 2 YIL",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Cadde tek yönlü, otobüs ters yönde"
+   ],
+   [
+    "İkinci ipucu",
+    "Yol düz, kuru; hava açık"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Tam kusur otobüs şoföründe"
+   ]
+  ],
+  "reasons": [
+   [
+    "bilinçli taksir saydı",
+    "Ters yön: bilinçli taksir"
+   ],
+   [
+    "Taksirle öldürmeden",
+    "Taksirle öldürmeden mahkûmiyet"
+   ]
+  ],
+  "hukumKey": "ehliyeti de iki yıl",
+  "ders1": "Ters yön <b style=\"color:#ffb15c\">bilinçli taksirdir.</b>",
+  "ders2": "⚠️ Tek yön levhası<br><b style=\"color:#34c759\">pazarlık kabul etmez.</b>",
+  "black": "OTOBÜS VE OTOMOBİL<br><span style=\"color:#ff453a\">ÇARPIŞTI</span>",
+  "sc": 54,
+  "upd": "upd",
+  "tiL": 6.0,
+  "v3pre": 1.3,
+  "impKey": "çarpışıyor",
+  "camKaza": "P=new THREE.Vector3(-13,14,18);L=new THREE.Vector3(-1,0,50);f=50;",
+  "camRest": "P=new THREE.Vector3(-13,14,18);L=new THREE.Vector3(-1,0,50);f=50;",
+  "camKarar": "P=new THREE.Vector3(-12,12,26);L=new THREE.Vector3(-1,0,50);f=50;",
+  "chips": "",
+  "tagsK": "tg+=tag3(st.B,3.8,'TERS YÖNDE OTOBÜS','#ff453a');if(st.dt>-3)tg+=tag3(st.C,1.9,'DÖNEN OTOMOBİL','#ffd60a','#111')",
+  "tagsS": "tg+=tag3(st.SGI,3.6,'GİRİLMEZ','#ff453a');tg+=tag3(st.B,3.8,'TERS YÖN?','#ffd60a','#111')",
+  "hookMain": "“TERS YÖNE GİRMEK<br>SADECE TRAFİK<br><span style=\"color:#ffb15c;font-size:1.25em\">CEZASIDIR</span>”",
+  "kararRest": true
+ },
+ {
+  "N": 117,
+  "kod": "KK_MIT_116",
+  "havuz": "KK_MIT_116_ALKOL_FERDI_KAZA",
+  "hookNo": "MİT #116",
+  "src": "Yargıtay",
+  "sahne": "S[55].upd (29.12 yeni buildS56: bulutlu gündüz, ıslak zemin, orta refüjlü 2+2 şehir yolu, yaya geçidi yok; yaya refüjde bekler, yola inip yürür, sağdan gelen motosikleti görünce koşar; motosiklet sağ şeritte çarpar; gündüz/saat kararda yok TEMSİLİ; çarpma siyah ekran, sonrasında yaya gösterilmez)",
+  "pollQ": "SİGORTA ÖDEDİ Mİ?",
+  "opts": [
+   [
+    "A",
+    "Alkol var, ödemez"
+   ],
+   [
+    "B",
+    "Sigorta poliçeyi öder"
+   ],
+   [
+    "C",
+    "Yalnız motorcu öder"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: SİGORTA 96.000 TL ÖDEYECEK",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Yaya önce refüjde durup baktı"
+   ],
+   [
+    "İkinci ipucu",
+    "Motosiklet %25 kusurlu (ıslak zemin)"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Yaya kaçmaya çalıştı"
+   ]
+  ],
+  "reasons": [
+   [
+    "sadece alkolden",
+    "Kaza yalnız alkolden doğmadı"
+   ],
+   [
+    "sigortanın kapsadığı",
+    "Sigorta kapsamında bir kaza"
+   ]
+  ],
+  "hukumKey": "doksan altı bin lira",
+  "ders1": "Alkol, <b style=\"color:#ffb15c\">sigortayı tek başına bitirmez.</b>",
+  "ders2": "⚠️ Ama alkollü yaya da<br><b style=\"color:#34c759\">kusurlu sayılır.</b>",
+  "black": "MOTOSİKLET<br><span style=\"color:#ff453a\">YAYAYA ÇARPTI</span>",
+  "sc": 55,
+  "upd": "upd",
+  "tiL": 11.24,
+  "v3pre": 1.1,
+  "impKey": "yayaya çarpıyor",
+  "camKaza": "P=new THREE.Vector3(2.5,8,47);L=new THREE.Vector3(-4.5,0,62);f=50;",
+  "camRest": "P=new THREE.Vector3(2.5,8,47);L=new THREE.Vector3(-4.5,0,62);f=50;",
+  "camKarar": "P=new THREE.Vector3(3,9,48);L=new THREE.Vector3(-4.5,0,63);f=50;",
+  "chips": "",
+  "tagsK": "if(st.dt<0)tg+=tag3(st.P,2.1,'YAYA · 1,76 PROMİL','#ffd60a','#111');if(st.dt>-3)tg+=tag3(st.MO,1.8,'MOTOSİKLET','#ff453a')",
+  "tagsS": "if(st.dt<0)tg+=tag3(st.P,2.1,'SİGORTA ÖDER Mİ?','#ff453a')",
+  "hookMain": "“ALKOLLÜYKEN ÖLÜRSEN<br>FERDİ KAZA SİGORTASI<br><span style=\"color:#ffb15c;font-size:1.25em\">ÖDEMEZ</span>”",
+  "kararRest": true
+ },
+ {
+  "N": 118,
+  "kod": "KK_MIT_117",
+  "havuz": "KK_MIT_117_ZINCIR",
+  "hookNo": "MİT #117",
+  "src": "Danıştay",
+  "stamp": "'<span style=\"display:block;background:rgba(0,0,0,.72);padding:.1em .25em\">DANIŞTAY<br>ONADI</span>'",
+  "sahne": "S[56].upd (29.12 yeni buildS57: gündüz mahalle sokağı, MUHTARLIK binası önünde kaldırımın bittiği yerde asfalta iki direk arası park engeli zinciri; yaya zincire takılır; kişinin yaya olduğu ve düşüş biçimi kararda yok, TEMSİLİ; düşme anı siyah ekran, sonrasında kişi gösterilmez)",
+  "pollQ": "İDARE ÖDEDİ Mİ?",
+  "opts": [
+   [
+    "A",
+    "Dikkatsizlik senin, ret"
+   ],
+   [
+    "B",
+    "İki idare yarı yarıya öder"
+   ],
+   [
+    "C",
+    "Yalnız belediye öder"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: 49.211 TL · İKİ İDARE YARI YARIYA",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Zincir: park engeli için çekilmiş"
+   ],
+   [
+    "İkinci ipucu",
+    "Kaldırım bitiminde, asfaltta"
+   ],
+   [
+    "Üçüncü ipucu",
+    "İstenen: 450.000 TL"
+   ]
+  ],
+  "reasons": [
+   [
+    "kısmen kabul",
+    "Dava kısmen kabul edildi"
+   ],
+   [
+    "manevi tazminat",
+    "29.211 TL maddi + 20.000 TL manevi"
+   ]
+  ],
+  "hukumKey": "yarı yarıya",
+  "ders1": "Yola engel koyan idare <b style=\"color:#ffb15c\">zarardan sorumludur.</b>",
+  "ders2": "⚠️ Yine de<br><b style=\"color:#34c759\">yürürken önüne bak.</b>",
+  "black": "ZİNCİRE TAKILIP<br><span style=\"color:#ff453a\">DÜŞTÜ</span>",
+  "sc": 56,
+  "upd": "upd",
+  "tiL": 9.0,
+  "v3pre": 1.6,
+  "impKey": "takılıyor",
+  "camKaza": "P=new THREE.Vector3(2,6,14);L=new THREE.Vector3(-5.5,0.5,25);f=50;",
+  "camRest": "P=new THREE.Vector3(2,6,14);L=new THREE.Vector3(-5.5,0.5,25);f=50;",
+  "camKarar": "P=new THREE.Vector3(3,7,12);L=new THREE.Vector3(-6,0.5,26);f=50;",
+  "chips": "",
+  "tagsK": "tg+=tag3(st.CH,1.0,'ZİNCİR','#ffd60a','#111');if(st.dt<0&&st.dt>-6)tg+=tag3(st.P,2.1,'YAYA','#5ac8fa','#111')",
+  "tagsS": "tg+=tag3(st.CH,1.0,'ZİNCİRİ KİM KOYDU?','#ff453a')",
+  "hookMain": "“ZİNCİRE TAKILIP<br>DÜŞTÜYSEN<br><span style=\"color:#ffb15c;font-size:1.25em\">KİMSE ÖDEMEZ</span>”",
+  "kararRest": true,
+  "capFix": [
+   [
+    "1 kişi bu zincire",
+    "Bir kişi bu zincire"
+   ],
+   [
+    "yirmi 1.000 lira",
+    "20.000 lira"
+   ]
+  ]
+ }
+]

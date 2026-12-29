@@ -29,6 +29,7 @@ mk_tl.DISP.update({'beş yıl hapse':'5 yıl hapse','yirmi dakikadır':'20 dakik
 mk_tl.DISP.update({'Yedi bin beş yüz lira':'7.500 lira','beş ay süreyle':'5 ay süreyle','yirmi altı bin sekiz yüz yirmi lira':'26.820 lira','Yirmi altı bin sekiz yüz yirmi lira':'26.820 lira','on dokuz bin dört yüz üç lirayı':'19.403 lirayı','On dokuz bin dört yüz üç liralık':'19.403 liralık'})
 mk_tl.DISP.update({'iki virgül on promil':'2,10 promil','on ay hapis':'10 ay hapis','sekiz ay on gün':'8 ay 10 gün','altı aydan iki yıla':'6 aydan 2 yıla','saat dokuz':'saat 21.00','yirmi yedi bin elli sekiz lira':'27.058 lira','yirmi beş bin dört yüz sekiz lira':'25.408 lira','elli dokuz bin dokuz yüz seksen lira':'59.980 lira','Elli dokuz bin dokuz yüz seksen liranın':'59.980 liranın'})
 mk_tl.DISP.update({'elli kilometre':'50 km','elliydi':"50'ydi",'dört tekerinden':'4 tekerinden','dört teker':'4 teker','ehliyeti bir yıl':'ehliyeti 1 yıl','Bir kişi':'1 kişi','beş bin':'5.000','on bin lira':'10.000 lira','on bin lira manevi':'10.000 lira manevi','yirmi beş bin lira manevi':'25.000 lira manevi','on beş, yirmi metre':'15-20 metre','elli bin,':'50.000,'})
+mk_tl.DISP.update({'bir virgül yetmiş altı promil':'1,76 promil','doksan altı bin lira':'96.000 lira','yirmi dokuz bin iki yüz on bir lira':'29.211 lira','kırk dokuz bin iki yüz on bir lirayı':'49.211 lirayı','dört yüz elli bin lira':'450.000 lira','ehliyeti de iki yıl':'ehliyeti de 2 yıl','Yirmi dokuz bin iki yüz on bir lira':'29.211 lira'})
 mk_tl.DISP=dict(sorted(mk_tl.DISP.items(),key=lambda kv:-len(kv[0])))
 def disp(x):
   for a,b in mk_tl.DISP.items(): x=x.replace(a,b)
@@ -76,6 +77,7 @@ for e in E:
         ww=q.split();hh=min(range(1,len(ww)),key=lambda h:abs(len(' '.join(ww[:h]))-len(' '.join(ww[h:])))) if len(q)>24 and len(ww)>2 else len(ww)
         NC.append([round(x0,2),round(x1,2),' '.join(ww[:hh])+('<br>'+' '.join(ww[hh:]) if hh<len(ww) else '')])
     else: NC.append([a,b,tx])
+  for a_,b_ in e.get('capFix',[]): NC=[[x0,x1,tx.replace(a_,b_)] for x0,x1,tx in NC]  # 29.12: bölüme özel altyazı düzeltmesi
   T['caps']=NC;json.dump(T,open(out,'w'),ensure_ascii=False)
   print(N,'end',round(T['end'],1),'imp',round(T['_imp'],2),'kaza',round(T['kaza'],2),'poll',round(T['poll'],2),'karar',round(T['karar'],2),'ders',round(T['ders'],2))
   # eski bloğu sil (yeniden üretim)

@@ -23,7 +23,9 @@ def koy(): x = np.zeros(int(.4 * SR)); put(x, 0, tahta(260), .6); put(x, .004, a
 def sap(): x = np.zeros(int(.3 * SR)); put(x, 0, tahta(105), .9); put(x, .075, tahta(290), .75); put(x, .082, tikla(900, .04), .3); return x      # bol ayakkabı: topuk iner, taban çarpar
 def patla(): x = np.zeros(int(.4 * SR)); put(x, 0, tahta(80), 1); put(x, .006, tikla(1300, .05), .8); put(x, .02, tahta(340), .6); return x
 def koytas(): x = np.zeros(int(.3 * SR)); put(x, 0, tahta(330), .8); put(x, .003, tikla(1500, .04), .5); put(x, .07, tahta(410), .3); return x      # taş taşa konur
-E_.update(koytas=koytas, anahtar=anahtarlar, koy=koy, sap=sap, patla=patla)
+def kurek():     # kar küreği "hart": sık tahta tanecikleri + kar yığınının düşüşü (hışırtı yok)
+    x = np.zeros(int(.5 * SR)); [put(x, .02 * i, tahta(170 + 14 * i), .16 + .05 * i) for i in range(11)]; put(x, .27, tahta(105), .9); return x
+E_.update(kurek=kurek, koytas=koytas, anahtar=anahtarlar, koy=koy, sap=sap, patla=patla)
 fx = np.zeros(N)
 for tip, p, k, kay, g in C.get('efekt', []): put(fx, max(0, zam(p, k) + kay), E_[tip](), g)
 NOT = {n: i for i, n in enumerate('C C# D D# E F F# G G# A A# B'.split())}

@@ -50,3 +50,4 @@
 
 - 29.12: Dökümü 1.0 olan okumanın kelime arasında yüksek gürültü olabilir (06: P08 okuma 4, 3 sn uğultu). `zaman.py` çıktısında "süre" ötekilerden uzunsa ses dalgasına bak, temiz okumayı `sec` ile seç. `esya.js`'e boru, isik (boruda koşan ışık), petek, kasik eklendi; ince çizgide küçük kişi için `w` büyüt (s .3 → w 10).
 - 29.12: `esya.js`'e tas (4 renk + dere taşı), kamyon, ev, agac, ayak eklendi; `ses.py`'ye koytas. Harita çizimi (enlem-boylam) kh_07 `s5`'te.
+- 29.12: `esya.js`'e kurek, semaver, atki, lamba eklendi; `ses.py`'ye kurek. Bölüme `KD` kadro tablosu yaz (kh_08): aynı kişi her sahnede aynı kalır.

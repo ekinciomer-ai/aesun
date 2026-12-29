@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-29T09:03+03:00",
+ "olusturma": "2026-12-29T10:09+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -208,8 +208,8 @@
    "seri": "Tablo Serisi",
    "karar": "SÜRDÜR",
    "neden": "tutma oranı %31",
-   "olculen": 35,
-   "erken": 4,
+   "olculen": 36,
+   "erken": 3,
    "medyan_48sa": 51,
    "tutma_orani": 31,
    "izlenme_yuzde": 60,
@@ -479,10 +479,10 @@
    "seri": "Tarihin Deneyleri",
    "karar": "DEĞİŞTİR",
    "neden": "son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir",
-   "olculen": 20,
-   "erken": 3,
-   "medyan_48sa": 294,
-   "tutma_orani": 35,
+   "olculen": 21,
+   "erken": 2,
+   "medyan_48sa": 283,
+   "tutma_orani": 33,
    "izlenme_yuzde": 62,
    "en_iyi": {
     "baslik": "Uydu Yokken İstanbul'u Kuşbakışı Çizen Osmanlı Dehası: Matrakçı Nasuh! 🗺️🎨 #shorts",
@@ -646,10 +646,10 @@
    "seri": "Did you know?",
    "karar": "DEĞİŞTİR",
    "neden": "son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir",
-   "olculen": 24,
-   "erken": 4,
-   "medyan_48sa": 92,
-   "tutma_orani": 25,
+   "olculen": 25,
+   "erken": 3,
+   "medyan_48sa": 90,
+   "tutma_orani": 24,
    "izlenme_yuzde": 52,
    "en_iyi": {
     "baslik": "On Venus, a day is longer than a year ☀️ #shorts",
@@ -1190,8 +1190,8 @@
    "seri": "Gündem + Tarih",
    "karar": "SÜRDÜR",
    "neden": "kanalın ana izlenme/saat lokomotifi (son 3 video eşik altında, en yüksek izlenmeli konular öncelikli)",
-   "olculen": 53,
-   "erken": 6,
+   "olculen": 54,
+   "erken": 5,
    "medyan_48sa": 4,
    "tutma_orani": 4,
    "izlenme_yuzde": 63,
@@ -1621,9 +1621,9 @@
    "seri": "Yaban Hayatı",
    "karar": "SÜRDÜR",
    "neden": "kanalın ana izlenme/saat lokomotifi (son 3 video eşik altında, en yüksek izlenmeli konular öncelikli)",
-   "olculen": 24,
-   "erken": 3,
-   "medyan_48sa": 2946,
+   "olculen": 25,
+   "erken": 2,
+   "medyan_48sa": 1790,
    "tutma_orani": 8,
    "izlenme_yuzde": 81,
    "en_iyi": {
@@ -1730,18 +1730,18 @@
   }
  ],
  "esikler": {
-  "Camino Salvaje": 50,
-  "Wild Path": 50,
-  "Ömür Dediğin": 285,
-  "Estudio Antiguo": 238,
-  "LVL MAX": 3315,
   "Kozmos Lab TR": 333,
   "Kozmos Lab": 253,
-  "Antik Stüdyo": 637,
   "Nasıl Yapıldı": 261,
+  "Ömür Dediğin": 285,
+  "Wild Path": 50,
+  "Antik Stüdyo": 637,
   "TL_TR": 50,
+  "Ancient Studio": 219,
   "Yolu Seç !": 75573,
-  "Ancient Studio": 219
+  "Camino Salvaje": 50,
+  "Estudio Antiguo": 238,
+  "LVL MAX": 3315
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1786,8 +1786,8 @@
     "medyan": 14
    },
    "18:00": {
-    "n": 23,
-    "medyan": 558
+    "n": 24,
+    "medyan": 532
    },
    "19:00": {
     "n": 22,
@@ -1828,8 +1828,8 @@
     "medyan": 21
    },
    "18:00": {
-    "n": 4,
-    "medyan": 28
+    "n": 5,
+    "medyan": 15
    },
    "20:00": {
     "n": 5,
@@ -1950,8 +1950,8 @@
     "medyan": 3
    },
    "18:00": {
-    "n": 5,
-    "medyan": 160
+    "n": 6,
+    "medyan": 142
    },
    "19:00": {
     "n": 1,
@@ -2014,8 +2014,8 @@
     "medyan": 470
    },
    "18:00": {
-    "n": 13,
-    "medyan": 1284
+    "n": 14,
+    "medyan": 1120
    },
    "19:00": {
     "n": 5,
@@ -2082,8 +2082,8 @@
     "medyan": 8
    },
    "18:00": {
-    "n": 13,
-    "medyan": 5
+    "n": 14,
+    "medyan": 4
    },
    "22:00": {
     "n": 1,

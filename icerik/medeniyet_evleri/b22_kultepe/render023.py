@@ -73,7 +73,7 @@ def esek(x,y,z,g,i=0,yuk=True,ad_=0):   # g=0: +x'e bakar
         r=random.Random(i+3)
         for s,m in((-1,('kirmizi','keten','lacivert')[i%3]),(1,('sari','kirmizi','keten')[i%3])):t=L();[kapsul(t,J(-.38,s*(.36+.02*k),.66+.21*k),J(.32,s*(.36+.02*k),.66+.21*k),.135,.135,12) for k in range(2)];t.tasi(x,y,z,g).ob(m,60+i%8,False)
         t=L();kapsul(t,J(-.30,0,1.20),J(.24,0,1.20),.17,.17,12);t.tasi(x,y,z,g).ob('hasir',60+i%8,False);t=L()
-        for a in(-.22,.16):P=[J(a,.56*cos(q),.90+.52*sin(q)) for q in[pi*(-.25+1.5*w/16) for w in range(17)]];tel(t,P,.016,.016,6)
+        for a in(-.22,.16):P=[J(a,b_,c_) for b_,c_ in((-.44,.58),(-.53,.72),(-.53,.88),(-.44,1.02),(-.20,1.28),(0,1.385),(.20,1.28),(.44,1.02),(.53,.88),(.53,.72),(.44,.58))];tel(t,P,.016,.016,6)
         t.tasi(x,y,z,g).ob('ahs2',60+i%8,False)
     t=L();tel(t,[J(.98,0,1.12),J(.90,.09,1.30),J(.86,0,1.37),J(.90,-.09,1.30),J(.98,0,1.12)],.012,.012,6);t.tasi(x,y,z,g).ob('kirmizi',60+i%8,False)
 # --- mahalle dokusu
@@ -223,15 +223,22 @@ def ust_kat(p=30,m='kerpic3'):
 def dam_(p=31):
     z=H1+H2+.01;t=T();t.kutu(-W-.05,W+.05,-DD-.05,DD+.05,z,z+.22);t.ob('dam',p);t=T();[t.kutu(*u,z+.2,z+.62) for u in((-W-.05,W+.05,-DD-.05,-DD+.22),(-W-.05,W+.05,DD-.22,DD+.05),(-W-.05,-W+.22,-DD+.22,DD-.22),(W-.22,W+.05,-DD+.22,DD-.22))];t.ob('kerpic3',p)
     t=T();[kup_(t,x,y,z+.2,s) for x,y,s in((3.8,3.8,1.2),(3.2,4.3,1.),(-3.9,4.2,1.1))];t.ob('kup23',p,False);ob('hs',[(-3.2,-3.4,z+.25),(-.6,-3.4,z+.25),(-.6,-.8,z+.25),(-3.2,-.8,z+.25)],[(0,1,2,3)],'hasir',p);t=T();[kapsul(t,(-2.8+q*.16,-3+w*.5,z+.3),(-2.72+q*.16,-2.9+w*.5,z+.3),.06,.05,6) for q in range(12) for w in range(4)];t.ob('kirmizi',p,False)
-def komsu(yan=0):   # çevre evler ve sokak
+def komsu(hal='EV'):   # çevre evler ve sokak
     r=random.Random(31);i=500
-    for x in(-32.4,-21.9,-11.0,11.0,21.9,32.4):
-        for y in(0,10.4,24.6,35.,49,59.5,74,84.5):kev(x,y,i,0);i+=1
-    for y in(10.9,24.6,35.,49,59.5,74,84.5):kev(.0,y,i,0);i+=1
+    PP=[(x,y) for x in(-32.4,-21.9,-11.0,0.,11.0,21.9,32.4) for y in(-15.6,0,10.8,24.6,35.,49,59.5,74,84.5) if (x,y)!=(0.,0)]
+    if hal!='YK':
+        for x,y in PP:kev(x,y,i,0);i+=1
+    else:
+        t=T();u=T();w=T()
+        for x,y in PP:
+            i+=1;temel(t,x,y,i,r,1.7);T().kutu(x-5,x+5,y-5,y+5,-.2,.07).ob('kul',70)
+            for q in range(26):a,b=x+r.uniform(-4.3,4.3),y+r.uniform(-4.3,4.3);s_=r.uniform(.15,.5);tirtik(u,a-s_,a+s_,b-s_*.7,b+s_*.7,0,s_+.1,r,.1)
+            for q in range(4):a,b=x+r.uniform(-3,3),y+r.uniform(-3,3);g_=r.random()*3;kapsul(w,(a-1.6*cos(g_),b-1.6*sin(g_),.2),(a+1.6*cos(g_),b+1.6*sin(g_),r.uniform(.6,1.7)),.12,.10,7)
+        t.ob('yanik2',71);u.ob('yanik',72);w.ob('islik',73)
     sokak(True,-40,40,-DD-4.6,-DD-.1,r)
     for x in(-32,-21.6,-11,0.2,11,21.6,32):T().kutu(x-5.2,x+5.2,-DD-14,-DD-4.7,-.5,.9).ob('kerpic2',80) if 0 else None
 def sahne_ev(hal):
-    kam((-9.6,-19.5,20.5),(.2,.2,1.7),38,20000);arazi();hoyuk_ustu(True);komsu()
+    kam((-6.4,-16.2,22.5),(.1,.1,1.4),41,20000);arazi();hoyuk_ustu(True);komsu(hal)
     r=random.Random(3)
     if hal in('EV','EU','EG','YF'):
         zemin_kat();esya()
@@ -242,8 +249,9 @@ def sahne_ev(hal):
         if hal=='EV':[adam(x,y,.05,g,i,k) for i,(x,y,g,k) in enumerate(((-1.7,-7.2,.3,1),(1.4,-8.4,-1.2,0),(5.5,-7.4,1.5,2),(-6.6,-8.,1.2,0)))];esek(3.6,-8.3,.05,pi,2,True)
     if hal=='YF':
         D=[T(),T(),T()]
-        for i in range(120):
-            if i%3==0:x,y,z=r.choice((-3.25,0,3.25,-2.))+r.uniform(-.4,.4),-DD-.15,H1+r.uniform(.5,1.6);h=r.uniform(.9,2.2)
+        for i in range(190):
+            if i>=120:q_=((-11,0),(11,0),(0,10.8),(-11,10.8),(11,10.8),(21.9,10.8),(0,24.6))[i%7];x,y,z=q_[0]+r.uniform(-4,4),q_[1]+r.uniform(-4,4),r.choice((3.2,5.8));h=r.uniform(1.2,3.6)
+            elif i%3==0:x,y,z=r.choice((-3.25,0,3.25,-2.))+r.uniform(-.4,.4),-DD-.15,H1+r.uniform(.5,1.6);h=r.uniform(.9,2.2)
             else:x,y=r.uniform(-W,W),r.uniform(-DD,DD);z=H1+H2+.1;h=r.uniform(1.2,4.2)*(1.2-abs(x)/9)
             w=h*r.uniform(.16,.25);ph=r.random()*6;ex=r.uniform(-.1,.4)*h
             for k,o in enumerate((1.,.66,.36)):
@@ -265,7 +273,8 @@ def sahne_ev(hal):
 def cizgili(cx,cy,cz,w,h,d,tilt,p,m='kil3',satir=9,zarf=False,sd=1,g=0.):
     """yastık tablet + çivi yazısı; tilt: geriye yatma, ön yüz -y"""
     p_=lambda v,e:math.copysign(abs(v)**e,v);F=lambda X,Z:d/2*max(0,1-abs(2*X/w)**3.4)**.45*max(0,1-abs(2*Z/h)**3.4)**.45;ct,st=cos(tilt),sin(tilt);cg,sg=cos(g),sin(g)
-    def J(X,Yy,Z):Y2,Z2=Yy*ct+Z*st,-Yy*st+Z*ct;return (cx+X*cg-Y2*sg,cy+X*sg+Y2*cg,cz+Z2)
+    def J(X,Yy,Z):
+        X,Z=X*math.sqrt(max(.1,1-.20*(2*Z/h)**4)),Z*math.sqrt(max(.1,1-.20*(2*X/w)**4));Y2,Z2=Yy*ct+Z*st,-Yy*st+Z*ct;return (cx+X*cg-Y2*sg,cy+X*sg+Y2*cg,cz+Z2)
     t=T();NA,NB=72,40
     for sgn in(-1,1):
         n=len(t.v)
@@ -306,17 +315,17 @@ if ad in('VS','GS','US'):
     p,h,f=YS_(0 if ad=='VS' else 1);kam(p,h,f,20000);genis(ad=='US')
     bitir(dict(mer=(0,0,0),saray=(20,215,hz(20,212)+14),hoyuk=(-60,190,20),mah=(9,-8,5),kaz=(14,-10,1),erc=(-330,4200,700),sok=(0,-20,.2)),**G,YOL=YS_ if ad=='VS' and len(sys.argv)>4 else None)
 elif ad=='KR':   # sokağa giren kervan
-    kam((-1.5,-19.,2.75),(.5,4,2.5),29,20000);arazi();hoyuk_ustu(True);r=random.Random(11)
+    kam((-.75,-19.8,3.05),(.35,-4,1.75),31,20000);arazi();hoyuk_ustu(True);r=random.Random(11)
     for i,(x,y) in enumerate(yerler()):
         if abs(x)<40 and y>-31:kev(x,y,i,0,abs(x)<8)
     sokak(True,-2.1,2.1,-24,106,r);T().kutu(-60,60,-60,-14,-.4,-.05).ob('mah',4)
     for i,(x,y) in enumerate(((.75,-13.4),(-.15,-10.2),(.8,-7.2),(-.2,-4.3),(.7,-1.3),(0,1.8),(.6,4.8))):esek(x,y,.05,-pi/2+.06*(i%3-1),i,True,i)
-    adam(-.55,-14.0,.05,.10,0,1,True);adam(1.65,-11.2,.05,-.25,2,0,True);adam(-1.35,-8.2,.05,.2,4,3,True);adam(1.6,-4.6,.05,-.1,6,0,True);adam(-1.7,-12.2,.05,1.2,1,4,True);adam(-1.75,-5.4,.05,1.4,3,2,True);adam(1.7,1,.05,-1.2,5,0);adam(-1.6,3,.05,.5,8,0)
+    adam(-1.05,-13.6,.05,.16,0,1,True);adam(1.65,-11.2,.05,-.25,2,0,True);adam(-1.35,-8.2,.05,.2,4,3,True);adam(1.6,-4.6,.05,-.1,6,0,True);adam(-1.7,-12.2,.05,1.2,1,4,True);adam(-1.75,-5.4,.05,1.4,3,2,True);adam(1.7,1,.05,-1.2,5,0);adam(-1.6,3,.05,.5,8,0)
     [adam(r.uniform(-1.5,1.5),y,.05,r.random()*6,i,0) for i,y in enumerate((9,13,18,26,35))]
     bitir(dict(bas=(.75,-14.5,1.3),yuk=(.75,-13.4,1.3),kumas=(.42,-13.4,.95),kalay=(-.15,-10.2,1.3),saray=(20,215,34),adam=(-.55,-14,1.5)),gunes=(-.30,-.72,.62),guc=4.2,gg=.95)
 elif ad in('EV','EU','EG','YF','YK'):sahne_ev(ad)
 elif ad=='AR':   # arşiv odası, ön duvarı açık
-    kam((-.5,-6.6,2.15),(.05,1.4,1.35),31,900);r=random.Random(4);T().kutu(-2.6,2.6,-2.4,2.6,-.3,0).ob('mah',43);t=T();t.kutu(-2.6,2.6,2.4,2.9,0,.7).kutu(-2.9,-2.4,-2.4,2.4,0,.7).kutu(2.4,2.9,-2.4,2.4,0,.7).ob('tasb',40);t=T();t.kutu(-2.6,2.6,2.42,2.9,.7,3.1).kutu(-2.9,-2.42,-2.4,2.42,.7,3.1).kutu(2.42,2.9,-2.4,2.42,.7,3.1).ob('kerpic3',41)
+    kam((-.7,-6.9,2.7),(.02,1.0,1.22),41,900);r=random.Random(4);T().kutu(-2.6,2.6,-2.4,2.6,-.3,0).ob('mah',43);t=T();t.kutu(-2.6,2.6,2.4,2.9,0,.7).kutu(-2.9,-2.4,-2.4,2.4,0,.7).kutu(2.4,2.9,-2.4,2.4,0,.7).ob('tasb',40);t=T();t.kutu(-2.6,2.6,2.42,2.9,.7,3.1).kutu(-2.9,-2.42,-2.4,2.42,.7,3.1).kutu(2.42,2.9,-2.4,2.42,.7,3.1).ob('kerpic3',41)
     t=T();[t.kutu(-2.9,2.9,y,y+.22,3.1,3.32) for y in(-2.3,-1.4,-.5,.4,1.3,2.2)];t.ob('ahs2',44);T().kutu(-2.9,2.9,-1.9,2.9,3.33,3.62).ob('dam',42)
     t=T();q=[T(),T(),T()]   # raflar
     for k in range(4):

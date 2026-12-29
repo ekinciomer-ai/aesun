@@ -3,7 +3,7 @@ CB cadde bugün, CD cadde MS 130'lar, CS çamur dolmuş cadde (aynı kamera); CE
 from klasik import *
 for a,c in dict(tasp=(.78,.69,.54),tasp2=(.68,.59,.45),islik=(.13,.10,.09),mrm=(.90,.86,.78),camur=(.52,.40,.27),sac_t=(.62,.52,.42)).items():M[a]=mat(a,c,.9,o=.7)
 karis('ovap',(.66,.58,.38),(.46,.50,.24),.05);karis('tepep',(.55,.50,.32),(.40,.45,.22),.06);karis('meyp',(.76,.68,.52),(.66,.58,.44),.10);karis('cim',(.62,.60,.36),(.45,.52,.24),.12)
-M['su']=mat('su',(.14,.46,.58),.3,o=.5)
+M['su']=mat('su',(.14,.46,.58),.3,o=.5);M['akis']=mat('akis',(.62,.84,.90),.4,o=.3)
 gn=lambda a,b,c:noise.noise(Vector((a,b,c)))
 Y0,Y1=31.,328.;YC=338.   # cadde başı, sonu, çeşme arka duvarı
 def zt(x,y):
@@ -70,7 +70,7 @@ def avlu(eski,det=0):   # at nalı avlu: nişli iki kat duvar
         for k in range(3):seg.append((s*R_,6.4+3.1*k+1.55,-s*pi/2,3.1,s))
         for k in range(3):a=(k+.5)*.315;seg.append((s*R_*cos(a),15.7+R_*sin(a),s*(-pi/2)+s*(-1)*(-a)*1.0,3.05,s))
     r=random.Random(7);w=T();c=T();b=T();pk=0
-    for x,y,g,ge,s in seg:   # yerel: duvar x boyunca, içeriye -y bakar
+    for x,y,_g,ge,s in seg:   # yerel: duvar x boyunca, içeriye -y bakar
         al=math.atan2(x,-(15.7-y)) if y>15.7 else (pi/2 if x>0 else -pi/2);g=-al
         t=L();h=ge/2
         if eski:
@@ -85,7 +85,7 @@ def avlu(eski,det=0):   # at nalı avlu: nişli iki kat duvar
                 Z=(x+(-.18)*-sin(g)*-1,y,z);c_,s_=cos(g),sin(g);X,Yy=x-(.30)*s_,y+(.30)*c_;figur(X,Yy,z,1.95,'heykel',56+pk%3,g,True,((.5,-.3),(.9,.4),(-.3,.8),(.6,.5))[pk%4]);pk+=1
         else:
             H=r.uniform(2.2,4.4);t.duvar(-h,h,0,H,[(-.85,.85,1.25,3.5)] if H>2 else [],0,.7);k=L();k.kutu(-.86,.86,.68,.74,1.2,min(H,3.6));q=L();[q.torna([(.32,0),(.32,.3),(.24,.35),(.23,r.uniform(.8,3.4))],-h,-.62,12) for _ in(0,)]
-        t.tasi(x,y,0,g).ob('mrm' if eski else 'tasp',53);k.tasi(x,y,0,g).ob('sac_t',54);q.tasi(x,y,0,g).ob('mer18',55)
+        pk+=1 if not eski else 0;zf=.006*(seg.index((x,y,_g,ge,s))%3);t.tasi(x,y,zf,g).ob('mrm' if eski else 'tasp',53);k.tasi(x,y,0,g).ob('sac_t',54);q.tasi(x,y,0,g).ob('mer18',55)
     t=T();r=random.Random(4);yy=-3.
     while yy<30.8:
         g_=r.uniform(1.,1.5);x=-9.4
@@ -223,22 +223,22 @@ def cesme(hal):   # Hadrianus dönemi çeşmesi: U plan, iki kat
     T().kutu(-2.2,2.2,yb-1.0,yb+.9,zk,zk+.62).ob('mer18',67);nehir_tanrisi(-.15,yb-.15,zk+.62,1.62,68)
     # havuz, akan su
     t=T();yh=yb-9.6;t.kutu(-5.2,5.2,yh,yh+.4,0,1.05).kutu(-5.19,-4.8,yh+.41,yb-1.81,0,1.05).kutu(4.8,5.19,yh+.41,yb-1.81,0,1.05).kutu(-5.3,5.3,yh-.08,yh+.48,1.05,1.2).kutu(-5.29,-4.7,yh+.49,yb-1.81,1.05,1.195).kutu(4.7,5.29,yh+.49,yb-1.81,1.05,1.195).ob('mer18' if hal==0 else 'mer2',69)
-    T().kutu(-4.8,4.8,yh+.4,yb-1.8,0,.95).ob('su',70);w=T();s2=T();r=random.Random(3);NA,NB=26,30;V=[]
+    T().kutu(-4.8,4.8,yh+.4,yb-1.8,0,.95).ob('su',70);w=T();s2=T();r=random.Random(3);NA,NB=60,30;V=[]
     for q in range(NB+1):   # heykelin altından dökülen su
         v=q/NB
         for k in range(NA+1):u=k/NA*2-1;V.append((u*(1.05+.12*v)+.012*sin(q+k),yb-1.86-.34*v**.5-.03*sin(k*.9+.4*sin(q*.5)),zk+.05-(zk-.90)*v**1.6))
     w.v=list(V);s2.v=list(V);sr=[r.random() for _ in range(NA)]
     for k in range(NA):
-        for q in range(NB):(s2 if sr[k]<.4 else w).f.append((q*(NA+1)+k,q*(NA+1)+k+1,(q+1)*(NA+1)+k+1,(q+1)*(NA+1)+k))
-    w.ob('kopuk',71,False);s2.ob('su2',71,False);T().kutu(-1.05,1.05,yb-1.9,yb-1.0,zk-.02,zk+.07).ob('su2',71)
-    w=T();NA=20;V=[]   # havuzdan kanala
+        for q in range(NB):(s2 if gn(k*.45,q*.07,3)>.16 else w).f.append((q*(NA+1)+k,q*(NA+1)+k+1,(q+1)*(NA+1)+k+1,(q+1)*(NA+1)+k))
+    w.ob('kopuk',71,False);s2.ob('akis',71,False);T().kutu(-1.05,1.05,yb-1.9,yb-1.0,zk-.02,zk+.07).ob('su2',71)
+    w=T();NA=48;V=[]   # havuzdan kanala
     for q in range(NB+1):
         v=q/NB
         for k in range(NA+1):u=k/NA*2-1;V.append((u*.95,yh-.10-.26*v**.5-.02*sin(k*.9),1.22-1.06*v**1.6))
     w.v=list(V);w2=T();w2.v=list(V)
     for k in range(NA):
-        for q in range(NB):(w2 if sr[k]<.5 else w).f.append((q*(NA+1)+k,q*(NA+1)+k+1,(q+1)*(NA+1)+k+1,(q+1)*(NA+1)+k))
-    w.ob('kopuk',72,False);w2.ob('su2',72,False);f=T();[f.torna([(q,.18),(q*.9,.18+q*.4),(.01,.18+q*.7)],r.uniform(-.9,.9),yh-.45-r.random()*.5,8) for q in[r.uniform(.06,.15) for _ in range(24)]];[f.torna([(q,.94),(q*.9,.94+q*.4),(.01,.94+q*.7)],r.uniform(-1.3,1.3),yb-2.4-r.random()*.5,8) for q in[r.uniform(.07,.17) for _ in range(30)]];f.ob('kopuk',72,False)
+        for q in range(NB):(w2 if gn(k*.45,q*.07,8)>.16 else w).f.append((q*(NA+1)+k,q*(NA+1)+k+1,(q+1)*(NA+1)+k+1,(q+1)*(NA+1)+k))
+    w.ob('kopuk',72,False);w2.ob('akis',72,False);f=T();[f.torna([(q,.18),(q*.9,.18+q*.4),(.01,.18+q*.7)],r.uniform(-.9,.9),yh-.45-r.random()*.5,8) for q in[r.uniform(.06,.15) for _ in range(24)]];[f.torna([(q,.94),(q*.9,.94+q*.4),(.01,.94+q*.7)],r.uniform(-1.3,1.3),yb-2.4-r.random()*.5,8) for q in[r.uniform(.07,.17) for _ in range(30)]];f.ob('kopuk',72,False)
     t=T();r=random.Random(9);y=yh-10   # çeşme önü döşeme
     T().kutu(-10.6,10.6,Y1+1.9,yb+.1,-1.2,.0).ob('yer',1)
 def surlar(eski):
@@ -311,6 +311,18 @@ def ortu(eski):   # kent dokusu
     if eski:   # akropol üstünde yapılar
         for i in range(24):x,y=r.uniform(-75,60),r.uniform(402,440);ev(x,y,zt(x,y),10,8,5,r.choice((0,pi/2)),100+3*(i%50),('siva','duvar')[i%2])
 M['cam_y']=mat('cam_y',(.20,.30,.12),.95,o=3)
+def sac_ac(x,y,z,g,b,n0):
+    import bmesh
+    for o in OB[n0:]:
+        if o.data.materials[0]!=M['sac']:continue
+        bm=bmesh.new();bm.from_mesh(o.data);c,s=cos(g),sin(g);bmesh.ops.delete(bm,geom=[v for v in bm.verts if -(v.co.x-x)*s+(v.co.y-y)*c<b*.020 and v.co.z-z<b*.950],context='VERTS');bm.to_mesh(o.data);bm.free()
+def yuzc(x,y,z,g,b):
+    t=L();[t.torna([(.001,-.011),(.011,0),(.001,.011)],s*b*.0185,-b*.0525,8) for s in(-1,1)];t.v=[(X,Y,Z+b*.922) for X,Y,Z in t.v]
+    for s in(-1,1):t.kutu(*sorted((s*b*.008,s*b*.032)),-b*.0555,-b*.046,b*.9345,b*.9385)
+    t.kutu(-b*.011,b*.011,-b*.0545,-b*.045,b*.8885,b*.8915);t.tasi(x,y,z,g).ob('sac',98);t=L();kapsul(t,(0,-b*.052,b*.925),(0,-b*.063,b*.904),.007,.013,7);t.tasi(x,y,z,g).ob('ten',98,False)
+def yakin(x,y,z,g,renk,pid,kol,b,ortu=None):   # yüzü açık, yakın plan kişi
+    n0=len(OB);insan(x,y,z,g,renk,pid,kol,b,0,.03,1.0);sac_ac(x,y,z,g,b,n0)
+    if ortu:t=L();t.torna([(b*.085,b*.74),(b*.080,b*.84),(b*.068,b*.93),(b*.050,b*.985),(.004,b*1.005)],0,b*.022,16,lambda a,q:1 if sin(a)>-.40 else .52);t.tasi(x,y,z,g).ob(ortu,pid,False)
 def halk(n,y0,y1,r,xm=9.):
     for i in range(n):
         x=r.choice((-1,1))*r.uniform(2.3,xm);y=r.uniform(y0,y1);kisi(x,y,.05,(0,pi)[i%2]+r.uniform(-.5,.5),i)
@@ -331,10 +343,9 @@ elif ad in('KP','KC'):
     bitir(dict(k1=(-KX,-KR,3.4),k2=(-KX,-KR,11.6),k3=(-KX,-KR,15.6),kd=(KX,-3,12),avlu=(0,17,.2),nis=(9.0,17,7),tak=(0,25.4,9),kap=(0,0,1)),**G)
 elif ad=='AV':   # avlu içi: Plancia Magna ve maiyeti
     kam((-4.6,8.2,2.3),(4.0,19.6,4.5),27,20000);arazi(True);avlu(True);tak(True);cadde(0);halk(26,Y0+3,110,r)
-    insan(.9,13.8,.05,-.35,'beyaz',95,((.55,.28),(.3,-.2)),1.68,0,.03,1.0);t=T();t.torna([(.105,1.50),(.135,1.44),(.13,1.60),(.10,1.71),(.01,1.75)],.9,13.86,14);t.ob('krem',95,False)
-    insan(-.4,15.2,.05,-.1,'mor',94,((.4,.0),(.1,-.5)),1.62,0,.03,1.0);insan(2.3,15.4,.05,-.6,'krem',93,((.3,.2),(.4,.1)),1.74,0,.03,1.0);insan(3.8,13.6,.05,-1.2,'mavi',92,((.6,.4),(.1,-.5)),1.75,0,.04,.9)
+    yakin(.9,13.4,.05,-.62,'beyaz',95,((.55,.05),(.1,-.5)),1.66,'krem');yakin(-1.0,15.0,.05,.15,'mor',94,((.35,.0),(.1,-.5)),1.62,'mor');yakin(2.75,15.6,.05,-.75,'k4',93,((.3,.1),(.1,-.5)),1.74);yakin(4.1,13.4,.05,-1.3,'mavi',92,((.5,.2),(.1,-.5)),1.75)
     for i,(x,y,g) in enumerate(((-3.4,18,2.6),(-4.5,17.2,-.6),(5.2,18.6,2.8),(.3,22.8,.2),(-1.6,23.4,3.))):kisi(x,y,.05,g,i+2)
-    bitir(dict(pm=(.9,13.7,1.55),h1=(9.3,14.1,8.),h2=(9.3,14.1,2.4),h3=(7.8,21.,8.),tak=(0,25.4,6),nis=(9.3,11,2.4)),gunes=(-.62,-.60,.62),guc=4.2,gg=1.05)
+    bitir(dict(pm=(.9,13.4,1.2),h1=(9.3,14.1,8.),h2=(9.3,14.1,2.4),h3=(7.8,21.,8.),tak=(0,25.4,6),nis=(9.3,11,2.4)),gunes=(-.62,-.60,.62),guc=4.2,gg=1.05)
 elif ad in('CB','CD','CS'):
     hal={'CD':0,'CB':1,'CS':2}[ad];kam((-3.3,42.,5.3),(.9,69.,.9),27,20000);arazi(hal==0);cadde(hal);cesme(0 if hal==0 else 1);ortu(hal==0)
     if hal==0:

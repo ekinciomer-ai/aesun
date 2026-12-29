@@ -55,9 +55,11 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:6px;borde
     <div class="cubuk">
       <button id="kameraBtn">📷 Kamera</button>
       <label class="dugme">🎞 Video seç<input type="file" id="videoDosya" accept="video/*"></label>
+      <label class="dugme">🖼 Foto seç<input type="file" id="fotoDosya" accept="image/*"></label>
       <button id="durBtn" disabled>⏸ Durdur</button>
       <button id="alanBtn">🔍 Alan seç</button>
       <button id="cizgiBtn">📏 Sayım çizgisi</button>
+      <button id="olcBtn">📐 Ölç</button>
       <button id="kayitBtn" disabled>⏺ Kaydet</button>
       <button id="sifirBtn">↺ Sıfırla</button>
     </div>
@@ -71,11 +73,21 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:6px;borde
       <div class="cips" id="hedefler"></div>
       <div class="ipucu">Bulut ve yeşil alan renge göre boyanır. Domates, erik gibi diğer nesneler için ana sayfadaki Fotoğraf / Video bölümünü kullan.</div>
     </div>
+    <div class="kart" id="olcKart" style="display:none;border-color:#7CF7FF">
+      <h3>📐 Mesafe ölçümü</h3>
+      <div id="olcAdim" style="font-size:14px"></div>
+      <div class="satir" id="refSatir" style="display:none;margin-top:8px"><label>Gerçek uzunluk <input type="number" id="refMetre" min="0.01" step="0.01" value="1" style="width:90px;padding:7px;border-radius:8px;border:1px solid #3A4049;background:#252A31;color:#fff"> m</label><button id="refTamam" style="background:#7CF7FF;color:#111;border:0;border-radius:8px;padding:8px 12px;font-weight:700">Tamam</button></div>
+      <div class="cubuk"><button id="olcYeniRef">↺ Yeni referans</button><button id="olcTemizle">🧹 Ölçümleri sil</button><button id="olcBitir">✔ Bitir</button></div>
+      <div class="ipucu">Ölçülen noktalar referansla <b>aynı düzlemde ve kameraya aynı uzaklıkta</b> olmalı (ör. aynı duvar, aynı panel sırası, yer düzlemine dik çekilmiş fotoğraf). Eğik çekimde sonuç sapar.</div>
+    </div>
     <div class="kart">
       <h3>Ayarlar</h3>
       <div class="satir" style="margin-bottom:10px"><span style="font-size:14px">Model</span>
         <div class="seg" id="modelSec"><button data-v="lite0" class="on">Hızlı</button><button data-v="lite2">Hassas</button></div></div>
       <div class="satir"><label>Güven <input type="range" id="esik" min="0.2" max="0.7" step="0.05" value="0.4"><span id="esikYazi">0.40</span></label></div>
+      <div class="satir" style="margin-top:10px"><label><input type="checkbox" id="uzakGoster" checked> Kameraya uzaklığı göster (yaklaşık)</label></div>
+      <div class="satir" style="margin-top:6px"><label>Görüş açısı <input type="range" id="fov" min="40" max="100" step="1" value="70"><span id="fovYazi">70°</span></label><button id="kalibreBtn" style="background:#252A31;color:#fff;border:1px solid #3A4049;border-radius:8px;padding:7px 10px">🎯 Ayarla</button></div>
+      <div class="ipucu">Uzaklık, türün ortalama boyuna göre tahmin edilir (insan 1,70 m, araba 1,50 m…), ±%25 sapabilir. Daha doğru sonuç için <b>🎯 Ayarla</b>: uzaklığını bildiğin bir insana/araca dokun, gerçek metreyi yaz.</div>
       <div class="ipucu">Güveni düşürürsen daha çok şey bulur ama yanlışlar artar. “Hassas” model uzaktaki ve küçük nesnelerde daha iyidir, ama daha yavaştır.</div>
     </div>
     <div class="kart">
@@ -92,22 +104,24 @@ const $ = id => document.getElementById(id);
 const SAHTE = new URLSearchParams(location.search).has('sahte'), YAVAS = +(new URLSearchParams(location.search).get('yavas') || 0);
 // MediaPipe COCO adları -> Türkçe hedefler
 const HEDEF = [
-  {ad: 'araç', sinif: ['car', 'truck', 'bus', 'motorcycle'], on: true, r: '#FF4040'},
-  {ad: 'insan', sinif: ['person'], on: true, r: '#00C4FF'},
-  {ad: 'bisiklet', sinif: ['bicycle'], r: '#FFB633'},
-  {ad: 'tavuk/kuş', sinif: ['bird'], r: '#FF7633'},
-  {ad: 'koyun', sinif: ['sheep'], r: '#E8E8E8'},
-  {ad: 'inek', sinif: ['cow'], r: '#CD3AFF'},
-  {ad: 'at', sinif: ['horse'], r: '#B88A5A'},
-  {ad: 'köpek', sinif: ['dog'], r: '#00D6C1'},
-  {ad: 'kedi', sinif: ['cat'], r: '#FF39C9'},
-  {ad: 'elma', sinif: ['apple'], r: '#FF3355'},
-  {ad: 'portakal', sinif: ['orange'], r: '#FF9900'},
+  {ad: 'araç', boy: 1.5, sinif: ['car', 'truck', 'bus', 'motorcycle'], on: true, r: '#FF4040'},
+  {ad: 'insan', boy: 1.7, sinif: ['person'], on: true, r: '#00C4FF'},
+  {ad: 'bisiklet', boy: 1.05, sinif: ['bicycle'], r: '#FFB633'},
+  {ad: 'tavuk/kuş', boy: 0.4, sinif: ['bird'], r: '#FF7633'},
+  {ad: 'koyun', boy: 0.8, sinif: ['sheep'], r: '#E8E8E8'},
+  {ad: 'inek', boy: 1.4, sinif: ['cow'], r: '#CD3AFF'},
+  {ad: 'at', boy: 1.6, sinif: ['horse'], r: '#B88A5A'},
+  {ad: 'köpek', boy: 0.55, sinif: ['dog'], r: '#00D6C1'},
+  {ad: 'kedi', boy: 0.25, sinif: ['cat'], r: '#FF39C9'},
+  {ad: 'elma', boy: 0.08, sinif: ['apple'], r: '#FF3355'},
+  {ad: 'portakal', boy: 0.08, sinif: ['orange'], r: '#FF9900'},
   {ad: 'bulut', piksel: 'bulut', r: '#FF5577'},
   {ad: 'yeşil alan', piksel: 'yesil', r: '#4CFB12'},
 ];
 const tuval = $('tuval'), cx = tuval.getContext('2d');
-const video = document.createElement('video'); video.playsInline = true; video.muted = true; window.__goz = () => ({rs: video.readyState, p: video.paused, t: video.currentTime, calisiyor, w: video.videoWidth});
+const video = document.createElement('video'); video.playsInline = true; video.muted = true;
+const foto = new Image(); let fotoMu = false;
+const kaynakEl = () => fotoMu ? foto : video, kW = () => fotoMu ? foto.naturalWidth : video.videoWidth, kH = () => fotoMu ? foto.naturalHeight : video.videoHeight, hazir = () => fotoMu ? foto.complete && foto.naturalWidth > 0 : video.readyState >= 2 && video.videoWidth > 0; window.__goz = () => ({rs: video.readyState, p: video.paused, t: video.currentTime, calisiyor, w: video.videoWidth});
 let detektor = null, kullanilan = '', modelAd = 'lite0', calisiyor = false, kaynak = null, akis = null;
 let cizgi = [], cizgiModu = false, kayit = null, kayitParca = [];
 let izler = [], sonrakiId = 1, toplam = {}, gecis = {ileri: 0, geri: 0}, gunluk = [], sonGunluk = 0;
@@ -165,7 +179,7 @@ function durdurKaynak() {
 }
 $('kameraBtn').onclick = async () => {
   try {
-    durum('Kamera açılıyor…'); durdurKaynak();
+    durum('Kamera açılıyor…'); fotoMu = false; durdurKaynak();
     akis = await navigator.mediaDevices.getUserMedia({video: {facingMode: {ideal: 'environment'}, width: {ideal: 1920}, height: {ideal: 1080}}, audio: false});
     video.srcObject = akis; sifirla(); await baslat('kamera'); zoomHazirla(); durum('');
   } catch (e) { durum('Kamera açılamadı: ' + e.message + ' (tarayıcı izni gerekli)'); }
@@ -173,20 +187,26 @@ $('kameraBtn').onclick = async () => {
 $('videoDosya').onchange = async () => {
   const f = $('videoDosya').files[0]; if (!f) return;
   const url = URL.createObjectURL(f);
-  durdurKaynak(); video.src = url; video.loop = false; sifirla();
+  fotoMu = false; durdurKaynak(); durum(''); if (olcumModu) olcumBitir(); video.src = url; video.loop = false; sifirla();
   await new Promise(r => video.onloadeddata = r);
   await baslat('dosya'); zoomHazirla();
+};
+$('fotoDosya').onchange = async () => {
+  const f = $('fotoDosya').files[0]; if (!f) return;
+  durdurKaynak(); fotoMu = true; sifirla();
+  foto.src = URL.createObjectURL(f); await foto.decode().catch(() => {});
+  await baslat('foto'); zoomHazirla(); durum('Fotoğraf açıldı. Mesafe için 📐 Ölç.');
 };
 video.onended = () => { if (kaynak === 'dosya') { calisiyor = false; $('durBtn').textContent = '▶ Baştan'; durum('Video bitti. Sonuçlar sağda; ⏺ ile kaydettiysen indirilir.'); kayitBitir(); } };
 $('durBtn').onclick = async () => {
   if (calisiyor) { calisiyor = false; video.pause(); $('durBtn').textContent = '▶ Devam'; }
-  else { if (video.ended) { video.currentTime = 0; sifirla(); } await video.play().catch(() => {}); calisiyor = true; $('durBtn').textContent = '⏸ Durdur'; requestAnimationFrame(dongu); }
+  else { if (olcumModu) olcumBitir(); if (fotoMu) { calisiyor = true; $('durBtn').textContent = '⏸ Durdur'; requestAnimationFrame(dongu); return; } if (video.ended) { video.currentTime = 0; sifirla(); } await video.play().catch(() => {}); calisiyor = true; $('durBtn').textContent = '⏸ Durdur'; requestAnimationFrame(dongu); }
 };
 $('sifirBtn').onclick = () => sifirla();
 function sifirla() { izler = []; sonrakiId = 1; toplam = {}; gecis = {ileri: 0, geri: 0}; gunluk = []; sonGunluk = 0; tabloGuncelle(); }
 
 // ---------------- çizgi
-$('cizgiBtn').onclick = () => { alanModu = false; $('alanBtn').classList.toggle('on', !!alan); cizgiModu = !cizgiModu; $('cizgiBtn').classList.toggle('on', cizgiModu); if (cizgiModu) { cizgi = []; durum('Görüntüde çizginin iki ucuna dokun.'); } else durum(''); };
+$('cizgiBtn').onclick = () => { if (olcumModu) olcumBitir(); alanModu = false; $('alanBtn').classList.toggle('on', !!alan); cizgiModu = !cizgiModu; $('cizgiBtn').classList.toggle('on', cizgiModu); if (cizgiModu) { cizgi = []; durum('Görüntüde çizginin iki ucuna dokun.'); } else durum(''); };
 tuval.addEventListener('pointerdown', e => {
   if (!cizgiModu) return;
   const r = tuval.getBoundingClientRect();
@@ -234,13 +254,88 @@ function takip(bulgular, now, bolge) {
   izler = izler.filter(t => (now - t.sonGor) < (t.onayli ? 1800 : 600) && t.kacirma < (t.onayli ? 8 : 2));
 }
 
+// ---------------- mesafe: kameraya uzaklık (iğne deliği modeli) ve cetvel ölçümü
+let fov = 70, olcumModu = false, kalibreModu = false, olcRef = null, olcOlcek = 0, olcNoktalar = [], olcCizgiler = [], sonKare = null;
+try { const k = JSON.parse(localStorage.getItem('aegoz_fov') || 'null'); if (k) fov = k; } catch (e) {}
+$('fov').value = Math.round(fov); $('fovYazi').textContent = Math.round(fov) + '°';
+$('fov').oninput = () => { fov = +$('fov').value; $('fovYazi').textContent = fov + '°'; try { localStorage.setItem('aegoz_fov', JSON.stringify(fov)); } catch (e) {} };
+function odakPx() {   // ekran tuvali piksel cinsinden odak uzaklığı; yakınlaştırma odak uzaklığını büyütür
+  const z = donanimZoom ? +$('zoom').value || 1 : dz;
+  return (tuval.width / 2) / Math.tan((fov * Math.PI / 180) / 2) * z;
+}
+function uzaklik(t) {
+  if (!t.hedef.boy) return null;
+  const [x0, y0, x1, y1] = t.kutu, h = y1 - y0, kenar = 3;
+  if (h < 8 || y0 <= kenar || y1 >= tuval.height - kenar) return null;   // kenardan kesilen kutu yanıltır
+  return odakPx() * t.hedef.boy / h;
+}
+const mYaz = m => m >= 100 ? Math.round(m) + ' m' : m >= 10 ? m.toFixed(1) + ' m' : m >= 1 ? m.toFixed(2) + ' m' : Math.round(m * 100) + ' cm';
+function olcAdimYaz() {
+  $('olcAdim').innerHTML = !olcOlcek
+    ? (olcNoktalar.length < 2 ? '<b>1)</b> Boyunu bildiğin bir şeyin <b>iki ucuna</b> dokun (ör. panel, kapı, metre şerit).' : '<b>2)</b> Bu uzunluğun gerçek değerini yaz, <b>Tamam</b>\'a bas.')
+    : '<b>3)</b> Ölçmek istediğin <b>iki noktaya</b> dokun. İstediğin kadar ölçüm ekleyebilirsin.';
+  $('refSatir').style.display = !olcOlcek && olcNoktalar.length === 2 ? 'flex' : 'none';
+}
+function olcCiz() {   // durdurulmuş kare + ölçüm çizgileri
+  if (!sonKare) return;
+  cx.putImageData(sonKare, 0, 0);
+  const k = Math.max(2, tuval.width / 450), f = Math.max(14, tuval.width / 48);
+  cx.font = `700 ${f}px system-ui`; cx.lineCap = 'round';
+  const cizgiCiz = (p, q, renk, yazi) => {
+    cx.strokeStyle = 'rgba(0,0,0,.6)'; cx.lineWidth = k * 3; cx.beginPath(); cx.moveTo(...p); cx.lineTo(...q); cx.stroke();
+    cx.strokeStyle = renk; cx.lineWidth = k * 1.6; cx.beginPath(); cx.moveTo(...p); cx.lineTo(...q); cx.stroke();
+    [p, q].forEach(n => { cx.fillStyle = renk; cx.beginPath(); cx.arc(n[0], n[1], k * 3, 0, 7); cx.fill(); });
+    if (yazi) { const m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], w = cx.measureText(yazi).width + 12;
+      cx.fillStyle = 'rgba(0,0,0,.75)'; cx.fillRect(m[0] - w / 2, m[1] - f - 10, w, f + 8); cx.fillStyle = renk; cx.fillText(yazi, m[0] - w / 2 + 6, m[1] - 8); }
+  };
+  if (olcRef) cizgiCiz(olcRef[0], olcRef[1], '#FFE500', olcOlcek ? 'ref ' + mYaz(+$('refMetre').value) : '');
+  olcCizgiler.forEach(([p, q]) => cizgiCiz(p, q, '#7CF7FF', mYaz(Math.hypot(q[0] - p[0], q[1] - p[1]) * olcOlcek)));
+  if (olcNoktalar.length === 1 || (olcOlcek && olcNoktalar.length)) { const n = olcNoktalar[olcNoktalar.length - 1]; cx.fillStyle = olcOlcek ? '#7CF7FF' : '#FFE500'; cx.beginPath(); cx.arc(n[0], n[1], k * 3, 0, 7); cx.fill(); }
+}
+function olcumBaslat() {
+  if (!hazir()) { durum('Önce kamera, video ya da fotoğraf aç.'); return; }
+  if (calisiyor) { calisiyor = false; if (!fotoMu) video.pause(); $('durBtn').textContent = '▶ Devam'; }
+  if (fotoMu) { const P = pencere(); cx.drawImage(foto, P[0], P[1], P[2], P[3], 0, 0, tuval.width, tuval.height); }
+  sonKare = cx.getImageData(0, 0, tuval.width, tuval.height);
+  olcumModu = true; alanModu = cizgiModu = kalibreModu = false; $('olcBtn').classList.add('on'); $('olcKart').style.display = 'block';
+  olcNoktalar = []; if (!olcOlcek) olcRef = null; olcAdimYaz(); olcCiz();
+  $('olcKart').scrollIntoView({behavior: 'smooth', block: 'nearest'});
+}
+function olcumBitir() { olcumModu = false; $('olcBtn').classList.remove('on'); $('olcKart').style.display = 'none'; durum('Ölçüm bitti. ▶ Devam ile analize dönebilirsin.'); }
+$('olcBtn').onclick = () => olcumModu ? olcumBitir() : olcumBaslat();
+$('olcBitir').onclick = olcumBitir;
+$('olcTemizle').onclick = () => { olcCizgiler = []; olcNoktalar = []; olcCiz(); };
+$('olcYeniRef').onclick = () => { olcRef = null; olcOlcek = 0; olcNoktalar = []; olcCizgiler = []; olcAdimYaz(); olcCiz(); };
+$('refTamam').onclick = () => {
+  const m = +$('refMetre').value; if (!(m > 0) || !olcRef) return;
+  olcOlcek = m / Math.hypot(olcRef[1][0] - olcRef[0][0], olcRef[1][1] - olcRef[0][1]); olcNoktalar = []; olcAdimYaz(); olcCiz();
+};
+tuval.addEventListener('pointerdown', e => {
+  if (!olcumModu && !kalibreModu) return;
+  const r = tuval.getBoundingClientRect(), p = [(e.clientX - r.left) / r.width * tuval.width, (e.clientY - r.top) / r.height * tuval.height];
+  if (kalibreModu) {
+    const t = izler.filter(t => t.onayli && t.hedef.boy).find(t => p[0] >= t.kutu[0] && p[0] <= t.kutu[2] && p[1] >= t.kutu[1] && p[1] <= t.kutu[3]);
+    if (!t) { durum('Bir insanın ya da aracın kutusuna dokun.'); return; }
+    const m = parseFloat((window.prompt(`Bu ${t.hedef.ad} kameradan kaç metre uzakta?`, '10') || '').replace(',', '.'));
+    if (m > 0) { const h = t.kutu[3] - t.kutu[1], z = donanimZoom ? +$('zoom').value || 1 : dz, f = m * h / t.hedef.boy / z;
+      fov = Math.max(20, Math.min(120, 2 * Math.atan((tuval.width / 2) / f) * 180 / Math.PI)); $('fov').value = Math.round(fov); $('fovYazi').textContent = Math.round(fov) + '°';
+      try { localStorage.setItem('aegoz_fov', JSON.stringify(fov)); } catch (e) {} durum(`Ayarlandı: görüş açısı ${Math.round(fov)}°. Bu telefon için kaydedildi.`); }
+    kalibreModu = false; $('kalibreBtn').classList.remove('on'); return;
+  }
+  olcNoktalar.push(p);
+  if (!olcOlcek) { if (olcNoktalar.length > 2) olcNoktalar = [p]; if (olcNoktalar.length === 2) olcRef = [olcNoktalar[0], olcNoktalar[1]]; }
+  else if (olcNoktalar.length === 2) { olcCizgiler.push([olcNoktalar[0], olcNoktalar[1]]); olcNoktalar = []; }
+  olcAdimYaz(); olcCiz();
+});
+$('kalibreBtn').onclick = () => { if (!calisiyor) { durum('Önce kamerayı ya da videoyu oynat; bir insan/araç işaretlenince ona dokun.'); return; } kalibreModu = !kalibreModu; olcumModu = alanModu = cizgiModu = false; $('kalibreBtn').classList.toggle('on', kalibreModu); durum(kalibreModu ? 'Uzaklığını bildiğin bir insanın ya da aracın kutusuna dokun.' : ''); };
+
 // ---------------- renkle bölge (bulut / yeşil alan), küçük kopyada hesaplanır
 const kucuk = document.createElement('canvas'), kx = kucuk.getContext('2d', {willReadFrequently: true});
 const maskeT = document.createElement('canvas'), mx = maskeT.getContext('2d');
 function pikselAnaliz(tur, renk) {
   const W = 192, H = Math.round(192 * tuval.height / tuval.width);
   kucuk.width = maskeT.width = W; kucuk.height = maskeT.height = H;
-  const P = pencere(); kx.drawImage(video, P[0], P[1], P[2], P[3], 0, 0, W, H);
+  const P = pencere(); kx.drawImage(kaynakEl(), P[0], P[1], P[2], P[3], 0, 0, W, H);
   const d = kx.getImageData(0, 0, W, H).data, m = mx.createImageData(W, H), md = m.data;
   const [rr, gg, bb] = [parseInt(renk.slice(1, 3), 16), parseInt(renk.slice(3, 5), 16), parseInt(renk.slice(5, 7), 16)];
   let say = 0;
@@ -261,7 +356,7 @@ const ara = document.createElement('canvas'), ax = ara.getContext('2d');
 const EN_FAZLA = 1280;          // ekran tuvali en çok bu genişlikte (4K videoda bile akıcı)
 let sonT = performance.now(), sonAramaT = 0, parcaNo = 0, aramaSay = 0, aramaHiz = 0, sonFpsYaz = 0;
 let alan = null, alanModu = false, alanCiz = null, dz = 1, donanimZoom = false;
-function pencere() { const vw = video.videoWidth / dz, vh = video.videoHeight / dz; return [(video.videoWidth - vw) / 2, (video.videoHeight - vh) / 2, vw, vh]; }
+function pencere() { const vw = kW() / dz, vh = kH() / dz; return [(kW() - vw) / 2, (kH() - vh) / 2, vw, vh]; }
 const girisBoyu = () => modelAd === 'lite2' ? 448 : 320;
 function parcalar() {
   // alan yoksa tüm kare tek parça; alan varsa model giriş boyunun ~1.5 katı parçalara bölünür (en çok 3x3)
@@ -279,7 +374,7 @@ function nesneAra(now, p) {
   const pw = p[2] - p[0], ph = p[3] - p[1], k = Math.min(640, Math.max(girisBoyu(), Math.round(pw * sx))) / pw;
   const W = Math.round(pw * k), H = Math.round(ph * k);
   if (ara.width !== W || ara.height !== H) { ara.width = W; ara.height = H; }
-  ax.drawImage(video, P[0] + p[0] * sx, P[1] + p[1] * sy, pw * sx, ph * sy, 0, 0, W, H);
+  ax.drawImage(kaynakEl(), P[0] + p[0] * sx, P[1] + p[1] * sy, pw * sx, ph * sy, 0, 0, W, H);
   if (detektor.sahte) return sahteBul(p);
   const r = detektor.detectForVideo(ara, now);
   return r.detections.map(d => { const c = d.categories[0], bb = d.boundingBox, h = sinifHedef[c.categoryName];
@@ -287,10 +382,10 @@ function nesneAra(now, p) {
 }
 function dongu(now) {
   if (!calisiyor) return;
-  if (video.readyState >= 2 && video.videoWidth) {
-    const s = Math.min(1, EN_FAZLA / video.videoWidth), TW = Math.round(video.videoWidth * s), TH = Math.round(video.videoHeight * s);
+  if (hazir()) {
+    const s = Math.min(1, EN_FAZLA / kW()), TW = Math.round(kW() * s), TH = Math.round(kH() * s);
     if (tuval.width !== TW || tuval.height !== TH) { tuval.width = TW; tuval.height = TH; cizgi = []; alan = null; }
-    const P = pencere(); cx.drawImage(video, P[0], P[1], P[2], P[3], 0, 0, TW, TH);
+    const P = pencere(); cx.drawImage(kaynakEl(), P[0], P[1], P[2], P[3], 0, 0, TW, TH);
     // arama sıklığı: aramanın sürdüğü kadar ara ver (ekran kareleri arada akar); en sık 30/sn
     const bekle = Math.max(33, tespitMs * 1.5);
     if (detektor && Object.keys(sinifHedef).length && now - sonAramaT >= bekle) {
@@ -319,7 +414,7 @@ function dongu(now) {
 const tuvalNokta = e => { const r = tuval.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * tuval.width, (e.clientY - r.top) / r.height * tuval.height]; };
 $('alanBtn').onclick = () => {
   if (alan) { alan = null; $('alanBtn').textContent = '🔍 Alan seç'; $('alanBtn').classList.remove('on'); izler = []; durum('Alan kaldırıldı, tüm görüntü taranıyor.'); return; }
-  alanModu = !alanModu; cizgiModu = false; $('cizgiBtn').classList.remove('on'); $('alanBtn').classList.toggle('on', alanModu);
+  if (olcumModu) olcumBitir(); alanModu = !alanModu; cizgiModu = false; $('cizgiBtn').classList.remove('on'); $('alanBtn').classList.toggle('on', alanModu);
   durum(alanModu ? 'Parmağını görüntüde sürükleyerek aranacak bölgeyi çiz.' : '');
 };
 let alanBas = null;
@@ -356,7 +451,7 @@ function ciz() {
   const anlik = {};
   izler.filter(t => t.onayli && now_() - t.sonGor < 700).forEach(t => {
     const [x0, y0, x1, y1] = t.kutu; cx.strokeStyle = t.hedef.r; cx.strokeRect(x0, y0, x1 - x0, y1 - y0);
-    const yazi = `#${t.no}`, w = cx.measureText(yazi).width + 8;
+    const u = $('uzakGoster').checked ? uzaklik(t) : null, yazi = `#${t.no}` + (u ? ' · ' + mYaz(u) : ''), w = cx.measureText(yazi).width + 8;
     cx.fillStyle = t.hedef.r; cx.fillRect(x0, Math.max(0, y0 - f - 6), w, f + 6);
     cx.fillStyle = '#000'; cx.fillText(yazi, x0 + 4, Math.max(f, y0 - 5));
     anlik[t.hedef.ad] = (anlik[t.hedef.ad] || 0) + 1;
@@ -407,7 +502,7 @@ function indir(blob, ad) { const a = document.createElement('a'); a.href = URL.c
 // ---------------- yalnız deneme: ?sahte ile kırmızı lekeleri "araç" sayar
 function sahteBul(parca) {
   if (YAVAS) { const t = performance.now(); while (performance.now() - t < YAVAS) {} }
-  const W = 160, H = Math.round(160 * tuval.height / tuval.width), P = pencere(); kucuk.width = W; kucuk.height = H; kx.drawImage(video, P[0], P[1], P[2], P[3], 0, 0, W, H);
+  const W = 160, H = Math.round(160 * tuval.height / tuval.width), P = pencere(); kucuk.width = W; kucuk.height = H; kx.drawImage(kaynakEl(), P[0], P[1], P[2], P[3], 0, 0, W, H);
   const d = kx.getImageData(0, 0, W, H).data, g = new Uint8Array(W * H), out = [];
   for (let i = 0; i < W * H; i++) g[i] = d[i * 4] > 150 && d[i * 4 + 1] < 80 ? 1 : 0;
   for (let i = 0; i < W * H; i++) if (g[i]) { let x0 = 1e9, y0 = 1e9, x1 = 0, y1 = 0, st = [i]; g[i] = 0; while (st.length) { const p = st.pop(), x = p % W, y = (p / W) | 0; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); for (const q of [p - 1, p + 1, p - W, p + W]) if (q >= 0 && q < W * H && g[q]) { g[q] = 0; st.push(q); } }

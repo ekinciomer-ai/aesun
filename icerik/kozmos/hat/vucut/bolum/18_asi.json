@@ -10,6 +10,40 @@
    "en": [
     "A vaccine shows your body a germ's ID card.",
     "So when the real germ arrives, your defenses already know it."
+   ],
+   "etiket": [
+    [
+     "kim",
+     "mikrobun kimliği",
+     "the germ's ID",
+     0.14,
+     0.46,
+     -70,
+     330
+    ],
+    [
+     "mik",
+     "gerçek mikrop",
+     "the real germ",
+     0.7,
+     0.95,
+     110,
+     -300
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "isik"
+    ],
+    [
+     0.6,
+     "vurus"
+    ],
+    [
+     0.84,
+     "isik"
+    ]
    ]
   },
   "v2": {
@@ -20,6 +54,40 @@
    "en": [
     "The needle leaves a weakened germ, or just a small piece of it, in your arm muscle.",
     "That piece is called an antigen. It won't make you sick, but it looks foreign."
+   ],
+   "etiket": [
+    [
+     "kas",
+     "kas",
+     "muscle",
+     0.18,
+     0.36,
+     -60,
+     330
+    ],
+    [
+     "ant",
+     "antijen",
+     "antigen",
+     0.56,
+     0.9,
+     120,
+     -320
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "yirt"
+    ],
+    [
+     0.3,
+     "islak"
+    ],
+    [
+     0.46,
+     "islak"
+    ]
    ]
   },
   "v8": {
@@ -30,6 +98,44 @@
    "en": [
     "Guard cells arrive, and swallow the pieces.",
     "Then they display them on their surface, like flags."
+   ],
+   "etiket": [
+    [
+     "nob",
+     "nöbetçi hücre",
+     "guard cell",
+     0.08,
+     0.42,
+     -90,
+     340
+    ],
+    [
+     "ant",
+     "antijen bayrağı",
+     "antigen flag",
+     0.7,
+     0.96,
+     100,
+     -320
+    ]
+   ],
+   "efekt": [
+    [
+     0.18,
+     "islak"
+    ],
+    [
+     0.32,
+     "islak"
+    ],
+    [
+     0.6,
+     "isik"
+    ],
+    [
+     0.72,
+     "isik"
+    ]
    ]
   },
   "v3": {
@@ -40,6 +146,49 @@
    "en": [
     "The guards slip into a lymph vessel, and head for the lymph node in your armpit.",
     "There, they show the flag to passing T cells."
+   ],
+   "etiket": [
+    [
+     "lenf",
+     "lenf damarı",
+     "lymph vessel",
+     0.1,
+     0.34,
+     -90,
+     -320
+    ],
+    [
+     "dug",
+     "lenf düğümü",
+     "lymph node",
+     0.46,
+     0.68,
+     110,
+     -300
+    ],
+    [
+     "th",
+     "T hücresi",
+     "T cell",
+     0.74,
+     0.97,
+     -90,
+     340
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "islak"
+    ],
+    [
+     0.42,
+     "isik"
+    ],
+    [
+     0.7,
+     "tik"
+    ]
    ]
   },
   "v4": {
@@ -50,6 +199,62 @@
    "en": [
     "Out of a million T cells, a hundred at most recognize it.",
     "The one that fits wakes up, and multiplies fast."
+   ],
+   "etiket": [
+    [
+     "bay",
+     "bayrak",
+     "flag",
+     0.04,
+     0.26,
+     100,
+     -330
+    ],
+    [
+     "th",
+     "eşleşen T hücresi",
+     "matching T cell",
+     0.34,
+     0.6,
+     100,
+     340
+    ]
+   ],
+   "efekt": [
+    [
+     0.3,
+     "isik"
+    ],
+    [
+     0.48,
+     "patla"
+    ],
+    [
+     0.6,
+     "patla"
+    ],
+    [
+     0.72,
+     "patla"
+    ],
+    [
+     0.84,
+     "patla"
+    ]
+   ],
+   "sayac": [
+    [
+     0.05,
+     0.46,
+     [
+      "en çok 100",
+      "1.000.000 hücrede"
+     ],
+     [
+      "100 at most",
+      "in 1,000,000 cells"
+     ]
+    ]
    ]
   },
   "v9": {
@@ -60,6 +265,48 @@
    "en": [
     "B cells keep testing small changes to their antibodies.",
     "The ones that grip best survive. The rest are dropped."
+   ],
+   "etiket": [
+    [
+     "ant",
+     "antijen",
+     "antigen",
+     0.06,
+     0.34,
+     110,
+     330
+    ],
+    [
+     "kaz",
+     "en sıkı tutan",
+     "the best grip",
+     0.7,
+     0.96,
+     -100,
+     -300
+    ]
+   ],
+   "efekt": [
+    [
+     0.16,
+     "tik"
+    ],
+    [
+     0.28,
+     "tik"
+    ],
+    [
+     0.54,
+     "vurus"
+    ],
+    [
+     0.64,
+     "vurus"
+    ],
+    [
+     0.76,
+     "isik"
+    ]
    ]
   },
   "v5": {
@@ -70,6 +317,48 @@
    "en": [
     "Some of the winners turn into antibody factories.",
     "The Y-shaped antibodies stick to the germ, and cover it."
+   ],
+   "etiket": [
+    [
+     "fab",
+     "antikor fabrikası",
+     "antibody factory",
+     0.05,
+     0.36,
+     110,
+     -300
+    ],
+    [
+     "ab",
+     "antikor",
+     "antibody",
+     0.58,
+     0.95,
+     -90,
+     -320
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "tik"
+    ],
+    [
+     0.28,
+     "tik"
+    ],
+    [
+     0.46,
+     "tik"
+    ],
+    [
+     0.64,
+     "tik"
+    ],
+    [
+     0.78,
+     "tik"
+    ]
    ]
   },
   "v11": {
@@ -80,7 +369,42 @@
    "en": [
     "Alarm molecules reach your brain. Its thermostat goes up, and you may get a fever.",
     "Your arm aches too, because defense cells are gathering there."
-   ]
+   ],
+   "etiket": [
+    [
+     "hipotalamus",
+     "vücut termostatı",
+     "body thermostat",
+     0.32,
+     0.52,
+     110,
+     330
+    ],
+    [
+     "agri",
+     "savunma hücreleri",
+     "defense cells",
+     0.74,
+     0.96,
+     -100,
+     -320
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "islak"
+    ],
+    [
+     0.34,
+     "isik"
+    ],
+    [
+     0.66,
+     "vurus"
+    ]
+   ],
+   "yakin": false
   },
   "v12": {
    "tr": [
@@ -90,7 +414,60 @@
    "en": [
     "Your liver releases alarm proteins into the blood. With a fever, your heart speeds up too.",
     "These signs usually pass in a day or two."
-   ]
+   ],
+   "etiket": [
+    [
+     "karaciger",
+     "alarm proteinleri",
+     "alarm proteins",
+     0.12,
+     0.36,
+     -60,
+     340
+    ],
+    [
+     "kalp",
+     "kalp hızlanır",
+     "heart speeds up",
+     0.58,
+     0.8,
+     110,
+     340
+    ]
+   ],
+   "efekt": [
+    [
+     0.14,
+     "isik"
+    ],
+    [
+     0.56,
+     "tik"
+    ],
+    [
+     0.62,
+     "tik"
+    ],
+    [
+     0.68,
+     "tik"
+    ]
+   ],
+   "sayac": [
+    [
+     0.8,
+     0.98,
+     [
+      "1-2 gün",
+      "çoğu kez geçer"
+     ],
+     [
+      "1-2 days",
+      "and it usually passes"
+     ]
+    ]
+   ],
+   "yakin": false
   },
   "v13": {
    "tr": [
@@ -100,7 +477,46 @@
    "en": [
     "Some antibody-making cells settle in your bone marrow. They can live there for years.",
     "Their antibodies ride the blood to your lungs, and the rest of your body."
-   ]
+   ],
+   "etiket": [
+    [
+     "plz",
+     "kemik iliği",
+     "bone marrow",
+     0.16,
+     0.44,
+     -110,
+     -320
+    ],
+    [
+     "akciger",
+     "akciğer",
+     "lung",
+     0.68,
+     0.84,
+     -60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "tik"
+    ],
+    [
+     0.2,
+     "tik"
+    ],
+    [
+     0.46,
+     "isik"
+    ],
+    [
+     0.64,
+     "isik"
+    ]
+   ],
+   "yakin": false
   },
   "v6": {
    "tr": [
@@ -110,6 +526,48 @@
    "en": [
     "When the real germ shows up, memory cells spot it at once.",
     "This time, antibodies are made much faster."
+   ],
+   "etiket": [
+    [
+     "mik",
+     "mikrop",
+     "germ",
+     0.06,
+     0.26,
+     110,
+     -300
+    ],
+    [
+     "haf",
+     "hafıza hücresi",
+     "memory cell",
+     0.3,
+     0.6,
+     -60,
+     340
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "vurus"
+    ],
+    [
+     0.28,
+     "isik"
+    ],
+    [
+     0.46,
+     "tik"
+    ],
+    [
+     0.58,
+     "tik"
+    ],
+    [
+     0.7,
+     "tik"
+    ]
    ]
   },
   "v7": {
@@ -120,7 +578,100 @@
    "en": [
     "Protection takes a few weeks to build. Some vaccines need a booster.",
     "Serious allergy is about one in a million. If you can't breathe well, call emergency services."
-   ]
+   ],
+   "etiket": [
+    [
+     "doz",
+     "hatırlatma dozu",
+     "booster dose",
+     0.33,
+     0.48,
+     110,
+     -300
+    ],
+    [
+     "nef",
+     "nefes darlığı",
+     "trouble breathing",
+     0.76,
+     0.96,
+     110,
+     -320
+    ]
+   ],
+   "efekt": [
+    [
+     0.05,
+     "isik"
+    ],
+    [
+     0.34,
+     "isik"
+    ],
+    [
+     0.66,
+     "vurus"
+    ]
+   ],
+   "sayac": [
+    [
+     0.05,
+     0.28,
+     [
+      "birkaç hafta",
+      "koruma oluşur"
+     ],
+     [
+      "a few weeks",
+      "to build protection"
+     ]
+    ],
+    [
+     0.55,
+     0.74,
+     [
+      "≈1 / 1.000.000",
+      "ciddi alerji"
+     ],
+     [
+      "≈1 / 1,000,000",
+      "serious allergy"
+     ]
+    ]
+   ],
+   "yakin": false
   }
- }
+ },
+ "baslik": {
+  "tr": "Aşı olunca vücudunda ne olur? 💉 #shorts",
+  "en": "What a vaccine does inside your body 💉 #shorts"
+ },
+ "aciklama": {
+  "tr": "Aşı, vücuduna mikrobun kimliğini gösterir. Nöbetçi hücreler, T ve B hücreleri, antikorlar, ateş, kol ağrısı, kemik iliği ve hafıza hücreleri: hepsi 3B animasyonla.\n\nKaynaklar: Dünya Sağlık Örgütü (aşılar nasıl çalışır), CDC (koruma süresi, yan etkiler, hatırlatma dozu), PMC3947622 (nöbetçi hücrelerin lenf düğümüne yolculuğu), PMC3334329 (tanıyan T hücresi sayısı), PMC6422174 (antikorların seçilmesi), PMC9985164 (uzun yaşayan antikor hücreleri), PMC6760227 (ateş, ağrı, alarm proteinleri), PMC4783279 (alerji sıklığı).\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Bilgilendirme amaçlıdır, tıbbi tavsiye değildir.",
+  "en": "A vaccine shows your body a germ's ID card. Guard cells, T and B cells, antibodies, fever, sore arm, bone marrow and memory cells, all in 3D animation.\n\nSources: World Health Organization (how vaccines work), CDC (time to protection, side effects, boosters), PMC3947622 (guard cells traveling to the lymph node), PMC3334329 (how many T cells match), PMC6422174 (antibody selection), PMC9985164 (long-lived antibody cells), PMC6760227 (fever, soreness, alarm proteins), PMC4783279 (how rare serious allergy is).\n\nVisuals are made entirely with code (Blender 3D); the voice is AI-generated. For information only, not medical advice."
+ },
+ "etiketler": {
+  "tr": [
+   "aşı",
+   "aşı nasıl çalışır",
+   "bağışıklık sistemi",
+   "antikor",
+   "T hücresi",
+   "B hücresi",
+   "insan vücudu",
+   "3D animasyon",
+   "Kozmos Lab"
+  ],
+  "en": [
+   "vaccine",
+   "how vaccines work",
+   "immune system",
+   "antibodies",
+   "T cells",
+   "B cells",
+   "human body",
+   "3D animation"
+  ]
+ },
+ "ton": 1
 }

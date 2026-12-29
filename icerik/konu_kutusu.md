@@ -127,3 +127,7 @@ Yazım: `- [tarih verildi] konu · (varsa not)`
 - [28.12.2026] Gümüşte 2026'da ~%40 kayıp ↔ Hunt kardeşler, Gümüş Perşembe 27.03.1980 · AS_GT_GUMUS1980 · önerilen 29.12 13:00 (gündem, otomatik, 2D)
 - [28.12.2026] 2027–2031 Ulusal İSG Politika Belgesi ↔ Dilaver Paşa Nizamnamesi 8 Mayıs 1867 · AS_GT_DILAVER1867 · önerilen 29.12 16:30 (gündem, otomatik, eskiz)
 - [28.12.2026] Kadınlar Basketbol Türkiye Kupası finali ↔ ilk resmî kadın kolej maçı, Smith Koleji 22.03.1893 · AS_SP_BERENSON1893 · önerilen 29.12 19:30 (gündem, otomatik, 2D)
+- [29.12.2026] Gıda etiketinde 2027 kuralları (margarin tereyağı gibi gösterilemeyecek) ↔ Mège-Mouriès ve III. Napolyon'un ödülü 1869 · AS_GT_MARGARIN1869 · önerilen 30.12 10:00 (gündem, otomatik, eskiz)
+- [29.12.2026] Hakkari ve Başkale'de kar tatili ↔ Monet, Saksağan 1868–69, mavi gölgeler · AS_TB_SAKSAGAN1869 · önerilen 30.12 13:00 (gündem, otomatik, 2D)
+- [29.12.2026] Turşu suyu içeceği İngiltere'de %130 ↔ Kaptan Cook'un lahana turşusu, Endeavour 1768 · AS_GT_COOK1768 · önerilen 30.12 16:30 (gündem, otomatik, eskiz)
+- [29.12.2026] Ara transfer dönemi 1 Ocak–5 Şubat ↔ ilk 1.000 sterlinlik transfer, Alf Common Şubat 1905 · AS_SP_TRANSFER1905 · önerilen 30.12 19:30 (gündem, otomatik, 2D)

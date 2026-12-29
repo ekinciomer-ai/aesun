@@ -57,10 +57,10 @@ def v1():
     for i,w in enumerate((6.2,4.4,5.3)):L_.append(kutu_('cz',(w,.25,.48),gr,.12,(-(6.2-w)/2,-.26,-3.6-i*.95)))
     M,_=mikrop(1.95);M.parent=K;M.location=(0,-1.5,.7)
     for o in L_:o.parent=K
-    G2,_=mikrop(2.5);AK=[akyuvar(r,c,n,i+1,.45) for i,(r,c,n) in enumerate(((2.9,'#cfe3ff','#4f63c8'),(2.6,'#d8d2ff','#6a4fc8'),(2.7,'#c8f0e4','#2c9a84')))];B0=[(-10.5,1,-10.),(10.5,1,-9.),(0,5,-17.)];B1=[(-4.6,.4,-7.4),(4.7,.4,-7.0),(.2,3.4,-11.4)];B2=[(-3.6,.6,-3.2),(3.7,.4,-2.2),(.3,1.,-6.)];hal=ob(mesh('hl',*kure(4.6,3),parla_mat('#9fe0ff',.3)))
+    G2,_=mikrop(2.5);AK=[akyuvar(r,c,n,i+1,.45) for i,(r,c,n) in enumerate(((2.9,'#cfe3ff','#4f63c8'),(2.6,'#d8d2ff','#6a4fc8'),(2.7,'#c8f0e4','#2c9a84')))];[setattr(x,'hide_render',True) for A_ in AK for x,_ in A_[3]];B0=[(-10.5,1,-10.),(10.5,1,-9.),(0,5,-17.)];B1=[(-4.6,.4,-7.4),(4.7,.4,-7.0),(.2,3.4,-11.4)];B2=[(-3.6,.6,-3.2),(3.7,.4,-2.2),(.3,1.,-6.)];hal=ob(mesh('hl',*kure(4.6,3),parla_mat('#9fe0ff',.3)))
     def kare(u,t):
-        q=ss(0,.20,u);g_=ss(.52,.68,u);koy(K,(0,-6*g_*0,lerp(16,3.4,q)+13.5*g_),1-.25*g_,(.10*math.sin(t*1.1),0,lerp(2.6,-.22,q)+.34*math.sin(t*1.0)*q));M.rotation_euler=(t*.4,0,t*.7);r=ss(.56,.80,u);koy(G2,lerp(np.array([9.,-2,17.]),np.array([0,-1.2,2.8]),r)+[.25*math.sin(t*2),0,.2*math.cos(t*1.7)],1.,(t*.5,t*.35,0))
-        for i,(a,r_) in enumerate(zip(AK,(2.9,2.6,2.7))):p=lerp(lerp(np.array(B0[i]),np.array(B1[i]),ss(.06+.05*i,.34+.05*i,u)),np.array(B2[i]),ss(.72,.95,u))+[.25*math.sin(t*1.3+i),0,.25*math.cos(t+i*2)];hd=np.array([0,-1,3.])-p;aky_kare(a,p,t+i,r_,hd/np.linalg.norm(hd),.25+.4*ss(.74,.95,u))
+        q=ss(-.16,.12,u);g_=ss(.52,.68,u);koy(K,(0,-6*g_*0,lerp(16,3.4,q)+13.5*g_),1-.25*g_,(.10*math.sin(t*1.1),0,lerp(2.6,-.22,q)+.34*math.sin(t*1.0)*q));M.rotation_euler=(t*.4,0,t*.7);r=ss(.56,.80,u);koy(G2,lerp(np.array([9.,-2,17.]),np.array([0,-1.2,2.8]),r)+[.25*math.sin(t*2),0,.2*math.cos(t*1.7)],1.,(t*.5,t*.35,0))
+        for i,(a,r_) in enumerate(zip(AK,(2.9,2.6,2.7))):p=lerp(lerp(np.array(B0[i]),np.array(B1[i]),ss(-.14+.05*i,.24+.05*i,u)),np.array(B2[i]),ss(.72,.95,u))+[.25*math.sin(t*1.3+i),0,.25*math.cos(t+i*2)];hd=np.array([0,-1,3.])-p;aky_kare(a,p,t+i,r_,hd/np.linalg.norm(hd),.25+.4*ss(.74,.95,u))
         koy(hal,G2.location,.95*ss(.80,.92,u)*(1+.06*math.sin(t*9))+1e-3);kamera(lerp(37,41,u),lerp(-.30,.24,u),lerp(.06,.02,u),(0,0,lerp(.6,-.8,u)));anc('kim',(2.,-1.,K.location.z-3.6*(1-.25*g_)));anc('mik',G2.location)
     return kare
 def v2():
@@ -110,7 +110,7 @@ def v4():
         return F
     GC=[(kopya(TT[i%3]),g.uniform(-1,1),g.random(),g.uniform(-3,5),g.uniform(0,6.28,3)) for i in range(15)]
     for x in TT:x.location=(0,0,-300)
-    A_=hucre(1.35,'#ffd24a','#e08a1a',4,'#fff0a0',24);CO=[A_]+[kopya(A_) for _ in range(15)];uc=nz+U[hed][0]+U[hed][1]*.5;d0=U[hed][1];tm=uc+d0*2.0;PF=ob(mesh('pf',*kure(2.9,3),parla_mat('#ffe27a',2.6)));Y=[np.zeros(3)];
+    A_=hucre(1.35,'#ffd24a','#e08a1a',4,'#fff0a0',24);CO=[A_]+[kopya(A_) for _ in range(15)];uc=nz+U[hed][0]+U[hed][1]*.5;d0=U[hed][1];tm=uc+d0*2.0;PF=ob(mesh('pf',*kure(2.9,3),parla_mat('#ffe27a',.55)));Y=[np.zeros(3)];
     son=np.array(sec(16,((-5.4,5.4),(-3.2,.8),(-10.6,.2)),2.75));son=son[np.argsort(np.linalg.norm(son-tm,axis=1))];ns=len(son)
     def kare(u,t):
         koy(N_.E,nz,1.,(0,0,0))
@@ -122,7 +122,7 @@ def v4():
             if i==0:koy(A_,p0+(son[0]-p0)*0,1+.08*math.sin(t*8)*ss(.3,.4,u)*(1-ss(.5,.6,u)),(t*.3,t*.2,0));continue
             a=y[j-1];an=i-(1<<(j-1));bs=p0 if an==0 else np.array(CO[an].location);koy(CO[i],bs*(1-a)+(son[i%ns]+.12*np.sin(t*1.5+i*np.array([1,2,3])))*a,ss(0,.35,a)*.98,(t*.3+i,i,t*.2))
             CO[i].hide_render=False
-        koy(PF,p0,(ss(.28,.36,u)*(1-.75*ss(.5,.7,u)))*(1+.08*math.sin(t*10))+1e-3);kamera(lerp(31,39,ss(.3,.95,u)),lerp(-.30,.24,u),lerp(.06,.0,u),(lerp(-.4,0,u),0,lerp(2.2,-.8,ss(.35,.9,u))));anc('th',p0);anc('bay',uc)
+        koy(PF,p0,(ss(.28,.36,u)*(1-.75*ss(.5,.7,u)))*(1+.08*math.sin(t*10))+1e-3);kamera(lerp(31,39,ss(.3,.95,u)),lerp(-.30,.24,u),lerp(.06,.0,u),(lerp(1.0,.2,u),0,lerp(2.2,-.8,ss(.35,.9,u))));anc('th',p0);anc('bay',uc)
     return kare
 def v9():
     """dört B hücresi: antikoru en sıkı tutan kalır, ötekiler elenir"""
@@ -170,7 +170,7 @@ def ilik_(G):
 def v13():return govde_sahne([(0,(74,.34,.03,(8,0,2))),(.16,(40,-.50,.02,(9.0,0,-9))),(.44,(33,-.78,.02,(9.0,0,-11))),(.62,(92,-.06,.04,(2,0,30))),(.80,(70,-.20,.05,(0,0,53))),(1,(150,-.12,.04,(0,0,42)))],akis=[('ilik','kalp','#58f0cc',.42,.60,60),('kalp','akciger','#58f0cc',.58,.70,50),('kalp','akciger2','#58f0cc',.58,.70,50),('kalp','beyin','#58f0cc',.72,.9,40),('kalp','kol','#58f0cc',.72,.94,40),('kalp','kol2','#58f0cc',.72,.94,40),('kalp','ayak','#58f0cc',.72,.96,50)],parla={'ilik':[(0,0),(.12,1.1),(.5,.4)],'akciger':[(.62,0),(.74,.9),(1,.4)]},capa={'plz':(9.4,-2.8,-13.)},nabiz=(1.15,),ek=ilik_)
 def v6():
     """mikrop girer, hafıza hücreleri hemen tanır, antikor yağar"""
-    lens(34);fon();isik(1.7,1.05);dip(220,11.);g=np.random.default_rng(9);MM=[mikrop(1.75,34) for _ in range(3)];MB=[np.array(p,float) for p in((2.,-.4,13.),(-7,.5,16.),(8.,1.,17.))];MS=[np.array(p,float) for p in((.4,-.8,3.4),(-3.6,.8,6.8),(3.9,1.,7.4))];H_=[hucre(2.0,'#ffcf5a','#d8801a',i+2,'#fff4c0',28) for i in range(3)];HB=[np.array(p,float) for p in((-3.5,.4,-4.4),(3.4,.2,-5.2),(-.2,2.,-9.4))];PF=[ob(mesh('pf',*kure(3.0,3),parla_mat('#ffe27a',2.4))) for _ in range(3)];YM=ymesh(.80,'#58f0cc',.28);Y=[]
+    lens(34);fon();isik(1.7,1.05);dip(220,11.);g=np.random.default_rng(9);MM=[mikrop(1.75,34) for _ in range(3)];MB=[np.array(p,float) for p in((2.,-.4,13.),(-7,.5,16.),(8.,1.,17.))];MS=[np.array(p,float) for p in((.4,-.8,3.4),(-3.6,.8,6.8),(3.9,1.,7.4))];H_=[hucre(2.0,'#ffcf5a','#d8801a',i+2,'#fff4c0',28) for i in range(3)];HB=[np.array(p,float) for p in((-3.5,.4,-4.4),(3.4,.2,-5.2),(-.2,2.,-9.4))];PF=[ob(mesh('pf',*kure(3.0,3),parla_mat('#ffe27a',.7))) for _ in range(3)];YM=ymesh(.80,'#58f0cc',.28);Y=[]
     for m,(E,D) in enumerate(MM):
         for i,d in enumerate(D):Y.append((ob(YM),m,d,.42+.34*g.random()+.03*m,int(g.integers(0,3)),g.normal(size=3),g.uniform(0,6.28,3)))
     def kare(u,t):

@@ -1,0 +1,98 @@
+{
+ "onek": "KZEN_KARTODEME",
+ "cikti": "KozmosLab_DrawingSet_30_CardPayment_EN",
+ "son": [
+  "First a promise, then the money.",
+  "And that's how."
+ ],
+ "bloklar": [
+  {
+   "kare": "kapak",
+   "sure": 4.4,
+   "z": 1.0,
+   "yazi": "You tapped your card and it said approved. But the money <hasn't moved yet>.",
+   "ses": "You tapped your card and it said approved. But the money hasn't moved yet."
+  },
+  {
+   "kare": "kapak",
+   "sure": 4.6,
+   "z": 1.9,
+   "isaret": [
+    1,
+    2
+   ],
+   "yazi": "The card reader first sends the request to the <store's bank>.",
+   "ses": "The card reader first sends the request to the store's bank."
+  },
+  {
+   "kare": "kapak",
+   "sure": 4.6,
+   "z": 2.0,
+   "isaret": [
+    3,
+    4
+   ],
+   "yazi": "From there, it travels through the card network to <your bank>.",
+   "ses": "From there, it travels through the card network to your bank."
+  },
+  {
+   "kare": "onay",
+   "sure": 4.8,
+   "z": 1.0,
+   "yazi": "Your bank runs a quick check. Is the card <valid>? Is there enough money?",
+   "ses": "Your bank runs a quick check. Is the card valid? Is there enough money?"
+  },
+  {
+   "kare": "onay",
+   "sure": 4.6,
+   "z": 1.4,
+   "isaret": [
+    2,
+    3
+   ],
+   "yazi": "If all is well, it sends back an <approval code>. The answer returns the same way.",
+   "ses": "If all is well, it sends back an approval code. The answer returns the same way."
+  },
+  {
+   "kare": "onay",
+   "sure": 4.4,
+   "z": 1.4,
+   "isaret": [
+    4
+   ],
+   "yazi": "This whole trip usually takes <a few seconds>.",
+   "ses": "This whole trip usually takes a few seconds."
+  },
+  {
+   "kare": "hesap",
+   "sure": 4.8,
+   "z": 1.0,
+   "yazi": "Your bank <sets the amount aside>. It's still in your account, but you can't spend it.",
+   "ses": "Your bank sets the amount aside. It's still in your account, but you can't spend it."
+  },
+  {
+   "kare": "hesap",
+   "sure": 4.6,
+   "z": 1.4,
+   "isaret": [
+    2,
+    3
+   ],
+   "yazi": "Later, the banks add up the payments and <settle> with each other.",
+   "ses": "Later, the banks add up the payments and settle with each other."
+  },
+  {
+   "kare": "hesap",
+   "sure": 4.6,
+   "z": 1.4,
+   "isaret": [
+    4
+   ],
+   "yazi": "The store gets its money <later>. How soon depends on its deal with the bank.",
+   "ses": "The store gets its money later. How soon depends on its deal with the bank."
+  }
+ ],
+ "kareler_dir": "/mnt/project-files/testit3d/kareler_en",
+ "cikti_dir": "/mnt/project-files/testit3d/video/en",
+ "marka": "Kozmos Lab · Drawing Set"
+}

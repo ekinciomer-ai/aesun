@@ -44,6 +44,11 @@ try:
     ODAK_ISTISNA = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "odak_istisna.json"), encoding="utf-8"))["vid"])
 except Exception:
     ODAK_ISTISNA = set()
+# Ömer'in otomatik DURDUR kararından muaf tuttuğu seriler (kanal, seri)
+try:
+    SERI_MUAF = {(s["kanal"], s["seri"]) for s in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "seri_muaf.json"), encoding="utf-8"))["seriler"]}
+except FileNotFoundError:
+    SERI_MUAF = set()
 ODAK_HAFTALIK = {"Ancient Studio": 2, "Estudio Antiguo": 2, "Kozmos Lab TR": 2, "Kozmos Lab": 2, "Ömür Dediğin": 2}
 KONU_TEKRAR_GUN = 14
 KONU_ANAHTARLARI = {
@@ -156,6 +161,8 @@ def main():
                 karar, neden = "SÜRDÜR", f"kanalın ana izlenme/saat lokomotifi (son 3 video eşik altında, en yüksek izlenmeli konular öncelikli)"
             else:
                 karar, neden = "DURDUR", f"son 3 videonun hiçbiri tutmadı, tutma oranı %{oran}"
+                if (kanal, seri) in SERI_MUAF:
+                    karar, neden = "SÜRDÜR", f"Ömer kararıyla sürüyor (seri_muaf.json); {neden}"
         elif len(son3) == 3 and not any(v["tuttu"] for v in son3):
             karar, neden = "DEĞİŞTİR", f"son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir"
         else:

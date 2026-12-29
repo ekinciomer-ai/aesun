@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-29T07:29+03:00",
+ "olusturma": "2026-12-29T07:39+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -351,13 +351,16 @@
    "kanal": "Antik Stüdyo",
    "seri": "Kahraman mı, Hain mi?",
    "karar": "DENE",
-   "neden": "0 ölçülmüş video var, karar için en az 3 gerekli",
-   "olculen": 0,
-   "erken": 2,
-   "medyan_48sa": null,
-   "tutma_orani": null,
+   "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
+   "olculen": 1,
+   "erken": 1,
+   "medyan_48sa": 608,
+   "tutma_orani": 0,
    "izlenme_yuzde": null,
-   "en_iyi": null
+   "en_iyi": {
+    "baslik": "Çerkez Ethem: Kahraman mı, Hain mi? ⚔️ Kararı Sen Ver #shorts",
+    "i48": 608
+   }
   },
   {
    "kanal": "Antik Stüdyo",
@@ -366,7 +369,7 @@
    "neden": "videoların %62'i tuttu (eşik 637 izlenme / 48 sa)",
    "olculen": 8,
    "erken": 3,
-   "medyan_48sa": 686,
+   "medyan_48sa": 685,
    "tutma_orani": 62,
    "izlenme_yuzde": 58,
    "en_iyi": {
@@ -1727,18 +1730,18 @@
   }
  ],
  "esikler": {
-  "Estudio Antiguo": 238,
-  "Camino Salvaje": 50,
-  "Ancient Studio": 219,
   "TL_TR": 50,
+  "Kozmos Lab": 253,
   "Wild Path": 50,
-  "Nasıl Yapıldı": 261,
   "Antik Stüdyo": 637,
-  "Kozmos Lab TR": 333,
-  "Yolu Seç !": 75573,
-  "LVL MAX": 3315,
+  "Estudio Antiguo": 238,
   "Ömür Dediğin": 285,
-  "Kozmos Lab": 253
+  "Kozmos Lab TR": 333,
+  "Ancient Studio": 219,
+  "Camino Salvaje": 50,
+  "LVL MAX": 3315,
+  "Nasıl Yapıldı": 261,
+  "Yolu Seç !": 75573
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1771,8 +1774,8 @@
     "medyan": 258
    },
    "15:00": {
-    "n": 1,
-    "medyan": 161
+    "n": 2,
+    "medyan": 384
    },
    "16:00": {
     "n": 1,
@@ -2741,7 +2744,7 @@
  "bulgular": [
   "Dün (2026-12-28) 86381 izlenme geldi; bir önceki gün 90294.",
   "Ancient Studio: son 6 Short'tan 1 tanesi tuttu (eşik 219 izlenme / 48 sa).",
-  "Antik Stüdyo: son 6 Short'tan 2 tanesi tuttu (eşik 637 izlenme / 48 sa).",
+  "Antik Stüdyo: son 6 Short'tan 1 tanesi tuttu (eşik 637 izlenme / 48 sa).",
   "Camino Salvaje: son 6 Short'tan 0 tanesi tuttu (eşik 50 izlenme / 48 sa).",
   "Estudio Antiguo: son 6 Short'tan 2 tanesi tuttu (eşik 238 izlenme / 48 sa).",
   "Kozmos Lab: son 6 Short'tan 1 tanesi tuttu (eşik 253 izlenme / 48 sa).",

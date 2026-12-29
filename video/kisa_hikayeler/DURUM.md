@@ -8,10 +8,10 @@
 | 05 | Babamın Ayakkabıları Hep İki Numara Büyüktü | 03.01 10:30 | Planlı (doğrulandı) |
 | 06 | Her Gece Saat Onda Kalorifer Borusuna Üç Kez Vuruluyordu | 04.01 10:30 | Planlı (doğrulandı) |
 | 07 | Annem Köyden Hiç Çıkmadı, Ama Dünyayı Yürüdü | 05.01 10:30 | Planlı (doğrulandı) |
-| 08 | O Kış Her Sabah Birisi Kapımızın Karını Kürüyordu | 06.01 10:30 | Film hazır, sunucuda |
-| 09 | Dedem Yirmi Yıl Aynı Gazeteyi Okudu | 07.01 10:30 | Film hazır, sunucuda |
-| 10 | Berber Bana Yıllarca Aynı Yalanı Söyledi | 08.01 10:30 | Ses ve müzik sırada |
-| 11 | Dedemin Düğmesi Her Hafta Kopuyordu | 09.01 10:30 | Ses ve müzik sırada |
+| 08 | O Kış Her Sabah Birisi Kapımızın Karını Kürüyordu | 06.01 10:30 | Film hazır, yükleme kuyruğunda |
+| 09 | Dedem Yirmi Yıl Aynı Gazeteyi Okudu | 07.01 10:30 | Film hazır, yükleme kuyruğunda |
+| 10 | Berber Bana Yıllarca Aynı Yalanı Söyledi | 08.01 10:30 | Ses ve müzik hazır, çizim yok |
+| 11 | Dedemin Düğmesi Her Hafta Kopuyordu | 09.01 10:30 | Ses ve müzik hazır, çizim yok |
 | 12 | Mavi Halıda Tek Bir Kırmızı Düğüm Vardı | 10.01 10:30 | Ses ve müzik sırada |
 | 13 | Emekli Öğretmen Her Sabah Balkonda Yoklama Alıyordu | 11.01 10:30 | Sırada |
 | 14 | Yaşlı Kadın Her Salı Sağlam Radyosunu Tamire Getiriyordu | 12.01 10:30 | Sırada |

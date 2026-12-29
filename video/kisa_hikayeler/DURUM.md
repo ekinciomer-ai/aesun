@@ -9,7 +9,7 @@
 | 06 | Her Gece Saat Onda Kalorifer Borusuna Üç Kez Vuruluyordu | 04.01 10:30 | Film hazır, sunucuya yükleniyor |
 | 07 | Annem Köyden Hiç Çıkmadı, Ama Dünyayı Yürüdü | 05.01 10:30 | Ses ve müzik hazır, çizim yok |
 | 08 | O Kış Her Sabah Birisi Kapımızın Karını Kürüyordu | 06.01 10:30 | Ses ve müzik hazır, çizim yok |
-| 09 | Dedem Yirmi Yıl Aynı Gazeteyi Okudu | 07.01 10:30 | Ses ve müzik sırada |
+| 09 | Dedem Yirmi Yıl Aynı Gazeteyi Okudu | 07.01 10:30 | Ses hazır, müzik sırada |
 | 10 | Berber Bana Yıllarca Aynı Yalanı Söyledi | 08.01 10:30 | Sırada |
 | 11 | Dedemin Düğmesi Her Hafta Kopuyordu | 09.01 10:30 | Sırada |
 | 12 | Mavi Halıda Tek Bir Kırmızı Düğüm Vardı | 10.01 10:30 | Sırada |

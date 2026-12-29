@@ -1,0 +1,553 @@
+{
+ "no": "15",
+ "ad": "darbe",
+ "sahneler": {
+  "v1": {
+   "tr": [
+    "Kafan bir yere çarpınca, kafatasın durur.",
+    "Ama beynin hareket etmeye devam eder."
+   ],
+   "en": [
+    "When your head hits something, your skull stops.",
+    "But your brain keeps moving."
+   ],
+   "etiket": [
+    [
+     "beyin",
+     "beyin",
+     "brain",
+     0.5,
+     0.95,
+     120,
+     -360
+    ]
+   ],
+   "efekt": [
+    [
+     0.24,
+     "vurus"
+    ],
+    [
+     0.5,
+     "islak"
+    ]
+   ],
+   "yakin": false
+  },
+  "v2": {
+   "tr": [
+    "Beynin, ince bir sıvı tabakasının içinde durur. Basınca dayanır, kaymaya dayanamaz.",
+    "Baş aniden dönünce, doku katman katman kayar."
+   ],
+   "en": [
+    "Your brain sits inside a thin layer of fluid. It resists pressure, but it shears easily.",
+    "When the head suddenly turns, its layers slide past each other."
+   ],
+   "etiket": [
+    [
+     "bos",
+     "beyin sıvısı",
+     "brain fluid",
+     0.1,
+     0.46,
+     100,
+     -330
+    ],
+    [
+     "kay",
+     "kayan doku",
+     "sliding tissue",
+     0.62,
+     0.95,
+     -60,
+     380
+    ]
+   ],
+   "efekt": [
+    [
+     0.54,
+     "vurus"
+    ],
+    [
+     0.62,
+     "islak"
+    ]
+   ],
+   "yakin": false
+  },
+  "v8": {
+   "tr": [
+    "Bu kayma, ince sinir liflerini bir anda gerer.",
+    "Lifin içindeki taşıma rayları bozulur. Yük taşıyan paketler yolda birikir."
+   ],
+   "en": [
+    "That motion suddenly stretches thin nerve fibers.",
+    "The transport tracks inside can break. Cargo starts piling up along the way."
+   ],
+   "etiket": [
+    [
+     "ray",
+     "taşıma rayı",
+     "transport track",
+     0.08,
+     0.42,
+     -60,
+     -350
+    ],
+    [
+     "yuk",
+     "biriken yük",
+     "stuck cargo",
+     0.7,
+     0.96,
+     80,
+     370
+    ]
+   ],
+   "efekt": [
+    [
+     0.34,
+     "yirt"
+    ],
+    [
+     0.46,
+     "tik"
+    ]
+   ]
+  },
+  "v3": {
+   "tr": [
+    "Gerilen hücre zarında, çok küçük delikler açılır.",
+    "Potasyum dışarı kaçar. Kalsiyum içeri dolar."
+   ],
+   "en": [
+    "Tiny holes open in the stretched cell membrane.",
+    "Potassium leaks out. Calcium floods in."
+   ],
+   "etiket": [
+    [
+     "k",
+     "potasyum",
+     "potassium",
+     0.52,
+     0.78,
+     110,
+     -330
+    ],
+    [
+     "ca",
+     "kalsiyum",
+     "calcium",
+     0.74,
+     0.97,
+     -110,
+     340
+    ]
+   ],
+   "efekt": [
+    [
+     0.22,
+     "yirt"
+    ],
+    [
+     0.5,
+     "islak"
+    ],
+    [
+     0.74,
+     "islak"
+    ]
+   ],
+   "yakin": false
+  },
+  "v4": {
+   "tr": [
+    "Hücreler, glutamat denen haberciyi gelişigüzel boşaltır.",
+    "Komşu hücreler de boş yere uyarılır. Denge iyice bozulur."
+   ],
+   "en": [
+    "Cells dump a messenger called glutamate, all at once.",
+    "It fires up their neighbors for no reason, and the balance gets even worse."
+   ],
+   "etiket": [
+    [
+     "glu",
+     "glutamat",
+     "glutamate",
+     0.16,
+     0.52,
+     110,
+     -350
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "patla"
+    ],
+    [
+     0.4,
+     "isik"
+    ],
+    [
+     0.6,
+     "isik"
+    ],
+    [
+     0.78,
+     "isik"
+    ]
+   ]
+  },
+  "v5": {
+   "tr": [
+    "Bozulan dengeyi düzeltmek için pompalar son hızda çalışır, enerji hızla tükenir.",
+    "Ama beyne gelen kan artmaz, hatta azalabilir. Buna enerji krizi denir."
+   ],
+   "en": [
+    "To restore the balance, tiny pumps run at full speed, burning through energy.",
+    "But blood flow doesn't rise to match. It may even drop. That's an energy crisis."
+   ],
+   "etiket": [
+    [
+     "pom",
+     "iyon pompası",
+     "ion pump",
+     0.08,
+     0.44,
+     -90,
+     -350
+    ],
+    [
+     "kan",
+     "yavaşlayan kan",
+     "slower blood",
+     0.62,
+     0.95,
+     80,
+     -300
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "tik"
+    ],
+    [
+     0.24,
+     "tik"
+    ],
+    [
+     0.38,
+     "tik"
+    ],
+    [
+     0.58,
+     "vurus"
+    ]
+   ],
+   "yakin": false
+  },
+  "v11": {
+   "tr": [
+    "Darbe, kalbi ve damarları yöneten sinir düzenini de şaşırtır.",
+    "Sarsıntıdan hemen sonra nabız ve tansiyon yükselebilir."
+   ],
+   "en": [
+    "The hit can also upset the nerves that run your heart and blood vessels.",
+    "Right after a concussion, heart rate and blood pressure can rise."
+   ],
+   "etiket": [
+    [
+     "beyin",
+     "sinyal şaşar",
+     "signals go off",
+     0.12,
+     0.36,
+     -60,
+     -340
+    ],
+    [
+     "kalp",
+     "nabız yükselir",
+     "heart races",
+     0.62,
+     0.95,
+     120,
+     340
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "vurus"
+    ],
+    [
+     0.4,
+     "isik"
+    ],
+    [
+     0.62,
+     "tik"
+    ],
+    [
+     0.7,
+     "tik"
+    ],
+    [
+     0.78,
+     "tik"
+    ]
+   ],
+   "yakin": false
+  },
+  "v12": {
+   "tr": [
+    "Stres sinirleri, böbreğin üstündeki bezleri uyarır. Kana adrenalin karışır.",
+    "Miden bulanabilir, başın dönebilir. Belirtiler günler sonra bile başlayabilir."
+   ],
+   "en": [
+    "Stress nerves wake the glands on top of your kidneys. Adrenaline enters your blood.",
+    "You may feel sick or dizzy. Symptoms can even start days later."
+   ],
+   "etiket": [
+    [
+     "adrenal",
+     "böbreküstü bezi",
+     "adrenal gland",
+     0.16,
+     0.44,
+     -60,
+     -340
+    ],
+    [
+     "mide",
+     "mide bulantısı",
+     "nausea",
+     0.62,
+     0.95,
+     110,
+     340
+    ]
+   ],
+   "efekt": [
+    [
+     0.14,
+     "isik"
+    ],
+    [
+     0.3,
+     "islak"
+    ],
+    [
+     0.6,
+     "islak"
+    ]
+   ],
+   "yakin": false
+  },
+  "v13": {
+   "tr": [
+    "Ağır bir darbe, beynin altındaki hipofiz bezini de yaralayabilir.",
+    "Su tutma hormonu kesilirse böbrekler suyu tutamaz, durmadan idrar yaparsın."
+   ],
+   "en": [
+    "A severe hit can injure the pituitary, a gland under your brain.",
+    "If its water-saving hormone stops, your kidneys can't hold water, and you pee nonstop."
+   ],
+   "etiket": [
+    [
+     "hipofiz",
+     "hipofiz",
+     "pituitary",
+     0.14,
+     0.4,
+     120,
+     -330
+    ],
+    [
+     "bobrek",
+     "böbrek",
+     "kidney",
+     0.64,
+     0.95,
+     110,
+     350
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "kir"
+    ],
+    [
+     0.5,
+     "islak"
+    ],
+    [
+     0.7,
+     "islak"
+    ]
+   ],
+   "yakin": false
+  },
+  "v9": {
+   "tr": [
+    "Hayvan deneylerinde bu enerji açığı, yedi ile on gün sürdü.",
+    "İkinci bir sarsıntı geçirme riski de, en çok ilk on günde yüksektir."
+   ],
+   "en": [
+    "In animal studies, this energy gap lasted seven to ten days.",
+    "The risk of a second concussion is also highest in the first ten days."
+   ],
+   "efekt": [
+    [
+     0.08,
+     "isik"
+    ],
+    [
+     0.56,
+     "vurus"
+    ]
+   ],
+   "sayac": [
+    [
+     0.06,
+     0.48,
+     [
+      "7–10 gün",
+      "enerji açığı (hayvan deneyi)"
+     ],
+     [
+      "7–10 days",
+      "energy gap (animal studies)"
+     ]
+    ],
+    [
+     0.54,
+     0.97,
+     [
+      "ilk 10 gün",
+      "ikinci sarsıntı riski yüksek"
+     ],
+     [
+      "first 10 days",
+      "higher risk of a second one"
+     ],
+     "#ff8a6a"
+    ]
+   ],
+   "yakin": false
+  },
+  "v6": {
+   "tr": [
+    "İlk yirmi dört saat yanında bir yetişkin kalsın. Uykun gelirse uyuyabilirsin.",
+    "En az üç hafta, çarpışmalı spor yapma."
+   ],
+   "en": [
+    "Have an adult stay with you for the first twenty-four hours. It's okay to sleep.",
+    "Skip contact sports for at least three weeks."
+   ],
+   "efekt": [
+    [
+     0.06,
+     "isik"
+    ],
+    [
+     0.6,
+     "tik"
+    ]
+   ],
+   "sayac": [
+    [
+     0.05,
+     0.5,
+     [
+      "24 saat",
+      "yanında bir yetişkin kalsın"
+     ],
+     [
+      "24 hours",
+      "with an adult nearby"
+     ]
+    ],
+    [
+     0.6,
+     0.97,
+     [
+      "3 hafta",
+      "çarpışmalı spor yok"
+     ],
+     [
+      "3 weeks",
+      "no contact sports"
+     ]
+    ]
+   ],
+   "yakin": false
+  },
+  "v7": {
+   "tr": [
+    "Uyandırılamıyorsa, nöbet geçiriyorsa ya da burnundan berrak sıvı geliyorsa, bekleme.",
+    "Konuşması ya da dengesi bozulduysa, hemen yüz on ikiyi ara."
+   ],
+   "en": [
+    "If they can't be woken, have a seizure, or clear fluid drips from the nose, don't wait.",
+    "If speech or balance goes wrong, call emergency services right away."
+   ],
+   "etiket": [
+    [
+     "damla",
+     "berrak sıvı",
+     "clear fluid",
+     0.3,
+     0.62,
+     150,
+     320
+    ]
+   ],
+   "efekt": [
+    [
+     0.3,
+     "islak"
+    ],
+    [
+     0.62,
+     "vurus"
+    ]
+   ],
+   "yakin": false
+  }
+ },
+ "baslik": {
+  "tr": "Kafana darbe gelince beynine ne olur? 🧠 #shorts",
+  "en": "What a hit to the head does to your brain 🧠 #shorts"
+ },
+ "aciklama": {
+  "tr": "Kafatası durur, beyin kaymaya devam eder. Gerilen sinir hücrelerinde iyon dengesi bozulur, pompalar enerjiyi tüketir ama kan akışı aynı hızla artmaz. Nabız, böbreküstü bezleri ve hipofiz de bundan etkilenebilir.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Enerji açığının süresi hayvan deneylerindendir. Bilgilendirme amaçlıdır, tıbbi tavsiye değildir. Acil durumda 112'yi ara.\nKaynaklar: Giza ve Hovda 2014 (PMC4479139), Meaney ve Smith 2011 (sarsıntı biyomekaniği), PMC7307677 (beyin hareketi), PMC5575620 ve PMC11766534 (sarsıntı ve otonom sinirler), MedlinePlus (Concussion; Central diabetes insipidus), NHS (Head injury and concussion).",
+  "en": "The skull stops, but the brain keeps sliding. Stretched nerve cells lose their ion balance, pumps burn through energy, and blood flow doesn't rise to match. Heart rate, the adrenal glands and the pituitary can be affected too.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. The length of the energy gap comes from animal studies. For information only, not medical advice. In an emergency, call your local emergency number.\nSources: Giza & Hovda 2014 (PMC4479139), Meaney & Smith 2011 (Biomechanics of concussion), PMC7307677 (brain motion), PMC5575620 and PMC11766534 (concussion and autonomic nerves), MedlinePlus (Concussion; Central diabetes insipidus), NHS (Head injury and concussion)."
+ },
+ "etiketler": {
+  "tr": [
+   "beyin sarsıntısı",
+   "kafa darbesi",
+   "beyin",
+   "sinir hücresi",
+   "insan vücudu",
+   "biyoloji",
+   "3d animasyon",
+   "kozmos lab"
+  ],
+  "en": [
+   "concussion",
+   "head injury",
+   "brain",
+   "neurons",
+   "human body",
+   "biology",
+   "3d animation",
+   "kozmos lab"
+  ]
+ },
+ "ton": -2
+}

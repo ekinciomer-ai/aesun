@@ -1,0 +1,561 @@
+{
+ "no": "16",
+ "ad": "dovme",
+ "sahneler": {
+  "v1": {
+   "tr": [
+    "Dövmeni yerinde tutan şey, boyanan derin değil.",
+    "Mürekkebi yutup saklayan bağışıklık hücrelerin."
+   ],
+   "en": [
+    "Your tattoo doesn't stay because your skin is dyed.",
+    "It stays because immune cells swallow the ink, and keep it."
+   ],
+   "etiket": [
+    [
+     "huc",
+     "mürekkep dolu hücre",
+     "cell full of ink",
+     0.52,
+     0.96,
+     80,
+     350
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "tik"
+    ],
+    [
+     0.48,
+     "islak"
+    ]
+   ]
+  },
+  "v2": {
+   "tr": [
+    "Dövme makinesi, deriyi dakikada üç bin kez delebilir.",
+    "İğne üst deriyi geçer ve mürekkebi alttaki kalın deriye bırakır."
+   ],
+   "en": [
+    "A tattoo machine can puncture your skin three thousand times a minute.",
+    "The needle passes the outer skin, and leaves ink in the thick layer below."
+   ],
+   "etiket": [
+    [
+     "alt",
+     "alt deri",
+     "dermis",
+     0.6,
+     0.96,
+     110,
+     350
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "yirt"
+    ],
+    [
+     0.22,
+     "yirt"
+    ],
+    [
+     0.36,
+     "yirt"
+    ],
+    [
+     0.56,
+     "islak"
+    ]
+   ],
+   "sayac": [
+    [
+     0.06,
+     0.48,
+     [
+      "3000 / dakika",
+      "en hızlı delme"
+     ],
+     [
+      "3,000 / minute",
+      "at top speed"
+     ]
+    ]
+   ]
+  },
+  "v8": {
+   "tr": [
+    "Mürekkebin yaklaşık üçte biri üst deride kalır.",
+    "Yara iyileşirken üst deri pul pul dökülür, o mürekkep de gider."
+   ],
+   "en": [
+    "About a third of the ink stays in your outer skin.",
+    "As the wound heals, that skin flakes off, and takes its ink with it."
+   ],
+   "etiket": [
+    [
+     "ust",
+     "üst derideki mürekkep",
+     "ink in the outer skin",
+     0.08,
+     0.44,
+     60,
+     -330
+    ],
+    [
+     "pul",
+     "dökülen deri",
+     "flaking skin",
+     0.58,
+     0.92,
+     -80,
+     -300
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "tik"
+    ],
+    [
+     0.52,
+     "islak"
+    ]
+   ]
+  },
+  "v3": {
+   "tr": [
+    "Vücudun mürekkebi yabancı madde sayar.",
+    "Makrofaj denen savunma hücreleri gelir ve taneleri birer birer yutar."
+   ],
+   "en": [
+    "Your body treats ink as an invader.",
+    "Defense cells called macrophages arrive, and swallow the grains one by one."
+   ],
+   "etiket": [
+    [
+     "mur",
+     "mürekkep taneleri",
+     "ink grains",
+     0.06,
+     0.36,
+     90,
+     -350
+    ],
+    [
+     "mak",
+     "makrofaj",
+     "macrophage",
+     0.56,
+     0.95,
+     -90,
+     360
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "isik"
+    ],
+    [
+     0.45,
+     "islak"
+    ],
+    [
+     0.65,
+     "islak"
+    ],
+    [
+     0.85,
+     "islak"
+    ]
+   ]
+  },
+  "v4": {
+   "tr": [
+    "Ama mürekkebi parçalayamazlar. Taneler, hücrenin içinde hapis kalır.",
+    "Dışarıdan gördüğün desen, bu dolu hücrelerden oluşur."
+   ],
+   "en": [
+    "But they can't break it down. The grains stay locked inside the cell.",
+    "The design you see is made of these loaded cells."
+   ],
+   "etiket": [
+    [
+     "hap",
+     "hapsolan mürekkep",
+     "trapped ink",
+     0.12,
+     0.48,
+     90,
+     -350
+    ]
+   ],
+   "efekt": [
+    [
+     0.14,
+     "tik"
+    ],
+    [
+     0.28,
+     "tik"
+    ],
+    [
+     0.56,
+     "isik"
+    ]
+   ],
+   "yakin": false
+  },
+  "v5": {
+   "tr": [
+    "Bu hücreler de bir gün ölür ve mürekkep serbest kalır.",
+    "Farelerde görüldü ki, yandaki hücreler onu hemen yeniden yutuyor. Döngü sürüp gidiyor."
+   ],
+   "en": [
+    "One day those cells die, and the ink spills out.",
+    "In mice, neighboring cells simply swallowed it again. And so the cycle goes on."
+   ],
+   "etiket": [
+    [
+     "olu",
+     "ölen hücre",
+     "dying cell",
+     0.06,
+     0.36,
+     -60,
+     -350
+    ],
+    [
+     "yen",
+     "yeni bekçi",
+     "new keeper",
+     0.66,
+     0.96,
+     80,
+     360
+    ]
+   ],
+   "efekt": [
+    [
+     0.22,
+     "patla"
+    ],
+    [
+     0.55,
+     "islak"
+    ],
+    [
+     0.8,
+     "islak"
+    ]
+   ],
+   "yakin": false
+  },
+  "v11": {
+   "tr": [
+    "İğnenin acısı omurilikten beyne tırmanır.",
+    "Acı, stres sinirlerini uyarır. Kalp hızlanabilir, tansiyon yükselebilir."
+   ],
+   "en": [
+    "The sting climbs through your spinal cord to your brain.",
+    "Pain wakes up your stress nerves. Your heart can speed up, and blood pressure can rise."
+   ],
+   "etiket": [
+    [
+     "beyin",
+     "beyin",
+     "brain",
+     0.26,
+     0.48,
+     -60,
+     -340
+    ],
+    [
+     "kalp",
+     "kalp hızlanır",
+     "heart speeds up",
+     0.66,
+     0.95,
+     120,
+     340
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "yirt"
+    ],
+    [
+     0.28,
+     "isik"
+    ],
+    [
+     0.66,
+     "tik"
+    ],
+    [
+     0.74,
+     "tik"
+    ],
+    [
+     0.82,
+     "tik"
+    ]
+   ],
+   "yakin": false
+  },
+  "v12": {
+   "tr": [
+    "Bazı taneler yerinde durmaz. Lenf damarlarıyla en yakın lenf düğümüne gider.",
+    "Farelerde, karaciğerin temizlikçi hücrelerinde de mürekkep bulundu."
+   ],
+   "en": [
+    "Some grains don't stay put. They ride lymph vessels to the nearest lymph node.",
+    "In mice, ink even turned up in the liver's cleanup cells."
+   ],
+   "etiket": [
+    [
+     "lenf",
+     "lenf düğümü",
+     "lymph node",
+     0.24,
+     0.5,
+     -60,
+     -340
+    ],
+    [
+     "karaciger",
+     "karaciğer (fare)",
+     "liver (mice)",
+     0.68,
+     0.95,
+     -60,
+     350
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "islak"
+    ],
+    [
+     0.3,
+     "tik"
+    ],
+    [
+     0.64,
+     "isik"
+    ]
+   ],
+   "yakin": false
+  },
+  "v13": {
+   "tr": [
+    "Isındığında beynin, bütün derine terleme emri yollar.",
+    "On kişilik bir deneyde, dövmeli deri bu emre daha az terle karşılık verdi."
+   ],
+   "en": [
+    "When you heat up, your brain tells all of your skin to sweat.",
+    "In a study of ten people, tattooed skin answered with less sweat."
+   ],
+   "etiket": [
+    [
+     "hipotalamus",
+     "terleme emri",
+     "order to sweat",
+     0.1,
+     0.34,
+     110,
+     -330
+    ],
+    [
+     "dovme",
+     "dövmeli deri: az ter",
+     "tattooed skin: less sweat",
+     0.62,
+     0.95,
+     -60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "isik"
+    ],
+    [
+     0.4,
+     "isik"
+    ],
+    [
+     0.62,
+     "islak"
+    ]
+   ],
+   "yakin": false
+  },
+  "v9": {
+   "tr": [
+    "Lazer, mürekkebi çok kısa ışık vuruşlarıyla parçalar. Kırıntıları lenf sistemi taşır.",
+    "Bir dövmeyi silmek yirmi seansı bulabilir."
+   ],
+   "en": [
+    "Lasers break up ink with very short flashes of light. Your lymph system carries off the bits.",
+    "Erasing a tattoo can take up to twenty sessions."
+   ],
+   "etiket": [
+    [
+     "lazer",
+     "lazer",
+     "laser",
+     0.1,
+     0.44,
+     110,
+     -300
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "isik"
+    ],
+    [
+     0.24,
+     "kir"
+    ],
+    [
+     0.36,
+     "isik"
+    ],
+    [
+     0.46,
+     "kir"
+    ]
+   ],
+   "sayac": [
+    [
+     0.6,
+     0.97,
+     [
+      "≈20 seans",
+      "profesyonel dövmede"
+     ],
+     [
+      "≈20 sessions",
+      "for professional tattoos"
+     ]
+    ]
+   ],
+   "yakin": false
+  },
+  "v6": {
+   "tr": [
+    "Yeni dövmeyi günde iki kez, ılık su ve kokusuz sabunla yıka.",
+    "Kabuğunu koparma. İyileşene dek havuza girme."
+   ],
+   "en": [
+    "Wash a new tattoo twice a day, with warm water and fragrance-free soap.",
+    "Don't pick the scabs. Stay out of pools until it heals."
+   ],
+   "etiket": [
+    [
+     "kop",
+     "kokusuz sabun",
+     "fragrance-free soap",
+     0.14,
+     0.5,
+     80,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "islak"
+    ],
+    [
+     0.4,
+     "islak"
+    ],
+    [
+     0.62,
+     "tik"
+    ]
+   ],
+   "yakin": false
+  },
+  "v7": {
+   "tr": [
+    "Kızarıklık yayılıyorsa, ağrı günden güne artıyorsa, bu enfeksiyon olabilir.",
+    "Ateşin de çıktıysa, bekleme, doktora git."
+   ],
+   "en": [
+    "If redness spreads, or the pain keeps growing, it could be an infection.",
+    "If you also get a fever, don't wait. See a doctor."
+   ],
+   "etiket": [
+    [
+     "kiz",
+     "yayılan kızarıklık",
+     "spreading redness",
+     0.14,
+     0.6,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "vurus"
+    ],
+    [
+     0.4,
+     "vurus"
+    ],
+    [
+     0.66,
+     "isik"
+    ]
+   ],
+   "yakin": false
+  }
+ },
+ "baslik": {
+  "tr": "Dövme neden silinmez? 🖋️ #shorts",
+  "en": "Why tattoos never wash off 🖋️ #shorts"
+ },
+ "aciklama": {
+  "tr": "İğne mürekkebi alt deriye bırakır. Makrofajlar taneleri yutar ama parçalayamaz; hücre ölünce mürekkebi yanındaki hücre yeniden yutar. Bazı taneler lenf düğümlerine gider, dövmeli deri de daha az terleyebilir.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Makrofaj döngüsü ve karaciğer bulgusu fare deneylerindendir. Bilgilendirme amaçlıdır, tıbbi tavsiye değildir.\nKaynaklar: Baranska 2018 (PMC5881467), Schreiver 2017 (PMC5595966), Sepehri 2017 (Dermatology), Dermatology Times (tattoo science), SMU / Journal of Applied Physiology 2020 (sweating), PMC4411587 ve PMC4411606 (laser tattoo removal), PMC4927631 (pain and sympathetic nerves), Cleveland Clinic (Tattoo aftercare).",
+  "en": "The needle leaves ink in the dermis. Macrophages swallow the grains but can't break them down; when one dies, a neighbor swallows its ink again. Some grains travel to lymph nodes, and tattooed skin may sweat less.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. The macrophage cycle and the liver finding come from studies in mice. For information only, not medical advice.\nSources: Baranska 2018 (PMC5881467), Schreiver 2017 (PMC5595966), Sepehri 2017 (Dermatology), Dermatology Times (tattoo science), SMU / Journal of Applied Physiology 2020 (sweating), PMC4411587 and PMC4411606 (laser tattoo removal), PMC4927631 (pain and sympathetic nerves), Cleveland Clinic (Tattoo aftercare)."
+ },
+ "etiketler": {
+  "tr": [
+   "dövme",
+   "dövme neden silinmez",
+   "makrofaj",
+   "mürekkep",
+   "bağışıklık sistemi",
+   "insan vücudu",
+   "biyoloji",
+   "3d animasyon",
+   "kozmos lab"
+  ],
+  "en": [
+   "tattoo",
+   "why tattoos are permanent",
+   "macrophage",
+   "ink",
+   "immune system",
+   "human body",
+   "biology",
+   "3d animation",
+   "kozmos lab"
+  ]
+ },
+ "ton": 2
+}

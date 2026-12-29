@@ -5,7 +5,7 @@
   "v1": {
    "tr": [
     "Ayak bileğin bir anda içe döner.",
-    "Bağın zarar görmesi, saniyenin yirmide biri kadar sürer."
+    "Bağ, saniyenin yirmide birinde zarar görür."
    ],
    "en": [
     "Your ankle suddenly rolls inward.",
@@ -45,12 +45,15 @@
       "to sprain an ankle"
      ]
     ]
-   ]
+   ],
+   "yeniden": {
+    "1": "a"
+   }
   },
   "v2": {
    "tr": [
     "Bileğin dış yanını üç bağ tutar.",
-    "En zayıfı öndekidir. Yan burkulmaların çoğunda o yaralanır."
+    "Öndeki bağ en zayıfıdır. Bilek yana dönünce çoğunlukla o yaralanır."
    ],
    "en": [
     "Three ligaments hold the outside of your ankle.",
@@ -94,12 +97,15 @@
      0.54,
      "isik"
     ]
-   ]
+   ],
+   "yeniden": {
+    "1": "a"
+   }
   },
   "v8": {
    "tr": [
     "Bağ, dalgalı kolajen liflerinden örülür. Hafif çekince düzleşirler.",
-    "Yük artarsa düzleşen lifler tek tek kopmaya başlar."
+    "Çekiş artınca, gergin lifler birer birer kopmaya başlar."
    ],
    "en": [
     "A ligament is woven from wavy collagen fibers. A light pull straightens the waves.",
@@ -142,7 +148,10 @@
      0.8,
      "yirt"
     ]
-   ]
+   ],
+   "yeniden": {
+    "1": "b"
+   }
   },
   "v3": {
    "tr": [
@@ -191,7 +200,7 @@
   },
   "v4": {
    "tr": [
-    "Hafif burkulmada yırtık gözle görülmez. Ortada, bağın bir kısmı kopar.",
+    "Hafif olanda yırtık çok küçüktür, gözle görülmez. Orta olanda bağın bir bölümü kopar.",
     "Ağır olanda bağ ikiye ayrılır."
    ],
    "en": [
@@ -241,7 +250,10 @@
      "kir"
     ]
    ],
-   "yakin": false
+   "yakin": false,
+   "yeniden": {
+    "0": "b"
+   }
   },
   "v11": {
    "tr": [
@@ -290,8 +302,8 @@
   },
   "v5": {
    "tr": [
-    "Yırtılan küçük damarlardan kan sızar. Çevredeki damarlar da sıvı kaçırır.",
-    "Bilek bu yüzden şişer ve morarır."
+    "Küçük damarlar yırtılır ve kan sızar. Yakındaki damarlardan da sıvı çıkar.",
+    "İşte bilek bu yüzden şişer, sonra morarır."
    ],
    "en": [
     "Small torn vessels leak blood. The vessels around them let fluid out too.",
@@ -326,7 +338,11 @@
      0.52,
      "islak"
     ]
-   ]
+   ],
+   "yeniden": {
+    "0": "a",
+    "1": "a"
+   }
   },
   "v12": {
    "tr": [

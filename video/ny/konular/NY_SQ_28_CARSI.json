@@ -1,0 +1,119 @@
+{
+ "kanal": "NY",
+ "seri": "Bilgi Şıklı Soru",
+ "dil": "tr",
+ "kod": "NY_SQ_28_CARSI",
+ "baslik_bant": "BU ÇARŞI HANGİ İLDE?",
+ "tip": "quiz",
+ "abartma": 11,
+ "tema": "illustre",
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "ET HALİ",
+   "ust": "BU TARİHİ ÇARŞI YILLARCA",
+   "alt": "HANGİ İLDE? CEVAP SONDA",
+   "alt_kelime": "hangi"
+  },
+  {
+   "id": "s02",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "KAPALIÇARŞI HANGİ İLDE?",
+   "siklar": [
+    "Bursa",
+    "İstanbul",
+    "Edirne",
+    "Konya"
+   ],
+   "dogru": 1,
+   "bekle": 3,
+   "il": "İstanbul"
+  },
+  {
+   "id": "s03",
+   "sahne": "q_cevap",
+   "il": "İstanbul"
+  },
+  {
+   "id": "s04",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "KEMERALTI ÇARŞISI HANGİ İLDE?",
+   "siklar": [
+    "Manisa",
+    "Aydın",
+    "İzmir",
+    "Balıkesir"
+   ],
+   "dogru": 2,
+   "bekle": 3,
+   "il": "İzmir"
+  },
+  {
+   "id": "s05",
+   "sahne": "q_cevap",
+   "il": "İzmir"
+  },
+  {
+   "id": "s06",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "ZİNCİRLİ BEDESTEN HANGİ İLDE?",
+   "siklar": [
+    "Gaziantep",
+    "Şanlıurfa",
+    "Kilis",
+    "Adana"
+   ],
+   "dogru": 0,
+   "bekle": 3,
+   "il": "Gaziantep"
+  },
+  {
+   "id": "s07",
+   "sahne": "q_cevap",
+   "il": "Gaziantep"
+  },
+  {
+   "id": "s08",
+   "sahne": "kapanis",
+   "cta": "KAÇ DOĞRU YAPTIN?",
+   "cta_alt": "PUANINI YORUMA YAZ ↓"
+  }
+ ],
+ "kaynaklar": [
+  "Hürriyet (03.03.2014) – Kapalıçarşı: 'Fatih Sultan Mehmed zamanında yapılan ilk bölüm İç Bedesten (Cevahir Bedesteni)'; 'dünyadaki en eski, en büyük çarşılardan' https://www.hurriyet.com.tr/seyahat/her-sokagi-farkli-bir-dunya-25927396",
+  "İstanbul Tarihi (Serdaroğlu) – İstanbul'un bedestenleri: Cevahir Bedesteni 'Fatih Sultan Mehmed'in fermanıyla' yapıldı https://istanbultarihi.ist/assets/uploads/pdf/istanbulun-bedestenleri-197.pdf",
+  "KÜRE Ansiklopedi – Kapalıçarşı: 'dünyanın en büyük ve en eski kapalı çarşılarından biridir' https://kureansiklopedi.com/tr/detay/kapalicarsi-7d9f5461",
+  "UNESCO Geçici Liste – The Historical Port City of Izmir (ref. 6471, başvuru 14.04.2020): Kemeraltı, Basmane ve Kadifekale bölgeleri https://whc.unesco.org/fr/listesindicatives/6471/",
+  "TGRT Haber (16.04.2020) – İzmir'in tarihi Kemeraltı Çarşısı UNESCO Dünya Mirası Geçici Listesi'nde https://www.tgrthaber.com/gundem/izmirin-tarihi-kemeralti-carsisi-unesco-dunya-mirasi-gecici-listesinde-2705719",
+  "Yeni Asır (16.08.2026) – Kemeraltı, İzmir Tarihi Liman Kenti; 2020'de geçici liste https://www.yeniasir.com.tr/izmir/2026/08/16/izmirin-zamana-direnen-ticaret-merkezi-kemeralti",
+  "Hürriyet Daily News – Zincirli Bedesten, Gaziantep: 'built ... in 1718 by Darendeli Hüseyin Pasha' https://hurriyetdailynews.com/zincirli-bazaar-a-historical-shopping-mall-in-gaziantep-157026",
+  "KÜRE Ansiklopedi – Zincirli Bedesten: 1718, Darendeli Hüseyin Paşa; uzun yıllar kasap ve manavlar kullandı, 'Et Hali' adıyla da anıldı https://kureansiklopedi.com/tr/detay/zincirli-bedesten-e2f7f",
+  "Yeni Ankara (2026) – Zincirli Bedesten başından beri ağırlıkla et satışı için kullanıldı, 'Et Hal Binası' denildi https://www.yeniankara.com.tr/turkiye-haberleri/gaziantep-zincirli-bedesten-300-yillik-tarihi-carsinin-sirri-173425",
+  "Not: Kapalıçarşı sokak/dükkân sayısı (60+/64/65; ~3.000/~4.000) ve Cevahir Bedesteni yılı (1460/1461), Kemeraltı yaşı (2.300/2.400), Zincirli Bedesten dükkân/kapı sayısı ve adının zincirden geldiği (tek kaynak, rivayet) çelişkili/tek kaynaklı, kullanılmadı.",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Bu tarihi çarşı yıllarca et hali oldu! Hangi ilde? 3 soruda bil",
+  "aciklama": "3 çarşı, 3 soru: dünyanın en eski ve en büyük kapalı çarşılarından biri, UNESCO Geçici Listesi'ndeki tarihi liman kentinin kalbi ve yıllarca et hali olarak kullanılan 300 yıllık bir bedesten. Hangisi hangi ilde? Cevaplar videoda.\n\n💬 Kaç doğru yaptın? Puanını yorumlara yaz.",
+  "etiketler": [
+   "bilgi yarışması",
+   "kapalıçarşı",
+   "kemeraltı",
+   "zincirli bedesten",
+   "tarihi çarşı",
+   "hangi ilde",
+   "türkiye",
+   "quiz",
+   "shorts"
+  ],
+  "tiktok_metin": "Bu tarihi çarşı yıllarca et hali oldu 🏛️ Hangi ilde? #türkiye #quiz #tarih",
+  "amac": "Bilgi Şıklı Soru serisi (çarşı hangi ilde); izleyici katılımı + puan yorumu",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

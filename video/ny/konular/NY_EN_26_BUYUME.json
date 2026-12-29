@@ -1,0 +1,159 @@
+{
+ "kanal": "NY",
+ "seri": "Türkiye'nin En'leri",
+ "dil": "tr",
+ "kod": "NY_EN_26_BUYUME",
+ "baslik_bant": "NÜFUSU EN HIZLI ARTAN 4 İL",
+ "tip": "dag",
+ "birim": "‰",
+ "ondalik": 1,
+ "abartma": 11,
+ "tema": "illustre",
+ "ogeler": [
+  {
+   "id": "kocaeli",
+   "ad": "KOCAELİ",
+   "ll": [
+    29.92,
+    40.77
+   ],
+   "sabit": 1,
+   "deger": 14.5,
+   "sira": 4,
+   "renk": "#2fe0b0",
+   "alt": "Sanayinin kalbi",
+   "etiket": []
+  },
+  {
+   "id": "mugla",
+   "ad": "MUĞLA",
+   "ll": [
+    28.36,
+    37.21
+   ],
+   "sabit": 1,
+   "deger": 16.2,
+   "sira": 3,
+   "renk": "#4aa8ff",
+   "alt": "İki denize kıyısı var",
+   "etiket": []
+  },
+  {
+   "id": "tekirdag",
+   "ad": "TEKİRDAĞ",
+   "ll": [
+    27.51,
+    40.98
+   ],
+   "sabit": 1,
+   "deger": 17.8,
+   "sira": 2,
+   "renk": "#ffd23f",
+   "alt": "Geçen yılın birincisi",
+   "etiket": []
+  },
+  {
+   "id": "antalya",
+   "ad": "ANTALYA",
+   "ll": [
+    30.71,
+    36.89
+   ],
+   "sabit": 1,
+   "deger": 20.2,
+   "sira": 1,
+   "renk": "#ff3b2f",
+   "alt": "Türkiye ortalamasının 4 katı",
+   "etiket": []
+  }
+ ],
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "4 KAT",
+   "ust": "BİR İLİMİZ TÜRKİYE'DEN",
+   "alt": "HIZLI BÜYÜYOR · HANGİSİ?",
+   "alt_kelime": "dört"
+  },
+  {
+   "id": "s02",
+   "sahne": "soru",
+   "buyuk": "?"
+  },
+  {
+   "id": "s03",
+   "sahne": "sira",
+   "oge": "kocaeli"
+  },
+  {
+   "id": "s04",
+   "sahne": "sira",
+   "oge": "mugla"
+  },
+  {
+   "id": "s05",
+   "sahne": "sira",
+   "oge": "tekirdag"
+  },
+  {
+   "id": "s06",
+   "sahne": "bir_giris",
+   "oge": "antalya"
+  },
+  {
+   "id": "s07",
+   "sahne": "sira",
+   "oge": "antalya"
+  },
+  {
+   "id": "s08",
+   "sahne": "ek",
+   "oge": "antalya",
+   "cipler": [
+    "TÜRKİYE: BİNDE 5",
+    "33 İLDE NÜFUS AZALDI"
+   ],
+   "cip_kelime": [
+    "Türkiye'de",
+    "otuz"
+   ]
+  },
+  {
+   "id": "s09",
+   "sahne": "kapanis",
+   "cta": "SENİN İLİN BÜYÜYOR MU?"
+  }
+ ],
+ "kaynaklar": [
+  "Milli Gazete – TÜİK ADNKS 2025 il bazında yıllık nüfus artış hızı: 'nüfus artış hızının en yüksek ölçüldüğü yer binde 20,21 ile Antalya oldu'; Tekirdağ binde 17,77, Muğla binde 16,21, Kocaeli binde 14,53 https://www.milligazete.com.tr/turkiyede-nufusu-en-hizli-artan-ve-azalan-sehirler-aciklandi",
+  "Yeni Akit (10.02.2026) – Tekirdağ'ın yıllık nüfus artış hızı 2025'te binde 17,8 (2024'te 17,1) https://www.yeniakit.com.tr/haber/tekirdagin-nufusu-yukseldi-1982331.html",
+  "Rudaw (09.02.2026) – TÜİK il nüfusları 2024/2025 tablosu: Antalya 2.722.103 → 2.777.677, Tekirdağ, Muğla 1.081.867 → 1.099.547, Kocaeli 2.130.006 → 2.161.171 (oranlarla birebir uyumlu) https://rudaw.net/turkish/categories/turkey/932799",
+  "BloombergHT (09.02.2026) – Türkiye nüfusu 86.092.168; yıllık artış hızı 2024'te binde 3,4, 2025'te binde 5; 33 ilin nüfusu azaldı; İstanbul 52.451 kişi artarak 15.754.053 https://www.bloomberght.com/turkiye-nin-nufusu-yuzde-0-5-artisla-86-1-milyon-oldu-3768634",
+  "DHA (09.02.2026) – aynı ulusal rakamlar https://www.dha.com.tr/gundem/tuik-turkiye-nufusu-86-milyon-92-bin-168-kisi-oldu-2815103",
+  "Sözcü (09.02.2026) – 'Yıllık nüfus artış hızı 2024 yılında binde 3,4 iken, 2025 yılında binde 5 oldu' https://www.sozcu.com.tr/son-dakika-turkiye-nin-nufusu-belli-oldu-p292331",
+  "Not: Hesap: 20,21/5 ≈ 4 kat; İstanbul 52.451/15,7 milyon ≈ binde 3,3 (ilk 4'te yok, en çok kişi kazanan il). Gümüşhane'nin düşüş değeri kaynaklarda farklı (binde −21,45 / nüfus tablosundan −27), Tunceli nüfusu kaynaklarda farklı; en çok azalan il kullanılmadı. 5. sıra kaynakta yok, liste 4'le sınırlandı.",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Bir ilimiz Türkiye'den 4 kat hızlı büyüyor! Sence hangisi?",
+  "aciklama": "TÜİK'in 2025 nüfus verilerine göre Türkiye'nin nüfusu binde 5 arttı, 33 ilde ise nüfus azaldı. Peki nüfusu en hızlı artan 4 il hangileri? Birincisi Türkiye ortalamasının 4 katı hızla büyüyor. İpucu: İstanbul listede yok!\n\nKaynak: TÜİK Adrese Dayalı Nüfus Kayıt Sistemi 2025.\n\n💬 Senin ilin büyüyor mu? Yorumlara yaz.",
+  "etiketler": [
+   "nüfus",
+   "tüik",
+   "nüfus artışı",
+   "antalya",
+   "tekirdağ",
+   "muğla",
+   "kocaeli",
+   "türkiyenin en'leri",
+   "harita",
+   "shorts"
+  ],
+  "tiktok_metin": "Bir ilimiz Türkiye'den 4 kat hızlı büyüyor 📈 Sence hangisi? #türkiye #bilgi #nüfus",
+  "amac": "Türkiye'nin En'leri sıralama serisi (il bazında nüfus artış hızı); merak kancası + yorum etkileşimi",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

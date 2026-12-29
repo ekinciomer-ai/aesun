@@ -47,3 +47,5 @@
 - 27.12: El hedefi yüze ya da boyna çok yakınsa kol bozulur; eli yanağa koymak için `{h:[±112,-52],ka:1}`. `ses.json` `melodi` ile kodla piyano çalınır.
 - 27.12: Yerel sunucu bazen kapanır ("CONNECTION_REFUSED"): `setsid nohup python3 -m http.server 8140` ile yeniden aç.
 - 28.12: `esya.js`'e ayakkabi, ayakIzi (röntgen), adimla (yürüyen bacak+ayakkabı), gazete, tomar eklendi; `ses.py`'ye sap, patla. Ayakta duran kişide kol hedefi yetişkinde y≈392, çocukta y≈268 (daha kısası dirseği şişirir); üzgün kaş `uz` artı, kızgın eksi. Öndeki nesnenin üstünden geçen sağ kol için `yalnizKol:1`.
+
+- 29.12: Dökümü 1.0 olan okumanın kelime arasında yüksek gürültü olabilir (06: P08 okuma 4, 3 sn uğultu). `zaman.py` çıktısında "süre" ötekilerden uzunsa ses dalgasına bak, temiz okumayı `sec` ile seç. `esya.js`'e boru, isik (boruda koşan ışık), petek, kasik eklendi; ince çizgide küçük kişi için `w` büyüt (s .3 → w 10).

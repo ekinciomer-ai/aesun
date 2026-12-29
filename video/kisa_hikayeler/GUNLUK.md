@@ -49,3 +49,4 @@
 - 28.12: `esya.js`'e ayakkabi, ayakIzi (röntgen), adimla (yürüyen bacak+ayakkabı), gazete, tomar eklendi; `ses.py`'ye sap, patla. Ayakta duran kişide kol hedefi yetişkinde y≈392, çocukta y≈268 (daha kısası dirseği şişirir); üzgün kaş `uz` artı, kızgın eksi. Öndeki nesnenin üstünden geçen sağ kol için `yalnizKol:1`.
 
 - 29.12: Dökümü 1.0 olan okumanın kelime arasında yüksek gürültü olabilir (06: P08 okuma 4, 3 sn uğultu). `zaman.py` çıktısında "süre" ötekilerden uzunsa ses dalgasına bak, temiz okumayı `sec` ile seç. `esya.js`'e boru, isik (boruda koşan ışık), petek, kasik eklendi; ince çizgide küçük kişi için `w` büyüt (s .3 → w 10).
+- 29.12: `esya.js`'e tas (4 renk + dere taşı), kamyon, ev, agac, ayak eklendi; `ses.py`'ye koytas. Harita çizimi (enlem-boylam) kh_07 `s5`'te.

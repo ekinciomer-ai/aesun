@@ -1,5 +1,5 @@
 """Bölüm 20 · Sümela Manastırı. VS bugün uçuş, GS bugün, US 1870'ler (aynı bitiş kamerası), HS vadiden bütün boy; KB ön yapı, KC ön yapı kalkmış (avlu, mağara kilise), KY yanmış hali (aynı kamera);
-FR resimli duvarlar, AQ su kemeri, AM 1923 ayrılış (aynı kamera), RS onarım, FG gece. +x doğu(sağ), +y kayanın içi, avlu z=0, vadi tabanı z=-300. İç düzen ve kat ölçüleri yaklaşık."""
+RD resimli duvarlar, AQ su kemeri, AM 1923 ayrılış (aynı kamera), RS onarım, FG gece. +x doğu(sağ), +y kayanın içi, avlu z=0, vadi tabanı z=-300. İç düzen ve kat ölçüleri yaklaşık."""
 from klasik import *
 for a,c in dict(sva=(.86,.80,.68),sva2=(.80,.71,.56),tasd=(.64,.58,.48),kaya20=(.62,.57,.49),kaya21=(.50,.46,.40),islik=(.13,.10,.09),kadife=(.10,.10,.13),ahs=(.46,.28,.15),ahs2=(.34,.20,.11),ladin=(.10,.24,.13),ladin2=(.17,.32,.14),cam20=(.10,.12,.16),turuncu=(.95,.45,.10),ip=(.92,.90,.82),yosun=(.36,.44,.20)).items():M[a]=mat(a,c,.9,o=.6)
 karis('orman',(.20,.32,.14),(.32,.40,.18),.06);karis('kayak',(.66,.61,.53),(.52,.48,.42),.05);M['su']=mat('su',(.30,.52,.55),.3,o=.2)
@@ -195,7 +195,7 @@ elif ad in('KB','KC','KY'):
         for i,(x,y,g) in enumerate(((3.6,13.9,2.8),(7.8,10.2,.8),(13.6,11.,-2.),(14.8,10.6,1.4),(19.,14.5,.4),(26,11.4,-1.2),(31,10.2,2.2),(22.6,9.4,.2))):kesis(x,y,.02,g,i)
         for i,(x,c) in enumerate(((16.,'k2'),(29.5,'k4'),(34,'mavi'))):kisi(x,12.4 if i else 12.8,.02,1.5*i,i+1)
     bitir(dict(avlu=(20,11.5,0),magara=(4,15.6,5.),kilise=(8,15.5,7.),apsis=(10.2,11.7,4.6),konuk=(31,14,6),cati=(19,2,ZT1+3),b0=(XA,-2.6,ZT0+4*KH),pen=[19,-1,2][0:3],mer=(18,0,ZT0),a1=(10,-1,10),a2=(24,-1,6),a3=(32,-1,11),a4=(5,-1,4),a5=(18,-1,13)),**G)
-elif ad=='FR':
+elif ad=='RD':
     kam((15.4,7.6,2.7),(7.2,15.5,3.9),27,3000);kaya();altyapi();avlu(0);kesis(5.4,13.6,.02,2.7,0,((.5,.55),(.1,-.5)));kesis(3.7,12.6,.02,2.4,2);kisi(12.7,10.7,.02,2.6,1);T().kutu(-2,40,6.3,6.9,-6,4).ob('sva2',30)
     bitir(dict(duvar=(13.6,15.5,2.),apsis=(10.0,11.7,3.4),kapi=(3.4,15.3,2.6),ust=(6.6,15.5,7.4),orta=(8,15.5,4),tekne=(6.4,11.4,1)),gunes=(.10,-.80,.62),guc=3.4,gg=1.15)
 elif ad in('AQ','AM'):

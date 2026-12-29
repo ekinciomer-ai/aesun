@@ -117,7 +117,7 @@
    "en": "2027-01-03 00:00",
    "durum": "render",
    "kaynak_denetimi": "tamam",
-   "not": "29.12 07:45: RENDER GÖNDERİLDİ (dal kozmos-vucut-render-10). Bitince kozmos-vucut-cikti-10'dan al, kurgula, teslim et. Sıradaki render 11_ari: 10 koşmaya başlayınca."
+   "not": "29.12 20:50: render bitti (kozmos-vucut-cikti-NN), kurgu yapılıyor."
   },
   {
    "no": "11",
@@ -128,7 +128,7 @@
    "en": "2027-01-03 16:00",
    "durum": "render",
    "kaynak_denetimi": "tamam",
-   "not": "29.12 08:15: 12 sahne ve sesler temiz. RENDER GÖNDERİLDİ (dal kozmos-vucut-render-11, 10'un arkasında). Bitince kozmos-vucut-cikti-11'den al, kurgula, teslim et. Sıradaki render 12_curuk: 11 koşmaya başlayınca."
+   "not": "29.12 20:50: render bitti (kozmos-vucut-cikti-NN), kurgu yapılıyor."
   },
   {
    "no": "12",
@@ -139,7 +139,7 @@
    "en": "2027-01-04 00:00",
    "durum": "render",
    "kaynak_denetimi": "tamam",
-   "not": "28.12 13:45: 12 sahne ve bütün sesler temiz (tr_ses.py'de v7_1 yalnız 112 yazımı yüzünden düşük). RENDER HENÜZ GÖNDERİLMEDİ, 11'den sonra. Kare sayıları bolum/12_kareler.json → $SES/12_curuk/kareler.json; EN wav'lar /mnt/project-files/vucut-serisi/ses_en/12_curuk/."
+   "not": "29.12 20:40: RENDER GÖNDERİLDİ, koşuyor (dal kozmos-vucut-render-12). Bitince kozmos-vucut-cikti-12'den al, kurgula, teslim et."
   },
   {
    "no": "13",
@@ -150,7 +150,7 @@
    "en": "2027-01-04 16:00",
    "durum": "render",
    "kaynak_denetimi": "tamam",
-   "not": "29.12: 12 sahne ve bütün sesler temiz (yenilenen cümleler seçildi; v9_1 yalnız sayı yazımı yüzünden düşük). Kare sayıları bolum/13_kareler.json. RENDER HENÜZ GÖNDERİLMEDİ, 12'den sonra."
+   "not": "29.12 20:50: RENDER GÖNDERİLDİ (dal kozmos-vucut-render-13, 12'nin arkasında). Bitince kozmos-vucut-cikti-13'ten al, kurgula, teslim et. Sıradaki render 14_nasir: 13 koşmaya başlayınca."
   },
   {
    "no": "14",
@@ -172,7 +172,7 @@
    "en": "2027-01-05 16:00",
    "durum": "render",
    "kaynak_denetimi": "tamam",
-   "not": "29.12: 12 sahne ve EN ses hazır (deneme kareleri proje dosyalarında kareler_1516/). TR ses işleri kuyrukta (05:51'de gönderildi): gelince tr_ses.py + araclar/sure.py 15_darbe 13, bozuk cümleyi yeniden okut. RENDER HENÜZ GÖNDERİLMEDİ, 14'ten sonra. Kare sayıları bolum/15_kareler.json. Kaynak: PMC4479139, PMC7307677, PMC5575620, PMC11766534, MedlinePlus (sarsıntı, santral DI), NHS kafa yaralanması."
+   "not": "29.12: 12 sahne ve EN ses hazır (deneme kareleri proje dosyalarında kareler_1516/). TR sesler geldi, denetlendi, temiz (kirp yazıldı). RENDER HENÜZ GÖNDERİLMEDİ, 14'ten sonra. Kare sayıları bolum/15_kareler.json. Kaynak: PMC4479139, PMC7307677, PMC5575620, PMC11766534, MedlinePlus (sarsıntı, santral DI), NHS kafa yaralanması."
   },
   {
    "no": "16",
@@ -183,7 +183,7 @@
    "en": "2027-01-06 00:00",
    "durum": "render",
    "kaynak_denetimi": "tamam",
-   "not": "29.12: 12 sahne ve EN ses hazır (kareler_1516/). TR ses işleri kuyrukta: gelince tr_ses.py + araclar/sure.py 16_dovme 13. RENDER HENÜZ GÖNDERİLMEDİ, 15'ten sonra. Kare sayıları bolum/16_kareler.json. Kaynak: PMC5881467, PMC5595966, PMC4411587, PMC4411606, PMC4927631, SMU terleme deneyi (10 kişi), Cleveland Clinic bakım."
+   "not": "29.12: 12 sahne ve EN ses hazır (kareler_1516/). TR sesler geldi, denetlendi, temiz (kirp yazıldı). RENDER HENÜZ GÖNDERİLMEDİ, 15'ten sonra. Kare sayıları bolum/16_kareler.json. Kaynak: PMC5881467, PMC5595966, PMC4411587, PMC4411606, PMC4927631, SMU terleme deneyi (10 kişi), Cleveland Clinic bakım."
   },
   {
    "no": "17",
@@ -192,8 +192,9 @@
    "gorunen": "Zehir pıhtılaşma düzenini ve damar duvarını bozar",
    "tr": "2027-01-06 12:00",
    "en": "2027-01-06 16:00",
-   "durum": "planli",
-   "kaynak_denetimi": "bekliyor"
+   "durum": "uretimde",
+   "kaynak_denetimi": "bekliyor",
+   "not": "29.12 20:50: kaynak ve metin yazılıyor (akşam çalışması)."
   },
   {
    "no": "18",
@@ -202,8 +203,9 @@
    "gorunen": "Bağışıklık hücresi parçayı tanır, antikor ve hafıza oluşur",
    "tr": "2027-01-06 22:00",
    "en": "2027-01-07 00:00",
-   "durum": "planli",
-   "kaynak_denetimi": "bekliyor"
+   "durum": "uretimde",
+   "kaynak_denetimi": "bekliyor",
+   "not": "29.12 20:50: kaynak ve metin yazılıyor (akşam çalışması)."
   },
   {
    "no": "19",

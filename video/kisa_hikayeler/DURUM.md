@@ -7,7 +7,7 @@
 | 04 | Alt Komşu Her Akşam Süpürgeyle Tavana Vuruyordu | 02.01 10:30 | Planlı |
 | 05 | Babamın Ayakkabıları Hep İki Numara Büyüktü | 03.01 10:30 | Planlı (doğrulandı) |
 | 06 | Her Gece Saat Onda Kalorifer Borusuna Üç Kez Vuruluyordu | 04.01 10:30 | Planlı (doğrulandı) |
-| 07 | Annem Köyden Hiç Çıkmadı, Ama Dünyayı Yürüdü | 05.01 10:30 | Film hazır, sunucuda |
+| 07 | Annem Köyden Hiç Çıkmadı, Ama Dünyayı Yürüdü | 05.01 10:30 | Planlı (doğrulandı) |
 | 08 | O Kış Her Sabah Birisi Kapımızın Karını Kürüyordu | 06.01 10:30 | Film hazır, sunucuda |
 | 09 | Dedem Yirmi Yıl Aynı Gazeteyi Okudu | 07.01 10:30 | Film hazır, sunucuda |
 | 10 | Berber Bana Yıllarca Aynı Yalanı Söyledi | 08.01 10:30 | Ses ve müzik sırada |

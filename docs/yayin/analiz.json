@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-30T12:43+03:00",
+ "olusturma": "2026-12-30T13:04+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -206,10 +206,10 @@
    "seri": "Tablo Serisi",
    "karar": "DEĞİŞTİR",
    "neden": "son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir",
-   "olculen": 38,
-   "erken": 3,
-   "medyan_48sa": 46,
-   "tutma_orani": 29,
+   "olculen": 39,
+   "erken": 2,
+   "medyan_48sa": 42,
+   "tutma_orani": 28,
    "izlenme_yuzde": 62,
    "en_iyi": {
     "baslik": "Someone wrote a song on this man's butt 🎵 #shorts",
@@ -653,10 +653,10 @@
    "seri": "Did you know?",
    "karar": "DEĞİŞTİR",
    "neden": "son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir",
-   "olculen": 27,
-   "erken": 3,
+   "olculen": 28,
+   "erken": 2,
    "medyan_48sa": 71,
-   "tutma_orani": 22,
+   "tutma_orani": 21,
    "izlenme_yuzde": 52,
    "en_iyi": {
     "baslik": "On Venus, a day is longer than a year ☀️ #shorts",
@@ -928,7 +928,7 @@
    "izlenme_yuzde": 47,
    "en_iyi": {
     "baslik": "Su ısıtıcısı kaynadığını nasıl bilir? ⚡ #shorts",
-    "i48": 286
+    "i48": 287
    },
    "kaydirmadan_izleme_yuzde": 30
   },
@@ -1282,6 +1282,18 @@
   },
   {
    "kanal": "Nasıl Yapıldı",
+   "seri": "Aslında Nasıl Çalışır?",
+   "karar": "DENE",
+   "neden": "0 ölçülmüş video var, karar için en az 3 gerekli",
+   "olculen": 0,
+   "erken": 1,
+   "medyan_48sa": null,
+   "tutma_orani": null,
+   "izlenme_yuzde": null,
+   "en_iyi": null
+  },
+  {
+   "kanal": "Nasıl Yapıldı",
    "seri": "Bilgi Şıklı Soru",
    "karar": "ARTIR",
    "neden": "videoların %90'i tuttu (eşik 261 izlenme / 48 sa)",
@@ -1303,7 +1315,7 @@
    "neden": "videoların %94'i tuttu (eşik 261 izlenme / 48 sa)",
    "olculen": 18,
    "erken": 2,
-   "medyan_48sa": 1009,
+   "medyan_48sa": 992,
    "tutma_orani": 94,
    "izlenme_yuzde": 48,
    "en_iyi": {
@@ -1382,7 +1394,7 @@
    "karar": "ARTIR",
    "neden": "videoların %77'i tuttu (eşik 261 izlenme / 48 sa)",
    "olculen": 13,
-   "erken": 2,
+   "erken": 3,
    "medyan_48sa": 877,
    "tutma_orani": 77,
    "izlenme_yuzde": 32,
@@ -1773,18 +1785,18 @@
   }
  ],
  "esikler": {
-  "Camino Salvaje": 50,
-  "Ancient Studio": 219,
-  "Wild Path": 50,
   "Yolu Seç !": 75573,
-  "Ömür Dediğin": 285,
+  "Kozmos Lab": 253,
+  "Ancient Studio": 219,
+  "Estudio Antiguo": 238,
   "TL_TR": 50,
+  "LVL MAX": 3315,
   "Nasıl Yapıldı": 261,
   "Kozmos Lab TR": 333,
-  "LVL MAX": 3315,
-  "Kozmos Lab": 253,
+  "Ömür Dediğin": 285,
+  "Camino Salvaje": 50,
   "Antik Stüdyo": 637,
-  "Estudio Antiguo": 238
+  "Wild Path": 50
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1879,8 +1891,8 @@
     "medyan": 105
    },
    "21:00": {
-    "n": 28,
-    "medyan": 37
+    "n": 29,
+    "medyan": 32
    },
    "23:00": {
     "n": 2,
@@ -2001,8 +2013,8 @@
     "medyan": 2
    },
    "21:00": {
-    "n": 9,
-    "medyan": 44
+    "n": 10,
+    "medyan": 46
    },
    "22:00": {
     "n": 7,
@@ -2084,7 +2096,7 @@
   "Nasıl Yapıldı": {
    "13:00": {
     "n": 45,
-    "medyan": 1020
+    "medyan": 1012
    },
    "16:00": {
     "n": 1,
@@ -2828,7 +2840,7 @@
   "Kozmos Lab: en iyi yayın saati şimdilik 03:00 (medyan 443 izlenme, 2 video).",
   "Ömür Dediğin: en iyi yayın saati şimdilik 11:00 (medyan 273 izlenme, 23 video).",
   "Yolu Seç !: en iyi yayın saati şimdilik 12:00 (medyan 6912 izlenme, 3 video).",
-  "Nasıl Yapıldı: en iyi yayın saati şimdilik 13:00 (medyan 1020 izlenme, 45 video).",
+  "Nasıl Yapıldı: en iyi yayın saati şimdilik 13:00 (medyan 1012 izlenme, 45 video).",
   "LVL MAX: en iyi yayın saati şimdilik 05:00 (medyan 8 izlenme, 2 video).",
   "Wild Path: en iyi yayın saati şimdilik 03:00 (medyan 0 izlenme, 2 video).",
   "Camino Salvaje: en iyi yayın saati şimdilik 04:00 (medyan 0 izlenme, 2 video).",
@@ -2883,11 +2895,6 @@
  "en_zayif": [
   {
    "kanal": "Camino Salvaje",
-   "baslik": "LA MONTAÑA ELIGIÓ BANDO — Final en el río glaciar #shorts",
-   "i48": 0
-  },
-  {
-   "kanal": "Camino Salvaje",
    "baslik": "MILAGRO AL BORDE DEL ABISMO — La cría resistió al águila #shorts",
    "i48": 0
   },
@@ -2899,6 +2906,11 @@
   {
    "kanal": "Ancient Studio",
    "baslik": "The 2,100-Year-Old Bronze Computer Pulled From a Greek Shipwreck! ⚙️🌊 #shorts",
+   "i48": 0
+  },
+  {
+   "kanal": "Ancient Studio",
+   "baslik": "The Great Library of Alexandria Didn't Actually Burn Down in One Night! 📜🔥 #shorts",
    "i48": 0
   },
   {

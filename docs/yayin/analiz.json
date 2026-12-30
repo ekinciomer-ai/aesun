@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-30T10:05+03:00",
+ "olusturma": "2026-12-30T11:01+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -1301,9 +1301,9 @@
    "seri": "Düğüm Nasıl Atılır?",
    "karar": "ARTIR",
    "neden": "videoların %94'i tuttu (eşik 261 izlenme / 48 sa)",
-   "olculen": 17,
-   "erken": 3,
-   "medyan_48sa": 984,
+   "olculen": 18,
+   "erken": 2,
+   "medyan_48sa": 992,
    "tutma_orani": 94,
    "izlenme_yuzde": 48,
    "en_iyi": {
@@ -1380,11 +1380,11 @@
    "kanal": "Nasıl Yapıldı",
    "seri": "Makinenin İçinde",
    "karar": "ARTIR",
-   "neden": "videoların %83'i tuttu (eşik 261 izlenme / 48 sa)",
-   "olculen": 12,
-   "erken": 3,
-   "medyan_48sa": 910,
-   "tutma_orani": 83,
+   "neden": "videoların %77'i tuttu (eşik 261 izlenme / 48 sa)",
+   "olculen": 13,
+   "erken": 2,
+   "medyan_48sa": 877,
+   "tutma_orani": 77,
    "izlenme_yuzde": 32,
    "en_iyi": {
     "baslik": "Tek Elle 2 Ton Nasıl Kalkar? 🔧 Hidrolik Krikonun İçi #shorts",
@@ -1748,10 +1748,10 @@
    "seri": "Toprak Uğruna",
    "karar": "DEĞİŞTİR",
    "neden": "son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir",
-   "olculen": 10,
-   "erken": 2,
-   "medyan_48sa": 189,
-   "tutma_orani": 40,
+   "olculen": 11,
+   "erken": 1,
+   "medyan_48sa": 134,
+   "tutma_orani": 36,
    "izlenme_yuzde": 43,
    "en_iyi": {
     "baslik": "Gece tarla sınır taşını oynatan komşuya dedenin verdiği o ibretlik ders! 🌾⚖️",
@@ -1761,18 +1761,18 @@
   }
  ],
  "esikler": {
-  "Kozmos Lab": 253,
-  "Camino Salvaje": 50,
-  "Estudio Antiguo": 238,
+  "Antik Stüdyo": 637,
+  "LVL MAX": 3315,
+  "Wild Path": 50,
   "Yolu Seç !": 75573,
+  "Estudio Antiguo": 238,
+  "Ömür Dediğin": 285,
   "TL_TR": 50,
   "Nasıl Yapıldı": 261,
-  "Ancient Studio": 219,
-  "LVL MAX": 3315,
-  "Antik Stüdyo": 637,
-  "Wild Path": 50,
-  "Ömür Dediğin": 285,
-  "Kozmos Lab TR": 333
+  "Kozmos Lab TR": 333,
+  "Camino Salvaje": 50,
+  "Kozmos Lab": 253,
+  "Ancient Studio": 219
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -2007,8 +2007,8 @@
     "medyan": 273
    },
    "19:00": {
-    "n": 29,
-    "medyan": 116
+    "n": 30,
+    "medyan": 110
    },
    "22:00": {
     "n": 6,
@@ -2079,7 +2079,7 @@
     "medyan": 1009
    },
    "19:00": {
-    "n": 29,
+    "n": 31,
     "medyan": 999
    }
   },
@@ -2755,7 +2755,7 @@
   "Kozmos Lab: son 6 Short'tan 0 tanesi tuttu (eşik 253 izlenme / 48 sa).",
   "Kozmos Lab TR: son 6 Short'tan 2 tanesi tuttu (eşik 333 izlenme / 48 sa).",
   "LVL MAX: son 6 Short'tan 0 tanesi tuttu (eşik 3315 izlenme / 48 sa).",
-  "Nasıl Yapıldı: son 6 Short'tan 6 tanesi tuttu (eşik 261 izlenme / 48 sa).",
+  "Nasıl Yapıldı: son 6 Short'tan 5 tanesi tuttu (eşik 261 izlenme / 48 sa).",
   "Wild Path: son 6 Short'tan 0 tanesi tuttu (eşik 50 izlenme / 48 sa).",
   "Yolu Seç !: son 6 Short'tan 0 tanesi tuttu (eşik 75573 izlenme / 48 sa).",
   "Ömür Dediğin: son 6 Short'tan 0 tanesi tuttu (eşik 285 izlenme / 48 sa).",
@@ -2793,7 +2793,7 @@
   "Nasıl Yapıldı · Düğüm Nasıl Atılır?: ARTIR — videoların %94'i tuttu (eşik 261 izlenme / 48 sa).",
   "Nasıl Yapıldı · En İlginç Bilgiler: ARTIR — videoların %100'i tuttu (eşik 261 izlenme / 48 sa).",
   "Nasıl Yapıldı · Görsel Hafıza: ARTIR — videoların %100'i tuttu (eşik 261 izlenme / 48 sa).",
-  "Nasıl Yapıldı · Makinenin İçinde: ARTIR — videoların %83'i tuttu (eşik 261 izlenme / 48 sa).",
+  "Nasıl Yapıldı · Makinenin İçinde: ARTIR — videoların %77'i tuttu (eşik 261 izlenme / 48 sa).",
   "Nasıl Yapıldı · Sistem Nasıl Çalışır?: ARTIR — videoların %83'i tuttu (eşik 261 izlenme / 48 sa).",
   "Nasıl Yapıldı · Türkiye'nin En'leri: ARTIR — videoların %100'i tuttu (eşik 261 izlenme / 48 sa).",
   "Nasıl Yapıldı · İllere Göre Yemekler: ARTIR — videoların %100'i tuttu (eşik 261 izlenme / 48 sa).",

@@ -153,7 +153,12 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 121. Alkollüyken kazada ölürsen ferdi kaza sigortası ödemez — KK_MIT_116 · teslim 29.12 (Yargıtay 17. HD E.2019/6371 K.2020/6812, onama: 1,76 promil yaya %75, motosikletli %25; aşikâr sarhoşluk savunması reddedildi, 96.000 TL + %20 inkâr tazminatı) https://lexara.com.tr/karar/1651076
 122. Yola çekilmiş zincire takılıp düştüysen kimse ödemez — KK_MIT_117 · teslim 29.12 (Danıştay 8. D E.2020/6525 K.2024/3670, onama: muhtarlık önüne park engeli zinciri, 29.210,99 TL maddi + 20.000 TL manevi, bakanlık ve belediye 1/2) https://lexara.com.tr/karar/19021229
 
+123. Korna çaldıysan yaya çekilmek zorundadır — KK_MIT_118 · teslim 30.12 (Yargıtay 12. CD E.2022/8675 K.2026/2901, onama: yanıp sönen kırmızıda yayayı görüp sadece korna çalan halk otobüsü şoförü, bilinçli taksir, ilk derece 2 yıl 11 ay → istinaf 6 yıl 3 ay hapis + ehliyet 2 yıl) https://lexara.com.tr/karar/21677477
+124. Otobüsten inerken düştüysen dikkatsizlik senindir, kimse ödemez — KK_MIT_119 · teslim 30.12 (Yargıtay 17. HD E.2016/6182 K.2019/1315, onama: şoför kapıyı kapattı, yolcunun ayağı sıkıştı; 29.284 TL maddi + 35.000 TL manevi) https://lexara.com.tr/karar/2445228
+125. Tünelde yerinden çıkmış bir kabloya çarptıysan zarar sana kalır (eski bekleyen #60) — KK_MIT_120 · teslim 30.12 (Danıştay 15. D E.2014/434 K.2017/69, onama: otoyol tünelinde bağlantı yerinden çıkan kablo, kasko rücu 8.169 TL'nin tamamı idareden) https://lexara.com.tr/karar/18747924
+
 ## Bekleyen (öncelik sırası)
+<!-- 30.12: Konu seçerken uretilenler.json'daki karar/<id> bağlantılarıyla da karşılaştır; bu 'Yapıldı' listesi eksik (ör. #45 ağaç dalı burada yok). -->
 6. Park halindeki araca çarpıp gitmek önemsizdir — park halindeki araca çarpıp kaçma, tazminat/ceza (not 15.12: #79 KK_MIT_74 rücu açısını yaptı; bu konu yalnız ceza/KTK 81-e not bırakma açısıyla yapılmalı)
 7. Ambulansa yol verirken kırmızıda geçen cezalandırılır — geçiş üstünlüğü olan araç, kusur (not 28.12: Yargıtay 12. CD E.2021/2348 K.2021/5700 onama uygun — ambulansa yol vermek için kırmızıda geçen sürücü tam kusurlu, TCK 89/4 mahkûmiyet — ama ceza miktarı metinde yok; miktarı net başka dava ara; not 29.12: 12. CD E.2022/2136 K.2022/5451 ve E.2014/8762 K.2015/2722 de onama ama ceza miktarı metinde yok)
 14. Aracı kazadan sonra kenara çekersen haksız duruma düşersin — maddi hasarlı kaza, aracı kaldırma yükümlülüğü
@@ -164,4 +169,3 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 47. Kırmızıda yaya geçidinde bekleyen araca arkadan çarpan tek suçludur — yaya geçidi, duran araç, zincirleme kaza (09.12 eklendi; not 14.12: Yargıtay 17. HD E.2016/3728 K.2016/6514 uygun ama #39 KK_MIT_34'e çok benziyor)
 54. Rüzgârla yola devrilen ağaca çarptıysan kimse ödemez — devrilen ağaç, idare, yolun açık tutulması (18.12 eklendi; not: Danıştay 15. D E.2014/440 K.2017/76 bozma, kesin sonuç yok; onama kararı ara; 20.12: Danıştay 15. D'de araca ağaç devrilmesi onama kararı yine bulunamadı)
 59. Park halindeki araca çarpan sürücünün kasko şirketi her zaman öder — park halindeki araç, kasko/trafik sigortası, rücu (20.12 eklendi)
-60. Tünelde yola sarkan kabloya çarparsan kimse ödemez — tünel, otoyol, elektrik kablosu, idare (27.12 eklendi; aday: Danıştay 15. D E.2014/434 K.2017/69 onama, 8.169 TL tamamı idareden; ayrıntı az, ipucu için benzer karar ara; tünel sahnesi yok, yeni sahne gerekir)

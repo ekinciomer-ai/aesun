@@ -1,6 +1,6 @@
 {
- "son_mit_no": 117,
- "son_render_no": 118,
+ "son_mit_no": 120,
+ "son_render_no": 121,
  "not": "Yeni bölüm: mit_no=son_mit_no+1 (ekrandaki MİT #), render_no=son_render_no+1 (renderMit<N>, tl/mit<N>_tl.json), TTS kodu KK_MIT_<mit_no 2 hane> | 24.11.2026: MİT #15-17 için render_no 16-18 kullanıldı (iptal edilen eski #15/#16'nın render 16/17 numaraları sahnede hiç kullanılmamıştı); TTS kodları KK_MIT_15/16/17 (tamam/ içindeki eski KK_MIT_15.json üzerine yazıldı).",
  "bolumler": [
   {
@@ -1117,11 +1117,41 @@
    "sahne": "S[56].upd (29.12 yeni buildS57: gündüz mahalle sokağı, MUHTARLIK binası önünde kaldırımın bittiği yerde asfalta iki direk arası park engeli zinciri; yaya zincire takılır; kişinin yaya olduğu ve düşüş biçimi kararda yok, TEMSİLİ; düşme anı siyah ekran, sonrasında kişi gösterilmez)",
    "ses": "KK_MIT_117__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 7/7)",
    "teslim": "2026-12-29 (islem_havuz_kk_gunluk_20261229)"
+  },
+  {
+   "kaynak": "Yargıtay 12. Ceza Dairesi, E. 2022/8675, K. 2026/2901 (T. 25.03.2026) — onama, oybirliği (özel halk otobüsü, meskûn mahal, iki şeritli bölünmüş düz cadde, gündüz; kendisine fasılalı (yanıp sönen) kırmızı ışık yanarken devam etti, yayayı görmesine rağmen sadece korna çaldı, frene basmadı, yaya geçidi üzerinde karşıya geçen kız çocuğuna çarptı, 5 m sürüklenip başka araca çarptı, ölüm; ilk derece TCK 85/1 2 yıl 11 ay; BAM bilinçli taksir (TCK 22/3), temel ceza 5 yıl, sonuç 6 yıl 3 ay hapis + ehliyet 2 yıl; Yargıtay temyizleri esastan reddedip onadı; yayanın geçiş yönü, şerit ve ışık direği yeri TEMSİLİ) — https://lexara.com.tr/karar/21677477",
+   "kod": "KK_MIT_118_KORNA",
+   "mit": "Korna çaldıysan yaya çekilmek zorundadır",
+   "mit_no": 118,
+   "render_no": 119,
+   "sahne": "S[4].upd12 (30.12 yeni: gündüz şehir içi bölünmüş cadde, ışıklı yaya geçidi; araçlara yanıp sönen kırmızı (TLK, -z'ye bakar); halk otobüsü orta şeritte, korna etiketi, durmaz; yaya sağ kaldırımdan geçide girer; çarpma siyah ekran, sonrasında yaya gösterilmez)",
+   "ses": "KK_MIT_118__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 7/7)",
+   "teslim": "2026-12-30 (islem_havuz_kk_gunluk_20261230)"
+  },
+  {
+   "kaynak": "Yargıtay 17. Hukuk Dairesi, E. 2016/6182, K. 2019/1315 (T. 12.02.2019) — onama, oybirliği (yolcu otobüsten inerken şoför kapıyı kapattı, ayağı kapıya sıkıştı, yere düştü, ağır yaralandı; dava dilekçesinde 5.000 TL iş göremezlik + 330 TL tedavi + 35.000 TL manevi; ticaret mahkemesi davayı kabul edip uzman bilirkişi raporuna göre 29.284,22 TL maddi + 35.000 TL manevi hükmetti; belediye genel müdürlüğünün temyizi reddedildi; durak, saat ve kapının yeri kararda yok, TEMSİLİ) — https://lexara.com.tr/karar/2445228",
+   "kod": "KK_MIT_119_OTOBUS_KAPI",
+   "mit": "Otobüsten inerken düştüysen dikkatsizlik senindir, kimse ödemez",
+   "mit_no": 119,
+   "render_no": 120,
+   "sahne": "S[4].upd13 (30.12 yeni: gündüz, durakta duran belediye otobüsü (BS), sağ yanda açılır-kapanır orta kapı (DR); yolcu iner, kapı kapanır; durak kararda yok, TEMSİLİ; sıkışma/düşme anı siyah ekran, sonrasında yolcu gösterilmez)",
+   "ses": "KK_MIT_119__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 7/7)",
+   "teslim": "2026-12-30 (islem_havuz_kk_gunluk_20261230)"
+  },
+  {
+   "kaynak": "Danıştay 15. Daire, E. 2014/434, K. 2017/69 (T. 10.01.2017) — onama, oybirliği (kasko sigortalı araç, idarenin sorumluluk sahasındaki otoyolda tünel içinde seyir hâlindeyken bağlantı yerinden çıkan elektrik kablosuna çarptı; sigorta şirketi sigortalıya ödediği 8.169 TL'yi hizmet kusuru iddiasıyla istedi; idare mahkemesi davayı kabul edip 8.169 TL'yi idareye başvuru tarihinden yasal faiziyle idareye yükledi; Danıştay onadı; kablonun nereden çıktığı, şerit, saat, araç tipi kararda yok, TEMSİLİ) — https://lexara.com.tr/karar/18747924",
+   "kod": "KK_MIT_120_TUNEL_KABLO",
+   "mit": "Tünelde yerinden çıkmış bir kabloya çarptıysan zarar sana kalır",
+   "mit_no": 120,
+   "render_no": 121,
+   "sahne": "S[57].upd (30.12 yeni buildS58: otoyol tüneli, tek yön 2 şerit, sodyum lambalar; duvardaki kablo tavasından bağlantı yerinden çıkmış kablo sağ şeride sarkar; otomobil çarpar, kablo savrulur; kablonun nereden çıktığı kararda yok, TEMSİLİ)",
+   "ses": "KK_MIT_120_B__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 7/7)",
+   "teslim": "2026-12-30 (islem_havuz_kk_gunluk_20261230)"
   }
  ],
  "ertelenen": [],
  "ertelenen_not": "10.12.2026: #55-#57 tamamlandı ve teslim edildi.",
- "son_gun": "2026-12-29: 3 yeni bölüm (#115-#117) teslim edildi.",
+ "son_gun": "2026-12-30: 3 yeni bölüm (#118-#120) teslim edildi.",
  "iptal": [
   {
    "kod": "KK_MIT_15_KACMAK",
@@ -1140,6 +1170,13 @@
    "tts": "KK_MIT_16 (V1-V7, bekleyen_tts/)",
    "kaynak": "Danıştay 15. D E.2014/435 K.2017/70 (onama) https://lexara.com.tr/karar/18747925",
    "neden": "24.11.2026: Konu başka oturumda yeni formatla üretildi (KK3_KACMAK / KK3_BUZ, KONU_HAVUZU 'Yapıldı' 16-17); '1 konu = 1 video' kuralı gereği bu bölüm yapılmayacak."
+  },
+  {
+   "kod": "KK_MIT_120 (ağaç dalı)",
+   "mit": "Ağaç dalı üstüne düştüyse kaderdir",
+   "tts": "KK_MIT_120 (V1-V7, cikti/)",
+   "kaynak": "Danıştay 8. D E.2018/3569 K.2021/5267 https://lexara.com.tr/karar/18829824",
+   "neden": "30.12.2026: Aynı karar #45 KK_MIT_45_AGAC_DALI'da kullanılmış (KONU_HAVUZU listesinde görünmüyordu); #120 tünel kablo konusuyla KK_MIT_120_B koduyla yeniden seslendirildi. Ders: konu seçmeden önce uretilenler.json'daki karar/<id> bağlantılarıyla karşılaştır."
   }
  ],
  "bekleyen": []

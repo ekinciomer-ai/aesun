@@ -1,0 +1,209 @@
+[
+ {
+  "N": 119,
+  "kod": "KK_MIT_118",
+  "havuz": "KK_MIT_118_KORNA",
+  "hookNo": "MİT #118",
+  "src": "Yargıtay",
+  "sahne": "S[4].upd12 (30.12 yeni: gündüz şehir içi bölünmüş cadde, ışıklı yaya geçidi; araçlara yanıp sönen kırmızı (TLK, -z'ye bakar); halk otobüsü orta şeritte, korna etiketi, durmaz; yaya sağ kaldırımdan geçide girer; çarpma siyah ekran, sonrasında yaya gösterilmez)",
+  "pollQ": "ŞOFÖR NE CEZA ALDI?",
+  "opts": [
+   [
+    "A",
+    "Korna çaldı, kusur yayada"
+   ],
+   [
+    "B",
+    "2 yıl 11 ay hapis"
+   ],
+   [
+    "C",
+    "6 yıl 3 ay hapis + ehliyet"
+   ]
+  ],
+  "dogru": "Doğru şık: C",
+  "sonuc": "SONUÇ: 6 YIL 3 AY HAPİS · EHLİYET 2 YIL",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Işık: yanıp sönen kırmızı"
+   ],
+   [
+    "İkinci ipucu",
+    "Yayayı gördü, sadece korna çaldı"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Çarpma: tam yaya geçidinde"
+   ]
+  ],
+  "reasons": [
+   [
+    "az buldu",
+    "İstinaf: ilk ceza az bulundu"
+   ],
+   [
+    "bilinçli taksirdi",
+    "Gördü ama durmadı: bilinçli taksir"
+   ]
+  ],
+  "hukumKey": "ehliyeti de iki yıl",
+  "ders1": "Korna <b style=\"color:#ffb15c\">geçiş hakkı vermez.</b>",
+  "ders2": "⚠️ Geçitte yayayı gördüysen<br><b style=\"color:#34c759\">dur.</b>",
+  "black": "OTOBÜS<br><span style=\"color:#ff453a\">YAYAYA ÇARPTI</span>",
+  "sc": 4,
+  "upd": "upd12",
+  "tiL": 6.0,
+  "v3pre": 3.0,
+  "impKey": "yayaya çarpıyor",
+  "camKaza": "P=new THREE.Vector3(-7,11,17);L=new THREE.Vector3(-1.5,0,-13);f=55;",
+  "camRest": "P=new THREE.Vector3(-7,11,17);L=new THREE.Vector3(-1.5,0,-13);f=55;",
+  "camKarar": "P=new THREE.Vector3(-7,10,14);L=new THREE.Vector3(-1.5,0,-6);f=52;",
+  "chips": "",
+  "tagsK": "if(st.dt<0)tg+=tag3(st.P,2.1,'YAYA','#5ac8fa','#111');if(st.dt>-1.6&&st.dt<0)tg+=tag3(st.HN,.5,'KORNA!','#ffd60a','#111');if(st.dt<0)tg+=tag3(st.TLK,4.7,'YANIP SÖNEN KIRMIZI','#ff453a')",
+  "tagsS": "if(st.dt<0)tg+=tag3(st.P,2.1,'GEÇİŞ HAKKI KİMDE?','#ff453a')",
+  "hookMain": "“KORNA<br>ÇALDIYSAN<br><span style=\"color:#ffb15c;font-size:1.25em\">YAYA ÇEKİLİR</span>”",
+  "kararRest": true,
+  "capFix": []
+ },
+ {
+  "N": 120,
+  "kod": "KK_MIT_119",
+  "havuz": "KK_MIT_119_OTOBUS_KAPI",
+  "hookNo": "MİT #119",
+  "src": "Yargıtay",
+  "sahne": "S[4].upd13 (30.12 yeni: gündüz, durakta duran belediye otobüsü (BS), sağ yanda açılır-kapanır orta kapı (DR); yolcu iner, kapı kapanır; durak kararda yok, TEMSİLİ; sıkışma/düşme anı siyah ekran, sonrasında yolcu gösterilmez)",
+  "pollQ": "YOLCU TAZMİNAT ALDI MI?",
+  "opts": [
+   [
+    "A",
+    "Maddi + manevi tazminat"
+   ],
+   [
+    "B",
+    "Yolcu dikkatsiz, ret"
+   ],
+   [
+    "C",
+    "Yalnız tedavi gideri"
+   ]
+  ],
+  "dogru": "Doğru şık: A",
+  "sonuc": "SONUÇ: 29.284 TL MADDİ + 35.000 TL MANEVİ",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Yolcu otobüsten iniyordu"
+   ],
+   [
+    "İkinci ipucu",
+    "Kapıyı şoför kapattı"
+   ],
+   [
+    "Üçüncü ipucu",
+    "İstenen manevi: 35.000 TL"
+   ]
+  ],
+  "reasons": [
+   [
+    "davayı kabul",
+    "Dava kabul edildi"
+   ],
+   [
+    "bilirkişi raporuna",
+    "Bilirkişi hesabı: 29.284 TL maddi"
+   ]
+  ],
+  "hukumKey": "otuz beş bin lira manevi",
+  "ders1": "Yolcu inmeden kapıyı kapatan şoför <b style=\"color:#ffb15c\">zarardan sorumludur.</b>",
+  "ders2": "⚠️ İnerken<br><b style=\"color:#34c759\">acele etme.</b>",
+  "black": "AYAĞI KAPIYA<br><span style=\"color:#ff453a\">SIKIŞTI</span>",
+  "sc": 4,
+  "upd": "upd13",
+  "tiL": 6.0,
+  "v3pre": 1.6,
+  "impKey": "kapıya sıkışıyor",
+  "camKaza": "P=new THREE.Vector3(-13,5,2.5);L=new THREE.Vector3(-4.8,1.3,12.6);f=48;",
+  "camRest": "P=new THREE.Vector3(-13,5,2.5);L=new THREE.Vector3(-4.8,1.3,12.6);f=48;",
+  "camKarar": "P=new THREE.Vector3(-12.5,5.5,4);L=new THREE.Vector3(-4.7,1.2,12.6);f=48;",
+  "chips": "",
+  "tagsK": "tg+=tag3(st.D,2.9,'KAPI','#ffd60a','#111');if(st.dt<0)tg+=tag3(st.P,2.0,'İNEN YOLCU','#5ac8fa','#111')",
+  "tagsS": "tg+=tag3(st.D,1.0,'KAPIYI KİM KAPATTI?','#ff453a')",
+  "hookMain": "“OTOBÜSTEN<br>İNERKEN DÜŞTÜYSEN<br><span style=\"color:#ffb15c;font-size:1.25em\">KİMSE ÖDEMEZ</span>”",
+  "kararRest": true,
+  "capFix": [
+   [
+    "otuz 5.000",
+    "35.000"
+   ]
+  ]
+ },
+ {
+  "N": 121,
+  "kod": "KK_MIT_120_B",
+  "havuz": "KK_MIT_120_TUNEL_KABLO",
+  "hookNo": "MİT #120",
+  "src": "Danıştay",
+  "stamp": "'<span style=\"display:block;background:rgba(0,0,0,.72);padding:.1em .25em\">DANIŞTAY<br>ONADI</span>'",
+  "sahne": "S[57].upd (30.12 yeni buildS58: otoyol tüneli, tek yön 2 şerit, sodyum lambalar; duvardaki kablo tavasından bağlantı yerinden çıkmış kablo sağ şeride sarkar; otomobil çarpar, kablo savrulur; kablonun nereden çıktığı kararda yok, TEMSİLİ)",
+  "pollQ": "ZARARI KİM ÖDEDİ?",
+  "opts": [
+   [
+    "A",
+    "Kaza, zarar sürücüde"
+   ],
+   [
+    "B",
+    "Tamamını idare öder"
+   ],
+   [
+    "C",
+    "İdare yarısını öder"
+   ]
+  ],
+  "dogru": "Doğru şık: B",
+  "sonuc": "SONUÇ: 8.169 TL'NİN TAMAMI İDAREDEN",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Tünel: idarenin otoyolunda"
+   ],
+   [
+    "İkinci ipucu",
+    "Kablo bağlantı yerinden çıkmış"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Kasko ödemesi: 8.169 TL"
+   ]
+  ],
+  "reasons": [
+   [
+    "davayı kabul",
+    "Dava kabul edildi"
+   ],
+   [
+    "tamamını",
+    "8.169 TL'nin tamamı idareden"
+   ]
+  ],
+  "hukumKey": "faiziyle birlikte idare",
+  "ders1": "Yolun ve tünelin bakımı <b style=\"color:#ffb15c\">idarenin işidir.</b>",
+  "ders2": "⚠️ Bakımsızlıktan zarar gördüysen<br><b style=\"color:#34c759\">idareye başvur.</b>",
+  "black": "OTOMOBİL<br><span style=\"color:#ff453a\">KABLOYA ÇARPTI</span>",
+  "sc": 57,
+  "upd": "upd",
+  "tiL": 6.0,
+  "v3pre": 1.5,
+  "impKey": "kabloya çarpıyor",
+  "camKaza": "{const z=Math.max(st.C.position.z,-12);P=new THREE.Vector3(4.3,4.0,z+12);L=new THREE.Vector3(1.2,1.3,z-12);f=55;}",
+  "camRest": "{const z=Math.max(st.C.position.z,-12);P=new THREE.Vector3(4.3,4.0,z+12);L=new THREE.Vector3(1.2,1.3,z-12);f=55;}",
+  "camKarar": "P=new THREE.Vector3(4.3,4.2,24);L=new THREE.Vector3(1,1.3,-4);f=55;",
+  "chips": "",
+  "tagsK": "tg+=tag3(st.K,.5,'KABLO','#ffd60a','#111');if(st.dt<0)tg+=tag3(st.C,1.8,'OTOMOBİL','#5ac8fa','#111')",
+  "tagsS": "tg+=tag3(st.K,-.2,'BAĞLANTI YERİNDEN ÇIKMIŞ','#ff453a')",
+  "hookMain": "“TÜNELDE KABLOYA<br>ÇARPTIYSAN<br><span style=\"color:#ffb15c;font-size:1.25em\">ZARAR SANA KALIR</span>”",
+  "kararRest": true,
+  "capFix": []
+ }
+]

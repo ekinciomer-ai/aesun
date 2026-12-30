@@ -1,0 +1,26 @@
+# Yangın tüpü olay sesleri (miks.py içinde çalışır)
+acilis(); gecisler((3,)); AL_ = json.load(open(__import__('os').path.join(__import__('os').path.dirname(sys.argv[1]) or '.', 'alt.json')))
+def KE(i, b, n=0, v=.5):
+    z = [w['a'] for g in AL_ for w in g['w'] if T[i] - .02 <= w['a'] < T[i + 1] and w['t'].lower().replace('i̇', 'i').startswith(b)]; return z[n] if len(z) > n else T[i] + v * D[i]
+def ates(t, d, g=.16, az=None):
+    q = tt(d); n = bant(R.normal(0, 1, len(q)), 90, 700) * (.7 + .3 * np.sin(2 * np.pi * 6 * q + 2 * np.sin(q * 5))); c = np.zeros(len(q)); 
+    for z in R.uniform(0, d - .05, int(d * 14)): j = int(z * SR); m = min(500, len(q) - j); c[j:j + m] += R.normal(0, 1, m) * np.exp(-np.arange(m) / 70) * R.uniform(.3, 1.4)
+    e = np.minimum(1, q / .2) * np.minimum(1, (d - q) / .2) * (az(q / d) if az else 1); ekle((n + .5 * c) * e, t, g)
+def fis(t, d, g=.16): q = tt(d); ekle(bant(R.normal(0, 1, len(q)), 900, 9000) * np.minimum(1, q / .06) * np.minimum(1, (d - q) / .12) * (.85 + .15 * np.sin(2 * np.pi * 11 * q)), t, g)
+def kol(t, g=.6): ekle(vur(110, .2), t, g * .7); ekle(tik(), t, g)
+ates(T[0], D[0], .20)
+for z in np.arange(.4, D[0] * .7, .45): kol(T[0] + z, .4)
+ekle(metal([1200, 2100, 3300], .5, 8), KE(0, 'pimi'), .35); ekle(bip(300, .35), KE(1, 'aslında'), .4); fis(KE(1, 'aslında'), max(.5, T[2] - KE(1, 'aslında') - .1), .05); ekle(bip(1046, .2), KE(1, 'un'), .3)
+h = T[2] + D[2] * .42; ascii_(h - .6, 1.3); ekle(hus(1.0, 200, 2400), h, .3); ekle(metal([240, 610, 1330], 1., 5), h, .16)
+for b in ('toz', 'üstte', 'ortada', 'tepede'): ekle(bip(1250, .09), KE(3, b), .16); ekle(tik(), KE(3, b), .05)
+ekle(cizik(.6), T[3] + .75, .22, -.3); ekle(cizik(.5), T[4] + .7, .2)
+for z in np.arange(T[4] + D[4] * .34, T[4] + D[4] * .92, .39): kol(z, .32)
+ekle(metal([1500, 2600, 3900], .9, 6), KE(5, 'çekip'), .5); ekle(hus(.4), KE(5, 'çekip'), .2); kol(KE(5, 'sıkınca'), .8); fis(KE(5, 'sıkınca') + .14 * D[5], T[6] - KE(5, 'sıkınca') - .14 * D[5], .12)
+fis(T[6], D[6], .13); ekle(vur(55, .8), KE(6, 'bastırır'), .5); ekle(cizik(.6), T[6] + .55 * D[6], .2)
+fis(T[7], D[7], .20); ates(T[7], D[7] * .92, .16, lambda u: 1 - u ** 1.5); ekle(bip(1046, .25) + .6 * bip(1568, .25), KE(7, 'söner'), .4)
+b = KE(8, 'bırakınca'); fis(T[8], b - T[8] + .2, .13); kol(b + .1 * D[8], .8); ekle(metal([520, 1130, 1900], .6, 8), b + .1 * D[8], .35); ekle(cizik(.6), KE(8, 'ama') + .35, .2, .3); ekle(bip(880, .2), KE(8, 'servise'), .3)
+g = KE(9, '6', 1); q = tt(1.4); ekle(np.sin(2 * np.pi * np.cumsum(260 + 460 * q / 1.4) / SR) * np.sin(np.pi * q / 1.4), T[9] + .2, .10); piksel(g); fis(g, T[10] - g, .13)
+for n in range(15): ekle(tik(), g + (T[10] - .2 - g) * n / 15, .12)
+ekle(hus(.8), KE(10, 'iğne') - .4, .2); ekle(bip(1046, .25), KE(10, 'yeşildeyse'), .35); ekle(bip(300, .35), KE(10, 'kırmızıdaysa'), .4)
+for z in (0, .7): ekle(bip(880, .35) + .5 * bip(1320, .35), T[11] + z, .22)
+ates(T[11], D[11], .18); fis(T[11] + .16 * D[11], D[11] * .8, .13); ekle(bip(300, .3), KE(11, 'tepesine'), .35); ekle(bip(1046, .25), KE(11, 'dibine'), .35); ekle(vur(50, 1.), KE(11, 'yangın'), .6); kapanis_s(12)

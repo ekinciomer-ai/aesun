@@ -1,0 +1,46 @@
+{
+ "kod": "KZ_MRK_95_USB",
+ "kanal": "KZ_TR",
+ "platformlar": [
+  "youtube"
+ ],
+ "format": "Short",
+ "seri": "Merak Lab",
+ "dil": "tr",
+ "kategori": "27",
+ "sentetik": true,
+ "ekran_yazisi": "tasarim",
+ "ureten": "Claude",
+ "hedef_kitle": "Türkiye, 16-45, bilim/teknoloji/enerji meraklıları",
+ "konu": "Telefon kablosu kaç vat taşır? 🔌 #shorts",
+ "grup": "KZ_MRK",
+ "amac": "Merak Lab serisi: soru kancası + 3D mekanizma + adım adım hesap + net cevap (chionglab formatının Kozmos Lab uyarlaması). Ölçüt: izlemeyi seçme ≥%55, ortalama izleme ≥%70, yorum sayısı.",
+ "baslik": "Telefon kablosu kaç vat taşır? 🔌 #shorts",
+ "aciklama": "USB 2.0 portu 5 V'ta 500 mA verir: 5 × 0,5 = 2,5 W (USB 3.0 / 3.1: 900 mA). Bu güçle 19 Wh'lik telefon pili kayıpsız bile ≈ 7,6 saatte dolar.\n\nGüç = gerilim × akım. USB Power Delivery, 5 A'lik USB Type-C kablolarla 20 V'ta 100 W taşıyordu. USB Promoter Group'un 2021'de duyurduğu USB PD 3.1 (Extended Power Range) 28, 36 ve 48 V sabit gerilimler ekledi: 48 V × 5 A = 240 W. Bu, USB 2.0'ın 96 katı ve 4 tane 60 W akkor ampul eder.\n\nNeden akım değil gerilim? Kablodaki ısı kaybı akımın karesiyle büyür (P = I²R): akım 2 kat → ısı 4 kat. Akım 5 A'de sabit kalırken güç gerilimle artar.\n\n2.000 W'lık su ısıtıcısı ise 240 W'ın 8 katından fazlasını çeker.\n\nSenin şarj aletin kaç vat? Yorumlara yaz 👇\n\nAnimasyon şematiktir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: USB-IF – USB Charger (USB Power Delivery); USB Promoter Group – USB PD 3.1 duyurusu (26.05.2021); Microchip Developer Help – USB Power Delivery ve USB Speeds/Specs; OpenStax University Physics (Joule ısınması).\n\n#kozmoslab #enerji #usbc #şarj #elektrik #bilim #merak #shorts",
+ "etiketler": [
+  "usb-c",
+  "usb power delivery",
+  "240 w",
+  "şarj kablosu",
+  "hızlı şarj",
+  "vat",
+  "elektrik",
+  "merak lab",
+  "kozmos lab",
+  "shorts"
+ ],
+ "kaynaklar": [
+  "USB-IF – USB Charger (USB Power Delivery) (usb.org/usb-charger-pd): 'up to 240W of power over full featured USB Type-C cable'; 'New 28V, 36V, and 48V fixed voltages enable up to 140W, 180W and 240W'; önceden 20V ve 5A kablolarla 100W",
+  "USB Promoter Group – USB PD 3.1 duyurusu (26.05.2021, usb.org PDF / BusinessWire): 28V, 36V, 48V yeni sabit gerilimler; 'Prior to this update, USB PD was limited to 100W ... 20V ... cables rated at 5A'",
+  "Microchip Developer Help – USB Power Delivery / USB Speeds and Specs: 'USB 2.0-compliant hosts ... deliver 500 mA at 5V'; USB 3.0/3.1 900 mA; PD 20 V 5 A (100W)",
+  "OpenStax University Physics 2 (Joule ısınması P = I²R) ve önceki #16 bölümü; telefon pili ≈ 19 Wh, 60 W akkor ampul (NRCan, #47), 2.000 W su ısıtıcısı (önceki bölümlerle aynı karşılaştırmalar)",
+  "Hesap: 5 × 0,5 = 2,5 W; 19 ÷ 2,5 = 7,6 sa; 20 × 5 = 100 W; 48 × 5 = 240 W; 240 ÷ 2,5 = 96; 240 ÷ 60 = 4; 2.000 ÷ 240 ≈ 8,3"
+ ],
+ "lisans": {
+  "muzik": "özgün, kodla sentez (numpy) atmosfer + efektler, telif yok",
+  "gorsel": "kodla üretilmiş özgün 3D animasyon (three.js); gezegen dokuları kodla üretildi (kara maskesi: global-land-mask/GLOBE, kamu malı veri)",
+  "ses": "Google Gemini TTS (onaylı ses kütüphanesi), yapay zekâ sesi"
+ },
+ "kaynak_dosya": "/opt/aesun/video_bekleyen/KZ_MRK_95_USB.mp4",
+ "kaynak_url": "https://raw.githubusercontent.com/ekinciomer-ai/aesun/video-onizleme/KZ_MRK_95_USB.mp4"
+}

@@ -1,6 +1,7 @@
 """tr_ses.py BOLUM : vox mp3'lerini cümle gruplarına böler, whisper ile denetler, dil başına kare sayılarını yazar (render uzunluğu ayrı: kareler.json).
 Bölüm JSON'unda sahneye "kirp": {"M": [baş, son]} = M. cümlenin bitmiş wav'ında tutulacak aralık (sn); birden çok aralık [[a,b],[c,d]] olabilir (aradaki gizli gürültüyü atar).
-Seçenek: --tut v3=0.2:5.1  (yalnız o aralığı kullan)"""
+Sahnede "tut": [[baş, son], ...] = bölmeden önce HAM mp3'te tutulacak aralıklar (sondaki çöp yanlış bölmeye yol açtığında).
+Seçenek: v3=0.2:5.1  (yalnız o aralığı kullan)"""
 import sys,json,os,glob,subprocess,re,difflib,numpy as np,soundfile as sf
 B=sys.argv[1];H=os.path.dirname(os.path.abspath(__file__));R=os.path.abspath(H+'/../../../..');SD=os.environ.get('SES','/home/user/v/ses')+'/'+B;d=json.load(open(f'{H}/bolum/{B}.json'));os.makedirs(SD,exist_ok=True)
 TUT={a.split('=')[0]:[tuple(map(float,q.split(':'))) for q in a.split('=')[1].split(',')] for a in sys.argv[2:] if '=' in a}
@@ -34,6 +35,7 @@ for s,x in d['sahneler'].items():
     p=sorted(glob.glob(f'{R}/sunucu/vox_kuyruk/cikti/*kozmos_vucut_{B}_{s}_tr*.mp3'))
     if not p:print(s,'YOK');kot.append(s);continue
     w=f'/tmp/{B}_{s}.wav';subprocess.run(['ffmpeg','-v','error','-y','-i',p[-1],'-ac','1','-ar','24000',w],check=True);a,sr=sf.read(w)
+    if s not in TUT and x.get('tut'):TUT[s]=x['tut']
     if s in TUT:a=np.concatenate([a[int(p0*sr):int(p1*sr)] for p0,p1 in TUT[s]])
     e=np.sqrt(np.convolve(a**2,np.ones(480)/480,'same'));k=e>.012;i=np.flatnonzero(k);b0,b1=i[0],i[-1];n=len(x['tr'])
     # sessizlikler: en uygun n-1 bölme noktası (harf oranına en yakın, uzun sessizlik)

@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-30T11:01+03:00",
+ "olusturma": "2026-12-30T11:11+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -923,12 +923,12 @@
    "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 2,
    "erken": 0,
-   "medyan_48sa": 280,
+   "medyan_48sa": 282,
    "tutma_orani": 0,
    "izlenme_yuzde": 47,
    "en_iyi": {
     "baslik": "Su ısıtıcısı kaynadığını nasıl bilir? ⚡ #shorts",
-    "i48": 284
+    "i48": 286
    },
    "kaydirmadan_izleme_yuzde": 30
   },
@@ -1745,6 +1745,18 @@
   },
   {
    "kanal": "Ömür Dediğin",
+   "seri": "Kısa Hikâyeler",
+   "karar": "DENE",
+   "neden": "0 ölçülmüş video var, karar için en az 3 gerekli",
+   "olculen": 0,
+   "erken": 1,
+   "medyan_48sa": null,
+   "tutma_orani": null,
+   "izlenme_yuzde": null,
+   "en_iyi": null
+  },
+  {
+   "kanal": "Ömür Dediğin",
    "seri": "Toprak Uğruna",
    "karar": "DEĞİŞTİR",
    "neden": "son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir",
@@ -1762,17 +1774,17 @@
  ],
  "esikler": {
   "Antik Stüdyo": 637,
-  "LVL MAX": 3315,
-  "Wild Path": 50,
-  "Yolu Seç !": 75573,
-  "Estudio Antiguo": 238,
-  "Ömür Dediğin": 285,
-  "TL_TR": 50,
-  "Nasıl Yapıldı": 261,
-  "Kozmos Lab TR": 333,
-  "Camino Salvaje": 50,
   "Kozmos Lab": 253,
-  "Ancient Studio": 219
+  "Wild Path": 50,
+  "Nasıl Yapıldı": 261,
+  "TL_TR": 50,
+  "Kozmos Lab TR": 333,
+  "LVL MAX": 3315,
+  "Ömür Dediğin": 285,
+  "Estudio Antiguo": 238,
+  "Ancient Studio": 219,
+  "Camino Salvaje": 50,
+  "Yolu Seç !": 75573
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -2102,7 +2114,7 @@
    },
    "06:00": {
     "n": 16,
-    "medyan": 6
+    "medyan": 7
    },
    "12:00": {
     "n": 16,
@@ -2872,6 +2884,11 @@
  "en_zayif": [
   {
    "kanal": "Camino Salvaje",
+   "baslik": "LA MONTAÑA ELIGIÓ BANDO — Final en el río glaciar #shorts",
+   "i48": 0
+  },
+  {
+   "kanal": "Camino Salvaje",
    "baslik": "MILAGRO AL BORDE DEL ABISMO — La cría resistió al águila #shorts",
    "i48": 0
   },
@@ -2883,11 +2900,6 @@
   {
    "kanal": "Ancient Studio",
    "baslik": "The 2,100-Year-Old Bronze Computer Pulled From a Greek Shipwreck! ⚙️🌊 #shorts",
-   "i48": 0
-  },
-  {
-   "kanal": "Kozmos Lab TR",
-   "baslik": "Kağıda Elle Yazmak Beyni Neden Klavyeden 2 Kat Daha Fazla Çalıştırıyor? ✍️🧠 #shorts",
    "i48": 0
   },
   {

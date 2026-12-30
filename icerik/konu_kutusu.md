@@ -131,3 +131,7 @@ Yazım: `- [tarih verildi] konu · (varsa not)`
 - [29.12.2026] Hakkari ve Başkale'de kar tatili ↔ Monet, Saksağan 1868–69, mavi gölgeler · AS_TB_SAKSAGAN1869 · önerilen 30.12 13:00 (gündem, otomatik, 2D)
 - [29.12.2026] Turşu suyu içeceği İngiltere'de %130 ↔ Kaptan Cook'un lahana turşusu, Endeavour 1768 · AS_GT_COOK1768 · önerilen 30.12 16:30 (gündem, otomatik, eskiz)
 - [29.12.2026] Ara transfer dönemi 1 Ocak–5 Şubat ↔ ilk 1.000 sterlinlik transfer, Alf Common Şubat 1905 · AS_SP_TRANSFER1905 · önerilen 30.12 19:30 (gündem, otomatik, 2D)
+- [30.12.2026] TDK 2026 yılın kelimesi "gerçeklik" ↔ Şemseddin Sami, Kâmûs-ı Türkî 1899–1900 · AS_GT_KAMUS1900 · önerilen 31.12 10:00 (gündem, otomatik, eskiz)
+- [30.12.2026] Bilgi fişi 1 Ocak 2027'de kalkıyor ↔ James Ritty'nin yazar kasası, patent 1879 · AS_GT_RITTY1879 · önerilen 31.12 13:00 (gündem, otomatik, 2D)
+- [30.12.2026] 8.939 işçi alımına 1,5 milyonu aşkın başvuru, kura ↔ Çin memurluk sınavı ~605–1905 · AS_GT_KEJU605 · önerilen 31.12 16:30 (gündem, otomatik, eskiz)
+- [30.12.2026] Yılbaşı gecesi geri sayım ↔ Times Square ilk top 31.12.1907, Greenwich zaman topu 1833 · AS_GT_YILBASI1907 · önerilen 31.12 19:30 (gündem, otomatik, 2D)

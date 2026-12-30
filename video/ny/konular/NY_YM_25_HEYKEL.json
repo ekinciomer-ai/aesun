@@ -1,0 +1,120 @@
+{
+ "kanal": "NY",
+ "seri": "İllere Göre Yemekler",
+ "dil": "tr",
+ "kod": "NY_YM_25_HEYKEL",
+ "baslik_bant": "BU ÜRÜN HANGİ İLİN?",
+ "tip": "quiz",
+ "abartma": 11,
+ "tema": "illustre",
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "HEYKEL",
+   "ust": "BU İLÇE SARIMSAĞA",
+   "alt": "DİKTİ. HANGİ İL?",
+   "alt_kelime": "dikti"
+  },
+  {
+   "id": "s02",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU ÇAY BAHÇELERİ HANGİ İLDE?",
+   "siklar": [
+    "Trabzon",
+    "Artvin",
+    "Rize",
+    "Giresun"
+   ],
+   "dogru": 2,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/rize_cayi.jpg"
+  },
+  {
+   "id": "s03",
+   "sahne": "q_cevap",
+   "il": "Rize"
+  },
+  {
+   "id": "s04",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU İNCİR HANGİ İLİN?",
+   "siklar": [
+    "İzmir",
+    "Aydın",
+    "Muğla",
+    "Manisa"
+   ],
+   "dogru": 1,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/aydin_inciri.jpg"
+  },
+  {
+   "id": "s05",
+   "sahne": "q_cevap",
+   "il": "Aydın"
+  },
+  {
+   "id": "s06",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU SARIMSAK HEYKELİ HANGİ İLDE?",
+   "siklar": [
+    "Sinop",
+    "Çankırı",
+    "Bartın",
+    "Kastamonu"
+   ],
+   "dogru": 3,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/taskopru_sarimsak_b.jpg"
+  },
+  {
+   "id": "s07",
+   "sahne": "q_cevap",
+   "il": "Kastamonu"
+  },
+  {
+   "id": "s08",
+   "sahne": "kapanis",
+   "cta": "KAÇ DOĞRU YAPTIN?",
+   "cta_alt": "PUANINI YORUMA YAZ ↓"
+  }
+ ],
+ "kaynaklar": [
+  "ÇAYKUR – Çay Tarımı Ders Notları 2025: 'İlk çay fabrikası, 1947 yılında, 60 ton/gün kapasiteli, Rize Fener Mahallesinde'; çaylık alanların %66,99'u Rize'de https://www.caykur.gov.tr/uploads/8.tarim_kisim_mudurlugu_ders_notlari.pdf",
+  "Wikipedia – Rize tea: 'By 1947, the first local tea factory was created' https://en.wikipedia.org/wiki/Rize_tea",
+  "AB Türkiye Delegasyonu (12.12.2024) – Bursa siyah inciri 'Aydın incirinden sonra' AB tescilli ikinci taze incir; AB tescilli ürünler listesinde Aydın İnciri https://www.eeas.europa.eu/delegations/t%C3%BCrkiye/t%C3%BCrkiyenin-ab-tescilli-ikinci-taze-inciri_tr",
+  "Ensonhaber (16.03.2025) – Türkiye'nin AB coğrafi işaret tescilli ürünleri listesinde 'AYDIN İNCİRİ' https://www.ensonhaber.com/turkiyenin-ab-cografi-isaret-tescilli-urunleri-artiyor-h1417153",
+  "Yeni Asır (29.04.2026) – Aydın inciri, AYTO 2007'de coğrafi işaret aldı; Aydın ülke üretiminin yaklaşık %57'si https://www.yeniasir.com.tr/ege/aydin/2026/04/29/aydinin-kuru-inciri-dunyayi-fethetti",
+  "Dünya (06.07.2026) – 'AB tescilli sarımsakta yeni sezon başladı: Taşköprü'de 4 bin aile hasat için tarlaya indi' (Kastamonu, Taşköprü) https://www.dunya.com/foto-galeri/yasam/ab-tescilli-sarimsakta-yeni-sezon-basladi-taskoprude-4-bin-aile-hasat-icin-tarlaya-indi-galeri-831170",
+  "Ekonomist – Taşköprü sarımsağı AB'den coğrafi işaret tescili aldı; belediye başkanı: 4 bin çiftçi https://www.ekonomist.com.tr/gida/taskopru-sarimsagi-abden-cografi-isaret-tescili-aldi-21155",
+  "Tarım ve Orman Bakanlığı – Bakan Yumaklı Kastamonu'da sarımsak ekimine katıldı https://tarimorman.gov.tr/Haber/6534/Tarim-Ve-Orman-Bakani-Yumakli-Kastamonuda-Sarimsak-Ekimine-Katildi",
+  "Wikimedia Commons – File:Knoblauchdenkmal Taşköprü.jpg (Taşköprü sarımsak anıtı, CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:Knoblauchdenkmal_Ta%C5%9Fk%C3%B6pr%C3%BC.jpg",
+  "Not: Türk çayının başlangıç yılı (1924/1931/1937), Rize çayının AB tescili, Aydın incirinin AB tescil yılı, Taşköprü sarımsağının AB tescil yılı (2021/2022) ve yıllık üretim miktarı (20 bin ton / Türkiye'nin %22'si) çelişkili/bulunamadı, kullanılmadı. Fotoğrafta tepedeki yer adı yazısı bulanıklaştırıldı.",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Bu ilçe sarımsağa heykel dikti! Hangi ilde? 3 soruda bil",
+  "aciklama": "Çay bahçeleri, AB tescilli incir ve heykeli dikilmiş bir sarımsak... Fotoğraflara bak, hangi ilin olduğunu bul! Cevaplar her sorudan sonra.\n\n💬 Kaç doğru yaptın? Puanını yorumlara yaz.",
+  "etiketler": [
+   "hangi ilin",
+   "yöresel lezzetler",
+   "coğrafi işaret",
+   "rize çayı",
+   "aydın inciri",
+   "taşköprü sarımsağı",
+   "kastamonu",
+   "bilgi yarışması",
+   "türkiye",
+   "shorts"
+  ],
+  "tiktok_metin": "Bu ilçe sarımsağa heykel dikti 🧄 Hangi ilde? #türkiye #yöresellezzetler #bilgiyarışması",
+  "amac": "İllere Göre Yemekler serisi; izleyici katılımı + puan yorumu",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

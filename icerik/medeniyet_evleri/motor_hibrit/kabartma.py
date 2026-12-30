@@ -23,8 +23,8 @@ class K:
         return s
     def kivrim(s,x0,x1,z0,z1,n,d=.006,m=1,eg=0.,yelp=0.):   # giysi kıvrımı: dikey dalga
         a=(s.I==m)&(s.X>x0)&(s.X<x1)&(s.Z>z0)&(s.Z<z1);u=(s.X-x0-eg*(s.Z-z0))/(x1-x0)*n+yelp*((s.Z-z0)/(z1-z0))**2;s.H=np.where(a,s.H+d*np.abs(np.sin(np.pi*u))-d*.5,s.H);return s
-    def ob(s,mats,pid,x=0,y=0,z=0,a=0.,kal=.12,puruz=.0015,ayna=False,pidler=None,adim=1,toh=1):
-        g=np.random.default_rng(toh);H=cv2.GaussianBlur(s.H,(0,0),.8);q=cv2.resize(g.standard_normal((s.n[0]//5+2,s.n[1]//5+2)).astype(np.float32),s.n[::-1],interpolation=cv2.INTER_CUBIC);H=np.maximum(H+puruz*q,-.002)
+    def ob(s,mats,pid,x=0,y=0,z=0,a=0.,kal=.12,puruz=.0006,ayna=False,pidler=None,adim=1,toh=1):
+        g=np.random.default_rng(toh);H=cv2.GaussianBlur(s.H,(0,0),.8);q=cv2.resize(g.standard_normal((s.n[0]//5+2,s.n[1]//5+2)).astype(np.float32),s.n[::-1],interpolation=cv2.INTER_CUBIC);H=np.maximum(H+puruz*q,-.010);H[:2]=0;H[-2:]=0;H[:,:2]=0;H[:,-2:]=0
         H=H[::adim,::adim];I=s.I[::adim,::adim];X=s.X[::adim,::adim];Z=s.Z[::adim,::adim];nz,nx=H.shape;c,b=cos(a),sin(a);x_=(s.w-X if ayna else X)-s.w/2;Yy=-H
         V=[(float(x+p*c-r*b),float(y+p*b+r*c),float(z+e)) for p,r,e in zip(x_.ravel(),Yy.ravel(),Z.ravel())];F={}
         for j in range(nz-1):
@@ -32,7 +32,7 @@ class K:
                 m=int(max(I[j,i],I[j+1,i],I[j,i+1],I[j+1,i+1])) if I[j,i] else int(I[j,i]);f=(j*nx+i,j*nx+i+1,(j+1)*nx+i+1,(j+1)*nx+i);F.setdefault(m,[]).append(f[::-1] if ayna else f)
         for m,f in F.items():
             u=sorted({i for q in f for i in q});w={i:k for k,i in enumerate(u)};ob('kb',[V[i] for i in u],[tuple(w[i] for i in q) for q in f],mats[m],(pidler or {}).get(m,pid),False)
-        L().kutu(-s.w/2,s.w/2,.004,kal,0,s.h).tasi(x,y,z,a).ob(mats[1],pid)
+        L().kutu(-s.w/2+.012,s.w/2-.012,.013,kal,.001,s.h-.001).tasi(x,y,z,a).ob(mats[1],pid)
         return s
 def bas(k,x,z,s,yon=1,m=1,h=.03,ten=None,sac=None,taban=0.):   # yandan baş; yon=1 sağa bakar; s: baş boyu
     ten=ten or m;sac=sac or m;q=lambda a,b:(x+yon*a*s,z+b*s)

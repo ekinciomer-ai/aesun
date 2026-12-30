@@ -1,5 +1,5 @@
 """Bölüm 24 · Alacahöyük. VS bugün uçuş, GS bugün, US MÖ 1300 civarı, GH MÖ 2400 civarı (üçü aynı bitiş kamerası); SB sfenksli kapı bugün, SH Hitit dönemi (aynı kamera); OR kral, kraliçe, boğa kabartması;
-MZ açık mezar, MK kalaslar, ML kil ve sığır başları, KA 1935 kazısı (dördü aynı kamera); KZ topraktaki kurs, MU müze vitrini. +y kuzey (höyük). Kapı genişliği, kent dokusu, giysiler, eşya dizilişi temsilî."""
+MZ açık mezar, MK kalaslar, MC kil, ML sığır başları, KA 1935 kazısı (dördü aynı kamera); KZ topraktaki kurs, MU müze vitrini. +y kuzey (höyük). Kapı genişliği, kent dokusu, giysiler, eşya dizilişi temsilî."""
 from klasik import *
 from kabartma import *
 for a,c in dict(and1=(.66,.61,.55),and2=(.56,.51,.46),and3=(.74,.69,.62),kerpic=(.82,.65,.45),kerpic2=(.73,.56,.38),siva24=(.90,.82,.66),ahs=(.50,.31,.17),ahs2=(.35,.21,.12),dam=(.74,.61,.42),islik=(.12,.10,.09),keten=(.93,.89,.78),kirm=(.68,.20,.13),lacivert=(.14,.25,.46),sarr=(.88,.64,.22),yesil2=(.30,.44,.28),mor2=(.42,.22,.36),kil=(.72,.53,.36),kil2=(.62,.44,.29),tunc=(.66,.42,.17),tunc2=(.50,.31,.13),altn=(.96,.72,.20),gumus=(.80,.82,.84),top1=(.55,.41,.27),top2=(.66,.51,.35),boynuz=(.86,.80,.66),post=(.48,.29,.17),post2=(.66,.46,.28),burun=(.24,.16,.13),tas_=(.70,.66,.60),tas2_=(.60,.55,.49),duvm=(.30,.36,.44),kaide=(.90,.88,.84),haki=(.74,.66,.46),hasir=(.86,.72,.40),cam_=(.80,.90,.93)).items():M[a]=mat(a,c,.9,o=.8)
@@ -62,13 +62,14 @@ def alay(px=60,W_=3.6,n=4,toh=1):
 # --- sfenksli kapı
 def sfenks(sx,pid,yeni):
     x=sx*2.15;t=T();m='and3' if yeni else 'and1';y=-.30;ay=.0   # gövde: göğüs, ön ayaklar
-    kapsul(t,(x,y+.10,1.02),(x,y+.02,1.42),.34,.32,18)
+    kapsul(t,(x,y+.10,1.02),(x,y-.01,1.52),.34,.33,18)
     for s in(-1,1):kapsul(t,(x+s*.20,y-.05,1.10),(x+s*.20,y-.12,.34),.155,.125,14);kapsul(t,(x+s*.20,y-.05,.30),(x+s*.20,y-.42,.27),.135,.115,12);[kapsul(t,(x+s*.20+q*.07,y-.40,.25),(x+s*.20+q*.075,y-.52,.23),.045,.040,8) for q in(-1,0,1)]
     t.kutu(x-.42,x+.42,y-.05,.2,.18,1.5);kapsul(t,(x,y-.02,1.44),(x,y-.06,1.72),.18,.17,14)
-    t.torna([(.10,1.62),(.36,1.70),(.42,1.90),(.40,2.10),(.30,2.24),(.05,2.30)],x,y+.06,22)
+    t.torna([(.10,1.56),(.33,1.62),(.37,1.86),(.355,2.06),(.27,2.20),(.05,2.26)],x,y+.05,22)
     for s in(-1,1):   # omuza inen, ucu kıvrık saç
-        tel(t,[(x+s*.36,y-.10,2.02),(x+s*.39,y-.17,1.72),(x+s*.36,y-.24,1.42),(x+s*.28,y-.28,1.24)],.115,.085,12);[kapsul(t,(x+s*(.27+.085*cos(a)),y-.29,1.19+.085*sin(a)),(x+s*(.27+.085*cos(a+.7)),y-.29,1.19+.085*sin(a+.7)),.042,.042,8) for a in(q*.7 for q in range(9))]
-    yontu(t,m,pid,.020);yuz(x,y-.13,1.93,.265,0,m,pid);t=T();tel(t,[(x-.33,y-.26,2.10),(x-.18,y-.36,2.16),(x,y-.39,2.18),(x+.18,y-.36,2.16),(x+.33,y-.26,2.10)],.032,.032,8);tel(t,[(x-.20,y-.24,1.60),(x-.10,y-.34,1.50),(x,y-.37,1.47),(x+.10,y-.34,1.50),(x+.20,y-.24,1.60)],.030,.030,8);t.ob(m,pid,False)
+        tel(t,[(x+s*.315,y-.10,2.02),(x+s*.335,y-.20,1.74),(x+s*.325,y-.29,1.46),(x+s*.26,y-.33,1.26)],.105,.085,14);[kapsul(t,(x+s*(.27+.085*cos(a)),y-.35,1.19+.085*sin(a)),(x+s*(.27+.085*cos(a+.7)),y-.35,1.19+.085*sin(a+.7)),.042,.042,8) for a in(q*.7 for q in range(9))]
+    kapsul(t,(x-.20,y-.10,1.60),(x+.20,y-.10,1.60),.17,.17,14)
+    yontu(t,m,pid,.020);yuz(x,y-.15,1.86,.285,0,m,pid);t=T();tel(t,[(x+.31*sin(a),y+.0-.42*cos(a),2.10+.03*cos(a)) for a in(-1.25+2.5*i/12 for i in range(13))],.034,.034,8);tel(t,[(x+.22*sin(a),y-.01-.345*cos(a*.8),1.50-.07*cos(a)) for a in(-1.2+2.4*i/12 for i in range(13))],.024,.024,8);t.ob(m,pid,False)
 def blokd(t,x0,x1,y0,y1,z0,z1,r,ust=None,e=.025,b=(1.1,2.)):   # iri taş duvar
     z=z0
     while z<z1-.1:
@@ -84,7 +85,7 @@ def kapi(yeni,r,px=70):
     t.ob(m,22)
     for s in(-1,1):   # kabartmalı ön yüz
         t=T();ust=None if yeni else (lambda x:2.75+.9*gn(x*.45,1,3))
-        a,b=sorted((s*3.05,s*12.2));T().kutu(a,b,.10,2.4,-.5,1.32).ob('and2',23);blokd(t,a,b,.0,2.4,1.33,3.9 if yeni else 3.9,r,ust);T().kutu(a,b,-.35,.6,-.5,.06).ob('and2',24)
+        a,b=sorted((s*3.05,s*12.2));T().kutu(a,b,.14,2.4,-.5,1.32).ob('and2',23);blokd(t,a,b,.0,2.4,1.33,3.9 if yeni else 3.9,r,ust);T().kutu(a,b,-.35,.6,-.5,.06).ob('and2',24)
         for q in range(2):
             c=s*(3.05+2.0+q*3.9);(pano(px) if s<0 and q==0 else alay(px,3.6,4,q+(s>0)*2)).ob(AND,25,c,.10,.07,0,.2,.0006)
         t.kutu(*sorted((s*7.0-.15,s*7.0+.12)),-.02,.3,.06,1.32) if 0 else None;t.ob(m,26)
@@ -236,11 +237,12 @@ def esyalar(z=-PH):
 def kalas():
     r=random.Random(12)
     for i in range(14):x=-3.42+i*.526;t=T();kapsul(t,(x+r.uniform(-.03,.03),-PD-.62-r.random()*.15,.30),(x+r.uniform(-.03,.03),PD+.60+r.random()*.15,.30),.150,.135,12);t.ob('ahs' if i%3 else 'ahs2',40+i,False)
-def kilust():
+def kilust(bas_=True):
     t=T();NX,NY=60,34
     for j in range(NY+1):
         for i in range(NX+1):u,w=2*i/NX-1,2*j/NY-1;e=(1-abs(u)**5)*(1-abs(w)**5);t.v.append((u*(PW+.95)*(1+.02*gn(w*3,1,1)),w*(PD+1.08)*(1+.04*gn(u*4,2,1)),.01+.60*max(0,e)**.33+.07*gn(u*7,w*4,6)*e))
     t.f=[(j*(NX+1)+i,j*(NX+1)+i+1,(j+1)*(NX+1)+i+1,(j+1)*(NX+1)+i) for j in range(NY) for i in range(NX)];t.ob('kilk',70,False)
+    if not bas_:return
     for i in range(6):x=-2.45+(i//2)*2.45+(i%2)*.0;y=(-.42,.48)[i%2];sigir(x-.1,y,.55,-pi/2 if 0 else 0,71+i,1.05,'post' if i%3 else 'post2')
     for i in range(3):   # ön ayaklar
         x=.95-2.45+i*2.45;t=T();[(kapsul(t,(x+q*.10,-.55+q*.5,.64),(x+.42+q*.08,-.60+q*.5,.64),.055,.045,9)) for q in(0,1,2)];t.ob('post',71+2*i,False);t=T();[kapsul(t,(x+.42+q*.08,-.60+q*.5,.64),(x+.50+q*.08,-.61+q*.5,.63),.055,.05,9) for q in(0,1,2)];t.ob('burun',71+2*i,False)
@@ -269,12 +271,12 @@ elif ad in('SB','SH'):
 elif ad=='OR':
     kam((.35,-4.3,.95),(.10,0,.72),42,300);r=random.Random(3);pano(400).ob(AND,25,0,0,0,0,.2,.0012);T().kutu(-9,9,-.45,.6,-.6,-.01).ob('and2',24);t=T();blokd(t,-6,6,-.03,.6,1.26,4.2,r,None,.02);t.ob('and3',26);T().kutu(-6,6,.35,.7,1.2,4.2).ob('and2',28);alay(110,3.6,4,1).ob(AND,27,3.64,.02,0,0,.2,.0008);alay(110,3.6,4,3).ob(AND,27,-3.64,.02,0,0,.2,.0008);T().kutu(-9,9,-9,-.45,-.9,-.35).ob('mey',4);otlar([(r.uniform(-3,3),r.uniform(-.7,-.5),-.35) for _ in range(40)],r,.2)
     bitir(dict(boga=(-1.0,-.05,.95),kral=(.62,-.05,.95),kra=(1.32,-.05,.95),sunak=(-.04,-.05,.5),orta=(0,0,.65)),gunes=(-.80,-.45,.50),guc=3.9,gg=.72)
-elif ad in('MZ','MK','ML','KA'):
+elif ad in('MZ','MK','MC','ML','KA'):
     kam((-2.3,-8.6,8.6),(.05,.35,-.45),57,900);r=random.Random(5);cukur(ad,r)
     if ad!='KA':
         olu();esyalar()
         if ad!='MZ':kalas()
-        if ad=='ML':kilust()
+        if ad in('MC','ML'):kilust(ad=='ML')
         for i,(x,y,g,k) in enumerate(((-4.6,2.6,.5,3),(-3.3,3.3,.2,1),(-1.9,3.5,.1,3),(-.4,3.7,0,1),(1.2,3.5,-.1,3),(2.8,3.4,-.2,1),(4.4,2.7,-.6,3),(-5.2,.9,1.2,1),(5.2,.9,-1.2,1),(-4.2,4.6,.3,0),(-2.4,4.8,.1,0),(.4,5.,0,0),(2.2,4.8,-.2,0),(3.9,4.5,-.4,0))):insn(x,y,g,i,0,k,donem='hatti',yk=i<9)
         kurs(-2.6,2.75,1.75,.30,'tunc',65,0,0,1.75);geyik(2.0,2.8,1.75,.42,0,66,0,'tunc',1.75);kurs(5.2,-.5,1.75,.28,'tunc',67,0,0,1.75)
         t=T();[t.torna([(.12,0),(.30,.18),(.33,.42),(.17,.66),(.20,.72)],x,y,16) for x,y in((-5.0,-2.4),(-4.4,-2.9),(4.9,-2.6))];t.ob('kil2',19,False)

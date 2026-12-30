@@ -104,7 +104,7 @@ def yuz_kapi(px=130):   # açıklıklı yüz: karşılıklı iki tahtlı kadın,
     oturan_(k,.36,.43,.80,1,R,'cicek');oturan_(k,1.78,.43,.80,-1,R,'cicek');k.pol([(.79,.05),(.79,.62),(1.21,.62),(1.21,.05)],.022,1,.01);u=(k.X>.84)&(k.X<1.16)&(k.Z>.05)&(k.Z<.57);k.I[u]=6;k.H[u]=-.002
     q=lambda a,b:(1.0+a*.34,.76+b*.34);k.elips(*q(0,.12),.17*.9,.062,.032,1);k.kap(q(.36,.16),q(.55,.26),.035,.026,.03,1);k.kap(q(.55,.27),q(.68,.18),.028,.016,.03,1);[k.kap(q(a,.05),q(a+b,-.38),.020,.011,.026,1) for a,b in((-.38,-.03),(-.30,.04),(.30,.05),(.38,-.02))];k.yol([q(-.44,.18),q(-.52,.0),q(-.50,-.18)],.008,.006,.02,1);k.elips(*q(-.02,-.10),.075,.03,.036,5,.004);k.kap(q(.10,-.05),q(.20,.02),.018,.013,.036,5,.004);[k.kap(q(a,-.14),q(a-.02,-.38),.011,.007,.03,5,.004) for a in(-.18,.12)]
     return k
-MB=dict(enumerate(('mavz','mr','tenr','kirm','sacr','sarr','islik')));MC=dict(enumerate(('cim2','cim_','cim_','cim_','cim_','cim_','islik')));MU_=dict(enumerate(('mr','mr','mr','mr','mr','mr','islik')))
+MB=dict(enumerate(('mavz','mr','tenr','kirm','sacr','sarr','islik')));MC=dict(enumerate(('cim2','cim_','cim_','cim_','cim_','cim_','islik')));MU_=dict(enumerate(('tas2','mr','mr','mr','mr','mr','islik')))
 def kule(yeni,kapak=True,px=80,oda=False,paneller=(1,1,1,1),x=0,y=0):
     r=random.Random(4);A=lambda m:'kirec3' if yeni and m=='kirec' else m;t=T();t.kutu(-2.3,2.3,-2.3,2.3,-1.,.42).kutu(-1.85,1.85,-1.85,1.85,.41,.90).kutu(-1.5,1.5,-1.5,1.5,.89,Z1).ob(A('kirec'),20)
     t=T()
@@ -146,7 +146,7 @@ def genis(eski,yakin=False):
         t.ob('siva23',40);a.ob('ahs',41);n=40
         for q in range(n):
             x0=-104+q*3.6;yy=66+3*sin(q*.3);zz=min(hz(x0,yy),hz(x0+3.6,yy));T().kutu(x0,x0+3.65,yy-1.2,yy+1.2,zz-4,zz+4.6).kutu(x0+.3,x0+1.9,yy-1.3,yy-.6,zz+4.59,zz+5.5).ob('kirec3',42);(T().kutu(x0,x0+5,yy-3,yy+2,zz-4,zz+7.4).ob('kirec3',43) if q%9==4 else 0)
-        [(T().kutu(x-1.6,x+1.6,y-.7,y+.7,0,.9).ob('ahs',18),ob('gl',[(x-2.1,y-1.6,2.3),(x+2.1,y-1.6,2.3),(x+2.1,y+1.5,2.8),(x-2.1,y+1.5,2.8)],[(0,1,2,3)],m,18),[T().kutu(x+a-.06,x+a+.06,y+b-.06,y+b+.06,0,2.3).ob('ahs2',18) for a in(-1.9,1.9) for b in(-1.4,1.3)],[T().torna([(.12,.9),(.22,1.1),(.10,1.35),(.13,1.4)],x+q,y,10).ob('kirm',18) for q in(-1,-.3,.5,1.1)]) for x,y,m in((-17,-13,'kirm'),(-10.5,-15,'keten'),(-22,-9,'sarr'))];dikme(22,14,5.2,.75);dikme(-92,-30,5.6,.8)
+        [(T().kutu(x-1.6,x+1.6,y-.7,y+.7,0,.9).ob('ahs',18),ob('gl',[(x-2.1,y-1.6,2.3),(x+2.1,y-1.6,2.3),(x+2.1,y+1.5,2.8),(x-2.1,y+1.5,2.8)],[(0,1,2,3)],m,18),[T().kutu(x+a-.06,x+a+.06,y+b-.06,y+b+.06,0,2.3).ob('ahs2',18) for a in(-1.9,1.9) for b in(-1.4,1.3)],[T().torna([(.12,.9),(.22,1.1),(.10,1.35),(.13,1.4)],x+q,y,10).ob('kirm',18) for q in(-1,-.3,.5,1.1)]) for x,y,m in(() if yakin else ((-17,-13,'kirm'),(-10.5,-15,'keten'),(-22,-9,'sarr')))];dikme(22,14,5.2,.75);dikme(-92,-30,5.6,.8)
         for q in range(90):x,y=r.uniform(-90,34),r.uniform(-52,6);(kisi(x,y,hz(x,y),r.random()*6.3,q) if math.hypot(x,y)>4 and not(-118<x<-20 and y>-20) else 0)
         agac([(x,y,hz(x,y),r.uniform(3,5.5)) for x,y in((r.uniform(-150,60),r.uniform(-120,190)) for _ in range(130)) if not(-116<x<44 and -22<y<150) and math.hypot(x,y)>24])
         for q in range(46):x,y=r.uniform(110,420),r.uniform(-260,420);(T().kutu(x-24,x+24,y-15,y+15,-46,-42.9).ob(('yesil','hasir','ot')[q%3],15) if abs(x-205)>52 else 0)
@@ -208,7 +208,7 @@ elif ad in('OD','OA'):
 elif ad in('RL','RK','DL'):
     if ad=='DL':kam((-.5,-2.6,.62),(0,0,.50),50,200)
     else:kam((.52,-2.55,.58),(.58,0,.53),70,200)
-    k=yuz_siren(600) if ad!='DL' else yuz_kapi(420);k.ob(MB if ad!='RK' else MC,22,0,0,0,puruz=.0005 if ad!='RK' else .004);m='kirec3' if ad!='RK' else 'kirec'
+    k=yuz_siren(600) if ad!='DL' else yuz_kapi(420);k.ob(MB if ad!='RK' else MC,22,0,0,0,puruz=.0005 if ad!='RK' else .0009);m='kirec3' if ad!='RK' else 'kirec'
     T().kutu(-2,2,-.10,.5,1.022,1.33).kutu(-2,2,-.30,.5,1.329,1.7).kutu(-2,2,-.5,.5,1.699,2.6).ob(m,30);T().kutu(-1.05,1.05,-.0,.5,-2.6,-.003).ob(m,21);r=random.Random(2)
     if ad=='RK':
         t=T();[tirtik(t,x-.05,x+.05,-.016,.0,z-.03,z+.03,r,.012) for x,z in((.2,-.2),(.7,-.5),(.95,-.16),(.4,-.72))];t.ob('kirec2',31)

@@ -52,3 +52,4 @@
 - 29.12: `esya.js`'e tas (4 renk + dere taşı), kamyon, ev, agac, ayak eklendi; `ses.py`'ye koytas. Harita çizimi (enlem-boylam) kh_07 `s5`'te.
 - 29.12: `esya.js`'e kurek, semaver, atki, lamba eklendi; `ses.py`'ye kurek. Bölüme `KD` kadro tablosu yaz (kh_08): aynı kişi her sahnede aynı kalır.
 - 29.12: Hazır çizimler: çift sayfa gazete `yay`, isim listesi `sayfa`, kalem tutan el + `kolUz` (kol ekran dışına uzar) kh_09'da. Kabuk komutunda ffmpeg/python'a `</dev/null` ver, yoksa takılabilir.
+- 30.12: `esya.js`'e koltuk (berber), oturak, makas, tarak, onluk, bacakOn, sise, avuc, baklava, dilim, direk; `ses.py`'ye makas, para eklendi. Yeni stil: riso baskı (`riso` + `RISO`, kh_10). Omuz-el arası 130 birimden kısaysa kol sivrilir: eli uzaklaştır ya da `ic:1`; arkadaki kişinin kolu öndekinin yüzünden geçmesin diye tam arkasına ortala.

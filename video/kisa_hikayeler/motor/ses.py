@@ -25,7 +25,11 @@ def patla(): x = np.zeros(int(.4 * SR)); put(x, 0, tahta(80), 1); put(x, .006, t
 def koytas(): x = np.zeros(int(.3 * SR)); put(x, 0, tahta(330), .8); put(x, .003, tikla(1500, .04), .5); put(x, .07, tahta(410), .3); return x      # taş taşa konur
 def kurek():     # kar küreği "hart": sık tahta tanecikleri + kar yığınının düşüşü (hışırtı yok)
     x = np.zeros(int(.5 * SR)); [put(x, .02 * i, tahta(170 + 14 * i), .16 + .05 * i) for i in range(11)]; put(x, .27, tahta(105), .9); return x
-E_.update(kurek=kurek, koytas=koytas, anahtar=anahtarlar, koy=koy, sap=sap, patla=patla)
+def makas():     # makas "şık şık": iki metal ağız kapanır
+    x = np.zeros(int(.22 * SR)); put(x, 0, tikla(3300, .04), .55); put(x, .055, tikla(2500, .05), 1); put(x, .058, tahta(640), .3); return x
+def para():      # bozukluk avuca düşer
+    x = np.zeros(int(.3 * SR)); [put(x, u, sum(q * sn(f * m, T(.2)) * np.exp(-T(.2) * 24) for m, q in ((1, 1), (1.52, .6), (2.31, .3))), g) for u, f, g in ((0, 2900, 1), (.07, 3150, .5), (.12, 3000, .25))]; return x
+E_.update(makas=makas, para=para, kurek=kurek, koytas=koytas, anahtar=anahtarlar, koy=koy, sap=sap, patla=patla)
 fx = np.zeros(N)
 for tip, p, k, kay, g in C.get('efekt', []): put(fx, max(0, zam(p, k) + kay), E_[tip](), g)
 NOT = {n: i for i, n in enumerate('C C# D D# E F F# G G# A A# B'.split())}

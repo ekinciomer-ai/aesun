@@ -25,7 +25,7 @@ Durum: boş → üretimde → onay bekliyor (video Ömer'e gönderildi) → plan
 | 01.01 21:30 | AS_ME_20_SUMELA | Sümela Manastırı: kayalıktaki cephenin arkasındaki mağara kilise | yükseklik, 72 oda, su kemeri, 1923, yangın, onarım | planlı (https://youtube.com/shorts/E-Ocz0s2Lqw) |
 | 02.01 12:30 | AS_ME_21_PERGE | Perge: ortasından su akan cadde | cadde ölçüsü, kanal, kuleler, Plancia Magna, çeşme | planlı (https://youtube.com/shorts/zI9Q_fc3EAY) |
 | 02.01 21:30 | AS_ME_22_KULTEPE | Kültepe: 23 bin tabletin çıktığı tüccar mahallesi | tablet sayısı, yangın, yol süresi, ev planı | planlı (https://youtube.com/shorts/twzODUqC8BA) |
-| 03.01 12:30 | AS_ME_23_KSANTHOS | Ksanthos Harpiler Anıtı: göğe kaldırılan mezar | yükseklik, kapak, kabartmalar, 1842 | teslim edildi, sunucu sırasında |
-| 03.01 21:30 | AS_ME_24_ALACAHOYUK | Alacahöyük: Hitit Güneşi'nin çıktığı mezarlar | tarih, mezar ölçüsü, sfenksler, 1935 | teslim edildi, sunucu sırasında |
+| 03.01 12:30 | AS_ME_23_KSANTHOS | Ksanthos Harpiler Anıtı: göğe kaldırılan mezar | yükseklik, kapak, kabartmalar, 1842 | planlı (https://youtube.com/shorts/Sj26F3vt_qM) |
+| 03.01 21:30 | AS_ME_24_ALACAHOYUK | Alacahöyük: Hitit Güneşi'nin çıktığı mezarlar | tarih, mezar ölçüsü, sfenksler, 1935 | planlı (https://youtube.com/shorts/mQd--PNWWNc) |
 
 Yedek: Alahan · Patara Meclisi · Arslantepe · Karahantepe · Aizanoi Zeus Tapınağı · Harran kubbeli evleri · Ihlara kaya kiliseleri · Selimiye Camii (kesit).

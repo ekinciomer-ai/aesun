@@ -21,8 +21,8 @@ Yayınlanan ya da üretilen bölüm "Durum" sütununa yazılır. Aynı mekanizma
 | 15 | Debriyaj | Pedala basınca ne ayrılır | planlı 29.12.2026 19:00 |
 | 16 | Şifreli asma kilit | Doğru şifreyi nereden biliyor | planlı 30.12.2026 19:00 |
 | 17 | Mutfak tartısı | Bir tutam tuzu nasıl hisseder | planlı 30.12.2026 13:00 |
-| 18 | Yangın tüpü | Pimi çekince ne olur | üretimde (31.12.2026 13:00) |
-| 19 | Manuel vites (senkromeç) | Dişliler neden kırılmaz | üretimde (31.12.2026 19:00) |
+| 18 | Yangın tüpü | Pimi çekince ne olur | planlı 31.12.2026 13:00 |
+| 19 | Manuel vites (senkromeç) | Dişliler neden kırılmaz | planlı 31.12.2026 19:00 |
 | 20 | Bankamatik | Parayı yanlış saymadan nasıl verir | |
 | 21 | Termostatik radyatör vanası | Elektriksiz sıcaklığı nasıl ayarlar | |
 | 22 | Marş motoru | 2 saniyede dev motoru kim döndürür | |

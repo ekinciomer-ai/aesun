@@ -51,6 +51,9 @@ Başka bölümlerden alınabilir: `11_ari.py` (`Ari`, `Igne`, `Damla`, `kab`/`ki
 
 `15_darbe.py`: `Kafa` (yandan kesit baş; beyin gecikmesi, burulma, `kesik=True` renkli kesit), `Zar` (lipit zarı, delik açılır), `Noron`. `16_dovme.py`: `Mak` (içi tanecik dolu makrofaj), `dov`/`desen` (deri üstüne desen), `makine` (iğne demeti), `lenf`, `ter_dov`. `17_yilan.py`: `yilan_bas` (ağzı açık engerek), `dis`, `ymesh` (antikor), `damar_` (saydam damar), `ag_kur` (kolajen ağı), `pihti`, `leke` (biriken kan). `18_asi.py`: `mikrop` (dikenli), `Nob` (dallı nöbetçi hücre), `hucre` (T/B hücresi), `kutu_`, `topla`, `lenf` (düğüm içi hücreler), `ilik_`. `parla_mat` gücü 1'i geçerse içindeki nesneyi örter; hücre çevresinde .3-.7 kullan. Not: `dene.sh` var olan kareyi atlar, yeniden denemeden önce eski jpg'yi sil.
 
+`19_biber.py`: `biber` (bütün biber), `Dil` (papillalı dil), `beyin_` (tek başına beyin), `Kapi` (zarda dört parçalı iyon kapısı), `kapsa` molekülü, `Kus`, termometre (v8), göz ve kirpikli göz kapağı (v7), `Tel` (ateşlenen sinir ağı). `20_beyaz.py`: `Kok` (kesit saç kökü), `Sac` (pullu, rengi değişen tel), `melanosit`, `h2o2`, `saclar` (kafada saç + sempatik sinir), `makas`. Yakın planda yüz görünsün istenirse `G.ten` CAM inputs[3] yükselt (19 v12). `parla_mat` topu nesnenin önünü kapatır: hale isteniyorsa nesnenin ARKASINA koy.
+Ses JSON'unda `"tut":[[a,b],...]`: ham mp3'ün yalnız bu aralıkları kullanılır, cümle bölmeden önce uygulanır (örnek 17 v7).
+
 ## Kurallar
 - Kan ve yara stilize; gerçek yaralanma görüntüsü, kendine zarar tarifi yok. Sağlık sonu: "doktora git / 112".
 - YouTube açıklamasında yapay zekâ seslendirmesi ve kodla çizim belirtilir.

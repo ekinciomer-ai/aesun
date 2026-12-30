@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-30T20:42+03:00",
+ "olusturma": "2026-12-30T21:02+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -208,7 +208,7 @@
    "karar": "DEĞİŞTİR",
    "neden": "son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir",
    "olculen": 39,
-   "erken": 3,
+   "erken": 4,
    "medyan_48sa": 42,
    "tutma_orani": 28,
    "izlenme_yuzde": 62,
@@ -369,7 +369,7 @@
    "neden": "son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir",
    "olculen": 11,
    "erken": 3,
-   "medyan_48sa": 612,
+   "medyan_48sa": 613,
    "tutma_orani": 45,
    "izlenme_yuzde": 58,
    "en_iyi": {
@@ -655,7 +655,7 @@
    "karar": "DEĞİŞTİR",
    "neden": "son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir",
    "olculen": 28,
-   "erken": 3,
+   "erken": 4,
    "medyan_48sa": 71,
    "tutma_orani": 21,
    "izlenme_yuzde": 52,
@@ -1786,18 +1786,18 @@
   }
  ],
  "esikler": {
-  "TL_TR": 50,
-  "Nasıl Yapıldı": 261,
-  "Ancient Studio": 219,
-  "Estudio Antiguo": 238,
+  "Camino Salvaje": 50,
   "Kozmos Lab TR": 333,
-  "LVL MAX": 3315,
-  "Kozmos Lab": 253,
-  "Ömür Dediğin": 285,
-  "Yolu Seç !": 75573,
   "Wild Path": 50,
+  "Nasıl Yapıldı": 261,
+  "LVL MAX": 3315,
+  "TL_TR": 50,
+  "Yolu Seç !": 75573,
+  "Ancient Studio": 219,
   "Antik Stüdyo": 637,
-  "Camino Salvaje": 50
+  "Kozmos Lab": 253,
+  "Estudio Antiguo": 238,
+  "Ömür Dediğin": 285
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1855,7 +1855,7 @@
    },
    "21:00": {
     "n": 7,
-    "medyan": 612
+    "medyan": 613
    },
    "22:00": {
     "n": 5,
@@ -1973,7 +1973,7 @@
    },
    "20:00": {
     "n": 13,
-    "medyan": 17
+    "medyan": 18
    },
    "21:00": {
     "n": 15,

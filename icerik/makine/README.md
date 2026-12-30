@@ -1,6 +1,6 @@
 # Nasıl Yapıldı · Makinenin İçinde — format ve üretim tarifi
 Ömer 22.12.2026: "Bu formatı kaydet, böyle devam et, içerik üret ve yayınla, günde 2 video." Ücretli kredi hiç kullanılmaz.
-Format: dikey 1080×1920, 24 kare/sn, 65–70 sn, 13 bölüm. Gerçekçi Blender 3D + parçalarına ayırma + kesit; üstüne kodla çizim stilleri, canlı göstergeler, kelime vurgulu altyazı. Örnek bölümler: `kriko/`, `kemer/`, `asansor/`, `pompa/`, `koltuk/`, `dikis/`, `cam/`, `sayac_su/`, `vites/`, `sabunluk/`, `kapi/`, `gaz/`, `cakmak/`, `silecek/`, `debriyaj/`, `sifreli/`, `tarti/`.
+Format: dikey 1080×1920, 24 kare/sn, 65–70 sn, 13 bölüm. Gerçekçi Blender 3D + parçalarına ayırma + kesit; üstüne kodla çizim stilleri, canlı göstergeler, kelime vurgulu altyazı. Örnek bölümler: `kriko/`, `kemer/`, `asansor/`, `pompa/`, `koltuk/`, `dikis/`, `cam/`, `sayac_su/`, `vites/`, `sabunluk/`, `kapi/`, `gaz/`, `cakmak/`, `silecek/`, `debriyaj/`, `sifreli/`, `tarti/`, `tup/`, `senkro/`.
 
 ## Bölüm iskeleti (K00–K12)
 0 kanca (ilk 2 saniyede olay + patlama yazısı) · 1 yanlış bilineni çürüt · 2 "içini açalım" (ASCII tarama) · 3 parça adları (mavi kopya) · 4–8 çalışma adım adım, her adım ayrı stil · 9 şaşırtan sayı ya da tarih · 10 günlük hayattaki karşılığı · 11 güvenlik uyarısı · 12 "Sırada hangi makineyi açalım? Yorumlara yaz!" (stil geçidi + Fourier soru işareti; ses hazır: `ortak_kapanis.mp3`).
@@ -19,7 +19,7 @@ Kurallar: her çizim stilinin bir görevi olur; kilitlenme/çarpma gibi asıl ol
 8. `son.sh <konu> <iş> <müzik> <KOD>` → kontak sayfasına bak (her bölümden 2 kare + geçişler) → `yayin_dali.sh`.
 9. Havuz kartı `sunucu/havuz/teslim/<KOD>.json`, karar `sunucu/havuz/karar/<KOD>.json` (evet + yayin_zamani) → push → `sunucu_islem.yml` islem=makine_yayin. Kalite kapısından geçmeyen yayınlanmaz.
 10. İş günlüğündeki `===KARTLAR===…===SON===` arasındaki kartları `sunucu/yt_kuyruk/<KOD>.json` yap, push → `yt_kuyruk.yml` yükler ve saatine planlar. `docs/yayin/yayin.json`'da "Planlı" görmeden bitti deme.
-Müzik: `ny_makine_teknik_fon.mp3` (bölüm 1–5), `ny_makine_teknik_fon_2.mp3` (bölüm 6–11), `ny_makine_teknik_fon_3.mp3` (bölüm 12'den itibaren, 75 sn) (Müzik Üret); 5–6 bölümde bir yeni müzik üret.
+Müzik: `ny_makine_teknik_fon.mp3` (bölüm 1–5), `ny_makine_teknik_fon_2.mp3` (bölüm 6–11), `ny_makine_teknik_fon_3.mp3` (bölüm 12–17, 75 sn), `ny_makine_teknik_fon_4.mp3` (bölüm 18'den itibaren, 81 sn) (Müzik Üret); 5–6 bölümde bir yeni müzik üret.
 Yayın saatleri 13:00 ve 19:00. Depo herkese açık: e-posta, hesap/kanal kimliği, şirket bilgisi yazma.
 
 ## Araçlar
@@ -40,3 +40,7 @@ Etiket anlarını elle oran yazmak yerine `kat.py` içindeki `KE(bölüm, 'kelim
 `tarti/`: S biçiminde bükülen delikli çubuk ve üstündeki teller (`Cubuk`, `esle`), canlı LCD ekran (yazı nesnesinin metni karede değişir), köprü devresi paneli (`kopru`), mutfak ve un dökme · `sifreli/`: her karede çentiği dönen yarım disk (`YarimDisk`), rakamlı halkalar, canlı şifre paneli (`sifre`), dolap, bavul-bisiklet, eski mezar.
 Sahne de anları alt.json'dan alabilir: konu betiğindeki `Q(bölüm, 'kelime')` bölüm içi oranı verir; ses değişince sahne kendiliğinden yeniden oturur. Ses gelmeden önce cümle uzunluğundan geçici dur.json + alt.json üretip denemek zaman kazandırır.
 Neon stili krom kilidi de beyaza boğdu; onun yerine hologram kullan (kırmızı parçalar görünür kalır). Render parçası GitHub'da takılırsa (29.12.2026: bir parça 5 saat sonra zaman aşımına uğradı) `rerun-failed-jobs` yalnız o parçayı yeniden çizer, diğerleri korunur.
+`tup/`: kesitli tüp ve yaylı vana, seviyesi inen toz, boru boyunca akan tane (`Yol`), alev, toz bulutu, oda ve duvardaki tüp, eğri yüzeye yazı (`egri_yazi`) · `senkro/`: gerçekten kavrayan dişliler (`cark`), kilit dişleri (`kilitdis`), açılan senkromeç, açılmış diş paneli (`disler`), geri vites ara dişlisi, vites kollu araba.
+Üst mil açısı `_denk` ile kaydırılır, böylece bilezik kilitlenirken dişler yuvaya denk gelir. Açık renkli odada alevi doygun tutmak için ışımayı 1,2'nin altında, taban rengini koyu seç.
+Oda ve alev sahnesi çok yavaş çizilir: 30.12.2026'da bir parça 2–3 saat sürdü. Saydam bulut ve alev olan bölümü kısa tut ya da çizim stiliyle kapla. Aynı gün iki konunun çizimi kuyrukla birlikte toplam 7,5 saat sürdü.
+"vites" ve "debriyaj" Chatterbox'ta sık bozuluyor: "kol", "sol pedal", "geri dişlisi" daha temiz çıktı; "ibre" yerine "iğne" yaz.

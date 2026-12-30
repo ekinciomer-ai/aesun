@@ -1,0 +1,556 @@
+{
+ "no": "20",
+ "ad": "beyaz",
+ "sahneler": {
+  "v1": {
+   "tr": [
+    "Saç teli sonradan beyazlamaz.",
+    "Kökünden zaten renksiz çıkar."
+   ],
+   "en": [
+    "A strand of hair never turns gray.",
+    "It grows in without color, right from the root."
+   ],
+   "etiket": [
+    [
+     "kok",
+     "renksiz kök",
+     "colorless root",
+     0.6,
+     0.95,
+     150,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "tik"
+    ],
+    [
+     0.46,
+     "isik"
+    ]
+   ]
+  },
+  "v2": {
+   "tr": [
+    "Her telin kökünde küçük bir boya atölyesi var. Melanosit denen hücreler renk üretir.",
+    "Bu rengi, büyüyen telin hücrelerine verirler."
+   ],
+   "en": [
+    "At the root of every hair, there's a tiny paint shop. Cells called melanocytes make the color.",
+    "They hand it over to the cells of the growing hair."
+   ],
+   "etiket": [
+    [
+     "mel",
+     "melanosit",
+     "melanocyte",
+     0.24,
+     0.56,
+     -140,
+     330
+    ],
+    [
+     "tel",
+     "büyüyen tel",
+     "growing hair",
+     0.68,
+     0.95,
+     150,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "islak"
+    ],
+    [
+     0.32,
+     "tik"
+    ],
+    [
+     0.62,
+     "islak"
+    ]
+   ]
+  },
+  "v8": {
+   "tr": [
+    "İki pigment var. Biri siyah ve kahverengi, öteki kızıl ton verir.",
+    "İkisi de gelmezse, tel beyaz görünür."
+   ],
+   "en": [
+    "There are two pigments. One gives black and brown, the other gives red.",
+    "When neither arrives, the hair looks white."
+   ],
+   "etiket": [
+    [
+     "koyu",
+     "ömelanin",
+     "eumelanin",
+     0.08,
+     0.4,
+     -110,
+     -330
+    ],
+    [
+     "kizil",
+     "feomelanin",
+     "pheomelanin",
+     0.24,
+     0.54,
+     120,
+     330
+    ],
+    [
+     "ak",
+     "pigment yok",
+     "no pigment",
+     0.66,
+     0.95,
+     120,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "tik"
+    ],
+    [
+     0.28,
+     "tik"
+    ],
+    [
+     0.62,
+     "isik"
+    ]
+   ],
+   "yakin": false
+  },
+  "v3": {
+   "tr": [
+    "Tel döküldüğünde kök yeniden başlar. Yeni boyacılar, kök hücrelerden doğar.",
+    "Bu yedekler, kökün biraz yukarısında bekler."
+   ],
+   "en": [
+    "When a hair falls out, the root starts over. New color cells are born from stem cells.",
+    "Those reserves wait just above the root."
+   ],
+   "etiket": [
+    [
+     "yeni",
+     "yeni boyacılar",
+     "new color cells",
+     0.3,
+     0.56,
+     -140,
+     330
+    ],
+    [
+     "yedek",
+     "kök hücreler",
+     "stem cells",
+     0.62,
+     0.95,
+     -120,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "yirt"
+    ],
+    [
+     0.34,
+     "islak"
+    ],
+    [
+     0.64,
+     "isik"
+    ]
+   ]
+  },
+  "v4": {
+   "tr": [
+    "Yıllar geçtikçe yedekler azalır. Farelerde bir kısmının yolda sıkışıp kaldığı görüldü.",
+    "Sıkışan hücre, renk üreten hücreye dönüşemez."
+   ],
+   "en": [
+    "Over the years, the reserves run low. In mice, many of them were seen getting stuck on the way.",
+    "A stuck cell can't turn into one that makes color."
+   ],
+   "etiket": [
+    [
+     "sik",
+     "sıkışan hücre",
+     "stuck cell",
+     0.42,
+     0.92,
+     150,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "tik"
+    ],
+    [
+     0.38,
+     "vurus"
+    ],
+    [
+     0.66,
+     "isik"
+    ]
+   ]
+  },
+  "v9": {
+   "tr": [
+    "Kökte hidrojen peroksit de birikir. Yani oksijenli su.",
+    "Onu temizleyen enzim azalınca, saç içeriden ağarır."
+   ],
+   "en": [
+    "Hydrogen peroxide builds up at the root, too. Yes, hair bleach.",
+    "As the enzyme that clears it runs low, hair bleaches from the inside."
+   ],
+   "etiket": [
+    [
+     "per",
+     "hidrojen peroksit",
+     "hydrogen peroxide",
+     0.12,
+     0.46,
+     -120,
+     330
+    ],
+    [
+     "enz",
+     "temizleyen enzim",
+     "cleanup enzyme",
+     0.54,
+     0.8,
+     130,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "islak"
+    ],
+    [
+     0.52,
+     "tik"
+    ],
+    [
+     0.72,
+     "isik"
+    ]
+   ]
+  },
+  "v11": {
+   "tr": [
+    "Ağır stres de payını alır. Beyin alarm verir, sinirler saç köküne noradrenalin salar.",
+    "Farelerde yedek hücreler bu yüzden tükendi."
+   ],
+   "en": [
+    "Heavy stress can play a part. Your brain sounds the alarm, and nerves release noradrenaline at the root.",
+    "In mice, that burned through the reserve cells."
+   ],
+   "etiket": [
+    [
+     "beyin",
+     "beyin",
+     "brain",
+     0.1,
+     0.34,
+     -40,
+     -330
+    ],
+    [
+     "sac",
+     "saç kökü siniri",
+     "nerve at the root",
+     0.44,
+     0.9,
+     120,
+     -300
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "vurus"
+    ],
+    [
+     0.3,
+     "isik"
+    ],
+    [
+     0.66,
+     "kir"
+    ]
+   ],
+   "yakin": false
+  },
+  "v12": {
+   "tr": [
+    "Aynı alarm kalbini hızlandırır. Böbrek üstü bezlerin adrenalin salar.",
+    "Ama o farelerde saçı ağartan adrenalin değil, sinirin kendisiydi."
+   ],
+   "en": [
+    "The same alarm speeds up your heart. Your adrenal glands release adrenaline.",
+    "But in those mice, adrenaline wasn't what turned the hair gray. It was the nerve itself."
+   ],
+   "etiket": [
+    [
+     "kalp",
+     "kalp",
+     "heart",
+     0.1,
+     0.34,
+     130,
+     -330
+    ],
+    [
+     "adrenal",
+     "adrenalin",
+     "adrenaline",
+     0.4,
+     0.62,
+     120,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "vurus"
+    ],
+    [
+     0.2,
+     "vurus"
+    ],
+    [
+     0.42,
+     "isik"
+    ],
+    [
+     0.7,
+     "tik"
+    ]
+   ],
+   "yakin": false
+  },
+  "v13": {
+   "tr": [
+    "Bazen sebep karnındadır. B on iki vitamini, midenin yaptığı bir proteinle bağırsaktan emilir.",
+    "Eksikliği saçı erken ağartabilir. Tiroit hastalığı da öyle."
+   ],
+   "en": [
+    "Sometimes the cause is in your belly. Vitamin B twelve needs a protein from your stomach, to be absorbed in the gut.",
+    "Running low can gray your hair early. So can thyroid disease."
+   ],
+   "etiket": [
+    [
+     "mide",
+     "mide",
+     "stomach",
+     0.12,
+     0.36,
+     130,
+     -330
+    ],
+    [
+     "bagirsak",
+     "B12 burada emilir",
+     "B12 is absorbed here",
+     0.4,
+     0.62,
+     100,
+     340
+    ],
+    [
+     "tiroit",
+     "tiroit",
+     "thyroid",
+     0.76,
+     0.96,
+     130,
+     -320
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "islak"
+    ],
+    [
+     0.4,
+     "tik"
+    ],
+    [
+     0.74,
+     "isik"
+    ]
+   ],
+   "yakin": false
+  },
+  "v5": {
+   "tr": [
+    "Ne zaman başlayacağını çoğunlukla genlerin belirler.",
+    "Genelde otuzların ortasıyla kırkların ortası arasıdır."
+   ],
+   "en": [
+    "Mostly, your genes decide when it starts.",
+    "For most people, that's between the mid-thirties and mid-forties."
+   ],
+   "etiket": [
+    [
+     "gen",
+     "genler",
+     "genes",
+     0.08,
+     0.46,
+     140,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "islak"
+    ],
+    [
+     0.52,
+     "tik"
+    ]
+   ],
+   "sayac": [
+    [
+     0.54,
+     0.96,
+     [
+      "35–45 yaş",
+      "beyazların başladığı dönem"
+     ],
+     [
+      "Age 35–45",
+      "when gray hair starts"
+     ]
+    ]
+   ]
+  },
+  "v6": {
+   "tr": [
+    "Renk bazen geri döner. Bir gönüllünün beş teli, tatildeyken yeniden koyulaştı.",
+    "Ama bu nadirdir. Yıllardır beyaz olan saçta beklenmez."
+   ],
+   "en": [
+    "Sometimes the color comes back. On one volunteer, five hairs turned dark again during a vacation.",
+    "But that's rare. Don't expect it from hair that's been white for years."
+   ],
+   "etiket": [
+    [
+     "geri",
+     "renk geri geldi",
+     "color came back",
+     0.22,
+     0.54,
+     130,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "tik"
+    ],
+    [
+     0.24,
+     "isik"
+    ],
+    [
+     0.62,
+     "tik"
+    ]
+   ]
+  },
+  "v7": {
+   "tr": [
+    "Beyaz teli koparma, kökü zedeler. İstersen dibinden kes.",
+    "Çok genç yaşta hızla beyazlıyorsan doktora git. Nedeni bir eksiklik olabilir."
+   ],
+   "en": [
+    "Don't pluck a white hair, it can damage the root. Trim it instead.",
+    "If you're going gray very young, and fast, see a doctor. Something may be missing."
+   ],
+   "etiket": [
+    [
+     "kes",
+     "dibinden kes",
+     "trim it",
+     0.28,
+     0.5,
+     140,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "yirt"
+    ],
+    [
+     0.32,
+     "kir"
+    ],
+    [
+     0.6,
+     "isik"
+    ]
+   ]
+  }
+ },
+ "baslik": {
+  "tr": "Saç aslında hiç beyazlamaz 🧑‍🦳 #shorts",
+  "en": "Your hair never actually turns gray 🧑‍🦳 #shorts"
+ },
+ "aciklama": {
+  "tr": "Beyaz saç, kökünden renksiz uzar. Melanositler, kök hücreler, hidrojen peroksit, stres sinirleri, B12, tiroit ve genler: hepsi 3B animasyonla.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Bilgilendirme amaçlıdır, tıbbi tavsiye değildir.\nKaynaklar: Harvard Health (saç neden ağarır), PMC8908028 ve PMC12182098 (melanositler, kök hücreler, başlangıç yaşı, B12, tiroit), MedlinePlus Genetics (saç rengi pigmentleri), NIH ve NYU Langone 2023 (sıkışan kök hücreler, fare), FASEB 2009 (hidrojen peroksit ve katalaz), Nature 2020 / PubMed 31969699 (stres, noradrenalin, fare), PMC8219384 ve Columbia Üniversitesi (rengin geri dönmesi, 14 gönüllü), Merck Manual (B12 emilimi), UAMS Health (tel koparma).",
+  "en": "A gray hair grows in without color, right from the root. Melanocytes, stem cells, hydrogen peroxide, stress nerves, B12, thyroid and genes, all in 3D animation.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. For information only, not medical advice.\nSources: Harvard Health (why hair turns gray), PMC8908028 and PMC12182098 (melanocytes, stem cells, age of onset, B12, thyroid), MedlinePlus Genetics (hair pigments), NIH and NYU Langone 2023 (stuck stem cells, mice), FASEB 2009 (hydrogen peroxide and catalase), Nature 2020 / PubMed 31969699 (stress, noradrenaline, mice), PMC8219384 and Columbia University (color returning, 14 volunteers), Merck Manual (B12 absorption), UAMS Health (plucking)."
+ },
+ "etiketler": {
+  "tr": [
+   "beyaz saç",
+   "saç neden beyazlar",
+   "melanosit",
+   "melanin",
+   "saç kökü",
+   "stres",
+   "insan vücudu",
+   "biyoloji",
+   "3d animasyon",
+   "kozmos lab"
+  ],
+  "en": [
+   "gray hair",
+   "why hair turns gray",
+   "melanocytes",
+   "melanin",
+   "hair follicle",
+   "stress",
+   "human body",
+   "biology",
+   "3d animation",
+   "kozmos lab"
+  ]
+ },
+ "ton": -1
+}

@@ -1,0 +1,524 @@
+{
+ "no": "19",
+ "ad": "biber",
+ "sahneler": {
+  "v1": {
+   "tr": [
+    "Acı biber dilini gerçekten yakmaz.",
+    "Sinirlerini kandırır, beynin yangın sanır."
+   ],
+   "en": [
+    "Hot peppers don't actually burn your tongue.",
+    "They fool your nerves, and your brain thinks it's on fire."
+   ],
+   "etiket": [],
+   "efekt": [
+    [
+     0.1,
+     "islak"
+    ],
+    [
+     0.46,
+     "isik"
+    ],
+    [
+     0.6,
+     "vurus"
+    ]
+   ]
+  },
+  "v2": {
+   "tr": [
+    "Acının kaynağı kapsaisin denen bir molekül. Çekirdekte değil, beyaz damarda üretilir.",
+    "Isırınca ağzına yayılır."
+   ],
+   "en": [
+    "The heat comes from a molecule called capsaicin. It's made in the white ribs, not in the seeds.",
+    "One bite spreads it across your mouth."
+   ],
+   "etiket": [
+    [
+     "damar",
+     "beyaz damar",
+     "white rib",
+     0.3,
+     0.62,
+     150,
+     -330
+    ],
+    [
+     "kap",
+     "kapsaisin",
+     "capsaicin",
+     0.72,
+     0.96,
+     -120,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "yirt"
+    ],
+    [
+     0.36,
+     "tik"
+    ],
+    [
+     0.72,
+     "islak"
+    ]
+   ]
+  },
+  "v3": {
+   "tr": [
+    "Kapsaisin sinir ucunun zarına girer ve bir algılayıcıya oturur.",
+    "Kapı açılır, kalsiyum içeri dolar."
+   ],
+   "en": [
+    "Capsaicin slips into the membrane of a nerve ending, and locks onto a sensor.",
+    "The gate opens, and calcium floods in."
+   ],
+   "etiket": [
+    [
+     "kap",
+     "kapsaisin",
+     "capsaicin",
+     0.1,
+     0.44,
+     -130,
+     -320
+    ],
+    [
+     "ca",
+     "kalsiyum",
+     "calcium",
+     0.66,
+     0.95,
+     150,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.3,
+     "tik"
+    ],
+    [
+     0.52,
+     "vurus"
+    ],
+    [
+     0.6,
+     "islak"
+    ]
+   ]
+  },
+  "v8": {
+   "tr": [
+    "Bu kapı normalde kırk üç derecede açılır. Yani gerçekten yakan sıcakta.",
+    "Kapsaisin onu serin bir lokmada bile açar."
+   ],
+   "en": [
+    "Normally, that gate opens at forty-three degrees Celsius. At heat that really hurts.",
+    "Capsaicin opens it even when your food is cool."
+   ],
+   "etiket": [],
+   "efekt": [
+    [
+     0.12,
+     "isik"
+    ],
+    [
+     0.36,
+     "vurus"
+    ],
+    [
+     0.66,
+     "tik"
+    ]
+   ],
+   "sayac": [
+    [
+     0.14,
+     0.52,
+     [
+      "43 °C",
+      "kapının açıldığı sıcaklık"
+     ],
+     [
+      "43 °C",
+      "when the gate opens"
+     ]
+    ],
+    [
+     0.6,
+     0.96,
+     [
+      "20 °C",
+      "kapsaisinle yine açık"
+     ],
+     [
+      "20 °C",
+      "open anyway, with capsaicin"
+     ],
+     "#8fd8ff"
+    ]
+   ],
+   "yakin": false
+  },
+  "v11": {
+   "tr": [
+    "Yangın haberi, yüzünün büyük siniriyle beyne koşar.",
+    "Beyin aradaki farkı anlamaz, sana gerçek bir yanık yaşatır."
+   ],
+   "en": [
+    "The fire alarm races to your brain along the trigeminal nerve.",
+    "Your brain can't tell the difference, so you feel a real burn."
+   ],
+   "etiket": [
+    [
+     "sinir",
+     "trigeminal sinir",
+     "trigeminal nerve",
+     0.12,
+     0.42,
+     -60,
+     330
+    ],
+    [
+     "beyin",
+     "beyin",
+     "brain",
+     0.56,
+     0.92,
+     -40,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "isik"
+    ],
+    [
+     0.4,
+     "tik"
+    ],
+    [
+     0.58,
+     "vurus"
+    ]
+   ],
+   "yakin": false
+  },
+  "v12": {
+   "tr": [
+    "Vücudun serinlemeye çalışır. Yüzün kızarır, terlersin, burnun akar.",
+    "Kalbin de kısa bir süre hızlanır."
+   ],
+   "en": [
+    "Your body tries to cool down. Your face turns red, you sweat, and your nose runs.",
+    "Your heart speeds up for a while, too."
+   ],
+   "etiket": [
+    [
+     "ter",
+     "ter",
+     "sweat",
+     0.24,
+     0.52,
+     140,
+     -300
+    ],
+    [
+     "kalp",
+     "hızlı nabız",
+     "faster pulse",
+     0.7,
+     0.95,
+     130,
+     340
+    ]
+   ],
+   "efekt": [
+    [
+     0.14,
+     "islak"
+    ],
+    [
+     0.36,
+     "islak"
+    ],
+    [
+     0.68,
+     "vurus"
+    ],
+    [
+     0.8,
+     "vurus"
+    ]
+   ],
+   "yakin": false
+  },
+  "v13": {
+   "tr": [
+    "Kapsaisin mide ve bağırsaktan kana geçer. Çoğunu karaciğer parçalar.",
+    "Aynı algılayıcılar bağırsakta da var. Karnın bu yüzden yanabilir."
+   ],
+   "en": [
+    "Capsaicin passes from your stomach and gut into the blood. The liver breaks most of it down.",
+    "Your gut has the same sensors. That's why your belly can burn, too."
+   ],
+   "etiket": [
+    [
+     "karaciger",
+     "karaciğer",
+     "liver",
+     0.26,
+     0.52,
+     -60,
+     -340
+    ],
+    [
+     "bagirsak",
+     "bağırsak",
+     "gut",
+     0.68,
+     0.95,
+     110,
+     340
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "islak"
+    ],
+    [
+     0.32,
+     "isik"
+    ],
+    [
+     0.66,
+     "vurus"
+    ]
+   ],
+   "yakin": false
+  },
+  "v5": {
+   "tr": [
+    "Su pek işe yaramaz. Kapsaisin suda neredeyse hiç çözünmez.",
+    "Bir deneyde süt, yağsızı bile, acıyı sudan daha iyi kesti."
+   ],
+   "en": [
+    "Water doesn't help much. Capsaicin barely dissolves in it.",
+    "In one test, milk eased the burn better than water. Even skim milk."
+   ],
+   "etiket": [
+    [
+     "su",
+     "su",
+     "water",
+     0.1,
+     0.42,
+     -140,
+     -330
+    ],
+    [
+     "sut",
+     "süt",
+     "milk",
+     0.6,
+     0.94,
+     150,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "islak"
+    ],
+    [
+     0.5,
+     "islak"
+    ],
+    [
+     0.72,
+     "tik"
+    ]
+   ]
+  },
+  "v9": {
+   "tr": [
+    "Kuşlar bu acıyı duymaz. Onların algılayıcısı kapsaisine tepki vermez.",
+    "Biberi yer, çekirdeğini uzaklara taşırlar."
+   ],
+   "en": [
+    "Birds don't feel this burn. Their sensor doesn't respond to capsaicin.",
+    "They eat the pepper, and carry its seeds far away."
+   ],
+   "etiket": [
+    [
+     "kus",
+     "kuş",
+     "bird",
+     0.12,
+     0.44,
+     -120,
+     -320
+    ],
+    [
+     "cek",
+     "çekirdek",
+     "seed",
+     0.7,
+     0.95,
+     140,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "tik"
+    ],
+    [
+     0.3,
+     "tik"
+    ],
+    [
+     0.62,
+     "islak"
+    ]
+   ]
+  },
+  "v6": {
+   "tr": [
+    "Kapı uzun süre uyarılınca, sinir duyarsızlaşır ve acı azalır.",
+    "Bazı ağrı kremleri bu etkiden yararlanır."
+   ],
+   "en": [
+    "Keep triggering that gate, and the nerve goes numb. The pain fades.",
+    "Some pain creams use this very effect."
+   ],
+   "etiket": [
+    [
+     "sinir",
+     "yorulan sinir",
+     "tired nerve",
+     0.16,
+     0.5,
+     -130,
+     330
+    ],
+    [
+     "krem",
+     "kapsaisinli krem",
+     "capsaicin cream",
+     0.62,
+     0.95,
+     130,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.14,
+     "isik"
+    ],
+    [
+     0.58,
+     "islak"
+    ]
+   ]
+  },
+  "v7": {
+   "tr": [
+    "Biber doğradıysan gözüne dokunma. Değdiyse, on beş dakika suyla yıka.",
+    "Nefesin daralır ya da göğsün ağrırsa, hemen yüz on ikiyi ara."
+   ],
+   "en": [
+    "After chopping peppers, don't touch your eyes. If you do, rinse with water for fifteen minutes.",
+    "If you struggle to breathe, or your chest hurts, call emergency services."
+   ],
+   "etiket": [
+    [
+     "goz",
+     "suyla yıka",
+     "rinse with water",
+     0.26,
+     0.52,
+     140,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "tik"
+    ],
+    [
+     0.26,
+     "islak"
+    ],
+    [
+     0.62,
+     "isik"
+    ]
+   ],
+   "sayac": [
+    [
+     0.6,
+     0.86,
+     [
+      "112",
+      "hemen ara"
+     ],
+     [
+      "Call for help",
+      "right away"
+     ],
+     "#ff7a5a"
+    ]
+   ]
+  }
+ },
+ "baslik": {
+  "tr": "Acı biber dilini aslında yakmıyor 🌶️ #shorts",
+  "en": "Hot peppers don't actually burn you 🌶️ #shorts"
+ },
+ "aciklama": {
+  "tr": "Kapsaisin, sıcağı algılayan TRPV1 kapısını açar ve beyin yangın sanır. Sinir ucu, trigeminal sinir, beyin, ter, kalp, mide, karaciğer ve bağırsak: hepsi 3B animasyonla.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Bilgilendirme amaçlıdır, tıbbi tavsiye değildir.\nKaynaklar: PMC4843897 ve PMC8750852 (TRPV1, 43 °C eşiği, duyarsızlaşma, kuşlar), PMC4472570 (kapsaisinin zar içindeki cebe oturması), PMC4267963 (emilim ve karaciğer), PMC4477151 (bağırsaktaki algılayıcılar), PMC6620146 (süt ve su deneyi, 72 kişi), PubMed 17341828 (acı biber ve nabız), Ohio State Health (terleme, ne zaman yardım alınmalı), Cleveland Clinic (burun akıntısı, süt), Poison Control (gözü yıkama), Nature 2001 (biber ve tohum taşıyıcıları).",
+  "en": "Capsaicin opens TRPV1, the gate that senses heat, and your brain thinks there's a fire. Nerve endings, trigeminal nerve, brain, sweat, heart, stomach, liver and gut, all in 3D animation.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. For information only, not medical advice.\nSources: PMC4843897 and PMC8750852 (TRPV1, 43 °C threshold, desensitization, birds), PMC4472570 (capsaicin's pocket inside the membrane), PMC4267963 (absorption and liver), PMC4477151 (sensors in the gut), PMC6620146 (milk vs water, 72 people), PubMed 17341828 (hot pepper and heart rate), Ohio State Health (sweating, when to get help), Cleveland Clinic (runny nose, milk), Poison Control (rinsing eyes), Nature 2001 (chillies and seed dispersers)."
+ },
+ "etiketler": {
+  "tr": [
+   "acı biber",
+   "kapsaisin",
+   "biber neden yakar",
+   "TRPV1",
+   "acı",
+   "sinir sistemi",
+   "insan vücudu",
+   "biyoloji",
+   "3d animasyon",
+   "kozmos lab"
+  ],
+  "en": [
+   "hot pepper",
+   "capsaicin",
+   "why peppers burn",
+   "TRPV1",
+   "spicy food",
+   "nerves",
+   "human body",
+   "biology",
+   "3d animation",
+   "kozmos lab"
+  ]
+ },
+ "ton": 3
+}

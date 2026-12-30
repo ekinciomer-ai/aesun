@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-30T03:07+03:00",
+ "olusturma": "2026-12-30T04:08+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -1221,8 +1221,8 @@
    "seri": "Gündem + Tarih",
    "karar": "SÜRDÜR",
    "neden": "kanalın ana izlenme/saat lokomotifi (son 3 video eşik altında, en yüksek izlenmeli konular öncelikli)",
-   "olculen": 56,
-   "erken": 6,
+   "olculen": 57,
+   "erken": 5,
    "medyan_48sa": 4,
    "tutma_orani": 4,
    "izlenme_yuzde": 64,
@@ -1761,18 +1761,18 @@
   }
  ],
  "esikler": {
-  "LVL MAX": 3315,
-  "Wild Path": 50,
-  "Kozmos Lab": 253,
   "Antik Stüdyo": 637,
-  "Yolu Seç !": 75573,
-  "TL_TR": 50,
-  "Ancient Studio": 219,
-  "Kozmos Lab TR": 333,
-  "Ömür Dediğin": 285,
-  "Nasıl Yapıldı": 261,
   "Estudio Antiguo": 238,
-  "Camino Salvaje": 50
+  "LVL MAX": 3315,
+  "Camino Salvaje": 50,
+  "Nasıl Yapıldı": 261,
+  "Kozmos Lab": 253,
+  "Kozmos Lab TR": 333,
+  "Ancient Studio": 219,
+  "TL_TR": 50,
+  "Yolu Seç !": 75573,
+  "Wild Path": 50,
+  "Ömür Dediğin": 285
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -2102,10 +2102,10 @@
    },
    "06:00": {
     "n": 16,
-    "medyan": 6
+    "medyan": 7
    },
    "12:00": {
-    "n": 15,
+    "n": 16,
     "medyan": 3
    },
    "17:00": {
@@ -2871,11 +2871,6 @@
  "en_zayif": [
   {
    "kanal": "Camino Salvaje",
-   "baslik": "EL LOBO SIN ESCALERA — La columna de roca #shorts",
-   "i48": 0
-  },
-  {
-   "kanal": "Camino Salvaje",
    "baslik": "LA MONTAÑA ELIGIÓ BANDO — Final en el río glaciar #shorts",
    "i48": 0
   },
@@ -2892,6 +2887,11 @@
   {
    "kanal": "Ancient Studio",
    "baslik": "The 2,100-Year-Old Bronze Computer Pulled From a Greek Shipwreck! ⚙️🌊 #shorts",
+   "i48": 0
+  },
+  {
+   "kanal": "LVL MAX",
+   "baslik": "Vahşi Doğada Kameraya Yakalanan En Beklenmedik ve Şaşırtıcı Karşılaşmalar! #shorts",
    "i48": 0
   }
  ]

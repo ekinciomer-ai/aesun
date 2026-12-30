@@ -208,7 +208,7 @@ elif ad in('OD','OA'):
 elif ad in('RL','RK','DL'):
     if ad=='DL':kam((-.5,-2.6,.62),(0,0,.50),50,200)
     else:kam((.52,-2.55,.58),(.58,0,.53),70,200)
-    k=yuz_siren(330) if ad!='DL' else yuz_kapi(300);k.ob(MB if ad!='RK' else MC,22,0,0,0,puruz=.0005 if ad!='RK' else .004);m='kirec3' if ad!='RK' else 'kirec'
+    k=yuz_siren(600) if ad!='DL' else yuz_kapi(420);k.ob(MB if ad!='RK' else MC,22,0,0,0,puruz=.0005 if ad!='RK' else .004);m='kirec3' if ad!='RK' else 'kirec'
     T().kutu(-2,2,-.10,.5,1.022,1.33).kutu(-2,2,-.30,.5,1.329,1.7).kutu(-2,2,-.5,.5,1.699,2.6).ob(m,30);T().kutu(-1.05,1.05,-.0,.5,-2.6,-.003).ob(m,21);r=random.Random(2)
     if ad=='RK':
         t=T();[tirtik(t,x-.05,x+.05,-.016,.0,z-.03,z+.03,r,.012) for x,z in((.2,-.2),(.7,-.5),(.95,-.16),(.4,-.72))];t.ob('kirec2',31)

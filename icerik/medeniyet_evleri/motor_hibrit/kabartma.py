@@ -24,7 +24,7 @@ class K:
     def kivrim(s,x0,x1,z0,z1,n,d=.006,m=1,eg=0.,yelp=0.):   # giysi kıvrımı: dikey dalga
         a=(s.I==m)&(s.X>x0)&(s.X<x1)&(s.Z>z0)&(s.Z<z1);u=(s.X-x0-eg*(s.Z-z0))/(x1-x0)*n+yelp*((s.Z-z0)/(z1-z0))**2;s.H=np.where(a,s.H+d*np.abs(np.sin(np.pi*u))-d*.5,s.H);return s
     def ob(s,mats,pid,x=0,y=0,z=0,a=0.,kal=.12,puruz=.0015,ayna=False,pidler=None,adim=1,toh=1):
-        g=np.random.default_rng(toh);H=cv2.GaussianBlur(s.H,(0,0),.8);q=cv2.resize(g.standard_normal((s.n[0]//5+2,s.n[1]//5+2)).astype(np.float32),s.n[::-1],interpolation=cv2.INTER_CUBIC);H=H+puruz*q
+        g=np.random.default_rng(toh);H=cv2.GaussianBlur(s.H,(0,0),.8);q=cv2.resize(g.standard_normal((s.n[0]//5+2,s.n[1]//5+2)).astype(np.float32),s.n[::-1],interpolation=cv2.INTER_CUBIC);H=np.maximum(H+puruz*q,-.002)
         H=H[::adim,::adim];I=s.I[::adim,::adim];X=s.X[::adim,::adim];Z=s.Z[::adim,::adim];nz,nx=H.shape;c,b=cos(a),sin(a);x_=(s.w-X if ayna else X)-s.w/2;Yy=-H
         V=[(float(x+p*c-r*b),float(y+p*b+r*c),float(z+e)) for p,r,e in zip(x_.ravel(),Yy.ravel(),Z.ravel())];F={}
         for j in range(nz-1):

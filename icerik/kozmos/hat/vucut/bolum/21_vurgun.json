@@ -10,6 +10,31 @@
    "en": [
     "Come up too fast from a dive, and your blood can fizz like an opened soda.",
     "It's called the bends."
+   ],
+   "etiket": [
+    [
+     "kab",
+     "gaz kabarcıkları",
+     "gas bubbles",
+     0.52,
+     0.92,
+     130,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "islak"
+    ],
+    [
+     0.36,
+     "islak"
+    ],
+    [
+     0.66,
+     "vurus"
+    ]
    ]
   },
   "v2": {
@@ -20,6 +45,45 @@
    "en": [
     "Every ten meters down adds one more atmosphere of pressure.",
     "That pressure pushes nitrogen from your air into your blood and tissues."
+   ],
+   "etiket": [
+    [
+     "azot",
+     "azot",
+     "nitrogen",
+     0.58,
+     0.95,
+     130,
+     -330
+    ]
+   ],
+   "sayac": [
+    [
+     0.12,
+     0.5,
+     [
+      "4 atmosfer",
+      "30 metrede toplam basınç"
+     ],
+     [
+      "4 atmospheres",
+      "total pressure at 30 m / 100 ft"
+     ]
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "vurus"
+    ],
+    [
+     0.3,
+     "vurus"
+    ],
+    [
+     0.56,
+     "islak"
+    ]
    ]
   },
   "v8": {
@@ -30,6 +94,40 @@
    "en": [
     "Your cells burn the oxygen. The nitrogen, they never use.",
     "So it piles up. It loves fat, so the brain and spinal cord fill up too."
+   ],
+   "etiket": [
+    [
+     "ok",
+     "oksijen",
+     "oxygen",
+     0.06,
+     0.38,
+     -120,
+     -330
+    ],
+    [
+     "yag",
+     "yağlı doku",
+     "fatty tissue",
+     0.6,
+     0.95,
+     120,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "islak"
+    ],
+    [
+     0.4,
+     "tik"
+    ],
+    [
+     0.62,
+     "islak"
+    ]
    ]
   },
   "v3": {
@@ -40,6 +138,40 @@
    "en": [
     "Rise slowly, and nitrogen returns to your blood, and you breathe it out.",
     "Rise too fast, and your lungs can't keep up. Nitrogen turns into bubbles."
+   ],
+   "etiket": [
+    [
+     "hava",
+     "azot nefesle çıkar",
+     "nitrogen is breathed out",
+     0.1,
+     0.42,
+     -60,
+     -330
+    ],
+    [
+     "kab",
+     "kabarcık",
+     "bubble",
+     0.62,
+     0.95,
+     120,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "islak"
+    ],
+    [
+     0.52,
+     "vurus"
+    ],
+    [
+     0.68,
+     "patla"
+    ]
    ]
   },
   "v4": {
@@ -50,6 +182,44 @@
    "en": [
     "A bubble grows, and plugs a tiny vessel.",
     "It also hurts the vessel wall. Platelets wake up, and blood starts to clot."
+   ],
+   "etiket": [
+    [
+     "kab",
+     "kabarcık",
+     "bubble",
+     0.08,
+     0.4,
+     -120,
+     -330
+    ],
+    [
+     "trom",
+     "trombositler",
+     "platelets",
+     0.6,
+     0.95,
+     120,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "islak"
+    ],
+    [
+     0.36,
+     "vurus"
+    ],
+    [
+     0.62,
+     "tik"
+    ],
+    [
+     0.74,
+     "tik"
+    ]
    ]
   },
   "v5": {
@@ -60,6 +230,40 @@
    "en": [
     "The most common symptom is pain, often in the shoulder or elbow.",
     "Bubbles cause inflammation around tendons and the joint capsule."
+   ],
+   "etiket": [
+    [
+     "omuz",
+     "omuz",
+     "shoulder",
+     0.08,
+     0.4,
+     -120,
+     -330
+    ],
+    [
+     "kir",
+     "kiriş",
+     "tendon",
+     0.62,
+     0.95,
+     120,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "vurus"
+    ],
+    [
+     0.52,
+     "isik"
+    ],
+    [
+     0.7,
+     "islak"
+    ]
    ]
   },
   "v11": {
@@ -70,7 +274,42 @@
    "en": [
     "The spinal cord is one of the most vulnerable places.",
     "Bubbles there cut the signal. Your legs go numb, and lose strength."
-   ]
+   ],
+   "etiket": [
+    [
+     "om",
+     "omurilik",
+     "spinal cord",
+     0.1,
+     0.4,
+     130,
+     -320
+    ],
+    [
+     "bac",
+     "güçsüz bacak",
+     "weak leg",
+     0.74,
+     0.96,
+     110,
+     -320
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "isik"
+    ],
+    [
+     0.44,
+     "kir"
+    ],
+    [
+     0.72,
+     "vurus"
+    ]
+   ],
+   "yakin": false
   },
   "v12": {
    "tr": [
@@ -80,7 +319,60 @@
    "en": [
     "Bubbles travel to the heart, then the lungs. The lungs trap them like a filter.",
     "But one in four people has a tiny passage in the heart. Bubbles can slip through to the brain."
-   ]
+   ],
+   "etiket": [
+    [
+     "akciger",
+     "akciğer süzgeci",
+     "lung filter",
+     0.2,
+     0.42,
+     -60,
+     -340
+    ],
+    [
+     "gecit",
+     "küçük geçit",
+     "small opening",
+     0.54,
+     0.74,
+     130,
+     -320
+    ]
+   ],
+   "sayac": [
+    [
+     0.76,
+     0.97,
+     [
+      "4 kişide 1",
+      "bu geçit açık kalır"
+     ],
+     [
+      "1 in 4",
+      "people have this opening"
+     ]
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "islak"
+    ],
+    [
+     0.32,
+     "islak"
+    ],
+    [
+     0.56,
+     "isik"
+    ],
+    [
+     0.84,
+     "vurus"
+    ]
+   ],
+   "yakin": false
   },
   "v13": {
    "tr": [
@@ -90,7 +382,55 @@
    "en": [
     "Water pressure pushes blood from your legs into your chest. The heart stretches, and releases a hormone that sheds water.",
     "Your kidneys make more urine. A diver can get dehydrated without noticing."
-   ]
+   ],
+   "etiket": [
+    [
+     "kalp",
+     "gerilen kalp",
+     "stretched heart",
+     0.16,
+     0.42,
+     130,
+     -330
+    ],
+    [
+     "bobrek",
+     "böbrek",
+     "kidney",
+     0.48,
+     0.68,
+     120,
+     340
+    ],
+    [
+     "mes",
+     "mesane",
+     "bladder",
+     0.74,
+     0.96,
+     130,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "islak"
+    ],
+    [
+     0.24,
+     "vurus"
+    ],
+    [
+     0.5,
+     "isik"
+    ],
+    [
+     0.7,
+     "islak"
+    ]
+   ],
+   "yakin": false
   },
   "v9": {
    "tr": [
@@ -100,6 +440,49 @@
    "en": [
     "The treatment is to put the diver back under pressure.",
     "In the chamber, bubbles shrink. Pure oxygen helps flush the nitrogen out."
+   ],
+   "etiket": [
+    [
+     "oda",
+     "basınç odası",
+     "pressure chamber",
+     0.08,
+     0.38,
+     -60,
+     -330
+    ],
+    [
+     "kab",
+     "küçülen kabarcık",
+     "shrinking bubble",
+     0.48,
+     0.72,
+     120,
+     330
+    ],
+    [
+     "oks",
+     "saf oksijen",
+     "pure oxygen",
+     0.76,
+     0.96,
+     -100,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "vurus"
+    ],
+    [
+     0.44,
+     "islak"
+    ],
+    [
+     0.72,
+     "isik"
+    ]
    ]
   },
   "v6": {
@@ -110,6 +493,52 @@
    "en": [
     "The best protection is a slow ascent. About nine meters a minute.",
     "A few meters below the surface, stop, and wait three to five minutes."
+   ],
+   "etiket": [],
+   "sayac": [
+    [
+     0.12,
+     0.48,
+     [
+      "≈9 m/dakika",
+      "en fazla çıkış hızı"
+     ],
+     [
+      "≈30 ft/min",
+      "maximum ascent rate"
+     ]
+    ],
+    [
+     0.56,
+     0.96,
+     [
+      "3–5 dakika",
+      "yüzeyden önce bekle"
+     ],
+     [
+      "3–5 minutes",
+      "stop before the surface"
+     ],
+     "#8fd8ff"
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "islak"
+    ],
+    [
+     0.54,
+     "tik"
+    ],
+    [
+     0.7,
+     "tik"
+    ],
+    [
+     0.86,
+     "tik"
+    ]
    ]
   },
   "v7": {
@@ -120,6 +549,48 @@
    "en": [
     "Don't fly right after diving. Wait at least twelve hours.",
     "If you feel pain, numbness or dizziness, call emergency services right away."
+   ],
+   "etiket": [],
+   "sayac": [
+    [
+     0.1,
+     0.44,
+     [
+      "12 saat",
+      "uçuştan önce en az"
+     ],
+     [
+      "12 hours",
+      "minimum before flying"
+     ]
+    ],
+    [
+     0.62,
+     0.94,
+     [
+      "112",
+      "hemen ara"
+     ],
+     [
+      "Call for help",
+      "right away"
+     ],
+     "#ff7a5a"
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "tik"
+    ],
+    [
+     0.56,
+     "vurus"
+    ],
+    [
+     0.68,
+     "isik"
+    ]
    ]
   }
  },

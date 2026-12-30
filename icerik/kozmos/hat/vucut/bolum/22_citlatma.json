@@ -10,6 +10,31 @@
    "en": [
     "When you crack your knuckles, your bones don't hit each other.",
     "The sound comes from a gas cavity opening inside the joint."
+   ],
+   "etiket": [
+    [
+     "ek",
+     "gaz boşluğu",
+     "gas cavity",
+     0.58,
+     0.95,
+     130,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "islak"
+    ],
+    [
+     0.41,
+     "kir"
+    ],
+    [
+     0.44,
+     "patla"
+    ]
    ]
   },
   "v2": {
@@ -20,6 +45,49 @@
    "en": [
     "The ends of your finger bones are covered in slippery cartilage.",
     "A thin fluid sits between them. It oils the joint, and carries dissolved gas."
+   ],
+   "etiket": [
+    [
+     "kik",
+     "kıkırdak",
+     "cartilage",
+     0.08,
+     0.36,
+     130,
+     330
+    ],
+    [
+     "siv",
+     "eklem sıvısı",
+     "joint fluid",
+     0.42,
+     0.64,
+     110,
+     -330
+    ],
+    [
+     "gaz",
+     "çözünmüş gaz",
+     "dissolved gas",
+     0.7,
+     0.96,
+     120,
+     -340
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "tik"
+    ],
+    [
+     0.42,
+     "islak"
+    ],
+    [
+     0.7,
+     "isik"
+    ]
    ]
   },
   "v11": {
@@ -30,7 +98,42 @@
    "en": [
     "Your brain gives the order. The signal runs down your spinal cord to your forearm.",
     "The muscles there do most of the work. Long tendons carry the pull to your fingers."
-   ]
+   ],
+   "etiket": [
+    [
+     "kas",
+     "ön kol kasları",
+     "forearm muscles",
+     0.48,
+     0.7,
+     120,
+     -330
+    ],
+    [
+     "kir",
+     "kirişler",
+     "tendons",
+     0.76,
+     0.96,
+     -120,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "isik"
+    ],
+    [
+     0.46,
+     "vurus"
+    ],
+    [
+     0.74,
+     "tik"
+    ]
+   ],
+   "yakin": false
   },
   "v8": {
    "tr": [
@@ -40,6 +143,35 @@
    "en": [
     "Pull your finger, and at first the two surfaces resist.",
     "Then they snap apart. The gap between them roughly doubles."
+   ],
+   "etiket": [],
+   "sayac": [
+    [
+     0.56,
+     0.96,
+     [
+      "0,9 → 1,9 mm",
+      "iki yüzeyin arası"
+     ],
+     [
+      "0.9 → 1.9 mm",
+      "gap between the surfaces"
+     ]
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "islak"
+    ],
+    [
+     0.5,
+     "kir"
+    ],
+    [
+     0.53,
+     "vurus"
+    ]
    ]
   },
   "v3": {
@@ -50,6 +182,40 @@
    "en": [
     "As the gap opens, the pressure inside suddenly drops.",
     "Dissolved gas leaves the fluid, and fills the space. Most of it is carbon dioxide."
+   ],
+   "etiket": [
+    [
+     "gaz",
+     "ayrılan gaz",
+     "gas coming out",
+     0.26,
+     0.5,
+     -60,
+     330
+    ],
+    [
+     "bos",
+     "karbondioksit",
+     "carbon dioxide",
+     0.7,
+     0.96,
+     120,
+     -340
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "vurus"
+    ],
+    [
+     0.34,
+     "islak"
+    ],
+    [
+     0.52,
+     "islak"
+    ]
    ]
   },
   "v4": {
@@ -60,6 +226,49 @@
    "en": [
     "Scientists watched it live, inside an MRI scanner.",
     "The cavity appeared in less than a third of a second. The crack came at that very moment."
+   ],
+   "etiket": [
+    [
+     "mr",
+     "MR cihazı",
+     "MRI scanner",
+     0.05,
+     0.28,
+     150,
+     -300
+    ]
+   ],
+   "sayac": [
+    [
+     0.6,
+     0.95,
+     [
+      "0,31 saniyede",
+      "boşluk belirdi"
+     ],
+     [
+      "In 0.31 seconds",
+      "the cavity appeared"
+     ]
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "tik"
+    ],
+    [
+     0.22,
+     "tik"
+    ],
+    [
+     0.56,
+     "kir"
+    ],
+    [
+     0.6,
+     "isik"
+    ]
    ]
   },
   "v5": {
@@ -70,6 +279,40 @@
    "en": [
     "But the debate isn't over.",
     "One model says the sound comes as the cavity starts to collapse. The bubble doesn't vanish. It just shrinks."
+   ],
+   "etiket": [
+    [
+     "bos",
+     "gaz boşluğu",
+     "gas cavity",
+     0.06,
+     0.36,
+     120,
+     -340
+    ],
+    [
+     "kab",
+     "kalan kabarcık",
+     "leftover bubble",
+     0.68,
+     0.96,
+     120,
+     340
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "islak"
+    ],
+    [
+     0.44,
+     "kir"
+    ],
+    [
+     0.5,
+     "vurus"
+    ]
    ]
   },
   "v13": {
@@ -80,7 +323,42 @@
    "en": [
     "The pop reaches your ear. Hair cells in the inner ear turn it into an electrical signal.",
     "Your brain hears it. The feeling of relief can turn this into a habit."
-   ]
+   ],
+   "etiket": [
+    [
+     "tuy",
+     "tüylü hücreler",
+     "hair cells",
+     0.32,
+     0.54,
+     -60,
+     -330
+    ],
+    [
+     "beyin",
+     "beyin",
+     "brain",
+     0.7,
+     0.95,
+     -40,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "tik"
+    ],
+    [
+     0.3,
+     "isik"
+    ],
+    [
+     0.62,
+     "isik"
+    ]
+   ],
+   "yakin": false
   },
   "v9": {
    "tr": [
@@ -90,6 +368,43 @@
    "en": [
     "You can't crack the same knuckle again right away.",
     "It takes about twenty minutes to be ready."
+   ],
+   "etiket": [],
+   "sayac": [
+    [
+     0.36,
+     0.96,
+     [
+      "≈20 dakika",
+      "yeniden hazır olur"
+     ],
+     [
+      "≈20 minutes",
+      "until it can crack again"
+     ]
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "tik"
+    ],
+    [
+     0.32,
+     "tik"
+    ],
+    [
+     0.52,
+     "tik"
+    ],
+    [
+     0.72,
+     "tik"
+    ],
+    [
+     0.88,
+     "isik"
+    ]
    ]
   },
   "v12": {
@@ -100,7 +415,55 @@
    "en": [
     "Joint fluid is filtered from your blood. Your heart sends that blood all the way to your fingertips.",
     "The fluid feeds your cartilage. Waste carbon dioxide returns to the blood, and leaves through your lungs."
-   ]
+   ],
+   "etiket": [
+    [
+     "kalp",
+     "kalp",
+     "heart",
+     0.03,
+     0.18,
+     130,
+     -330
+    ],
+    [
+     "parmak",
+     "parmak ucu",
+     "fingertip",
+     0.36,
+     0.56,
+     -120,
+     -330
+    ],
+    [
+     "akciger",
+     "karbondioksit çıkar",
+     "carbon dioxide leaves",
+     0.78,
+     0.96,
+     -40,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "vurus"
+    ],
+    [
+     0.3,
+     "islak"
+    ],
+    [
+     0.54,
+     "islak"
+    ],
+    [
+     0.8,
+     "isik"
+    ]
+   ],
+   "yakin": false
   },
   "v6": {
    "tr": [
@@ -110,6 +473,45 @@
    "en": [
     "Does it cause arthritis? A study of two hundred fifteen people found no link.",
     "In another test, fingers bent a little further right after the crack."
+   ],
+   "etiket": [
+    [
+     "ek",
+     "biraz daha rahat",
+     "a bit more range",
+     0.8,
+     0.97,
+     130,
+     -330
+    ]
+   ],
+   "sayac": [
+    [
+     0.1,
+     0.5,
+     [
+      "215 kişi",
+      "kireçlenmeyle bağ bulunmadı"
+     ],
+     [
+      "215 people",
+      "no link to arthritis"
+     ]
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "tik"
+    ],
+    [
+     0.32,
+     "isik"
+    ],
+    [
+     0.76,
+     "kir"
+    ]
    ]
   },
   "v7": {
@@ -120,6 +522,40 @@
    "en": [
     "So a painless crack is usually harmless.",
     "But if there's pain or swelling, don't force it. See a doctor."
+   ],
+   "etiket": [
+    [
+     "ek",
+     "ağrısız çıtırtı",
+     "painless crack",
+     0.08,
+     0.38,
+     120,
+     -340
+    ],
+    [
+     "sis",
+     "şişlik",
+     "swelling",
+     0.66,
+     0.96,
+     -60,
+     340
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "isik"
+    ],
+    [
+     0.5,
+     "vurus"
+    ],
+    [
+     0.74,
+     "vurus"
+    ]
    ]
   }
  },

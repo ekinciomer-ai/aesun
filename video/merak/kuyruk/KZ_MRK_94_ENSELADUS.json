@@ -1,0 +1,252 @@
+{
+ "kod": "KZ_MRK_94_ENSELADUS",
+ "no": "MERAK #94",
+ "tema": "acik",
+ "ses": "charon",
+ "ses_modu": "uzay",
+ "soru": {
+  "ust": "MERAK LAB",
+  "t": "MİNİK UYDU SANİYEDE<br><i>KAÇ LİTRE SU FIŞKIRTIR?</i>"
+ },
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "enseladus",
+   "p": {
+    "mod": "soru"
+   },
+   "metin": "Satürn'ün minik bir uydusu, buzun altından uzaya su fışkırtıyor. Saniyede kaç litre? Tahminini aklında tut.",
+   "ekran": []
+  },
+  {
+   "id": "s02",
+   "sahne": "enseladus",
+   "p": {
+    "mod": "cap",
+    "kart": 57
+   },
+   "metin": "Enseladus'un çapı yalnızca beş yüz beş kilometre; İstanbul–Ankara yolundan biraz uzun.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "ÇAP",
+     "say": 505,
+     "dec": 0,
+     "on": "",
+     "ek": "km",
+     "k": "beş"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ İstanbul–Ankara yolu 🚗",
+     "k": "İstanbul"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "sahne": "enseladus",
+   "p": {
+    "mod": "soguk",
+    "kart": 57
+   },
+   "metin": "Yüzeyi eksi iki yüz bir derece; ama güney kutbundaki kaplan çizgisi çatlaklarından, buzun altındaki okyanusun suyu fışkırıyor.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "YÜZEY",
+     "say": -201,
+     "dec": 0,
+     "on": "",
+     "ek": "°C",
+     "k": "eksi",
+     "soguk": true
+    },
+    {
+     "tip": "etiket",
+     "y": "dondurucu: −18 °C ❄️",
+     "k": "ama"
+    },
+    {
+     "tip": "etiket",
+     "y": "kaplan çizgileri 🐯",
+     "k": "kaplan"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "sahne": "enseladus",
+   "p": {
+    "mod": "hiz",
+    "kart": 57
+   },
+   "metin": "Fıskiyeler saatte bin dört yüz kırk kilometreyle çıkıyor; yolcu uçağının bir buçuk katından hızlı.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "HIZ",
+     "say": 1440,
+     "dec": 0,
+     "on": "",
+     "ek": "km/sa",
+     "k": "bin"
+    },
+    {
+     "tip": "etiket",
+     "y": "uçak ≈ 900 km/sa ✈️",
+     "k": "yolcu"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "sahne": "enseladus",
+   "p": {
+    "mod": "bulut",
+    "kart": 57
+   },
+   "metin": "James Webb teleskobu, bu buhar bulutunun dokuz bin altı yüz kilometreyi aştığını gördü; Dünya'nın çapının dörtte üçü.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "BULUT",
+     "say": 9600,
+     "dec": 0,
+     "on": "> ",
+     "ek": "km",
+     "k": "dokuz"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ ¾ Dünya çapı 🌍",
+     "k": "Dünya'nın"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "sahne": "enseladus",
+   "p": {
+    "mod": "litre",
+    "kart": 57
+   },
+   "metin": "Avrupa Uzay Ajansı'na göre fışkıran su saniyede yaklaşık üç yüz litre; her saniye on altı damacana.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "SU",
+     "say": 300,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": "L/sn",
+     "k": "üç"
+    },
+    {
+     "tip": "formul",
+     "y": "300 <em>÷</em> 19 L",
+     "k": "her"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ 16 damacana / sn 💧",
+     "k": "on"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "sahne": "enseladus",
+   "p": {
+    "mod": "havuz",
+    "kart": 57
+   },
+   "metin": "Bu hızla bir olimpik havuz iki saat kadar sürede dolar; bahçe hortumuyla iki haftadan uzun sürerdi.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "OLİMPİK HAVUZ",
+     "say": 2.3,
+     "dec": 1,
+     "on": "≈ ",
+     "ek": "sa",
+     "k": "iki"
+    },
+    {
+     "tip": "etiket",
+     "y": "hortumla > 2 hafta 🚿",
+     "k": "bahçe"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "sahne": "enseladus",
+   "p": {
+    "mod": "halka",
+    "kart": 57
+   },
+   "metin": "Bu suyun yüzde otuzu Satürn'ün çevresinde kalıp E halkasını besliyor; gerisi bütün sisteme dağılıyor.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "E HALKASI",
+     "say": 30,
+     "dec": 0,
+     "on": "%",
+     "ek": "",
+     "k": "otuz"
+    },
+    {
+     "tip": "etiket",
+     "y": "%70 → Satürn sistemi 🪐",
+     "k": "gerisi"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "sahne": "enseladus",
+   "p": {
+    "mod": "son",
+    "kart": 61
+   },
+   "metin": "Cevap: saniyede yaklaşık üç yüz litre. Sence bu gizli okyanusta yaşam var mı? Yorumlara yaz.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "≈ 300 L/sn = 16 damacana 💧",
+     "k": "Cevap:"
+    },
+    {
+     "tip": "etiket",
+     "y": "Yorumlara yaz 👇",
+     "k": "Yorumlara"
+    }
+   ]
+  }
+ ],
+ "yayin": {
+  "baslik": "Satürn'ün minik uydusu saniyede kaç litre su fışkırtır? 💧 #shorts",
+  "aciklama": "Satürn'ün uydusu Enceladus (Enseladus) yalnızca ≈ 505 km çapında (NASA: ≈ 500 km, Arizona kadar). Yüzeyi ≈ −201 °C ve Güneş Sistemi'nin en parlak, en yansıtıcı yüzeyi.\n\nGüney kutbundaki 'kaplan çizgisi' çatlaklarından, buz kabuğun altındaki küresel tuzlu okyanustan beslenen fıskiyeler ≈ 400 m/sn (≈ 1.440 km/sa) hızla çıkar; yolcu uçağı ≈ 900 km/sa.\n\nJames Webb Uzay Teleskobu (ESA, 2023) bu su buharı bulutunun 9.600 km'den uzun olduğunu ölçtü (Dünya'nın çapı 12.756 km → ≈ ¾). Fışkıran su saniyede ≈ 300 litre: ≈ 16 damacana (19 L) / sn. ESA'ya göre bu hızla olimpik havuz birkaç saatte dolar (2.500 m³ ÷ 300 L/sn ≈ 2,3 sa); bahçe hortumuyla 2 haftadan uzun sürer. Suyun ≈ %30'u Satürn'ün E halkasıyla aynı yerdeki halkada kalır, ≈ %70'i Satürn sistemine dağılır.\n\nSence bu gizli okyanusta yaşam var mı? Yorumlara yaz 👇\n\nAnimasyon şematiktir, ölçek yer yer abartılıdır. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: ESA – Webb maps surprisingly large plume jetting from Saturn's moon Enceladus (30.05.2023); NASA Science – Enceladus; NASA JPL Edu – 8 real-world science facts about Enceladus; NASA NSSDC Earth Fact Sheet.\n\n#kozmoslab #uzay #enceladus #satürn #jameswebb #okyanus #bilim #merak #shorts",
+  "etiketler": [
+   "enceladus",
+   "enseladus",
+   "satürn",
+   "satürn'ün uyduları",
+   "james webb",
+   "uzay",
+   "okyanus dünyası",
+   "merak lab",
+   "kozmos lab",
+   "shorts"
+  ]
+ },
+ "kaynaklar": [
+  "ESA – Webb maps surprisingly large plume jetting from Saturn's moon Enceladus (30.05.2023): bulut > 9.600 km; ≈ 300 litre/sn; 'olimpik havuzu birkaç saatte doldurur', bahçe hortumuyla > 2 hafta; çap 505 km; ≈ %30 E halkasıyla aynı yerdeki torusta kalır, %70 sisteme dağılır",
+  "NASA Science – Enceladus (science.nasa.gov/saturn/moons/enceladus): ≈ 500 km, Arizona kadar; yüzey ≈ −201 °C; 'kaplan çizgileri'; jetler ≈ 400 m/sn (800 mil/sa); küresel okyanus; en yansıtıcı yüzey",
+  "NASA JPL Edu – 8 real-world science facts about Saturn's moon Enceladus: buz kabuk altında küresel okyanus, kaplan çizgileri, E halkasını besleyen jetler",
+  "NASA NSSDC Earth Fact Sheet: Dünya çapı 12.756 km; İstanbul–Ankara ≈ 450 km, uçak ≈ 900 km/sa, damacana 19 L, olimpik havuz 2.500 m³, dondurucu −18 °C (önceki bölümlerle aynı karşılaştırmalar)",
+  "Hesap: 400 m/sn × 3,6 = 1.440 km/sa; 1.440 ÷ 900 = 1,6; 9.600 ÷ 12.756 ≈ 0,75; 300 ÷ 19 ≈ 15,8; 2.500.000 L ÷ 300 ≈ 8.333 sn ≈ 2,3 sa"
+ ]
+}

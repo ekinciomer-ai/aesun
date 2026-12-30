@@ -1,0 +1,268 @@
+{
+ "kod": "KZ_MRK_95_USB",
+ "no": "MERAK #95",
+ "tema": "acik",
+ "ses": "charon",
+ "ses_modu": "enerji",
+ "soru": {
+  "ust": "MERAK LAB",
+  "t": "TELEFON KABLOSU<br><i>KAÇ VAT TAŞIR?</i>"
+ },
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "usb",
+   "p": {
+    "mod": "soru"
+   },
+   "metin": "Telefonunun şarj kablosu, en fazla kaç vat güç taşıyabilir? Tahminini aklında tut.",
+   "ekran": []
+  },
+  {
+   "id": "s02",
+   "sahne": "usb",
+   "p": {
+    "mod": "eski",
+    "kart": 57
+   },
+   "metin": "Eski bir USB iki portu, beş voltta yarım amper verir: yalnızca iki buçuk vat.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "5 V <em>×</em> 0,5 A",
+     "k": "beş"
+    },
+    {
+     "tip": "sayi",
+     "ust": "USB 2.0",
+     "say": 2.5,
+     "dec": 1,
+     "on": "",
+     "ek": "W",
+     "k": "iki"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "sahne": "usb",
+   "p": {
+    "mod": "gece",
+    "kart": 57
+   },
+   "metin": "Bu güçle on dokuz vatsaatlik telefon pili, kayıpsız bile yedi buçuk saatten uzun sürer; bir gecelik uyku.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "19 Wh <em>÷</em> 2,5 W",
+     "k": "on"
+    },
+    {
+     "tip": "sayi",
+     "ust": "SÜRE",
+     "say": 7.6,
+     "dec": 1,
+     "on": "≈ ",
+     "ek": "sa",
+     "k": "yedi"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ bir gece uykusu 😴",
+     "k": "bir"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "sahne": "usb",
+   "p": {
+    "mod": "formul",
+    "kart": 57
+   },
+   "metin": "Kural basit: güç, gerilim çarpı akım.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "güç = gerilim <em>×</em> akım",
+     "k": "güç,"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "sahne": "usb",
+   "p": {
+    "mod": "yuz",
+    "kart": 57
+   },
+   "metin": "USB Power Delivery ile kablo yirmi volt, beş amper taşır: yüz vat.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "20 V <em>×</em> 5 A",
+     "k": "yirmi"
+    },
+    {
+     "tip": "sayi",
+     "ust": "GÜÇ",
+     "say": 100,
+     "dec": 0,
+     "on": "",
+     "ek": "W",
+     "k": "yüz"
+    },
+    {
+     "tip": "etiket",
+     "y": "= 100 W'lık akkor ampul 💡",
+     "k": "yüz"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "sahne": "usb",
+   "p": {
+    "mod": "iki40",
+    "kart": 57
+   },
+   "metin": "Yeni sürüm gerilimi kırk sekiz volta çıkardı: kırk sekiz çarpı beş, iki yüz kırk vat.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "48 V <em>×</em> 5 A",
+     "k": "kırk"
+    },
+    {
+     "tip": "sayi",
+     "ust": "GÜÇ",
+     "say": 240,
+     "dec": 0,
+     "on": "",
+     "ek": "W",
+     "k": "iki"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "sahne": "usb",
+   "p": {
+    "mod": "kat",
+    "kart": 57
+   },
+   "metin": "Bu, eski USB'nin tam doksan altı katı; dört tane altmış vatlık ampulü yakar.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "240 <em>÷</em> 2,5",
+     "k": "Bu,"
+    },
+    {
+     "tip": "sayi",
+     "ust": "KAT",
+     "say": 96,
+     "dec": 0,
+     "on": "",
+     "ek": "×",
+     "k": "doksan"
+    },
+    {
+     "tip": "etiket",
+     "y": "= 4 × 60 W ampul 💡",
+     "k": "dört"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "sahne": "usb",
+   "p": {
+    "mod": "neden",
+    "kart": 57
+   },
+   "metin": "Neden akım değil de gerilim arttı? Kablodaki ısı akımın karesiyle büyür; akım iki kat olsa ısı dört kat olur.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "ısı ∝ akım²",
+     "k": "Kablodaki"
+    },
+    {
+     "tip": "etiket",
+     "y": "2 × akım → 4 × ısı 🔥",
+     "k": "iki"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "sahne": "usb",
+   "p": {
+    "mod": "isitici",
+    "kart": 57
+   },
+   "metin": "Yine de iki bin vatlık su ısıtıcısı, bunun sekiz katından fazlasını çeker.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "SU ISITICISI",
+     "say": 2000,
+     "dec": 0,
+     "on": "",
+     "ek": "W",
+     "k": "iki"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ 8 × 240 W ☕",
+     "k": "sekiz"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "sahne": "usb",
+   "p": {
+    "mod": "son",
+    "kart": 61
+   },
+   "metin": "Cevap: en fazla iki yüz kırk vat. Senin şarj aletin kaç vat? Yorumlara yaz.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "USB-C ≤ 240 W 🔌",
+     "k": "Cevap:"
+    },
+    {
+     "tip": "etiket",
+     "y": "Yorumlara yaz 👇",
+     "k": "Yorumlara"
+    }
+   ]
+  }
+ ],
+ "yayin": {
+  "baslik": "Telefon kablosu kaç vat taşır? 🔌 #shorts",
+  "aciklama": "USB 2.0 portu 5 V'ta 500 mA verir: 5 × 0,5 = 2,5 W (USB 3.0 / 3.1: 900 mA). Bu güçle 19 Wh'lik telefon pili kayıpsız bile ≈ 7,6 saatte dolar.\n\nGüç = gerilim × akım. USB Power Delivery, 5 A'lik USB Type-C kablolarla 20 V'ta 100 W taşıyordu. USB Promoter Group'un 2021'de duyurduğu USB PD 3.1 (Extended Power Range) 28, 36 ve 48 V sabit gerilimler ekledi: 48 V × 5 A = 240 W. Bu, USB 2.0'ın 96 katı ve 4 tane 60 W akkor ampul eder.\n\nNeden akım değil gerilim? Kablodaki ısı kaybı akımın karesiyle büyür (P = I²R): akım 2 kat → ısı 4 kat. Akım 5 A'de sabit kalırken güç gerilimle artar.\n\n2.000 W'lık su ısıtıcısı ise 240 W'ın 8 katından fazlasını çeker.\n\nSenin şarj aletin kaç vat? Yorumlara yaz 👇\n\nAnimasyon şematiktir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: USB-IF – USB Charger (USB Power Delivery); USB Promoter Group – USB PD 3.1 duyurusu (26.05.2021); Microchip Developer Help – USB Power Delivery ve USB Speeds/Specs; OpenStax University Physics (Joule ısınması).\n\n#kozmoslab #enerji #usbc #şarj #elektrik #bilim #merak #shorts",
+  "etiketler": [
+   "usb-c",
+   "usb power delivery",
+   "240 w",
+   "şarj kablosu",
+   "hızlı şarj",
+   "vat",
+   "elektrik",
+   "merak lab",
+   "kozmos lab",
+   "shorts"
+  ]
+ },
+ "kaynaklar": [
+  "USB-IF – USB Charger (USB Power Delivery) (usb.org/usb-charger-pd): 'up to 240W of power over full featured USB Type-C cable'; 'New 28V, 36V, and 48V fixed voltages enable up to 140W, 180W and 240W'; önceden 20V ve 5A kablolarla 100W",
+  "USB Promoter Group – USB PD 3.1 duyurusu (26.05.2021, usb.org PDF / BusinessWire): 28V, 36V, 48V yeni sabit gerilimler; 'Prior to this update, USB PD was limited to 100W ... 20V ... cables rated at 5A'",
+  "Microchip Developer Help – USB Power Delivery / USB Speeds and Specs: 'USB 2.0-compliant hosts ... deliver 500 mA at 5V'; USB 3.0/3.1 900 mA; PD 20 V 5 A (100W)",
+  "OpenStax University Physics 2 (Joule ısınması P = I²R) ve önceki #16 bölümü; telefon pili ≈ 19 Wh, 60 W akkor ampul (NRCan, #47), 2.000 W su ısıtıcısı (önceki bölümlerle aynı karşılaştırmalar)",
+  "Hesap: 5 × 0,5 = 2,5 W; 19 ÷ 2,5 = 7,6 sa; 20 × 5 = 100 W; 48 × 5 = 240 W; 240 ÷ 2,5 = 96; 240 ÷ 60 = 4; 2.000 ÷ 240 ≈ 8,3"
+ ]
+}

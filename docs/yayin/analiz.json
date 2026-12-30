@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2026-12-30T13:25+03:00",
+ "olusturma": "2026-12-30T13:35+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -364,12 +364,12 @@
   {
    "kanal": "Antik Stüdyo",
    "seri": "Medeniyet Evleri",
-   "karar": "ARTIR",
-   "neden": "videoların %50'i tuttu (eşik 637 izlenme / 48 sa)",
-   "olculen": 10,
-   "erken": 4,
-   "medyan_48sa": 622,
-   "tutma_orani": 50,
+   "karar": "DEĞİŞTİR",
+   "neden": "son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir",
+   "olculen": 11,
+   "erken": 3,
+   "medyan_48sa": 607,
+   "tutma_orani": 45,
    "izlenme_yuzde": 58,
    "en_iyi": {
     "baslik": "Bu Evin Kapısı Çatıda! 🏠 9 Bin Yıllık Çatalhöyük Evi #shorts",
@@ -620,10 +620,10 @@
    "kanal": "Kozmos Lab",
    "seri": "ASCII System Tour",
    "karar": "DENE",
-   "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
-   "olculen": 1,
-   "erken": 3,
-   "medyan_48sa": 14,
+   "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
+   "olculen": 2,
+   "erken": 2,
+   "medyan_48sa": 8,
    "tutma_orani": 0,
    "izlenme_yuzde": 17,
    "en_iyi": {
@@ -1315,7 +1315,7 @@
    "neden": "videoların %94'i tuttu (eşik 261 izlenme / 48 sa)",
    "olculen": 18,
    "erken": 2,
-   "medyan_48sa": 1009,
+   "medyan_48sa": 992,
    "tutma_orani": 94,
    "izlenme_yuzde": 48,
    "en_iyi": {
@@ -1785,18 +1785,18 @@
   }
  ],
  "esikler": {
-  "Kozmos Lab": 253,
-  "Wild Path": 50,
-  "Antik Stüdyo": 637,
-  "Ancient Studio": 219,
-  "Yolu Seç !": 75573,
-  "TL_TR": 50,
   "Estudio Antiguo": 238,
-  "Nasıl Yapıldı": 261,
-  "Camino Salvaje": 50,
+  "Ancient Studio": 219,
   "Kozmos Lab TR": 333,
-  "LVL MAX": 3315,
-  "Ömür Dediğin": 285
+  "Yolu Seç !": 75573,
+  "Antik Stüdyo": 637,
+  "Kozmos Lab": 253,
+  "TL_TR": 50,
+  "Wild Path": 50,
+  "Nasıl Yapıldı": 261,
+  "Ömür Dediğin": 285,
+  "Camino Salvaje": 50,
+  "LVL MAX": 3315
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1853,8 +1853,8 @@
     "medyan": 294
    },
    "21:00": {
-    "n": 6,
-    "medyan": 792
+    "n": 7,
+    "medyan": 607
    },
    "22:00": {
     "n": 5,
@@ -2013,8 +2013,8 @@
     "medyan": 2
    },
    "21:00": {
-    "n": 10,
-    "medyan": 46
+    "n": 11,
+    "medyan": 44
    },
    "22:00": {
     "n": 7,
@@ -2096,7 +2096,7 @@
   "Nasıl Yapıldı": {
    "13:00": {
     "n": 45,
-    "medyan": 1020
+    "medyan": 1012
    },
    "16:00": {
     "n": 1,
@@ -2788,7 +2788,7 @@
   "Ancient Studio · Tarihi Magazin: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Ancient Studio · Tarihin Patileri: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Antik Stüdyo · Gece Yasakları: ARTIR — videoların %60'i tuttu (eşik 637 izlenme / 48 sa).",
-  "Antik Stüdyo · Medeniyet Evleri: ARTIR — videoların %50'i tuttu (eşik 637 izlenme / 48 sa).",
+  "Antik Stüdyo · Medeniyet Evleri: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
   "Antik Stüdyo · Spor + Tarih: ARTIR — videoların %67'i tuttu (eşik 637 izlenme / 48 sa).",
   "Antik Stüdyo · Tablo Serisi: ARTIR — videoların %61'i tuttu (eşik 637 izlenme / 48 sa).",
   "Antik Stüdyo · Tarihin Deneyleri: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
@@ -2840,7 +2840,7 @@
   "Kozmos Lab: en iyi yayın saati şimdilik 03:00 (medyan 443 izlenme, 2 video).",
   "Ömür Dediğin: en iyi yayın saati şimdilik 11:00 (medyan 273 izlenme, 23 video).",
   "Yolu Seç !: en iyi yayın saati şimdilik 12:00 (medyan 6912 izlenme, 3 video).",
-  "Nasıl Yapıldı: en iyi yayın saati şimdilik 13:00 (medyan 1020 izlenme, 45 video).",
+  "Nasıl Yapıldı: en iyi yayın saati şimdilik 13:00 (medyan 1012 izlenme, 45 video).",
   "LVL MAX: en iyi yayın saati şimdilik 05:00 (medyan 8 izlenme, 2 video).",
   "Wild Path: en iyi yayın saati şimdilik 03:00 (medyan 0 izlenme, 2 video).",
   "Camino Salvaje: en iyi yayın saati şimdilik 04:00 (medyan 0 izlenme, 2 video).",

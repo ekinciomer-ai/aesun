@@ -169,10 +169,10 @@ def ic():
     # müezzin mahfili ve avize
     mahfil(g,0,24.4,p)
     for R,z in((9.6,5.6),(5.6,5.9)):
-        P=[(R*cos(q*pi/24),CY+4.5+R*.75*sin(q*pi/24),z) for q in range(49)];tel(g['yald',p],P,.05,.05,6);[g['camy',p].torna([(.07,z-.05),(.12,z+.1),(.07,z+.25)],P[q][0],P[q][1],7) for q in range(0,48,2)];[kapsul(g['islik',p],P[q],(P[q][0]*.55,CY+4.5+(P[q][1]-CY-4.5)*.55,22),.018,.018,4) for q in range(0,48,8)]
+        P=[(R*cos(q*pi/24),CY+4.5+R*.75*sin(q*pi/24),z) for q in range(49)];tel(g['yald',p],P,.05,.05,6);[g['camy',p].torna([(.07,z-.05),(.12,z+.1),(.07,z+.25)],P[q][0],P[q][1],7) for q in range(0,48,2)];[kapsul(g['islik',p],P[q],(P[q][0]*.55,CY+4.5+(P[q][1]-CY-4.5)*.55,22),.009,.009,4) for q in range(0,48,12)]
     # kesit yüzleri
     k=g['kes',61]
-    for s in(-1,1):k.kutu(*sorted((s*26,s*23.8)),YC-.03,YC+.02,-2,14);k.kutu(*sorted((s*23.8,s*17.5)),YC-.03,YC+.02,13.2,14.4);k.kutu(*sorted((s*15.6,s*19.)),YC-.03,YC+.02,22.6,28.4)
+    for s in(-1,1):k.kutu(*sorted((s*26,s*23.8)),YC-.03,YC+.02,-2,14);k.kutu(*sorted((s*23.8,s*17.5)),YC-.03,YC+.02,13.2,14.4);k.kutu(*sorted((s*15.6,s*19.)),YC-.03,YC+.02,22.6,26.99);k.kutu(*sorted((s*16.95,s*19.)),YC-.03,YC+.02,27.,28.4)
     zk=[zz(15.66,pi/2*i/20) for i in range(21)];zo=[zz(16.8,pi/2*i/20) for i in range(21)]
     for s in(-1,1):n=len(k.v);k.v+=[(s*r,YC-.03,z) for r,z in zk]+[(s*r,YC-.03,z) for r,z in zo];k.f+=[(n+i,n+i+1,n+21+i+1,n+21+i) for i in range(20)]
     g.koy();r=random.Random(5)
@@ -183,7 +183,7 @@ def ic():
 def mahfil(g,x,y,p,s=1.):
     w=3.1*s;h=2.5*s;[g['mrm',p].torna([(.17*s,0),(.12*s,.2*s),(.11*s,h-.35*s),(.2*s,h)],x-w+.15+i*(2*w-.3)/3,y-w+.15+j*(2*w-.3)/3,12) for i in range(4) for j in range(4) if i in(0,3) or j in(0,3)]
     g['mrm',p].kutu(x-w,x+w,y-w,y+w,h,h+.22*s);g['kirmk',p].kutu(x-w-.12*s,x+w+.12*s,y-w-.12*s,y+w+.12*s,h+.22*s,h+.55*s);g['yald',p].kutu(x-w-.15*s,x+w+.15*s,y-w-.15*s,y+w+.15*s,h+.55*s,h+.63*s)
-    for a in((x-w,x+w,y-w,y-w+.07*s),(x-w,x+w,y+w-.07*s,y+w),(x-w,x-w+.07*s,y-w,y+w),(x+w-.07*s,x+w,y-w,y+w)):g['yesil2',p].kutu(*a,h+1.25*s,h+1.38*s);n=16;lx,ly=a[1]-a[0],a[3]-a[2];[g['yesil2',p].kutu(a[0]+(lx-.06*s)*q/n if lx>ly else a[0],(a[0]+(lx-.06*s)*q/n+.06*s) if lx>ly else a[1],a[2] if lx>ly else a[2]+(ly-.06*s)*q/n,a[3] if lx>ly else a[2]+(ly-.06*s)*q/n+.06*s,h+.63*s,h+1.25*s) for q in range(n+1)]
+    for a in((x-w,x+w,y-w,y-w+.07*s),(x-w,x+w,y+w-.07*s,y+w),(x-w,x-w+.07*s,y-w+.075*s,y+w-.075*s),(x+w-.07*s,x+w,y-w+.075*s,y+w-.075*s)):g['yesil2',p].kutu(*a,h+1.25*s,h+1.38*s);n=16;lx,ly=a[1]-a[0],a[3]-a[2];[g['yesil2',p].kutu(a[0]+(lx-.06*s)*q/n if lx>ly else a[0],(a[0]+(lx-.06*s)*q/n+.06*s) if lx>ly else a[1],a[2] if lx>ly else a[2]+(ly-.06*s)*q/n,a[3] if lx>ly else a[2]+(ly-.06*s)*q/n+.06*s,h+.63*s,h+1.25*s) for q in range(n+1)]
     t=g['mrm2',p];t.torna([(.75*s,0),(.75*s,.45*s),(.80*s,.5*s),(.68*s,.52*s),(.66*s,.40*s),(.02,.40*s)],x,y,12);t.torna([(.10*s,.4*s),(.08*s,.75*s),(.24*s,.85*s),(.05*s,.88*s)],x,y,10);g['su',p].torna([(.65*s,.43*s),(.02,.44*s)],x,y,12)
 def osm(x,y,z,g,i=0,k=0,b=1.70,sakalli=False,yk=False):   # kavuklu, kaftanlı
     n0=len(OB);insan(x,y,z,g,('keten','kirmk','yesil2','lacivert','sarr','mor2')[i%6],90+i%6,(((.15,-.5),(.1,-.5)),((.5,-.2),(.5,-.2)),((.55,.0),(.1,-.5)))[k%3],b,0,.07,.98);sac_ac(x,y,z,g,b,n0)
@@ -286,8 +286,8 @@ elif ad in('KT','KC'):
     for i in range(110):x,y=r.uniform(-220,220),r.uniform(84,260);ev25(x,y,i,r.choice((0,pi/2,pi)))
     bitir(dict(tepe=(0,YC,42.25),dip=(0,YC,0.),mah=(0,21.5,2.8),kubbe=(0,34,36),ayak=(RP*cos(PA[1]),CY+RP*sin(PA[1]),8),mihrap=(0,46,4),orta=(0,22,16),min=(-28.6,43,48),yan=(-16.6,YC,0)),gunes=(-.42,-.72,.60),guc=4.1,gg=1.0)
 elif ad=='MF':   # müezzin mahfili
-    kam((-4.6,-9.2,2.5),(.1,0,1.75),38,300);g=G();g['hali',5].kutu(-30,30,-30,24,-.3,0);[g['hali_',5].kutu(-30,30,-8+q*1.3,-7.93+q*1.3,0,.012) for q in range(24)];mahfil(g,0,0,40);[g['mrm',41].torna([(2.1,0),(2.1,.8),(1.7,1.1),(1.68,14)],x,y,26,lambda q,z:1+.03*abs(sin(8*q))) for x,y in((-9.5,13),(9.5,13))]
-    g['siva25',42].kutu(-30,30,24,24.6,0,46);[g['camy',43].kutu(x-.9,x+.9,23.9,24.1,z,z+2.9) for x in(-16,-11,-5.5,5.5,11,16) for z in(1.6,6.2,10.8)];[g['turk' if z<5 else 'kirmk',42].kutu(x-1.25,x+1.25,23.94,24.05,z-.35,z+3.3) for x in(-16,-11,-5.5,5.5,11,16) for z in(1.6,6.2,10.8)];g['turk',42].kutu(-3.4,3.4,23.9,24.1,0,7);g['mrm',44].kutu(-1.6,1.6,23.7,24.,0,7.6);g['islik',44].kutu(-.85,.85,23.6,23.8,0,3.4)
+    kam((-4.6,-9.2,2.5),(.1,0,1.75),38,300);g=G();g['hali',5].kutu(-60,60,-30,24,-.3,0);[g['hali_',5].kutu(-30,30,-8+q*1.3,-7.93+q*1.3,0,.012) for q in range(24)];mahfil(g,0,0,40);[g['mrm',41].torna([(2.1,0),(2.1,.8),(1.7,1.1),(1.68,14)],x,y,26,lambda q,z:1+.03*abs(sin(8*q))) for x,y in((-9.5,13),(9.5,13))]
+    g['siva25',42].kutu(-60,60,24,24.6,0,46);[g['camy',43].kutu(x-.9,x+.9,23.9,24.1,z,z+2.9) for x in(-16,-11,-5.5,5.5,11,16) for z in(1.6,6.2,10.8)];[g['turk' if z<5 else 'kirmk',42].kutu(x-1.25,x+1.25,23.94,24.05,z-.35,z+3.3) for x in(-16,-11,-5.5,5.5,11,16) for z in(1.6,6.2,10.8)];g['turk',42].kutu(-3.4,3.4,23.9,24.1,0,7);g['mrm',44].kutu(-1.6,1.6,23.7,24.,0,7.6);g['islik',44].kutu(-.85,.85,23.6,23.8,0,3.4)
     P=[(6.5*cos(q*pi/20),3+6.5*sin(q*pi/20),5.4) for q in range(41)];tel(g['yald',45],P,.045,.045,6);[g['camy',45].torna([(.06,5.35),(.11,5.5),(.06,5.65)],P[q][0],P[q][1],8) for q in range(40)];[kapsul(g['islik',45],P[q],(P[q][0]*.6,3+(P[q][1]-3)*.6,18),.012,.012,4) for q in range(0,40,5)];g.koy()
     for i,(x,y,a,k) in enumerate(((-4.6,2.4,2.4,1),(4.5,-1.4,-1.5,0),(5.6,3.4,-2.2,1),(-5.4,5.5,2.8,0),(-1.0,8,3.1,1),(2.2,9,3.1,1))):osm(x,y,0,a,i,k,yk=True)
     osm(-1.2,.3,3.15,.2,0,1,yk=True);osm(1.1,.6,3.15,-.2,4,1,yk=True);isik((0,-2,8),260,1.2,(1,.88,.66))

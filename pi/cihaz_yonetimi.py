@@ -759,8 +759,16 @@ def calistir():
         return g[t.hour] if len(g) > t.hour and g[t.hour] is not None else None
 
     def yekdem_al(t):
-        y = (ep or {}).get("yekdem", {}).get(t.strftime("%Y-%m")) or {}
-        return y.get("gercek") if y.get("gercek") is not None else y.get("ongoru")
+        # Ay başında yeni ayın YEKDEM öngörüsü henüz yayımlanmamışsa (31.12: 2027-01 yok) değer None → 0 sayılıyor,
+        # maliyet ≈400 ₺/MWh eksik, eşik o kadar yüksek çıkıyordu. Bu durumda bilinen en son ayın değeri kullanılır.
+        yk = (ep or {}).get("yekdem") or {}
+        ay = t.strftime("%Y-%m")
+        for k in [ay] + sorted((k for k in yk if k < ay), reverse=True):
+            y = yk.get(k) or {}
+            v = y.get("gercek") if y.get("gercek") is not None else y.get("ongoru")
+            if v is not None:
+                return v
+        return None
 
     fg = (fiyat or {}).get("gun", {})
     son_fg = max((g for g in fg if fg[g].get("try")), default=None)

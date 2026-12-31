@@ -1,0 +1,207 @@
+[
+ {
+  "N": 122,
+  "kod": "KK_MIT_121",
+  "havuz": "KK_MIT_121_MAKAS_YARIS",
+  "hookNo": "MİT #121",
+  "src": "Yargıtay",
+  "sahne": "S[13].upd6 (31.12 yeni: buildS14 gece modu, refüjlü bölünmüş cadde, refüj aydınlatması yanık; iki otomobil makas atarak yarışır; yaya refüjden sol şeride iner; öndeki otomobil çarpar, yaya sağ şeride düşer, arkadaki ehliyetsiz sürücünün otomobili de çarpar; çarpma siyah ekran, sonrasında yaya gösterilmez; cadde tipi/aydınlatma kararda yok TEMSİLİ)",
+  "pollQ": "SÜRÜCÜLER NE CEZA ALDI?",
+  "opts": [
+   [
+    "A",
+    "Sadece trafik para cezası"
+   ],
+   [
+    "B",
+    "1 yıl 8 ay, ertelendi"
+   ],
+   [
+    "C",
+    "İkisine de 4 yıl 8 ay hapis"
+   ]
+  ],
+  "dogru": "Doğru şık: C",
+  "sonuc": "SONUÇ: İKİSİNE 4 YIL 8 AY HAPİS",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "İki araç makas atıp yarışıyordu"
+   ],
+   [
+    "İkinci ipucu",
+    "Arkadaki sürücü ehliyetsizdi"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Yayaya iki araç da çarptı"
+   ]
+  ],
+  "reasons": [
+   [
+    "kararı kaldırdı",
+    "İstinaf: ertelenen ceza kaldırıldı"
+   ],
+   [
+    "bilinçli taksirdi",
+    "Yarışarak makas atmak: bilinçli taksir"
+   ],
+   [
+    "asli kusurluydu",
+    "İki sürücü de asli kusurlu"
+   ]
+  ],
+  "hukumKey": "dört yıl sekiz ay",
+  "ders1": "Trafikte yarış <b style=\"color:#ffb15c\">sadece trafik cezası değildir.</b>",
+  "ders2": "⚠️ Yarışta biri ölürse<br><b style=\"color:#34c759\">bilinçli taksir: yıllarca hapis.</b>",
+  "black": "YAYAYA<br><span style=\"color:#ff453a\">İKİ ARAÇ ÇARPTI</span>",
+  "sc": 13,
+  "upd": "upd6",
+  "tiL": 8.0,
+  "v3pre": 3.0,
+  "impKey": "öndeki otomobil yayaya çarpıyor",
+  "camKaza": "{const z=Math.min(st.A.position.z,sc.M122.zI+2);P=new THREE.Vector3(-4,13,z-30);L=new THREE.Vector3(-2.5,0,z+6);f=50;}",
+  "camRest": "{const z=Math.min(st.A.position.z,sc.M122.zI+2);P=new THREE.Vector3(-4,13,z-30);L=new THREE.Vector3(-2.5,0,z+6);f=50;}",
+  "camKarar": "P=new THREE.Vector3(-4,13,sc.M122.zI-24);L=new THREE.Vector3(-2.5,0,sc.M122.zI+10);f=50;",
+  "chips": "",
+  "tagsK": "if(st.dt<0){tg+=tag3(st.A,1.9,'ÖNDEKİ SÜRÜCÜ','#ff453a');tg+=tag3(st.B,1.9,'EHLİYETSİZ SÜRÜCÜ','#ffd60a','#111')}if(st.dt<0&&st.dt>-2.4)tg+=tag3(st.P,2.1,'YAYA','#5ac8fa','#111')",
+  "tagsS": "if(st.dt<0){tg+=tag3(st.A,1.9,'YARIŞ','#ff453a');tg+=tag3(st.B,1.9,'YARIŞ','#ff453a')}",
+  "hookMain": "“TRAFİKTE<br>YARIŞMAK<br><span style=\"color:#ffb15c;font-size:1.25em\">SADECE</span><br>TRAFİK CEZASIDIR”",
+  "kararRest": true,
+  "capFix": []
+ },
+ {
+  "N": 123,
+  "kod": "KK_MIT_122",
+  "havuz": "KK_MIT_122_COCUK_TAZMINAT",
+  "hookNo": "MİT #122",
+  "src": "Yargıtay",
+  "sahne": "S[13].upd2 (#32 ile aynı TEMSİLİ sahne: gündüz bölünmüş yol, soldaki araç sağa kayıp yolcunun bulunduğu otomobilin sol önüne çarpar; kaza yeri/şekli kararda yok, TEMSİLİ)",
+  "pollQ": "GENÇ YOLCU TAZMİNAT ALDI MI?",
+  "opts": [
+   [
+    "A",
+    "Çalışmıyor, tazminat yok"
+   ],
+   [
+    "B",
+    "Sadece tedavi masrafı"
+   ],
+   [
+    "C",
+    "Kalıcı sakatlık: 113.519 TL"
+   ]
+  ],
+  "dogru": "Doğru şık: C",
+  "sonuc": "SONUÇ: 113.519 TL + BAKICI GİDERİ",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Yolcu kalıcı olarak sakat kaldı"
+   ],
+   [
+    "İkinci ipucu",
+    "Rapor mevzuata uygundu"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Hesabı aktüer bilirkişi yaptı"
+   ]
+  ],
+  "reasons": [
+   [
+    "kalıcı iş göremezlik için",
+    "Kalıcı iş göremezlik: 113.519 TL"
+   ],
+   [
+    "küçük olduğu için",
+    "Geçici iş göremezlik: 18 yaş altı, ret"
+   ]
+  ],
+  "hukumKey": "talebi reddedildi",
+  "ders1": "Çalışmamak, <b style=\"color:#ffb15c\">kalıcı sakatlığın tazminatını silmez.</b>",
+  "ders2": "⚠️ Çarpan araç sigortasız olsa da<br><b style=\"color:#34c759\">bu davada tazminata hükmedildi.</b>",
+  "black": "GENÇ YOLCU<br><span style=\"color:#ff453a\">YARALANDI</span>",
+  "sc": 13,
+  "upd": "upd2",
+  "tiL": 5.2,
+  "v3pre": 0.4,
+  "impKey": "etkisiyle",
+  "camKaza": "const fz=Math.min(st.F.position.z,sc.M33.zI+3);P=new THREE.Vector3(5,10,fz-14);L=new THREE.Vector3(-5,0,fz+4);f=50;",
+  "camRest": "const fz=Math.min(st.F.position.z,sc.M33.zI+3);P=new THREE.Vector3(5,10,fz-14);L=new THREE.Vector3(-5,0,fz+4);f=50;",
+  "camKarar": "P=new THREE.Vector3(5,11,sc.M33.zI-12);L=new THREE.Vector3(-5,0,sc.M33.zI+4);f=50;",
+  "chips": "",
+  "tagsK": "tg+=tag3(st.F,1.9,'YOLCU: 18 YAŞ ALTI','#ffd60a','#111');tg+=tag3(st.O,1.9,'SİGORTASIZ ARAÇ','#ff453a')",
+  "tagsS": "tg+=tag3(st.F,1.9,'TAZMİNAT?','#ffd60a','#111')",
+  "hookMain": "“ÇOCUK<br>ÇALIŞMIYOR,<br><span style=\"color:#ffb15c;font-size:1.25em\">TAZMİNAT</span><br>ALAMAZ”",
+  "kararRest": true,
+  "capFix": []
+ },
+ {
+  "N": 124,
+  "kod": "KK_MIT_123",
+  "havuz": "KK_MIT_123_SU_PATLAGI",
+  "hookNo": "MİT #123",
+  "src": "Yargıtay",
+  "sahne": "S[55].upd2 (31.12 yeni: buildS56 orta refüjlü 2+2 yol, soğuk bulutlu gündüz; refüjde patlak sulama borusu fışkırır, su sol şeritlerde buz tutmuş; otomobil buza girer, döner, kayar, sağ kaldırımdaki ağaca çarpar; çarpma şekli/yer kararda yok, TEMSİLİ)",
+  "pollQ": "ZARARI KİM ÖDEDİ?",
+  "opts": [
+   [
+    "A",
+    "Buz doğa olayı, kimse"
+   ],
+   [
+    "B",
+    "Sürücü kusurlu, kendisi"
+   ],
+   [
+    "C",
+    "Belediye: 17.590 TL"
+   ]
+  ],
+  "dogru": "Doğru şık: C",
+  "sonuc": "SONUÇ: BELEDİYE %100 KUSURLU · 17.590 TL",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Buzun sebebi: patlayan sulama borusu"
+   ],
+   [
+    "İkinci ipucu",
+    "Refüjdeki yeşil alan belediyenin"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Adli Tıp: boru sorumlusu %100 kusurlu"
+   ]
+  ],
+  "reasons": [
+   [
+    "peyzaj işlerinin",
+    "Refüj peyzajı belediyenin sorumluluğunda"
+   ],
+   [
+    "hurdaya çıkmıştı",
+    "Araç pert: 17.000 TL + 590 TL çekici"
+   ]
+  ],
+  "hukumKey": "toplam on yedi bin beş yüz doksan lira",
+  "ders1": "Her buz <b style=\"color:#ffb15c\">doğa olayı değildir.</b>",
+  "ders2": "⚠️ Buzun sebebi bir ihmalse<br><b style=\"color:#34c759\">zararı o kurum öder.</b>",
+  "black": "ARAÇ BUZDA KAYDI<br><span style=\"color:#ff453a\">HURDAYA ÇIKTI</span>",
+  "sc": 55,
+  "upd": "upd2",
+  "tiL": 9.0,
+  "v3pre": 3.5,
+  "impKey": "ağır hasar",
+  "camKaza": "P=new THREE.Vector3(2.5,9,44);L=new THREE.Vector3(-5,0,69);f=48;",
+  "camRest": "P=new THREE.Vector3(2.5,9,44);L=new THREE.Vector3(-5,0,69);f=48;",
+  "camKarar": "P=new THREE.Vector3(2.5,9,46);L=new THREE.Vector3(-5,0,70);f=48;",
+  "chips": "",
+  "tagsK": "if(st.dt<0)tg+=tag3(st.jet,1.6,'PATLAK SULAMA BORUSU','#5ac8fa','#111');if(st.dt<-1.4)tg+=tag3(st.ICEP,.4,'BUZ','#ffffff','#111')",
+  "tagsS": "if(st.dt<0)tg+=tag3(st.ICEP,.4,'BUZ NEREDEN GELDİ?','#ff453a')",
+  "hookMain": "“YOL BUZ TUTTUYSA<br>KAZA<br><span style=\"color:#ffb15c;font-size:1.25em\">KADERDİR</span>”",
+  "kararRest": true,
+  "capFix": []
+ }
+]

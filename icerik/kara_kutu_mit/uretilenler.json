@@ -1,6 +1,6 @@
 {
- "son_mit_no": 120,
- "son_render_no": 121,
+ "son_mit_no": 123,
+ "son_render_no": 124,
  "not": "Yeni bölüm: mit_no=son_mit_no+1 (ekrandaki MİT #), render_no=son_render_no+1 (renderMit<N>, tl/mit<N>_tl.json), TTS kodu KK_MIT_<mit_no 2 hane> | 24.11.2026: MİT #15-17 için render_no 16-18 kullanıldı (iptal edilen eski #15/#16'nın render 16/17 numaraları sahnede hiç kullanılmamıştı); TTS kodları KK_MIT_15/16/17 (tamam/ içindeki eski KK_MIT_15.json üzerine yazıldı).",
  "bolumler": [
   {
@@ -1147,11 +1147,41 @@
    "sahne": "S[57].upd (30.12 yeni buildS58: otoyol tüneli, tek yön 2 şerit, sodyum lambalar; duvardaki kablo tavasından bağlantı yerinden çıkmış kablo sağ şeride sarkar; otomobil çarpar, kablo savrulur; kablonun nereden çıktığı kararda yok, TEMSİLİ)",
    "ses": "KK_MIT_120_B__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 7/7)",
    "teslim": "2026-12-30 (islem_havuz_kk_gunluk_20261230)"
+  },
+  {
+   "kaynak": "Yargıtay 12. Ceza Dairesi, E. 2021/4750, K. 2025/4711 (T. 21.05.2025) — onama, oybirliği (gece 23.54 cadde; refüjden yola giren yayaya önce bir otomobil çarpıp sağ şeride öteledi, arkadan gelen sürücü belgesiz sanığın otomobili de çarptı, ölüm; ilk derece tali kusur 1 yıl 8 ay ertelenmiş hapis; BAM: makas atarak yarış, bilinçli taksir, asli kusur, TCK 85/1, 22/3 → her birine 4 yıl 8 ay hapis, ehliyetli sanığa ehliyet 1 yıl 6 ay; cadde tipi/aydınlatma kararda yok TEMSİLİ) — https://lexara.com.tr/karar/1207784",
+   "kod": "KK_MIT_121_MAKAS_YARIS",
+   "mit": "Trafikte makas atıp yarışmak sadece trafik cezasıdır",
+   "mit_no": 121,
+   "render_no": 122,
+   "sahne": "S[13].upd6 (31.12 yeni: buildS14 gece modu, refüj aydınlatması yanık (PL6 + 4 SpotLight); iki otomobil zikzak (zig) yarışır; yaya refüjden sol şeride iner; A çarpar, B 0,45 sn sonra; takip kamerası x=-4)",
+   "ses": "KK_MIT_121__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 7/7)",
+   "teslim": "2026-12-31 (islem_havuz_kk_gunluk_20261231)"
+  },
+  {
+   "kaynak": "Yargıtay 4. Hukuk Dairesi, E. 2022/15151, K. 2024/12305 (T. 05.12.2024) — onama, oybirliği (trafik sigortası olmayan aracın karıştığı kazada yolcu davacı bedensel zarar; İtiraz Hakem Heyeti: kaza tarihinde 18 yaşından küçük davacının geçici iş göremezlik talebi reddi, 113.519,64 TL sürekli iş göremezlik + 296,25 TL bakıcı gideri; yaş, yer, kaza şekli kararda yok TEMSİLİ) — https://lexara.com.tr/karar/504548",
+   "kod": "KK_MIT_122_COCUK_TAZMINAT",
+   "mit": "Çocuk çalışmıyor, kazada sakat kalsa da iş göremezlik tazminatı alamaz",
+   "mit_no": 122,
+   "render_no": 123,
+   "sahne": "S[13].upd2 (#32 ile aynı TEMSİLİ sahne: gündüz bölünmüş yol, soldaki araç sağa kayıp yolcunun aracına çarpar)",
+   "ses": "KK_MIT_122__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 7/7)",
+   "teslim": "2026-12-31 (islem_havuz_kk_gunluk_20261231)"
+  },
+  {
+   "kaynak": "Yargıtay 4. Hukuk Dairesi, E. 2022/4603, K. 2024/1138 (T. 06.02.2024) — onama, oybirliği (orta refüj sulamasından su patlağı → buzlanma; araç kayıp kaza yaptı, pert; refüj peyzajı büyükşehir belediyesinde; ATK: boru yapım/onarım sorumlusu %100 kusurlu; 17.000 TL + 590 TL çekici = 17.590 TL faiziyle; çarpma şekli kararda yok TEMSİLİ) — https://lexara.com.tr/karar/540711",
+   "kod": "KK_MIT_123_SU_PATLAGI",
+   "mit": "Yol buz tuttuysa ve araban kaydıysa kaderdir, kimse ödemez",
+   "mit_no": 123,
+   "render_no": 124,
+   "sahne": "S[55].upd2 (31.12 yeni: buildS56 yolu; refüjde patlak sulama borusu (JET sprite), sol şeritlerde buz (ICE), otomobil buzda döner, sağ kaldırımdaki ağaca çarpar)",
+   "ses": "KK_MIT_123__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 7/7)",
+   "teslim": "2026-12-31 (islem_havuz_kk_gunluk_20261231)"
   }
  ],
  "ertelenen": [],
  "ertelenen_not": "10.12.2026: #55-#57 tamamlandı ve teslim edildi.",
- "son_gun": "2026-12-30: 3 yeni bölüm (#118-#120) teslim edildi.",
+ "son_gun": "2026-12-31: 3 yeni bölüm (#121-#123) teslim edildi.",
  "iptal": [
   {
    "kod": "KK_MIT_15_KACMAK",

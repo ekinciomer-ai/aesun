@@ -157,6 +157,10 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 124. Otobüsten inerken düştüysen dikkatsizlik senindir, kimse ödemez — KK_MIT_119 · teslim 30.12 (Yargıtay 17. HD E.2016/6182 K.2019/1315, onama: şoför kapıyı kapattı, yolcunun ayağı sıkıştı; 29.284 TL maddi + 35.000 TL manevi) https://lexara.com.tr/karar/2445228
 125. Tünelde yerinden çıkmış bir kabloya çarptıysan zarar sana kalır (eski bekleyen #60) — KK_MIT_120 · teslim 30.12 (Danıştay 15. D E.2014/434 K.2017/69, onama: otoyol tünelinde bağlantı yerinden çıkan kablo, kasko rücu 8.169 TL'nin tamamı idareden) https://lexara.com.tr/karar/18747924
 
+126. Trafikte makas atıp yarışmak sadece trafik cezasıdır — KK_MIT_121 · teslim 31.12 (Yargıtay 12. CD E.2021/4750 K.2025/4711, onama: gece yarışan iki otomobil, refüjden inen yayaya ikisi de çarptı; ilk derece 1 yıl 8 ay ertelenmiş → istinaf bilinçli taksir, asli kusur, her birine 4 yıl 8 ay hapis) https://lexara.com.tr/karar/1207784
+127. Çocuk çalışmıyor, kazada sakat kalsa da iş göremezlik tazminatı alamaz — KK_MIT_122 · teslim 31.12 (Yargıtay 4. HD E.2022/15151 K.2024/12305, onama: sigortasız araçla kaza, 18 yaş altı yolcu; 113.519,64 TL sürekli iş göremezlik + 296,25 TL bakıcı; geçici iş göremezlik reddi) https://lexara.com.tr/karar/504548
+128. Yol buz tuttuysa ve araban kaydıysa kaderdir, kimse ödemez — KK_MIT_123 · teslim 31.12 (Yargıtay 4. HD E.2022/4603 K.2024/1138, onama: refüj sulama borusu patlağı buzlanma yaptı; boru sorumlusu %100 kusurlu; 17.000 + 590 = 17.590 TL) https://lexara.com.tr/karar/540711
+
 ## Bekleyen (öncelik sırası)
 <!-- 30.12: Konu seçerken uretilenler.json'daki karar/<id> bağlantılarıyla da karşılaştır; bu 'Yapıldı' listesi eksik (ör. #45 ağaç dalı burada yok). -->
 6. Park halindeki araca çarpıp gitmek önemsizdir — park halindeki araca çarpıp kaçma, tazminat/ceza (not 15.12: #79 KK_MIT_74 rücu açısını yaptı; bu konu yalnız ceza/KTK 81-e not bırakma açısıyla yapılmalı)
@@ -169,3 +173,7 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 47. Kırmızıda yaya geçidinde bekleyen araca arkadan çarpan tek suçludur — yaya geçidi, duran araç, zincirleme kaza (09.12 eklendi; not 14.12: Yargıtay 17. HD E.2016/3728 K.2016/6514 uygun ama #39 KK_MIT_34'e çok benziyor)
 54. Rüzgârla yola devrilen ağaca çarptıysan kimse ödemez — devrilen ağaç, idare, yolun açık tutulması (18.12 eklendi; not: Danıştay 15. D E.2014/440 K.2017/76 bozma, kesin sonuç yok; onama kararı ara; 20.12: Danıştay 15. D'de araca ağaç devrilmesi onama kararı yine bulunamadı)
 59. Park halindeki araca çarpan sürücünün kasko şirketi her zaman öder — park halindeki araç, kasko/trafik sigortası, rücu (20.12 eklendi)
+60. Arabayı yan koltuktan sen öğretiyorsan, direksiyondaki kaza yaparsa sen sorumlu olmazsın — sertifikasız direksiyon eğitimi, ehliyetsiz/yetersiz sürücüye araç kullandırma (31.12 eklendi; aday Yargıtay 12. CD E.2013/24338 K.2014/19078 onama: amca + yeğen ikisi de TCK 85/1 mahkûm, ama ceza miktarı metinde yok — miktarı net başka dava ara; ayrıca 12. CD E.2020/11999 K.2024/6863 onama, eğimli yolda öğretme, çocuk öldü — miktarı kontrol et)
+61. Aracını rent a car'a/kiraya verdiysen kiracının kazasından sorumlu olmazsın — işleten sıfatı, rücu (31.12 eklendi; aday Yargıtay 17. HD E.2014/12859 K.2014/11227 onama: ehliyetsiz sürücü, rent a car sahibinden 18.200 + 1.366 TL rücu; #14 ehliyetsiz konusuna yakın, farklı açıyla kullan)
+62. Sokak köpekleri kovaladı, düştüysen kimse ödemez — sahipsiz hayvan, belediye hizmet kusuru (31.12 eklendi; Danıştay 8. D kararları var ama trafik/araç olayı değil; motosiklet/bisiklet + köpek onama kararı ara)
+

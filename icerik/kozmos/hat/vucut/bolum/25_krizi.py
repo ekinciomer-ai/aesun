@@ -166,7 +166,7 @@ def v11():
             T_(u,t);koy(BL,(0,3.4,66),2.7*ss(.20,.30,u)*(1-.55*ss(.5,.7,u))*(1+.12*math.sin(t*9))+1e-3)
             for i,(o,p,r) in enumerate(AG):koy(o,p,r*ss(.60+.05*i,.70+.05*i,u)*(1+.12*math.sin(t*7+i))+1e-3)
         return fn
-    return govde_sahne([(0,(56,.10,.02,(4,-1,50))),(.16,(66,.30,.03,(8,0,54))),(.34,(44,.62,.06,(2,0,65))),(.50,(52,.10,.08,(0,0,80))),(.70,(112,-.06,.04,(10.5,0,55))),(1,(106,.08,.04,(10.5,0,56)))],sinyal=[('kalp',.05,.40),('kol',.05,.40)],parla={'beyin':[(.36,0),(.46,1.),(1,.4)],'omurilik':[(.04,0),(.2,.7),(1,.4)],'kalp':[(0,.6),(.4,.2)]},capa={'bul':(0,1.5,66),'kolu':(24.4,-5.5,36),'cene':(3.0,-9.,74.5)},nabiz=(1.4,),gizle=('mide','bagirsak'),ek=ek)
+    return govde_sahne([(0,(56,.10,.02,(4,-1,50))),(.16,(66,.30,.03,(8,0,54))),(.34,(44,.62,.06,(2,0,65))),(.50,(52,.10,.08,(0,0,80))),(.70,(112,-.06,.04,(10.5,0,55))),(1,(106,.08,.04,(10.5,0,56)))],sinyal=[('kalp',.05,.40),('kol',.05,.40)],parla={'beyin':[(.36,0),(.46,1.),(1,.4)],'omurilik':[(.04,0),(.2,.7),(1,.4)],'kalp':[(0,.6),(.4,.2)]},capa={'bul':(0,1.5,66),'kolu':(21.6,-5.,47),'cene':(3.0,-9.,74.5)},nabiz=(1.4,),gizle=('mide','bagirsak'),ek=ek)
 def v12():
     """beyin böbrek üstü bezlerini uyarır; adrenalin kalbe gider, kalp hızlanır ama damar kapalı"""
     def ek(G):
@@ -203,14 +203,14 @@ def v9():
         v,f,c=hucre_kas(9.6,1.75,i*4+1);d=np.exp(-((v[:,2]+2.4-1.2*(i==1))/1.3)**2)*np.clip(-v[:,1]/1.75,0,1);n=gur(v,1.6,1.);v=v-np.c_[0*d,-v[:,1]*0,0*d]+np.c_[0*d,.9*d*(1+.8*n),0*d];k=np.clip(d*1.3+.3*n*d,0,1)[:,None];c=(c*.35+C('#a09098')*.6)*(1-k)+C('#2a0c1c')*k;HU.append(ob(mesh('hk',v,f,m,col=c),p))
     R=2.7;x=np.linspace(-18,18,150);a=np.linspace(0,2*math.pi,80,endpoint=False);X,A_=np.meshgrid(x,a,indexing='ij');zd=-7.2;dv=ob(mesh('duv',np.c_[X.ravel(),(R*np.cos(A_)).ravel(),(R*np.sin(A_)).ravel()+zd],izgara(150,80,True),mat('duv','#ee4a50','#ffc4b4',.9,.22,ic=.10,camsi=True,alfa=.16,tane=.35,tolc=1.1)));dv.visible_shadow=False;al=al_mesh(.95);AL=[(ob(al),g.random(),g.random()**.5*1.7,g.uniform(0,6.28),g.uniform(0,6.28,3)) for _ in range(34)];TM=troponin(.42);n=80;TR=[]
     for i in range(n):p=np.array(YR[i%3])+[g.normal(0,.6),-1.7,-2.4+1.2*(i%3==1)+g.normal(0,.6)];TR.append((ob(TM),p,g.random(),g.normal(size=3),g.uniform(-1.,1.)))
-    K1.bitti();K2=Kume();pl=et('pl','#2a3a6a','#1a2448','#9ab8ff',.5,.3,ic=.06,lek=.5,tb=.1,to=.8,coat=1.);xx=np.linspace(-14,14,60);yy=np.linspace(-9,14,50);PX_,PY_=np.meshgrid(xx,yy,indexing='ij');ob(mesh('pl',np.c_[PX_.ravel(),PY_.ravel(),-6.2+.10*np.sin(PX_.ravel()*1.3)*np.cos(PY_.ravel())],izgara(60,50),pl));YM=ymesh(1.35,'#ffc24a',.26);YS=[(i*3.5+(j%2)*1.75,j*3.2-3.,-4.45) for i in range(-3,4) for j in range(0,5)];YY=[ob(YM,p,(0,0,g.uniform(-.5,.5))) for p in YS];TB=troponin(.62);TT=[(ob(TB),np.array(p)+[0,-.1,2.05],g.random(),g.normal(size=3)) for p in YS];HL=[isikli(1.5,'#58fff0',.22) for _ in YS];al2=al_mesh(1.5);A2=[(ob(al2),g.uniform([-9,-3,-1],[9,10,13]),g.uniform(0,6.28,3)) for _ in range(22)];K2.bitti()
+    JT=min(range(n),key=lambda i:abs(TR[i][2]-.85)+.2*abs(TR[i][1][0]+.5)+.1*abs(TR[i][3][0]+.5));K1.bitti();K2=Kume();pl=et('pl','#2a3a6a','#1a2448','#9ab8ff',.5,.3,ic=.06,lek=.5,tb=.1,to=.8,coat=1.);xx=np.linspace(-14,14,60);yy=np.linspace(-9,14,50);PX_,PY_=np.meshgrid(xx,yy,indexing='ij');ob(mesh('pl',np.c_[PX_.ravel(),PY_.ravel(),-6.2+.10*np.sin(PX_.ravel()*1.3)*np.cos(PY_.ravel())],izgara(60,50),pl));YM=ymesh(1.35,'#ffc24a',.26);YS=[(i*3.5+(j%2)*1.75,j*3.2-3.,-4.45) for i in range(-3,4) for j in range(0,5)];YY=[ob(YM,p,(0,0,g.uniform(-.5,.5))) for p in YS];TB=troponin(.62);TT=[(ob(TB),np.array(p)+[0,-.1,2.05],g.random(),g.normal(size=3)) for p in YS];HL=[isikli(1.5,'#58fff0',.22) for _ in YS];al2=al_mesh(1.5);A2=[(ob(al2),g.uniform([-9,-3,-1],[9,10,13]),g.uniform(0,6.28,3)) for _ in range(22)];K2.bitti()
     def kare(u,t):
         b=u<.54;K1.gor(b);K2.gor(not b)
         if b:
             for q,f_,r_,b_,e in AL:q.location=(lerp(-17,17,(f_+t*.11)%1),r_*math.cos(b_),zd+r_*math.sin(b_));q.rotation_euler=e+t*1.2
             for o,p,f_,e,y in TR:
                 w=np.clip((u-.06-.28*f_)*3.2,0,1);a1=min(1,w/.6);a2=max(0,(w-.6)/.4);h=np.array([p[0]*.8+e[0]*.6,-.9,zd+1.2*y]);q=p*(1-a1)+h*a1+np.array([.9*math.sin(a1*5+e[1]),-1.6*math.sin(a1*math.pi),0]);q[0]+=9*a2**1.4;koy(o,q,min(1,w*8)*(1.25-.25*a1),e*3+t*1.1)
-            y=ss(.10,.40,u);kamera(lerp(26,35,y),lerp(-.34,.16,ss(0,.54,u)),lerp(.04,.06,u),(0,0,lerp(4.4,-.6,y)));anc('hcr',(-3.6,-1.8,8.6));anc('trp',TR[1][0].location);anc('knd',(-3.2,-2.4,zd-1.))
+            y=ss(.10,.40,u);kamera(lerp(26,35,y),lerp(-.34,.16,ss(0,.54,u)),lerp(.04,.06,u),(0,0,lerp(4.4,-.6,y)));anc('hcr',(-3.6,-1.8,8.6));anc('trp',TR[JT][0].location);anc('knd',(-3.2,-2.4,zd-1.))
         else:
             for i,(o,h,f_,e) in enumerate(TT):q=ss(.56+.24*f_,.68+.24*f_,u);p0=h+np.array([3*e[0],-1+2*e[1],13+3*e[2]]);koy(o,p0*(1-q)+h*q+.10*np.sin(t*2+e*5),1.,e*2*(1-q)+t*(1-q));koy(HL[i],h,ss(.67+.24*f_,.71+.24*f_,u)*(1+.12*math.sin(t*8+i))+1e-3)
             for o,p,e in A2:koy(o,p+[.4*math.sin(t+p[0]),0,.5*math.sin(t*.8+p[1])],1.,e+t*.4)

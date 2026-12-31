@@ -1,42 +1,198 @@
+model hazır (9 sn)
+NY_MAKINE_ATM/K00 (tr) d1: puan=0.80 skor=0.80 fark=+0 | makineden 500 lira istedin iki para bir birine yapışırsa ne olur fazlasını sana verir mi
+NY_MAKINE_ATM/K00 (tr) d2: puan=0.90 skor=0.90 fark=-1 | makineden 500 lira istedin iki para birbirine yapışırsa ne olur fazlasını sana verir mi
+NY_MAKINE_ATM/K00 (tr) d3: puan=0.83 skor=0.83 fark=-1 | makineden 500 lira istedin iki para birbirine yapışırsa ne oluf fazlasını sana verir mi
+NY_MAKINE_ATM/K00 (tr) d4: puan=0.90 skor=0.90 fark=-1 | makineden 500 lira istedin iki para birbirine yapışırsa ne olur fazlasını sana verir mi
+NY_MAKINE_ATM/K00 (tr) d5: puan=0.83 skor=0.83 fark=-1 | makineden 500 lira istedin iki para birbirine yakışırsa ne olur fazlasını sana verir mi
+NY_MAKINE_ATM/K00 tamam puan 0.90 (6.8 sn, 196 sn)
+NY_MAKINE_ATM/K05 (tr) d1: puan=0.90 skor=0.90 fark=-1 | lastik emici havayı çeker ve enündeki parayı yakalar sonra geri gider onu desteden ayırır
+NY_MAKINE_ATM/K05 (tr) d2: puan=1.00 skor=1.00 fark=+0 | lastik emici havayı çeker ve en öndeki parayı yakalar sonra geri gider onu desteden ayırır
+NY_MAKINE_ATM/K05 tamam puan 1.00 (9.4 sn, 90 sn)
+NY_MAKINE_ATM/K10 (tr) d1: puan=0.83 skor=0.83 fark=+1 | parayı almayı unutursan ne olur biz çok makine biraz bekler sonra desteği içeri geri çeker
+NY_MAKINE_ATM/K10 (tr) d2: puan=0.93 skor=0.93 fark=+0 | parayı almayı unutursan ne olur birçok makine biraz bekler sonra desteği içeri geri çeker
+NY_MAKINE_ATM/K10 (tr) d3: puan=0.83 skor=0.83 fark=+1 | parayı almayı unutursan ne olur üç ok makine biraz bekler sonra desteği içeri geri çeker
+NY_MAKINE_ATM/K10 (tr) d4: puan=0.93 skor=0.93 fark=+0 | parayı almayı unutursan ne olur birçok makine biraz bekler sonra desteği içeri geri çeker
+NY_MAKINE_ATM/K10 (tr) d5: puan=0.93 skor=0.93 fark=+0 | parayı almayı unutursan ne olur birçok makine biraz bekler sonra desteği içeri geri çeker
+NY_MAKINE_ATM/K10 tamam puan 0.93 (6.6 sn, 188 sn)
+NY_MAKINE_ATM/K04B (tr) d1: puan=1.00 skor=1.00 fark=+0 | her kutuda tek çeşit para vardır makine parayı hangi kutudan aldığını bilir sayıyı okumasına gerek kalmaz
+NY_MAKINE_ATM/K04B tamam puan 1.00 (8.3 sn, 46 sn)
+NY_MAKINE_ATM/K11B (tr) d1: puan=0.85 skor=0.85 fark=+0 | dikkat şifreni girerken tuşlarının üstünü elinde ört kart yuvası gevşekse kartını sakın takma
+NY_MAKINE_ATM/K11B (tr) d2: puan=1.00 skor=1.00 fark=+0 | dikkat şifreni girerken tuşların üstünü elinle ört kart yuvası gevşekse kartını sakın takma
+NY_MAKINE_ATM/K11B tamam puan 1.00 (8.3 sn, 86 sn)
+toplam 615 sn
+model hazır (9 sn)
+NY_MAKINE_ATM/K01 (tr) d1: puan=0.84 skor=0.84 fark=-1 | makine paranın üstündeki sayıyı okuyorsanırsın aslında kağıdın kalınlığını ölçüyor
+NY_MAKINE_ATM/K01 (tr) d2: puan=1.00 skor=1.00 fark=+0 | makine paranın üstündeki sayıyı okuyor sanırsın aslında kağıdın kalınlığını ölçüyor
+NY_MAKINE_ATM/K01 tamam puan 1.00 (8.4 sn, 83 sn)
+NY_MAKINE_ATM/K06 (tr) d1: puan=0.94 skor=0.94 fark=+0 | para iki silindirin arasından geçer tek para geçerken üstteki biraz kalkar çif para geçerken iki kat kalkar
+NY_MAKINE_ATM/K06 tamam puan 0.94 (7.6 sn, 40 sn)
+NY_MAKINE_ATM/K11 (tr) d1: puan=0.77 skor=0.77 fark=+0 | dikkat şifreni yazarken öbür eline tuşları kapat kartın gibi diğer oynuyorsa kartını takma
+NY_MAKINE_ATM/K11 (tr) d2: puan=0.69 skor=0.69 fark=+0 | dikkat şifreni yazarken öbül eline tuşları kapat kartın gittiği yere oynuyorsa kartını takma
+NY_MAKINE_ATM/K11 (tr) d3: puan=0.92 skor=0.92 fark=+0 | dikkat şifreni yazarken öbür elinle tuşları kapat kartın girdiği yere oynuyorsa kartını takma
+NY_MAKINE_ATM/K11 (tr) d4: puan=0.92 skor=0.92 fark=+0 | dikkat şifveni yazarken öbür elinle tuşları kapat kartın girdiği yer oynuyorsa kartını takma
+NY_MAKINE_ATM/K11 (tr) d5: puan=0.85 skor=0.85 fark=+0 | dikkat şifreni yazarken öbür elinde tuşları kapat kartın gibi yer oynuyorsa kartını takma
+NY_MAKINE_ATM/K11 tamam puan 0.92 (6.5 sn, 179 sn)
+NY_MAKINE_ATM/K05B (tr) d1: puan=0.93 skor=0.93 fark=+0 | meg en öndeki paraya yapışır sonra geri çekilir ve onu desteden tek başına ayırır
+NY_MAKINE_ATM/K05B (tr) d2: puan=0.93 skor=0.93 fark=+0 | meg en öndeki paraya yapışır sonra geri çekilir ve onu desteden tek başına ayırır
+NY_MAKINE_ATM/K05B (tr) d3: puan=0.93 skor=0.93 fark=+0 | emici en öndeki paraya yapışır sonra geri çekilir ve onu destelen tek başına ayırır
+NY_MAKINE_ATM/K05B (tr) d4: puan=0.97 skor=0.97 fark=+1 | emici yi en öndeki paraya yapışır sonra geri çekilir ve onu desteden tek başına ayırır
+NY_MAKINE_ATM/K05B tamam puan 0.97 (6.1 sn, 143 sn)
+toplam 454 sn
+model hazır (26 sn)
+NY_MAKINE_ATM/K02 (tr) d1: puan=1.00 skor=1.00 fark=+0 | kasayı ortadan keselim içini açalım bakalım orada ne var
+NY_MAKINE_ATM/K02 tamam puan 1.00 (5.1 sn, 39 sn)
+NY_MAKINE_ATM/K07 (tr) d1: puan=1.00 skor=1.00 fark=+0 | makine bunu hemen fark eder yapışık parayı ayrı bir kutuya atar ve yerine yenisini çeker
+NY_MAKINE_ATM/K07 tamam puan 1.00 (6.8 sn, 36 sn)
+NY_MAKINE_ATM/K00B (tr) d1: puan=0.92 skor=0.92 fark=+0 | para çekiyorsun içeride iki kağıt para birbirine yapıştı makini fazlasını sana verir mi
+NY_MAKINE_ATM/K00B (tr) d2: puan=1.00 skor=1.00 fark=+0 | para çekiyorsun içeride iki kağıt para birbirine yapıştı makine fazlasını sana verir mi
+NY_MAKINE_ATM/K00B tamam puan 1.00 (5.9 sn, 66 sn)
+NY_MAKINE_ATM/K06B (tr) d1: puan=0.69 skor=0.37 fark=-4 | para iki silindirin arasından geçer tek para da silindir azıcık açılır
+NY_MAKINE_ATM/K06B (tr) d2: puan=0.81 skor=0.81 fark=+2 | para iki silindirin arasından geçer tek para da silindir azıcık açılır çift para da iki kat açılır
+NY_MAKINE_ATM/K06B (tr) d3: puan=0.81 skor=0.81 fark=+2 | para iki silindirin arasından geçer tek para da silindir azıcık açılır çift para da iki kat açılır
+NY_MAKINE_ATM/K06B (tr) d4: puan=1.00 skor=1.00 fark=+0 | para iki silindirin arasından geçer tek parada silindir azıcık açılır çift parada iki kat açılır
+NY_MAKINE_ATM/K06B tamam puan 1.00 (6.6 sn, 141 sn)
+toplam 310 sn
+model hazır (10 sn)
+NY_MAKINE_ATM/K03 (tr) d1: puan=0.81 skor=0.81 fark=+0 | altta para kutulara dizili önlerinde lasti gemciler yanda uzun bir bant tepede de toplama tepsisi var
+NY_MAKINE_ATM/K03 (tr) d2: puan=0.81 skor=0.81 fark=+0 | altta para kutuları dizili önlerinde lastik emciler yanda urum bir bant tepede de toplama tercisi var
+NY_MAKINE_ATM/K03 (tr) d3: puan=1.00 skor=1.00 fark=+0 | altta para kutuları dizili önlerinde lastik emiciler yanda uzun bir bant tepede de toplama tepsisi var
+NY_MAKINE_ATM/K03 tamam puan 1.00 (8.1 sn, 211 sn)
+NY_MAKINE_ATM/K08 (tr) d1: puan=0.90 skor=0.90 fark=+1 | doğru paralar tepsi de üst üste birikir sayı tamamlanınca deste yukarı çıkar ve kapak açılır
+NY_MAKINE_ATM/K08 (tr) d2: puan=0.83 skor=0.83 fark=+1 | doğru paralar tepsi de üst üste birikir sayı tamamlanınca desteği yukarı çıkar ve kapak açılır
+NY_MAKINE_ATM/K08 (tr) d3: puan=0.90 skor=0.90 fark=+1 | doğru paralar tepsi de üst üste birikir sayı tamamlanınca deste yukarı çıkar ve kapak açılır
+NY_MAKINE_ATM/K08 (tr) d4: puan=0.86 skor=0.86 fark=+0 | doğru paralar tepsayda üst üste bilikir sayı tamamlanınca deste yukarı çıkar ve kapak açılır
+NY_MAKINE_ATM/K08 (tr) d5: puan=0.86 skor=0.86 fark=+0 | doğulu paralar tepside üst üste birikir sayı tamamlanınca destek yukarı çıkar ve kapak açılır
+NY_MAKINE_ATM/K08 tamam puan 0.90 (7.6 sn, 318 sn)
+NY_MAKINE_ATM/K01B (tr) d1: puan=1.00 skor=1.00 fark=+0 | paranın üstündeki sayıyı okuyor sanırsın aslında makine kağıdın kalınlığına bakıyor
+NY_MAKINE_ATM/K01B tamam puan 1.00 (6.3 sn, 55 sn)
+NY_MAKINE_ATM/K09B (tr) d1: puan=0.44 skor=-0.44 fark=-11 | ilk para makinesi londra da 1967 de açıldı
+NY_MAKINE_ATM/K09B (tr) d2: puan=0.78 skor=0.62 fark=-2 | ilk para makinesi londra da 1967 i de açıldı plastik kart yoktu insanlar makineye kağıt çek verirdi
+NY_MAKINE_ATM/K09B (tr) d3: puan=0.74 skor=0.50 fark=-3 | ilk para makinesi londra da 1967 de açıldı plastik kalkt yoktu insanlar makineye kağıt çek verirdi
+NY_MAKINE_ATM/K09B (tr) d4: puan=0.69 skor=0.45 fark=-3 | ilk para makinesi londra da 1960 yılı da açıldı plastik kart yoktu insanlar makineye kağıt çekverirdi
+NY_MAKINE_ATM/K09B (tr) d5: puan=0.74 skor=0.50 fark=-3 | ilk para makinesi londra da 1967 de açıldı plastik kalktı yoktu insanlar makineye kağıt çek verirdi
+NY_MAKINE_ATM/K09B KONTROL puan 0.78 (12.0 sn, 364 sn)
+toplam 959 sn
+model hazır (33 sn)
+NY_MAKINE_ATM/K04 (tr) d1: puan=1.00 skor=1.00 fark=+0 | her kutuda tek çeşit para durur makine hangi kutudan çektiğini bilir bu yüzden sayıya bakması gerekmez
+NY_MAKINE_ATM/K04 tamam puan 1.00 (7.3 sn, 76 sn)
+NY_MAKINE_ATM/K09 (tr) d1: puan=0.77 skor=0.53 fark=-3 | ilk para makinesi 1967 de londra da açıldı kart yoktu makineye kağıt çek atılırdı
+NY_MAKINE_ATM/K09 (tr) d2: puan=0.77 skor=0.53 fark=-3 | ilk para makinesi 1967 de londra da açıldı kart yoktu makineye kağıt çek atılırdı
+NY_MAKINE_ATM/K09 (tr) d3: puan=0.71 skor=0.47 fark=-3 | ilk para makinesi 1967 de londra da açıldı kart yoktu makineye kalıt çek atılırdı
+NY_MAKINE_ATM/K09 (tr) d4: puan=0.63 skor=0.47 fark=+4 | ilk para makinesi 1967 de londra da açıldı kart yoktu makineye kağıt çek atılırdı vay da kart yoktu makineye kağıt çatılırdı
+NY_MAKINE_ATM/K09 (tr) d5: puan=0.77 skor=0.53 fark=-3 | ilk para makinesi 1967 de londra da açıldı kart yoktu makineye kağıt çek atılırdı
+NY_MAKINE_ATM/K09 KONTROL puan 0.77 (6.9 sn, 499 sn)
+NY_MAKINE_ATM/K03B (tr) d1: puan=0.94 skor=0.94 fark=+0 | altta para kutuları var önlerinde küçük lastik emiciler duruyor yanda uzun bir band üstte bir tepsi var
+NY_MAKINE_ATM/K03B tamam puan 0.94 (7.9 sn, 70 sn)
+NY_MAKINE_ATM/K10B (tr) d1: puan=0.92 skor=0.92 fark=+0 | parayı orada unuttun diyelim birçok makine biraz bekler ve desteği içeri geri alır
+NY_MAKINE_ATM/K10B (tr) d2: puan=0.92 skor=0.92 fark=+0 | parayı orada unuttun diyelim birçok makine biraz bekler ve desteği içeri geri alır
+NY_MAKINE_ATM/K10B (tr) d3: puan=0.85 skor=0.85 fark=+0 | parayı orada unuttun diyelim birçok makine biraz bekler ve desteği içeri yeri alır
+NY_MAKINE_ATM/K10B (tr) d4: puan=0.81 skor=0.81 fark=+1 | parayı orada unuttum diyelim biz çok makine biraz bekler ve desteyi içeri geri alır
+NY_MAKINE_ATM/K10B (tr) d5: puan=1.00 skor=1.00 fark=+0 | parayı orada unuttun diyelim birçok makine biraz bekler ve desteyi içeri geri alır
+NY_MAKINE_ATM/K10B tamam puan 1.00 (6.1 sn, 277 sn)
+toplam 959 sn
+model hazır (22 sn)
+NY_MAKINE_VANA/K00 (tr) d1: puan=0.89 skor=0.89 fark=+1 | oda soğuk bana yı beşe kadar açtın peki oda daha çabuk ısınır mı hayır
+NY_MAKINE_VANA/K00 (tr) d2: puan=0.89 skor=0.89 fark=+1 | oda soğuk bana iyi beşe kadar açtın peki oda daha çabuk ısınır mı hayır
+NY_MAKINE_VANA/K00 (tr) d3: puan=0.89 skor=0.89 fark=+1 | oda soğuk bana iyi beşe kadar açtın peki oda daha çabuk ısınır mı hayır
+NY_MAKINE_VANA/K00 (tr) d4: puan=0.79 skor=0.79 fark=+2 | o da soğuk vanayı beşe kadar açtın peki o da daha çabuk ısınır mı hayır
+NY_MAKINE_VANA/K00 (tr) d5: puan=1.00 skor=1.00 fark=+0 | oda soğuk vanayı beşe kadar açtın peki oda daha çabuk ısınır mı hayır
+NY_MAKINE_VANA/K00 tamam puan 1.00 (6.3 sn, 396 sn)
+NY_MAKINE_VANA/K05 (tr) d1: puan=0.73 skor=0.73 fark=+0 | çubuk tapayı deliye yaklaştırır yoldar alır radyatöre giden sıcak su azalır
+NY_MAKINE_VANA/K05 (tr) d2: puan=0.82 skor=0.82 fark=+0 | çubuk tapayı diliye yaklaştırır yol daralır radyatörü giden sıcak su azalır
+NY_MAKINE_VANA/K05 (tr) d3: puan=0.73 skor=0.73 fark=+0 | çubuk tapayı deliye yaklaştırır yoldan alır radyatöre giden sıcak su azalır
+NY_MAKINE_VANA/K05 (tr) d4: puan=0.86 skor=0.86 fark=-1 | çubuk tapayı deliğe yaklaştırır yoldarılır radyatöre giden sıcak su azalır
+NY_MAKINE_VANA/K05 (tr) d5: puan=0.73 skor=0.73 fark=+0 | çubuk tapayı deliğe yaklaştırır yoldar alır radiatörü giden sıcak su azalır
+NY_MAKINE_VANA/K05 KONTROL puan 0.86 (6.1 sn, 323 sn)
+NY_MAKINE_VANA/K10 (tr) d1: puan=0.88 skor=0.88 fark=+0 | perdeyi bu başlığın üstünü örtme sıcak hava arkada kalır vana odaya sıcak sanır ve erken kapanır
+NY_MAKINE_VANA/K10 (tr) d2: puan=0.88 skor=0.88 fark=+0 | perdeği bu başlığım üstüne örtme sıcak hava arkada kalır vana odayı sıcak sanır ve erken kapanır
+NY_MAKINE_VANA/K10 (tr) d3: puan=0.94 skor=0.94 fark=+0 | perdeyi bu başlığın üstüne örtme sıcak hava arkada kalır bana odayı sıcak sanır ve erken kapanır
+NY_MAKINE_VANA/K10 tamam puan 0.94 (7.0 sn, 222 sn)
+NY_MAKINE_VANA/K04B (tr) d1: puan=0.72 skor=0.72 fark=+1 | o da ısındıkça kapsulün içindeki sıvı büyür sığmaz ve çubuğu aşağı doğru yıter
+NY_MAKINE_VANA/K04B (tr) d2: puan=0.72 skor=0.72 fark=+1 | o da ısındıkça kaptırın içindeki sıvı büyür sığmaz ve çubuğu aşağı doğru yıter
+NY_MAKINE_VANA/K04B (tr) d3: puan=0.83 skor=0.83 fark=+0 | oda ısındıkça kapsunun içindeki sıvı büyür sığmaz ve çubuğu aşağı doğru yıter
+NY_MAKINE_VANA/K04B (tr) d4: puan=0.64 skor=0.64 fark=+1 | o da ısındıça kapsörünün içindeki sıvı büyür sığmaz ve çubuğu aşağı doğru yıter
+NY_MAKINE_VANA/K04B (tr) d5: puan=0.64 skor=0.64 fark=+1 | o da ısındıkça kapsunun içindeki sıvı büyür sırmaz ve çubuğu aşağı doğru yiter
+NY_MAKINE_VANA/K04B KONTROL puan 0.83 (14.4 sn, 373 sn)
+NY_MAKINE_VANA/K11B (tr) d1: puan=0.73 skor=0.57 fark=-2 | dikkat kışın uzun süreye doğmayacaksan başlığı tamamen kapatma kartanesi işaretine çevir ki su donmasın
+NY_MAKINE_VANA/K11B (tr) d2: puan=0.77 skor=0.77 fark=-1 | dikkat kışın uzun süre ev doğmayacaksan başlığı tamamen kapatma kartanesi işaretine çevir ki su donmasın
+NY_MAKINE_VANA/K11B (tr) d3: puan=0.88 skor=0.88 fark=+0 | dikkat kışın uzun süre evde olmayacaksan başlığı tamamen kapatma kart tanesi işaretini çevir ki su donmasın
+NY_MAKINE_VANA/K11B (tr) d4: puan=0.77 skor=0.77 fark=-1 | dikkat kışın uzun süre ev doğunmayacaksan başlığı tamamen kapatma kartanesi işaretine çevir ki su donmasın
+NY_MAKINE_VANA/K11B (tr) d5: puan=1.00 skor=1.00 fark=+0 | dikkat kışın uzun süre evde olmayacaksan başlığı tamamen kapatma kar tanesi işaretine çevir ki su donmasın
+NY_MAKINE_VANA/K11B tamam puan 1.00 (7.6 sn, 401 sn)
+toplam 1740 sn
 model hazır (8 sn)
-NY_MAKINE_SENKRO/K09C (tr) d1: puan=0.61 skor=0.37 fark=-3 | bu halka otomobide 1928 de geldi ondan önce sürücüler debriyaş bedalına iki kez basmak zorundaydı
-NY_MAKINE_SENKRO/K09C (tr) d2: puan=0.67 skor=0.43 fark=-3 | bu halka otomobile 1928 de geldi ondan önce sürücüler debyaş pedalını iki kez basmak zorundaydı
-NY_MAKINE_SENKRO/K09C (tr) d3: puan=0.73 skor=0.49 fark=-3 | bu halka otomobile 1928 de geldi ondan önce sürücüler debliyaş pedalına iki kez basmak zorundaydı
-NY_MAKINE_SENKRO/K09C (tr) d4: puan=0.73 skor=0.49 fark=-3 | bu halka otomobile 1928 de geldi ondan önce sürücüler debliyaş pedalına iki kez basmak zorundaydı
-NY_MAKINE_SENKRO/K09C (tr) d5: puan=0.67 skor=0.43 fark=-3 | bu halka otomobile 1928 de geldi ondan önce sürücüler değbriyaş pedaldına iki kez basmak zorundaydı
-NY_MAKINE_SENKRO/K09C KONTROL puan 0.73 (8.5 sn, 293 sn)
-NY_MAKINE_SENKRO/K06C (tr) d1: puan=0.93 skor=0.93 fark=+0 | işte araya bir halka girer halkanın içi huni gibi daralır dişliye sürtünür ve hızlara eşitler
-NY_MAKINE_SENKRO/K06C tamam puan 0.93 (6.9 sn, 49 sn)
-toplam 351 sn
-model hazır (12 sn)
-NY_MAKINE_SENKRO/K10C (tr) d1: puan=1.00 skor=1.00 fark=+0 | geri dişlisinde bu halka çoğu zaman yoktur araba tam durmadan geriye takarsan bu yüzden gıcırdar
-NY_MAKINE_SENKRO/K10C tamam puan 1.00 (7.6 sn, 90 sn)
-NY_MAKINE_SENKRO/K09D (tr) d1: puan=0.77 skor=0.53 fark=-3 | bu halka arabalara 1928 de girdi ondan önce sürücü sol pedala iki kez basardı
-NY_MAKINE_SENKRO/K09D (tr) d2: puan=0.71 skor=0.47 fark=-3 | bu halka arabalara 1928 de girdi ondan önce stürucu sol pedala iki kez basardı
-NY_MAKINE_SENKRO/K09D (tr) d3: puan=0.77 skor=0.53 fark=-3 | bu halka arabalara 1928 de girdi ondan önce sürücü sol pedala iki kez basardı
-NY_MAKINE_SENKRO/K09D (tr) d4: puan=0.60 skor=0.28 fark=-4 | bu halka arabalara 1928 de girdi ondan önce süreci solpedağla iki kez basardı
-NY_MAKINE_SENKRO/K09D (tr) d5: puan=0.71 skor=0.47 fark=-3 | bu halka arabalara 1928 de girdi ondan önce süreci sol pedala iki kez basardı
-NY_MAKINE_SENKRO/K09D KONTROL puan 0.77 (6.4 sn, 348 sn)
-toplam 450 sn
-model hazır (10 sn)
-NY_MAKINE_SENKRO/K10D (tr) d1: puan=0.91 skor=0.91 fark=+1 | geriye giderken durum başka orada bu halka çoğu zaman yoktur araba tam durmadan takarsan dişler gıcır der
-NY_MAKINE_SENKRO/K10D (tr) d2: puan=1.00 skor=1.00 fark=+0 | geriye giderken durum başka orada bu halka çoğu zaman yoktur araba tam durmadan takarsan dişler gıcırdar
-NY_MAKINE_SENKRO/K10D tamam puan 1.00 (10.3 sn, 168 sn)
-NY_MAKINE_SENKRO/K00C (tr) d1: puan=0.92 skor=0.92 fark=+0 | arabayı sürerken kolu iddim içeride dişliler hızla dönüyor peki dişleri neden kırılmıyor
-NY_MAKINE_SENKRO/K00C (tr) d2: puan=0.92 skor=0.92 fark=+0 | arabayı sürerken kolu ittin içeride dişliler hızla dönüyor peki dişlerin neden kırılmıyor
-NY_MAKINE_SENKRO/K00C (tr) d3: puan=0.67 skor=0.43 fark=-3 | arabayı sürerken kolu ittin içeri de dişliler hızla dönüyor
-NY_MAKINE_SENKRO/K00C (tr) d4: puan=0.88 skor=0.88 fark=+1 | araba yı sürerken kolu ittin içeride dişliler hızla dönüyor peki dişleri neden kırılmıyor
-NY_MAKINE_SENKRO/K00C (tr) d5: puan=0.92 skor=0.92 fark=+0 | arabayı sürerken kolu ittin içeride dişler hızla dönüyor peki dişleri neden kırılmıyor
-NY_MAKINE_SENKRO/K00C tamam puan 0.92 (6.8 sn, 293 sn)
-toplam 471 sn
-model hazır (10 sn)
-NY_MAKINE_TUP/K10C (tr) d1: puan=0.92 skor=0.92 fark=+0 | koridordaki tüpün göstergesine bir bak iğne yeşilleyse tüp hazır kırmızıdaysa servise haber ver
-NY_MAKINE_TUP/K10C (tr) d2: puan=0.77 skor=0.77 fark=+0 | koridordaki tüpün göstergesine bir bak iyine yeşiddeyse tüp hazır kırmızdaysa servise haber ver
-NY_MAKINE_TUP/K10C (tr) d3: puan=0.89 skor=0.89 fark=+1 | kolidor daki tüpün göstergesine bir bak iğne yeşildeyse tüp hazır kırmızıdaysa servise haber ver
-NY_MAKINE_TUP/K10C (tr) d4: puan=0.89 skor=0.89 fark=+1 | koridorla ki tüpün göstergesine bir bak iğne yeşildeyse tüp hazır kırmızıdaysa servise haber ver
-NY_MAKINE_TUP/K10C (tr) d5: puan=1.00 skor=1.00 fark=+0 | koridordaki tüpün göstergesine bir bak iğne yeşildeyse tüp hazır kırmızıdaysa servise haber ver
-NY_MAKINE_TUP/K10C tamam puan 1.00 (7.1 sn, 243 sn)
-NY_MAKINE_TUP/K10D (tr) d1: puan=0.88 skor=0.88 fark=+1 | duvardaki tüpün göstergesine bak gösterge yeşilde ise tüp hazır kırmızıdaysa servise haber ver
-NY_MAKINE_TUP/K10D (tr) d2: puan=1.00 skor=1.00 fark=+0 | duvardaki tüpün göstergesine bak gösterge yeşildeyse tüp hazır kırmızıdaysa servise haber ver
-NY_MAKINE_TUP/K10D tamam puan 1.00 (14.1 sn, 129 sn)
-toplam 383 sn
+NY_MAKINE_VANA/K01 (tr) d1: puan=0.92 skor=0.92 fark=+0 | bu başlığı mustuk sanırsın aslında o odanın sıcaklığını hisseder ve suyu kendisi ayarlar
+NY_MAKINE_VANA/K01 (tr) d2: puan=1.00 skor=1.00 fark=+0 | bu başlığı musluk sanırsın aslında o odanın sıcaklığını hisseder ve suyu kendisi ayarlar
+NY_MAKINE_VANA/K01 tamam puan 1.00 (6.2 sn, 108 sn)
+NY_MAKINE_VANA/K06 (tr) d1: puan=0.80 skor=0.80 fark=+0 | o da soğuyunca sıvı küçülür yay tapayı geri iter yolaçılır ve sıcak su yeniden akar
+NY_MAKINE_VANA/K06 (tr) d2: puan=0.93 skor=0.93 fark=+0 | oda soyunca sıvı küçülür yay tapayı geri iter yol açılır ve sıcak su yeniden akar
+NY_MAKINE_VANA/K06 tamam puan 0.93 (5.9 sn, 97 sn)
+NY_MAKINE_VANA/K11 (tr) d1: puan=0.89 skor=0.89 fark=-1 | dikkat kışın evden uzun süre ayrılırsan tam kapatma kartanesi işaretine getir su donmasın
+NY_MAKINE_VANA/K11 (tr) d2: puan=0.62 skor=0.46 fark=-2 | dikkat kışın evden vursuyla ayrılırsan pamkapa atma kartanesi işaretine getir su donmasın
+NY_MAKINE_VANA/K11 (tr) d3: puan=0.93 skor=0.93 fark=+0 | dikkat kışın evden uzun süre ayrılırsan tam kapatma kart tanesi işaretine getir su donmasın
+NY_MAKINE_VANA/K11 (tr) d4: puan=0.93 skor=0.93 fark=+0 | dikkat kışın evden uzun süre ayrılırsan tam kapatma kart tanesi işaretine getir su donmasın
+NY_MAKINE_VANA/K11 (tr) d5: puan=0.89 skor=0.89 fark=-1 | dikkat kışın evden uzun süre ayrılırsan tam kapatma kartanesi işaretine getir su donmasın
+NY_MAKINE_VANA/K11 tamam puan 0.93 (6.7 sn, 273 sn)
+NY_MAKINE_VANA/K07B (tr) d1: puan=0.92 skor=0.92 fark=+0 | başlığı çevirdiğinde kapsörün yeri değişir yani su miktarını değil istediğin sıcaklığı seçersin
+NY_MAKINE_VANA/K07B (tr) d2: puan=0.83 skor=0.83 fark=+0 | başlığı çevirdiğinde kapsünün yeri değişir yani su mittarını değil istediğin sıcaklığı seçersin
+NY_MAKINE_VANA/K07B (tr) d3: puan=1.00 skor=1.00 fark=+0 | başlığı çevirdiğinde kapsülün yeri değişir yani su miktarını değil istediğin sıcaklığı seçersin
+NY_MAKINE_VANA/K07B tamam puan 1.00 (7.0 sn, 141 sn)
+toplam 628 sn
+model hazır (8 sn)
+NY_MAKINE_VANA/K02 (tr) d1: puan=1.00 skor=1.00 fark=+0 | başlığı ortadan keselim içini açalım bakalım orada ne var
+NY_MAKINE_VANA/K02 tamam puan 1.00 (5.0 sn, 38 sn)
+NY_MAKINE_VANA/K07 (tr) d1: puan=0.89 skor=0.89 fark=-1 | başlığı çevirince kapsül yukarıya da aşağı kayar yani suyu değil odanın sıcaklığını seçersin
+NY_MAKINE_VANA/K07 (tr) d2: puan=0.89 skor=0.89 fark=-1 | başlığı çevirince kapsül yukarıya da aşağı kayar yani suyu değil odanın sıcaklığını seçersin
+NY_MAKINE_VANA/K07 (tr) d3: puan=0.93 skor=0.93 fark=+0 | başlığı çevirince kapsu yukarı ya da aşağı kayar yani suyu değil odanın sıcaklığını seçersin
+NY_MAKINE_VANA/K07 (tr) d4: puan=1.00 skor=1.00 fark=+0 | başlığı çevirince kapsül yukarı ya da aşağı kayar yani suyu değil odanın sıcaklığını seçersin
+NY_MAKINE_VANA/K07 tamam puan 1.00 (7.9 sn, 151 sn)
+NY_MAKINE_VANA/K00B (tr) d1: puan=1.00 skor=1.00 fark=+0 | üşüdün ve radyatörün başlığını beşe çevirdin oda daha çabuk ısınır mı hayır
+NY_MAKINE_VANA/K00B tamam puan 1.00 (6.7 sn, 36 sn)
+NY_MAKINE_VANA/K08B (tr) d1: puan=0.90 skor=0.90 fark=+0 | üç numara yaklaşık 20 dereceler oda soğukken üç de beş de yolu tam açar aradaki fark beşin daha geç kapatmasıdır
+NY_MAKINE_VANA/K08B (tr) d2: puan=0.80 skor=0.80 fark=+0 | üç numara yaklaşık yirmi derecedir o da soğukken üçte beş de yolu tam açar aradaki fark birşin daha geç kapatmasıdır
+NY_MAKINE_VANA/K08B (tr) d3: puan=0.78 skor=0.78 fark=+1 | üç numara yaklaşık yirmi dereceler o da soğuken üç de beş de yolu tam açar aradaki fark peşin daha geç kapatmasıdır
+NY_MAKINE_VANA/K08B (tr) d4: puan=0.76 skor=0.76 fark=+2 | üç numara yaklaşık 20 derecedir o da soğukken üç de 5 de yolu tam açar aradaki fark 5 in daha geç kapatmasıdır
+NY_MAKINE_VANA/K08B (tr) d5: puan=0.85 skor=0.85 fark=+0 | üç numara yaklaşık yirmi derecedir o da soğukken üçte beş de yolu tam açar aradaki fark beşin daha geç kapatmasıdır
+NY_MAKINE_VANA/K08B tamam puan 0.90 (14.8 sn, 265 sn)
+toplam 499 sn
+model hazır (36 sn)
+NY_MAKINE_VANA/K03 (tr) d1: puan=0.76 skor=0.76 fark=-1 | üste sıvıdalı bir kapsülü var altında inci bir çubuk bir yay ve suyun yolunu kapatan bir tapa duruyor
+NY_MAKINE_VANA/K03 (tr) d2: puan=0.86 skor=0.86 fark=-1 | üstte sıvıdolu bir kapsürü var altında ince bir çubuk bir yay ve suyun yolunu kapatan bir tapa duruyor
+NY_MAKINE_VANA/K03 (tr) d3: puan=0.89 skor=0.89 fark=+0 | üste sıvı dolu bir kapsül var altında ince bir çubuk bir yay ve suyun yolunu kapatan bir tapı duruyor
+NY_MAKINE_VANA/K03 (tr) d4: puan=0.95 skor=0.95 fark=+0 | üstte sıvı dolu bir kapsül var altında ince bir çubuk bir yay ve suyun yoğununu kapatan bir tapa duruyor
+NY_MAKINE_VANA/K03 tamam puan 0.95 (7.6 sn, 196 sn)
+NY_MAKINE_VANA/K08 (tr) d1: puan=0.81 skor=0.81 fark=-1 | üç yaklaşık 20 derece demektir soğuk odada üç 5 de yolu tam açar 5 yalnızca daha geç kapatır
+NY_MAKINE_VANA/K08 (tr) d2: puan=0.89 skor=0.89 fark=+0 | üç yaklaşık 20 derece demektir soğuk odada üç de beş de yolu tam açar beş yalnızca daha geçi kapatır
+NY_MAKINE_VANA/K08 (tr) d3: puan=0.79 skor=0.39 fark=-5 | üç yaklaşık 20 derece demektir soğuk odada üç de beş de yolu tam açar
+NY_MAKINE_VANA/K08 (tr) d4: puan=0.97 skor=0.97 fark=-1 | üç yaklaşık yirmi derece demektir soğuk odada üç de beş yolu tam açar beş yalnızca daha geç kapatır
+NY_MAKINE_VANA/K08 tamam puan 0.97 (7.7 sn, 194 sn)
+NY_MAKINE_VANA/K01B (tr) d1: puan=1.00 skor=1.00 fark=+0 | bunu sıradan bir musluk sanırsın aslında odanın sıcaklığını hisseder suyu kendi kendine ayarlar
+NY_MAKINE_VANA/K01B tamam puan 1.00 (6.6 sn, 41 sn)
+NY_MAKINE_VANA/K09B (tr) d1: puan=0.40 skor=0.40 fark=-1 | o da bir derece ısındığımda çubuk ne kadar iner millimetre nin 5 te bir i kadar nepid
+NY_MAKINE_VANA/K09B (tr) d2: puan=0.77 skor=0.65 fark=+3 | o da bir derece ısındığında çubuk ne kadar iner milimetrenin 5 te bir i kadar üstelik ne elektrik var ne pil
+NY_MAKINE_VANA/K09B (tr) d3: puan=0.77 skor=0.65 fark=+3 | o da bir derece ısındığında çubuk ne kadar iner milimetrenin 5 te bir i kadar üstelik ne elektrik var ne pil
+NY_MAKINE_VANA/K09B (tr) d4: puan=1.00 skor=1.00 fark=+0 | oda bir derece ısındığında çubuk ne kadar iner milimetrenin beşte biri kadar üstelik ne elektrik var ne pil
+NY_MAKINE_VANA/K09B tamam puan 1.00 (6.8 sn, 208 sn)
+toplam 679 sn
+model hazır (9 sn)
+NY_MAKINE_VANA/K04 (tr) d1: puan=0.78 skor=0.78 fark=+1 | o da ısınınca kapsüldeki sıvı genleşir yer açmak için çubuğu aşağı yıter
+NY_MAKINE_VANA/K04 (tr) d2: puan=0.70 skor=0.70 fark=+1 | o da ısınınca kapsürleki sıvı genleşir yer açmak için çubuğu aşağı yeter
+NY_MAKINE_VANA/K04 (tr) d3: puan=0.91 skor=0.91 fark=+0 | oda ısınınca kapsüldeki sıvı genleşir yer açmak için çubuğu aşağı yıter
+NY_MAKINE_VANA/K04 (tr) d4: puan=0.70 skor=0.70 fark=+1 | o da ısımınca kapsüldeki sıvı genleşir yer açmak için çubuğu aşağı yıter
+NY_MAKINE_VANA/K04 (tr) d5: puan=0.82 skor=0.82 fark=+0 | oda ısımayınca kapsürdeki sıvı genleşir yer açmak için çubuğu aşağı iter
+NY_MAKINE_VANA/K04 tamam puan 0.91 (5.6 sn, 167 sn)
+NY_MAKINE_VANA/K09 (tr) d1: puan=0.71 skor=0.71 fark=+2 | o da bir derece ısımınca çubuk milimetrenin yalnızca 5 bir i kadar iner üstelik elektrik yok pil yok
+NY_MAKINE_VANA/K09 (tr) d2: puan=0.74 skor=0.62 fark=+3 | o da bir derece ısınınca çubuk milimetrenin yalnızca 5 te bir i kadar iner üstelik elektrik yok pil yok
+NY_MAKINE_VANA/K09 (tr) d3: puan=0.76 skor=0.76 fark=+2 | o da bir derece ısınınca çubuk milimetrenin yalnızca 5 te biri kadar iner üstelik elektrik yok pir yok
+NY_MAKINE_VANA/K09 (tr) d4: puan=0.76 skor=0.76 fark=+2 | oda bir derece ısımınca çubuk milimetrenin yalnızca 5 de bir i kadar iner üstelik elektrik yok pil yok
+NY_MAKINE_VANA/K09 (tr) d5: puan=0.76 skor=0.76 fark=+2 | oda bir derece ısınınca çubuk milimetrenin yalnızca 5 de bir i kadar iner üstelik elektrik yok pi yok
+NY_MAKINE_VANA/K09 KONTROL puan 0.76 (7.0 sn, 200 sn)
+NY_MAKINE_VANA/K03B (tr) d1: puan=0.92 skor=0.92 fark=-1 | üstte içi sıvı dolu bir kapsüldürüyor altında ince bir çubuk bir yay ve suyu kesen bir tapa var
+NY_MAKINE_VANA/K03B (tr) d2: puan=0.61 skor=0.45 fark=-2 | üste içi sıvıdalı bir kapsi üdürüyor altında ince biz çubuk bir yay ve suyu kesen gizlapa var
+NY_MAKINE_VANA/K03B (tr) d3: puan=0.78 skor=0.62 fark=-2 | üstte içi sıvıdalı bir kapsür duruyor altında ince bir çubuk bir yay ve suyu kesen bir tapavar
+NY_MAKINE_VANA/K03B (tr) d4: puan=0.81 skor=0.81 fark=-1 | üstte içi sıvı dolu bir kap sürdürüyor altında ince bir çubuk bir yay ve suyu kesen bir tapavaş
+NY_MAKINE_VANA/K03B (tr) d5: puan=0.69 skor=0.45 fark=-3 | üste içi sıvıdolu bir kapsüldürüyor altında ince bir çubuk bir yay ve suyu kesen bir tapavar
+NY_MAKINE_VANA/K03B tamam puan 0.92 (7.3 sn, 194 sn)
+NY_MAKINE_VANA/K10B (tr) d1: puan=1.00 skor=1.00 fark=+0 | perde bu başlığın üstünü örtmesin sıcak hava perdenin arkasında kalır başlık odayı sıcak sanıp suyu erken keser
+NY_MAKINE_VANA/K10B tamam puan 1.00 (7.8 sn, 42 sn)
+toplam 614 sn

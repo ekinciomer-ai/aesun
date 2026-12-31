@@ -1,0 +1,140 @@
+{
+ "kanal": "NY",
+ "seri": "Görsel Hafıza",
+ "dil": "tr",
+ "kod": "NY_HF_30_RENKLER",
+ "baslik_bant": "5 SANİYE BAK, RENGİ HATIRLA",
+ "tip": "quiz",
+ "abartma": 11,
+ "tema": "illustre",
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "5 SANİYE",
+   "ust": "5 İL · 5 RENK",
+   "alt": "RENKLERİ AKLINDA TUT!",
+   "alt_kelime": "aklında"
+  },
+  {
+   "id": "s02",
+   "sahne": "h_goster",
+   "iller": [
+    {
+     "ad": "Ankara",
+     "renk": "#ffd23f"
+    },
+    {
+     "ad": "Niğde",
+     "renk": "#3f8cff"
+    },
+    {
+     "ad": "Şırnak",
+     "renk": "#b45cff"
+    },
+    {
+     "ad": "Kırşehir",
+     "renk": "#2fe05a"
+    },
+    {
+     "ad": "Adana",
+     "renk": "#ff8a1f"
+    }
+   ],
+   "bekle": 5
+  },
+  {
+   "id": "s03",
+   "sahne": "h_sor",
+   "soru": "TURUNCU OLAN İL HANGİSİYDİ?",
+   "siklar": [
+    "Mersin",
+    "Osmaniye",
+    "Adana",
+    "Hatay"
+   ],
+   "dogru": 2,
+   "bekle": 3
+  },
+  {
+   "id": "s04",
+   "sahne": "q_cevap",
+   "il": "Adana"
+  },
+  {
+   "id": "s05",
+   "sahne": "h_sor",
+   "soru": "MAVİ OLAN İL HANGİSİYDİ?",
+   "siklar": [
+    "Niğde",
+    "Nevşehir",
+    "Aksaray",
+    "Kayseri"
+   ],
+   "dogru": 0,
+   "bekle": 3
+  },
+  {
+   "id": "s06",
+   "sahne": "q_cevap",
+   "il": "Niğde"
+  },
+  {
+   "id": "s07",
+   "sahne": "h_sor",
+   "soru": "YEŞİL OLAN İL HANGİSİYDİ?",
+   "siklar": [
+    "Nevşehir",
+    "Kırıkkale",
+    "Yozgat",
+    "Kırşehir"
+   ],
+   "dogru": 3,
+   "bekle": 3
+  },
+  {
+   "id": "s08",
+   "sahne": "q_cevap",
+   "il": "Kırşehir"
+  },
+  {
+   "id": "s09",
+   "sahne": "kapanis",
+   "cta": "KAÇINI BİLDİN?",
+   "cta_alt": "PUANINI YORUMA YAZ ↓"
+  }
+ ],
+ "kaynaklar": [
+  "Haberler.com / İHA (18.09.2025) – Adana Taşköprü: Seyhan Nehri üzerinde, 'Roma döneminde' yapılan, 'dünyanın halen kullanılan en eski köprülerinden biri' https://www.haberler.com/yasam/adana-daki-16-asirlik-taskopru-kirleniyor-19060133-haberi/",
+  "Onedio (27.06.2014) – Taşköprü: Seyhan üzerinde; Adana Arkeoloji Müzesi'ndeki Yunanca yazıta göre Roma döneminde mimar Auxentius https://onedio.com/haber/bir-roma-donemi-eseri-taskopru-adana-326083",
+  "KÜRE Ansiklopedi – Gümüşler Manastırı (Niğde): 'büyük bir kaya kütlesi içine oyularak inşa edilmiş' https://kureansiklopedi.com/tr/detay/gumusler-manastiri-0e5b4",
+  "NTV (19.04.2025) – Gümüşler: tüf kayaya oyulu manastır kilise, 'Gülümseyen Meryem Ana' freskiyle ünlü https://www.ntv.com.tr/turkiye/galeri-anadolunun-petrasi-gumusler-manastiri,wycnkuYSO0y_OmQCDL96-w",
+  "Hürriyet Daily News (09.08.2024) – Gümüşler Manastırı 'Laughing Virgin Mary' freski https://www.hurriyetdailynews.com/amp/gumusler-monastery-home-to-laughing-virgin-mary-fresco-199330",
+  "TDV İslâm Ansiklopedisi – Caca Bey Medresesi (Kırşehir): '671 (1272-73) yılında Nûreddin Cebrâil (Cibrîl) b. Caca tarafından yaptırılmıştır' https://islamansiklopedisi.org.tr/caca-bey-medresesi",
+  "KÜRE Ansiklopedi – Cacabey ve Gökbilim Medresesi: kurucu Kırşehir Emiri Nureddin Cibril bin Caca, 1272–1273 https://kureansiklopedi.com/tr/detay/cacabey-ve-gokbilim-medresesi-2581b",
+  "DHA (02.06.2022) – Cacabey Medresesi 1271-1272'de Nurettin Cibril Bin Cacabey tarafından yaptırıldı https://www.dha.com.tr/foto-galeri/ilk-gok-bilim-merkezi-cacabeye-18-milyon-tllik-restorasyon-2079291",
+  "Not: Taşköprü'nün yaşı (16 asır / 2.000-3.500 yıl), 'en eski köprü' iddiası ve göz sayısı; Gümüşler'in kesin yüzyılı ve gülümsemenin özgünlüğü; Cacabey'in kesin yılı (1271-72 / 1272-73), gözlemevi (rasathane) olarak kullanıldığı iddiası (TDV'ye göre halk söylentisi) çelişkili, kullanılmadı.",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Haritaya 5 saniye bak! Yeşil olan ili hatırlayabilecek misin?",
+  "aciklama": "Haritada 5 il, 5 renk. Sadece 5 saniye bak, sonra 3 soruyu cevapla! Cevaplarda Roma döneminden kalma bir taş köprü, kayaya oyulmuş bir manastır ve 13. yüzyıldan bir Selçuklu medresesi var.\n\n💬 Kaçını bildin? Puanını yorumlara yaz.",
+  "etiketler": [
+   "hafıza testi",
+   "harita",
+   "türkiye haritası",
+   "iller",
+   "adana",
+   "niğde",
+   "kırşehir",
+   "taşköprü",
+   "gümüşler manastırı",
+   "shorts"
+  ],
+  "tiktok_metin": "Haritaya sadece 5 saniye bak 🧠 Yeşil olan ili hatırlayabilecek misin? #türkiye #hafızatesti #harita",
+  "amac": "Görsel Hafıza serisi; izleyici katılımı + puan yorumu",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

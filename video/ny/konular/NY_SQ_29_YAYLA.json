@@ -1,0 +1,117 @@
+{
+ "kanal": "NY",
+ "seri": "Bilgi Şıklı Soru",
+ "dil": "tr",
+ "kod": "NY_SQ_29_YAYLA",
+ "baslik_bant": "BU YAYLA HANGİ İLDE?",
+ "tip": "quiz",
+ "abartma": 11,
+ "tema": "illustre",
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "YAYLA",
+   "ust": "ADINI PADİŞAHTAN ALAN",
+   "alt": "HANGİ İLDE? CEVAP SONDA",
+   "alt_kelime": "hangi"
+  },
+  {
+   "id": "s02",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "AYDER YAYLASI HANGİ İLDE?",
+   "siklar": [
+    "Trabzon",
+    "Artvin",
+    "Rize",
+    "Giresun"
+   ],
+   "dogru": 2,
+   "bekle": 3,
+   "il": "Rize"
+  },
+  {
+   "id": "s03",
+   "sahne": "q_cevap",
+   "il": "Rize"
+  },
+  {
+   "id": "s04",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "KÜMBET YAYLASI HANGİ İLDE?",
+   "siklar": [
+    "Ordu",
+    "Giresun",
+    "Gümüşhane",
+    "Samsun"
+   ],
+   "dogru": 1,
+   "bekle": 3,
+   "il": "Giresun"
+  },
+  {
+   "id": "s05",
+   "sahne": "q_cevap",
+   "il": "Giresun"
+  },
+  {
+   "id": "s06",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "SULTAN MURAT YAYLASI HANGİ İLDE?",
+   "siklar": [
+    "Bayburt",
+    "Rize",
+    "Artvin",
+    "Trabzon"
+   ],
+   "dogru": 3,
+   "bekle": 3,
+   "il": "Trabzon"
+  },
+  {
+   "id": "s07",
+   "sahne": "q_cevap",
+   "il": "Trabzon"
+  },
+  {
+   "id": "s08",
+   "sahne": "kapanis",
+   "cta": "KAÇ DOĞRU YAPTIN?",
+   "cta_alt": "PUANINI YORUMA YAZ ↓"
+  }
+ ],
+ "kaynaklar": [
+  "KÜRE Ansiklopedi – Ayder Yaylası: Rize; 'bilimsel olarak kanıtlanmış termal kaplıcası'; 19 Nisan 1987'de turizm merkezi https://kureansiklopedi.com/tr/detay/ayder-yaylasi",
+  "Kültür ve Turizm Bakanlığı – Rize Highlands: 'Çamlıhemşin-Ayder Thermal Spring and Tourist Center'; 'hot waters (50 C)'; Kaçkar dağlarına tırmanışta kullanılıyor https://www.ktb.gov.tr/EN-99396/rize-highlands.html",
+  "KÜRE Ansiklopedi – Kümbet Yaylası (Giresun): Dereli ilçesi; şenlikler 'her yıl temmuz ayının ikinci haftasında' https://kureansiklopedi.com/tr/detay/kumbet-yaylasi-giresun-d5211",
+  "Kültür ve Turizm Bakanlığı – Giresun Highlands: Kümbet, Dereli; festival 'the second Sunday of July every year' https://ktb.gov.tr/EN-99390/giresun-highlands.html",
+  "Milliyet (26.09.2020) – Kümbet Yaylası Giresun'un Dereli ilçesinde; temmuzda şenlikler https://www.milliyet.com.tr/tatil/kumbet-yaylasi-giresun-ilinde-nerededir-ve-nasil-gidilir-rakim-bilgileri-ve-ozellikleri-6315955",
+  "KÜRE Ansiklopedi – Sultan Murat Yaylası: Trabzon Çaykara; adının 'IV. Murat'ın 1635 yılında gerçekleştirdiği İran Seferi esnasında burada konaklamasından kaynaklandığı rivayet edilmektedir' https://kureansiklopedi.com/tr/detay/sultan-murat-yaylasi-921a1",
+  "KÜRE Ansiklopedi (EN) – Sultan Murat Plateau: aynı rivayet, ~2.000 m https://kureansiklopedi.com/detay/sultan-murat-yaylasi-819fe",
+  "Not: Ayder (1.267/1.350 m) ve Kümbet (1.600/1.640/1.750 m) rakımları, uzaklıklar ve kaplıca suyunun şifa iddiaları kaynaklarda farklı ya da sağlık iddiası; kullanılmadı. Sultan Murat'ın adı 'rivayet' olarak verildi.",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Bu yayla adını bir padişahtan alıyor! Hangi ilde? 3 soruda bil",
+  "aciklama": "3 yayla, 3 soru: Kaçkarların eteğinde kaplıcasıyla ünlü bir yayla, her temmuz şenlik yapılan bir yayla ve rivayete göre adını IV. Murad'dan alan bir yayla. Hangisi hangi ilde? Cevaplar videoda.\n\n💬 Kaç doğru yaptın? Puanını yorumlara yaz.",
+  "etiketler": [
+   "bilgi yarışması",
+   "yayla",
+   "ayder",
+   "kümbet",
+   "sultan murat yaylası",
+   "karadeniz",
+   "hangi ilde",
+   "quiz",
+   "shorts"
+  ],
+  "tiktok_metin": "Bu yayla adını bir padişahtan alıyor 🏔️ Hangi ilde? #türkiye #quiz #karadeniz",
+  "amac": "Bilgi Şıklı Soru serisi (yayla hangi ilde); izleyici katılımı + puan yorumu",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

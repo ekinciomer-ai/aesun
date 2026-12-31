@@ -1,0 +1,137 @@
+{
+ "kanal": "NY",
+ "seri": "Türkiye'nin En'leri",
+ "dil": "tr",
+ "kod": "NY_EN_27_LIMAN",
+ "baslik_bant": "EN ÇOK YÜK TAŞIYAN 3 LİMAN",
+ "tip": "dag",
+ "birim": "MN TON",
+ "ondalik": 1,
+ "abartma": 11,
+ "tema": "illustre",
+ "ogeler": [
+  {
+   "id": "iskenderun",
+   "ad": "İSKENDERUN",
+   "ll": [
+    36.17,
+    36.59
+   ],
+   "sabit": 1,
+   "deger": 70.9,
+   "sira": 3,
+   "renk": "#ffd23f",
+   "alt": "Hatay'ın liman kenti",
+   "etiket": []
+  },
+  {
+   "id": "kocaeli",
+   "ad": "KOCAELİ",
+   "ll": [
+    29.8,
+    40.76
+   ],
+   "sabit": 1,
+   "deger": 83.9,
+   "sira": 2,
+   "renk": "#4aa8ff",
+   "alt": "İzmit Körfezi",
+   "etiket": []
+  },
+  {
+   "id": "aliaga",
+   "ad": "ALİAĞA",
+   "ll": [
+    26.97,
+    38.8
+   ],
+   "sabit": 1,
+   "deger": 89.5,
+   "sira": 1,
+   "renk": "#ff3b2f",
+   "alt": "İzmir · Türkiye'nin 1 numarası",
+   "etiket": []
+  }
+ ],
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "REKOR",
+   "ust": "EN ÇOK YÜK TAŞIYAN LİMAN",
+   "alt": "İSTANBUL'DA DEĞİL · HANGİSİ?",
+   "alt_kelime": "İstanbul'da"
+  },
+  {
+   "id": "s02",
+   "sahne": "soru",
+   "buyuk": "?"
+  },
+  {
+   "id": "s03",
+   "sahne": "sira",
+   "oge": "iskenderun"
+  },
+  {
+   "id": "s04",
+   "sahne": "sira",
+   "oge": "kocaeli"
+  },
+  {
+   "id": "s05",
+   "sahne": "bir_giris",
+   "oge": "aliaga"
+  },
+  {
+   "id": "s06",
+   "sahne": "sira",
+   "oge": "aliaga"
+  },
+  {
+   "id": "s07",
+   "sahne": "ek",
+   "oge": "aliaga",
+   "cipler": [
+    "TÜRKİYE: 553 MN TON",
+    "HER 6 TONDAN 1'İ"
+   ],
+   "cip_kelime": [
+    "toplamı",
+    "altı"
+   ]
+  },
+  {
+   "id": "s08",
+   "sahne": "kapanis",
+   "cta": "EN YAKIN LİMAN HANGİSİ?"
+  }
+ ],
+ "kaynaklar": [
+  "UAB Denizcilik Genel Müdürlüğü – Deniz Ticareti 2025 Yılı İstatistik Bülteni (02.02.2026): Türkiye limanlarında 2025'te 553.268.303 ton yük elleçlendi (%4,0 artış); Aliağa Bölge Liman Başkanlığı 89.507.150 ton ile ilk sırada; Grafik 3: Kocaeli 83,94, İskenderun 70,91, Tekirdağ 51,86, Ceyhan 51,37, Mersin 46,76, Ambarlı 34,09 milyon ton https://denizcilik.uab.gov.tr/uploads/pages/yayinlar/istatistik-bulteni-2025-02-02-2026.pdf",
+  "TRT Haber (31.01.2026) – 'Türkiye limanlarında Cumhuriyet tarihinin yük elleçleme rekoru kırıldı': 553.268.303 ton; Aliağa 89.507.150, Kocaeli 83.939.975, İskenderun 70.905.737 ton https://www.trthaber.com/haber/ekonomi/turkiye-limanlarinda-cumhuriyet-tarihinin-yuk-ellecleme-rekoru-kirildi-933125.html",
+  "UAB DGM Yük İstatistikleri Haber Bülteni Aralık 2025 – aylık sıralama Aliağa, Kocaeli, İskenderun https://denizcilik.uab.gov.tr/uploads/pages/aylik-yayinlar/dgm-yuk-istatistikleri-haber-bulteni-aralik-2025.pdf",
+  "CNN Türk (09.01.2026) – 'Deniz ticaretinde 2025 yılı rekorla tamamlandı' https://www.cnnturk.com/turkiye/deniz-ticaretinde-2025-yili-rekorla-tamamlandi-2383035",
+  "Not: Hesap: 553,3/89,5 ≈ 6,2 → her 6 tondan 1'i. Sıralama Bölge Liman Başkanlıklarına göredir. 4. ve 5. sıra (Tekirdağ, Ceyhan) yalnız grafikte yuvarlak değerle var, liste 3'le sınırlandı.",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Türkiye'nin en çok yük taşıyan limanı İstanbul'da değil! Sence hangisi?",
+  "aciklama": "Türkiye limanlarında 2025'te 553 milyon ton yük elleçlendi: Cumhuriyet tarihinin rekoru. Peki en çok yük hangi limandan geçti? İpucu: İstanbul ilk üçte yok!\n\nKaynak: Ulaştırma ve Altyapı Bakanlığı, Deniz Ticareti 2025 İstatistik Bülteni.\n\n💬 Senin iline en yakın liman hangisi? Yorumlara yaz.",
+  "etiketler": [
+   "liman",
+   "aliağa",
+   "kocaeli",
+   "iskenderun",
+   "deniz ticareti",
+   "türkiyenin en'leri",
+   "harita",
+   "izmir",
+   "shorts"
+  ],
+  "tiktok_metin": "Türkiye'nin en çok yük taşıyan limanı İstanbul'da değil ⚓ Sence hangisi? #türkiye #bilgi #liman",
+  "amac": "Türkiye'nin En'leri sıralama serisi (liman yük elleçleme 2025); merak kancası + yorum etkileşimi",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

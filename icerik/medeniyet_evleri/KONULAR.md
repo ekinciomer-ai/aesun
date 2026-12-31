@@ -27,7 +27,7 @@ Durum: boş → üretimde → onay bekliyor (video Ömer'e gönderildi) → plan
 | 02.01 21:30 | AS_ME_22_KULTEPE | Kültepe: 23 bin tabletin çıktığı tüccar mahallesi | tablet sayısı, yangın, yol süresi, ev planı | planlı (https://youtube.com/shorts/twzODUqC8BA) |
 | 03.01 12:30 | AS_ME_23_KSANTHOS | Ksanthos Harpiler Anıtı: göğe kaldırılan mezar | yükseklik, kapak, kabartmalar, 1842 | planlı (https://youtube.com/shorts/Sj26F3vt_qM) |
 | 03.01 21:30 | AS_ME_24_ALACAHOYUK | Alacahöyük: Hitit Güneşi'nin çıktığı mezarlar | tarih, mezar ölçüsü, sfenksler, 1935 | planlı (https://youtube.com/shorts/mQd--PNWWNc) |
-| 04.01 12:30 | AS_ME_25_SELIMIYE | Selimiye Camii: kubbeyi taşıyan sekiz ayak, kesit | çap, yükseklik, ayak, merdiven, 2026 açılış | üretimde |
-| 04.01 21:30 | AS_ME_26_HARRAN | Harran kubbeli evleri: klimasız serinlik | sıcaklık farkı, sıra, delik, kemer | üretimde |
+| 04.01 12:30 | AS_ME_25_SELIMIYE | Selimiye Camii: kubbeyi taşıyan sekiz ayak, kesit | çap, yükseklik, ayak, merdiven, 2026 açılış | teslim edildi, sunucu sırasında |
+| 04.01 21:30 | AS_ME_26_HARRAN | Harran kubbeli evleri: klimasız serinlik | sıcaklık farkı, sıra, delik, kemer | teslim edildi, sunucu sırasında |
 
 Yedek: Alahan · Patara Meclisi · Arslantepe · Karahantepe · Aizanoi Zeus Tapınağı · Ihlara kaya kiliseleri.

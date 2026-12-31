@@ -11,9 +11,9 @@
 | 08 | O Kış Her Sabah Birisi Kapımızın Karını Kürüyordu | 06.01 10:30 | Planlı (doğrulandı) |
 | 09 | Dedem Yirmi Yıl Aynı Gazeteyi Okudu | 07.01 10:30 | Planlı (doğrulandı) |
 | 10 | Berber Bana Yıllarca Aynı Yalanı Söyledi | 08.01 10:30 | Planlı (doğrulandı) |
-| 11 | Dedemin Düğmesi Her Hafta Kopuyordu | 09.01 10:30 | Film onaylandı, yayın kartı kuyrukta |
+| 11 | Dedemin Düğmesi Her Hafta Kopuyordu | 09.01 10:30 | Planlı (doğrulandı) |
 | 12 | Mavi Halıda Tek Bir Kırmızı Düğüm Vardı | 10.01 10:30 | Ses ve müzik hazır, çizim yok |
-| 13 | Emekli Öğretmen Her Sabah Balkonda Yoklama Alıyordu | 11.01 10:30 | Ses hazır, müzik motoru 3 kez hata verdi (önceki bölümlerden uygun parçayı kullan), çizim yok |
+| 13 | Emekli Öğretmen Her Sabah Balkonda Yoklama Alıyordu | 11.01 10:30 | Ses ve müzik hazır, çizim yok |
 | 14 | Yaşlı Kadın Her Salı Sağlam Radyosunu Tamire Getiriyordu | 12.01 10:30 | Ses hazır, müzik sırada, çizim yok |
 | 15 | İstasyon Şefi Durmayan Trenlere El Sallardı | 13.01 10:30 | Sırada |
 | 16 | Babam Bisikletimi Çalanı Buldu Ve Bana Söylemedi | 14.01 10:30 | Sırada |

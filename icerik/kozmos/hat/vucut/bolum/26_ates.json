@@ -10,7 +10,33 @@
    "en": [
     "Germs don't turn up your temperature.",
     "Your own brain does, to protect you."
-   ]
+   ],
+   "etiket": [
+    [
+     "hip",
+     "komut buradan",
+     "the order comes from here",
+     0.66,
+     0.97,
+     -60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.04,
+     "vurus"
+    ],
+    [
+     0.4,
+     "patla"
+    ],
+    [
+     0.56,
+     "isik"
+    ]
+   ],
+   "yakin": false
   },
   "v2": {
    "tr": [
@@ -20,6 +46,39 @@
    "en": [
     "Deep in your brain sits a small region called the hypothalamus.",
     "It is your thermostat. It keeps you at around thirty-seven degrees Celsius."
+   ],
+   "etiket": [
+    [
+     "hip",
+     "hipotalamus",
+     "hypothalamus",
+     0.18,
+     0.4,
+     -60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.14,
+     "isik"
+    ],
+    [
+     0.44,
+     "islak"
+    ],
+    [
+     0.56,
+     "tik"
+    ],
+    [
+     0.62,
+     "tik"
+    ],
+    [
+     0.72,
+     "tik"
+    ]
    ]
   },
   "v8": {
@@ -30,6 +89,53 @@
    "en": [
     "When a germ gets in, immune cells catch it.",
     "Then they release alarm molecules into the blood. They're called interleukins."
+   ],
+   "etiket": [
+    [
+     "mik",
+     "mikrop",
+     "germ",
+     0.03,
+     0.18,
+     -60,
+     300
+    ],
+    [
+     "hcr",
+     "bağışıklık hücresi",
+     "immune cell",
+     0.24,
+     0.42,
+     60,
+     330
+    ],
+    [
+     "il",
+     "interlökin",
+     "interleukin",
+     0.6,
+     0.8,
+     60,
+     -320
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "islak"
+    ],
+    [
+     0.24,
+     "vurus"
+    ],
+    [
+     0.42,
+     "isik"
+    ],
+    [
+     0.6,
+     "islak"
+    ]
    ]
   },
   "v3": {
@@ -40,6 +146,61 @@
    "en": [
     "The alarm reaches the brain's blood vessels. Cells there make prostaglandin.",
     "Prostaglandin locks onto the thermostat and turns it up."
+   ],
+   "etiket": [
+    [
+     "il",
+     "interlökin",
+     "interleukin",
+     0.1,
+     0.26,
+     60,
+     -330
+    ],
+    [
+     "pg",
+     "prostaglandin",
+     "prostaglandin",
+     0.38,
+     0.51,
+     -60,
+     300
+    ],
+    [
+     "trm",
+     "ayar yükseldi",
+     "turned up",
+     0.8,
+     0.97,
+     -120,
+     300
+    ]
+   ],
+   "efekt": [
+    [
+     0.05,
+     "islak"
+    ],
+    [
+     0.24,
+     "isik"
+    ],
+    [
+     0.52,
+     "vurus"
+    ],
+    [
+     0.7,
+     "tik"
+    ],
+    [
+     0.77,
+     "tik"
+    ],
+    [
+     0.84,
+     "tik"
+    ]
    ]
   },
   "v4": {
@@ -50,7 +211,50 @@
    "en": [
     "Say the new target is thirty-nine. Now thirty-seven feels cold to your brain.",
     "That's why you shiver while your temperature climbs."
-   ]
+   ],
+   "etiket": [
+    [
+     "hed",
+     "hedef 39 °C",
+     "target 39 °C",
+     0.14,
+     0.32,
+     -160,
+     -330
+    ],
+    [
+     "sim",
+     "şimdi 37 °C",
+     "now 37 °C",
+     0.28,
+     0.46,
+     40,
+     -420
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "tik"
+    ],
+    [
+     0.14,
+     "tik"
+    ],
+    [
+     0.2,
+     "tik"
+    ],
+    [
+     0.42,
+     "isik"
+    ],
+    [
+     0.56,
+     "kir"
+    ]
+   ],
+   "yakin": false
   },
   "v11": {
    "tr": [
@@ -60,7 +264,50 @@
    "en": [
     "Your brain narrows the vessels in your skin. Heat stays in, and your hands go cold.",
     "Then it orders your muscles to shiver, and shivering makes heat."
-   ]
+   ],
+   "etiket": [
+    [
+     "elk",
+     "soğuk el",
+     "cold hand",
+     0.26,
+     0.42,
+     -160,
+     330
+    ],
+    [
+     "kask",
+     "titreyen kas",
+     "shivering muscle",
+     0.7,
+     0.97,
+     -200,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "islak"
+    ],
+    [
+     0.3,
+     "isik"
+    ],
+    [
+     0.52,
+     "isik"
+    ],
+    [
+     0.64,
+     "kir"
+    ],
+    [
+     0.76,
+     "kir"
+    ]
+   ],
+   "yakin": false
   },
   "v12": {
    "tr": [
@@ -70,7 +317,57 @@
    "en": [
     "Each extra degree costs your body at least ten percent more energy.",
     "Your heart beats about seven times more per minute, and you breathe faster."
-   ]
+   ],
+   "etiket": [],
+   "efekt": [
+    [
+     0.05,
+     "isik"
+    ],
+    [
+     0.44,
+     "vurus"
+    ],
+    [
+     0.54,
+     "vurus"
+    ],
+    [
+     0.62,
+     "vurus"
+    ],
+    [
+     0.8,
+     "islak"
+    ]
+   ],
+   "sayac": [
+    [
+     0.12,
+     0.4,
+     [
+      "+%10 enerji",
+      "her bir derece için"
+     ],
+     [
+      "+10% energy",
+      "for each degree"
+     ]
+    ],
+    [
+     0.48,
+     0.74,
+     [
+      "+7 atım",
+      "dakikada, derece başına"
+     ],
+     [
+      "+7 beats",
+      "per minute, per degree"
+     ]
+    ]
+   ],
+   "yakin": false
   },
   "v13": {
    "tr": [
@@ -80,7 +377,55 @@
    "en": [
     "Your liver releases a hormone called hepcidin. Iron in the blood drops, and germs go without.",
     "As you sweat, you lose water. Your kidneys save it, and your urine turns dark."
-   ]
+   ],
+   "etiket": [
+    [
+     "hep",
+     "hepsidin",
+     "hepcidin",
+     0.06,
+     0.2,
+     -60,
+     -330
+    ],
+    [
+     "dem",
+     "demir azalıyor",
+     "iron drops",
+     0.32,
+     0.47,
+     -160,
+     330
+    ],
+    [
+     "idr",
+     "koyu idrar",
+     "dark urine",
+     0.86,
+     0.98,
+     -160,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "islak"
+    ],
+    [
+     0.32,
+     "isik"
+    ],
+    [
+     0.54,
+     "islak"
+    ],
+    [
+     0.8,
+     "islak"
+    ]
+   ],
+   "yakin": false
   },
   "v9": {
    "tr": [
@@ -90,6 +435,67 @@
    "en": [
     "So what is fever good for? Immune cells work better in the heat.",
     "And some viruses struggle to copy themselves. Poliovirus slows two hundredfold."
+   ],
+   "etiket": [
+    [
+     "hcr",
+     "savunma hücresi",
+     "defense cell",
+     0.14,
+     0.44,
+     -200,
+     -300
+    ],
+    [
+     "nor",
+     "37 °C",
+     "37 °C",
+     0.64,
+     0.97,
+     120,
+     -330
+    ],
+    [
+     "sic",
+     "40 °C",
+     "40 °C",
+     0.64,
+     0.97,
+     120,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.18,
+     "isik"
+    ],
+    [
+     0.36,
+     "vurus"
+    ],
+    [
+     0.5,
+     "vurus"
+    ],
+    [
+     0.64,
+     "islak"
+    ]
+   ],
+   "sayac": [
+    [
+     0.76,
+     0.98,
+     [
+      "200 kat",
+      "daha az virüs"
+     ],
+     [
+      "200×",
+      "less virus"
+     ]
+    ]
    ]
   },
   "v5": {
@@ -100,6 +506,52 @@
    "en": [
     "When the danger passes, the thermostat drops back.",
     "Vessels open wide and sweat pours out. Your body dumps its heat."
+   ],
+   "etiket": [
+    [
+     "dam",
+     "genişleyen damar",
+     "widening vessel",
+     0.44,
+     0.62,
+     60,
+     330
+    ],
+    [
+     "ter",
+     "ter",
+     "sweat",
+     0.72,
+     0.97,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "tik"
+    ],
+    [
+     0.15,
+     "tik"
+    ],
+    [
+     0.22,
+     "tik"
+    ],
+    [
+     0.38,
+     "vurus"
+    ],
+    [
+     0.58,
+     "islak"
+    ],
+    [
+     0.72,
+     "islak"
+    ]
    ]
   },
   "v6": {
@@ -110,6 +562,65 @@
    "en": [
     "Fever medicine doesn't kill germs. It cuts prostaglandin, so the thermostat comes down.",
     "If the fever is mild and you feel fine otherwise, you may not need it."
+   ],
+   "etiket": [
+    [
+     "ilc",
+     "ilaç",
+     "medicine",
+     0.02,
+     0.14,
+     -200,
+     -250
+    ],
+    [
+     "enz",
+     "prostaglandin üreten enzim",
+     "enzyme making prostaglandin",
+     0.24,
+     0.44,
+     60,
+     330
+    ],
+    [
+     "trm",
+     "ayar iniyor",
+     "turned down",
+     0.58,
+     0.76,
+     -120,
+     300
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "yirt"
+    ],
+    [
+     0.26,
+     "tik"
+    ],
+    [
+     0.3,
+     "tik"
+    ],
+    [
+     0.34,
+     "tik"
+    ],
+    [
+     0.48,
+     "vurus"
+    ],
+    [
+     0.6,
+     "tik"
+    ],
+    [
+     0.68,
+     "tik"
+    ]
    ]
   },
   "v7": {
@@ -120,7 +631,104 @@
    "en": [
     "In a baby three months or younger, even thirty-eight degrees means see a doctor.",
     "A stiff neck or confusion? Call emergency services."
-   ]
+   ],
+   "etiket": [
+    [
+     "ens",
+     "ense sertliği",
+     "stiff neck",
+     0.66,
+     0.97,
+     -160,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "tik"
+    ],
+    [
+     0.16,
+     "tik"
+    ],
+    [
+     0.28,
+     "vurus"
+    ],
+    [
+     0.58,
+     "vurus"
+    ],
+    [
+     0.72,
+     "vurus"
+    ]
+   ],
+   "sayac": [
+    [
+     0.18,
+     0.46,
+     [
+      "38 °C",
+      "3 aylık ya da daha küçük bebek"
+     ],
+     [
+      "38 °C",
+      "baby three months or younger"
+     ],
+     "#ff8a4a"
+    ],
+    [
+     0.76,
+     0.98,
+     [
+      "112",
+      "hemen ara"
+     ],
+     [
+      "Call for help",
+      "right away"
+     ],
+     "#ff5a3c"
+    ]
+   ],
+   "yakin": false
   }
- }
+ },
+ "baslik": {
+  "tr": "Ateşini mikrop değil, beynin yükseltir 🌡️ #shorts",
+  "en": "Your brain turns up the fever, not the germ 🌡️ #shorts"
+ },
+ "aciklama": {
+  "tr": "Mikrop girince beynindeki termostat yeni bir hedef koyar. Neden üşürsün, neden titrersin, kalp, karaciğer ve böbrekler ne yapar, ateş ne işe yarar ve ateş düşürücü nasıl çalışır? Hepsi 3B animasyonla.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Bilgilendirme amaçlıdır, tıbbi tavsiye değildir.\nKaynaklar: PMC6047205 (interlökinler, beyin damarlarında prostaglandin, titreme), PMC7122269 (ayarın düşmesi, damar genişlemesi ve ter), PMC4786079 (enerji, bağışıklık hücreleri, çocuk felci virüsü), PMC4511462 (nabız ve soluk), PMC398432 (hepsidin ve demir), MedlinePlus 000982 (su kaybı, koyu idrar), PMC10851038 (ateş düşürücüler), MedlinePlus 003090 (ne zaman doktora gidilir).",
+  "en": "When a germ gets in, the thermostat in your brain picks a new target. Why you feel cold and shiver, what your heart, liver and kidneys do, what fever is good for, and how fever medicine works. All in 3D animation.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. For information only, not medical advice.\nSources: PMC6047205 (interleukins, prostaglandin in brain vessels, shivering), PMC7122269 (set point falling, vessels widening, sweat), PMC4786079 (energy, immune cells, poliovirus), PMC4511462 (heart rate and breathing), PMC398432 (hepcidin and iron), MedlinePlus 000982 (water loss, dark urine), PMC10851038 (fever medicines), MedlinePlus 003090 (when to see a doctor)."
+ },
+ "etiketler": {
+  "tr": [
+   "ateş",
+   "neden ateşimiz çıkar",
+   "hipotalamus",
+   "ateş düşürücü",
+   "bağışıklık",
+   "titreme",
+   "insan vücudu",
+   "biyoloji",
+   "3d animasyon",
+   "kozmos lab"
+  ],
+  "en": [
+   "fever",
+   "why do we get a fever",
+   "hypothalamus",
+   "fever medicine",
+   "immune system",
+   "shivering",
+   "human body",
+   "biology",
+   "3d animation",
+   "kozmos lab"
+  ]
+ },
+ "ton": 0
 }

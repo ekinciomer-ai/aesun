@@ -10,6 +10,44 @@
    "en": [
     "A heart attack usually starts with a tiny tear.",
     "Not in the heart, but in the wall of an artery that feeds it."
+   ],
+   "etiket": [
+    [
+     "kor",
+     "koroner damar",
+     "coronary artery",
+     0.05,
+     0.26,
+     -120,
+     -330
+    ],
+    [
+     "yir",
+     "yırtık",
+     "tear",
+     0.74,
+     0.97,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.03,
+     "vurus"
+    ],
+    [
+     0.2,
+     "vurus"
+    ],
+    [
+     0.42,
+     "islak"
+    ],
+    [
+     0.68,
+     "yirt"
+    ]
    ]
   },
   "v2": {
@@ -20,6 +58,40 @@
    "en": [
     "Your heart muscle needs blood too. The coronary arteries deliver it.",
     "Over the years, a fatty plaque can build up in their walls."
+   ],
+   "etiket": [
+    [
+     "kor",
+     "koroner damar",
+     "coronary artery",
+     0.12,
+     0.36,
+     -160,
+     -420
+    ],
+    [
+     "plk",
+     "plak",
+     "plaque",
+     0.76,
+     0.97,
+     -40,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.05,
+     "isik"
+    ],
+    [
+     0.5,
+     "islak"
+    ],
+    [
+     0.7,
+     "islak"
+    ]
    ]
   },
   "v8": {
@@ -30,6 +102,54 @@
    "en": [
     "Inside, the plaque is soft, packed with fat and immune cells.",
     "A thin cap holds it in. In the riskiest ones, it is under sixty-five microns."
+   ],
+   "etiket": [
+    [
+     "ici",
+     "yağ ve hücreler",
+     "fat and cells",
+     0.08,
+     0.36,
+     40,
+     330
+    ],
+    [
+     "kpk",
+     "ince kapak",
+     "thin cap",
+     0.56,
+     0.7,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "islak"
+    ],
+    [
+     0.5,
+     "tik"
+    ],
+    [
+     0.74,
+     "vurus"
+    ]
+   ],
+   "sayac": [
+    [
+     0.7,
+     0.97,
+     [
+      "<65 mikron",
+      "en tehlikeli kapak"
+     ],
+     [
+      "<65 microns",
+      "the riskiest cap"
+     ]
+    ]
    ]
   },
   "v3": {
@@ -40,6 +160,52 @@
    "en": [
     "One day the cap tears, and the core touches your blood.",
     "Your body reads it as a wound. Platelets rush in and stick."
+   ],
+   "etiket": [
+    [
+     "kap",
+     "kapak yırtıldı",
+     "torn cap",
+     0.22,
+     0.44,
+     60,
+     -330
+    ],
+    [
+     "trm",
+     "trombosit",
+     "platelet",
+     0.62,
+     0.95,
+     60,
+     -300
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "yirt"
+    ],
+    [
+     0.2,
+     "patla"
+    ],
+    [
+     0.45,
+     "islak"
+    ],
+    [
+     0.6,
+     "tik"
+    ],
+    [
+     0.7,
+     "tik"
+    ],
+    [
+     0.8,
+     "tik"
+    ]
    ]
   },
   "v4": {
@@ -50,6 +216,40 @@
    "en": [
     "The clot grows until it blocks the artery.",
     "Beyond the blockage, the muscle gets no more oxygen."
+   ],
+   "etiket": [
+    [
+     "pht",
+     "pıhtı",
+     "clot",
+     0.18,
+     0.5,
+     80,
+     -330
+    ],
+    [
+     "bos",
+     "kan gelmiyor",
+     "no blood",
+     0.74,
+     0.97,
+     -40,
+     300
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "islak"
+    ],
+    [
+     0.45,
+     "vurus"
+    ],
+    [
+     0.7,
+     "vurus"
+    ]
    ]
   },
   "v5": {
@@ -60,6 +260,58 @@
    "en": [
     "Starved cells run out of energy and stop squeezing.",
     "After about twenty minutes, they start to die. The inner layer goes first."
+   ],
+   "etiket": [
+    [
+     "huc",
+     "kas hücresi",
+     "muscle cell",
+     0.05,
+     0.3,
+     60,
+     -330
+    ],
+    [
+     "ici",
+     "ilk zarar",
+     "first damage",
+     0.8,
+     0.97,
+     40,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.05,
+     "vurus"
+    ],
+    [
+     0.3,
+     "isik"
+    ],
+    [
+     0.52,
+     "vurus"
+    ],
+    [
+     0.7,
+     "vurus"
+    ]
+   ],
+   "sayac": [
+    [
+     0.52,
+     0.78,
+     [
+      "≈20 dakika",
+      "hücreler ölmeye başlar"
+     ],
+     [
+      "≈20 minutes",
+      "until cells start to die"
+     ]
+    ]
    ]
   },
   "v11": {
@@ -70,7 +322,55 @@
    "en": [
     "Pain nerves from your heart and arm meet in the same part of the spinal cord.",
     "Your brain can mix them up. That's why your arm or jaw may hurt."
-   ]
+   ],
+   "etiket": [
+    [
+     "bul",
+     "aynı yol",
+     "shared pathway",
+     0.28,
+     0.44,
+     -100,
+     -330
+    ],
+    [
+     "kolu",
+     "kol ağrısı",
+     "arm pain",
+     0.68,
+     0.97,
+     -60,
+     330
+    ],
+    [
+     "cene",
+     "çene ağrısı",
+     "jaw pain",
+     0.76,
+     0.97,
+     -60,
+     -240
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "isik"
+    ],
+    [
+     0.3,
+     "vurus"
+    ],
+    [
+     0.6,
+     "vurus"
+    ],
+    [
+     0.7,
+     "vurus"
+    ]
+   ],
+   "yakin": false
   },
   "v12": {
    "tr": [
@@ -80,7 +380,64 @@
    "en": [
     "Your body sounds the alarm. Adrenaline in the blood can rise about fivefold.",
     "The heart speeds up and wants more oxygen, but the artery is shut."
-   ]
+   ],
+   "etiket": [
+    [
+     "adrenal",
+     "adrenalin",
+     "adrenaline",
+     0.28,
+     0.44,
+     60,
+     -330
+    ],
+    [
+     "tik",
+     "kapalı damar",
+     "blocked artery",
+     0.74,
+     0.97,
+     40,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "isik"
+    ],
+    [
+     0.3,
+     "islak"
+    ],
+    [
+     0.56,
+     "vurus"
+    ],
+    [
+     0.66,
+     "vurus"
+    ],
+    [
+     0.76,
+     "vurus"
+    ]
+   ],
+   "sayac": [
+    [
+     0.4,
+     0.64,
+     [
+      "≈5 kat",
+      "kandaki adrenalin"
+     ],
+     [
+      "≈5×",
+      "adrenaline in the blood"
+     ]
+    ]
+   ],
+   "yakin": false
   },
   "v13": {
    "tr": [
@@ -90,7 +447,46 @@
    "en": [
     "A weakened heart can't pump enough. Blood backs up in the lungs, and you run short of breath.",
     "Your kidneys hold on to salt and water, which adds to the load."
-   ]
+   ],
+   "etiket": [
+    [
+     "aks",
+     "sıvı birikiyor",
+     "fluid builds up",
+     0.26,
+     0.46,
+     -40,
+     330
+    ],
+    [
+     "bobs",
+     "tuz ve su",
+     "salt and water",
+     0.66,
+     0.88,
+     -20,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.05,
+     "vurus"
+    ],
+    [
+     0.18,
+     "islak"
+    ],
+    [
+     0.56,
+     "islak"
+    ],
+    [
+     0.8,
+     "islak"
+    ]
+   ],
+   "yakin": false
   },
   "v9": {
    "tr": [
@@ -100,6 +496,62 @@
    "en": [
     "Dying muscle cells leak a protein called troponin into the blood.",
     "A blood test can pick it up two to three hours later."
+   ],
+   "etiket": [
+    [
+     "hcr",
+     "ölen hücre",
+     "dying cell",
+     0.04,
+     0.2,
+     60,
+     -250
+    ],
+    [
+     "trp",
+     "troponin",
+     "troponin",
+     0.24,
+     0.5,
+     100,
+     -300
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "yirt"
+    ],
+    [
+     0.2,
+     "islak"
+    ],
+    [
+     0.6,
+     "tik"
+    ],
+    [
+     0.7,
+     "tik"
+    ],
+    [
+     0.8,
+     "isik"
+    ]
+   ],
+   "sayac": [
+    [
+     0.6,
+     0.97,
+     [
+      "2–3 saat",
+      "kanda görülmesi"
+     ],
+     [
+      "2–3 hours",
+      "to show up in blood"
+     ]
+    ]
    ]
   },
   "v6": {
@@ -110,6 +562,57 @@
    "en": [
     "Doctors open the artery with a balloon and leave a stent inside.",
     "The sooner, the better. Where muscle died, a scar remains."
+   ],
+   "etiket": [
+    [
+     "bln",
+     "balon",
+     "balloon",
+     0.14,
+     0.32,
+     60,
+     -330
+    ],
+    [
+     "stn",
+     "stent",
+     "stent",
+     0.4,
+     0.6,
+     60,
+     -330
+    ],
+    [
+     "yar",
+     "yara dokusu",
+     "scar tissue",
+     0.8,
+     0.97,
+     -160,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.04,
+     "islak"
+    ],
+    [
+     0.18,
+     "patla"
+    ],
+    [
+     0.38,
+     "islak"
+    ],
+    [
+     0.62,
+     "vurus"
+    ],
+    [
+     0.72,
+     "isik"
+    ]
    ]
   },
   "v7": {
@@ -120,7 +623,81 @@
    "en": [
     "Chest pressure that won't go away, a cold sweat, short of breath? Don't wait.",
     "Don't drive yourself. Call emergency services right away."
-   ]
+   ],
+   "etiket": [],
+   "efekt": [
+    [
+     0.04,
+     "vurus"
+    ],
+    [
+     0.2,
+     "vurus"
+    ],
+    [
+     0.36,
+     "islak"
+    ],
+    [
+     0.56,
+     "vurus"
+    ],
+    [
+     0.7,
+     "vurus"
+    ]
+   ],
+   "sayac": [
+    [
+     0.62,
+     0.98,
+     [
+      "112",
+      "araba kullanma"
+     ],
+     [
+      "Call for help",
+      "don't drive yourself"
+     ],
+     "#ff5a3c"
+    ]
+   ],
+   "yakin": false
   }
- }
+ },
+ "baslik": {
+  "tr": "Kalp krizi minik bir yırtıkla başlar 🫀 #shorts",
+  "en": "A heart attack starts with a tiny tear 🫀 #shorts"
+ },
+ "aciklama": {
+  "tr": "Koroner damardaki plak yırtılınca pıhtı damarı kapatır ve kalp kası oksijensiz kalır. Kol neden ağrır, beyin, akciğerler, böbrekler ve böbrek üstü bezleri ne yapar, doktor damarı nasıl açar? Hepsi 3B animasyonla.\n\nGöğüste geçmeyen baskı, soğuk ter ya da nefes darlığında 112'yi ara.\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Bilgilendirme amaçlıdır, tıbbi tavsiye değildir.\nKaynaklar: MedlinePlus 000195 (kalp krizi, belirtiler, balon ve stent), PMC1768577 (plak yırtılması, 65 mikrondan ince kapak), PMC7560937 ve JCI 62874 (yirmi dakika, zararın içten başlaması, yara dokusu), MSD Manual (yansıyan ağrı, kalp yetersizliğinde akciğer ve böbrek), Circulation, \"Catecholamines in Myocardial Ischemia\" (adrenalin), MedlinePlus (troponin testi).",
+  "en": "When a plaque in a coronary artery tears, a clot shuts the artery and the heart muscle runs out of oxygen. Why the arm hurts, what the brain, lungs, kidneys and adrenal glands do, and how doctors open the artery. All in 3D animation.\n\nChest pressure that will not go away, a cold sweat or shortness of breath: call emergency services.\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. For information only, not medical advice.\nSources: MedlinePlus 000195 (heart attack, symptoms, balloon and stent), PMC1768577 (plaque rupture, caps under 65 microns), PMC7560937 and JCI 62874 (twenty minutes, inner layer first, scar tissue), MSD Manual (referred pain, lungs and kidneys in heart failure), Circulation, \"Catecholamines in Myocardial Ischemia\" (adrenaline), MedlinePlus (troponin test)."
+ },
+ "etiketler": {
+  "tr": [
+   "kalp krizi",
+   "kalp",
+   "koroner damar",
+   "plak",
+   "stent",
+   "kalp krizi belirtileri",
+   "insan vücudu",
+   "biyoloji",
+   "3d animasyon",
+   "kozmos lab"
+  ],
+  "en": [
+   "heart attack",
+   "heart",
+   "coronary artery",
+   "plaque",
+   "stent",
+   "heart attack symptoms",
+   "human body",
+   "biology",
+   "3d animation",
+   "kozmos lab"
+  ]
+ },
+ "ton": -1
 }

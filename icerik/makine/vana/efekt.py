@@ -18,7 +18,7 @@ su(T[5], D[5], .20, lambda u: 1 - .8 * u); vizilti(T[5] + .5 * D[5], .5 * D[5]);
 su(T[6], D[6], .22, lambda u: .15 + .85 * np.clip((u - .4) / .35, 0, 1)); z = KE(6, 'yay', 0, .45); esne(z, .7, .3, 180, 220); ekle(metal([620, 1240, 1870], .6, 7), z, .3); onay(KE(6, 'sıcak', 0, .75), .25)
 cirt(T[7] + .05 * D[7], 8, .1, .5); z = KE(7, 'kapsül', 0, .3); esne(z, .5, .22, 200, 90); esne(z + .16 * D[7], .5, .22, 220, -80); onay(KE(7, 'yani', 0, .6), .25)
 ekle(cizik(.6), T[8] + .7, .22, .3); q = tt(2.2); ekle(np.sin(2 * np.pi * np.cumsum(260 + 340 * q / 2.2) / SR) * np.sin(np.pi * q / 2.2), T[8] + 1.2, .09); ekle(bip(780, .25), T[8] + .55 * D[8], .3); ekle(bip(1040, .25), KE(8, 'geç', 0, .85), .35); su(T[8], D[8], .07)
-z = KE(9, 'çubuk', 0, .4); ekle(bip(880, .2), T[9] + .2, .25); ekle(vur(140, .2), z + .1 * D[9], .6); ekle(tik(), z + .1 * D[9], .6); piksel(z + .24 * D[9]); onay(KE(9, 'elektrik', 0, .7), .3)
+z = KE(9, 'milimetrenin', 0, .4); ekle(bip(880, .2), T[9] + .2, .25); ekle(vur(140, .2), z + .1 * D[9], .6); ekle(tik(), z + .1 * D[9], .6); piksel(z + .24 * D[9]); onay(KE(9, 'elektrik', 0, .7), .3)
 ekle(hus(1.3, 500, 4500), T[10] + .05, .35); cirt(T[10] + .1, 9, .1, .15); ekle(hus(1.4, 150, 1200), KE(10, 'sıcak', 0, .35), .3); z = KE(10, 'erken', 0, .85); ekle(vur(70, .5), z, .6); olmaz(z, .3)
 for z in (0, .7): ekle(bip(880, .35) + .5 * bip(1320, .35), T[11] + z, .22)
 ruzgar(T[11], D[11], .15); cirt(T[11] + .3 * D[11], 5, .12, .5); z = KE(11, 'kar', 0, .6); cirt(z - .06 * D[11], 5, .1, .5); ekle(metal([1318, 1975, 2637], 1.2, 4), z + .1 * D[11], .25); kapanis_s(12)

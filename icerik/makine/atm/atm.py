@@ -10,7 +10,7 @@ def Q(i, b, n=0, v=.5):
     z = [w['a'] for g in _AL for w in g['w'] if T0[i] - .02 <= w['a'] < T0[i + 1] and w['t'].lower().replace('i̇', 'i').startswith(b)]
     if len(z) <= n: print('NOT: kelime yok', i, b); return v
     return (z[n] - T0[i]) / D[i]
-q0 = Q(0, 'yapış', 0, .45) - .10; q1 = Q(1, 'aslında'); q5a = Q(5, 'en', 0, .3); q5b = Q(5, 'geri', 0, .6); q6a = Q(6, 'tek'); q6b = Q(6, 'çift', 0, .7); q7a = Q(7, 'yapışık', 0, .4); q7b = Q(7, 'yenisini', 0, .75); q8a = Q(8, 'sayı', 0, .45); q8b = Q(8, 'kapak', 0, .8); q10a = Q(10, 'birçok', 0, .4); q10b = Q(10, 'içeri', 0, .8); q11 = Q(11, 'öbür', 0, .3); q11b = Q(11, 'kart', 0, .55)
+q0 = Q(0, 'yapış', 0, .45) - .10; q1 = Q(1, 'aslında'); q5a = Q(5, 'en', 0, .3); q5b = Q(5, 'geri', 0, .6); q6a = Q(6, 'tek'); q6b = Q(6, 'çift', 0, .7); q7a = Q(7, 'yapışık', 0, .4); q7b = Q(7, 'yenisini', 0, .75); q8a = Q(8, 'sayı', 0, .45); q8b = Q(8, 'kapak', 0, .8); q10a = Q(10, 'birçok', 0, .4); q10b = Q(10, 'içeri', 0, .8); q11 = Q(11, 'tuşların', 0, .3); q11b = Q(11, 'kart', 0, .55)
 def ham(t):
     """set 0 sokak · 1 kesit · 2 büyük silindirler · 3 kapalı kasa · 5 1967 | par: [(kutu, tau, adet, ayıkla)] tau: çekme anından beri sn · dst: tepsideki para · cik: deste çıkışı · kpk · mk: makas"""
     i, u, s = seg(t); d = dict(i=i, u=u, s=s, set=1, par=[], dst=0, cik=0., kpk=0., mk=0., don=0., big=[], kalk=0., alarm=0., ayk=0, kol=0., sars=0.); T = D[i]
@@ -23,10 +23,10 @@ def ham(t):
     elif i == 2: d.update(set=3 if u < .42 else 1, don=.35 - .5 * u)
     elif i == 3: d.update(dst=3)
     elif i == 4: d.update(par=[(k, s - .25 * T - n * .18 * T, 1, 0) for n, k in enumerate((0, 1, 2, 1))], dst=0)
-    elif i == 5: d.update(par=[(1, .5 * sm(q5a - .12, q5a + .06, u) + .4 * sm(q5b - .04, q5b + .16, u) + max(0, u - q5b - .2) * T * .55, 1, 0)])
+    elif i == 5: d.update(par=[(1, .5 * sm(q5a - .12, q5a + .06, u) + .4 * sm(q5b - .04, q5b + .16, u) + max(0, u - q5b - .18) * T * .26, 1, 0)])
     elif i == 6: a = q6a - .06; b = q6b - .06; d.update(set=2, big=[(lerp(-44, 44, (u - a) / (b - a - .02)), 1), (lerp(-44, 32, (u - b) / (1 - b)), 2)])
     elif i == 7:
-        d.update(par=[(2, .9 + s * .62, 2, 1), (1, (u - q7b + .14) * T, 1, 0)], mk=sm(.18, .28, u) * (1 - sm(q7b - .02, q7b + .06, u)), alarm=1. if .2 < u < q7b else 0.)
+        d.update(par=[(2, .9 + s * .62, 2, 1), (1, (u - q7b + .14) * T, 1, 0)], mk=sm(.01, .09, u) * (1 - sm(q7b - .02, q7b + .06, u)), alarm=1. if .2 < u < q7b else 0.)
     elif i == 8: d.update(par=[(1, s + 1.4 - .42 * n, 1, 0) for n in range(5)], cik=sm(q8a + .08, .97, u) if u > q8a else 0., kpk=sm(q8a, q8a + .12, u))
     elif i == 9: d.update(set=5, kol=sm(.1, .4, u))
     elif i == 10: d.update(set=0, cik=1 - sm(q10b - .08, min(.97, q10b + .12), u), kpk=1 - sm(.93, 1, u))

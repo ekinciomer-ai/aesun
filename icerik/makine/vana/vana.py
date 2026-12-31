@@ -10,7 +10,7 @@ def Q(i, b, n=0, v=.5):
     z = [w['a'] for g in _AL for w in g['w'] if T0[i] - .02 <= w['a'] < T0[i + 1] and w['t'].lower().replace('i̇', 'i').startswith(b)]
     if len(z) <= n: print('NOT: kelime yok', i, b); return v
     return (z[n] - T0[i]) / D[i]
-q0 = Q(0, '5', 0, .3); q1 = Q(1, 'aslında'); q4a = Q(4, 'kapsül', 0, .3); q4b = Q(4, 'çubuğu', 0, .7); q6a = Q(6, 'sıvı', 0, .3); q6b = Q(6, 'yay', 0, .45); q7a = Q(7, 'kapsül', 0, .3); q8b = Q(8, 'soğuk', 0, .4); q8c = Q(8, 'kapat', 0, .85); q9 = Q(9, 'çubuk', 0, .4); q10a = Q(10, 'sıcak', 0, .35); q10b = Q(10, 'erken', 0, .85); q11 = Q(11, 'kar', 0, .6)
+q0 = Q(0, '5', 0, .3); q1 = Q(1, 'aslında'); q4a = Q(4, 'kapsül', 0, .3); q4b = Q(4, 'çubuğu', 0, .7); q6a = Q(6, 'sıvı', 0, .3); q6b = Q(6, 'yay', 0, .45); q7a = Q(7, 'kapsül', 0, .3); q8b = Q(8, 'soğuk', 0, .4); q8c = Q(8, 'kapat', 0, .85); q9 = Q(9, 'milimetrenin', 0, .4); q10a = Q(10, 'sıcak', 0, .35); q10b = Q(10, 'erken', 0, .85); q11 = Q(11, 'kar', 0, .6)
 def ham(t):
     """set 0 oda · 1 kesit · 3 kapalı vana | w: kapsül sıcaklığı 0-1 · kd: kapsül yüksekliği (ayar) · v: başlıktaki sayı · per: perde 0 açık-1 örtülü"""
     i, u, s = seg(t); d = dict(i=i, u=u, s=s, set=1, w=0., kd=0., v=3., per=0., don=0., adam=1, sars=0., bavul=0)

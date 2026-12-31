@@ -36,7 +36,7 @@ def hibrit(im, f, k):
     elif i == 5: return ara(im, 'hologram', f, s, .5 * d, .5 * d + .6, 'yan')
     elif i == 7: g = KE(7, 'kapsül', 0, .3) + .33 * d; return ara(im, 'ukiyoe', f, s, g, g + .6, 'capraz')
     elif i == 8: return ara(im, 'tahta', f, s, .7, 1.35, 'yan')
-    elif i == 9: g = KE(9, 'çubuk', 0, .4) + .24 * d; return ara(im, 'piksel', f, s, g, g + .5, 'piksel')
+    elif i == 9: g = KE(9, 'milimetrenin', 0, .4) + .24 * d; return ara(im, 'piksel', f, s, g, g + .5, 'piksel')
     elif i == 12: return montaj(im, f, s, d)
     return im
 def grafik(L, q, p):
@@ -76,7 +76,7 @@ def katman(L, f, k):
         if g < s < h: x, y = N('kapsul'); L.ciz(lambda c: okdik(c, min(1000, x + 190), y + 90 * (1 if k['kd'] > 0 else -1), y - 90 * (1 if k['kd'] > 0 else -1), cik, MAVI, t))
     elif i == 8: grafik(L, B(.25, .4), cl((s - .9) / max(.5, Q('geç', 0, .85) - .6)))
     elif i == 9:
-        g = Q('çubuk', 0, .4); e = Q('elektrik', 0, .7); q = B(.2, .35); sayac(L, '+1 °C' if s < g else '0,2 mm', 'oda ısındı' if s < g else 'çubuk yalnızca bu kadar iner', TURC if s < g else SARI, q * (s < e - .05), 70, 150); damga(L, 'ELEKTRİK YOK, PİL YOK', YES, B(e, .3), 80, 84)
+        g = Q('milimetrenin', 0, .4); e = Q('elektrik', 0, .7); q = B(.2, .35); sayac(L, '+1 °C' if s < g else '0,2 mm', 'oda ısındı' if s < g else 'çubuk yalnızca bu kadar iner', TURC if s < g else SARI, q * (s < e - .05), 70, 150); damga(L, 'ELEKTRİK YOK, PİL YOK', YES, B(e, .3), 80, 84)
         if s < e: damga(L, 'hareket büyütülerek gösterildi', BEY, B(g + .3, .3), 1290, 44, 80)
     elif i == 10:
         g = Q('sıcak', 0, .35); h = Q('erken', 0, .85); damga(L, 'ÜSTÜNÜ ÖRTME', KIR, B(.2, .3) * (s < g - .05), 80, 110); damga(L, 'SICAK HAVA BURADA KALIR', TURC, B(g, .3) * (s < h - .3), 80, 80); damga(L, 'ERKEN KAPANIR', KIR, B(h - .25, .3), 80, 104); x, y = N('bas'); q = B(g + .3, .4)

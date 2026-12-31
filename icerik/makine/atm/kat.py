@@ -51,7 +51,7 @@ def katman(L, f, k):
     elif i == 1:
         g = Q('aslında'); q = B(.15, .3) * (s < g - .1); damga(L, 'SAYIYI MI OKUYOR?', BEY, q, 80, 92); x = B(max(.5, Q('sanırsın') - .1), .25) * (s < g - .1)
         if x > 0: L.ciz(lambda c: carpi(c, 540, 145, 115, x))
-        damga(L, 'KALINLIĞI ÖLÇÜYOR!', YES, B(Q('kalınlığı', 0, .75), .3), 80, 92); etiket(L, N('ara'), 60, 1260, 'Kâğıt para', '', B(g + .7) * (.40 < (s - g) / (d - g) < 1), SARI, 56)
+        damga(L, 'KALINLIĞI ÖLÇÜYOR!', YES, B(Q('kalınlığına', 0, .75), .3), 80, 92); etiket(L, N('ara'), 60, 1260, 'Kâğıt para', '', B(g + .7) * (.40 < (s - g) / (d - g) < 1), SARI, 56)
     elif i == 3:
         etiket(L, N('kutu'), 560, 1290, 'Para kutuları', '', B(Q('para')), YES, 54); etiket(L, N('emici2'), 40, 1040, 'Lastik emiciler', '', B(Q('lastik')), KIR, 54); etiket(L, N('bant'), 40, 1290, 'Taşıma bandı', '', B(Q('bant')), MAVI, 54); etiket(L, N('tepsi'), 60, 380, 'Tepsi', '', B(Q('tepsi', 0, .85) - .2), TRK, 54)
     elif i == 4:
@@ -66,7 +66,7 @@ def katman(L, f, k):
             if v > .02: rr(c, 110, 225, max(44, 860 * min(1, v / 2.08)), 70, 20); c.set_source_rgba(*ren, q); c.fill()
             c.set_source_rgba(1, 1, 1, .9 * q); c.set_line_width(5); c.move_to(540, 212); c.line_to(540, 308); c.stroke()
         if q > 0: L.ciz(fn); L.yazi('ÇİFT PARA: 2 KAT!' if v > 1.3 else ('TEK PARA' if v > .3 else 'ARALIK'), 540, 150, 84, ren, q, 900, 'mm')
-        etiket(L, N('ust'), 60, 1290, 'Üst silindir kalkar', '', B(Q('üstteki', 0, .4)) * (s < Q('çift', 0, .7)), SARI, 54)
+        etiket(L, N('ust'), 60, 1290, 'Silindir açılır', '', B(Q('tek')) * (s < Q('çift', 0, .7)), SARI, 54)
     elif i == 7:
         g = Q('yenisini', 0, .75); damga(L, 'YAPIŞIK! KENARA AYIR', KIR, B(.25, .3) * (s < g - .2), 80, 84); etiket(L, N('ayik'), 420, 1290, 'Ayıklama kutusu', '', B(Q('ayrı', 0, .45)) * (s < g - .1), KIR, 54); damga(L, 'YERİNE YENİSİ', YES, B(g, .3), 80, 108)
     elif i == 8:
@@ -78,7 +78,7 @@ def katman(L, f, k):
         if q > 0: L.ciz(lambda c: (panel(c, 390, 60, 300, 300, q, SARI), c.set_source_rgba(1, 1, 1, .18 * q), c.arc(540, 210, 110, 0, 7), c.fill(), c.set_source_rgba(*SARI, q), c.move_to(540, 210), c.arc(540, 210, 110, -math.pi / 2, -math.pi / 2 + 6.283 * (1 - p)), c.close_path(), c.fill()))
         damga(L, 'GERİ ÇEKİLİR', KIR, B(h - .1, .25), 80, 110)
     elif i == 11:
-        h = Q('kart', 0, .55); damga(L, 'TUŞLARI ELİNLE KAPAT', YES, B(Q('öbür', 0, .3), .3) * (s < h - .05), 80, 88); damga(L, 'YUVA OYNUYORSA TAKMA', KIR, B(h, .3), 80, 86); x, y = N('kartY'); q = B(Q('takma', 0, .85) - .1, .25)
+        h = Q('kart', 0, .55); damga(L, 'TUŞLARI ELİNLE KAPAT', YES, B(Q('tuşların', 0, .3), .3) * (s < h - .05), 80, 88); damga(L, 'YUVA OYNUYORSA TAKMA', KIR, B(h, .3), 80, 86); x, y = N('kartY'); q = B(Q('takma', 0, .85) - .1, .25)
         if q > 0: L.ciz(lambda c: carpi(c, x, y, 150, q, 28))
         uyari(L, s)
     elif i == 12: kapanis(L, s)

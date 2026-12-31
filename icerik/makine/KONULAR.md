@@ -23,8 +23,8 @@ Yayınlanan ya da üretilen bölüm "Durum" sütununa yazılır. Aynı mekanizma
 | 17 | Mutfak tartısı | Bir tutam tuzu nasıl hisseder | planlı 30.12.2026 13:00 |
 | 18 | Yangın tüpü | Pimi çekince ne olur | planlı 31.12.2026 13:00 |
 | 19 | Manuel vites (senkromeç) | Dişliler neden kırılmaz | planlı 31.12.2026 19:00 |
-| 20 | Bankamatik | Parayı yanlış saymadan nasıl verir | |
-| 21 | Termostatik radyatör vanası | Elektriksiz sıcaklığı nasıl ayarlar | |
+| 20 | Bankamatik | Parayı yanlış saymadan nasıl verir | üretimde (`atm/`, 1.01.2027 13:00) |
+| 21 | Termostatik radyatör vanası | Elektriksiz sıcaklığı nasıl ayarlar | üretimde (`vana/`, 1.01.2027 19:00) |
 | 22 | Marş motoru | 2 saniyede dev motoru kim döndürür | |
 | 23 | Şerit metre | Bırakınca neden fırlayıp geri sarılır | |
 | 24 | Mürekkep püskürtmeli yazıcı | Noktaları saç telinden ince nasıl atar | |

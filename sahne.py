@@ -1,428 +1,342 @@
-# Deney 02: bir çubuğun gölgesiyle Dünya'nın çevresi. Tek sürekli teras; kur(t) bütün sahneyi t anına getirir.
+# Deney 03: Cavendish'in burulma terazisi. Tek sürekli atölye; kur(t) bütün sahneyi t anına getirir.
 from ortak import *
 Z=json.load(open(YOL+'/zaman.json'));SON=Z['son'];B=lambda k:Z[k][0];S=lambda k:Z[k][1]
-tan=math.tan;rad=math.radians
-NY=1.75;BW=-1.75;TZ0=.15          # kuzey tezgahı üstü
+rad=math.radians;BW=-1.75;TZ0=.15;NY=1.75
 # ---------- malzeme
-kum=mat('kum','#e8c98c',.9,doku='benek',renk2='#d6b070',olcek=4,kabart=.3);tas=mat('tas','#d9cbb0',.8,doku='benek',renk2='#b9a888',olcek=6,kabart=.4);toprak=mat('toprak','#9a6238',.9,doku='benek',renk2='#7c4b29',olcek=5);kaya=mat('kaya','#6f5a50',.9,doku='benek',renk2='#54433c',olcek=5)
-cimen=mat('cimen','#a9cf7a',.85,doku='benek',renk2='#97bf69',olcek=4);su=mat('su','#1f86c9',.12,doku='benek',renk2='#1670b0',olcek=3);deniz=mat('deniz','#2a93d2',.18,doku='benek',renk2='#1b78b8',olcek=2)
-cubuk_m=mat('cubuk','#d99a55',.5,doku='ahsap',renk2='#a86b34',olcek=2);kuc=mat('kuc','#e0341f',.35);huzme=mat('huzme','#ffe49a',.5,saydam=.22,isik=2.5);gsari=mat('gsari','#ffb400',.4,isik=1.6);isin_m=mat('isin_m','#ff9d00',.4,isik=.9)
+kursun=mat('kursun','#7d8794',.42,.75,doku='benek',renk2='#626b77',olcek=3,kabart=.15);kursun2=mat('kursun2','#97a2b0',.35,.8);tel_m=mat('tel','#d8b25a',.25,1);tas=mat('tas','#a79c8c',.85,doku='benek',renk2='#7f7466',olcek=5,kabart=.5)
+suk=mat('suk','#3fa9e8',.08,saydam=.55);kabuk=mat('kabuk','#8a5a38',.8);manto=mat('manto','#e0662a',.7,isik=.25);cekd=mat('cekd','#ff9d1e',.5,isik=1.1);cekic=mat('cekic','#ffe06a',.5,isik=2.2);sicak=mat('sicak','#ff5a1f',.5,isik=1.2)
 def dunya_m():
-    m=mat('dunya','#5fae4a',.45);n=m.node_tree.nodes;l=m.node_tree.links;b=n['Principled BSDF'];tc=n.new('ShaderNodeTexCoord');z=n.new('ShaderNodeTexNoise');z.inputs['Scale'].default_value=9;z.inputs['Detail'].default_value=4
-    c=n.new('ShaderNodeValToRGB');c.color_ramp.interpolation='CONSTANT';c.color_ramp.elements[0].color=ren('#2f8fd0');c.color_ramp.elements[1].color=ren('#6dbb52');c.color_ramp.elements[1].position=.53
+    m=mat('dunya','#5fae4a',.45);n=m.node_tree.nodes;l=m.node_tree.links;b=n['Principled BSDF'];tc=n.new('ShaderNodeTexCoord');z=n.new('ShaderNodeTexNoise');z.inputs['Scale'].default_value=2.4;z.inputs['Detail'].default_value=4
+    c=n.new('ShaderNodeValToRGB');c.color_ramp.interpolation='CONSTANT';c.color_ramp.elements[0].color=ren('#2f8fd0');c.color_ramp.elements[1].color=ren('#6dbb52');c.color_ramp.elements[1].position=.52
     l.new(tc.outputs['Object'],z.inputs[0]);l.new(z.outputs[0],c.inputs[0]);l.new(c.outputs[0],b.inputs['Base Color']);return m
 dunya=dunya_m()
-# ---------- teras
+# ---------- atölye
 kutu('masa',(1.36,.92,.035),(0,.02,-.0175),masa_m,.012);kutu('masa_kenar',(1.34,.90,.05),(0,.02,-.06),ahsap,.006)
 for x in(-.6,.6):
     for y in(-.36,.40):silin('ayak',.028,.68,(x,y,-.42),ahsap,.02)
 kutu('zemin',(7,7,.05),(.5,0,-.785),yer,0)
-kutu('tezgah',(4.0,.62,.04),(.2,NY-.30,.13),ahsap,.008);kutu('tezgah_g',(3.96,.56,.86),(.2,NY-.27,-.33),mat('siva','#f1e2c6',.85,doku='benek',renk2='#e6d3b0',olcek=4,kabart=.3),.01)
-for i in range(6):kutu('kare',(.52,.012,.52),(-1.5+i*.66,NY-.556,-.36),mat('karom'+str(i%3),['#2f8f8b','#e2a63c','#d9663f'][i%3],.35),.006)
+kutu('tezgah',(4.4,.62,.04),(.4,NY-.30,.13),ahsap,.008);kutu('tezgah_g',(4.36,.56,.86),(.4,NY-.27,-.33),mat('siva','#f1e2c6',.85,doku='benek',renk2='#e6d3b0',olcek=4,kabart=.3),.01)
+for i in range(7):kutu('kare',(.52,.012,.52),(-1.5+i*.66,NY-.556,-.36),mat('karom'+str(i%3),['#2f8f8b','#e2a63c','#d9663f'][i%3],.35),.006)
 kutu('bati',(.1,7,3.2),(BW-.05,0,.8),duvar,0).visible_shadow=False;kutu('supurgelik',(.03,7,.12),(BW+.012,0,-.70),beyaz,.005)
-kutu('korkuluk',(.12,5,.9),(2.6,-.6,-.33),mat('siva'),.02);kutu('korkuluk2',(.18,5,.04),(2.6,-.6,.13),ahsap,.008)
-gok=mat('gok2','#7fc4f0',1,isik=1.0);kutu('gokp',(120,.1,110),(0,42,30),gok,0)
-bl=mat('bulut','#ffffff',1,isik=1.5)
-for x,z,s in((-9,13,1.1),(6,15.5,1.5),(13,11,1),(-2,17.5,.9)):
+for n,s,p in(('ka',(4.6,.10,.30),(.4,NY+.05,.30)),('kb',(4.6,.10,.9),(.4,NY+.05,1.95)),('kc',(.55,.10,1.2),(-1.5,NY+.05,.95)),('kd',(.6,.10,1.2),(2.35,NY+.05,.95))):kutu(n,s,p,mat('duvar2','#ebd7b0',.9),0).visible_shadow=False
+for x in(-1.22,-.10,1.0,2.05):kutu('pd',(.035,.05,1.05),(x,NY-.01,.97),beyaz,.004).visible_shadow=False
+for z in(.46,.98,1.49):kutu('py',(3.3,.05,.035),(.415,NY-.01,z),beyaz,.004).visible_shadow=False
+gok=mat('gok2','#7fc4f0',1,isik=1.0);kutu('gokp',(120,.1,110),(0,42,30),gok,0);bl=mat('bulut','#ffffff',1,isik=1.5)
+for x,z,s in((-9,13,1.1),(6,15.5,1.5),(13,11,1),(-2,9.5,.9)):
     for dx,dz,r in((0,0,1),(1.1,-.1,.75),(-1.1,-.15,.7),(.5,.5,.7)):kure('bulut',r*s,(x+dx*s,40,z+dz*s),bl,(1.2,.3,.8))
 bina(-6.5,20,4.5,8.6,bn[1]);bina(-1.2,22,5,7.2,bn[0]);bina(3.8,24,3.6,8.4,bn[2]);bina(-11.5,24,5,10,bn[3]);bina(8.6,22,4,7.0,bn[3]);bina(14,24,5,9,bn[1])
-for i in range(11):calik(-8+i*1.6,11+rn.uniform(-1,1),-2.0+rn.uniform(-.25,.3),1.15)
-bitki(-1.55,.98,-.76,3.0,50);bitki(.58,.34,0,.7);bitki(2.05,NY-.2,.15,1.1)
-kutu('direk',(.05,.05,2.3),(2.15,NY-.05,.4),ahsap,.006)
-a0,a1=V((BW,NY-.1,1.55)),V((2.15,NY-.05,1.5));tel=[a0.lerp(a1,u)-V((0,0,.26*(1-(2*u-1)**2))) for u in np.linspace(0,1,40)];boru('tel',tel,.004,siyah).visible_shadow=False
-for i in range(2,38,4):silin('duy',.010,.02,tel[i]-V((0,0,.012)),siyah,pah=0);kure('ampul',.022,tel[i]-V((0,0,.04)),mat('ampul','#ffe9b8',.3,isik=2),(1,1,1.2),n=16)
-# teleskop
-TL=bos('TL',(-.40,.72,.16));
-for a in(0,2.1,4.2):boru('tlb',[(0,0,-.02),(.24*cos(a+.5),.20*sin(a+.5),-.92)],.010,ahsap,TL)
-TB=bos('TBO',(0,0,.03),TL);TB.rotation_euler=(rad(-52),0,.5);silin('t1',.038,.30,(0,0,.08),mat('beyazp','#f4f1ea',.25),.004,ata=TB) if 0 else silin('t1',.038,.30,(0,0,.08),mat('beyazp','#f4f1ea',.25),ata=TB)
-silin('t2',.046,.05,(0,0,.24),kirmizi if 0 else mat('kirmp','#d5402b',.3),ata=TB);silin('t3',.022,.12,(0,0,-.12),koyu,ata=TB);silin('t4',.040,.015,(0,0,-.06),altin,ata=TB)
+for i in range(11):calik(-8+i*1.6,11+rn.uniform(-1,1),-1.6+rn.uniform(-.25,.3),1.15)
+bitki(-1.55,.98,-.76,3.0,50);bitki(2.35,NY-.2,.15,1.1)
+# askı kirişi
+SOLD=[];CX,CY=0,.05;TU=1.30;RZ=.46;RL=.36;AZ=.37
+kutu('kiris',(1.9,.09,.09),(0,CY,TU+.055),ahsap,.008)
+for s in(-1,1):d_=kutu('direk',(.07,.07,2.1),(s*.90,CY,.32),ahsap,.006);q_=kutu('pay',(.06,.05,.26),(s*.80,CY,TU-.04),koyuah,.005);q_.rotation_euler=(0,s*pi/4,0);SOLD+=[d_,q_] if s<0 else []
+silin('kanca0',.022,.02,(CX,CY,TU),altin);
 # ---------- ışık
-VAR=Euler((rad(38),rad(27),0)).to_matrix()@V((0,0,1))
-GUN=gunes((0,0,0),4.0,.02,(1,.92,.78));GUN.rotation_mode='QUATERNION'
-def gun(v,e=4.0):GUN.rotation_quaternion=V(v).to_track_quat('Z','Y');GUN.data.energy=e
-NK=nokta((0,0,0),0,.012,(1,.86,.6))
-# ---------- ana masa: kadran, çubuk, telefon, levha
-CX,CY=0,-.10;H=.26;DISK=.006
-silin('kadran',.27,DISK,(CX,CY,DISK/2),mat('kadran','#fbf3de',.6),ata=None,n=96)
-boru('kh',[(CX+.262*cos(a),CY+.262*sin(a),DISK) for a in np.linspace(0,2*pi,97)[:-1]],.0022,mat('kirmp'),kapali=True);boru('kh2',[(CX+.17*cos(a),CY+.17*sin(a),DISK) for a in np.linspace(0,2*pi,97)[:-1]],.0009,murekkep,kapali=True)
-def gsaat(u):  # u 0..1 gün: güneş doğudan batıya, arkamızdan
-    a=rad(168-156*u);e=rad(38+20*sin(pi*u));return V((-cos(a)*cos(e),-sin(a)*cos(e),sin(e)))   # a: gölgenin açısı
-for i in range(9):
-    v=gsaat(i/8);a=math.atan2(-v.y,-v.x);yazi('ks',str(8+i),.044,(CX+.215*cos(a),CY+.215*sin(a),DISK+.0004),murekkep,don=(0,0,0),kal=.0002);boru('kc',[(CX+.17*cos(a),CY+.17*sin(a),DISK),(CX+.183*cos(a),CY+.183*sin(a),DISK)],.0014,murekkep)
-silin('yuva',.013,.010,(CX,CY,DISK+.005),altin,pah=.001)
-def cubuk(ad,h,r):
-    o=bos(ad);silin('g',r,h*.88,(0,0,h*.44),cubuk_m,ata=o,pah=0,n=24);silin('u',r*1.02,h*.12,(0,0,h*.94),kuc,ata=o,pah=min(.001,r*.3),n=24);return o
-CB=cubuk('CB',H,.0062)
-LV=bos('LV');kutu('lv',(.30,.012,.085),(0,0,.0425),ahsap,.006,LV);yazi('lvy','GÖZLEMEVİ',.044,(0,-.0068,.0425),murekkep,ata=LV);kutu('lva',(.30,.05,.008),(0,.005,.004),koyuah,.003,LV)
-TF=bos('TF',(.40,-.16,.012));TF.rotation_euler=(rad(58),0,-.10);kutu('tf',(.082,.166,.009),(0,.083,0),siyah,.0042,TF);kutu('tfe',(.075,.158,.0006),(0,.083,.0046),mat('tfek','#12365e',.3,isik=1.0),0,TF)
-kutu('tfs',(.11,.05,.014),(.40,-.145,.007),ahsap,.003)
-YD=(0,0,0)
-TFY=[yazi('tf1','ARKADAŞ',.0190,(0,.138,.0052),mat('byz','#ffffff',.5,isik=1.0),'PatrickHand-Regular',don=YD,kal=.0001,ata=TF),yazi('tf2','800 km güney',.0110,(0,.120,.0052),mat('acks','#9fe0ff',.5,isik=.8),'Fredoka',don=YD,kal=.0001,ata=TF)]
-TFB=silin('tfb',.0125,.0012,(0,.038,.0053),yesil,ata=TF,pah=0);TFG=kure('tfg',.020,(0,.084,.004),dunya,(1,1,.10),TF)
-TFH=[boru('tfh',[(cos(a),sin(a),0) for a in np.linspace(0,2*pi,41)[:-1]],.06,yesil,TF,True) for _ in range(3)]
-for o in TFH:o.location=(0,.038,.0055)
-KU=bos('KU',(-.44,-.22,0));torna('kupa',[(0,.004),(.034,.004),(.040,.012),(.042,.09),(.040,.092),(.037,.088),(.035,.015),(0,.012)],(0,0,0),mat('kupa','#f0b429',.25),48,KU);silin('cay',.036,.002,(0,0,.075),mat('kahve','#4a2413',.1),ata=KU,pah=0);boru('kupak',[(-.040,0,.075),(-.066,0,.070),(-.068,0,.035),(-.040,0,.025)],.0055,mat('kupa'),KU,tip='NURBS')
-DF=bos('DF',(-.42,.10,0));DF.rotation_euler=(0,0,.22);kutu('df',(.17,.23,.009),(0,0,.0045),mat('dfk','#2f7f8c',.6),.003,DF);kutu('dfs',(.155,.215,.003),(.004,0,.0100),mat('kagit','#fbf7ea',.9),.0005,DF);yazi('dfy','DENEY 02',.030,(.004,.078,.0117),murekkep,'Caveat',don=YD,kal=.0001,ata=DF);yazi('dfy2','dünyayı ölç!',.026,(0,.035,.0117),kirmizi,'Caveat',don=(0,0,.05),kal=.0001,ata=DF)
-KD=kure('kd',.055,(0,0,0),dunya)                                   # küçük dünya
-IP=boru('ip',[(0,0,0),(0,0,1)],.0014,mat('ipm','#d5281a',.5,isik=.4));GZ=boru('gz',[(0,0,0)]*8,.0024,turuncu);
-def ucgen(b):
-    v=[b.verts.new(p) for p in((0,0,0),(.0001,0,0),(.033,0,-H),(0,0,-H))];b.faces.new((v[0],v[3],v[2]))
-UC=ekle('uc',bmm('uc',ucgen),mat('ucm','#ff8a1f',.5,saydam=.35,isik=.6),puruzsuz=False)
-AY=boru('ay',[(0,0,0)]*14,.0022,turuncu)
-# ---------- Dünya maketi (kavisi değişen yer)
-R=.75;X0=-.30;DY=1.36;ZT=.47;h3=.09;SS=(0,.20,.58);SL,SR=-.075,.70;NK_=90
-GHN=.2/tan(.2/R)                                                    # çubuk tepesinden yakın güneşe yükseklik
-def yuz(s,k):
-    kp=k/R
-    if kp<1e-4:return X0+s,ZT,0.
-    f=kp*s;return X0+sin(f)/kp,ZT-(1-cos(f))/kp,f
-def yer_kur():
-    ks=np.linspace(SL,SR,NK_);L=5;v=[(0,0,0)]*(NK_*L*2);f=[];mi=[]
-    ix=lambda i,j,b:(i*L+j)*2+b
-    for i in range(NK_-1):
-        f.append((ix(i,0,0),ix(i+1,0,0),ix(i+1,0,1),ix(i,0,1)));mi.append(0)
-        for j in range(L-1):
-            f.append((ix(i,j,0),ix(i,j+1,0),ix(i+1,j+1,0),ix(i+1,j,0)));mi.append((0,1,1,2)[j]);f.append((ix(i,j,1),ix(i+1,j,1),ix(i+1,j+1,1),ix(i,j+1,1)));mi.append(1)
-    for i in(0,NK_-1):
-        for j in range(L-1):q=(ix(i,j,0),ix(i,j,1),ix(i,j+1,1),ix(i,j+1,0));f.append(q if i==0 else q[::-1]);mi.append((0,1,1,2)[j])
-    me=bpy.data.meshes.new('yerk');me.from_pydata(v,[],f)
-    for m in(cimen,toprak,kaya):me.materials.append(m)
-    me.polygons.foreach_set('material_index',mi);return ekle('yerk',me,None,puruzsuz=False)
-YR=yer_kur();_yk=[None]
-def yer_yaz(k):
-    if _yk[0]==round(k,4):return
-    _yk[0]=round(k,4);c=[]
-    for s in np.linspace(SL,SR,NK_):
-        x,z,_=yuz(s,k);d=(0,.016,.05,.085,max(.09,z-TZ0-.012))
-        for q in d:c+=[(x,DY-.12,z-q),(x,DY+.12,z-q)]
-    YR.data.vertices.foreach_set('co',np.array(c).ravel());YR.data.update()
-kutu('mkt',(.92,.32,.014),(-.01,DY,TZ0+.007),koyuah,.004);yazi('mkty','kavis abartılmıştır',.020,(-.01,DY-.161,TZ0+.007),mat('soluk','#f0dfbf',.7),'PatrickHand-Regular',kal=.0002)
-MC=[cubuk(f'mc{i}',h3,.0042) for i in range(3)]
-def evci(ad):return bos(ad)
-def palmiye(ata,p,s=1,n=9):
-    boru('gv',[V(p)+V((.02*s*u*u,0,.13*s*u)) for u in np.linspace(0,1,8)],.0055*s,ahsap,ata)
-    def f(b):
-        for i in range(n):
-            a=2*pi*i/n;d=V((cos(a),sin(a),0));y=V((-sin(a),cos(a),0));L=.075*s;q=[]
-            for u in np.linspace(0,1,6):c=V(p)+V((.02*s,0,.13*s))+d*L*u+V((0,0,s*(.035*u-.075*u*u)));w=.013*s*sin(pi*(.12+.85*u));q.append((b.verts.new(c-y*w),b.verts.new(c+V((0,0,.004*s))),b.verts.new(c+y*w)))
-            for k in range(5):b.faces.new((q[k][0],q[k][1],q[k+1][1],q[k+1][0]));b.faces.new((q[k][1],q[k][2],q[k+1][2],q[k+1][1]))
-    ekle('py',bmm('py',f),yaprak,ata=ata)
-def ev(ata,p,m,s=1):
-    kutu('ev',(.07*s,.05*s,.06*s),V(p)+V((0,0,.03*s)),m,.002,ata)
-    def f(b):
-        w,d,h=.042*s,.031*s,.034*s;v=[b.verts.new(V(p)+V(q)) for q in((-w,-d,.06*s),(w,-d,.06*s),(0,-d,.06*s+h),(-w,d,.06*s),(w,d,.06*s),(0,d,.06*s+h))]
-        for q in((0,1,2),(4,3,5),(0,3,4,1),(1,4,5,2),(3,0,2,5)):b.faces.new([v[i] for i in q])
-    ekle('cati',bmm('cati',f),saksi,ata=ata,puruzsuz=False);kutu('kp',(.014*s,.003,.028*s),V(p)+V((0,-.026*s,.014*s)),koyuah,.001,ata)
-    for x in(-.022,.022):kutu('pn',(.012*s,.003,.014*s),V(p)+V((x*s,-.026*s,.036*s)),mat('pencam','#8fd0ee',.2),.001,ata)
-EVD=[evci('E0'),evci('E1'),evci('E2')]
-palmiye(EVD[0],(-.035,.05,0),1.0);ev(EVD[0],(.03,.07,0),mat('evs','#f2b25a',.7),.8);ev(EVD[1],(-.005,.07,0),mat('evm','#7fb7e0',.7),1.05)
-kure('iglo',.042,(0,.06,.0),mat('kar','#f4f8fb',.6),(1,1,.9),EVD[2]);silin('iglok',.017,.05,(0,.03,.004),mat('kar'),ata=EVD[2],don=(pi/2,0,0));silin('iglod',.012,.052,(0,.029,.003),koyu,ata=EVD[2],don=(pi/2,0,0),pah=0);kutu('karz',(.13,.14,.003),(0,.03,.0),mat('kar'),.001,EVD[2])
-GO=bos('GO');kure('go',.045,(0,0,0),mat('gunm','#ffb51f',.5,isik=2.6),ata=GO)
-for i in range(12):
-    a=2*pi*i/12;o=silin('gd',.011,.030,(.068*cos(a),0,.068*sin(a)),gsari,.0005,ata=GO,pah=0,n=16);o.rotation_euler=(0,pi/2-a,0)
-for o in GO.children:o.visible_shadow=False
-RAY=[boru(f'ry{i}',[(0,0,0),(0,0,1)],.0042,isin_m) for i in range(9)]
-for o in RAY:o.visible_shadow=False
-GM=[boru(f'gm{i}',[(0,0,0)]*10,.0024,m) for i,m in enumerate((turuncu,mavi))];KV=boru('kv',[(0,0,0)]*50,.0045,kirmizi)
-for o in GM+[KV]:o.visible_shadow=False
-def golge_s(s,k,yakin):                     # gölge ucunun yay konumu
-    x,z,f=yuz(s,k)
-    if yakin:return s+h3*s/GHN
-    if k<1e-3:return s
-    return R/k*math.asin(min(1,sin(f)+h3*sin(f)*k/R))
-def golge_yaz(o,s,k,yakin,g=1,dy=-.0):
-    e=golge_s(s,k,yakin);p=[]
-    for u in np.linspace(0,g,10):x,z,_=yuz(s+(e-s)*u,k);p.append((x,DY-.045+dy,z+.002))
-    goster(True,o);boru_yaz(o,p);return V(p[-1])
-MY=DY-.045
-def maket(t,k,acik=(1,1,0)):                # çubuk ve evleri yere yerleştir
-    yer_yaz(k)
-    for i,s in enumerate(SS):
-        x,z,f=yuz(s,k);q=acik[i]
-        for o,y in((MC[i],MY),(EVD[i],DY)):
-            q=1 if (i<2 and o is EVD[i]) else acik[i]
-            goster(q>.01,o);o.location=(x,y,z);o.rotation_euler=(0,f,0);o.scale=(q,)*3
-# ---------- Mısır
-EX=-1.02;EY=1.36;EH=.17;EG=bos('EG',(EX,EY,TZ0));wx=-.20
-kutu('kb1',(.13,.34,EH),(-.335,0,EH/2),kum,.004,EG);kutu('kb2',(.55,.34,EH),(.125,0,EH/2),kum,.004,EG);kutu('kb3',(.12,.20,EH),(wx-.01,.07,EH/2),kum,.0,EG);kutu('kb4',(.12,.14,.02),(wx-.01,-.10,.01),tas,.0,EG);kutu('suy',(.115,.135,.012),(wx-.01,-.10,.026),su,.002,EG)
-for i in range(5):
-    for s in(-1,1):kutu('tgl',(.012,.13,.027),(wx-.01+s*.053,-.098,.045+i*.029),tas,.003,EG)
-    kutu('tgl2',(.10,.012,.027),(wx-.01,-.036,.045+i*.029),tas,.003,EG)
-torna('bilezik',[(.043,0),(.043,.038),(.064,.038),(.066,.0),(.043,0)],(wx-.01,-.098,EH-.002),tas,40,EG)
-HZ=silin('hz',.030,1,(0,0,0),huzme,pah=0);HZ.visible_shadow=False;PAR=silin('par',.034,.002,(EX+wx-.01,EY-.10,TZ0+.034),isikli,pah=0)
-palmiye(EG,(-.34,.05,EH),1.5);palmiye(EG,(.02,.13,EH),1.2);palmiye(EG,(-.37,-.10,EH),.9)
-def kutuphane():
-    o=bos('KT',(.24,.075,EH),EG)
-    for i in range(3):kutu('bs',(.27-.02*i,.16-.02*i,.012),(0,0,.006+.012*i),tas,.002,o)
-    kutu('arka',(.21,.05,.12),(0,.035,.096),mat('siva'),.002,o);kutu('kirs',(.235,.12,.016),(0,0,.164),tas,.002,o)
-    for i in range(6):silin('stn',.0085,.12,(-.095+i*.038,-.04,.096),beyaz,.0075,o,20,0);kutu('sb',(.022,.022,.008),(-.095+i*.038,-.04,.152),tas,.001,o)
-    def f(b):
-        w,d,h=.122,.062,.05;v=[b.verts.new(q) for q in((-w,-d,.172),(w,-d,.172),(0,-d,.172+h),(-w,d,.172),(w,d,.172),(0,d,.172+h))]
-        for q in((0,1,2),(4,3,5),(0,3,4,1),(1,4,5,2),(3,0,2,5)):b.faces.new([v[i] for i in q])
-    ekle('aln',bmm('aln',f),saksi,ata=o,puruzsuz=False);yazi('kty','KÜTÜPHANE',.018,(0,-.0608,.164),murekkep,ata=o);return o
-kutuphane()
-def adam(ata,p,m,sakal=True,s=1):
-    F=bos('F',p,ata);F.scale=(s,s,s);torna('govde',[(.034,0),(.036,.01),(.022,.06),(.015,.078),(0,.08)],(0,0,0),m,32,F);kure('bas',.0165,(0,0,.092),ten,ata=F)
-    if sakal:kure('sakal',.0125,(0,-.010,.082),beyaz,(1,.75,1.25),F);kure('sac',.0172,(0,.004,.096),beyaz,(1,.95,.8),F)
-    else:kure('sac',.0172,(0,.003,.097),koyuah,(1,1,.75),F)
-    for q in(-1,1):kure('goz',.0022,(q*.006,-.0158,.095),siyah,ata=F,n=12);boru('kl',[(q*.012,0,.066),(q*.026,-.012,.05),(q*.020,-.026,.046)],.0052,m,F);kure('el_',.0055,(q*.020,-.028,.046),ten,ata=F,n=12)
+VAR=Euler((rad(40),rad(24),0)).to_matrix()@V((0,0,1));GUN=gunes((0,0,0),3.8,.03,(1,.93,.80));GUN.rotation_mode='QUATERNION';GUN.rotation_quaternion=VAR.to_track_quat('Z','Y')
+IC=nokta((0,0,0),0,.02,(1,.8,.5))
+# ---------- burulma terazisi
+TEL=boru('tel',[(CX,CY,TU),(CX,CY,RZ)],.0042,tel_m)
+RB=bos('RB',(CX,CY,RZ));kutu('cb',(2*RL+.03,.016,.016),(0,0,0),ahsap,.003,RB);silin('gob',.016,.03,(0,0,.004),altin,ata=RB,pah=.002)
+for s in(-1,1):kutu('uc',(.012,.020,.020),(s*(RL+.016),0,0),kirmizi,.003,RB)
+SB=[]
+for s in(1,-1):
+    o=bos('sb',(s*RL,0,0),RB);silin('ip',.0012,RZ-AZ,(0,0,-(RZ-AZ)/2),siyah,ata=o,pah=0,n=12);kure('kt',.031,(0,0,-(RZ-AZ)),kursun2,ata=o);SB.append(o)
+SEK=[]                                                              # tel boyunca burulmayı gösteren küçük bayraklar
+for i in range(7):o=bos('sk',(CX,CY,.56+i*.105));kutu('skk',(.050,.004,.012),(.025,0,0),mat('bay','#e8482f',.5,isik=.2),.001,o);SEK.append(o)
+BR=.105;GAP=.215;BP=[(RL,CY-GAP),(-RL,CY+GAP)]
+def buyuk(ad):
+    o=bos(ad);kure('bt',BR,(0,0,AZ),kursun,ata=o,n=48);torna('cnk',[(.0,.0),(.085,.0),(.085,.018),(.035,.03),(.030,AZ-BR-.03),(.060,AZ-BR+.022),(.056,AZ-BR+.028),(.0,AZ-BR+.004)],(0,0,0),ahsap,48,o);kure('hlk',.012,(0,0,AZ+BR+.003),altin,ata=o);return o
+BB=[buyuk('BB0'),buyuk('BB1')]
+def ok(ad,m,r=.006):                                                 # +X yönünde birim ok
+    o=bos(ad);g=silin('og',r,1,(.5,0,0),m,ata=o,pah=0,n=20,don=(0,pi/2,0));u=silin('ou',r*2.6,r*6,(1,0,0),m,r2=0,ata=o,pah=0,n=24,don=(0,pi/2,0));o['r']=r
+    for q in(g,u):q.visible_shadow=False
+    return o,g,u
+def ok_koy(O,a,b,k=1):
+    o,g,u=O;a=V(a);d=(V(b)-a)*k;L=d.length
+    if L<.004:return goster(False,o)
+    goster(True,o);o.location=a;o.rotation_mode='QUATERNION';o.rotation_quaternion=d.to_track_quat('X','Z');h=o['r']*6;gl=max(.001,L-h);g.scale=(1,1,gl);g.location=(gl/2,0,0);u.location=(L-h/2,0,0)
+OK=[ok('ok0',kirmizi,.006),ok('ok1',kirmizi,.006),ok('ok2',mavi,.010),ok('ok3',kirmizi,.0045)];OC=[ok(f'oc{i}',mavi,.008) for i in range(4)]
+YAY=[boru(f'yy{i}',[(0,0,0)]*20,.009,kirmizi) for i in range(2)]
+# cetvel (çubuk ucu)
+CT=bos('CT',(CX+RL+.055,CY-.035,RZ-.013));kutu('ct',(.045,.150,.004),(0,0,0),mat('fildisi','#f6ecd2',.5),.001,CT)
+for i in range(5):kutu('cz',(.020 if i in(0,4) else .013,.0016,.0008),(-.012 if i in(0,4) else -.0155,.035-.0148*i,.0024),siyah,0,CT);yazi('cy',str(i),.013,(.010,.035-.0148*i,.0024),murekkep,don=(0,0,pi/2),kal=.0001,ata=CT)
+yazi('cym','mm',.009,(.010,-.045,.0024),murekkep,don=(0,0,pi/2),kal=.0001,ata=CT)
+kutu('ctd',(.012,.012,RZ-.015),(CX+RL+.085,CY+.05,(RZ-.015)/2),koyuah,.002)
+LV=bos('LV');kutu('lv',(.26,.012,.085),(0,0,.0425),ahsap,.006,LV);yazi('lvy','TERAZİ',.046,(0,-.0068,.0425),murekkep,ata=LV);kutu('lva',(.26,.05,.008),(0,.005,.004),koyuah,.003,LV)
+DF=bos('DF',(-.50,-.28,0));DF.rotation_euler=(0,0,.22);kutu('df',(.17,.23,.009),(0,0,.0045),mat('dfk','#2f7f8c',.6),.003,DF);kutu('dfs',(.155,.215,.003),(.004,0,.0100),mat('kagit','#fbf7ea',.9),.0005,DF);yazi('dfy','DENEY 03',.030,(.004,.078,.0117),murekkep,'Caveat',don=(0,0,0),kal=.0001,ata=DF);yazi('dfy2','dünyayı tart!',.026,(0,.035,.0117),kirmizi,'Caveat',don=(0,0,.05),kal=.0001,ata=DF)
+# ---------- yan masa: mutfak terazisi, Dünya, küpler
+PX,PY=1.35,-.52
+silin('ptab',.33,.03,(PX,PY,-.015),ahsap,n=64,pah=.006);silin('ptab2',.03,.70,(PX,PY,-.38),koyuah);silin('ptab3',.20,.03,(PX,PY,-.745),koyuah)
+MT=bos('MT');kutu('mt',(.17,.15,.075),(0,0,.0375),mat('mtk','#e2553d',.3),.014,MT);torna('mtc',[(0,.0),(.03,.0),(.03,.02),(.075,.024),(.095,.040),(.092,.042),(.072,.029),(0,.027)],(0,0,.075),celik,64,MT)
+silin('mtd',.031,.004,(0,-.076,.037),beyaz,ata=MT,don=(pi/2,0,0),pah=0)
+for i in range(9):a=rad(210-i*30);kutu('mtt',(.007,.001,.0014),(.025*cos(a),-.0785,.037+.025*sin(a)),siyah,0,MT).rotation_euler=(0,-a,0)
+IB=bos('IB',(0,-.0795,.037),MT);kutu('ibk',(.0024,.0012,.024),(0,0,.010),kirmizi,0,IB)
+DUN=kure('dun',1,(0,0,0),dunya,n=64)
+# kesik Dünya: önü açık kabuk + katmanlı kesit
+DK=bos('DK')
+def dilimli(r,a0,a1,n=60,k=32):
+    v=[];f=[]
+    for i in range(n+1):
+        a=a0+(a1-a0)*i/n
+        for j in range(k+1):p=pi*j/k;v.append((r*sin(p)*cos(a),r*sin(p)*sin(a),r*cos(p)))
+    for i in range(n):
+        for j in range(k):q=i*(k+1)+j;f.append((q,q+1,q+k+2,q+k+1))
+    me=bpy.data.meshes.new('dl');me.from_pydata(v,[],f);return me
+DA0,DA1=rad(-28),rad(208)
+ekle('dkk',dilimli(1,DA0,DA1),dunya,ata=DK)
+for a in(DA0,DA1):
+    for r0,r1,m in((0,.55,cekd),(.55,.965,manto),(.965,1,kabuk)):
+        v=[(q*cos(p)*cos(a),q*cos(p)*sin(a),q*sin(p)) for p in np.linspace(-pi/2,pi/2,41) for q in(r0,r1)];me=bpy.data.meshes.new('ks');me.from_pydata(v,[],[(i*2,i*2+1,i*2+3,i*2+2) for i in range(40)]);ekle('ks',me,m,puruzsuz=False,ata=DK)
+CEK=kure('cek',.55,(0,0,0),cekd,ata=DK,n=48);CEI=kure('cei',.20,(0,-.44,.0),cekic,ata=DK)
+KESK=boru('kesk',[(0,0,0)]*2,.004,kirmizi)
+# hesap topları
+HK=kure('hk',.028,(0,0,0),kursun2);HB=kure('hb',.085,(0,0,0),kursun,n=48)
+# eşit kollu küp terazisi
+KT=bos('KT',(PX,PY,0));silin('kta',.075,.016,(0,0,.008),koyuah,ata=KT);silin('ktd',.010,.22,(0,0,.12),altin,ata=KT);KK=bos('KK',(0,0,.235),KT);kutu('kkk',(.40,.014,.016),(0,0,0),altin,.004,KK);kure('kkt',.016,(0,0,.006),kirmizi,ata=KK)
+TB=[]
+for s in(-1,1):
+    o=bos('tb',(0,0,0),KT)
+    for q in(-1,1):boru('tbi',[(0,0,0),(q*.055,0,-.12)],.0015,siyah,o)
+    silin('tbt',.070,.006,(0,0,-.123),celik,ata=o);TB.append(o)
+KP=.056
+KD=kutu('kd',(KP,)*3,(0,0,0),dunya,.003);KD.scale=(1,1,1);KS=kutu('kst',(KP,)*3,(0,0,0),tas,.004)
+SK=[kutu(f'su{i}',(KP*.96,KP*.96,KP*.96),(0,0,0),suk,.004) for i in range(5)]+[kutu('suy',(KP*.96,KP*.96,KP*.48),(0,0,0),suk,.004)]
+AG=bos('AG');torna('agr',[(0,0),(.05,0),(.055,.012),(.052,.07),(.030,.085),(.014,.092),(.014,.104),(.026,.114),(.024,.130),(0,.136)],(0,0,0),altin,48,AG);yazi('agy','kg',.040,(0,-.0555,.040),murekkep,ata=AG)
+# ---------- arka tezgah: adamlar, Cavendish'in odası, laboratuvarlar
+def adam(ata,p,m,sac,s=1,peruk=True,sapka=False):
+    F=bos('F',p,ata);F.scale=(s,)*3;torna('govde',[(.030,0),(.032,.01),(.024,.05),(.017,.078),(0,.08)],(0,0,0),m,32,F);kure('bas',.0165,(0,0,.092),ten,ata=F);kure('sac',.0175,(0,.004,.096),sac,(1.05,.95,.85),F)
+    if peruk:
+        for q in(-1,1):kure('per',.0075,(q*.0165,.002,.086),sac,(.8,.9,1.2),F)
+    if sapka:silin('sap',.026,.003,(0,.002,.107),siyah,ata=F,pah=0);silin('sap2',.015,.018,(0,.002,.117),siyah,ata=F,pah=.001)
+    kutu('yaka',(.012,.004,.016),(0,-.0165,.070),beyaz,.001,F)
+    for q in(-1,1):kure('goz',.0022,(q*.006,-.0158,.095),siyah,ata=F,n=12);boru('kl',[(q*.013,0,.066),(q*.027,-.012,.05),(q*.020,-.026,.046)],.0052,m,F);kure('el_',.0055,(q*.020,-.028,.046),ten,ata=F,n=12)
     return F
-ER=adam(EG,(.045,-.015,EH),mat('tog','#f2efe6',.85,doku='benek',renk2='#e2ddcf',olcek=9),True,1.15);boru('sr',[(.09,0,.62*0),(.10,0,0)],.001,kirmizi,ER) if 0 else silin('rulo',.007,.055,(0,-.032,.046),mat('kagit'),ata=ER,don=(0,pi/2,0),pah=0)
-MCE=cubuk('MCE',.10,.0045);MCE.parent=EG;MCE.location=(-.055,-.10,EH)
-OL=[adam(EG,(0,0,EH),mat('olc'+str(i),c,.8),False,.9) for i,c in enumerate(('#c8562f','#2f7f8c'))]
-AD=[kutu('ayz',(.009,.005,.0012),(-.12+i*.022,-.135+.010*(i%2),EH+.0008),mat('ayzm','#9a6f3a',.9),.0005,EG) for i in range(21)]
-# ---------- pasta
-PX,PY=1.02,-.72;PR=.17;PH=.052
-silin('ptab',.27,.03,(PX,PY,-.015),ahsap,n=64,pah=.006);silin('ptab2',.03,.70,(PX,PY,-.38),koyuah);silin('ptab3',.17,.03,(PX,PY,-.745),koyuah)
-torna('ptabk',[(0,.003),(.17,.003),(.215,.014),(.219,.015),(.217,.011),(.17,0),(0,0)],(PX,PY,0),porselen,72)
-kek=mat('kek','#e9b566',.85,doku='benek',renk2='#d99a4a',olcek=7,kabart=.4);kremam=mat('kremam','#fff5e2',.5)
-def dilim(i,N=50):
-    a0=-pi/2-pi/N+i*2*pi/N;g=.0016/PR;aa=[a0+g*.5,a0+pi/N,a0+2*pi/N-g*.5];me=bpy.data.meshes.new('dl');v=[];f=[];mi=[]
-    zz=[.006,.024,.030,.048,PH+.002,PH+.008]
-    pts=[(.004*cos(aa[1]),.004*sin(aa[1]))]+[(PR*cos(a),PR*sin(a)) for a in aa]
-    for z in zz:
-        for k,(x,y) in enumerate(pts):q=.994 if z==zz[-1] else 1;v.append((x*q,y*q,z))
-    for l in range(5):
-        for k in range(4):q=(k+1)%4;f.append((l*4+k,l*4+q,l*4+4+q,l*4+4+k));mi.append((0,1,0,1,2)[l])
-    f.append((20,21,22,23));mi.append(2);f.append((3,2,1,0));mi.append(0)
-    me.from_pydata(v,[],f)
-    for m in(kek,kremam,dunya):me.materials.append(m)
-    me.polygons.foreach_set('material_index',mi);return ekle('dl',me,None,(PX,PY,0),False)
-DLM=[dilim(i) for i in range(50)]
-HK=boru('hk',[(PX+(PR+.012)*cos(-pi/2+a),PY+(PR+.012)*sin(-pi/2+a),PH+.012) for a in np.linspace(0,2*pi,101)],.0032,turuncu);KUS=boru('kus',[(cos(a),sin(a),0) for a in np.linspace(0,2*pi,65)[:-1]],.045,kirmizi,kapali=True)
-BD=kure('bd',.105,(PX,PY,.2),dunya,n=64)
+def mini(ata,p,s=1):                                                # küçük burulma terazisi
+    o=bos('mn',p,ata);o.scale=(s,)*3
+    for q in(-1,1):kutu('md',(.008,.008,.17),(q*.10,0,.085),koyuah,.001,o)
+    kutu('mk',(.22,.012,.012),(0,0,.172),koyuah,.002,o);silin('mt_',.0012,.10,(0,0,.118),tel_m,ata=o,pah=0,n=10);r=bos('mr',(0,0,.068),o);kutu('mrb',(.15,.005,.005),(0,0,0),ahsap,.001,r)
+    for q in(-1,1):silin('mi',.0007,.02,(q*.072,0,-.010),siyah,ata=r,pah=0,n=8);kure('mb',.008,(q*.072,0,-.024),kursun2,ata=r,n=20);kure('mg',.022,(q*.072,-q*.038,.044),kursun,ata=o,n=28);silin('mga',.008,.024,(q*.072,-q*.038,.012),ahsap,ata=o,pah=0)
+    return o,r
+# adamlar
+FX,FY=-1.05,1.36
+MIC=adam(None,(FX-.12,FY,TZ0),mat('micm','#6a4a86',.8),mat('gri','#c9c4ba',.8),1.5,True,True);CAV=adam(None,(FX+.12,FY,TZ0),mat('cavm','#2f6b4c',.8),mat('gri2','#e9e6de',.8),1.5)
+SAN=bos('SAN',(FX,FY-.04,TZ0));kutu('sn',(.15,.10,.012),(0,0,.006),ahsap,.002,SAN)
+for q in(-1,1):kutu('sny',(.15,.008,.07),(0,q*.046,.035),ahsap,.002,SAN);kutu('sny2',(.008,.10,.07),(q*.071,0,.035),ahsap,.002,SAN)
+MN0,MR0=mini(SAN,(0,0,.012),.62)
+def isim(ad,s,x):
+    o=bos(ad,(x,FY-.17,TZ0));kutu('ik',(.19,.010,.040),(0,0,.020),koyuah,.003,o);yazi('iy',s,.0235,(0,-.0056,.020),tebesir_s,'PatrickHand-Regular',ata=o);return o
+IM=[isim('im0','John Michell',FX-.125),isim('im1','Henry Cavendish',FX+.125)]
+# kapalı oda
+OX,OY=.02,1.38;OD=bos('OD',(OX,OY,TZ0));dv=mat('odv','#d9b98a',.85,doku='benek',renk2='#c9a575',olcek=4,kabart=.3)
+kutu('oz',(.46,.32,.012),(0,0,.006),koyuah,.002,OD);kutu('oa',(.46,.012,.27),(0,.154,.147),dv,.001,OD);kutu('ol',(.012,.32,.27),(-.224,0,.147),dv,.001,OD)
+for s,p in(((.012,.32,.085),(.224,0,.054)),((.012,.32,.145),(.224,0,.2095)),((.012,.13,.04),(.224,-.095,.117)),((.012,.13,.04),(.224,.095,.117))):kutu('or',s,p,dv,.0,OD)
+kutu('ocat',(.50,.35,.014),(0,0,.289),saksi,.002,OD);ONC=kutu('onc',(.45,.004,.27),(0,0,0),mat('odcam','#bfe3ec',.05,saydam=.06),0,OD)
+MN1,MR1=mini(OD,(-.03,.03,.012),1.15)
+CV2=adam(None,(0,0,0),mat('cavm'),mat('gri2'),1.25)
+TS=bos('TS');silin('ts1',.011,.085,(0,0,0),mat('kirmp','#d5402b',.3),ata=TS,don=(0,pi/2,0));silin('ts2',.014,.014,(-.040,0,0),altin,ata=TS,don=(0,pi/2,0));silin('ts3',.003,.115,(.0,0,-.062),koyuah,ata=TS,pah=0)
+HAV=[boru(f'hv{i}',[(0,0,0)]*24,.0030,sicak) for i in range(3)]
+# laboratuvarlar
+LX=1.42;LB=[]
+for i in range(3):
+    o=bos('lb',(LX+(i-1)*.265,1.38,TZ0));silin('lba',.115,.014,(0,0,.007),koyuah,ata=o);m_,r_=mini(o,(0,0,.014),.90);kure('lbf',.112,(0,0,.075),mat('fanus','#d7eef3',.05,saydam=.05),(1,1,1.22),o,48);kure('lbt',.010,(0,0,.216),altin,ata=o);LB.append((o,r_))
 # ---------- kara tahta
 TY=.20;TZ=.60;TH=bos('TH',(BW,TY,TZ));kutu('th',(.03,1.30,.95),(.015,0,0),koyuah,.008,TH);kutu('thi',(.03,1.22,.87),(.019,0,0),tahta,.002,TH);kutu('thr',(.07,1.2,.02),(.05,0,-.485),koyuah,.004,TH)
 for i,c in enumerate((tebesir,tebesir_s,tebesir_y)):silin('tbs',.008,.07,(.06,-.3+i*.1,-.467),c,ata=TH,don=(pi/2,0,.3*i))
-def satir(ad,s,y,z,boy,m):return yazi(ad,s,boy,(.0355,y,z),m,'Caveat',don=(pi/2,0,pi/2),kal=.0003,hiza='LEFT',ata=TH)
-T1=[('hata: %2 mi, %15 mi?',-.40,.30,.120,tebesir),('250 000 stadion',-.40,.14,.125,tebesir_s),('157 m ise: 39 250 km',-.40,-.05,.112,tebesir_y),('185 m ise: 46 250 km',-.40,-.20,.112,tebesir),('1 stadion = ? m',-.36,-.36,.135,tebesir_s)]
-T1=[(satir(f'a{i}',*x),x[0]) for i,x in enumerate(T1)];ALTC=boru('altc',[(.036,-.36,-.43)]*3,.004,kirmizi,TH)
-# ---------- deniz tepsisi
-SX=1.10;SY=1.36;DN=bos('DN',(SX,SY,TZ0))
-for s in(-1,1):kutu('tk',(.92,.02,.07),(0,s*.18,.035),koyuah,.004,DN);kutu('tk2',(.02,.36,.07),(s*.45,0,.035),koyuah,.004,DN)
-NX_,NY_=90,36;xx,yy=np.meshgrid(np.linspace(-.44,.44,NX_),np.linspace(-.17,.17,NY_),indexing='ij');n_=np.arange(NX_*NY_).reshape(NX_,NY_);me=bpy.data.meshes.new('dnz');me.from_pydata(np.c_[xx.ravel(),yy.ravel(),0*xx.ravel()].tolist(),[],np.stack([n_[:-1,:-1],n_[1:,:-1],n_[1:,1:],n_[:-1,1:]],-1).reshape(-1,4).tolist());DNZ=ekle('dnz',me,deniz,ata=DN)
-dz=lambda x,y,t:.056+.0045*np.sin(x*32-t*3.2+y*9)+.003*np.sin(x*19+y*34+t*2.3)
-kure('avr',.13,(-.39,.03,.03),cimen,(1,1.0,.5),DN);ka=bos('ka',(-.375,.03,.088),DN)
-for x,h in((-.028,.07),(.028,.07),(0,.10)):silin('kule',.015,h,(x,0,h/2),tas,ata=ka);silin('kulec',.019,.03,(x,0,h+.015),mat('kirmp'),.0004,ka,pah=0)
-kutu('sur',(.06,.012,.04),(0,-.004,.02),tas,.002,ka)
-AS=bos('AS',(.36,.03,.03),DN);kure('ass',.11,(0,0,0),kum,(1,1,.45),AS)
-for i in range(3):kutu('pg',(.056-.012*i,.056-.012*i,.022),(0,0,.058+.034*i),mat('kirmp'),.002,AS);silin('pgc',.052-.011*i,.016,(0,0,.076+.034*i),koyu,.018-.004*i,AS,4,0,(0,0,pi/4))
-AM=bos('AM',(.20,.03,-.07),DN);kure('amr',.125,(0,0,0),cimen,(1,1.1,.5),AM);palmiye(AM,(-.02,-.03,.055),1.0);palmiye(AM,(.05,.02,.05),1.25);kure('amt',.05,(.03,.07,.03),agac,(1.2,1,1.1),AM)
-def gemi():
-    o=bos('GM_',(0,0,0),DN)
-    def f(b):
-        r=[]
-        for u in np.linspace(0,1,9):
-            w=.024*sin(pi*min(1,.18+.82*(1-abs(2*u-1)**2.4)/1))**.7;x=-.055+.115*u;tz=.030+.018*(2*u-1)**2;r.append([b.verts.new(q) for q in((x,-w,tz),(x*.9,-w*.6,.004),(x*.9,w*.6,.004),(x,w,tz))])
-        for a,c in zip(r,r[1:]):
-            for j in range(3):b.faces.new((a[j],a[j+1],c[j+1],c[j]))
-            b.faces.new((a[0],c[0],c[3],a[3]))
-        b.faces.new(r[0][::-1]);b.faces.new(r[-1]);bmesh.ops.recalc_face_normals(b,faces=b.faces)
-    ekle('gvd',bmm('gvd',f),koyuah,ata=o,puruzsuz=False)
-    for x,h in((-.022,.085),(.020,.105)):
-        silin('drk',.0022,h,(x,0,.03+h/2),ahsap,ata=o,pah=0,n=12)
-        def y(b,x=x,h=h):
-            g=[[b.verts.new((x+.004+.016*sin(pi*v)*cos((u-.5)*2.2),(u-.5)*.066*(1.1-.15*v),.045+v*(h-.03))) for v in np.linspace(0,1,7)] for u in np.linspace(0,1,9)]
-            for i in range(8):
-                for j in range(6):b.faces.new((g[i][j],g[i+1][j],g[i+1][j+1],g[i][j+1]))
-        ekle('ylk',bmm('ylk',y),mat('yelken','#fdf6e6',.8),ata=o)
-        kutu('hac',(.0015,.030,.007),(x+.022,0,.045+(h-.03)*.5),mat('kirmp'),0,o);kutu('hac2',(.0015,.007,.030),(x+.022,0,.045+(h-.03)*.5),mat('kirmp'),0,o)
-    return o
-GE=gemi()
+T1=[("Dünya'nın kütlesi:",-.40,.28,.110,tebesir),('6 000 000 000 000',-.40,.09,.118,tebesir_s),('000 000 000 000 kg',-.40,-.07,.118,tebesir_s),('= 6 × 10²⁴ kg',-.32,-.29,.140,tebesir_y)]
+T1=[(yazi(f'a{i}',s,b,(.0355,y,z),m,'Caveat',don=(pi/2,0,pi/2),kal=.0003,hiza='LEFT',ata=TH),s) for i,(s,y,z,b,m) in enumerate(T1)]
+KUM=kure('kum',.0042,(0,0,0),mat('kumt','#ffd27a',.4,isik=.9),(1,.8,.9),n=10)
 # ---------- kamera planı
-A0=((.05,-1.02,.40),(.0,.05,.14))
+OD_=(OX,OY,TZ0+.14)
 KAM_=[
- (0,*A0,(.02,-.90,.36),(.0,.05,.14),35,0),
- (B('s01_1')-.12,(-.12,-1.12,.38),(-.06,.10,.17),(-.08,-1.04,.35),(-.06,.10,.18),35,0),
- (B('s02_0')-.15,(.10,-.74,.60),(0,-.05,.05),(-.06,-.70,.62),(0,-.05,.05),35,.1),
- (B('s02_1')-.12,(.0,-.90,.30),(0,-.05,.18),(.03,-.84,.29),(0,-.05,.19),35,0),
- (B('s03_0')-.2,(.33,-.62,.24),(.40,-.14,.085),(.36,-.53,.20),(.40,-.14,.085),35,0),
- (B('s03_1')-.15,(-.10,.12,.76),(-.10,DY,.47),(-.12,.20,.74),(-.12,DY,.48),35,.1),
- (B('s03_2')-.1,(.02,-.02,.70),(-.06,DY,.56),(-.04,.10,.72),(-.08,DY,.57),35,0),
- (B('s04_0')-.15,(-.31,.86,.66),(X0+.01,DY,.52),(-.30,.90,.63),(X0+.01,DY,.515),35,0),
- (B('s04_1')-.12,(-.16,.82,.64),(-.07,DY-.02,.49),(-.12,.93,.60),(-.075,DY-.03,.475),35,0),
- (B('s05_0')-.2,(-.12,.10,.50),(-.12,DY,.62),(-.12,.02,.42),(-.12,DY,.92),32,0),
- (B('s05_1')-.1,(-.20,-.04,.62),(-.03,DY,.60),(-.02,-.02,.66),(-.03,DY,.56),33,0),
- (B('s06_0')-.15,(.10,.10,.70),(-.02,DY,.52),(.02,.16,.66),(-.04,DY,.49),33,0),
- (B('s07_0')-.2,(EX+.18,.42,.62),(EX+.12,EY,.42),(EX+.12,.62,.54),(EX+.12,EY,.41),35,.1),
- (B('s07_1')+.85,(EX-.05,.52,.60),(EX-.15,EY,.36),(EX-.17,.78,.42),(EX-.20,EY,.31),35,0),
- (B('s08_0')-.15,(EX+.10,.78,.58),(EX+.0,EY-.08,.38),(EX+.05,.88,.52),(EX-.01,EY-.09,.37),35,0),
- (B('s08_1')-.12,(EX+.22,.42,.52),(EX+.07,EY-.1,.40),(EX+.10,.42,.50),(EX+.07,EY-.1,.40),35,0),
- (B('s09_0')-.2,(-.10,-.68,.26),(.02,-.10,.13),(.02,-.60,.22),(.018,-.10,.13),35,.15),
- (B('s09_2')-.1,(.06,-.50,.25),(.022,-.10,.15),(.04,-.46,.24),(.022,-.10,.15),35,0),
- (B('s10_0')-.2,(PX-.05,-1.30,.52),(PX,PY,.05),(PX+.02,-1.24,.50),(PX,PY,.05),35,.1),
- (B('s10_1')-.1,(PX+.10,-1.18,.30),(PX,PY-.08,.05),(PX+.04,-1.14,.27),(PX,PY-.09,.045),35,0),
- (B('s11_1')-.12,(PX,-1.36,.44),(PX,PY,.10),(PX,-1.30,.44),(PX,PY,.13),35,0),
- (B('s12_0')-.2,(-.22,.12,.66),(BW,.18,.66),(-.30,.17,.64),(BW,.19,.62),33,.25),
- (B('s12_1')-.1,(-.34,.19,.55),(BW,.165,.48),(-.42,.17,.52),(BW,.165,.46),33,0),
- (B('s13_0')-.2,(SX-.12,.34,.56),(SX-.10,SY,.35),(SX-.02,.34,.52),(SX+.0,SY,.35),35,.1),
- (B('s13_1')-.1,(SX+.10,.36,.50),(SX+.15,SY,.34),(SX+.14,.44,.46),(SX+.17,SY,.33),35,0),
- (B('s14_0')-.2,(-.08,.0,.66),(-.10,DY,.60),(-.14,-.16,.70),(-.11,DY,.80),33,.1),
- (B('s14_0')+3.4,(-.12,-.14,.72),(-.10,DY,.78),(-.09,-.06,.72),(-.09,DY,.76),33,0),
- (B('s15_0')-.12,(-.12,.30,.70),(-.12,DY,.50),(-.09,.40,.66),(-.10,DY,.47),35,0),
- (B('s15_1')-.12,(.10,.26,.72),(.20,DY,.50),(.16,.30,.66),(.20,DY,.42),35,0),
- (B('s15_2')-.15,(.10,.52,.60),(.14,DY,.36),(.20,.62,.52),(.17,DY,.33),35,0),
- (B('s16_0')-.2,(.34,-.58,.22),(.40,-.14,.085),(.38,-.50,.19),(.40,-.14,.085),35,.1),
- (S('s16_1')-.10,(.08,-1.0,.40),(.0,.05,.14),*A0,35,0)]
+ (0,(.20,-1.42,.98),(.0,CY,1.06),(.12,-1.50,.78),(.0,CY,.64),35,0),
+ (B('s01_1')-.12,(-.16,-1.36,.62),(-.03,CY,.42),(-.10,-1.28,.58),(-.02,CY,.42),35,0),
+ (B('s02_0')-.2,(PX-.10,-1.42,.34),(PX,PY,.13),(PX-.02,-1.34,.32),(PX,PY,.14),35,.1),
+ (B('s02_1')-.12,(PX+.12,-1.72,.44),(PX,PY,.36),(PX+.02,-1.80,.46),(PX,PY,.38),35,0),
+ (B('s03_0')-.2,(.20,-1.66,.74),(.0,CY,.50),(.12,-1.62,.72),(.0,CY,.48),35,.15),
+ (B('s03_1')-.1,(-.22,-1.62,.74),(.0,CY,.46),(-.04,-1.58,.68),(.0,CY,.43),35,0),
+ (B('s04_0')-.2,(.10,-1.94,.86),(.0,CY,.36),(.0,-1.84,.82),(.0,CY,.36),35,0),
+ (B('s04_2')-.15,(.84,-.34,.74),(.35,-.045,.37),(.80,-.32,.70),(.35,-.04,.37),35,0),
+ (B('s05_0')-.15,(.82,-.24,.80),(.35,-.045,.38),(.80,-.18,.78),(.35,-.04,.38),35,0),
+ (B('s05_1')-.12,(-.36,-.66,.86),(.0,CY,.80),(-.24,-.62,.82),(.0,CY,.74),35,0),
+ (B('s05_2')-.12,(.0,-1.16,1.62),(.0,CY-.02,.40),(.0,-1.06,1.68),(.0,CY-.01,.40),35,0),
+ (B('s06_0')-.2,(FX+.02,.36,.48),(FX-.02,FY,TZ0+.12),(FX+.02,.44,.44),(FX-.01,FY,TZ0+.11),35,.1),
+ (B('s06_1')-.1,(FX+.20,.38,.44),(FX+.01,FY,TZ0+.12),(FX+.12,.44,.42),(FX+.01,FY,TZ0+.13),35,0),
+ (B('s07_0')-.2,(OX-.10,.26,.52),(OX,OY,TZ0+.14),(OX-.05,.34,.48),(OX,OY,TZ0+.13),35,.1),
+ (B('s07_1')-.1,(OX-.10,.44,.42),(OX,OY,TZ0+.12),(OX-.05,.50,.40),(OX,OY,TZ0+.12),35,0),
+ (B('s07_2')-.1,(OX+.24,.12,.48),(OX+.10,OY,TZ0+.13),(OX+.16,.18,.46),(OX+.10,OY,TZ0+.13),35,0),
+ (B('s08_0')-.2,(CX+RL+.40,CY-.05,.72),(CX+RL+.035,CY-.035,RZ-.01),(CX+RL+.33,CY-.045,.68),(CX+RL+.035,CY-.040,RZ-.01),38,.15),
+ (B('s08_1')-.12,(.86,-.34,.66),(.35,-.045,.40),(.82,-.30,.64),(.35,-.045,.41),35,0),
+ (B('s08_2')-.12,(.02,-.86,.46),(.10,-.42,.17),(.05,-.76,.38),(.10,-.42,.18),38,0),
+ (B('s09_0')-.2,(PX+.04,-1.56,.76),(PX-.07,PY,.66),(PX,-1.50,.76),(PX-.07,PY,.66),35,.1),
+ (B('s09_2')-.12,(PX+.10,-1.86,.66),(PX,PY,.47),(PX+.04,-1.80,.64),(PX,PY,.46),35,0),
+ (B('s09_3')-.12,(PX-.10,-1.80,.62),(PX,PY,.44),(PX-.04,-1.72,.58),(PX,PY,.42),35,0),
+ (B('s10_0')-.2,(.02,-.06,.70),(BW,.09,.64),(-.05,.0,.66),(BW,.09,.61),35,.25),
+ (B('s11_0')-.2,(PX-.08,-1.36,.34),(PX,PY,.10),(PX-.03,-1.28,.32),(PX,PY,.10),35,.2),
+ (B('s11_1')-.12,(PX+.10,-1.64,.42),(PX,PY,.20),(PX+.03,-1.58,.40),(PX,PY,.20),35,0),
+ (B('s12_0')-.15,(PX-.12,-1.62,.38),(PX,PY,.19),(PX-.05,-1.56,.38),(PX,PY,.19),35,0),
+ (B('s12_1')-.12,(PX+.16,-1.86,.50),(PX,PY,.29),(PX+.04,-1.68,.44),(PX,PY,.30),35,0),
+ (B('s13_0')-.2,(LX-.20,-.06,.56),(LX,1.38,TZ0+.15),(LX-.08,.0,.52),(LX,1.38,TZ0+.15),35,.15),
+ (B('s13_1')-.1,(LX+.10,.03,.50),(LX,1.38,TZ0+.16),(LX+.02,.0,.50),(LX,1.38,TZ0+.16),35,0),
+ (B('s14_0')-.2,(-.26,-1.80,.80),(.0,CY,.42),(-.16,-1.76,.78),(.0,CY,.42),35,.15),
+ (B('s14_1')-.12,(.12,-1.80,.72),(.0,CY,.36),(.0,-1.68,.68),(.0,CY,.34),35,0)]
 kamera_plan(KAM_,SON)
-GIZ=[EL,CB,LV,KD,IP,GZ,UC,AY,GO,*RAY,*GM,KV,HZ,PAR,MCE,*OL,*AD,HK,KUS,BD,CARPI,TIK,ALTC,AM,AS,*TFH]
-KOY=1.15;TUT=lambda p:V(p)+V((0,0,.17))
-SU_=(-.62,.72,-.30);AV_=(-.2,.3,-.92)
-def titre(t,t0,g=.1):return g*sin((t-t0)*18)*math.exp(-(t-t0)*5) if t>t0 else 0
+GIZ=[EL,DF,OD,*[o for o,_ in LB],*SOLD,TEL,RB,*SEK,*BB,*[o[0] for o in OK+OC],*YAY,CT,LV,MT,DUN,DK,KESK,HK,HB,KT,KD,KS,*SK,AG,MIC,CAV,SAN,*IM,CV2,TS,*HAV,KUM,CARPI,TIK,ONC]
+SU_=(-.62,.72,-.30);AV_=(-.2,.3,-.92);TUT=lambda p:V(p)+V((.0,-.01,.015))
 def yazdir(o,s,a,b,t):
     n=int(round(len(s)*lin(a,b,t)));goster(n>0,o)
     if n and o.data.body!=s[:n]:o.data.body=s[:n]
+A_=.165
+def cek_(t,a,sur=1.5):                                               # çekilip sönümlenen dönüş
+    x=t-a
+    return .12 if x<=0 else -A_+(A_+.12)*math.exp(-x*1.3)*cos(x*2.6)
+def aci(t):
+    if t<B('s04_2')+.15:return .12+.008*sin((t-B('s04_2')-.15)*1.9)
+    if t<B('s05_1')-.02:return cek_(t,B('s04_2')+.15)
+    if t<B('s05_2')-.02:return cek_(t,B('s05_1')+.15)
+    if t<B('s06_0'):return -A_+.03*math.exp(-(t-B('s05_2'))*1.2)*cos((t-B('s05_2'))*3)
+    if t<B('s08_1')-.05:return -A_*yum(B('s08_0')+.15,B('s08_0')+1.35,t)
+    return -A_+.006*sin(t*1.7)
 def kur(t):
     for o in GIZ:goster(False,o)
     for o in YZ.values():goster(False,o)
-    kamera_yaz(t);gun(VAR);NK.data.energy=0;bg.inputs[1].default_value=.75
-    H0=V((CX,CY,DISK))
-    # --- A: çubuğu dik
-    bas=lambda q:rota(q,(0,(.055,-.36,.13)),(KOY-.25,H0+V((0,0,.05))),(KOY,H0))
-    q=t if t<KOY+1.1 else (t-SON if t>S('s16_1')+.0 else None)
-    if t<KOY+1.1 or t>S('s16_1')-.02:
-        if t<KOY+1.1:p=bas(t);h=TUT(p) if t<KOY+.12 else rota(t,(KOY+.12,TUT(H0)),(KOY+.75,(.50,-.62,.34)))
-        else:p=rota(t,(SON-.55,(.52,-.80,.26)),(SON+.0,(.055,-.36,.13)));h=TUT(p)
-        goster(True,CB);CB.location=p;CB.rotation_euler=(0,.35*(1-yum(.2,KOY-.2,t)) if t<KOY+1.1 else .35,0)
-        M=Matrix.Rotation(CB.rotation_euler.y,3,'Y')
-        if t<KOY+.12 or t>5:h=p+M@V((0,0,.17))
-        el(h,SU_,AV_,'tut')
-    elif t<S('s16_1')-.02 and not B('s16_0')-.1<t:goster(True,CB);CB.location=H0;CB.rotation_euler=(0,0,0)
-    if B('s01_1')-.05<t<B('s02_0')-.05:
-        goster(True,LV);LV.location=(-.10,.20,.0+.6*(1-yum(B('s01_1')-.05,B('s01_1')+.28,t))**2);LV.rotation_euler=(titre(t,B('s01_1')+.25),0,.06)
-    # --- B: saat
-    if B('s02_0')-.2<t<B('s02_1')-.0:gun(gsaat(yum(B('s02_0')-.0,S('s02_0')+.0,t)));u=yum(B('s02_0'),S('s02_0'),t);d=8*60+8*60*u;havada('st',f'{int(d//60):02d}:{int(d%60)//10*10:02d}',(0,.25,.20),.085,beyaz,yay(B('s02_0')-.05,t))
-    elif B('s02_1')-.0<=t<B('s03_0')-.0:
-        gun(gsaat(1));k=yay(B('s02_1')-.05,t);goster(True,KD);KD.location=(.115,-.02,.24);KD.scale=(k,)*3;KD.rotation_euler=(.3,0,t*1.2);havada('sr','?',(.115,-.085,.245),.095,beyaz,yay(B('s02_1')+.2,t))
-        if t>B('s02_1')+.65:simge_koy(CARPI,(.115,-.12,.235),yay(B('s02_1')+.65,t),1.15)
-    # --- C: telefon
-    son=t>40;TFY[0].data.body='3. ÇUBUK' if son else 'ARKADAŞ';TFY[1].data.body='4 000 km kuzey' if son else '800 km güney'
-    b0=B('s16_0') if son else B('s03_0');TFG.rotation_euler=(0,0,t*.8)
-    if b0-.25<t<(SON-.5 if son else B('s03_1')):
-        M=TF.matrix_world if 0 else Matrix.Translation(TF.location)@TF.rotation_euler.to_matrix().to_4x4();q=M@V((0,.038,.007));nn=(M.to_3x3()@V((0,0,1)));u=b0+.15
-        el(rota(t,(u-.2,q+V((.16,-.24,.03))),(u+.35,q+nn*.02),(u+.47,q),(u+.62,q+nn*.02),(u+1.3,q+V((.18,-.26,.02)))),(-.38,.88,-.05),(-.15,-.1,-1),'isaret')
-        for i,o in enumerate(TFH):
-            f=((t-u-.47)*1.3-i/3)
-            if f>0:f%=1;goster(True,o);r=.014+.030*f;o.scale=(r,r,r*.6*(1-f)+.001)
-        TFB.scale=(1.15,1.15,1) if abs(t-u-.5)<.09 else (1,1,1)
-    # --- D: maket
-    k=1.;ac=(1,1,0);a3=B('s03_1')
-    if t<a3+2:ac=(yay(a3+.30,t),1,0)
-    s5,s6=B('s05_2'),B('s06_1');k=1-yum(s5-.05,s5+.55,t)+yum(s6-.05,s6+.5,t)
-    s14,s15=B('s14_0'),B('s15_1');gec=B('s15_2')-.1
-    if t>s14-.3:k=1-yum(s14+.75,s14+1.35,t)+yum(gec,gec+.5,t);ac=(1,1,yay(s15+.2,t) if t<S('s16_1')-.1 else 0)
-    maket(t,k,ac)
-    if a3-.2<t<B('s07_0')-.1 or s14-.3<t<B('s16_0')-.1:
-        fx,fz,_=yuz(0,k);yx=(0,0,1);gun(yx,4.0);SUNZ=ZT+h3+GHN
-        if a3-.2<t<B('s05_1')+.2:
-            u=yum(B('s03_2')-.1,B('s03_2')+1.3,t);p=V((X0-.42*(1-u)**1.0+.0,DY,ZT+.33-.12*(1-u)))
-            if t<B('s03_2')+1.35:gun((-.9*(1-u),-.25*(1-u),1))
-            ba=yay(B('s03_2')-.15,t)
-            if t>B('s05_0')-.05:
-                w=lin(B('s05_0')-.05,B('s05_0')+1.15,t);p=p+V((.12*w+1.0*w**3,14*w**3,1.0*w+5.0*w**3));ba*=1+4.5*w**3
-            if ba:goster(True,GO);GO.location=p;GO.scale=(ba,)*3;GO.rotation_euler=(0,t*.6,0)
-        if B('s04_0')+.1<t<B('s04_1')-.05:simge_koy(TIK,(X0+.055,MY-.02,ZT+.07),yay(B('s04_0')+.55,t),.42);
-        if B('s04_1')+.1<t<B('s05_0'):
-            e=golge_yaz(GM[0],SS[1],1,False,yum(B('s04_1')+.35,B('s04_1')+.9,t))
-            if t>B('s04_2')-.05:havada('kc','kaçak gölge',(-.075,MY-.09,ZT-.045),.033,beyaz,yay(B('s04_2')-.03,t))
-        # paralel ışınlar
-        if B('s05_1')-.1<t<B('s07_0')-.1 or (t>gec+.35 and t<B('s16_0')-.1):
-            a=B('s05_1')-.05 if t<40 else gec+.35
-            for i,o in enumerate(RAY):
-                g=yum(a+.05*i,a+.05*i+.5,t)
-                if g>.01:
-                    x=X0-.05+.078*i;kp=max(1e-4,k/R);q=(x-X0)*kp;z=ZT-(1-math.sqrt(max(0,1-q*q)))/kp;goster(True,o);boru_yaz(o,[(x,MY+.10 if 0 else DY+.11,1.35),(x,DY+.11,1.35-(1.35-z)*g)])
-        if s5-.05<t<B('s06_0'):havada('dz','düz',(.10,MY-.09,.36),.075,beyaz,yay(s5+.1,t))
-        if s5+1.0<t<B('s06_0')-.05:simge_koy(CARPI,(.27,MY-.09,.37),yay(s5+1.0,t),.75)
-        if s6-.05<t<B('s07_0')-.1:
-            g=yum(s6+.1,s6+.7,t);ps=[yuz(SL+(SR-SL)*g*u,k) for u in np.linspace(0,1,50)];goster(True,KV);boru_yaz(KV,[(x,DY-.122,z+.001) for x,z,_ in ps]);simge_koy(TIK,(.02,MY-.10,.33),yay(s6+.55,t),.9)
-        # yakın güneş
-        if s14-.3<t<gec+.05:
-            i=yum(s14+1.3,s14+2.3,t);bg.inputs[1].default_value=.75-.35*i;gun((0,0,1),4*(1-i));P=V((X0,MY,SUNZ+1.2*(1-i)));NK.location=P;NK.data.energy=24*i
-            goster(i>0,GO);GO.location=P;GO.scale=(1,)*3;GO.rotation_euler=(0,t*.6,0)
-            if s14+2.4<t<s15-.1:havada('km6','≈ 6 300 km',(X0+.32,MY,SUNZ-.02),.078,kirmizi,yay(s14+2.4,t))
-            if t>s14+2.6:
-                for j,s in enumerate(SS):
-                    a=(s14+2.6+.2*j) if j<2 else s15+.55;g=yum(a,a+.45,t)
-                    if g>.01:
-                        e=V((X0+golge_s(s,0,True),MY,ZT));goster(True,RAY[j]);boru_yaz(RAY[j],[P,P.lerp(e,g)])
-            if t>s14+3.3:golge_yaz(GM[0],SS[1],0,True,yum(s14+3.3,s14+3.9,t))
-            if s14+4.2<t<s15-.1:havada('esit','aynı gölge',(-.05,MY-.09,.385),.052,beyaz,yay(s14+4.2,t))
-            if B('s15_0')-.05<t<B('s15_0')+1.45:simge_koy(TIK,(.105,MY-.09,.385),yay(B('s15_0')+.5,t),.62)
-            elif B('s15_0')+1.45<=t<s15-.1:simge_koy(CARPI,(.105,MY-.09,.385),yay(B('s15_0')+1.5,t),.62)
-            if t>s15+.9:golge_yaz(GM[1],SS[2],0,True,yum(s15+.9,s15+1.3,t));havada('dz2','düz',(.22,MY-.09,.38),.06,beyaz,yay(s15+1.0,t))
-        if t>=gec+.05 and t<B('s16_0')-.1 and t>40:
-            if t>gec+.5:
-                g=yum(gec+.5,gec+.95,t);golge_yaz(GM[0],SS[2],1,False,g);x,z,f=yuz(SS[2],1);e=SS[2]+h3*SS[2]/GHN;ps=[yuz(SS[2]+(e-SS[2])*u,1) for u in np.linspace(0,1,10)]
-                goster(True,GM[1]);boru_yaz(GM[1],[(x,MY-.022,z+.002) for x,z,_ in ps]);havada('yv','yuvarlak',(.075,MY-.09,.305),.050,beyaz,yay(gec+.6,t));simge_koy(TIK,(.075,MY-.09,.225),yay(gec+1.0,t),.7)
-    # --- E: Mısır
-    if B('s07_0')-.3<t<B('s09_0'):
-        gun((-.30,-.35,1));goster(True,MCE);wp=V((EX+wx-.01,EY-.10,TZ0+.034))
-        a=B('s07_1')+1.5
-        if t>B('s07_1')+.85:gun((0,0,1))
-        if a<t<B('s08_0')-.05:
-            g=yum(a,a+.6,t);L=.95*g;goster(True,HZ);HZ.location=wp+V((0,0,.95-L/2));HZ.scale=(1,1,L)
-            if g>.97:goster(True,PAR)
-        if B('s08_0')-.2<=t<B('s08_1')-.05:
-            gun((-.42,.0,1));e=V((EX-.055,EY-.10,TZ0+EH+.002));g=yum(B('s08_0')+.7,B('s08_0')+1.1,t)
-            if g>.01:goster(True,GM[0]);boru_yaz(GM[0],[e+V((.042*g*u,0,0)) for u in np.linspace(0,1,10)])
-            if g>.5:goster(True,IP);boru_yaz(IP,[e+V((.042,0,0)),e+V((0,0,.10))])
-        if t>=B('s08_1')-.1:
-            gun(VAR);u=lin(B('s08_1')-.1,S('s08_1')+.25,t)
-            for i,o in enumerate(OL):x=-.10+.42*u-.065*i;goster(True,o);w=u*30+i*1.5;o.location=(x,-.13,EH+.006*abs(sin(w)));o.rotation_euler=(0,.10*sin(w),.9)
-            goster(False,MCE)
-            for i,o in enumerate(AD):goster(-.12+i*.022<-.11+.42*u-.09,o)
-            n=int(5000*yum(0,.92,u));havada('adm',f'{n:,}'.replace(',',' ')+' stadion',(EX+.09,EY-.15,.565),.048,kirmizi,yay(B('s08_1')-.0,t))
-    ER.rotation_euler=(0,0,-.35+.12*sin(t*2.1));ER.location.z=EH
-    # --- F: ölçüm
-    if B('s09_0')-.2<t<B('s10_0')-.02:
-        A=rad(7.2);gun((-sin(A),0,cos(A)),4.0);w=H*tan(A);e=H0+V((w,-.0,.0015));T_=H0+V((0,0,H));u=B('s09_1')
-        g=yum(B('s09_0')+.2,B('s09_0')+.7,t);goster(g>.01,GZ);boru_yaz(GZ,[H0+V((w*g*v,-.007,.0015)) for v in np.linspace(0,1,8)])
-        g=yum(u+.75,u+1.55,t);uc=e.lerp(T_,g)
-        if t>u+.2:goster(True,IP);boru_yaz(IP,[e,uc+V((0,0,.0001))])
-        if u-.35<t<B('s09_2')+.35:el(rota(t,(u-.35,(.34,-.52,.16)),(u+.25,e+V((.004,-.004,.004)))) if t<u+.75 else (uc+V((.004,-.004,.004)) if t<u+1.6 else rota(t,(u+1.6,T_+V((.004,-.004,.004))),(u+2.2,(.40,-.60,.42)))),SU_,AV_,'tut')
-        if t>B('s09_2')-.05:
-            k_=yum(B('s09_2')-.05,B('s09_2')+.3,t);goster(True,UC,AY);UC.location=T_+V((0,-.001,0));UC.scale=(k_,1,1);r=.16;boru_yaz(AY,[T_+V((r*sin(A*k_*v),-.003,-r*cos(A*k_*v))) for v in np.linspace(0,1,14)])
-            havada('y7','7,2°',(.080,-.11,.135),.044,kirmizi,yay(B('s09_2')+.35,t))
-    # --- G: pasta
-    if B('s10_0')-.3<t<B('s12_0'):
-        gun((-.35,-.45,1));u=B('s10_0');g=yum(u+.0,u+.75,t);a1=B('s11_1')
-        cek=yum(u+.95,u+1.5,t)*(1-yum(a1-.15,a1+.15,t))
-        sayi=1+49*yum(a1+.05,B('s11_2')+.35,t)
-        for i,o in enumerate(DLM):
-            z=0;y=0
-            if i==0:y=-.085*cek;z=.012*cek
-            if t>a1:q=sayi-i;z+=.022*math.exp(-((q-1)/2.5)**2) if t<B('s11_2')+.8 else 0
-            o.location=(PX,PY+y,z)
-        if t<a1-.1:
-            goster(g>.01,HK);HK.data.bevel_factor_end=g;HK.data.bevel_factor_start=0
-            if t<u+1.0:havada('p360','360°',(PX,PY,.13),.075,kirmizi,yay(u+.1,t))
-            else:havada('p50','1 / 50',(PX,PY+.02,.115),.062,kirmizi,yay(u+1.0,t)) if t<B('s11_0')-.05 else havada('p8','800 km',(PX,PY-.10,.125),.062,kirmizi,yay(B('s11_0'),t))
+    kamera_yaz(t);bg.inputs[1].default_value=.80;IC.data.energy=0;GUN.data.energy=3.8
+    b=B;giz=b('s06_0')-.14<=t<b('s08_0')-.16 or b('s10_0')-.05<t<b('s11_0')-.05;goster(not b('s10_0')-.05<t<b('s11_0')-.05,*SOLD);goster(not giz and not b('s08_0')-.05<t<b('s08_1')-.05,DF);goster(b('s07_0')-.12<t<b('s08_0')-.16,OD);goster(b('s13_0')-.12<t<b('s14_0')-.02,*[o for o,_ in LB])
+    # --- burulma terazisi (ana masa)
+    th=aci(t);cub=t>b('s03_1')-.05 and not giz;buy=t>b('s04_0')-.05 and not giz
+    ucz=RZ+.012
+    if t<b('s01_1')+.3:
+        a0,a1=.35,1.55;p=rota(t,(0,(CX,CY,TU-.12)),(a0,(CX,CY,TU-.12)),(a1,(CX,CY,RZ+.012)));ucz=p.z
+        h=TUT(p) if t<a1+.12 else rota(t,(a1+.12,TUT(p)),(a1+.75,(.50,-.62,.50)));el(h,SU_,AV_,'tut')
+    goster(not giz,TEL);boru_yaz(TEL,[(CX,CY,TU),(CX,CY,ucz)])
+    if not cub and not giz:
+        KUM.scale=(1.9,1.9,1.9);goster(True,KUM);KUM.location=(CX,CY,ucz)          # telin ucundaki halka
+    if b('s01_1')-.05<t<b('s02_0')-.05:
+        LV.location=(-.10,-.16,.6*(1-yum(b('s01_1')-.05,b('s01_1')+.28,t))**2);LV.rotation_euler=(.1*sin((t-b('s01_1')-.25)*18)*math.exp(-(t-b('s01_1')-.25)*5) if t>b('s01_1')+.25 else 0,0,.06);goster(True,LV);simge_koy(TIK,(.115,-.17,.075),yay(b('s01_1')+.45,t),.6)
+    if cub:
+        u=b('s03_1');goster(True,RB);k=yay(u+.25,t,.4);RB.scale=(max(.02,k),1,1);RB.rotation_euler=(0,0,th)
+        for i,o in enumerate(SB):
+            q=yay(b('s03_2')+.45+.35*i,t,.4);goster(q>.01,o);o.scale=(q/max(.02,k),q,q) if q>.01 else (1,1,1)
+        if t<u+1.25:
+            h=rota(t,(u-.05,(.45,-.65,.60)),(u+.22,(CX,CY-.012,RZ+.012)),(u+.45,(CX,CY-.012,RZ+.012)),(u+1.0,(.50,-.62,.50)));el(h,SU_,AV_,'tut')
+        for i,o in enumerate(SEK):
+            goster(t>b('s04_0'),o);z=o.location.z;o.rotation_euler=(0,0,-.55+(th*(TU-z)/(TU-RZ))*3.2)
+    if buy:
+        for i,o in enumerate(BB):
+            s=1 if i==0 else -1;q=yum(b('s04_0')+.15+.12*i,b('s04_0')+1.25+.12*i,t);goster(q>0,o);o.location=(BP[i][0]+s*.62*(1-q),BP[i][1],0);o.rotation_euler=(0,0,3*(1-q))
+        if b('s04_1')-.05<t<b('s04_2')-.05:
+            havada('kg0','158 kg',(RL-.03,CY-GAP-.06,.585),.075,kirmizi,yay(b('s04_1')+.35,t));havada('kg1','158 kg',(-RL+.02,CY+.10,.585),.075,kirmizi,yay(b('s04_1')+.55,t))
+        r=RB.matrix_basis.to_3x3();
+        def sp(s):return V((CX+s*RL*cos(th),CY+s*RL*sin(th),AZ))
+        if b('s05_0')+.2<t<b('s05_1')-.02 or b('s05_2')+.1<t<b('s06_0')-.1:
+            for i,s in enumerate((1,-1)):
+                a=sp(s);c=V((*BP[i],AZ));d=(c-a).normalized();up=V((0,0,.085));g=yum(b('s05_0')+.25,b('s05_0')+.75,t)
+                if t<b('s05_1') and i==0:ok_koy(OK[0],a+V((-.055,0,.05))-d*.0,a+V((-.055,0,.05))+d*.075,g);ok_koy(OK[1],c+V((.0,0,BR+.03)),c+V((0,0,BR+.03))-d*.075,g)
+        if t>b('s05_2')+.1 and t<b('s06_0')-.1:
+            for i,s in enumerate((1,-1)):
+                g=yum(b('s05_2')+.15,b('s05_2')+.8,t);goster(True,YAY[i]);f0=.62 if 1 else 0;ps=[]
+                for v in np.linspace(0,1,20):f=(f0-.75*g*v);ps.append((CX+s*.25*cos(f),CY+s*.25*sin(f),RZ+.03))
+                boru_yaz(YAY[i],ps);e=V(ps[-1]);d=(e-V(ps[-3])).normalized();ok_koy(OK[i],e-d*.01,e+d*.05,min(1,g*2))
+        if b('s08_0')-.2<t<b('s08_1')-.05:
+            goster(True,CT);goster(False,BB[0]);havada('mm','4 mm',(CX+RL+.03,CY-.10,RZ+.065),.032,kirmizi,yay(b('s08_0')+1.35,t))
+        if b('s08_1')-.05<t<b('s08_2')-.05:
+            a=sp(1);c=V((*BP[0],AZ));d=(c-a).normalized();ok_koy(OK[3],a+V((-.05,0,.055)),a+V((-.05,0,.055))+d*.10,yum(b('s08_1')+.1,b('s08_1')+.5,t));havada('oran','1 / 50 000 000',(RL,-.04,.63),.046,kirmizi,yay(b('s08_1')+1.35,t))
+    if b('s08_2')-.15<t<b('s09_0')-.1:
+        u=b('s08_2');p=rota(t,(u-.15,(.30,-.80,.02)),(u+.35,(.10,-.42,.12)));p=p+V((0,0,.004*sin(t*3)));el(p,(-.75,.62,.10),(.05,-.25,1),'duz')
+        for o in BB:goster(False,o)
+        z=rota(t,(u+.15,p+V((0,0,.30))),(u+.55,p+V((0,0,.0135))));goster(True,KUM);KUM.scale=(1.6,1.3,1.4);KUM.location=z
+        havada('gr','0,00002 g',(.10,-.42,.245),.036,kirmizi,yay(u+.65,t));ok_koy(OK[3],p+V((0,-.0,.100)),p+V((0,0,.028)),yum(u+.65,u+.95,t))
+    # --- mutfak terazisi ve Dünya
+    if b('s02_0')-.25<t<b('s03_0')+.0:
+        u=b('s02_0');w=b('s02_1');g=yum(w-.05,w+.55,t);R=.105+.175*g;goster(True,MT,DUN)
+        dus=yum(u+.0,u+.42,t);sal=math.exp(-(t-u-.42)*5)*sin((t-u-.42)*20)*.012 if t>u+.42 else 0
+        if g<=0:MT.location=(PX,PY,0);MT.scale=(1.15,1.15,1.15*(1-.10*yum(u+.38,u+.5,t)));p=V((PX,PY,.225+(1-dus)*.55+sal));IB.rotation_euler=(0,2.0*dus*(1+.3*sin(t*30)) if t>u+.38 else -2.0,0)
         else:
-            n=int(round(sayi))*800;son_=t>B('s11_3')-.1
-            havada('pk',f'{n:,}'.replace(',',' ')+' km',(PX,PY-.12,.115 if not son_ else .085),.062,kirmizi,1)
-            if son_:
-                k_=yay(B('s11_3')-.1,t,.45);goster(True,BD,KUS);BD.location=(PX,PY,.215);BD.scale=(k_,)*3;BD.rotation_euler=(.2,0,t*.9);KUS.location=(PX,PY,.215);KUS.rotation_euler=(.2,.0,0);KUS.scale=(.1085*k_,)*3
-    # --- H: tahta
-    b12=B('s12_0')
+            p=V((PX,PY,.225+(.30-.225)*g));a=pi*0;MT.location=(PX,PY,0+.575*g+.12*sin(pi*g));MT.location.x+=-.36*sin(pi*g);k=1.15-.35*g;MT.scale=(k,)*3;IB.rotation_euler=(0,-2.0,0)
+        DUN.location=p;DUN.scale=(R,)*3;DUN.rotation_euler=(.2,0,t*.35)
+        if g<=0 and t>u+.75:simge_koy(CARPI,(PX+.13,PY-.14,.12),yay(u+.75,t),.75)
+    # --- hesap
+    if b('s09_0')-.25<t<b('s10_0')+.0:
+        u=b('s09_0');R=.28;c=V((PX,PY,.30));k3=yum(b('s09_3')+.0,b('s09_3')+.35,t);kes=t>b('s09_3')+.12
+        o=DK if kes else DUN;goster(True,o);o.location=c;o.scale=(R*(1+.05*sin(pi*k3)),)*3;o.rotation_euler=(0,0,0) if kes else (.2,0,t*.35)
+        s=V((PX+.04,PY,.72));bb=V((PX-.17,PY,.72));goster(True,HK,HB);HK.location=s+V((-.008*sin(t*2.2)**2,0,0));q=yay(u+.05,t,.4);HB.scale=(q,)*3;goster(q>.01,HB);HB.location=bb
+        ok_koy(OK[3],s+V((-.0,0,.055)),s+V((-.085,0,.055)),yum(b('s09_1')+.25,b('s09_1')+.6,t))
+        if t>b('s09_2'):ok_koy(OK[2],s+V((0,0,-.036)),s+V((0,0,-.125)),yum(b('s09_2')+.1,b('s09_2')+.5,t));havada('ellim','× 50 000 000',(PX+.02,PY-.05,.85),.064,mavi,yay(b('s09_2')+.75,t))
+        if kes:goster(True,KESK);g=yum(b('s09_3')+.35,b('s09_3')+.95,t);x=PX+.0;boru_yaz(KESK,[(PX+.04,PY-.16,.575),(PX+.01,PY-.165,.575-.265*g)]);havada('alti','6 371 km',(PX+.13,PY-.30,.44),.046,murekkep,yay(b('s09_3')+.8,t))
+    # --- tahta
+    c=b('s10_0')
     for i,(o,s) in enumerate(T1):
-        a,b=[(b12-.1,b12+.9),(b12+1.0,b12+1.6),(b12+1.7,b12+2.4),(b12+2.4,b12+3.0),(B('s12_1')+.1,B('s12_1')+1.0)][i];yazdir(o,s,a,b,t)
-    if B('s12_1')+1.0<t<B('s13_0'):
-        g=yum(B('s12_1')+1.0,B('s12_1')+1.4,t);goster(True,ALTC);boru_yaz(ALTC,[(.036,-.36,-.435),(.036,-.36+.38*g,-.428),(.036,-.36+.76*g,-.437)])
-    # --- I: deniz
-    if B('s13_0')-.3<t<B('s14_0'):
-        u=t-B('s13_0');gun(VAR);v=np.c_[xx.ravel(),yy.ravel(),dz(xx,yy,t).ravel()];DNZ.data.vertices.foreach_set('co',v.ravel());DNZ.data.update();a=B('s13_1');car=a+1.35
-        x=-.22+.29*lin(0,car-B('s13_0'),u)**1.0+(-.012*math.exp(-(t-car)*4)*sin((t-car)*16) if t>car else 0);y=-.045;z=float(dz(x,y,t))-.056+.050
-        GE.location=(x,y,z);GE.rotation_euler=(.06*sin(t*2.1),-.05*cos(t*2.6)-(.22*math.exp(-(t-car)*4) if t>car else 0),0)
-        yk=yum(car-.35,car+.10,t);goster(True,AM);AM.location=(.21,.0,-.13+.165*yk);goster(yk>.01,AM)
-        ku=yum(car-.45,car+.05,t);goster(ku<.98,AS);AS.location=(.31+.09*ku,.03,.03);AS.scale=(1-ku+.001,)*3
-        if ku<.4:havada('asy','ASYA',(SX+.30,SY-.05,.405),.050,kirmizi,yay(B('s13_0')+.6,t))
-        if t>car:havada('amr','AMERİKA',(SX+.19,SY-.05,.425),.052,yesil,yay(car,t))
-        if u<a-B('s13_0')-.1:k_=yay(B('s13_0')+.25,t);goster(True,KD);KD.location=(SX-.10,SY,.50);KD.scale=(.95*k_,)*3;KD.rotation_euler=(.3,0,t);havada('kc2','28 800 km',(SX-.10,SY-.06,.415),.056,kirmizi,yay(B('s13_0')+.45,t))
+        x,y=[(c-.05,c+1.0),(b('s10_1')-.15,b('s10_1')+.75),(b('s10_1')+.75,b('s10_1')+1.55),(b('s10_2')-.05,b('s10_2')+.6)][i];yazdir(o,s,x,y,t)
+    # --- yoğunluk
+    if b('s11_0')-.25<t<b('s12_1')-.05:
+        if t<b('s11_1')-.05:
+            u=b('s11_0');AG.location=(PX-.10,PY,0);k=yay(u+.05,t);goster(k>.01,AG);AG.scale=(1.25*k,)*3;q=yay(u+1.05,t);goster(q>.01,KD);KD.location=(PX+.11,PY,.045*1.5);KD.scale=(1.6*q,)*3;KD.rotation_euler=(0,0,.5+t*.3)
+            simge_koy(CARPI,(PX-.10,PY-.11,.09),yay(u+.65,t),.75);simge_koy(TIK,(PX+.13,PY-.10,.19),yay(u+1.35,t),.7) if t>u+1.35 else None
+        else:
+            u=b('s11_1');tas_=t>b('s12_0')-.05;w=b('s12_0');n=2.7 if tas_ else 5.5;goster(True,KT)
+            if not tas_:den=.30*(1-yum(u+.95,u+1.35,t));m=lin(u+.15,u+1.2,t)*5.5
+            else:den=-.32*yum(w+.1,w+.5,t)*(1-yum(w+.9,w+1.4,t));m=5.5-2.8*yum(w+.8,w+1.4,t)
+            if t>u+1.35:den+=.03*math.exp(-(t-u-1.35)*2.5)*sin((t-u-1.35)*9)
+            KK.rotation_euler=(0,-den,0)
+            for i,s in enumerate((-1,1)):TB[i].location=(s*.19*cos(den),0,.235+s*.19*sin(den))
+            tz=lambda i:TB[i].location.z-.118
+            o=KS if tas_ else KD;goster(True,o);o.scale=(1,1,1);o.rotation_euler=(0,0,.3);o.location=(PX+TB[0].location.x,PY,tz(0)+KP/2)
+            yer=[(-.030,0),(.030,0),(-.030,1),(.030,1),(0,2),(0,2.76)]
+            if tas_ and t>w+.8:yer=[(-.030,0),(.030,0),(0,1),(0,1.8),(0,2.8),(0,3.7)]
+            for i,o in enumerate(SK):
+                k=min(1,max(0,(m-i)*(1 if i<5 else 2)))
+                if k>.02:goster(True,o);o.scale=(k,)*3;o.location=(PX+TB[1].location.x+yer[i][0],PY,tz(1)+KP/2+yer[i][1]*KP)
+            havada('kat','5,5 kat' if not tas_ else '3 kattan az',(PX+(.03 if tas_ else .02),PY-.05,.395),.085,kirmizi,yay(u+1.35,t) if not tas_ else yay(w+1.5,t))
+            if not tas_ and t>b('s11_2')+.7:havada('yb','hata: %1',(PX-.02,PY-.24,.035),.050,murekkep,yay(b('s11_2')+.8,t))
+            if tas_:havada('tasy','taş',(PX-.18,PY-.16,tz(0)-.055),.058,murekkep,yay(w+.3,t))
+            elif t<b('s12_0'):havada('duny','Dünya',(PX-.18,PY-.16,tz(0)-.055),.054,murekkep,yay(u+.2,t))
+            havada('suya','su',(PX+.18,PY-.16,tz(1)-.055),.058,mavi,yay(u+.3,t))
+    if b('s12_1')-.05<=t<b('s13_0')+.0:
+        u=b('s12_1');R=.28;kes=t>u+.55;o=DK if kes else DUN;goster(True,o);o.location=(PX,PY,.30);x=sin(pi*lin(u+.4,u+.8,t));o.scale=(R*(1+.06*x),)*3;o.rotation_euler=(.0,0,(.0 if kes else .3*(t-u)))
+        nb=1+.04*sin(t*5) if t>b('s12_2') else 1;CEK.scale=(nb,)*3
+        if t>b('s12_2')-.1:havada('dem','DEMİR',(PX,PY-.33,.375),.08,murekkep,yay(b('s12_2')+.35,t))
+    # --- adamlar
+    if b('s06_0')-.3<t<b('s07_0')+.0:
+        u=b('s06_0');v=b('s06_1');ol=yum(u+2.2,u+2.85,t);goster(True,SAN,IM[0]);MIC.scale=(1.5*(1-ol)+.001,)*3;goster(ol<.98,MIC);MIC.location=(FX-.12,FY-.0,TZ0);MIC.rotation_euler=(0,0,.35)
+        kay=yum(v+.35,v+1.1,t);SAN.location=(FX-.02+.03*kay,FY-.05,TZ0);kal=yum(v+.95,v+1.5,t);MN0.location=(0,0,-.05+.062*kal) ;MN0.scale=(.62*max(.02,kal),)*3;MR0.rotation_euler=(0,0,-.25*sin(t*2)*math.exp(-max(0,t-v-1.5)))
+        g=yum(v-.25,v+.35,t);goster(g>0,CAV);CAV.location=(FX+.14+.45*(1-g),FY,TZ0+.012*abs(sin(t*14))*(1-g));CAV.rotation_euler=(0,0,-.4)
+        q=yay(v+.2,t);IM[1].scale=(max(.001,q),)*3;goster(q>.01,IM[1])
+        if t>b('s06_2')-.05:havada('yil','1798',(FX+.01,FY-.02,TZ0+.285),.070,kirmizi,yay(b('s06_2')+.0,t))
+    # --- kapalı oda
+    dis=t>b('s07_2')+.0;IC.location=(OX-.10,OY-.05,TZ0+.255)
+    if b('s07_0')-.3<t<b('s08_0')+.0:
+        IC.data.energy=1.6;goster(True,CV2);u=b('s07_1');w=b('s07_2');gec=yum(w+.0,w+.55,t)
+        ic_=V((OX+.155,OY-.085,TZ0+.012));ds=V((OX+.375,OY+.0,TZ0));p=ic_.lerp(ds,gec)+V((.0,-.16*sin(pi*gec),.0));CV2.location=p;CV2.rotation_euler=(0,0,-1.1-.45*gec)
+        sz=yum(u-.1,u+.4,t)*(1-yum(w-.1,w+.3,t));MR1.rotation_euler=(0,0,.32*sz*sin((t-u)*5.5)-.12*(1-sz)*yum(w+.4,w+1.4,t))
+        if t<b('s07_1')-.05:
+            MR1.rotation_euler=(0,0,.10*sin(t*3))
+        if sz>.02:
+            for i,o in enumerate(HAV):
+                goster(True,o);ps=[]
+                for v in np.linspace(0,1,24):x=OX+.115-.20*v*sz;ps.append((x,OY-.075+.012*i,TZ0+.075+.038*i+.010*sin(v*14-t*9+i)))
+                boru_yaz(o,ps)
+        k=yum(w+.55,w+.95,t);goster(k>0,ONC);ONC.location=(0,-.160,.147+.30*(1-k))
+        if gec>.6:goster(True,TS);TS.location=(OX+.300,OY,TZ0+.120)
+        if t>w+1.9:simge_koy(TIK,(OX-.13,OY-.19,TZ0+.06),yay(w+1.9,t),.7)
+    # --- laboratuvarlar
+    if b('s13_0')-.3<t<b('s14_0')+.0:
+        for i,(o,r) in enumerate(LB):
+            r.rotation_euler=(0,0,-.12+.07*sin(t*1.6+i*2))
+            havada(f'g{i}',('6,674 18','6,674 48','6,673 66')[i],(o.location.x,1.38-.14,TZ0+.29+.03*(i==1)),.050,(kirmizi,mavi,turuncu)[i],yay(b('s13_1')+1.3+.35*i,t))
+        if t<b('s13_1')+1.2:havada('gs','G = ?',(LX,1.24,TZ0+.31),.075,kirmizi,yay(b('s13_0')+.35,t))
+    # --- final
+    if b('s14_0')+.4<t<b('s14_1')-.1:simge_koy(TIK,(0,CY-.10,.20),yay(b('s14_0')+.55,t),1.5)
+    if b('s03_0')-.15<t<b('s03_1')+.1:                               # tartılan şey: çekim
+        u=b('s03_0');k=yay(u+.1,t,.5)*(1-yum(b('s03_1')-.35,b('s03_1')-.02,t));goster(k>.01,DUN);DUN.scale=(.13*k,)*3;c=V((0,CY-.05,.20));DUN.location=c;DUN.rotation_euler=(.2,0,t*.6)
+        for i,a in enumerate((25,155,205,335)):
+            d=V((cos(rad(a)),-.25,sin(rad(a))));q=yum(u+1.35+.08*i,u+1.7+.08*i,t)*(k>.6);w_=.012*sin((t-u)*6);ok_koy(OC[i],c+d*(.29+w_),c+d*(.155+w_),q)
+    if t>b('s14_1')-.05:
+        u=b('s14_1');k=yay(u+1.3,t,.5);goster(k>.01,DUN);DUN.scale=(.135*k,)*3;DUN.location=(0,CY-.10,.225);DUN.rotation_euler=(.2,0,t*.9)
+        if t>u+1.8:havada('sonk','6 × 10²⁴ kg',(0,CY-.32,.055),.13,kirmizi,yay(u+1.9,t))
 if __name__=='__main__':
     a=sys.argv;cik=a[1];gen=int(a[2]);orn=int(a[3]);kar_=a[4:]
     os.makedirs(cik,exist_ok=True);render_ayar(gen,gen*16//9,orn)
-    if kar_[0]=='dilim':i,n=int(kar_[1]),int(kar_[2]);fr=list(range(i,int(SON*FPS+.999),n))
+    if kar_[0]=='dilim':i,n=int(kar_[1]),int(kar_[2]);fr=list(range((int(kar_[3]) if len(kar_)>3 else 0)+i,int(SON*FPS+.999),n))
     else:fr=[int(round(float(x)*FPS)) for x in kar_]
     import time
     for f in fr:

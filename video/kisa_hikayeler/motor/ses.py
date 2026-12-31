@@ -29,7 +29,12 @@ def makas():     # makas "şık şık": iki metal ağız kapanır
     x = np.zeros(int(.22 * SR)); put(x, 0, tikla(3300, .04), .55); put(x, .055, tikla(2500, .05), 1); put(x, .058, tahta(640), .3); return x
 def para():      # bozukluk avuca düşer
     x = np.zeros(int(.3 * SR)); [put(x, u, sum(q * sn(f * m, T(.2)) * np.exp(-T(.2) * 24) for m, q in ((1, 1), (1.52, .6), (2.31, .3))), g) for u, f, g in ((0, 2900, 1), (.07, 3150, .5), (.12, 3000, .25))]; return x
-E_.update(makas=makas, para=para, kurek=kurek, koytas=koytas, anahtar=anahtarlar, koy=koy, sap=sap, patla=patla)
+def iplik():     # gerilen ipliğe dokunma: kısa, tok tel
+    s = T(.32); return sum(q * sn(330 * m, s) * np.exp(-s * (9 + 7 * m)) for m, q in ((1, 1), (2.01, .5), (3.03, .25), (4.1, .12)))
+def kop(): x = np.zeros(int(.35 * SR)); put(x, 0, iplik(), .6); put(x, .004, tikla(1500, .05), .9); put(x, .01, tahta(620), .5); return x      # ip kopar
+def dus():       # düğme tahtaya düşer, iki kez seker
+    x = np.zeros(int(.95 * SR)); [(put(x, u, tahta(560 + 60 * i), .8 * q), put(x, u, tikla(2100, .03), .5 * q)) for i, (u, q) in enumerate(((0, 1), (.42, .6), (.7, .35)))]; return x
+E_.update(iplik=iplik, kop=kop, dus=dus, makas=makas, para=para, kurek=kurek, koytas=koytas, anahtar=anahtarlar, koy=koy, sap=sap, patla=patla)
 fx = np.zeros(N)
 for tip, p, k, kay, g in C.get('efekt', []): put(fx, max(0, zam(p, k) + kay), E_[tip](), g)
 NOT = {n: i for i, n in enumerate('C C# D D# E F F# G G# A A# B'.split())}

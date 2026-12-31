@@ -27,7 +27,9 @@ Durum: boş → üretimde → onay bekliyor (video Ömer'e gönderildi) → plan
 | 02.01 21:30 | AS_ME_22_KULTEPE | Kültepe: 23 bin tabletin çıktığı tüccar mahallesi | tablet sayısı, yangın, yol süresi, ev planı | planlı (https://youtube.com/shorts/twzODUqC8BA) |
 | 03.01 12:30 | AS_ME_23_KSANTHOS | Ksanthos Harpiler Anıtı: göğe kaldırılan mezar | yükseklik, kapak, kabartmalar, 1842 | planlı (https://youtube.com/shorts/Sj26F3vt_qM) |
 | 03.01 21:30 | AS_ME_24_ALACAHOYUK | Alacahöyük: Hitit Güneşi'nin çıktığı mezarlar | tarih, mezar ölçüsü, sfenksler, 1935 | planlı (https://youtube.com/shorts/mQd--PNWWNc) |
-| 04.01 12:30 | AS_ME_25_SELIMIYE | Selimiye Camii: kubbeyi taşıyan sekiz ayak, kesit | çap, yükseklik, ayak, merdiven, 2026 açılış | teslim edildi, sunucu sırasında |
-| 04.01 21:30 | AS_ME_26_HARRAN | Harran kubbeli evleri: klimasız serinlik | sıcaklık farkı, sıra, delik, kemer | teslim edildi, sunucu sırasında |
+| 04.01 12:30 | AS_ME_25_SELIMIYE | Selimiye Camii: kubbeyi taşıyan sekiz ayak, kesit | çap, yükseklik, ayak, merdiven, 2026 açılış | video hazır ve havuzda, TARİH BEKLİYOR (Ömer karar verecek) |
+| 04.01 21:30 | AS_ME_26_HARRAN | Harran kubbeli evleri: klimasız serinlik | sıcaklık farkı, sıra, delik, kemer | video hazır ve havuzda, TARİH BEKLİYOR (Ömer karar verecek) |
+
+**31.12 takvim notu:** Antik Stüdyo kuyruğuna 31.12'de toplu onayla başka seriler girdi. 4 Ocak'ta zaten 6 video var (13:00 ve 21:00 dahil), sunucu 12:30'u yakınlık kilidiyle bekletti. 14 Ocak'a kadar her gün en az 4 video dolu, 15 Ocak'tan itibaren günde 2 yer boş. Ömer karar verene kadar 25 ve 26 planlanmaz, yeni bölüm üretilmez.
 
 Yedek: Alahan · Patara Meclisi · Arslantepe · Karahantepe · Aizanoi Zeus Tapınağı · Ihlara kaya kiliseleri.

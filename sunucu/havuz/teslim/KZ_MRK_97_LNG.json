@@ -1,0 +1,46 @@
+{
+ "kod": "KZ_MRK_97_LNG",
+ "kanal": "KZ_TR",
+ "platformlar": [
+  "youtube"
+ ],
+ "format": "Short",
+ "seri": "Merak Lab",
+ "dil": "tr",
+ "kategori": "27",
+ "sentetik": true,
+ "ekran_yazisi": "tasarim",
+ "ureten": "Claude",
+ "hedef_kitle": "Türkiye, 16-45, bilim/teknoloji/enerji meraklıları",
+ "konu": "Doğalgaz sıvı olunca kaç kat küçülür? 🚢 #shorts",
+ "grup": "KZ_MRK",
+ "amac": "Merak Lab serisi: soru kancası + 3D mekanizma + adım adım hesap + net cevap (chionglab formatının Kozmos Lab uyarlaması). Ölçüt: izlemeyi seçme ≥%55, ortalama izleme ≥%70, yorum sayısı.",
+ "baslik": "Doğalgaz sıvı olunca kaç kat küçülür? 🚢 #shorts",
+ "aciklama": "Doğalgaz boru hattı olmayan yerlere gemiyle taşınır; bunun için sıvılaştırılır (LNG). ABD Enerji Bilgi İdaresi (EIA) ve ABD Enerji Bakanlığı'na göre gaz ≈ −162 °C'ye (−260 °F) soğutulunca berrak, renksiz, zehirsiz bir sıvıya döner ve hacmi ≈ 600 kat küçülür. Bu, derin dondurucudan (−18 °C) 144 °C daha soğuk.\n\n1 m³ sıvı ısınınca ≈ 600 m³ gaz olur: olimpik havuzun (50 × 25 × 2 m = 2.500 m³) dörtte biri. 1 m³ doğalgaz ≈ 10,7 kWh (EIA ısıl değeri, #91 bölümü): 600 × 10,7 ≈ 6.420 kWh, yılda 181 kWh harcayan bir buzdolabını ≈ 35 yıl çalıştırır.\n\nABD Enerji Bakanlığı: ihracat gemileri 3,0–3,7 milyar ft³ gaz (62.000–77.000 ton LNG) taşır; 3,5 milyar ft³ taşıyan tipik bir gemi İspanya'nın bir günlük doğalgaz ihtiyacını karşılayabilir. 3,5 milyar ft³ ≈ 99 milyon m³ gaz ≈ 165.000 m³ sıvı ≈ 40.000 olimpik havuz gaz.\n\nSence gaz boruyla mı, gemiyle mi taşınmalı? Yorumlara yaz 👇\n\nAnimasyon şematiktir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: EIA – Liquefied natural gas (Energy Explained, 2024); ABD Enerji Bakanlığı – LNG Basics ve Liquefied Natural Gas Value Chain fact sheet (2020); EIA ısıl değer (1 m³ ≈ 10,7 kWh); önceki bölümlerdeki buzdolabı (181 kWh/yıl) karşılaştırması.\n\n#kozmoslab #enerji #doğalgaz #lng #mühendislik #bilim #merak #shorts",
+ "etiketler": [
+  "lng",
+  "sıvılaştırılmış doğalgaz",
+  "doğalgaz",
+  "lng gemisi",
+  "-162 derece",
+  "enerji",
+  "mühendislik",
+  "merak lab",
+  "kozmos lab",
+  "shorts"
+ ],
+ "kaynaklar": [
+  "EIA – Liquefied natural gas, Energy Explained (eia.gov, son güncelleme 21.06.2024): 'natural gas that is cooled to -260° Fahrenheit'; 'about 600 times smaller than its volume in a gaseous state'; gemilerde kriyojenik tanklar, terminalde yeniden gazlaştırma",
+  "U.S. DOE – LNG Basics (energy.gov): '-260° Fahrenheit (or ~162 Celsius)'; hacim ≈ 600 kat küçülür",
+  "U.S. DOE – Liquefied Natural Gas Value Chain fact sheet (Ekim 2020): '-260 degrees Fahrenheit (-162 degrees Celsius)', 'reducing its volume by 600 times', 'a clear, colorless, and non-toxic liquid'; gemiler 'between about 3.0 and 3.7 billion cubic feet (Bcf) of natural gas (or about 62,000 and 77,000 metric tons of LNG)'; 'a typical U.S. tanker carrying the equivalent of 3.5 Bcf of natural gas could support the daily natural gas needs of Spain'",
+  "EIA ısıl değer ≈ 1.036 Btu/ft³ → 1 m³ ≈ 10,7 kWh (#91 KZ_MRK_91_DOGALGAZ); buzdolabı 181 kWh/yıl (#26); olimpik havuz 50 × 25 × 2 m = 2.500 m³ (World Aquatics asgari ölçü)",
+  "Hesap: −18 − (−162) = 144 °C; 600 ÷ 2.500 = ¼; 600 × 10,7 = 6.420 kWh; 6.420 ÷ 181 ≈ 35,5 yıl; 3,5 × 10⁹ ft³ × 0,0283168 ≈ 99,1 milyon m³; ÷ 600 ≈ 165.000 m³ sıvı; 99,1 milyon ÷ 2.500 ≈ 39.600 havuz"
+ ],
+ "lisans": {
+  "muzik": "özgün, kodla sentez (numpy) atmosfer + efektler, telif yok",
+  "gorsel": "kodla üretilmiş özgün 3D animasyon (three.js); gezegen dokuları kodla üretildi (kara maskesi: global-land-mask/GLOBE, kamu malı veri)",
+  "ses": "Google Gemini TTS (onaylı ses kütüphanesi), yapay zekâ sesi"
+ },
+ "kaynak_dosya": "/opt/aesun/video_bekleyen/KZ_MRK_97_LNG.mp4",
+ "kaynak_url": "https://raw.githubusercontent.com/ekinciomer-ai/aesun/video-onizleme/KZ_MRK_97_LNG.mp4"
+}

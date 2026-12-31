@@ -10,6 +10,40 @@
    "en": [
     "Coffee doesn't give you energy.",
     "It cuts off the message that says you're tired."
+   ],
+   "etiket": [
+    [
+     "hab",
+     "\"yorgunsun\" haberi",
+     "\"you're tired\" message",
+     0.1,
+     0.38,
+     60,
+     -250
+    ],
+    [
+     "kaf",
+     "kafein",
+     "caffeine",
+     0.58,
+     0.95,
+     -60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.04,
+     "islak"
+    ],
+    [
+     0.3,
+     "isik"
+    ],
+    [
+     0.5,
+     "vurus"
+    ]
    ]
   },
   "v2": {
@@ -20,6 +54,48 @@
    "en": [
     "While you are awake, a molecule called adenosine builds up in your brain.",
     "As it locks onto its sensors, nerve cells slow down, and you get sleepy."
+   ],
+   "etiket": [
+    [
+     "ade",
+     "adenozin",
+     "adenosine",
+     0.12,
+     0.42,
+     -60,
+     330
+    ],
+    [
+     "alm",
+     "algılayıcı",
+     "sensor",
+     0.74,
+     0.96,
+     -60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "islak"
+    ],
+    [
+     0.47,
+     "yirt"
+    ],
+    [
+     0.6,
+     "tik"
+    ],
+    [
+     0.68,
+     "tik"
+    ],
+    [
+     0.75,
+     "tik"
+    ]
    ]
   },
   "v8": {
@@ -30,7 +106,69 @@
    "en": [
     "The caffeine in your coffee passes from your stomach and gut into the blood.",
     "Within about forty-five minutes it is absorbed, and it reaches your brain."
-   ]
+   ],
+   "etiket": [
+    [
+     "mid",
+     "mide",
+     "stomach",
+     0.03,
+     0.18,
+     -60,
+     -330
+    ],
+    [
+     "bag",
+     "bağırsak",
+     "gut",
+     0.24,
+     0.44,
+     110,
+     330
+    ],
+    [
+     "by",
+     "beyin",
+     "brain",
+     0.86,
+     0.97,
+     -130,
+     -280
+    ]
+   ],
+   "efekt": [
+    [
+     0.05,
+     "islak"
+    ],
+    [
+     0.34,
+     "islak"
+    ],
+    [
+     0.62,
+     "vurus"
+    ],
+    [
+     0.86,
+     "isik"
+    ]
+   ],
+   "sayac": [
+    [
+     0.52,
+     0.84,
+     [
+      "≈45 dakika",
+      "kana geçiş süresi"
+     ],
+     [
+      "≈45 minutes",
+      "to be absorbed"
+     ]
+    ]
+   ],
+   "yakin": false
   },
   "v3": {
    "tr": [
@@ -40,6 +178,62 @@
    "en": [
     "Caffeine is shaped like adenosine. It fits the same slot, but never switches it on.",
     "Adenosine is locked out, and the order to slow down never comes."
+   ],
+   "etiket": [
+    [
+     "ade",
+     "adenozin",
+     "adenosine",
+     0.03,
+     0.28,
+     20,
+     -330
+    ],
+    [
+     "kaf",
+     "kafein",
+     "caffeine",
+     0.06,
+     0.28,
+     -60,
+     -330
+    ],
+    [
+     "yuv",
+     "aynı yuva",
+     "same slot",
+     0.42,
+     0.58,
+     130,
+     330
+    ],
+    [
+     "ade",
+     "dışarıda kaldı",
+     "locked out",
+     0.68,
+     0.96,
+     120,
+     -300
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "isik"
+    ],
+    [
+     0.42,
+     "tik"
+    ],
+    [
+     0.68,
+     "vurus"
+    ],
+    [
+     0.84,
+     "vurus"
+    ]
    ]
   },
   "v11": {
@@ -50,6 +244,40 @@
    "en": [
     "With the brake off, your nerve cells keep firing.",
     "Your brain goes on releasing the chemicals that keep you awake."
+   ],
+   "etiket": [
+    [
+     "sin",
+     "sinir hücresi",
+     "nerve cell",
+     0.06,
+     0.36,
+     130,
+     330
+    ],
+    [
+     "mad",
+     "uyanık tutan maddeler",
+     "wake-up chemicals",
+     0.58,
+     0.96,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "isik"
+    ],
+    [
+     0.28,
+     "isik"
+    ],
+    [
+     0.5,
+     "islak"
+    ]
    ]
   },
   "v12": {
@@ -60,7 +288,55 @@
    "en": [
     "The glands on top of your kidneys release adrenaline. Blood pressure rises for a while.",
     "Your heart may pound, and your airways open up a little."
-   ]
+   ],
+   "etiket": [
+    [
+     "adr",
+     "adrenalin",
+     "adrenaline",
+     0.05,
+     0.22,
+     120,
+     -330
+    ],
+    [
+     "kal",
+     "kalp",
+     "heart",
+     0.5,
+     0.68,
+     120,
+     330
+    ],
+    [
+     "akc",
+     "soluk yolları",
+     "airways",
+     0.8,
+     0.97,
+     -20,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "islak"
+    ],
+    [
+     0.4,
+     "vurus"
+    ],
+    [
+     0.52,
+     "vurus"
+    ],
+    [
+     0.8,
+     "islak"
+    ]
+   ],
+   "yakin": false
   },
   "v13": {
    "tr": [
@@ -70,7 +346,51 @@
    "en": [
     "Your kidneys have the same sensor. Caffeine blocks it, so more water and salt leave in your urine.",
     "Your liver breaks caffeine down. Getting rid of half takes three to five hours."
-   ]
+   ],
+   "etiket": [
+    [
+     "bob",
+     "su ve tuz",
+     "water and salt",
+     0.14,
+     0.42,
+     -100,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "islak"
+    ],
+    [
+     0.3,
+     "islak"
+    ],
+    [
+     0.6,
+     "isik"
+    ],
+    [
+     0.8,
+     "tik"
+    ]
+   ],
+   "sayac": [
+    [
+     0.62,
+     0.97,
+     [
+      "3–5 saat",
+      "yarısının gitmesi"
+     ],
+     [
+      "3–5 hours",
+      "to clear half"
+     ]
+    ]
+   ],
+   "yakin": false
   },
   "v4": {
    "tr": [
@@ -80,6 +400,44 @@
    "en": [
     "So part of your late afternoon coffee is still in your blood at night.",
     "In one study, caffeine taken six hours before bed cut sleep by more than an hour."
+   ],
+   "etiket": [
+    [
+     "kaf",
+     "kandaki kafein",
+     "caffeine in blood",
+     0.06,
+     0.38,
+     60,
+     -250
+    ],
+    [
+     "kay",
+     "> 1 saat kayıp",
+     "> 1 hour lost",
+     0.7,
+     0.86,
+     -120,
+     -250
+    ]
+   ],
+   "efekt": [
+    [
+     0.16,
+     "tik"
+    ],
+    [
+     0.3,
+     "tik"
+    ],
+    [
+     0.5,
+     "isik"
+    ],
+    [
+     0.74,
+     "yirt"
+    ]
    ]
   },
   "v5": {
@@ -90,6 +448,48 @@
    "en": [
     "Meanwhile, adenosine keeps piling up. Caffeine only hides it.",
     "When caffeine leaves the slot, adenosine moves in, and the tiredness comes back."
+   ],
+   "etiket": [
+    [
+     "ade",
+     "biriken adenozin",
+     "adenosine piling up",
+     0.1,
+     0.4,
+     60,
+     -250
+    ],
+    [
+     "otu",
+     "yorgunluk döner",
+     "tiredness returns",
+     0.76,
+     0.97,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "islak"
+    ],
+    [
+     0.5,
+     "yirt"
+    ],
+    [
+     0.66,
+     "tik"
+    ],
+    [
+     0.72,
+     "tik"
+    ],
+    [
+     0.78,
+     "tik"
+    ]
    ]
   },
   "v9": {
@@ -100,6 +500,44 @@
    "en": [
     "What really clears adenosine is sleep.",
     "While you sleep, your brain turns it back into an energy molecule."
+   ],
+   "etiket": [
+    [
+     "ade",
+     "adenozin",
+     "adenosine",
+     0.08,
+     0.36,
+     130,
+     -280
+    ],
+    [
+     "ene",
+     "enerji molekülü (ATP)",
+     "energy molecule (ATP)",
+     0.72,
+     0.97,
+     -60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.05,
+     "isik"
+    ],
+    [
+     0.5,
+     "tik"
+    ],
+    [
+     0.6,
+     "tik"
+    ],
+    [
+     0.72,
+     "isik"
+    ]
    ]
   },
   "v6": {
@@ -110,6 +548,56 @@
    "en": [
     "One cup of brewed coffee has about ninety-five milligrams of caffeine.",
     "For a healthy adult, the daily limit is four hundred. That is about four cups."
+   ],
+   "etiket": [],
+   "efekt": [
+    [
+     0.06,
+     "islak"
+    ],
+    [
+     0.46,
+     "islak"
+    ],
+    [
+     0.58,
+     "islak"
+    ],
+    [
+     0.7,
+     "islak"
+    ],
+    [
+     0.84,
+     "isik"
+    ]
+   ],
+   "sayac": [
+    [
+     0.06,
+     0.4,
+     [
+      "≈95 mg",
+      "bir fincan filtre kahve"
+     ],
+     [
+      "≈95 mg",
+      "one cup of brewed coffee"
+     ]
+    ],
+    [
+     0.6,
+     0.97,
+     [
+      "400 mg",
+      "sağlıklı yetişkin, günlük sınır"
+     ],
+     [
+      "400 mg",
+      "healthy adult, daily limit"
+     ],
+     "#ff8a5a"
+    ]
    ]
   },
   "v7": {
@@ -120,6 +608,55 @@
    "en": [
     "Have your last coffee at least six hours before bed.",
     "If you're pregnant, the limit is two hundred. And if your heart keeps racing, see a doctor."
+   ],
+   "etiket": [],
+   "efekt": [
+    [
+     0.08,
+     "tik"
+    ],
+    [
+     0.2,
+     "tik"
+    ],
+    [
+     0.48,
+     "isik"
+    ],
+    [
+     0.72,
+     "vurus"
+    ],
+    [
+     0.86,
+     "vurus"
+    ]
+   ],
+   "sayac": [
+    [
+     0.12,
+     0.42,
+     [
+      "6 saat",
+      "son kahve ile yatak arası"
+     ],
+     [
+      "6 hours",
+      "between last coffee and bed"
+     ]
+    ],
+    [
+     0.5,
+     0.72,
+     [
+      "200 mg",
+      "hamilelikte günlük sınır"
+     ],
+     [
+      "200 mg",
+      "daily limit in pregnancy"
+     ]
+    ]
    ]
   }
  },

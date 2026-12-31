@@ -55,6 +55,9 @@ Başka bölümlerden alınabilir: `11_ari.py` (`Ari`, `Igne`, `Damla`, `kab`/`ki
 `21_vurgun.py`: `Dalgic` (saydam ya da dolu dalgıç; elbise, tüp, palet), `Deniz` (su yüzeyi, ışık huzmesi, akan toz), `soluk` (nefes kabarcığı), `kab_mat` (kabarcık malzemesi), `Cok`/`molekul` (yönlü çoklu kopya), `mesane`, `gecit` (toplardamar → kalp → akciğer kabarcıkları), `ucak`. `22_citlatma.py`: `Eklem` (kesit parmak eklemi: aralık `g`, gaz boşluğu, şişlik `sis`, kızarıklık `kir`; süngerimsi kemik yüzü `yuz_`), `Halka` (ses halkaları), `okcuk`, `karbon` (CO2), `onkol` (ön kol kasları ve kirişler), `kulak` (salyangoz ve tüylü hücreler), MR halkası (v4), kalabalık (v6). `Akis` yolları tam 160 nokta olmalı.
 
 Ses JSON'unda `"tut":[[a,b],...]`: ham mp3'ün yalnız bu aralıkları kullanılır, cümle bölmeden önce uygulanır (örnek 17 v7).
+- **ortak.py'ye taşınanlar (23'ten beri):** `koy`, `bos`, `Cok` (n kopya tek mesh, R ile döner), `don`, `Halka` (ses/dalga halkası), `LZar` (hücre zarı, `kare(t,gerilme,[(x,yarıçap)])`), `beyin_`, `Tel` (parlayan sinir yolu), `isikli`, `Noron`. Eski bölümler kendi kopyasını kullanır.
+- **23_gurultu:** `KulakK` (kesitli kulak: kanal, zar, üç kemikçik, salyangoz), `Salyangoz` (renkli hücre sıralı), `Tuylu` (tüylü hücreler: eğilme, kopma, ölüm), `Cayir` (tüy tarlası), `Hoparlor`. **24_kafein:** `Mol` (adenozin/kafein molekülü), `Almac` (7 sarmallı algılayıcı), `Kupa`, `Buhar`, `Ay`, `donel` (profil döndürme).
+- Etiket çapası denetimi: her etiketin orta anını `dene.sh ... .2 1` ile çek, json'da x,y 0,1–0,9 içinde mi bak (saniyeler sürer).
 
 ## Kurallar
 - Kan ve yara stilize; gerçek yaralanma görüntüsü, kendine zarar tarifi yok. Sağlık sonu: "doktora git / 112".

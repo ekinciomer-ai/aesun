@@ -182,3 +182,59 @@ class Ayak:
         Q=(o.P-o.PIV)@o.M.astype(np.float32)+o.PIV;D=_sm(o.D0,o.ayak_sdf(Q),1.6)
         if sis>.01:D=_sm(D,_el(o.P,(.6,-3.0,-1.3),(2.2+2.4*sis,.4+2.3*sis,2.+2.2*sis)),1.4)
         v,f,_,_=_mc(np.pad(D,1,constant_values=9.),0,spacing=(o.h,)*3);v=v-o.h+np.array([x[0] for x in o.g]);k=np.exp(-np.linalg.norm((v-[1.2,-4.2,-2.4])/[4.4,3.2,3.2],axis=1)**2.2)*mor*(1+.5*np.sin(v[:,0]*1.3+v[:,2]*1.1)*.5);c=C('#c9745c')*(1-k[:,None])+C('#5a1a5e')*k[:,None];old=o.ten.data;z=np.maximum(k*.62,op*(v[:,2]<30));c,z=boya(v,c,z) if boya else (c,z);me=mesh('ten',v,f[:,::-1].copy(),o.tm,col=np.clip(c,0,1));me.attributes.new('Op','FLOAT','POINT').data.foreach_set('value',np.clip(z,0,1).astype(np.float32));o.ten.data=me;bpy.data.meshes.remove(old);o.v=v
+# ---------- 19 ve 22'den ortaklaştırılan parçalar (23 ve sonrası buradan alır) ----------
+def koy(o,p,s=1.,r=None):
+    o.location=Vector(np.asarray(p,float).tolist());o.scale=(max(s,1e-3),)*3 if np.ndim(s)==0 else s
+    if r is not None:o.rotation_euler=r
+def bos(ad='bos',ana=None):e=bpy.data.objects.new(ad,None);S.collection.objects.link(e);e.parent=ana;return e
+class Cok:
+    """n kopya tek mesh; kare(P,s,R) R (n,3,3) isteğe bağlı"""
+    def __init__(o,n,v,f,m):o.b=np.asarray(v,float);o.n=n;o.o=ob(mesh('cok',np.zeros((n*len(v),3)),(f[None]+np.arange(n)[:,None,None]*len(v)).reshape(-1,f.shape[1]),m));o.o.visible_shadow=False
+    def kare(o,P,s,R=None):b=o.b[None].repeat(o.n,0) if R is None else np.einsum('nij,kj->nki',R,o.b);upd(o.o,(np.asarray(P)[:,None]+b*np.broadcast_to(np.asarray(s,float),(o.n,))[:,None,None]).reshape(-1,3))
+def don(e):
+    """(n,3) euler -> (n,3,3)"""
+    c,s=np.cos(e),np.sin(e);o,z=np.ones(len(e)),np.zeros(len(e));X=np.stack([o,z,z,z,c[:,0],-s[:,0],z,s[:,0],c[:,0]],1).reshape(-1,3,3);Z=np.stack([c[:,2],-s[:,2],z,s[:,2],c[:,2],z,z,z,o],1).reshape(-1,3,3);return Z@X
+class Halka:
+    """bir noktadan yayılan ses halkaları. kare(p,q,R,yonu,k): q geçen süre 0..~1.6; yonu verilmezse kameraya döner"""
+    def __init__(o,n=5,renk='#9fe8ff',r=.009,ic=2.2):
+        a=np.linspace(0,2*math.pi,80);m=mat('hlk',renk,'#ffffff',.8,.2,ic=ic);o.h=[tek(np.c_[np.cos(a),0*a,np.sin(a)],r,'hlk',m,7) for _ in range(n)];[setattr(h,'visible_shadow',False) for h in o.h]
+    def kare(o,p,q,R=9.,yonu=None,k=1.):
+        for i,h in enumerate(o.h):
+            w=q-.13*i;s=k*R*max(0,w)**.75 if 0<w<1 else 0;koy(h,p,max(s,1e-3)*(1 if w<.9 else (1-w)*10),(0,0,math.atan2(cam.location.x-p[0],-(cam.location.y-p[1]))) if yonu is None else yonu)
+class LZar:
+    """hücre zarı kesiti: çift sıra lipit. kare(t,gerilme,delikler [(x,yarıçap)])"""
+    def __init__(o,nx=58,ny=8,ad=.92,y0=-1.4,renk=('#ff8f86','#ffb6a6')):
+        g=np.random.default_rng(1);x=(np.arange(nx)-(nx-1)/2)*ad;y=y0+np.arange(ny)*ad*1.02;X,Y=np.meshgrid(x,y,indexing='ij');X=X+(np.arange(ny)%2)[None]*ad*.5;o.X=X.ravel()+g.normal(0,.05,nx*ny);o.Y=Y.ravel()+g.normal(0,.05,nx*ny);o.n=nx*ny;o.f=g.uniform(0,6.28,o.n);o.m=mat('lip',renk[0],'#ffe4da',.7,.25,ic=.12,tane=.15,tolc=2.);o.B=Toplu(2*o.n,o.m,2,True);o.q=np.linspace(0,1,7);tm=mat('kuy','#ffd9a0','#fff6e0',.5,.4,ic=.10);i=np.flatnonzero(o.Y<y0+3.2*ad);o.ku=i;o.T=ob(mesh('kuy',*boru(np.zeros((4*len(i),7,3))+o.q[None,:,None],.09,5),tm))
+    def kare(o,t,ger=0.,delik=()):
+        x=o.X*(1+.10*ger);y=o.Y.copy();it=np.zeros(o.n)
+        for dx,r in delik:d=np.hypot(x-dx,(y+.6)*.8)+1e-6;k=r*np.exp(-(d/(1.6+1.5*r))**2);x=x+(x-dx)/d*k*1.15;y=y+(y+.6)/d*k*.55;it+=np.exp(-((d+k-r*1.05)/.85)**2)*min(1,r)
+        z=.45*np.sin(x*.22+t*.9)+.18*np.sin(x*.5-t*.6);h=1.75*(1-.14*ger);bk=.12*np.sin(t*2.2+o.f);it=np.clip(it,0,1);us=np.c_[x,y,z+h*(1-.2*it)+bk];al=np.c_[x,y,z-h*(1-.2*it)-bk];o.B.kare(np.r_[us,al],.47);i=o.ku;w=o.q[None,:,None];L=[]
+        for A,s in((us,-1),(al,1)):
+            for e in(-.17,.17):p=A[i];b=p+np.c_[np.full(len(i),e*1.3)+.12*np.sin(t*2+o.f[i]),0*i,s*(h-.15)*np.ones(len(i))];L.append(p[:,None]*(1-w)+b[:,None]*w+np.stack([e*np.sin(w[...,0]*math.pi)+.10*np.sin(w[...,0]*7+o.f[i][:,None]),0*w[...,0]+0*o.f[i][:,None],0*w[...,0]+0*o.f[i][:,None]],-1))
+        upd(o.T,boru(np.concatenate(L),.09,5)[0])
+def beyin_(r=.62,yer=(0,0,0),camsi=False):
+    """tek parça beyin; döner (nesne, malzeme). camsi=True: malzemenin CAM inputs[3] değeri 1 dolu, .1 saydam"""
+    b,fb=kure(1,6);x=b[:,0];g_=b*[6.3,8.0,5.7];g_[:,2]+=np.where(g_[:,2]<-1.6,(-1.6-g_[:,2])*.42,0);q1,q2=_kivrim(g_);ya=np.exp(-(x/.045)**2)*(b[:,2]>-.25);g_=g_*(1-.15*q1-.07*q2-.24*ya)[:,None];k=np.clip(.9*q1+.5*q2+ya,0,1)[:,None]
+    m=vet('#ffd8d0',.45,.28,.10,.12,1.2,1.,**(dict(camsi=True,alfa=1.) if camsi else {}));o=ob(mesh('beyin',g_*r,fb,m,col=C('#f0a8a0')*(1-.88*k)+C('#7a1626')*.8*k),yer);o.visible_shadow=False;return o,m
+class Tel:
+    """parlayan sinir ağı: yollar (kök→uç); kare(fn(w,i)) ateş düzeyi 0..1"""
+    def __init__(o,yollar,R,K=50,ns=8,renk='#ffd86a',ates=('#5a1000','#ff5a18','#ffe0a0'),g=1.5,ince=.45):
+        P=np.array([_yolk(p,K) for p in yollar]);n=len(P);R=np.broadcast_to(np.asarray(R,float).reshape(-1,1)*np.linspace(1,ince,K),(n,K));o.m=akim_kat(vet('#fff6c8',.6,.28,.16,.1,2.,.8),g,ates);v,f=boru(P,R,ns);o.o=ob(mesh('tel',v,f,o.m,col=np.tile(C(renk),(len(v),1))));akim_ac(o.o);o.w=np.tile(np.repeat(np.linspace(0,1,K),ns),n);o.i=np.repeat(np.arange(n),K*ns);o.P=P
+    def kare(o,fn):akim_yaz(o.o,fn(o.w,o.i))
+def isikli(r,renk,g=1.):o=ob(mesh('isk',*kure(r,3),parla_mat(renk,g)));o.visible_shadow=False;return o
+class Noron:
+    def __init__(o,p,r,tohum,m,cm,hed=(),kol=6):
+        g=np.random.default_rng(tohum);o.p=np.array(p,float);v,f=kure(1,5);D=[];P=[];R=[];K=46;q=np.linspace(0,1,K)
+        for h in hed:D.append((np.array(h,float)-o.p,True))
+        for i in range(kol):a=i*2*math.pi/kol+g.uniform(-.4,.4)+tohum;D.append((np.array([math.cos(a),g.uniform(-.35,.35),math.sin(a)])*r*g.uniform(3.,4.6),False))
+        s=np.zeros(len(v))
+        for d,ak in D:
+            n=d/np.linalg.norm(d);s=np.maximum(s,np.exp((v@n-1)*9));y=np.cross(n,[0,1,0]);w=d[None]*q[:,None]+y[None]*(np.sin(q*math.pi*1.6+g.uniform(0,6))*np.sin(q*math.pi)*r*.5)[:,None];P.append(o.p+w);R.append(r*(.30*np.exp(-q*7)+(.13 if ak else .10*(1-.55*q)))*(1+.08*np.sin(q*40)));
+            if ak:o.uc=o.p+d
+            else:
+                for _ in range(2):
+                    j=g.integers(16,34);b=w[j];e=n+g.normal(0,.55,3);e/=np.linalg.norm(e);L=np.linalg.norm(d)*g.uniform(.35,.6);P.append(o.p+b+e[None]*q[:,None]*L+y[None]*(np.sin(q*4)*.12*r)[:,None]);R.append(r*.075*(1-.6*q))
+        w=v*(1+.55*s+gur(v+tohum*4,1.4,.12))[:,None]*r;vb,fb=boru(np.array(P),np.array(R),12);o.m=m;o.o=ob(mesh('nor',w+o.p,f,m));o.o2=ob(mesh('nob',vb,fb,m));akim_ac(o.o);akim_ac(o.o2);o.w=w;o.vb=vb;o.d1=np.linalg.norm(w,axis=1)/r;o.d2=np.linalg.norm(vb-o.p,axis=1)/r;o.ck=ob(mesh('nck',*kure(r*.42,4),cm),o.p+[0,-r*.72,0]);o.P=P
+    def isik(o,k,on):
+        """k parlaklık; on: dalganın ulaştığı uzaklık (r birimi)"""
+        akim_yaz(o.o,0*o.d1+k*min(1,on*2));akim_yaz(o.o2,k*np.clip((on*9-o.d2)*1.2,0,1)*(.75+.25*np.sin(o.d2*5-on*20)))

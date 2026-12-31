@@ -183,7 +183,7 @@
    "en": "2027-01-06 00:00",
    "durum": "render",
    "kaynak_denetimi": "tamam",
-   "not": "30.12 21:16: render koşuyor. Bitince kozmos-vucut-cikti-16."
+   "not": "31.12 08:20: kurgu, ses, kare denetimi ve Drive önizlemesi TAMAM. Dosyalar kozmos-vucut-yayin-16 dalında; sunucuya aktarma koşusu 52905290014 makine bekliyor. SADECE KALAN: koşu 'success' olunca mkdir -p sunucu/yt_kuyruk; python3 araclar/kart.py 16; durum hazir->sirada; push."
   },
   {
    "no": "17",
@@ -194,7 +194,7 @@
    "en": "2027-01-06 16:00",
    "durum": "render",
    "kaynak_denetimi": "tamam",
-   "not": "30.12 21:17: RENDER GÖNDERİLDİ (16'nın arkasında). 17 koşmaya başlayınca 18_asi gönder."
+   "not": "31.12 08:20: render koşusu 52811164057, 15/27 iş bitti. Bitince kozmos-vucut-cikti-17 -> kurgu."
   },
   {
    "no": "18",
@@ -205,7 +205,7 @@
    "en": "2027-01-07 00:00",
    "durum": "render",
    "kaynak_denetimi": "tamam",
-   "not": "30.12: 12 sahne ve bütün sesler temiz (v3 kesildi). Kare sayıları bolum/18_kareler.json. RENDER HENÜZ GÖNDERİLMEDİ, 17'den sonra."
+   "not": "31.12 07:40: RENDER GÖNDERİLDİ (17'nin arkasında, koşu 52902972815). 18 koşmaya başlayınca 19_biber gönder."
   },
   {
    "no": "19",
@@ -238,7 +238,7 @@
    "en": "2027-01-08 16:00",
    "durum": "uretimde",
    "kaynak_denetimi": "tamam",
-   "not": "30.12 21:10: metin, EN ses, 12 sahne, deneme kareleri, etiket tamam. TR ses kuyrukta (12'şer iş, 20:48'de gönderildi): gelince tr_ses.py + sure.py. Render sırası: 17, 18, 19, 20, 21, 22 (SES/NN/kareler.json <- bolum/NN_kareler.json)."
+   "not": "31.12 08:20: bozuk TR cümleler (v1_1, v8_1, v9_1, v13_0, v13_1) a/b yeniden okunuyor (bolum/21_yeniden.json); v8_0 'kirp' ile temiz. Gelince: ab.py, JSON'da 'yeniden' seç, metni seçilene eşitle, tr_ses.py + sure.py, sonra render sırası."
   },
   {
    "no": "22",
@@ -249,7 +249,7 @@
    "en": "2027-01-09 00:00",
    "durum": "uretimde",
    "kaynak_denetimi": "tamam",
-   "not": "30.12 21:10: metin, EN ses, 12 sahne, deneme kareleri, etiket tamam. TR ses kuyrukta (12'şer iş, 20:48'de gönderildi): gelince tr_ses.py + sure.py. Render sırası: 17, 18, 19, 20, 21, 22 (SES/NN/kareler.json <- bolum/NN_kareler.json)."
+   "not": "31.12 08:20: yalnız v7_0 bozuk (son sözcük yutuldu), a/b yeniden okunuyor (bolum/22_yeniden.json). Gerisi temiz. Sonra render sırası."
   },
   {
    "no": "23",
@@ -258,8 +258,9 @@
    "gorunen": "Dalga, iç kulaktaki tüy hücrelerini devirir",
    "tr": "2027-01-09 12:00",
    "en": "2027-01-09 16:00",
-   "durum": "planli",
-   "kaynak_denetimi": "bekliyor"
+   "durum": "uretimde",
+   "kaynak_denetimi": "tamam",
+   "not": "31.12 08:20: kaynak, metin, EN ses, 12 sahne, deneme kareleri, etiket, efekt, bolum/NN_kareler.json TAMAM. TR ses kuyrukta (12'şer iş, 07:51'de gönderildi): gelince tr_ses.py + sure.py. Render sırası: 19, 20, 21, 22, 23, 24."
   },
   {
    "no": "24",
@@ -268,8 +269,9 @@
    "gorunen": "Kafein, adenozinin yerine oturur",
    "tr": "2027-01-09 22:00",
    "en": "2027-01-10 00:00",
-   "durum": "planli",
-   "kaynak_denetimi": "bekliyor"
+   "durum": "uretimde",
+   "kaynak_denetimi": "tamam",
+   "not": "31.12 08:20: kaynak, metin, EN ses, 12 sahne, deneme kareleri, etiket, efekt, bolum/NN_kareler.json TAMAM. TR ses kuyrukta (12'şer iş, 07:51'de gönderildi): gelince tr_ses.py + sure.py. Render sırası: 19, 20, 21, 22, 23, 24."
   },
   {
    "no": "25",

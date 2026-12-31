@@ -10,6 +10,31 @@
    "en": [
     "Loud sound kills cells in your ear that never grow back.",
     "And most of the time, you don't notice it happening."
+   ],
+   "etiket": [
+    [
+     "huc",
+     "ölen tüylü hücre",
+     "dead hair cell",
+     0.58,
+     0.96,
+     130,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.05,
+     "islak"
+    ],
+    [
+     0.28,
+     "vurus"
+    ],
+    [
+     0.44,
+     "yirt"
+    ]
    ]
   },
   "v2": {
@@ -20,6 +45,49 @@
    "en": [
     "Sound makes your eardrum vibrate. Three tiny bones make that vibration stronger.",
     "Then it moves into the fluid of your inner ear, coiled like a snail shell."
+   ],
+   "etiket": [
+    [
+     "zar",
+     "kulak zarı",
+     "eardrum",
+     0.1,
+     0.34,
+     -60,
+     330
+    ],
+    [
+     "kem",
+     "üç kemik",
+     "three bones",
+     0.3,
+     0.56,
+     110,
+     -330
+    ],
+    [
+     "sal",
+     "iç kulak",
+     "inner ear",
+     0.72,
+     0.96,
+     -60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "vurus"
+    ],
+    [
+     0.3,
+     "tik"
+    ],
+    [
+     0.62,
+     "islak"
+    ]
    ]
   },
   "v8": {
@@ -30,6 +98,63 @@
    "en": [
     "Inside sit about fifteen thousand hair cells. When the fluid moves, their hairs bend.",
     "Fine links at the tips pull tight, gates open, and a signal is born."
+   ],
+   "etiket": [
+    [
+     "tuy",
+     "tüyler",
+     "hairs",
+     0.4,
+     0.54,
+     130,
+     -300
+    ],
+    [
+     "bag",
+     "ince bağ",
+     "fine link",
+     0.55,
+     0.68,
+     -130,
+     -330
+    ],
+    [
+     "sin",
+     "elektrik sinyali",
+     "electric signal",
+     0.8,
+     0.97,
+     140,
+     250
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "islak"
+    ],
+    [
+     0.54,
+     "tik"
+    ],
+    [
+     0.72,
+     "isik"
+    ]
+   ],
+   "sayac": [
+    [
+     0.05,
+     0.34,
+     [
+      "≈15.000",
+      "tüylü hücre, tek kulakta"
+     ],
+     [
+      "≈15,000",
+      "hair cells in one ear"
+     ]
+    ]
    ]
   },
   "v11": {
@@ -40,7 +165,42 @@
    "en": [
     "The hearing nerve carries that signal to your brain, and you hear.",
     "Noise also stirs up the amygdala, your brain's alarm center."
-   ]
+   ],
+   "etiket": [
+    [
+     "kulak",
+     "iç kulak",
+     "inner ear",
+     0.03,
+     0.22,
+     -120,
+     330
+    ],
+    [
+     "amg",
+     "amigdala",
+     "amygdala",
+     0.66,
+     0.96,
+     -120,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "isik"
+    ],
+    [
+     0.32,
+     "isik"
+    ],
+    [
+     0.56,
+     "vurus"
+    ]
+   ],
+   "yakin": false
   },
   "v3": {
    "tr": [
@@ -50,6 +210,58 @@
    "en": [
     "If the sound is too loud, the wave hits hard, and those links snap.",
     "They can regrow in a day or two. That may be why muffled hearing fades after a concert."
+   ],
+   "etiket": [
+    [
+     "bag",
+     "kopan bağ",
+     "broken link",
+     0.26,
+     0.48,
+     130,
+     -330
+    ],
+    [
+     "yeni",
+     "yeniden kurulan bağ",
+     "link growing back",
+     0.8,
+     0.97,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "vurus"
+    ],
+    [
+     0.22,
+     "yirt"
+    ],
+    [
+     0.27,
+     "yirt"
+    ],
+    [
+     0.7,
+     "isik"
+    ]
+   ],
+   "sayac": [
+    [
+     0.54,
+     0.78,
+     [
+      "1–2 gün",
+      "bağların onarımı"
+     ],
+     [
+      "1–2 days",
+      "for links to regrow"
+     ]
+    ]
    ]
   },
   "v4": {
@@ -60,6 +272,40 @@
    "en": [
     "But push a cell too far, and harmful oxygen molecules build up inside.",
     "In the end the cell dies, and in humans, nothing replaces it."
+   ],
+   "etiket": [
+    [
+     "ros",
+     "zararlı oksijen",
+     "harmful oxygen",
+     0.18,
+     0.5,
+     130,
+     -330
+    ],
+    [
+     "bos",
+     "boş kalan yer",
+     "empty gap",
+     0.8,
+     0.97,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "islak"
+    ],
+    [
+     0.5,
+     "vurus"
+    ],
+    [
+     0.64,
+     "patla"
+    ]
    ]
   },
   "v9": {
@@ -70,6 +316,48 @@
    "en": [
     "The first to go are the cells that hear high sounds.",
     "So you hear people talking, but you miss some of the letters."
+   ],
+   "etiket": [
+    [
+     "tiz",
+     "tiz sesler",
+     "high sounds",
+     0.06,
+     0.42,
+     60,
+     -330
+    ],
+    [
+     "pes",
+     "pes sesler",
+     "low sounds",
+     0.52,
+     0.94,
+     60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.05,
+     "isik"
+    ],
+    [
+     0.2,
+     "tik"
+    ],
+    [
+     0.32,
+     "tik"
+    ],
+    [
+     0.44,
+     "tik"
+    ],
+    [
+     0.56,
+     "tik"
+    ]
    ]
   },
   "v5": {
@@ -80,6 +368,40 @@
    "en": [
     "When less signal comes in from the ear, the brain can become overactive.",
     "That may be where the ringing comes from, when there is no sound at all."
+   ],
+   "etiket": [
+    [
+     "sin",
+     "azalan sinyal",
+     "weaker signal",
+     0.14,
+     0.42,
+     60,
+     300
+    ],
+    [
+     "cin",
+     "çınlama (tinnitus)",
+     "ringing (tinnitus)",
+     0.6,
+     0.96,
+     -60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.2,
+     "tik"
+    ],
+    [
+     0.46,
+     "isik"
+    ],
+    [
+     0.6,
+     "isik"
+    ]
    ]
   },
   "v12": {
@@ -90,7 +412,51 @@
    "en": [
     "Your body treats noise as a threat. The glands on top of your kidneys release stress hormones.",
     "Your heart speeds up, and your blood pressure rises."
-   ]
+   ],
+   "etiket": [
+    [
+     "adr",
+     "böbreküstü bezi",
+     "adrenal gland",
+     0.24,
+     0.48,
+     120,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "isik"
+    ],
+    [
+     0.34,
+     "islak"
+    ],
+    [
+     0.6,
+     "vurus"
+    ],
+    [
+     0.7,
+     "vurus"
+    ]
+   ],
+   "sayac": [
+    [
+     0.74,
+     0.97,
+     [
+      "tansiyon ↑",
+      "kalp atışı ↑"
+     ],
+     [
+      "blood pressure ↑",
+      "heart rate ↑"
+     ]
+    ]
+   ],
+   "yakin": false
   },
   "v13": {
    "tr": [
@@ -100,7 +466,55 @@
    "en": [
     "When adrenaline rises, the liver releases stored sugar, and your airways widen.",
     "Noise at night breaks up your sleep, and keeps that alarm switched on."
-   ]
+   ],
+   "etiket": [
+    [
+     "kc",
+     "kana şeker",
+     "sugar into blood",
+     0.05,
+     0.26,
+     130,
+     330
+    ],
+    [
+     "sol",
+     "soluk yolları",
+     "airways",
+     0.32,
+     0.5,
+     -20,
+     -330
+    ],
+    [
+     "by",
+     "bölünen uyku",
+     "broken sleep",
+     0.72,
+     0.96,
+     -120,
+     -300
+    ]
+   ],
+   "efekt": [
+    [
+     0.05,
+     "islak"
+    ],
+    [
+     0.32,
+     "islak"
+    ],
+    [
+     0.62,
+     "tik"
+    ],
+    [
+     0.76,
+     "vurus"
+    ]
+   ],
+   "yakin": false
   },
   "v6": {
    "tr": [
@@ -110,6 +524,69 @@
    "en": [
     "At eighty-five decibels, the safe limit is eight hours. At one hundred, just fifteen minutes.",
     "Every three decibels cuts that time in half."
+   ],
+   "etiket": [],
+   "efekt": [
+    [
+     0.06,
+     "isik"
+    ],
+    [
+     0.44,
+     "vurus"
+    ],
+    [
+     0.76,
+     "tik"
+    ],
+    [
+     0.84,
+     "tik"
+    ],
+    [
+     0.92,
+     "tik"
+    ]
+   ],
+   "sayac": [
+    [
+     0.05,
+     0.42,
+     [
+      "85 dB",
+      "güvenli süre: 8 saat"
+     ],
+     [
+      "85 dB",
+      "safe limit: 8 hours"
+     ],
+     "#5affa0"
+    ],
+    [
+     0.45,
+     0.7,
+     [
+      "100 dB",
+      "güvenli süre: 15 dakika"
+     ],
+     [
+      "100 dB",
+      "safe limit: 15 minutes"
+     ],
+     "#ff5a3a"
+    ],
+    [
+     0.73,
+     0.97,
+     [
+      "+3 dB",
+      "süre yarıya iner"
+     ],
+     [
+      "+3 dB",
+      "cuts the time in half"
+     ]
+    ]
    ]
   },
   "v7": {
@@ -120,6 +597,36 @@
    "en": [
     "At a concert, wear earplugs, and stay away from the speakers.",
     "If one ear suddenly stops hearing, don't wait. See a doctor right away."
+   ],
+   "etiket": [
+    [
+     "tik",
+     "kulak tıkacı",
+     "earplug",
+     0.16,
+     0.42,
+     100,
+     330
+    ],
+    [
+     "ic",
+     "ani işitme kaybı",
+     "sudden hearing loss",
+     0.64,
+     0.94,
+     -150,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.2,
+     "islak"
+    ],
+    [
+     0.56,
+     "vurus"
+    ]
    ]
   }
  },

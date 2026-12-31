@@ -1,6 +1,6 @@
 # Nasıl Yapıldı · Makinenin İçinde — format ve üretim tarifi
 Ömer 22.12.2026: "Bu formatı kaydet, böyle devam et, içerik üret ve yayınla, günde 2 video." Ücretli kredi hiç kullanılmaz.
-Format: dikey 1080×1920, 24 kare/sn, 65–70 sn, 13 bölüm. Gerçekçi Blender 3D + parçalarına ayırma + kesit; üstüne kodla çizim stilleri, canlı göstergeler, kelime vurgulu altyazı. Örnek bölümler: `kriko/`, `kemer/`, `asansor/`, `pompa/`, `koltuk/`, `dikis/`, `cam/`, `sayac_su/`, `vites/`, `sabunluk/`, `kapi/`, `gaz/`, `cakmak/`, `silecek/`, `debriyaj/`, `sifreli/`, `tarti/`, `tup/`, `senkro/`.
+Format: dikey 1080×1920, 24 kare/sn, 65–70 sn, 13 bölüm. Gerçekçi Blender 3D + parçalarına ayırma + kesit; üstüne kodla çizim stilleri, canlı göstergeler, kelime vurgulu altyazı. Örnek bölümler: `kriko/`, `kemer/`, `asansor/`, `pompa/`, `koltuk/`, `dikis/`, `cam/`, `sayac_su/`, `vites/`, `sabunluk/`, `kapi/`, `gaz/`, `cakmak/`, `silecek/`, `debriyaj/`, `sifreli/`, `tarti/`, `tup/`, `senkro/`, `atm/`, `vana/`.
 
 ## Bölüm iskeleti (K00–K12)
 0 kanca (ilk 2 saniyede olay + patlama yazısı) · 1 yanlış bilineni çürüt · 2 "içini açalım" (ASCII tarama) · 3 parça adları (mavi kopya) · 4–8 çalışma adım adım, her adım ayrı stil · 9 şaşırtan sayı ya da tarih · 10 günlük hayattaki karşılığı · 11 güvenlik uyarısı · 12 "Sırada hangi makineyi açalım? Yorumlara yaz!" (stil geçidi + Fourier soru işareti; ses hazır: `ortak_kapanis.mp3`).
@@ -44,3 +44,6 @@ Neon stili krom kilidi de beyaza boğdu; onun yerine hologram kullan (kırmızı
 Üst mil açısı `_denk` ile kaydırılır, böylece bilezik kilitlenirken dişler yuvaya denk gelir. Açık renkli odada alevi doygun tutmak için ışımayı 1,2'nin altında, taban rengini koyu seç.
 Oda ve alev sahnesi çok yavaş çizilir: 30.12.2026'da bir parça 2–3 saat sürdü. Saydam bulut ve alev olan bölümü kısa tut ya da çizim stiliyle kapla. Aynı gün iki konunun çizimi kuyrukla birlikte toplam 7,5 saat sürdü.
 "vites" ve "debriyaj" Chatterbox'ta sık bozuluyor: "kol", "sol pedal", "geri dişlisi" daha temiz çıktı; "ibre" yerine "iğne" yaz.
+`atm/`: yol boyunca bükülen kâğıt para (`Para`, `Hat`), kesitli para kasası ve emiciler, büyük silindirlerle kalınlık ölçümü, sokaktaki para makinesi, 1967 duvarı · `vana/`: ısınınca rengi ve boyu değişen kapsül ve körük, yay, tapa, açıklığa göre hızlanan su taneleri (`FZ`), radyatörlü kış odası, yarı saydam perde.
+Aynı yolda giden nesnelerin sırasını hesapla: farklı kutulardan çıkan paralar üst üste gelince simsiyah göründü. Canlı ölçüm paneli kısa olaylarda son değeri ekranda tutsun. Ölçeklenen boru (yay) kalınlaşır; noktalarını her karede yeniden yaz.
+31.12.2026: ses ≈1 saat, iki bölümün çizimi kuyrukla ≈7,5 saat sürdü. Her cümlenin iki yazımını ilk turda göndermek ikinci ses turuna gerek bırakmadı. GitHub parça dosyaları (artifact) buradan doğrudan indirilemez; "birlestir" işinin dala koymasını bekle.

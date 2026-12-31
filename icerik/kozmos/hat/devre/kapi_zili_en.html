@@ -93,7 +93,7 @@ document.getElementById('chips').innerHTML=M.chips.map((c,i)=>`<div class="chip"
 const ar=(t,a,b,g=.8,c=.8)=>E.inOutCubic(seg(t,a,a+g))*(1-E.inOutCubic(seg(t,b,b+c)));
 function Z_(k,u){ const s=[...OLD,END]; return s[k]+u*(s[k+1]-s[k]); }
 // olay anları (bölüm içi oran, dile göre): söz ile aynı an
-const U=EN?{bas:0.1,cek:0.4,neden:0.65,tra:0.15,zay:0.45,dug:0.65,ba2:0.07,elk:0.3,mik:0.55,ice:0.8,kay:0.1,vur:0.42,bek:0.8,ce2:0.08,son:0.28,fir:0.5,vu2:0.85,yay:0.17,kam:0.4,hop:0.75}:{bas:0.1,cek:0.4,neden:0.65,tra:0.15,zay:0.45,dug:0.65,ba2:0.07,elk:0.3,mik:0.55,ice:0.8,kay:0.1,vur:0.42,bek:0.8,ce2:0.08,son:0.28,fir:0.5,vu2:0.85,yay:0.17,kam:0.4,hop:0.75};
+const U=EN?{bas:0.09,cek:0.433,neden:0.659,tra:0.17,zay:0.499,dug:0.814,ba2:0.088,elk:0.22,mik:0.662,ice:0.743,kay:0.109,vur:0.295,bek:0.827,ce2:0.109,son:0.292,fir:0.497,vu2:0.798,yay:0.144,kam:0.386,hop:0.614}:{bas:0.128,cek:0.415,neden:0.692,tra:0.136,zay:0.38,dug:0.58,ba2:0.102,elk:0.324,mik:0.581,ice:0.801,kay:0.225,vur:0.45,bek:0.836,ce2:0.153,son:0.358,fir:0.601,vu2:0.876,yay:0.179,kam:0.342,hop:0.623};
 const yol=(K,t)=>{ let v=K[0][1]; for(let i=1;i<K.length;i++) if(t>=K[i-1][0]) v=K[i-1][1]+(K[i][1]-K[i-1][1])*E.inOutCubic(seg(t,K[i-1][0],K[i][0])); return v; };
 const at=(k,u)=>Z_(k,U[u]);
 const B0=at(0,'bas'), C0=at(0,'cek'), NE=at(0,'neden'), TR_=at(1,'tra'), ZA=at(1,'zay'), DU=at(1,'dug'), B2=at(2,'ba2'), EL=at(2,'elk'), MI=at(2,'mik'), IC=at(2,'ice'), KY=at(3,'kay'), VU=at(3,'vur'), BE=at(3,'bek'), C4=at(4,'ce2'), SO=at(4,'son'), FI=at(4,'fir'), V2=at(4,'vu2'), YA=at(5,'yay'), KM=at(5,'kam'), HO=at(5,'hop');

@@ -60,7 +60,13 @@ def katman(L, f, k):
     elif i == 5:
         g, h = Q('en', 0, .3), Q('geri', 0, .6); etiket(L, N('emici'), 50, 1260, 'Lastik emici', '', B(.1), KIR, 58); damga(L, 'YAKALAR', TRK, B(g, .3) * (s < h - .05), 80, 110); damga(L, 'TEK TEK AYIRIR', YES, B(h, .3), 80, 100)
     elif i == 6:
-        v = k['kalk']; q = B(.15, .4); g2 = s > Q('çift', 0, .7) - .1; ren = KIR if v > 1.3 else (YES if v > .3 else BEY)
+        v = k['kalk']   # ölçülen değer, sonraki para gelene kadar ekranda tutulur
+        if v < .3:
+            for j in range(1, 40):
+                e = K[max(0, f - j)]
+                if e['i'] != 6: break
+                if e['kalk'] > .9: v = round(e['kalk']); break
+        q = B(.15, .4); g2 = s > Q('çift', 0, .7) - .1; ren = KIR if v > 1.3 else (YES if v > .3 else BEY)
         def fn(c):
             panel(c, 60, 70, 960, 270, q, ren); rr(c, 110, 225, 860, 70, 20); c.set_source_rgba(1, 1, 1, .15 * q); c.fill()
             if v > .02: rr(c, 110, 225, max(44, 860 * min(1, v / 2.08)), 70, 20); c.set_source_rgba(*ren, q); c.fill()

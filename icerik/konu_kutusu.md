@@ -135,3 +135,7 @@ Yazım: `- [tarih verildi] konu · (varsa not)`
 - [30.12.2026] Bilgi fişi 1 Ocak 2027'de kalkıyor ↔ James Ritty'nin yazar kasası, patent 1879 · AS_GT_RITTY1879 · önerilen 31.12 13:00 (gündem, otomatik, 2D)
 - [30.12.2026] 8.939 işçi alımına 1,5 milyonu aşkın başvuru, kura ↔ Çin memurluk sınavı ~605–1905 · AS_GT_KEJU605 · önerilen 31.12 16:30 (gündem, otomatik, eskiz)
 - [30.12.2026] Yılbaşı gecesi geri sayım ↔ Times Square ilk top 31.12.1907, Greenwich zaman topu 1833 · AS_GT_YILBASI1907 · önerilen 31.12 19:30 (gündem, otomatik, 2D)
+- [31.12.2026] Binalara 5 yılda bir denetim (BKS) ↔ Hammurabi Kanunları, ev çökerse usta (~MÖ 1780) · AS_GT_HAMMURABI · önerilen 01.01 10:00 (gündem, otomatik, eskiz)
+- [31.12.2026] Mevduat güvencesi 1,6 milyon TL ↔ ABD mevduat sigortası 1 Ocak 1934 · AS_GT_FDIC1934 · önerilen 01.01 13:00 (gündem, otomatik, 2D)
+- [31.12.2026] 1 Ocak'ta 5 raylı sistem hattı ücretsiz ↔ İstanbul atlı tramvayı 1869–1871 · AS_GT_TRAMVAY1871 · önerilen 01.01 16:30 (gündem, otomatik, eskiz)
+- [31.12.2026] Çin 2026'da 99 fırlatma rekoru ↔ ilk Çin uydusu Dong Fang Hong 1, 24.04.1970 · AS_GT_DFH1970 · önerilen 01.01 19:30 (gündem, otomatik, 2D)

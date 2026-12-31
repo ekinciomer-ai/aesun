@@ -192,9 +192,9 @@
    "gorunen": "Zehir pıhtılaşma düzenini ve damar duvarını bozar",
    "tr": "2027-01-06 12:00",
    "en": "2027-01-06 16:00",
-   "durum": "render",
+   "durum": "sirada",
    "kaynak_denetimi": "tamam",
-   "not": "31.12 08:20: render koşusu 52811164057, 15/27 iş bitti. Bitince kozmos-vucut-cikti-17 -> kurgu."
+   "not": "Sunucuda (koşu 53014253367)."
   },
   {
    "no": "18",
@@ -238,7 +238,7 @@
    "en": "2027-01-08 16:00",
    "durum": "uretimde",
    "kaynak_denetimi": "tamam",
-   "not": "31.12 08:20: bozuk TR cümleler (v1_1, v8_1, v9_1, v13_0, v13_1) a/b yeniden okunuyor (bolum/21_yeniden.json); v8_0 'kirp' ile temiz. Gelince: ab.py, JSON'da 'yeniden' seç, metni seçilene eşitle, tr_ses.py + sure.py, sonra render sırası."
+   "not": "31.12 21:15: her şey TAMAM (TR ses seçildi). 20 koşmaya başlayınca gonder_render.sh 21_vurgun. Kurgudan önce tr_ses.py 21 yeniden çalıştır."
   },
   {
    "no": "22",
@@ -249,7 +249,7 @@
    "en": "2027-01-09 00:00",
    "durum": "uretimde",
    "kaynak_denetimi": "tamam",
-   "not": "31.12 08:20: yalnız v7_0 bozuk (son sözcük yutuldu), a/b yeniden okunuyor (bolum/22_yeniden.json). Gerisi temiz. Sonra render sırası."
+   "not": "31.12 21:15: her şey TAMAM (v7_0=b, v2_0 kirp). Render sırası 21'den sonra. Kurgudan önce tr_ses.py 22 yeniden çalıştır."
   },
   {
    "no": "23",
@@ -260,7 +260,7 @@
    "en": "2027-01-09 16:00",
    "durum": "uretimde",
    "kaynak_denetimi": "tamam",
-   "not": "31.12 08:20: kaynak, metin, EN ses, 12 sahne, deneme kareleri, etiket, efekt, bolum/NN_kareler.json TAMAM. TR ses kuyrukta (12'şer iş, 07:51'de gönderildi): gelince tr_ses.py + sure.py. Render sırası: 19, 20, 21, 22, 23, 24."
+   "not": "31.12 21:15: TR ses denetimi temiz, her şey TAMAM. Render sırası 22'den sonra."
   },
   {
    "no": "24",
@@ -271,7 +271,7 @@
    "en": "2027-01-10 00:00",
    "durum": "uretimde",
    "kaynak_denetimi": "tamam",
-   "not": "31.12 08:20: kaynak, metin, EN ses, 12 sahne, deneme kareleri, etiket, efekt, bolum/NN_kareler.json TAMAM. TR ses kuyrukta (12'şer iş, 07:51'de gönderildi): gelince tr_ses.py + sure.py. Render sırası: 19, 20, 21, 22, 23, 24."
+   "not": "31.12 21:15: TR ses denetimi temiz, her şey TAMAM. Render sırası 23'ten sonra."
   },
   {
    "no": "25",
@@ -280,8 +280,9 @@
    "gorunen": "Plak çatlar, pıhtı damarı kapatır, kas oksijensiz kalır",
    "tr": "2027-01-10 12:00",
    "en": "2027-01-10 16:00",
-   "durum": "planli",
-   "kaynak_denetimi": "bekliyor"
+   "durum": "uretimde",
+   "kaynak_denetimi": "tamam",
+   "not": "31.12 21:15: kaynak, metin, EN ses, 12 sahne, etiket, efekt TAMAM. TR ses kuyrukta (vox koşusu 53011678378): gelince tr_ses.py + sure.py. Render sırası 24'ten sonra."
   },
   {
    "no": "26",
@@ -290,8 +291,9 @@
    "gorunen": "Beynin termostatı yükselir, damarlar büzülür, titreme başlar",
    "tr": "2027-01-10 22:00",
    "en": "2027-01-11 00:00",
-   "durum": "planli",
-   "kaynak_denetimi": "bekliyor"
+   "durum": "uretimde",
+   "kaynak_denetimi": "tamam",
+   "not": "31.12 21:15: kaynak, metin, EN ses, 12 sahne, etiket, efekt TAMAM. TR ses kuyrukta (vox koşusu 53011678378): gelince tr_ses.py + sure.py. Render sırası 25'ten sonra."
   },
   {
    "no": "27",

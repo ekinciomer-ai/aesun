@@ -1,56 +1,56 @@
 {
- "zaman": "2026-12-31T14:37+03:00",
- "son_tur": "2026-12-31T14:19+03:00",
- "sirada": 567,
- "bugun": 32,
- "hazir": 192,
+ "zaman": "2026-12-31T14:43+03:00",
+ "son_tur": "2026-12-31T14:43+03:00",
+ "sirada": 546,
+ "bugun": 53,
+ "hazir": 207,
  "bekletilen": 32,
- "sorun_sayisi": 0,
+ "sorun_sayisi": 55,
  "bitis": "2027-01-23",
  "kanallar": [
   {
    "kod": "EN",
    "ad": "Ancient Studio",
-   "sirada": 8,
-   "bugun": 2,
+   "sirada": 6,
+   "bugun": 4,
    "limit": 8,
    "dolu": false,
-   "ilk": "2027-01-01T02:00+03:00",
+   "ilk": "2027-01-03T18:00+03:00",
    "bitis": "2027-01-03",
    "sorun": 0
   },
   {
    "kod": "TR",
    "ad": "Antik Stüdyo",
-   "sirada": 132,
-   "bugun": 4,
+   "sirada": 128,
+   "bugun": 8,
    "limit": 8,
-   "dolu": false,
+   "dolu": true,
    "ilk": "2027-01-01T08:30+03:00",
    "bitis": "2027-01-16",
-   "sorun": 0
+   "sorun": 5
   },
   {
    "kod": "ES",
    "ad": "Estudio Antiguo",
-   "sirada": 8,
-   "bugun": 2,
+   "sirada": 6,
+   "bugun": 4,
    "limit": 8,
    "dolu": false,
-   "ilk": "2027-01-01T03:00+03:00",
+   "ilk": "2027-01-03T19:00+03:00",
    "bitis": "2027-01-03",
    "sorun": 0
   },
   {
    "kod": "KK_TR",
    "ad": "Kara Kutu Mayday",
-   "sirada": 162,
-   "bugun": 2,
+   "sirada": 156,
+   "bugun": 8,
    "limit": 8,
-   "dolu": false,
-   "ilk": "2027-01-01T14:00+03:00",
+   "dolu": true,
+   "ilk": "2027-01-03T19:00+03:00",
    "bitis": "2027-01-20",
-   "sorun": 0
+   "sorun": 18
   },
   {
    "kod": "KZ_EN",
@@ -72,7 +72,7 @@
    "dolu": true,
    "ilk": "2027-01-01T12:30+03:00",
    "bitis": "2027-01-23",
-   "sorun": 0
+   "sorun": 32
   },
   {
    "kod": "LM",
@@ -88,11 +88,11 @@
   {
    "kod": "NY",
    "ad": "Nasıl Yapıldı",
-   "sirada": 13,
-   "bugun": 1,
+   "sirada": 6,
+   "bugun": 8,
    "limit": 8,
-   "dolu": false,
-   "ilk": "2027-01-01T10:30+03:00",
+   "dolu": true,
+   "ilk": "2027-01-02T21:00+03:00",
    "bitis": "2027-01-01",
    "sorun": 0
   },
@@ -108,5 +108,391 @@
    "sorun": 0
   }
  ],
- "sorunlar": []
+ "sorunlar": [
+  {
+   "kod": "AS_GT_TAPU",
+   "kanal": "Antik Stüdyo",
+   "baslik": "Osmanlı'da tapu nasıl tutulurdu? Mühür mü, banka mı? 📜",
+   "yayin": "2027-01-01T08:30+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KZ_HAYAT_02_OTEL",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "Otel odasında bavulu açmadan önce bunu yap 🔍",
+   "yayin": "2027-01-01T12:30+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "AS_SP_DERBI1924",
+   "kanal": "Antik Stüdyo",
+   "baslik": "İlk Beşiktaş–Galatasaray derbisi: 22 Ağustos 1924 ⚽",
+   "yayin": "2027-01-01T14:30+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KZ_MRK_16_KABLO",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "Akım 2 katına çıkınca kablo kaç kat ısınır? 🔌🔥 #shorts",
+   "yayin": "2027-01-01T16:00+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "AS_GT_TEKAUT",
+   "kanal": "Antik Stüdyo",
+   "baslik": "Osmanlı'da emekli maaşı: maaşın yarısı, 30 yıl şartı 👴",
+   "yayin": "2027-01-01T18:15+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "AS_MIT_01_SARILMA_POV",
+   "kanal": "Antik Stüdyo",
+   "baslik": "Gol Sevinci Pahalıya Patladı! POV: Sen O Taraftarsın | Mit mi Gerçek mi?",
+   "yayin": "2027-01-01T19:30+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KZ_HAYAT_01_ARABA",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "32 yıllık Jeep, 3 dolarlık kartla muayeneden geçti 🚙",
+   "yayin": "2027-01-01T19:30+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KZ_MRK_15_JUPITER",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "Jüpiter'in içine kaç Dünya sığar? 🪐 #shorts",
+   "yayin": "2027-01-01T21:00+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KZ_HAYAT_04_AILE",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "Annesinin fotoğrafları 2 yıl bir yabancıya gitmiş 📱",
+   "yayin": "2027-01-02T12:30+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KZ_MRK_18_SICAK",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "Güneş paneli sıcakta mı soğukta mı daha çok üretir? ☀️❄️ #shorts",
+   "yayin": "2027-01-02T16:00+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "AS_GT_SIRKECI",
+   "kanal": "Antik Stüdyo",
+   "baslik": "Paris'ten İstanbul'a 80 saat! Sirkeci'nin ilk treni 🚂",
+   "yayin": "2027-01-02T19:30+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KZ_HAYAT_03_COCUK",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "Kod bilmeyen anne, disleksili oğluna öğretmen yaptı 📚",
+   "yayin": "2027-01-02T19:30+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KZ_MRK_17_PROXIMA",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "Işık hızıyla en yakın yıldıza kaç yılda varırsın? ✨ #shorts",
+   "yayin": "2027-01-02T21:00+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KZ_HAYAT_06_TARLA",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "Kod bilmeyen çiftçi, serasını telefondan mesajla açıyor 🌱",
+   "yayin": "2027-01-03T12:30+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KZ_MRK_20_MADEN",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "Bir bitcoin madencilik cihazı günde ne kadar elektrik yer? ⚡ #shorts",
+   "yayin": "2027-01-03T16:00+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KZ_HAYAT_05_EV",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "İşlemci 112 dereceydi: yapay zekâ gizli madenciyi buldu 🔥",
+   "yayin": "2027-01-03T19:30+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KZ_MRK_19_SATURN",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "Satürn suya konsa yüzer mi? 🪐💧 #shorts",
+   "yayin": "2027-01-03T21:00+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KZ_HAYAT_08_INTERNET",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "İnternetin 176 kat hızlandı: suçlu modem değilmiş 🐢➡️🚀",
+   "yayin": "2027-01-04T12:30+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KZ_MRK_22_ALAN",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "Türkiye'nin bütün elektriği için ne kadar güneş paneli gerekir? ☀️🇹🇷 #shorts",
+   "yayin": "2027-01-04T16:00+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KZ_HAYAT_07_ISYERI",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "Telefonu kayıp, “Bul” kapalı… Yapay zekâ 1 dakikada buldurdu 📡",
+   "yayin": "2027-01-04T19:30+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KZ_MRK_21_ZIPLA",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "Ay'da zıplasan kaç metre yükselirsin? 🌕🏀 #shorts",
+   "yayin": "2027-01-04T21:00+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KZ_HAYAT_10_GAZETE",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "Sabah telefona uzanmayı bıraktı: yapay zekâyla kâğıt gazete 📰",
+   "yayin": "2027-01-05T12:30+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KZ_MRK_24_KAYNAT",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "1 litre suyu kaynatmak kaç telefon şarjı eder? ☕⚡ #shorts",
+   "yayin": "2027-01-05T16:00+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KZ_HAYAT_09_GEZEGEN",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "Bir amatör NASA verisinde gezegen adayı buldu: yapay zekâyla 🔭",
+   "yayin": "2027-01-05T19:30+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KZ_MRK_23_NOTRON",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "Nötron yıldızından bir şeker küpü kaç ton gelir? 🌌 #shorts",
+   "yayin": "2027-01-05T21:00+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KZ_HAYAT_12_MULTIMEDYA",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "Ucuz araba ekranının içinden arama kaydedici çıktı 🚗",
+   "yayin": "2027-01-06T12:30+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KZ_MRK_26_BUZDOLABI",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "Buzdolabın bir günde ne kadar elektrik harcar? ❄️ #shorts",
+   "yayin": "2027-01-06T16:00+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KZ_HAYAT_11_SOYAGACI",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "Soy ağacını yapay zekâyla 12 kuşağa uzattı: tek bir kuralı var 🌳",
+   "yayin": "2027-01-06T19:30+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KZ_MRK_25_KACIS",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "Kara delikten kaçmak için ne kadar hızlı olmalısın? 🕳️ #shorts",
+   "yayin": "2027-01-06T21:00+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KZ_MRK_28_GERILIM",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "Elektrik neden 380 bin voltla taşınır? ⚡ #shorts",
+   "yayin": "2027-01-07T16:00+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KZ_MRK_27_VENUS",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "Venüs'te bir gün, bir yıldan uzun! 🪐 #shorts",
+   "yayin": "2027-01-07T21:00+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KZ_MRK_30_SARJ",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "Prizde unutulan şarj aleti bir yılda ne kadar elektrik yer? 🔌 #shorts",
+   "yayin": "2027-01-08T16:00+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KZ_MRK_29_HIZ",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "Bu videoyu izlerken kaç km yol aldın? 🌍 #shorts",
+   "yayin": "2027-01-08T21:00+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KZ_MRK_32_MERDIVEN",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "Bir kat merdiven çıkmak telefonu yüzde kaç şarj eder? 🔋 #shorts",
+   "yayin": "2027-01-09T16:00+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KZ_MRK_31_UZAKLAS",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "Ay her yıl bizden ne kadar uzaklaşıyor? 🌙 #shorts",
+   "yayin": "2027-01-09T21:00+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KZ_MRK_34_RUZGAR",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "Rüzgâr 2 kat hızlı eserse türbin kaç kat güç alır? 🌬️ #shorts",
+   "yayin": "2027-01-10T16:00+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KZ_MRK_33_VOYAGER",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "Voyager 1 ne kadar uzakta? Mesaj tam 1 günde gidiyor 🛰️ #shorts",
+   "yayin": "2027-01-10T21:00+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KK_MIT_10_SIGORTA",
+   "kanal": "Kara Kutu Mayday",
+   "baslik": "Sigortan Var Diye Rahat mısın? Para Senden Çıktı! | Mit mi Gerçek mi? #10",
+   "yayin": "2027-01-24T14:00+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KK_MIT_11_TELEFON",
+   "kanal": "Kara Kutu Mayday",
+   "baslik": "Direksiyonda Telefon: Trafik Cezası Değil, Hapis! | Mit mi Gerçek mi? #11",
+   "yayin": "2027-01-24T18:00+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KK_MIT_12_ARIZALI_ISIK",
+   "kanal": "Kara Kutu Mayday",
+   "baslik": "Trafik Işığı Arızalıydı, Faturayı Devlet Ödedi! | Mit mi Gerçek mi? #12",
+   "yayin": "2027-01-25T14:00+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KK_MIT_13_KASK",
+   "kanal": "Kara Kutu Mayday",
+   "baslik": "Kask Takmadın mı? Tazminatından Kesildi! | Mit mi Gerçek mi? #13",
+   "yayin": "2027-01-25T18:00+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KK_MIT_14_EHLIYETSIZ_ARAC",
+   "kanal": "Kara Kutu Mayday",
+   "baslik": "Aracını Ehliyetsize Verdin, Faturayı Sen Ödedin! | Mit mi Gerçek mi? #14",
+   "yayin": "2027-01-26T14:00+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KK_MIT_15_OLUMLU_KAZA",
+   "kanal": "Kara Kutu Mayday",
+   "baslik": "Kazada Biri Öldü, Sürücü Hapse mi Girdi? | Mit mi Gerçek mi? #15",
+   "yayin": "2027-01-26T18:00+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KK_MIT_16_HATIR_TASIMASI",
+   "kanal": "Kara Kutu Mayday",
+   "baslik": "Bedava Bindin, Kaza Oldu: Tazminat Alabilir misin? | Mit mi Gerçek mi? #16",
+   "yayin": "2027-01-27T14:00+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KK_MIT_17_VIRAJ_LEVHA",
+   "kanal": "Kara Kutu Mayday",
+   "baslik": "Virajı Alamadın, Suç Tamamen Sende mi? | Mit mi Gerçek mi? #17",
+   "yayin": "2027-01-27T18:00+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KK_MIT_18_PLAKASIZ_ARAC",
+   "kanal": "Kara Kutu Mayday",
+   "baslik": "Araç Kaçtı, Plaka Yok: Tazminat da mı Yok? | Mit mi Gerçek mi? #18",
+   "yayin": "2027-01-28T14:00+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KK_MIT_19_EHLIYETSIZ",
+   "kanal": "Kara Kutu Mayday",
+   "baslik": "Ehliyetsiz Sürücü Kazada Otomatik Suçlu mu? | Mit mi Gerçek mi? #19",
+   "yayin": "2027-01-28T18:00+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KK_MIT_20_ALKOLLU_YOLCU",
+   "kanal": "Kara Kutu Mayday",
+   "baslik": "Alkollü Sürücünün Yolcusu Tam Tazminat Alır mı? | Mit mi Gerçek mi? #20",
+   "yayin": "2027-01-29T14:00+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KK_MIT_21_MICIR",
+   "kanal": "Kara Kutu Mayday",
+   "baslik": "Yoldaki Mıcıra Kaydın: Suç Tamamen Senin mi? | Mit mi Gerçek mi? #21",
+   "yayin": "2027-01-29T18:00+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KK_MIT_22_KIRMIZIDA_YAYA",
+   "kanal": "Kara Kutu Mayday",
+   "baslik": "Yaya Kırmızıda Geçtiyse Sürücü Suçsuz mu? | Mit mi Gerçek mi? #22",
+   "yayin": "2027-01-30T14:00+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KK_MIT_23_OTOBUS_YOLCU",
+   "kanal": "Kara Kutu Mayday",
+   "baslik": "Otobüste Düştün: Şoför Sorumlu Değil mi? | Mit mi Gerçek mi? #23",
+   "yayin": "2027-01-30T18:00+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KK_MIT_24_YOLDAKI_TAS",
+   "kanal": "Kara Kutu Mayday",
+   "baslik": "Yoldaki Taşa Çarptın: Zarar Sana mı Kalır? | Mit mi Gerçek mi? #24",
+   "yayin": "2027-01-31T14:00+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KK_MIT_25_SU_BIRIKINTISI",
+   "kanal": "Kara Kutu Mayday",
+   "baslik": "Su Birikintisine Girdin: Suç Senin mi? | Mit mi Gerçek mi? #25",
+   "yayin": "2027-01-31T18:00+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KK_MIT_26_ANA_YOL",
+   "kanal": "Kara Kutu Mayday",
+   "baslik": "Ana Yoldaydın: Kazada Suçlu Olmaz mısın? | Mit mi Gerçek mi? #26",
+   "yayin": "2027-02-01T14:00+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KK_MIT_27_DEGER_KAYBI",
+   "kanal": "Kara Kutu Mayday",
+   "baslik": "Aracına Çarptılar: Değer Kaybı İstenmez mi? | Mit mi Gerçek mi? #27",
+   "yayin": "2027-02-01T18:00+03:00",
+   "neden": "Video dosyası sunucuda bulunamadı"
+  }
+ ]
 }

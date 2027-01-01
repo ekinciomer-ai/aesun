@@ -4,7 +4,7 @@ ALK,ZEH,ASE='#ffb83a','#7fe02a','#6ad0ff'
 class Kume:
     """arada yaratılan nesneleri toplar; gor(k) hepsini açar/kapatır (iki dünyalı sahneler)"""
     def __init__(o):o.once=set(x.name for x in S.objects);o.L=[]
-    def bitti(o):o.L=[x for x in S.objects if x.name not in o.once and x.type in('MESH','CURVE','LIGHT')];return o
+    def bitti(o):o.L=[x for x in S.objects if x.name not in o.once and x.type in('MESH','CURVE','LIGHT') and not x.hide_render];return o
     def gor(o,k):
         for x in o.L:x.hide_render=not k
 def birlestir(p):

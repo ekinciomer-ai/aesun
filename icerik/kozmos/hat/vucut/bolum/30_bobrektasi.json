@@ -11,8 +11,50 @@
     "A five-millimeter stone can double you over.",
     "And what hurts most is usually the urine trapped behind it."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "idr",
+     "biriken idrar",
+     "trapped urine",
+     0.66,
+     0.96,
+     -60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.04,
+     "vurus"
+    ],
+    [
+     0.16,
+     "yirt"
+    ],
+    [
+     0.44,
+     "islak"
+    ],
+    [
+     0.66,
+     "islak"
+    ]
+   ],
+   "sayac": [
+    [
+     0.06,
+     0.38,
+     [
+      "5 mm",
+      "böbrek taşı"
+     ],
+     [
+      "5 mm",
+      "kidney stone"
+     ]
+    ]
+   ],
+   "yakin": false
   },
   "v2": {
    "tr": [
@@ -23,8 +65,61 @@
     "Calcium and oxalate float dissolved in your urine.",
     "Drink too little, and urine gets concentrated. They lock together into crystals."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "ca",
+     "kalsiyum",
+     "calcium",
+     0.06,
+     0.24,
+     -60,
+     330
+    ],
+    [
+     "ox",
+     "oksalat",
+     "oxalate",
+     0.26,
+     0.42,
+     60,
+     -330
+    ],
+    [
+     "kr",
+     "kristal",
+     "crystal",
+     0.84,
+     0.98,
+     60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.05,
+     "tik"
+    ],
+    [
+     0.26,
+     "tik"
+    ],
+    [
+     0.44,
+     "islak"
+    ],
+    [
+     0.66,
+     "kir"
+    ],
+    [
+     0.76,
+     "kir"
+    ],
+    [
+     0.86,
+     "isik"
+    ]
+   ]
   },
   "v8": {
    "tr": [
@@ -35,8 +130,56 @@
     "Most calcium stones latch onto a small mineral patch inside the kidney.",
     "Layer after layer of crystal is added, and the stone grows."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "lek",
+     "kireç lekesi",
+     "mineral patch",
+     0.06,
+     0.28,
+     60,
+     330
+    ],
+    [
+     "kat",
+     "kristal katmanları",
+     "crystal layers",
+     0.6,
+     0.96,
+     60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.05,
+     "tik"
+    ],
+    [
+     0.34,
+     "kir"
+    ],
+    [
+     0.43,
+     "kir"
+    ],
+    [
+     0.53,
+     "kir"
+    ],
+    [
+     0.62,
+     "kir"
+    ],
+    [
+     0.72,
+     "kir"
+    ],
+    [
+     0.81,
+     "kir"
+    ]
+   ]
   },
   "v3": {
    "tr": [
@@ -47,8 +190,67 @@
     "One day it breaks loose and enters the ureter.",
     "It usually gets stuck in three places: at the exit, over the big vessels, or at the bladder."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "tas",
+     "kopan taş",
+     "loose stone",
+     0.05,
+     0.2,
+     -60,
+     -330
+    ],
+    [
+     "d1",
+     "çıkış",
+     "exit",
+     0.48,
+     0.6,
+     -60,
+     330
+    ],
+    [
+     "d2",
+     "damar üstü",
+     "over vessels",
+     0.63,
+     0.78,
+     -60,
+     330
+    ],
+    [
+     "d3",
+     "mesane kapısı",
+     "bladder entry",
+     0.81,
+     0.97,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "kir"
+    ],
+    [
+     0.2,
+     "islak"
+    ],
+    [
+     0.46,
+     "vurus"
+    ],
+    [
+     0.62,
+     "vurus"
+    ],
+    [
+     0.8,
+     "vurus"
+    ]
+   ],
+   "yakin": false
   },
   "v4": {
    "tr": [
@@ -59,8 +261,48 @@
     "Urine backs up, and the inside of the kidney stretches like a balloon.",
     "Pain nerves in the stretched wall start to fire."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "hvz",
+     "gerilen havuz",
+     "stretched pelvis",
+     0.2,
+     0.44,
+     -60,
+     330
+    ],
+    [
+     "sn",
+     "ağrı siniri",
+     "pain nerve",
+     0.6,
+     0.9,
+     -60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "islak"
+    ],
+    [
+     0.26,
+     "yirt"
+    ],
+    [
+     0.55,
+     "isik"
+    ],
+    [
+     0.66,
+     "isik"
+    ],
+    [
+     0.78,
+     "isik"
+    ]
+   ]
   },
   "v9": {
    "tr": [
@@ -71,8 +313,55 @@
     "The ureter squeezes to push the stone along. When it jams, the muscle locks up.",
     "Pain comes in waves, each lasting twenty to sixty minutes."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "kas",
+     "kas halkaları",
+     "muscle rings",
+     0.06,
+     0.28,
+     -120,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "islak"
+    ],
+    [
+     0.2,
+     "islak"
+    ],
+    [
+     0.38,
+     "vurus"
+    ],
+    [
+     0.46,
+     "yirt"
+    ],
+    [
+     0.66,
+     "vurus"
+    ]
+   ],
+   "sayac": [
+    [
+     0.62,
+     0.97,
+     [
+      "20-60 dakika",
+      "her ağrı dalgası"
+     ],
+     [
+      "20-60 minutes",
+      "each wave of pain"
+     ],
+     "#ff8a4a"
+    ]
+   ],
+   "yakin": false
   },
   "v5": {
    "tr": [
@@ -83,8 +372,58 @@
     "The kidney releases prostaglandins, which widen the vessel feeding its filters.",
     "More blood means more urine, and the pressure climbs even higher."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "pg",
+     "prostaglandin",
+     "prostaglandin",
+     0.14,
+     0.3,
+     60,
+     330
+    ],
+    [
+     "dmr",
+     "genişleyen damar",
+     "widened vessel",
+     0.36,
+     0.52,
+     60,
+     330
+    ],
+    [
+     "idr",
+     "daha çok idrar",
+     "more urine",
+     0.78,
+     0.97,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "tik"
+    ],
+    [
+     0.2,
+     "tik"
+    ],
+    [
+     0.36,
+     "islak"
+    ],
+    [
+     0.6,
+     "islak"
+    ],
+    [
+     0.8,
+     "vurus"
+    ]
+   ],
+   "yakin": false
   },
   "v11": {
    "tr": [
@@ -95,8 +434,58 @@
     "The signal enters the spinal cord and climbs to the brain.",
     "Nerves from the groin plug in nearby. So as the stone drops, the pain moves down."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "omurilik",
+     "omurilik",
+     "spinal cord",
+     0.22,
+     0.32,
+     60,
+     330
+    ],
+    [
+     "beyin",
+     "beyin",
+     "brain",
+     0.36,
+     0.44,
+     60,
+     -330
+    ],
+    [
+     "agr",
+     "ağrı kasığa kayar",
+     "pain moves to the groin",
+     0.76,
+     0.97,
+     -60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "isik"
+    ],
+    [
+     0.2,
+     "isik"
+    ],
+    [
+     0.38,
+     "isik"
+    ],
+    [
+     0.6,
+     "yirt"
+    ],
+    [
+     0.84,
+     "vurus"
+    ]
+   ],
+   "yakin": false
   },
   "v12": {
    "tr": [
@@ -107,8 +496,62 @@
     "The kidneys and gut share nerves, which may be why you feel sick.",
     "The alarm reaches the adrenal glands. Adrenaline speeds up the heart, and you sweat."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "mid",
+     "bulantı",
+     "nausea",
+     0.18,
+     0.38,
+     -60,
+     330
+    ],
+    [
+     "adrenal",
+     "adrenalin",
+     "adrenaline",
+     0.54,
+     0.64,
+     -60,
+     330
+    ],
+    [
+     "ter",
+     "ter",
+     "sweat",
+     0.86,
+     0.98,
+     60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "islak"
+    ],
+    [
+     0.24,
+     "islak"
+    ],
+    [
+     0.54,
+     "isik"
+    ],
+    [
+     0.7,
+     "vurus"
+    ],
+    [
+     0.77,
+     "vurus"
+    ],
+    [
+     0.84,
+     "vurus"
+    ]
+   ],
+   "yakin": false
   },
   "v13": {
    "tr": [
@@ -119,8 +562,54 @@
     "Hours later, blood flow to the blocked kidney falls.",
     "The healthy one can keep you in balance. But a long blockage can leave damage."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "tkl",
+     "tıkalı böbrek",
+     "blocked kidney",
+     0.14,
+     0.34,
+     -60,
+     330
+    ],
+    [
+     "sgl",
+     "sağlam böbrek",
+     "healthy kidney",
+     0.46,
+     0.64,
+     60,
+     330
+    ],
+    [
+     "tkl",
+     "kalıcı hasar",
+     "lasting damage",
+     0.84,
+     0.98,
+     -60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "yirt"
+    ],
+    [
+     0.42,
+     "isik"
+    ],
+    [
+     0.6,
+     "islak"
+    ],
+    [
+     0.8,
+     "vurus"
+    ]
+   ],
+   "yakin": false
   },
   "v6": {
    "tr": [
@@ -131,8 +620,71 @@
     "Stones up to five millimeters usually pass on their own.",
     "Bigger ones can be broken with shock waves or a laser."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "sok",
+     "şok dalgası",
+     "shock wave",
+     0.53,
+     0.69,
+     120,
+     330
+    ],
+    [
+     "lzr",
+     "lazer",
+     "laser",
+     0.8,
+     0.97,
+     -60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "islak"
+    ],
+    [
+     0.26,
+     "tik"
+    ],
+    [
+     0.56,
+     "vurus"
+    ],
+    [
+     0.62,
+     "vurus"
+    ],
+    [
+     0.68,
+     "patla"
+    ],
+    [
+     0.8,
+     "isik"
+    ],
+    [
+     0.88,
+     "kir"
+    ]
+   ],
+   "sayac": [
+    [
+     0.05,
+     0.4,
+     [
+      "≤ 5 mm",
+      "çoğu kendiliğinden düşer"
+     ],
+     [
+      "≤ 5 mm",
+      "most pass on their own"
+     ]
+    ]
+   ],
+   "yakin": false
   },
   "v7": {
    "tr": [
@@ -144,7 +696,57 @@
     "If pain comes with fever or chills, go to the emergency room."
    ],
    "etiket": [],
-   "efekt": []
+   "efekt": [
+    [
+     0.04,
+     "islak"
+    ],
+    [
+     0.16,
+     "islak"
+    ],
+    [
+     0.34,
+     "tik"
+    ],
+    [
+     0.6,
+     "vurus"
+    ],
+    [
+     0.72,
+     "yirt"
+    ]
+   ],
+   "sayac": [
+    [
+     0.1,
+     0.54,
+     [
+      "2,5 litre",
+      "idrar, her gün"
+     ],
+     [
+      "2.5 liters",
+      "of urine a day"
+     ],
+     "#5affb0"
+    ],
+    [
+     0.64,
+     0.97,
+     [
+      "Ağrı + ateş",
+      "hemen acile"
+     ],
+     [
+      "Pain + fever",
+      "go to the ER"
+     ],
+     "#ff8a4a"
+    ]
+   ],
+   "yakin": false
   }
  },
  "baslik": {

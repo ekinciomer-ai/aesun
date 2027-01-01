@@ -141,7 +141,7 @@ def kur(f):
         mi = lambda r, a: (r * math.cos(a), -4.6, Z + r * math.sin(a)); AN = dict(mak=mi(5.9, .6), ser=mi(6.3 + PT * (10.6 - T) * .8, 2.2), yay=mi(4.6 - 1.4 * T / 6, 3.9), kil=(11.2, -4.6, Z - 7.4 - 1.7 * d['kil']), cik=(19, -4, Z - 11.6), dug=(18, -3.6, Z - 4.4 - 1.7 * d['kil']), ort=(0, -5, Z))
     if se == 3: AN = dict(ort=(0, -9, Z), cik=(22, -4, Z - 13))
     if se == 4:
-        KN4.location = (GK * d['kn'], 0, 0); TH4.location = (-34 * (1 - d['tah']), 0, 0); DV4.location = (30 * (1 - d['duv']), 0, 0); v = d['cek']
+        KN4.location = (GK * d['kn'], 0, 0); TH4.location = (-34 * (1 - d['tah']), 0, 0); DV4.location = (30 * (1 - d['duv']) + GK * d['kn'], 0, 0); v = d['cek']
         if v >= 0: z = (v % .62) / .62; h = 15 * (1 - cl(z / .45) ** 2) if z < .45 else 15 * sm(.45, 1, z); CK4.location = (3.6, 0, ZS + 8.6 + h); CK4.rotation_euler = (0, -.03 * h, 0)
         AN = dict(kan=(XS + GK * d['kn'] - .5, -6.6, ZS - 5), sif=(XS, -W4, ZS + 9), sif2=(XS, -W4, ZS - 15), per=(3.6, 0, ZS + 2), g0=(XU, -6.6, ZS - 10), g1=(XU + GK, -6.6, ZS - 10), ser=(-10, -6, ZS + 1), ort=(4, 0, ZS))
     if se == 5:

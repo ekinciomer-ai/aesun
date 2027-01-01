@@ -97,7 +97,7 @@ document.getElementById('chips').innerHTML=M.chips.map((c,i)=>`<div class="chip"
 const ar=(t,a,b,g=.8,c=.8)=>E.inOutCubic(seg(t,a,a+g))*(1-E.inOutCubic(seg(t,b,b+c)));
 function Z_(k,u){ const s=[...OLD,END]; return s[k]+u*(s[k+1]-s[k]); }
 // olay anları (bölüm içi oran, dile göre): söz ile aynı an
-const U=EN?{ates:0.12,tel:0.34,kay:0.55,ner:0.75,cam:0.1,bob:0.3,ac:0.55,elk:0.75,yon:0.2,mik:0.6,gec:0.1,don:0.42,isi:0.6,ici:0.82,kal:0.1,kes:0.35,cam2:0.55,sic:0.8,mk:0.3,yap:0.55}:{ates:0.12,tel:0.34,kay:0.55,ner:0.75,cam:0.1,bob:0.3,ac:0.55,elk:0.75,yon:0.2,mik:0.6,gec:0.1,don:0.42,isi:0.6,ici:0.82,kal:0.1,kes:0.35,cam2:0.55,sic:0.8,mk:0.3,yap:0.55};
+const U=EN?{ates:0.107,tel:0.29,kay:0.522,ner:0.814,cam:0.101,bob:0.207,ac:0.52,elk:0.769,yon:0.191,mik:0.638,gec:0.117,don:0.501,isi:0.656,ici:0.843,kal:0.083,kes:0.364,cam2:0.564,sic:0.74,mk:0.3,yap:0.442}:{ates:0.183,tel:0.364,kay:0.538,ner:0.654,cam:0.042,bob:0.328,ac:0.575,elk:0.837,yon:0.308,mik:0.783,gec:0.103,don:0.446,isi:0.596,ici:0.902,kal:0.072,kes:0.333,cam2:0.642,sic:0.719,mk:0.299,yap:0.463};
 const yol=(K,t)=>{ let v=K[0][1]; for(let i=1;i<K.length;i++) if(t>=K[i-1][0]) v=K[i-1][1]+(K[i][1]-K[i-1][1])*E.inOutCubic(seg(t,K[i-1][0],K[i][0])); return v; };
 const at=(k,u)=>Z_(k,U[u]);
 const AT=at(0,'ates'), T0=at(0,'tel'), KA=at(0,'kay'), NE=at(0,'ner'), CA=at(1,'cam'), BO=at(1,'bob'), AC=at(1,'ac'), EL=at(1,'elk'), YO=at(2,'yon'), MI=at(2,'mik'), GE=at(3,'gec'), DO=at(3,'don'), IS=at(3,'isi'), IC=at(3,'ici'), KL=at(4,'kal'), KS=at(4,'kes'), C2=at(4,'cam2'), SI=at(4,'sic'), MK=at(5,'mk'), YA=at(5,'yap');

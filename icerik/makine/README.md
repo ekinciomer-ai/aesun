@@ -53,3 +53,4 @@ Aynı yolda giden nesnelerin sırasını hesapla: farklı kutulardan çıkan par
 Dönen dişlide kare başına açı, diş adımının yarısını geçmesin (10 diş: en çok 0,85 tur/sn), yoksa ters dönüyor görünür. Sahne betiğinde `scipy` kullanma: render makinesinde yok (1.01.2027'de ilk iş bu yüzden durdu).
 1.01.2027: PyAV 19.2 çıkınca `dugum_ses.yml` bazı parçalarda ses üretmeden "başarılı" bitti (`metadata_errors` hatası). Geçici çözüm: `makine-ses` dalında `av==16.1.0` ile aynı iş, çıktı o dala. İş bitince ses_cikti'da bütün parçaların olduğunu say.
 1.01.2027: ikinci ses turu ≈50 dk, iki çizim kuyrukla ≈6 saat 15 dk sürdü.
+1.01.2027: `makine_yayin` kanalın başka videosuna 1,2 saatten yakın saati kabul etmez, bölümü ileri güne atar (2.01'de 13:00 ve 19:30 doluydu, 5–6 Ocak'a attı). Karar dosyasını yazmadan önce `yayin.json`'da o günün saatlerine bak; doluysa 11:45 ve 18:15 yaz. Atandıysa ve yüklenmediyse karar saatini ve karttaki `surum`u değiştirip işi yeniden başlat.

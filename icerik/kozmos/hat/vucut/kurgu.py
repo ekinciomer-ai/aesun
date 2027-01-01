@@ -37,7 +37,7 @@ for s,i,q,x,d in SES:
 FN='/usr/share/fonts/opentype/inter/InterDisplay-%s.otf';fo=lambda k,b:ImageFont.truetype(FN%k,int(round(b*U)));ALTIN=(255,206,104);BEY=(245,248,252)
 ss=lambda a,b,x:(lambda y:y*y*(3-2*y))(min(1,max(0,(x-a)/(b-a))));KS={s:sorted(int(k) for k in E[s]) for s in E};NK={s:int(cv2.VideoCapture(f'{SRC}/{s}.mp4').get(7)) for s in S}
 def ank(s,ad,f):
-    d=E[s];ks=KS[s];f=f*(NK[s]-1)/(K[s]-1);i=min(int(np.searchsorted(ks,f)),len(ks)-1);j=max(0,i-1);a,b=d[str(ks[i])][ad],d[str(ks[j])][ad];w=0 if i==j else min(1,max(0,(f-ks[j])/(ks[i]-ks[j])));return (b[0]*(1-w)+a[0]*w)*GW,(1-(b[1]*(1-w)+a[1]*w))*GH
+    d=E[s];ks=[k for k in KS[s] if ad in d[str(k)]];f=f*(NK[s]-1)/(K[s]-1);i=min(int(np.searchsorted(ks,f)),len(ks)-1);j=max(0,i-1);a,b=d[str(ks[i])][ad],d[str(ks[j])][ad];w=0 if i==j else min(1,max(0,(f-ks[j])/(ks[i]-ks[j])));return (b[0]*(1-w)+a[0]*w)*GW,(1-(b[1]*(1-w)+a[1]*w))*GH
 def yakin(s,f):
     """yakın plan kesmesi: (büyütme, sol, üst). JSON "yakin": false | [çapa, büyütme, u]; yoksa son cümle grubunda x1,22, o an görünen etikete doğru"""
     y=SH[s].get('yakin',True)

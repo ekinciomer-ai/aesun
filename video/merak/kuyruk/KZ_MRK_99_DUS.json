@@ -1,0 +1,261 @@
+{
+ "kod": "KZ_MRK_99_DUS",
+ "no": "MERAK #99",
+ "tema": "acik",
+ "ses": "charon",
+ "ses_modu": "enerji",
+ "soru": {
+  "ust": "MERAK LAB",
+  "t": "10 DAKİKALIK DUŞ<br><i>KAÇ TELEFON?</i>"
+ },
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "dus",
+   "p": {
+    "mod": "soru"
+   },
+   "metin": "On dakikalık sıcak bir duş, kaç telefonu şarj edecek kadar enerji harcar? Tahminini aklında tut.",
+   "ekran": []
+  },
+  {
+   "id": "s02",
+   "sahne": "dus",
+   "p": {
+    "mod": "debi",
+    "kart": 57
+   },
+   "metin": "Standart bir duş başlığından dakikada yaklaşık dokuz buçuk litre su akar.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "DEBİ",
+     "say": 9.5,
+     "dec": 1,
+     "on": "≈ ",
+     "ek": "L/dk",
+     "k": "dokuz"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "sahne": "dus",
+   "p": {
+    "mod": "litre",
+    "kart": 57
+   },
+   "metin": "On dakikada bu, doksan beş litre eder: tam beş damacana.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "9,5 L <em>×</em> 10 dk",
+     "k": "On"
+    },
+    {
+     "tip": "sayi",
+     "ust": "SU",
+     "say": 95,
+     "dec": 0,
+     "on": "",
+     "ek": "L",
+     "k": "doksan"
+    },
+    {
+     "tip": "etiket",
+     "y": "= 5 damacana 💧",
+     "k": "damacana"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "sahne": "dus",
+   "p": {
+    "mod": "isi",
+    "kart": 57
+   },
+   "metin": "Musluktan on beş derecede gelen su, kırk dereceye ısıtılır: yirmi beş derece fark.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "40 °C <em>−</em> 15 °C",
+     "k": "kırk"
+    },
+    {
+     "tip": "sayi",
+     "ust": "FARK",
+     "say": 25,
+     "dec": 0,
+     "on": "+",
+     "ek": "°C",
+     "k": "yirmi"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "sahne": "dus",
+   "p": {
+    "mod": "kural",
+    "kart": 57
+   },
+   "metin": "Bir litre suyu bir derece ısıtmak, yaklaşık bir virgül on altı vatsaat ister.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "1 L · +1 °C",
+     "say": 1.16,
+     "dec": 2,
+     "on": "≈ ",
+     "ek": "Wh",
+     "k": "virgül"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "sahne": "dus",
+   "p": {
+    "mod": "hesap",
+    "kart": 57
+   },
+   "metin": "Doksan beş litre çarpı yirmi beş derece: yaklaşık iki bin yedi yüz altmış vatsaat.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "95 <em>×</em> 25 <em>×</em> 1,16 Wh",
+     "k": "çarpı"
+    },
+    {
+     "tip": "sayi",
+     "ust": "ENERJİ",
+     "say": 2760,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": "Wh",
+     "k": "iki"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "sahne": "dus",
+   "p": {
+    "mod": "telefon",
+    "kart": 57
+   },
+   "metin": "Bir telefon şarjı on dokuz vatsaat; yani bu duş, yaklaşık yüz kırk beş telefonu doldurur.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "2.760 Wh <em>÷</em> 19 Wh",
+     "k": "yani"
+    },
+    {
+     "tip": "sayi",
+     "ust": "TELEFON",
+     "say": 145,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": "",
+     "k": "yüz"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "sahne": "dus",
+   "p": {
+    "mod": "dolap",
+    "kart": 57
+   },
+   "metin": "Aynı enerji, bir buzdolabını beş buçuk gün çalıştırır.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "2,76 kWh <em>÷</em> 0,5 kWh/gün",
+     "k": "buzdolabını"
+    },
+    {
+     "tip": "sayi",
+     "ust": "BUZDOLABI",
+     "say": 5.5,
+     "dec": 1,
+     "on": "≈ ",
+     "ek": "gün",
+     "k": "beş"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "sahne": "dus",
+   "p": {
+    "mod": "tasarruf",
+    "kart": 57
+   },
+   "metin": "Tasarruflu başlık dakikada yedi buçuk litreye iner; su da enerji de yüzde yirmi azalır.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "TASARRUFLU",
+     "say": 7.6,
+     "dec": 1,
+     "on": "≈ ",
+     "ek": "L/dk",
+     "k": "yedi"
+    },
+    {
+     "tip": "etiket",
+     "y": "−%20 su ve enerji 🌱",
+     "k": "yirmi"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "sahne": "dus",
+   "p": {
+    "mod": "son",
+    "kart": 61
+   },
+   "metin": "Cevap: yaklaşık yüz kırk beş telefon; ısıtıcı kayıplarıyla daha da fazla. Senin duşun kaç dakika? Yorumlara yaz.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "≈ 145 telefon 🚿",
+     "k": "Cevap:"
+    },
+    {
+     "tip": "etiket",
+     "y": "Yorumlara yaz 👇",
+     "k": "Yorumlara"
+    }
+   ]
+  }
+ ],
+ "yayin": {
+  "baslik": "10 dakikalık sıcak duş kaç telefonu şarj eder? 🚿 #shorts",
+  "aciklama": "ABD Çevre Koruma Ajansı (EPA) WaterSense bilgi notuna göre standart duş başlıkları dakikada 2,5 galon (≈ 9,5 L) su akıtır; WaterSense etiketli tasarruflu başlıklar en fazla 2,0 galon (≈ 7,6 L) kullanır. Duş, evdeki iç mekân su kullanımının yaklaşık %20'si.\n\n10 dakikada 9,5 × 10 = 95 L ≈ 5 damacana (19 L). Musluk suyunu 15 °C'den 40 °C'ye ısıtmak = 25 °C. Suyun özgül ısısı 4.186 J/kg·°C → 1 L suyu 1 °C ısıtmak ≈ 1,16 Wh. 95 × 25 × 1,163 ≈ 2.760 Wh ≈ 2,8 kWh.\n\n2.760 ÷ 19 Wh (bir telefon şarjı) ≈ 145 telefon. Yılda ≈ 181 kWh (günde ≈ 0,5 kWh) harcayan bir buzdolabı için ≈ 5,5 gün. Tasarruflu başlıkla su ve ısıtma enerjisi ≈ %20 azalır (≈ 2,2 kWh).\n\nHesap kayıpsız ısıtma içindir; gerçek ısıtıcılar ve borulardaki kayıplarla harcanan enerji daha fazladır. Musluk suyu sıcaklığı mevsime ve bölgeye göre değişir.\n\nSenin duşun kaç dakika? Yorumlara yaz 👇\n\nAnimasyon şematiktir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: EPA WaterSense – Showerheads fact sheet (EPA-832-F-09-012); OpenStax College Physics 2e (suyun özgül ısısı 4.186 J/kg·°C); Avrupa Komisyonu buzdolabı ortalaması (181 kWh/yıl, #26 bölümü); telefon şarjı ≈ 19 Wh (#87 bölümü).\n\n#kozmoslab #enerji #duş #tasarruf #sıcaksu #bilim #merak #shorts",
+  "etiketler": [
+   "duş kaç kwh",
+   "sıcak su enerjisi",
+   "duş başlığı",
+   "su tasarrufu",
+   "enerji tasarrufu",
+   "enerji",
+   "fizik",
+   "merak lab",
+   "kozmos lab",
+   "shorts"
+  ]
+ },
+ "kaynaklar": [
+  "EPA WaterSense – Showerheads fact sheet (EPA-832-F-09-012, 2017): 'standard showerheads use 2.5 gallons of water per minute (gpm)'; WaterSense etiketliler 'no more than 2.0 gpm'; duş 'accounting for 20 percent of residential indoor water use'; su tasarrufu su ısıtıcılarının yükünü azaltır ve enerji tasarrufu sağlar",
+  "OpenStax College Physics 2e – suyun özgül ısısı 4.186 J/kg·°C (#79 KZ_MRK_79_BUHAR ile aynı); 1 L su ≈ 1 kg",
+  "Avrupa Komisyonu – buzdolabı 2020 ortalaması 181 kWh/yıl (#26 KZ_MRK_26); telefon şarjı 5.000 mAh × 3,85 V ≈ 19 Wh (#87 KZ_MRK_87_POWERBANK)",
+  "Damacana 19 L (#77 KZ_MRK_77_DAMLA ile aynı)",
+  "Hesap: 2,5 gal × 3,785 L = 9,46 L/dk; 2,0 gal = 7,57 L/dk (−%20); 9,5 × 10 = 95 L; 95 ÷ 19 = 5; 4.186 J ÷ 3.600 = 1,163 Wh; 95 × 25 × 1,163 = 2.762 Wh; 2.762 ÷ 19 ≈ 145; 181 ÷ 365 ≈ 0,496 kWh/gün → 2,76 ÷ 0,496 ≈ 5,6 gün"
+ ]
+}

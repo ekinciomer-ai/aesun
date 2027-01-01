@@ -1,0 +1,220 @@
+{
+ "kod": "KZ_MRK_98_BOY",
+ "no": "MERAK #98",
+ "tema": "acik",
+ "ses": "charon",
+ "ses_modu": "uzay",
+ "soru": {
+  "ust": "MERAK LAB",
+  "t": "UZAYDA BOYUN<br><i>KAÇ CM UZAR?</i>"
+ },
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "boy",
+   "p": {
+    "mod": "soru"
+   },
+   "metin": "Uzayda aylarca kalsan boyun uzar mı? Uzarsa kaç santim? Tahminini aklında tut.",
+   "ekran": []
+  },
+  {
+   "id": "s02",
+   "sahne": "boy",
+   "p": {
+    "mod": "omur",
+    "kart": 57
+   },
+   "metin": "Dünya'da yerçekimi, omurlar arasındaki yumuşak diskleri gün boyu biraz sıkıştırır.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "yerçekimi diskleri sıkıştırır ⬇️",
+     "k": "sıkıştırır"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "sahne": "boy",
+   "p": {
+    "mod": "gevse",
+    "kart": 57
+   },
+   "metin": "Uzayda ağırlık hissedilmez; baskı kalkınca diskler gevşeyip biraz şişer, omurga uzar.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "baskı yok → omurga uzar ↕️",
+     "k": "omurga"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "sahne": "boy",
+   "p": {
+    "mod": "yuzde",
+    "kart": 57
+   },
+   "metin": "NASA'nın uzay istasyonu ve mekik ölçümlerine göre, astronotların boyu yüzde üçe kadar uzuyor.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "BOY",
+     "say": 3,
+     "dec": 0,
+     "on": "+ %",
+     "ek": "",
+     "k": "yüzde"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "sahne": "boy",
+   "p": {
+    "mod": "hesap",
+    "kart": 57
+   },
+   "metin": "Yüz seksen santim boyunda biri için: yüz seksen çarpı yüzde üç, beş virgül dört santim.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "180 cm <em>×</em> %3",
+     "k": "çarpı"
+    },
+    {
+     "tip": "sayi",
+     "ust": "UZAMA",
+     "say": 5.4,
+     "dec": 1,
+     "on": "≈ ",
+     "ek": "cm",
+     "k": "beş"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "sahne": "boy",
+   "p": {
+    "mod": "kart",
+    "kart": 57
+   },
+   "metin": "Bu, aşağı yukarı bir kredi kartının kısa kenarı kadar.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "= kredi kartının kısa kenarı 💳",
+     "k": "kredi"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "sahne": "boy",
+   "p": {
+    "mod": "gun",
+    "kart": 57
+   },
+   "metin": "Uzama ilk birkaç günde hızla olur, sonra olduğu yerde kalır; aylarca kalsan da artmaz.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "ilk günler hızlı, sonra sabit 📈",
+     "k": "sonra"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "sahne": "boy",
+   "p": {
+    "mod": "koltuk",
+    "kart": 57
+   },
+   "metin": "Oturma boyu ise yüzde altıya kadar uzar; NASA, araç tasarımcılarına bu payı veriyor.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "OTURMA BOYU",
+     "say": 6,
+     "dec": 0,
+     "on": "+ %",
+     "ek": "",
+     "k": "altıya"
+    },
+    {
+     "tip": "etiket",
+     "y": "koltuklar bu paya göre 🪑",
+     "k": "tasarımcılarına"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "sahne": "boy",
+   "p": {
+    "mod": "ikiz",
+    "kart": 57
+   },
+   "metin": "Neredeyse bir yıl uzayda kalan Scott Kelly, ikiz kardeşinden beş santim uzun döndü.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "FARK",
+     "say": 5,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": "cm",
+     "k": "beş"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "sahne": "boy",
+   "p": {
+    "mod": "son",
+    "kart": 61
+   },
+   "metin": "Cevap: yüzde üçe kadar, yaklaşık beş santim. Dünya'ya dönünce yerçekimi bunu geri alır. Sen kaç santim uzardın? Yorumlara yaz.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "≈ %3 · ≈ 5 cm ↕️",
+     "k": "Cevap:"
+    },
+    {
+     "tip": "etiket",
+     "y": "Yorumlara yaz 👇",
+     "k": "Yorumlara"
+    }
+   ]
+  }
+ ],
+ "yayin": {
+  "baslik": "Uzayda boyun kaç santim uzar? 🧑‍🚀 #shorts",
+  "aciklama": "Dünya'da yerçekimi, omurlar arasındaki diskleri sürekli sıkıştırır. Mikro yerçekiminde bu baskı kalkar, omurga uzar. NASA'nın ISS ve Mekik mürettebatı üzerinde yaptığı ölçümlere göre boy yüzde 3'e, oturma boyu yüzde 6'ya kadar uzuyor; uzama ilk birkaç günde hızlı olur, sonra sabit kalır. NASA, araç tasarımcılarına oturma boyu için yüzde 6 büyüme payı öneriyor.\n\n180 cm boyunda biri için: 180 × %3 = 5,4 cm. Bu, bir kredi kartının kısa kenarı kadar (ISO/IEC 7810 ID-1: 85,60 × 53,98 mm).\n\nAstronot Scott Kelly, Uluslararası Uzay İstasyonu'nda neredeyse bir yıl kaldıktan sonra ikiz kardeşi Mark Kelly'den 2 inç (≈ 5 cm) uzun döndü. Dünya'ya dönünce yerçekimi diskleri yeniden sıkıştırır ve boy eski hâline döner.\n\nSen kaç santim uzardın? Yorumlara yaz 👇\n\nAnimasyon şematiktir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: NASA NTRS 20110023150 – Young & Rajulu, The Effects of Microgravity on Seated Height (Spinal Elongation), JSC-CN-25133 (2011); Scientific American – Strange but True: Astronauts Get Taller in Space; NBC News – NASA's Scott Kelly Grew 2 Inches (2016); ISO/IEC 7810 kart ölçüsü.\n\n#kozmoslab #uzay #astronot #nasa #insanvücudu #bilim #merak #shorts",
+  "etiketler": [
+   "uzayda boy uzar mı",
+   "astronot",
+   "omurga",
+   "mikro yerçekimi",
+   "scott kelly",
+   "nasa",
+   "uzay",
+   "merak lab",
+   "kozmos lab",
+   "shorts"
+  ]
+ },
+ "kaynaklar": [
+  "NASA NTRS 20110023150 – Young, K. S. & Rajulu, S., 'The Effects of Microgravity on Seated Height (Spinal Elongation)', JSC-CN-25133 (2011): 'growth up to 6% in seated height and up to 3% in stature'; Apollo-Soyuz/Skylab: 'a quick increase in stature during the first few days of weightlessness, after which stature growth reached a plateau resulting in up to a 3% increase'; 'the recommended seated height growth of 6% will be provided to the designers'; 'Spinal elongation occurs due to the lack of gravity/compression on the spinal column', disklerde olası sıvı kayması",
+  "Scientific American – Strange but True: Astronauts Get Taller in Space: 'Astronauts in space can grow up to 3 percent taller'; 6 ft kişi 'as many as 2 inches (5 centimeters)'; Dünya'ya dönünce boy normale döner",
+  "NBC News – NASA's Scott Kelly Grew 2 Inches: The Body After a Year in Space (Mart 2016): 'two inches taller than his identical twin brother Mark', 'nearly a year aboard the International Space Station', 'On Earth, the disks are slightly compressed due to gravity'",
+  "ISO/IEC 7810 ID-1 kart ölçüsü 85,60 × 53,98 mm (kısa kenar ≈ 5,4 cm)",
+  "Hesap: 180 × 0,03 = 5,4 cm; 2 inç = 5,08 cm"
+ ]
+}

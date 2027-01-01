@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2027-01-01T12:48+03:00",
+ "olusturma": "2027-01-01T13:09+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -211,9 +211,9 @@
    "seri": "Tablo Serisi",
    "karar": "DEĞİŞTİR",
    "neden": "son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir",
-   "olculen": 42,
-   "erken": 3,
-   "medyan_48sa": 37,
+   "olculen": 43,
+   "erken": 2,
+   "medyan_48sa": 32,
    "tutma_orani": 26,
    "izlenme_yuzde": 63,
    "en_iyi": {
@@ -694,9 +694,9 @@
    "seri": "Did you know?",
    "karar": "SÜRDÜR",
    "neden": "kanalın ana izlenme/saat lokomotifi (son 3 video eşik altında, en yüksek izlenmeli konular öncelikli)",
-   "olculen": 31,
-   "erken": 3,
-   "medyan_48sa": 49,
+   "olculen": 32,
+   "erken": 2,
+   "medyan_48sa": 48,
    "tutma_orani": 19,
    "izlenme_yuzde": 54,
    "en_iyi": {
@@ -1161,7 +1161,7 @@
    "izlenme_yuzde": 48,
    "en_iyi": {
     "baslik": "Kurşun neden kendinden büyük bir boşluk açar? #shorts",
-    "i48": 5290
+    "i48": 5295
    },
    "kaydirmadan_izleme_yuzde": 55
   },
@@ -1347,13 +1347,13 @@
    "karar": "DENE",
    "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 2,
-   "erken": 2,
+   "erken": 3,
    "medyan_48sa": 74,
    "tutma_orani": 0,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "Küçük Bir Metal Parça Çelik Kapıyı Nasıl Açar? 🔑🚪 #shorts",
-    "i48": 142
+    "i48": 143
    }
   },
   {
@@ -1458,7 +1458,7 @@
    "karar": "ARTIR",
    "neden": "videoların %65'i tuttu (eşik 261 izlenme / 48 sa)",
    "olculen": 17,
-   "erken": 2,
+   "erken": 3,
    "medyan_48sa": 869,
    "tutma_orani": 65,
    "izlenme_yuzde": 34,
@@ -1838,12 +1838,12 @@
    "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 1,
    "erken": 2,
-   "medyan_48sa": 257,
+   "medyan_48sa": 259,
    "tutma_orani": 0,
    "izlenme_yuzde": null,
    "en_iyi": {
     "baslik": "Annem Öleli İki Yıl Oldu, Telefonu Hâlâ Her Gece Çalıyor",
-    "i48": 257
+    "i48": 259
    }
   },
   {
@@ -1864,18 +1864,18 @@
   }
  ],
  "esikler": {
-  "Yolu Seç !": 75573,
+  "Nasıl Yapıldı": 261,
+  "Camino Salvaje": 50,
+  "Estudio Antiguo": 238,
+  "Wild Path": 50,
   "TL_TR": 50,
   "Kozmos Lab TR": 679,
-  "Camino Salvaje": 50,
   "Antik Stüdyo": 637,
   "Ancient Studio": 219,
-  "Wild Path": 50,
-  "Nasıl Yapıldı": 261,
+  "Yolu Seç !": 75573,
+  "Kozmos Lab": 253,
   "LVL MAX": 3315,
-  "Estudio Antiguo": 238,
-  "Ömür Dediğin": 285,
-  "Kozmos Lab": 253
+  "Ömür Dediğin": 285
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1970,8 +1970,8 @@
     "medyan": 105
    },
    "21:00": {
-    "n": 30,
-    "medyan": 30
+    "n": 31,
+    "medyan": 29
    },
    "23:00": {
     "n": 2,
@@ -2096,7 +2096,7 @@
     "medyan": 2
    },
    "21:00": {
-    "n": 13,
+    "n": 14,
     "medyan": 37
    },
    "22:00": {

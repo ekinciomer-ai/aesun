@@ -65,6 +65,7 @@ Ses JSON'unda `"tut":[[a,b],...]`: ham mp3'ün yalnız bu aralıkları kullanıl
 - Etiket çapası denetimi: her etiketin orta anını `dene.sh ... .2 1` ile çek, json'da x,y 0,1–0,9 içinde mi bak (saniyeler sürer).
 
 - 41_suluk.py (takvim dışı ek bölüm, ayrı istek; takvime/kuyruğa koyma): `Parmak` (opak parmak, kesit penceresi, tırnak, dikiş, `mor`/`sis` ile morarma ve şişme), `Ic` (kemik, tel, atar/toplardamar, kılcal), `Suluk` + `tutun`/`yuzen`, `ortam` (petrol yeşili ameliyathane, örtü, bulanık ışıklar), `gazli`, cam kavanoz (v5), ağız ve üç çene (v6), hirudin/trombin (v9).
+- 42_sinek.py (takvim dışı ek bölüm, ayrı istek; takvime/kuyruğa koyma): `gok` (açık mavi aydınlık fon), `Bot` (insan at sineği: metal mavi karın, tüylü göğüs, 6 hedefli bacak), `Yuk` (sivrisineğe yapışık yumurtalar), `Kurt` (dikenli kurtçuk, `a0/a1` ile kopma), `Oyuk` (Blok'ta x=0'da biçime uyan yuva + şişlik), `Cimbiz`, `Yag` (esneyen dilim), dünya küresi + ülke maskesi (v10), `toprak` (çimenli toprak kesiti, v7).
 
 ## Kurallar
 - Kan ve yara stilize; gerçek yaralanma görüntüsü, kendine zarar tarifi yok. Sağlık sonu: "doktora git / 112".

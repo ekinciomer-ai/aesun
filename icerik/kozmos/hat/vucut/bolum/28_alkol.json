@@ -10,7 +10,37 @@
    "en": [
     "Your liver knows how to clear alcohol.",
     "But halfway through, it turns it into a poison."
-   ]
+   ],
+   "etiket": [
+    [
+     "zeh",
+     "zehirli madde",
+     "toxic molecule",
+     0.66,
+     0.97,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "islak"
+    ],
+    [
+     0.26,
+     "islak"
+    ],
+    [
+     0.5,
+     "vurus"
+    ],
+    [
+     0.66,
+     "islak"
+    ]
+   ],
+   "yakin": false
   },
   "v2": {
    "tr": [
@@ -20,7 +50,69 @@
    "en": [
     "Alcohol enters your blood fastest through the small intestine.",
     "The liver clears more than ninety percent. A little leaves in breath, sweat and urine."
-   ]
+   ],
+   "etiket": [
+    [
+     "inb",
+     "ince bağırsak",
+     "small intestine",
+     0.19,
+     0.34,
+     60,
+     -330
+    ],
+    [
+     "nef",
+     "nefes",
+     "breath",
+     0.78,
+     0.97,
+     60,
+     300
+    ],
+    [
+     "ter",
+     "ter",
+     "sweat",
+     0.78,
+     0.97,
+     -60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "islak"
+    ],
+    [
+     0.28,
+     "isik"
+    ],
+    [
+     0.5,
+     "vurus"
+    ],
+    [
+     0.7,
+     "yirt"
+    ]
+   ],
+   "sayac": [
+    [
+     0.44,
+     0.7,
+     [
+      "%90+",
+      "karaciğer temizler"
+     ],
+     [
+      "90%+",
+      "cleared by the liver"
+     ]
+    ]
+   ],
+   "yakin": false
   },
   "v3": {
    "tr": [
@@ -30,6 +122,57 @@
    "en": [
     "Inside a liver cell, an enzyme grabs the alcohol and changes it.",
     "Out comes acetaldehyde, a toxic molecule that can damage tissue."
+   ],
+   "etiket": [
+    [
+     "alk",
+     "alkol",
+     "alcohol",
+     0.35,
+     0.395,
+     60,
+     330
+    ],
+    [
+     "enz",
+     "birinci enzim",
+     "first enzyme",
+     0.05,
+     0.28,
+     -60,
+     330
+    ],
+    [
+     "zeh",
+     "asetaldehit",
+     "acetaldehyde",
+     0.66,
+     0.96,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.16,
+     "kir"
+    ],
+    [
+     0.3,
+     "kir"
+    ],
+    [
+     0.4,
+     "kir"
+    ],
+    [
+     0.56,
+     "vurus"
+    ],
+    [
+     0.7,
+     "kir"
+    ]
    ]
   },
   "v8": {
@@ -40,7 +183,67 @@
    "en": [
     "A second enzyme waits in the cell's power plants. It turns the poison into acetate.",
     "Acetate enters the blood, and your heart and muscles burn it down to carbon dioxide."
-   ]
+   ],
+   "etiket": [
+    [
+     "enz",
+     "ikinci enzim",
+     "second enzyme",
+     0.06,
+     0.28,
+     -60,
+     330
+    ],
+    [
+     "ase",
+     "asetat",
+     "acetate",
+     0.37,
+     0.43,
+     60,
+     -330
+    ],
+    [
+     "kyak",
+     "kalp",
+     "heart",
+     0.66,
+     0.8,
+     60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.13,
+     "tik"
+    ],
+    [
+     0.21,
+     "tik"
+    ],
+    [
+     0.28,
+     "tik"
+    ],
+    [
+     0.35,
+     "tik"
+    ],
+    [
+     0.56,
+     "islak"
+    ],
+    [
+     0.68,
+     "vurus"
+    ],
+    [
+     0.78,
+     "yirt"
+    ]
+   ],
+   "yakin": false
   },
   "v4": {
    "tr": [
@@ -50,7 +253,46 @@
    "en": [
     "In some people, that second enzyme barely works.",
     "The poison builds up in the blood, so even moderate drinking turns their face red."
-   ]
+   ],
+   "etiket": [
+    [
+     "enz",
+     "zayıf enzim",
+     "weak enzyme",
+     0.06,
+     0.24,
+     -60,
+     330
+    ],
+    [
+     "zeh",
+     "biriken zehir",
+     "poison builds up",
+     0.3,
+     0.5,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.14,
+     "tik"
+    ],
+    [
+     0.28,
+     "islak"
+    ],
+    [
+     0.4,
+     "islak"
+    ],
+    [
+     0.6,
+     "vurus"
+    ]
+   ],
+   "yakin": false
   },
   "v5": {
    "tr": [
@@ -60,7 +302,85 @@
    "en": [
     "The liver can't rush. Each hour it clears about fifteen milligrams per hundred milliliters of blood.",
     "The rest keeps circulating. Coffee and cold showers don't change that."
-   ]
+   ],
+   "etiket": [
+    [
+     "alk",
+     "kandaki alkol",
+     "alcohol in blood",
+     0.05,
+     0.3,
+     60,
+     330
+    ],
+    [
+     "khv",
+     "kahve",
+     "coffee",
+     0.73,
+     0.96,
+     -60,
+     -300
+    ],
+    [
+     "dus",
+     "soğuk duş",
+     "cold shower",
+     0.85,
+     0.97,
+     -60,
+     300
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "tik"
+    ],
+    [
+     0.17,
+     "tik"
+    ],
+    [
+     0.25,
+     "tik"
+    ],
+    [
+     0.32,
+     "tik"
+    ],
+    [
+     0.4,
+     "tik"
+    ],
+    [
+     0.48,
+     "tik"
+    ],
+    [
+     0.62,
+     "islak"
+    ],
+    [
+     0.78,
+     "islak"
+    ]
+   ],
+   "sayac": [
+    [
+     0.12,
+     0.54,
+     [
+      "15 mg / saat",
+      "her 100 mL kandan"
+     ],
+     [
+      "15 mg / hour",
+      "per 100 mL of blood"
+     ]
+    ]
+   ],
+   "yakin": false
   },
   "v11": {
    "tr": [
@@ -70,7 +390,37 @@
    "en": [
     "Alcohol also reaches the cerebellum and quiets its cells.",
     "That's the part that keeps your balance. So you start to sway."
-   ]
+   ],
+   "etiket": [
+    [
+     "byc",
+     "beyincik",
+     "cerebellum",
+     0.22,
+     0.54,
+     60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.05,
+     "islak"
+    ],
+    [
+     0.26,
+     "isik"
+    ],
+    [
+     0.44,
+     "vurus"
+    ],
+    [
+     0.68,
+     "yirt"
+    ]
+   ],
+   "yakin": false
   },
   "v12": {
    "tr": [
@@ -80,7 +430,46 @@
    "en": [
     "The brain cuts back vasopressin, the hormone that tells your kidneys to save water.",
     "So the kidneys let it go. You pee more, and dry out."
-   ]
+   ],
+   "etiket": [
+    [
+     "vzp",
+     "vazopressin",
+     "vasopressin",
+     0.03,
+     0.2,
+     -60,
+     330
+    ],
+    [
+     "idr",
+     "idrar",
+     "urine",
+     0.8,
+     0.97,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.04,
+     "isik"
+    ],
+    [
+     0.2,
+     "vurus"
+    ],
+    [
+     0.5,
+     "islak"
+    ],
+    [
+     0.66,
+     "islak"
+    ]
+   ],
+   "yakin": false
   },
   "v13": {
    "tr": [
@@ -90,7 +479,45 @@
    "en": [
     "Your heart beats faster, and blood pressure can rise.",
     "Heavy drinking also slows the liver's sugar production, so blood sugar can drop."
-   ]
+   ],
+   "etiket": [
+    [
+     "skr",
+     "şeker",
+     "sugar",
+     0.54,
+     0.8,
+     60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "vurus"
+    ],
+    [
+     0.16,
+     "vurus"
+    ],
+    [
+     0.24,
+     "vurus"
+    ],
+    [
+     0.32,
+     "vurus"
+    ],
+    [
+     0.54,
+     "tik"
+    ],
+    [
+     0.7,
+     "tik"
+    ]
+   ],
+   "yakin": false
   },
   "v9": {
    "tr": [
@@ -100,7 +527,51 @@
    "en": [
     "While it deals with alcohol, the liver can't burn fat. Droplets pile up inside its cells.",
     "More than ninety percent of heavy drinkers get a fatty liver."
-   ]
+   ],
+   "etiket": [
+    [
+     "yag",
+     "yağ damlası",
+     "fat droplet",
+     0.22,
+     0.48,
+     60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.14,
+     "islak"
+    ],
+    [
+     0.28,
+     "islak"
+    ],
+    [
+     0.4,
+     "islak"
+    ],
+    [
+     0.56,
+     "vurus"
+    ]
+   ],
+   "sayac": [
+    [
+     0.6,
+     0.97,
+     [
+      "%90+",
+      "çok içenlerde yağlanma"
+     ],
+     [
+      "90%+",
+      "of heavy drinkers"
+     ]
+    ]
+   ],
+   "yakin": false
   },
   "v6": {
    "tr": [
@@ -110,7 +581,55 @@
    "en": [
     "Stop drinking, and that fat can be gone within six weeks.",
     "Keep going, and scar tissue spreads. That's cirrhosis, and it usually can't be undone."
-   ]
+   ],
+   "etiket": [
+    [
+     "kc",
+     "yara dokusu",
+     "scar tissue",
+     0.72,
+     0.97,
+     60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "islak"
+    ],
+    [
+     0.26,
+     "isik"
+    ],
+    [
+     0.5,
+     "vurus"
+    ],
+    [
+     0.66,
+     "kir"
+    ],
+    [
+     0.76,
+     "kir"
+    ]
+   ],
+   "sayac": [
+    [
+     0.1,
+     0.44,
+     [
+      "6 hafta",
+      "yağ silinebilir"
+     ],
+     [
+      "6 weeks",
+      "fat can clear"
+     ]
+    ]
+   ],
+   "yakin": false
   },
   "v7": {
    "tr": [
@@ -120,7 +639,87 @@
    "en": [
     "Never leave someone to sleep it off. Their blood alcohol can keep rising.",
     "If they won't wake up, roll them on their side and call emergency services."
-   ]
+   ],
+   "etiket": [
+    [
+     "yan",
+     "yan çevir",
+     "roll to the side",
+     0.6,
+     0.84,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.14,
+     "vurus"
+    ],
+    [
+     0.34,
+     "vurus"
+    ],
+    [
+     0.6,
+     "yirt"
+    ],
+    [
+     0.78,
+     "isik"
+    ]
+   ],
+   "sayac": [
+    [
+     0.8,
+     0.98,
+     [
+      "112",
+      "hemen ara"
+     ],
+     [
+      "Call for help",
+      "right away"
+     ],
+     "#ff5a3c"
+    ]
+   ],
+   "yakin": false
   }
- }
+ },
+ "baslik": {
+  "tr": "Karaciğerin alkolü önce zehre çevirir 🍷 #shorts",
+  "en": "Your liver turns alcohol into a poison first 🍷 #shorts"
+ },
+ "aciklama": {
+  "tr": "Alkol bağırsaktan kana, oradan karaciğere gider. Karaciğer onu neden önce zehirli asetaldehite çevirir, bazı insanların yüzü neden kızarır, kahve neden ayıltmaz, beyincik, kalp ve böbrekler ne yaşar, karaciğer nasıl yağlanır? Hepsi 3B animasyonla.\nSızan ve uyanmayan birini yan çevir, hemen 112'yi ara.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Bilgilendirme amaçlıdır, tıbbi tavsiye değildir.\nKaynaklar: PMC6527027 ve PMC6826796 (enzimler, asetaldehit, asetat, yüz kızarması, yağlanma), PMC543875 (emilim, karaciğerin payı, saatlik hız, nabız, kan şekeri), NIAAA (vazopressin, alkol zehirlenmesi, yan yatırma), PMC6222009 (beyincik), MSD Manual (yağlı karaciğer, altı hafta, siroz).",
+  "en": "Alcohol goes from the gut to the blood and on to the liver. Why the liver first turns it into toxic acetaldehyde, why some faces turn red, why coffee won't sober you up, what happens to the cerebellum, heart and kidneys, and how a liver gets fatty. All in 3D animation.\nIf someone passes out and won't wake up, roll them on their side and call emergency services.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. For information only, not medical advice.\nSources: PMC6527027 and PMC6826796 (enzymes, acetaldehyde, acetate, flushing, fat), PMC543875 (absorption, the liver's share, hourly rate, heart rate, blood sugar), NIAAA (vasopressin, alcohol overdose, recovery position), PMC6222009 (cerebellum), MSD Manual (fatty liver, six weeks, cirrhosis)."
+ },
+ "etiketler": {
+  "tr": [
+   "alkol",
+   "karaciğer",
+   "alkolün zararları",
+   "asetaldehit",
+   "yağlı karaciğer",
+   "siroz",
+   "insan vücudu",
+   "biyoloji",
+   "3d animasyon",
+   "kozmos lab"
+  ],
+  "en": [
+   "alcohol",
+   "liver",
+   "what alcohol does to your body",
+   "acetaldehyde",
+   "fatty liver",
+   "cirrhosis",
+   "human body",
+   "biology",
+   "3d animation",
+   "kozmos lab"
+  ]
+ },
+ "ton": 0
 }

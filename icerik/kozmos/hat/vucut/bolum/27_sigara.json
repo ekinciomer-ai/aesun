@@ -10,7 +10,33 @@
    "en": [
     "Your airways are lined with tiny brooms that never stop sweeping.",
     "Cigarette smoke paralyzes them."
-   ]
+   ],
+   "etiket": [
+    [
+     "tuy",
+     "titrek tüyler",
+     "cilia",
+     0.08,
+     0.36,
+     60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "islak"
+    ],
+    [
+     0.4,
+     "yirt"
+    ],
+    [
+     0.62,
+     "vurus"
+    ]
+   ],
+   "yakin": false
   },
   "v2": {
    "tr": [
@@ -20,6 +46,53 @@
    "en": [
     "They're called cilia. Dust and germs get stuck in the mucus on top.",
     "The cilia push it up toward your throat. That's how your lungs stay clean."
+   ],
+   "etiket": [
+    [
+     "muk",
+     "mukus",
+     "mucus",
+     0.1,
+     0.38,
+     60,
+     -330
+    ],
+    [
+     "tuy",
+     "titrek tüyler",
+     "cilia",
+     0.44,
+     0.62,
+     -60,
+     330
+    ],
+    [
+     "mik",
+     "mikrop",
+     "germ",
+     0.72,
+     0.96,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.04,
+     "islak"
+    ],
+    [
+     0.2,
+     "tik"
+    ],
+    [
+     0.48,
+     "isik"
+    ],
+    [
+     0.7,
+     "islak"
+    ]
    ]
   },
   "v8": {
@@ -30,6 +103,62 @@
    "en": [
     "In the lab, smoke extract made them shorter, by about a quarter at the highest dose.",
     "With no sweeping, mucus piles up. Coughing is all that's left."
+   ],
+   "etiket": [
+    [
+     "olc",
+     "kısalan tüyler",
+     "shorter cilia",
+     0.3,
+     0.48,
+     60,
+     330
+    ],
+    [
+     "muk",
+     "biriken mukus",
+     "mucus buildup",
+     0.72,
+     0.97,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.14,
+     "yirt"
+    ],
+    [
+     0.3,
+     "tik"
+    ],
+    [
+     0.38,
+     "tik"
+    ],
+    [
+     0.52,
+     "vurus"
+    ],
+    [
+     0.66,
+     "islak"
+    ]
+   ],
+   "sayac": [
+    [
+     0.28,
+     0.48,
+     [
+      "dörtte bir",
+      "daha kısa"
+     ],
+     [
+      "1/4",
+      "shorter"
+     ]
+    ]
    ]
   },
   "v3": {
@@ -40,7 +169,60 @@
    "en": [
     "Deeper down, smoke reaches the air sacs.",
     "You have about four hundred eighty million of them. This is where oxygen enters your blood."
-   ]
+   ],
+   "etiket": [
+    [
+     "al",
+     "hava keseciği",
+     "air sac",
+     0.04,
+     0.26,
+     60,
+     330
+    ],
+    [
+     "o2",
+     "oksijen",
+     "oxygen",
+     0.66,
+     0.92,
+     60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.05,
+     "yirt"
+    ],
+    [
+     0.2,
+     "islak"
+    ],
+    [
+     0.56,
+     "isik"
+    ],
+    [
+     0.72,
+     "tik"
+    ]
+   ],
+   "sayac": [
+    [
+     0.3,
+     0.54,
+     [
+      "480 milyon",
+      "hava keseciği"
+     ],
+     [
+      "480 million",
+      "air sacs"
+     ]
+    ]
+   ],
+   "yakin": false
   },
   "v4": {
    "tr": [
@@ -50,6 +232,57 @@
    "en": [
     "Smoke puts your defense cells on alert.",
     "The enzymes they release cut the stretchy fibers of the air sacs."
+   ],
+   "etiket": [
+    [
+     "hcr",
+     "savunma hücresi",
+     "defense cell",
+     0.06,
+     0.34,
+     -60,
+     330
+    ],
+    [
+     "enz",
+     "enzim",
+     "enzyme",
+     0.44,
+     0.6,
+     60,
+     -330
+    ],
+    [
+     "lif",
+     "esnek lif",
+     "elastic fiber",
+     0.64,
+     0.88,
+     60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "isik"
+    ],
+    [
+     0.26,
+     "islak"
+    ],
+    [
+     0.5,
+     "kir"
+    ],
+    [
+     0.62,
+     "kir"
+    ],
+    [
+     0.74,
+     "kir"
+    ]
    ]
   },
   "v5": {
@@ -60,6 +293,44 @@
    "en": [
     "The walls break down. Many small sacs turn into a few big ones.",
     "It's called emphysema, and the damage is permanent."
+   ],
+   "etiket": [
+    [
+     "kuc",
+     "küçük kesecikler",
+     "small sacs",
+     0.05,
+     0.24,
+     60,
+     330
+    ],
+    [
+     "bos",
+     "büyük boşluk",
+     "one big space",
+     0.7,
+     0.96,
+     60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "kir"
+    ],
+    [
+     0.26,
+     "kir"
+    ],
+    [
+     0.42,
+     "kir"
+    ],
+    [
+     0.6,
+     "vurus"
+    ]
    ]
   },
   "v11": {
@@ -70,7 +341,37 @@
    "en": [
     "Nicotine reaches the brain within seconds and switches on its reward center.",
     "The brain wants it again. That's how addiction takes hold."
-   ]
+   ],
+   "etiket": [
+    [
+     "odul",
+     "ödül merkezi",
+     "reward center",
+     0.52,
+     0.9,
+     60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.05,
+     "yirt"
+    ],
+    [
+     0.26,
+     "islak"
+    ],
+    [
+     0.5,
+     "isik"
+    ],
+    [
+     0.72,
+     "isik"
+    ]
+   ],
+   "yakin": false
   },
   "v12": {
    "tr": [
@@ -80,7 +381,67 @@
    "en": [
     "The adrenal glands release adrenaline. Your heart speeds up, and vessels in your skin tighten.",
     "Carbon monoxide from the smoke takes oxygen's seat on your red blood cells."
-   ]
+   ],
+   "etiket": [
+    [
+     "adr",
+     "adrenalin",
+     "adrenaline",
+     0.06,
+     0.2,
+     60,
+     330
+    ],
+    [
+     "o2",
+     "oksijen",
+     "oxygen",
+     0.53,
+     0.6,
+     60,
+     330
+    ],
+    [
+     "co",
+     "karbon monoksit",
+     "carbon monoxide",
+     0.76,
+     0.97,
+     -60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.05,
+     "isik"
+    ],
+    [
+     0.22,
+     "vurus"
+    ],
+    [
+     0.3,
+     "vurus"
+    ],
+    [
+     0.38,
+     "vurus"
+    ],
+    [
+     0.6,
+     "tik"
+    ],
+    [
+     0.68,
+     "tik"
+    ],
+    [
+     0.76,
+     "tik"
+    ]
+   ],
+   "yakin": false
   },
   "v13": {
    "tr": [
@@ -90,7 +451,46 @@
    "en": [
     "Harmful chemicals get into the blood. The kidneys filter them into urine.",
     "Urine waits in the bladder, where they can harm those cells too."
-   ]
+   ],
+   "etiket": [
+    [
+     "bob",
+     "böbrek",
+     "kidney",
+     0.28,
+     0.46,
+     60,
+     330
+    ],
+    [
+     "mes",
+     "mesane",
+     "bladder",
+     0.74,
+     0.97,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "islak"
+    ],
+    [
+     0.34,
+     "isik"
+    ],
+    [
+     0.64,
+     "islak"
+    ],
+    [
+     0.84,
+     "vurus"
+    ]
+   ],
+   "yakin": false
   },
   "v9": {
    "tr": [
@@ -100,6 +500,54 @@
    "en": [
     "Some chemicals in smoke damage DNA directly.",
     "A pack a day means about a hundred fifty mutations in every lung cell, every year. That's how cancer can begin."
+   ],
+   "etiket": [
+    [
+     "mad",
+     "dumandaki madde",
+     "smoke chemical",
+     0.1,
+     0.28,
+     60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.16,
+     "kir"
+    ],
+    [
+     0.34,
+     "kir"
+    ],
+    [
+     0.52,
+     "kir"
+    ],
+    [
+     0.62,
+     "kir"
+    ],
+    [
+     0.72,
+     "kir"
+    ]
+   ],
+   "sayac": [
+    [
+     0.56,
+     0.94,
+     [
+      "150 mutasyon",
+      "her hücrede, yılda"
+     ],
+     [
+      "150 mutations",
+      "per cell, per year"
+     ],
+     "#ff8a4a"
+    ]
    ]
   },
   "v6": {
@@ -110,7 +558,76 @@
    "en": [
     "Quit, and within two days your carbon monoxide drops to normal.",
     "Within one to nine months, the cilia grow back."
-   ]
+   ],
+   "etiket": [
+    [
+     "o2",
+     "oksijen",
+     "oxygen",
+     0.27,
+     0.48,
+     60,
+     -330
+    ],
+    [
+     "tuy",
+     "uzayan tüyler",
+     "cilia grow back",
+     0.72,
+     0.96,
+     60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "tik"
+    ],
+    [
+     0.22,
+     "tik"
+    ],
+    [
+     0.32,
+     "tik"
+    ],
+    [
+     0.54,
+     "isik"
+    ],
+    [
+     0.7,
+     "islak"
+    ]
+   ],
+   "sayac": [
+    [
+     0.1,
+     0.44,
+     [
+      "2 gün",
+      "karbon monoksit normal"
+     ],
+     [
+      "2 days",
+      "carbon monoxide normal"
+     ]
+    ],
+    [
+     0.62,
+     0.96,
+     [
+      "1-9 ay",
+      "tüyler uzar"
+     ],
+     [
+      "1-9 months",
+      "cilia grow back"
+     ]
+    ]
+   ],
+   "yakin": false
   },
   "v7": {
    "tr": [
@@ -120,7 +637,89 @@
    "en": [
     "After ten years, your risk of dying from lung cancer is half that of someone who still smokes.",
     "Want to quit? Ask your doctor, or call a quitline."
-   ]
+   ],
+   "etiket": [],
+   "efekt": [
+    [
+     0.06,
+     "kir"
+    ],
+    [
+     0.12,
+     "yirt"
+    ],
+    [
+     0.34,
+     "isik"
+    ],
+    [
+     0.72,
+     "vurus"
+    ]
+   ],
+   "sayac": [
+    [
+     0.12,
+     0.56,
+     [
+      "10 yıl",
+      "ölüm riski yarıya iner"
+     ],
+     [
+      "10 years",
+      "half the risk of dying"
+     ]
+    ],
+    [
+     0.72,
+     0.98,
+     [
+      "171",
+      "Sigara Bırakma Hattı"
+     ],
+     [
+      "Want to quit?",
+      "ask for help"
+     ],
+     "#5affb0"
+    ]
+   ],
+   "yakin": false
   }
- }
+ },
+ "baslik": {
+  "tr": "Sigara, soluk borundaki süpürgeleri felç eder 🚬 #shorts",
+  "en": "Smoking paralyzes the brooms in your airways 🚬 #shorts"
+ },
+ "aciklama": {
+  "tr": "Soluk borundaki titrek tüyler tozu ve mikrobu dışarı süpürür. Duman onlara ne yapar, hava kesecikleri neden yıkılır, nikotin beyni nasıl bağlar, kalp, böbrek ve mesane nasıl etkilenir, bırakınca ne geri gelir? Hepsi 3B animasyonla.\nBırakmak istersen: ALO 171 Sigara Bırakma Danışma Hattı.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Bilgilendirme amaçlıdır, tıbbi tavsiye değildir.\nKaynaklar: PMC4224080 (duman özütü ve tüy boyu), Cleveland Clinic (tüylerin felci ve yeniden uzaması), Healthline (480 milyon alveol), PMC2645322 (savunma hücrelerinin enzimleri, elastin), MedlinePlus (amfizem), NIDA ve PMC2946180 (nikotin, adrenalin, nabız, deri damarları), UCLA Health (karbon monoksit), American Cancer Society (mesane), Wellcome Sanger Institute (150 mutasyon), NHS Better Health (48 saat, 10 yıl), Sağlık Bakanlığı (ALO 171).",
+  "en": "Tiny cilia in your airways sweep out dust and germs. What smoke does to them, why air sacs collapse, how nicotine hooks the brain, what happens to your heart, kidneys and bladder, and what comes back when you quit. All in 3D animation.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. For information only, not medical advice.\nSources: PMC4224080 (smoke extract and cilia length), Cleveland Clinic (cilia paralyzed and growing back), Healthline (480 million alveoli), PMC2645322 (defense cell enzymes, elastin), MedlinePlus (emphysema), NIDA and PMC2946180 (nicotine, adrenaline, heart rate, skin vessels), UCLA Health (carbon monoxide), American Cancer Society (bladder), Wellcome Sanger Institute (150 mutations), NHS Better Health (48 hours, 10 years)."
+ },
+ "etiketler": {
+  "tr": [
+   "sigara",
+   "sigarayı bırakmak",
+   "sigaranın zararları",
+   "akciğer",
+   "amfizem",
+   "nikotin",
+   "insan vücudu",
+   "biyoloji",
+   "3d animasyon",
+   "kozmos lab"
+  ],
+  "en": [
+   "smoking",
+   "quit smoking",
+   "what smoking does to your lungs",
+   "lungs",
+   "emphysema",
+   "nicotine",
+   "human body",
+   "biology",
+   "3d animation",
+   "kozmos lab"
+  ]
+ },
+ "ton": 0
 }

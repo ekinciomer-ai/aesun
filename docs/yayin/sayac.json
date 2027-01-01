@@ -1,9 +1,9 @@
 {
- "zaman": "2027-01-02T01:34+03:00",
- "son_tur": "2027-01-01T22:47+03:00",
- "sirada": 641,
- "bugun": 0,
- "hazir": 193,
+ "zaman": "2027-01-02T01:35+03:00",
+ "son_tur": "2027-01-02T01:35+03:00",
+ "sirada": 609,
+ "bugun": 32,
+ "hazir": 223,
  "bekletilen": 32,
  "sorun_sayisi": 61,
  "bitis": "2027-01-25",
@@ -11,21 +11,21 @@
   {
    "kod": "EN",
    "ad": "Ancient Studio",
-   "sirada": 4,
-   "bugun": 0,
+   "sirada": 2,
+   "bugun": 2,
    "limit": 8,
    "dolu": false,
-   "ilk": "2027-01-04T18:00+03:00",
+   "ilk": "2027-01-05T18:00+03:00",
    "bitis": "2027-01-03",
    "sorun": 0
   },
   {
    "kod": "TR",
    "ad": "Antik Stüdyo",
-   "sirada": 120,
-   "bugun": 0,
+   "sirada": 112,
+   "bugun": 8,
    "limit": 8,
-   "dolu": false,
+   "dolu": true,
    "ilk": "2027-01-01T08:30+03:00",
    "bitis": "2027-01-16",
    "sorun": 6
@@ -33,43 +33,43 @@
   {
    "kod": "ES",
    "ad": "Estudio Antiguo",
-   "sirada": 4,
-   "bugun": 0,
+   "sirada": 2,
+   "bugun": 2,
    "limit": 8,
    "dolu": false,
-   "ilk": "2027-01-04T19:00+03:00",
+   "ilk": "2027-01-05T19:00+03:00",
    "bitis": "2027-01-03",
    "sorun": 0
   },
   {
    "kod": "KK_TR",
    "ad": "Kara Kutu Mayday",
-   "sirada": 148,
-   "bugun": 0,
+   "sirada": 146,
+   "bugun": 2,
    "limit": 8,
-   "dolu": false,
-   "ilk": "2027-01-04T19:00+03:00",
-   "bitis": "2027-01-20",
+   "dolu": true,
+   "ilk": "2027-01-05T19:00+03:00",
+   "bitis": "2027-01-21",
    "sorun": 21
   },
   {
    "kod": "KZ_EN",
    "ad": "Kozmos Lab",
-   "sirada": 53,
-   "bugun": 0,
+   "sirada": 51,
+   "bugun": 2,
    "limit": 8,
-   "dolu": false,
-   "ilk": "2027-01-04T18:00+03:00",
-   "bitis": "2027-01-08",
+   "dolu": true,
+   "ilk": "2027-01-05T18:00+03:00",
+   "bitis": "2027-01-09",
    "sorun": 0
   },
   {
    "kod": "KZ_TR",
    "ad": "Kozmos Lab TR",
-   "sirada": 187,
-   "bugun": 0,
+   "sirada": 179,
+   "bugun": 8,
    "limit": 8,
-   "dolu": false,
+   "dolu": true,
    "ilk": "2027-01-01T12:30+03:00",
    "bitis": "2027-01-25",
    "sorun": 34
@@ -77,33 +77,33 @@
   {
    "kod": "LM",
    "ad": "LVL MAX",
-   "sirada": 4,
-   "bugun": 0,
+   "sirada": 2,
+   "bugun": 2,
    "limit": 8,
    "dolu": false,
-   "ilk": "2027-01-04T17:00+03:00",
+   "ilk": "2027-01-05T17:00+03:00",
    "bitis": "2027-01-03",
    "sorun": 0
   },
   {
    "kod": "NY",
    "ad": "Nasıl Yapıldı",
-   "sirada": 117,
-   "bugun": 0,
+   "sirada": 113,
+   "bugun": 4,
    "limit": 8,
-   "dolu": false,
-   "ilk": "2027-01-02T16:00+03:00",
-   "bitis": "2027-01-16",
+   "dolu": true,
+   "ilk": "2027-01-03T18:15+03:00",
+   "bitis": "2027-01-17",
    "sorun": 0
   },
   {
    "kod": "OD",
    "ad": "Ömür Dediğin",
-   "sirada": 4,
-   "bugun": 0,
+   "sirada": 2,
+   "bugun": 2,
    "limit": 8,
    "dolu": false,
-   "ilk": "2027-01-04T19:30+03:00",
+   "ilk": "2027-01-05T19:30+03:00",
    "bitis": "2027-01-03",
    "sorun": 0
   }
@@ -173,11 +173,25 @@
    "neden": "Video dosyası sunucuda bulunamadı"
   },
   {
+   "kod": "KZ_HAYAT_04_AILE",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "Annesinin fotoğrafları 2 yıl bir yabancıya gitmiş 📱",
+   "yayin": "2027-01-02T12:30+03:00",
+   "neden": "Sıra yetişmiyor: yayın saatinden sonra yüklenecek"
+  },
+  {
    "kod": "KZ_MRK_18_SICAK",
    "kanal": "Kozmos Lab TR",
    "baslik": "Güneş paneli sıcakta mı soğukta mı daha çok üretir? ☀️❄️ #shorts",
    "yayin": "2027-01-02T16:00+03:00",
    "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KZ_MRK_18_SICAK",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "Güneş paneli sıcakta mı soğukta mı daha çok üretir? ☀️❄️ #shorts",
+   "yayin": "2027-01-02T16:00+03:00",
+   "neden": "Sıra yetişmiyor: yayın saatinden sonra yüklenecek"
   },
   {
    "kod": "AS_GT_SIRKECI",
@@ -194,11 +208,32 @@
    "neden": "Video dosyası sunucuda bulunamadı"
   },
   {
+   "kod": "AS_GT_SIRKECI",
+   "kanal": "Antik Stüdyo",
+   "baslik": "Paris'ten İstanbul'a 80 saat! Sirkeci'nin ilk treni 🚂",
+   "yayin": "2027-01-02T19:30+03:00",
+   "neden": "Sıra yetişmiyor: yayın saatinden sonra yüklenecek"
+  },
+  {
+   "kod": "KZ_HAYAT_03_COCUK",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "Kod bilmeyen anne, disleksili oğluna öğretmen yaptı 📚",
+   "yayin": "2027-01-02T19:30+03:00",
+   "neden": "Sıra yetişmiyor: yayın saatinden sonra yüklenecek"
+  },
+  {
    "kod": "KZ_MRK_17_PROXIMA",
    "kanal": "Kozmos Lab TR",
    "baslik": "Işık hızıyla en yakın yıldıza kaç yılda varırsın? ✨ #shorts",
    "yayin": "2027-01-02T21:00+03:00",
    "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KZ_MRK_17_PROXIMA",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "Işık hızıyla en yakın yıldıza kaç yılda varırsın? ✨ #shorts",
+   "yayin": "2027-01-02T21:00+03:00",
+   "neden": "Sıra yetişmiyor: yayın saatinden sonra yüklenecek"
   },
   {
    "kod": "KZ_HAYAT_06_TARLA",
@@ -208,11 +243,25 @@
    "neden": "Video dosyası sunucuda bulunamadı"
   },
   {
+   "kod": "KZ_HAYAT_06_TARLA",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "Kod bilmeyen çiftçi, serasını telefondan mesajla açıyor 🌱",
+   "yayin": "2027-01-03T12:30+03:00",
+   "neden": "Sıra yetişmiyor: yayın saatinden sonra yüklenecek"
+  },
+  {
    "kod": "KZ_MRK_20_MADEN",
    "kanal": "Kozmos Lab TR",
    "baslik": "Bir bitcoin madencilik cihazı günde ne kadar elektrik yer? ⚡ #shorts",
    "yayin": "2027-01-03T16:00+03:00",
    "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KZ_MRK_20_MADEN",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "Bir bitcoin madencilik cihazı günde ne kadar elektrik yer? ⚡ #shorts",
+   "yayin": "2027-01-03T16:00+03:00",
+   "neden": "Sıra yetişmiyor: yayın saatinden sonra yüklenecek"
   },
   {
    "kod": "AS_GT_MECIDIYE",
@@ -229,11 +278,25 @@
    "neden": "Video dosyası sunucuda bulunamadı"
   },
   {
+   "kod": "KZ_HAYAT_05_EV",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "İşlemci 112 dereceydi: yapay zekâ gizli madenciyi buldu 🔥",
+   "yayin": "2027-01-03T19:30+03:00",
+   "neden": "Sıra yetişmiyor: yayın saatinden sonra yüklenecek"
+  },
+  {
    "kod": "KZ_MRK_19_SATURN",
    "kanal": "Kozmos Lab TR",
    "baslik": "Satürn suya konsa yüzer mi? 🪐💧 #shorts",
    "yayin": "2027-01-03T21:00+03:00",
    "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KZ_MRK_19_SATURN",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "Satürn suya konsa yüzer mi? 🪐💧 #shorts",
+   "yayin": "2027-01-03T21:00+03:00",
+   "neden": "Sıra yetişmiyor: yayın saatinden sonra yüklenecek"
   },
   {
    "kod": "KZ_HAYAT_08_INTERNET",

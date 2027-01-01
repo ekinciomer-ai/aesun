@@ -64,6 +64,8 @@ Ses JSON'unda `"tut":[[a,b],...]`: ham mp3'ün yalnız bu aralıkları kullanıl
 - **Yardımcı betikler:** `araclar/vox_is.py NN_ad [yeniden]` Türkçe ses işlerini yazar; `araclar/capa.sh NN_ad [v1 ...]` etiketler kadrajda mı denetler (~1 dk)
 - Etiket çapası denetimi: her etiketin orta anını `dene.sh ... .2 1` ile çek, json'da x,y 0,1–0,9 içinde mi bak (saniyeler sürer).
 
+- 41_suluk.py (takvim dışı ek bölüm, ayrı istek; takvime/kuyruğa koyma): `Parmak` (opak parmak, kesit penceresi, tırnak, dikiş, `mor`/`sis` ile morarma ve şişme), `Ic` (kemik, tel, atar/toplardamar, kılcal), `Suluk` + `tutun`/`yuzen`, `ortam` (petrol yeşili ameliyathane, örtü, bulanık ışıklar), `gazli`, cam kavanoz (v5), ağız ve üç çene (v6), hirudin/trombin (v9).
+
 ## Kurallar
 - Kan ve yara stilize; gerçek yaralanma görüntüsü, kendine zarar tarifi yok. Sağlık sonu: "doktora git / 112".
 - YouTube açıklamasında yapay zekâ seslendirmesi ve kodla çizim belirtilir.

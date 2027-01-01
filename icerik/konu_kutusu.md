@@ -139,3 +139,7 @@ Yazım: `- [tarih verildi] konu · (varsa not)`
 - [31.12.2026] Mevduat güvencesi 1,6 milyon TL ↔ ABD mevduat sigortası 1 Ocak 1934 · AS_GT_FDIC1934 · önerilen 01.01 13:00 (gündem, otomatik, 2D)
 - [31.12.2026] 1 Ocak'ta 5 raylı sistem hattı ücretsiz ↔ İstanbul atlı tramvayı 1869–1871 · AS_GT_TRAMVAY1871 · önerilen 01.01 16:30 (gündem, otomatik, eskiz)
 - [31.12.2026] Çin 2026'da 99 fırlatma rekoru ↔ ilk Çin uydusu Dong Fang Hong 1, 24.04.1970 · AS_GT_DFH1970 · önerilen 01.01 19:30 (gündem, otomatik, 2D)
+- [01.01.2027] Yeni plakalarda karekod ve 12 haneli seri no ↔ Paris Polis Nizamnamesi 14.08.1893, ilk plaka · AS_GT_PLAKA1893 · önerilen 02.01 10:00 (gündem, otomatik, eskiz)
+- [01.01.2027] 2027 gelir vergisi dilimleri (beklenti) ↔ Pitt'in savaş vergisi 9 Ocak 1799, Peel 1842 · AS_GT_PITT1799 · önerilen 02.01 13:00 (gündem, otomatik, 2D)
+- [01.01.2027] Turkcell Süper Kupa (4-5 Ocak yarı final, 9 Ocak final) ↔ ilk Cumhurbaşkanlığı Kupası 1966 · AS_SP_KUPA1966 · önerilen 02.01 16:30 (gündem, otomatik, eskiz)
+- [01.01.2027] Milli hızlı tren testleri tamam (36.200 km, 225 km/sa) ↔ Rainhill yarışları Ekim 1829, Rocket · AS_GT_RAINHILL1829 · önerilen 02.01 19:30 (gündem, otomatik, 2D)

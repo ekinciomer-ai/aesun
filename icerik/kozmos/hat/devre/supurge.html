@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Kozmos Lab · Devre Atölyesi · Robot süpürge</title>
+<link rel="stylesheet" href="stil.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<style>.hook{background:rgba(249,242,229,.9);border-radius:28px}.sub{background:none}.sub:not(:empty){width:max-content;max-width:1000px;left:50%!important;right:auto!important;translate:-50% 0;background:rgba(249,242,229,.94);border:3px solid #18213d;border-radius:18px;padding:8px 26px}</style>
+</head><body>
+<canvas id="c"></canvas><svg id="leaders"></svg><div id="ov"></div>
+<div class="hdr"><div class="logo"><svg width="56" height="56" viewBox="0 0 40 40"><circle cx="20" cy="20" r="7" fill="#e8842a"/><ellipse cx="20" cy="20" rx="17" ry="7" fill="none" stroke="#18213d" stroke-width="3" transform="rotate(-25 20 20)"/></svg></div>
+ <div><h1 id="bas">DEVRE ATÖLYESİ</h1><small id="alt">KUR · DENE · ÖĞREN</small></div></div>
+<div class="prog"><b id="konu">Robot süpürge</b><div class="row"><div class="tr"><i id="pbar"></i></div><span id="pnum">0/4</span></div></div>
+<div class="hook" id="hook"><h2 id="hk"></h2><p id="hp"></p></div>
+<div class="card" id="card"><div class="step" id="step"></div><h3 id="h3"></h3><p id="p"></p><div class="sema" id="sema"></div></div>
+<div class="outro" id="outro"><div class="r" id="o1"></div><div class="r" id="o2"></div><p id="o3"></p><div class="nx" id="o4"></div></div>
+<div class="chips" id="chips"></div>
+<script type="module">
+import {THREE, kur, mat, RENK, E, seg, tahta, yuvarlakKutu, kablo, parilti, integral, etiketKatmani, altyazi} from './motor.js';
+const EN = /_en\.html$/.test(location.pathname), KONU = EN ? 'supurge_en' : 'supurge';
+const M = EN ? {
+  konu:'Robot vacuum', bas:'CIRCUIT WORKSHOP', alt:'BUILD · TEST · LEARN',
+  hk:'It stops at the stairs.<br><em>How?</em>', hp:'The secret is on its underside.',
+  beats:[['STEP 1 · THE WINDOWS','Small windows underneath','Each window on the front edge shines <b>a light</b> at the floor. You <b>can’t see it</b>.'],
+         ['STEP 2 · THE BOUNCE','The light comes back','If the floor is <b>close</b>, the light bounces back. A small <b>sensor</b> catches it.'],
+         ['STEP 3 · THE DROP','No light comes back','Past the step, the floor is <b>far away</b>. The computer <b>stops the wheels</b>.'],
+         ['STEP 4 · THE TURN','One forward, one backward','It backs up a little. The wheels turn <b>opposite ways</b>, so it <b>spins in place</b>.']],
+  chips:['Light','Bounce','Stop','Turn'],
+  o1:'<i>LIGHT COMES BACK</i> → floor ahead', o2:'<i>NO LIGHT BACK</i> → drop, so stop', o3:'<b>Wipe the windows with a dry cloth.</b> Dust and black rugs can confuse it.', o4:'KOZMOS LAB › CIRCUIT WORKSHOP',
+  tg:{dur:'It stopped!',neden:'How did it know?',pen:'Small windows',isi:'Light to the floor',gor:'You can’t see it',car:'It bounces',goz:'Small sensor',vari:'Floor ahead',uza:'Floor is far',yok:'No light back',bil:'Computer: stop!',ger:'Backs up',ile:'Forward',gri:'Backward',yer:'Spins in place',hal:'Black rug',yut:'Soaks up the light',bos:'Is that a drop?',toz:'Dusty window',sil:'Dry cloth'},
+  s:{sen:'YOUR EYE',rob:'SENSOR',yok:'can’t see it',var:'sees it',isik:'SENT',don:'BACK',yer:'FLOOR HERE',bos:'NOTHING',tek:'WHEELS',dur:'STOP',sol:'LEFT WHEEL',sag:'RIGHT WHEEL'}
+} : {
+  konu:'Robot süpürge', bas:'DEVRE ATÖLYESİ', alt:'KUR · DENE · ÖĞREN',
+  hk:'Merdivende durdu.<br><em>Nasıl anladı?</em>', hp:'Sırrı, altında.',
+  beats:[['ADIM 1 · PENCERELER','Altında küçük pencereler','Ön kenardaki her pencere yere <b>ışık</b> gönderir. Bu ışık <b>gözle görülmez</b>.'],
+         ['ADIM 2 · GERİ DÖNÜŞ','Işık yerden geri döner','Yer <b>yakınsa</b> ışık çarpıp döner. Küçük bir <b>göz</b> onu yakalar.'],
+         ['ADIM 3 · BOŞLUK','Işık geri dönmez','Basamağın ucunda yer <b>uzaktır</b>. Bilgisayar <b>tekerlekleri durdurur</b>.'],
+         ['ADIM 4 · DÖNÜŞ','Biri ileri, biri geri','Önce biraz geri gider. Tekerlekler <b>ters yöne</b> döner, robot <b>yerinde döner</b>.']],
+  chips:['Işık','Dönüş','Dur','Dön'],
+  o1:'<i>IŞIK DÖNER</i> → önünde yer var', o2:'<i>IŞIK DÖNMEZ</i> → boşluk, dur', o3:'<b>Pencereleri kuru bezle sil.</b> Toz ve siyah halı robotu şaşırtabilir.', o4:'KOZMOS LAB › DEVRE ATÖLYESİ',
+  tg:{dur:'Durdu!',neden:'Nasıl anladı?',pen:'Küçük pencereler',isi:'Yere ışık gider',gor:'Gözle görülmez',car:'Yere çarpar',goz:'Küçük göz',vari:'Önünde yer var',uza:'Yer uzaklaştı',yok:'Işık dönmedi',bil:'Bilgisayar: dur!',ger:'Biraz geri',ile:'İleri',gri:'Geri',yer:'Yerinde döner',hal:'Siyah halı',yut:'Işığı yutar',bos:'Boşluk mu?',toz:'Tozlu pencere',sil:'Kuru bez'},
+  s:{sen:'SENİN GÖZÜN',rob:'ROBOTUN GÖZÜ',yok:'görmez',var:'görür',isik:'GİDEN',don:'DÖNEN',yer:'YER VAR',bos:'HİÇ YOK',tek:'TEKERLEK',dur:'DUR',sol:'SOL TEKER',sag:'SAĞ TEKER'}
+};
+if (EN) document.documentElement.lang='en';
+for (const k of ['konu','bas','alt','hk','hp','o1','o2','o3','o4']) document.getElementById(k).innerHTML=M[k];
+
+await Promise.all(['700 64px SofiaCond','600 20px SofiaCond','400 20px SofiaSans','600 20px SofiaSans','500 20px JBM','700 20px JBM'].map(f=>document.fonts.load(f,'ğüşİıöç')));
+const K = kur({cy:800, zoom:15, az:24, el:26, target:[0,0,0]});
+const S = K.scene, YZ=-25; K.gnd.position.y=YZ+.02; S.children.forEach(o=>{ if(o.material&&o.material.isShaderMaterial) o.position.y=YZ; });
+const gol = g=>{ g.traverse(m=>{ if(m.isMesh){ m.castShadow=true; m.receiveShadow=true; }}); return g; };
+const silindir=(r,h,m,n=48)=>new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,n), m);
+const blok=(x0,x1,y0,y1,z0,z1,m,g)=>{ const b=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),m); b.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2); g.add(b); return b; };
+const koyu=mat('#2b2f38',.5), metal=mat('#aab3be',.3,.75), krem=mat('#f3efe4',.45), teal=mat('#17a398',.35,.1), beyaz=mat('#eef1f4',.35,.05), lacivert=mat('#26344f',.5), yesil=mat('#1f8a4c',.5);
+const parke=['#dfae72','#d6a266','#e5b981'].map(c=>mat(c,.62)), altk=mat('#f0e4d0',.8), burun=mat('#b9793f',.55);
+// ---- üst kat ve merdiven (KX = ilk basamağın ucu)
+const KX=12, ZY=17, ev=new THREE.Group(); S.add(ev);
+{ blok(-38,KX-.6,YZ,-1.1,-ZY,ZY,altk,ev); let n=0; for(let z=-ZY;z<ZY-.1;z+=ZY/4,n++) for(let x=-38+(n%2?-7:0),i=0;x<KX;x+=14,i++) blok(Math.max(-38,x),Math.min(KX-1.6,x+13.9),-1.1,0,z,z+ZY/4-.08,parke[(n+i*2)%3],ev); blok(KX-1.6,KX+.4,-1.5,.02,-ZY,ZY,burun,ev);
+  for(let k=0;k<3;k++){ const x=KX+k*10, y=-8*(k+1); if(y<YZ) break; blok(x-.6,x+9.4,YZ,y-1.1,-ZY,ZY,altk,ev); blok(x-.6,x+10.4,y-1.1,y,-ZY,ZY,burun,ev); } gol(ev); }
+const YER=x=>x<KX+.4?0:(x<KX+10.4?-8:-16);
+// kırıntılar
+const KR=[]; { let sd=7; const rn=()=>(sd=(sd*16807)%2147483647)/2147483647; for(let i=0;i<26;i++){ const m=new THREE.Mesh(new THREE.DodecahedronGeometry(.28+.28*rn()),mat(['#8a5a2b','#6b7480','#c98a3a'][i%3],.8)); m.position.set(-34+rn()*42,.3,-8+16*rn()); S.add(m); KR.push(m); } }
+// ---- siyah halı
+const hl=new THREE.Group(); S.add(hl); { const a=yuvarlakKutu(20,.55,25,1.5,mat('#16171c',.95)); hl.add(a); for(const z of [-12.9,12.9]) for(let i=-9;i<=9;i++) blok(i-.16,i+.16,.05,.35,Math.sign(z)*12.4,Math.sign(z)*13.7,mat('#3a3d46',.9),hl); hl.position.set(-1.5,0,0); gol(hl); }
+// ---- robot: R=10, gövde 3..7.4; ön +x
+const RB=new THREE.Group(), IC=new THREE.Group(); S.add(RB); RB.add(IC); const R0=10, GY=4.2;
+const kabukM=mat('#eef1f4',.35,.05,{transparent:true}), ustM=mat('#26344f',.4,.1,{transparent:true}), KAB=[];
+{ const a=silindir(R0,4.2,kabukM,72); a.position.y=GY+2.5; IC.add(a); const b=silindir(R0-.9,.5,ustM,72); b.position.y=GY+4.8; IC.add(b); const c=silindir(3,1.5,teal,48); c.position.set(-2.4,GY+5.7,0); IC.add(c); const d=silindir(2.3,.3,koyu,48); d.position.set(-2.4,GY+6.6,0); IC.add(d); KAB.push(a,b,c,d);
+  const e=new THREE.Mesh(new THREE.CylinderGeometry(R0+.45,R0+.45,2.5,48,1,true,Math.PI*.06,Math.PI*.88),mat('#3a4150',.55,0,{side:THREE.DoubleSide})); e.position.y=GY+2.3; IC.add(e);
+  const t=silindir(R0-.3,.4,lacivert,72); t.position.y=GY+.25; IC.add(t); }
+const LED=new THREE.MeshStandardMaterial({color:'#0f3b36',emissive:'#2fe0c0',emissiveIntensity:1,roughness:.3}); { const l=silindir(.8,.3,LED,30); l.position.set(4.6,GY+5.2,0); IC.add(l); }
+// alt: fırça, ön teker, iki büyük tekerlek
+{ blok(-.2,3.6,GY-.5,GY+.2,-4.6,4.6,koyu,IC); const f=silindir(.95,8.6,teal,20); f.rotation.x=Math.PI/2; f.position.set(1.7,GY-.35,0); IC.add(f); const o=new THREE.Mesh(new THREE.SphereGeometry(1.6,24,16),metal); o.position.set(-6,1.6,0); IC.add(o); const oy=silindir(2.1,.3,koyu,30); oy.position.set(-6,GY-.05,0); IC.add(oy); blok(3.9,5.6,GY-.25,GY+.1,-3.4,3.4,beyaz,IC); }
+const TK=[-6.6,6.6].map(z=>{ const g=new THREE.Group(); const a=silindir(3.5,1.9,koyu,40); a.rotation.x=Math.PI/2; g.add(a); const b=silindir(2.2,2.0,metal,30); b.rotation.x=Math.PI/2; g.add(b); for(let i=0;i<8;i++){ const c=blok(-.25,.25,3.2,3.75,-.95,.95,mat('#454b57',.7),g); const q=new THREE.Group(); q.rotation.z=i*Math.PI/4; g.remove(c); q.add(c); g.add(q); } blok(-1.9,1.9,-.35,.35,-1.06,1.06,mat('#e8842a',.5),g); g.position.set(-1.8,3.5,z); IC.add(g); return g; });
+// kart (saydamlaşınca görünür)
+{ blok(-7.2,-3.2,GY+1.2,GY+1.7,-2.6,2.6,yesil,IC); blok(-6.1,-4.3,GY+1.7,GY+2.4,-.9,.9,koyu,IC); }
+gol(IC);
+// dört pencere: (ışık + göz)
+const PW=[-58,-20,20,58].map(a=>a*Math.PI/180), EM=new THREE.MeshStandardMaterial({color:'#ffb066',emissive:'#ff7a1a',emissiveIntensity:1,roughness:.3}), GM=new THREE.MeshStandardMaterial({color:'#3f79c9',emissive:'#2f7fd8',emissiveIntensity:.4,roughness:.2});
+const PEN=PW.map(a=>{ const g=new THREE.Group(); g.rotation.y=-a; IC.add(g); const c=blok(6.95,9.45,GY-.28,GY+.1,-1.5,1.5,mat('#0d1016',.2),g); const e=silindir(.5,.3,EM,24); e.position.set(8.75,GY-.32,0); g.add(e); const o=silindir(.62,.3,GM,24); o.position.set(7.5,GY-.32,0); g.add(o); const t=new THREE.Group(); g.add(t); for(let i=0;i<9;i++){ const m=new THREE.Mesh(new THREE.DodecahedronGeometry(.34+.1*(i%3)),mat('#a89f92',1)); m.position.set(7.1+(i%4)*.68,GY-.5,-1.1+(i*.83%2.3)); t.add(m); } return {a,t}; });
+const PG=parilti(IC,'#ff8a1a',6), PP=PW.map(a=>{ const q=parilti(IC,'#ffb04a',7); q.position.set(8.1*Math.cos(a),GY-.6,8.1*Math.sin(a)); return q; });
+const bez=new THREE.Group(); IC.add(bez); { const b=yuvarlakKutu(5.2,.9,4.6,.9,mat('#ffd84d',.9)); bez.add(b); for(const z of [-1.3,0,1.3]) blok(-2.2,2.2,-.1,.05,z-.15,z+.15,mat('#e8842a',.9),bez); gol(bez); }
+// ---- ışınlar
+const isinM=c=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:0,depthWrite:false});
+const IS=[0,1,2,3].map(()=>{ const o={}; for(const [k,c] of [['g','#ff7a1a'],['d','#2f7fd8']]){ const m=isinM(c), u=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,1,10),m); u.layers.set(2); S.add(u); const b=[0,1,2].map(()=>{ const q=new THREE.Mesh(new THREE.SphereGeometry(.52,14,10),new THREE.MeshBasicMaterial({color:c,transparent:true})); q.layers.set(2); S.add(q); return q; }); o[k]={m,u,b}; } return o; });
+const UP=new THREE.Vector3(0,1,0), V=(x,y,z)=>new THREE.Vector3(x,y,z);
+function isin(o,A,B,op,faz,f0=1){ const v=op>.01; o.u.visible=v; o.b.forEach(q=>q.visible=v); if(!v) return; const d=B.clone().sub(A), L=d.length(); o.u.position.copy(A).addScaledVector(d,.5); o.u.scale.set(1,L,1); o.u.quaternion.setFromUnitVectors(UP,d.normalize()); o.m.opacity=.42*op; const n=Math.max(1,Math.min(3,Math.round(L/3))); o.b.forEach((q,i)=>{ q.visible=i<n; const x=((faz+i/n)%1+1)%1; q.position.copy(A).addScaledVector(d,x*L); q.material.opacity=op*(1-(1-f0)*x); }); }
+// yön okları (tekerlek yanında, yerde)
+const okM=c=>new THREE.MeshBasicMaterial({color:c}); const OK=[['#ff7a1a',-1,1],['#2f7fd8',1,-1]].map(([c,sz,yon])=>{ const g=new THREE.Group(), m=okM(c); const a=new THREE.Mesh(new THREE.BoxGeometry(6,.35,1.3),m); g.add(a); const s3=new THREE.Shape(); s3.moveTo(3,1.9); s3.lineTo(6,0); s3.lineTo(3,-1.9); s3.closePath(); const h=new THREE.Mesh(new THREE.ExtrudeGeometry(s3,{depth:.35,bevelEnabled:false}),m); h.rotation.x=-Math.PI/2; h.position.y=-.17; g.add(h); g.traverse(o=>o.layers.set(2)); g.rotation.y=yon>0?0:Math.PI; g.position.set(-1.8,GY+6.4,sz*6.6); IC.add(g); return g; });
+const T=etiketKatmani();
+for (const k of Object.keys(M.tg)) T.tag(k, M.tg[k], ['goz','vari','yer','sil'].includes(k)?'val':(['dur','yok','bil','bos'].includes(k)?'val bad':''));
+const OLD=[0,8,16,26,36,45], END=57;
+const Z = await fetch(`zaman_${KONU}.json`).then(r=>r.ok?r.json():null).catch(()=>null);
+const ENDR = Z? Z.end : END;
+function warp(tr){
+  if(!Z) return tr;
+  const a=[...Z.seg, Z.end], o=[...OLD, END];
+  for (let k=0;k<a.length-1;k++) if (tr<a[k+1] || k===a.length-2) return o[k]+(Math.min(tr,a[k+1])-a[k])*(o[k+1]-o[k])/(a[k+1]-a[k]);
+}
+document.getElementById('chips').innerHTML=M.chips.map((c,i)=>`<div class="chip" id="ch${i}"><i>${i+1}</i>${c}</div>`).join('');
+const ar=(t,a,b,g=.8,c=.8)=>E.inOutCubic(seg(t,a,a+g))*(1-E.inOutCubic(seg(t,b,b+c)));
+function Z_(k,u){ const s=[...OLD,END]; return s[k]+u*(s[k+1]-s[k]); }
+// olay anları (bölüm içi oran, dile göre): söz ile aynı an
+const U=EN?{dur:0.55,don:0.68,neden:0.8,alt:0.1,pen:0.3,isi:0.6,gor:0.85,car:0.3,dnr:0.42,goz:0.6,vari:0.9,uza:0.35,yok:0.55,bil:0.75,drd:0.82,ger:0.15,ile:0.4,gri:0.55,yer:0.72,bas:0.88,hal:0.07,yut:0.15,bos:0.38,toz:0.48,sil:0.68}:{dur:0.55,don:0.63,neden:0.8,alt:0.05,pen:0.35,isi:0.6,gor:0.75,car:0.25,dnr:0.35,goz:0.5,vari:0.85,uza:0.3,yok:0.55,bil:0.7,drd:0.88,ger:0.18,ile:0.4,gri:0.5,yer:0.68,bas:0.85,hal:0.08,yut:0.18,bos:0.38,toz:0.48,sil:0.78};
+const at=(k,u)=>Z_(k,U[u]);
+const DUR=at(0,'dur'), DON=at(0,'don'), NE=at(0,'neden'), AL=at(1,'alt'), PE=at(1,'pen'), IK=at(1,'isi'), GO=at(1,'gor'), CA=at(2,'car'), DN=at(2,'dnr'), GZ=at(2,'goz'), VA=at(2,'vari'), UZ=at(3,'uza'), YO=at(3,'yok'), BL=at(3,'bil'), DD=at(3,'drd'), GE=at(4,'ger'), IL=at(4,'ile'), GR=at(4,'gri'), YE=at(4,'yer'), BS=at(4,'bas'), HA=at(5,'hal'), YU=at(5,'yut'), BO=at(5,'bos'), TO=at(5,'toz'), SI=at(5,'sil');
+const yol=(t,K)=>{ let v=K[0][1]; for(let i=1;i<K.length;i++) if(t>=K[i-1][0]) v=K[i-1][1]+(K[i][1]-K[i-1][1])*(K[i][2]?seg(t,K[i-1][0],K[i][0]):E.inOutCubic(seg(t,K[i-1][0],K[i][0]))); return v; };
+const UC=KX-8.35+1.1; // ön pencereler boşlukta, tekerlekler yerde
+// merkez x, yön (derece), kalkış, eğim
+const PX=[[0,-27],[DUR,UC,1],[DON,UC],[DON+.45,UC-2.5],[7.6,UC-2.5],[8.4,-10],[15.6,-10],[16.4,-16],[26,-6,1],[UZ-.4,UC,1],[GE-.1,UC],[GE+1.1,UC-5],[BS,UC-5],[44.9,UC-19,1],[45.1,-24],[HA+.8,-17.2,1],[BO+.4,-17.2],[TO-1,-20],[TO,-10],[57,-10]];
+const PY=[[0,0],[DON+.4,0],[7.5,-150],[7.6,-150],[8.4,0],[IL-.1,0],[BS,-180],[44.9,-180],[45.1,0],[57,0]];
+const PK=[[0,0],[8,0],[AL+.7,14],[IK-.9,14],[IK,11],[15.5,11],[16.4,0],[TO-1,0],[TO-.1,14],[57,14]];
+const PE_=[[0,0],[8,0],[AL+.8,-82],[IK-.9,-82],[IK,0],[15.5,0],[TO-1,0],[TO-.1,-82],[57,-82]];
+function sema(k, t, tr){
+  const y=(s,x,yy,c='#18213d',n=30,an='start')=>`<text x="${x}" y="${yy}" text-anchor="${an}" font-family="JBM" font-size="${n}" fill="${c}">${s}</text>`, s=M.s;
+  const kutu=yy=>`<rect x="255" y="${yy}" width="520" height="34" rx="10" fill="#fdf9f1" stroke="#18213d" stroke-width="4"/>`;
+  const bar=(yy,ad,v,c,yz='',yc)=>y(ad,0,yy+27)+kutu(yy)+(v>.004?`<rect x="259" y="${yy+4}" width="${Math.max(6,512*Math.min(1,v))}" height="26" rx="7" fill="${c}"/>`:'')+(yz?y(yz,515,yy+27,yc||(v>.5?'#ffffff':'#18213d'),26,'middle'):'');
+  // kayan oklar: v hızı (+ ileri, - geri, 0 durur)
+  const ok=(yy,ad,fz,v,c,yz)=>{ let g=y(ad,0,yy+27)+kutu(yy); for(let i=0;i<11;i++){ const x=268+(((i*46+fz)%506)+506)%506; if(x>744) continue; const u=v>=0; g+=`<path d="M${u?x:x+22} ${yy+8} L${u?x+14:x+8} ${yy+17} L${u?x:x+22} ${yy+26}" fill="none" stroke="${c}" stroke-width="6" opacity="${v===0?.25:1}"/>`; } return g+(yz?y(yz,515,yy+28,'#e2352c',28,'middle'):''); };
+  const b0='<svg width="800" height="140" viewBox="0 0 800 140">';
+  if (k===0){ const w=t>IK; return b0+bar(12,s.sen,0,'#ccc',w?s.yok:'','#e2352c')+bar(82,s.rob,w?1:0,'#2f7fd8',w?s.var:'')+'</svg>'; }
+  if (k===1){ const v=E.inOutCubic(seg(t,DN,DN+.5)); return b0+bar(12,s.isik,E.inOutCubic(seg(t,16.6,17.2)),'#ff7a1a')+bar(82,s.don,v,'#2f7fd8',t>VA?s.yer:'')+'</svg>'; }
+  if (k===2){ const v=1-E.inOutCubic(seg(t,UZ-.3,UZ+.2)), d=t>=UZ-.4; return b0+bar(12,s.don,v,'#2f7fd8',t>YO?s.bos:'','#e2352c')+ok(82,s.tek,d?0:tr*90,d?0:1,'#18213d',t>DD?s.dur:'')+'</svg>'; }
+  const a=t>=GE-.1&&t<GE+1.1?-1:(t>=IL-.1?1:0), b=t>=GE-.1&&t<GE+1.1?-1:(t>=BS?1:(t>=GR-.1?-1:0)); return b0+ok(12,s.sol,a*tr*90,a,'#ff7a1a')+ok(82,s.sag,b*tr*90,b,'#2f7fd8')+'</svg>';
+}
+const pop=(t,a,b)=>{ const x=seg(t,a,b); return x<=0?0:E.outBack(x); };
+let lastBeat=-2;
+const ALT = await altyazi(KONU);
+window.kare = async (tr)=>{
+  ALT(tr);
+  const t = warp(tr), D2=Math.PI/180;
+  const y1=ar(t,8.1,15.6,1.2,1), y2=ar(t,16.0,25.8,1.3,.9), y3=ar(t,25.8,36.0,.9,1), y4=ar(t,36.2,44.8,1.2,1), y5=ar(t,45.2,TO-.9,1,1), y6=ar(t,TO-1,57.5,1.1,.1);
+  const cx=yol(t,PX), h=yol(t,PY)*D2, ky=yol(t,PK), eg=yol(t,PE_)*D2, hx=Math.cos(h);
+  RB.position.set(cx,ky,0); RB.rotation.y=h; 
+  // eğim: kameraya doğru alt yüz; gövde merkezi etrafında
+  IC.rotation.x=eg; IC.position.set(0,5*(1-Math.cos(eg)),-5*Math.sin(eg));
+  K.view.az=(26+4*Math.sin(tr*.13)-16*y1-10*y2-8*y3+4*y4-12*y6)*D2; K.view.el=(27-9*y1-11*y2-12*y3+15*y4-11*y6)*D2;
+  K.view.zoom=16.2+1.6*y1+15*y2+8*y3+2*y4+1.2*y5+4*y6;
+  K.view.target.set(-4+(cx+5.5+4)*y2+(13)*y3+(-2)*y1+1*y4-6*y5-4*y6, -1+8*y1+3.4*y2+.2*y3+3*y4+2*y5+12*y6, 0);
+  // tekerlek
+  const ds=(x)=>x/3.5; const spin=E.inOutCubic(seg(t,IL-.1,BS))*Math.PI*6.6;
+  const YI=(t>=BS&&t<45)?-(cx-(UC-5)):0; const ilk=t<BS?cx:(t<45?(UC-5)+YI:cx);
+  TK[0].rotation.z=-ds(ilk+spin); TK[1].rotation.z=-ds(ilk-spin);
+  const sef=y4*ar(t,IL-.6,BS+.3,.5,.5); kabukM.opacity=1-.78*sef; ustM.opacity=1-.86*sef; KAB[2].visible=KAB[3].visible=sef<.5; for(const m of [kabukM,ustM]) m.depthWrite=sef<.02;
+  for(const k of [0,1]) KAB[k].layers.set(sef>.02?2:0);
+  OK[0].visible=t>IL-.1&&t<BS; OK[1].visible=t>GR-.1&&t<BS; OK[0].scale.setScalar(Math.max(.001,pop(t,IL-.1,IL+.4))); OK[1].scale.setScalar(Math.max(.001,pop(t,GR-.1,GR+.4)));
+  // kırıntı: robot önünden geçince kaybolur
+  KR.forEach(m=>{ m.visible=t<8?m.position.x>cx+3:(t>=36.2&&t<45?false:(t<36.2?(m.position.x>12?true:m.position.x>cx+3&&t>=26&&m.position.x>8):false)); });
+  const ha=seg(t,45.0,45.6)*(1-seg(t,TO-.9,TO-.3)); hl.visible=ha>0; hl.scale.set(1,1,Math.max(.001,E.outCubic(ha)));
+  // ışınlar
+  IC.updateMatrixWorld(true); S.updateMatrixWorld(true);
+  const egik=Math.abs(eg)>.15, acik=!egik&&!(t>DON&&t<8.2)?1:0, kapS=ar(t,IK-.1,15.6,.4,.3);
+  let op = t<8?.9*seg(t,.5,1): t<16?kapS : t<TO-1.2?1:0; if(!acik) op=0; op*=1-.999*ar(t,GE+1,45.6,.3,.3);
+  let hali=0;
+  PEN.forEach((p,i)=>{ const w=(r,yy)=>IC.localToWorld(V(r*Math.cos(p.a),yy,r*Math.sin(p.a))); const A=w(8.75,GY-.5), C=w(7.5,GY-.5), B=w(8.12,GY-.5); let yy=YER(A.x); const L=A.y-yy; B.y=yy+.1; const onH=hl.visible&&Math.abs(A.x+1.5)<10&&ha>.9; if(onH) B.y=.65; if(onH||yy<0) B.x=A.x, B.z=A.z; const dns=(yy<0||onH)?0:1, sp=ky>5?tr*.8:tr*1.1;
+    isin(IS[i].g,A,B,op,yy<0?sp*.6:sp,onH?.15:(yy<0?.25:1)); isin(IS[i].d,B,C,op*dns*(t<16?0:(t<26?seg(t,DN-.2,DN+.2):1)),sp);
+    if(onH) hali=1;
+    const tz=ar(t,TO-1,SI+.3+.28*i,.3,.3); p.t.visible=tz>.02; p.t.scale.setScalar(Math.max(.001,tz)); });
+  EM.emissiveIntensity=(t>PE-.2||t<8)&&t<TO-1?1.4:.5; GM.emissiveIntensity=t>=GZ-.1&&t<26?1.6:.5;
+  PG.visible=t>=GZ-.1&&t<VA; PG.material.color.set('#4d8dff'); PG.position.set(7.5*Math.cos(PW[2]),GY-.5,7.5*Math.sin(PW[2])); PG.material.opacity=.45+.2*Math.sin(tr*7);
+  PP.forEach((q,i)=>{ const a=ar(t,PE-.1,IK-.8,.3,.3); q.visible=a>.02; q.material.opacity=a*(.45+.25*Math.sin(tr*6+i)); });
+  const alarm=(t>=DUR&&t<8)||(t>=UZ-.3&&t<36)||(t>=HA+.9&&t<TO-1); LED.emissive.set(alarm?'#ff3020':'#2fe0c0'); LED.emissiveIntensity=alarm?1.2+.8*Math.sin(tr*14):1;
+  // bez: dört pencereyi sırayla siler
+  const bp=seg(t,SI-.5,SI-.1)*(1-seg(t,SI+1.7,SI+2.2)), bx=Math.min(1,Math.max(0,(t-SI)/1.3)), ba=(-66+132*bx)*D2; bez.visible=bp>0; bez.position.set(8.2*Math.cos(ba),GY-1.6-9*(1-E.outCubic(bp)),8.2*Math.sin(ba)); bez.rotation.y=-ba+.3*Math.sin(tr*9);
+  K.render();
+  const P=(x,yy,z)=>K.ekran(V(x,yy,z)), C=(x,yy,z)=>K.ekran(IC.localToWorld(V(x,yy,z))), W=(i,r,yy)=>C(r*Math.cos(PW[i]),yy,r*Math.sin(PW[i]));
+  const G=(a,b)=>pop(t,a,a+.5)*(1-seg(t,b-.4,b)), cl=(p,mx=250)=>[Math.max(mx-p[0],Math.min(1080-mx-p[0],0)),0];
+  const Y=(id,p,o,a)=>{ const m=210; let x=p[0]+o[0]; x=Math.max(m,Math.min(1080-m,x)); T.yer(id,p,[x-p[0],o[1]],a); };
+  Y('dur', C(4.6,GY+5.3,0), [60,-250], G(DUR-.1,NE-.2));
+  Y('neden', C(0,GY+5.3,0), [60,-270], G(NE-.1,8.0));
+  Y('pen', W(1,8.1,GY-.3), [40,-300], G(PE-.2,IK-.3));
+  Y('isi', P(cx+8,6,4), [150,-330], G(IK,GO-.1));
+  Y('gor', P(cx+8,6,4), [150,-330], G(GO,16));
+  Y('car', P(cx+8.1*Math.cos(PW[2]),.1,8.1*Math.sin(PW[2])), [150,170], G(CA-.2,GZ-.1));
+  Y('goz', W(2,7.5,GY-.5), [-200,190], G(GZ-.1,VA-.1));
+  Y('vari', P(cx+11,0,6), [60,170], G(VA-.2,26));
+  Y('uza', P(KX+2,-8,4), [170,-120], G(UZ-.2,YO-.1));
+  Y('yok', P(KX+1,-4,4), [200,-110], G(YO-.1,BL-.1));
+  Y('bil', C(-2.4,GY+6.6,0), [-60,-230], G(BL-.1,36.2));
+  Y('ger', C(-8,GY+4,0), [-120,-260], G(GE-.1,IL-.2));
+  Y('ile', C(1,GY+6.4,-6.6), [150,-210], G(IL-.1,YE-.1)*(1-.999*seg(t,GR+.9,GR+1.3)));
+  Y('gri', C(-4,GY+6.4,6.6), [-190,220], G(GR-.1,YE-.1)*(1-.999*seg(t,GR+.9,GR+1.3)));
+  Y('yer', C(0,GY+5,0), [0,-290], G(YE-.1,45.1));
+  Y('hal', P(-1,.6,9), [60,150], G(HA-.1,YU-.1));
+  Y('yut', P(cx+8,.6,5), [150,200], G(YU-.1,BO-.1));
+  Y('bos', C(4.6,GY+5.3,0), [40,-250], G(BO-.3,TO-.9));
+  Y('toz', W(1,8.1,GY-.6), [60,-300], G(TO-.1,SI-.2));
+  Y('sil', C(bez.position.x,bez.position.y,bez.position.z), [170,-190], G(SI-.1,SI+2));
+  let bi=-1; for (let i=0;i<4;i++) if (t>=OLD[i+1]) bi=i; if (t>=OLD[5]) bi=-1;
+  if (bi!==lastBeat){ lastBeat=bi; if(bi>=0){ const b=M.beats[bi]; step.textContent=b[0]; h3.textContent=b[1]; p.innerHTML=b[2]; } }
+  if (bi>=0) document.getElementById('sema').innerHTML=sema(bi,t,tr);
+  const bt = bi>=0? OLD[bi+1]:0, nx = bi>=0? OLD[bi+2]:0;
+  const ca = bi<0?0: Math.min(seg(t,bt,bt+.45), 1-seg(t,nx-.35,nx));
+  card.style.opacity=ca; card.style.transform=`translateY(${(1-E.outCubic(Math.min(1,seg(t,bt,bt+.5))))*40}px)`;
+  hook.style.opacity=seg(t,0,.35)*(1-seg(t,7.3,7.8)); hook.style.transform=`translateY(${(1-E.outCubic(seg(t,0,.6)))*30}px)`;
+  for (let i=0;i<4;i++) document.getElementById('ch'+i).className='chip'+(i===bi?' on':(i<bi||t>=OLD[5]?' ok':''));
+  const n = t>=OLD[5]?4:Math.max(0,bi+1);
+  pnum.textContent=`${n}/4`; pbar.style.transform=`scaleX(${n/4})`;
+  const oa=seg(t,45.2,45.8); outro.style.opacity=oa; outro.style.transform=`translateY(${(1-E.outCubic(oa))*40}px)`;
+  return true;
+};
+await document.fonts.ready;
+const q=new URLSearchParams(location.search);
+await window.kare(parseFloat(q.get('t')||'20'));
+document.body.dataset.ready='1';
+</script>
+</body></html>

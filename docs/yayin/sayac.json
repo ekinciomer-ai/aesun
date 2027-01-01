@@ -1,9 +1,9 @@
 {
- "zaman": "2027-01-01T04:40+03:00",
- "son_tur": "2026-12-31T21:37+03:00",
- "sirada": 552,
- "bugun": 0,
- "hazir": 186,
+ "zaman": "2027-01-01T04:42+03:00",
+ "son_tur": "2027-01-01T04:42+03:00",
+ "sirada": 510,
+ "bugun": 42,
+ "hazir": 220,
  "bekletilen": 32,
  "sorun_sayisi": 55,
  "bitis": "2027-01-24",
@@ -11,21 +11,21 @@
   {
    "kod": "EN",
    "ad": "Ancient Studio",
-   "sirada": 6,
-   "bugun": 0,
+   "sirada": 4,
+   "bugun": 2,
    "limit": 8,
    "dolu": false,
-   "ilk": "2027-01-03T18:00+03:00",
+   "ilk": "2027-01-04T18:00+03:00",
    "bitis": "2027-01-03",
    "sorun": 0
   },
   {
    "kod": "TR",
    "ad": "Antik Stüdyo",
-   "sirada": 128,
-   "bugun": 0,
+   "sirada": 120,
+   "bugun": 8,
    "limit": 8,
-   "dolu": false,
+   "dolu": true,
    "ilk": "2027-01-01T08:30+03:00",
    "bitis": "2027-01-16",
    "sorun": 5
@@ -33,43 +33,43 @@
   {
    "kod": "ES",
    "ad": "Estudio Antiguo",
-   "sirada": 6,
-   "bugun": 0,
+   "sirada": 4,
+   "bugun": 2,
    "limit": 8,
    "dolu": false,
-   "ilk": "2027-01-03T19:00+03:00",
+   "ilk": "2027-01-04T19:00+03:00",
    "bitis": "2027-01-03",
    "sorun": 0
   },
   {
    "kod": "KK_TR",
    "ad": "Kara Kutu Mayday",
-   "sirada": 156,
-   "bugun": 0,
+   "sirada": 148,
+   "bugun": 8,
    "limit": 8,
-   "dolu": false,
-   "ilk": "2027-01-03T19:00+03:00",
+   "dolu": true,
+   "ilk": "2027-01-04T19:00+03:00",
    "bitis": "2027-01-20",
    "sorun": 18
   },
   {
    "kod": "KZ_EN",
    "ad": "Kozmos Lab",
-   "sirada": 52,
-   "bugun": 0,
+   "sirada": 44,
+   "bugun": 8,
    "limit": 8,
-   "dolu": false,
-   "ilk": "2027-01-03T18:00+03:00",
+   "dolu": true,
+   "ilk": "2027-01-04T18:00+03:00",
    "bitis": "2027-01-07",
    "sorun": 0
   },
   {
    "kod": "KZ_TR",
    "ad": "Kozmos Lab TR",
-   "sirada": 186,
-   "bugun": 0,
+   "sirada": 178,
+   "bugun": 8,
    "limit": 8,
-   "dolu": false,
+   "dolu": true,
    "ilk": "2027-01-01T12:30+03:00",
    "bitis": "2027-01-24",
    "sorun": 32
@@ -77,33 +77,33 @@
   {
    "kod": "LM",
    "ad": "LVL MAX",
-   "sirada": 6,
-   "bugun": 0,
+   "sirada": 4,
+   "bugun": 2,
    "limit": 8,
    "dolu": false,
-   "ilk": "2027-01-03T17:00+03:00",
+   "ilk": "2027-01-04T17:00+03:00",
    "bitis": "2027-01-03",
    "sorun": 0
   },
   {
    "kod": "NY",
    "ad": "Nasıl Yapıldı",
-   "sirada": 6,
-   "bugun": 0,
+   "sirada": 4,
+   "bugun": 2,
    "limit": 8,
-   "dolu": false,
-   "ilk": "2027-01-02T21:00+03:00",
-   "bitis": "2027-01-01",
+   "dolu": true,
+   "ilk": "2027-01-03T19:30+03:00",
+   "bitis": "2027-01-02",
    "sorun": 0
   },
   {
    "kod": "OD",
    "ad": "Ömür Dediğin",
-   "sirada": 6,
-   "bugun": 0,
+   "sirada": 4,
+   "bugun": 2,
    "limit": 8,
    "dolu": false,
-   "ilk": "2027-01-03T19:30+03:00",
+   "ilk": "2027-01-04T19:30+03:00",
    "bitis": "2027-01-03",
    "sorun": 0
   }
@@ -117,11 +117,25 @@
    "neden": "Video dosyası sunucuda bulunamadı"
   },
   {
+   "kod": "AS_GT_TAPU",
+   "kanal": "Antik Stüdyo",
+   "baslik": "Osmanlı'da tapu nasıl tutulurdu? Mühür mü, banka mı? 📜",
+   "yayin": "2027-01-01T08:30+03:00",
+   "neden": "Sıra yetişmiyor: yayın saatinden sonra yüklenecek"
+  },
+  {
    "kod": "KZ_HAYAT_02_OTEL",
    "kanal": "Kozmos Lab TR",
    "baslik": "Otel odasında bavulu açmadan önce bunu yap 🔍",
    "yayin": "2027-01-01T12:30+03:00",
    "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KZ_HAYAT_02_OTEL",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "Otel odasında bavulu açmadan önce bunu yap 🔍",
+   "yayin": "2027-01-01T12:30+03:00",
+   "neden": "Sıra yetişmiyor: yayın saatinden sonra yüklenecek"
   },
   {
    "kod": "AS_SP_DERBI1924",
@@ -131,6 +145,13 @@
    "neden": "Video dosyası sunucuda bulunamadı"
   },
   {
+   "kod": "AS_SP_DERBI1924",
+   "kanal": "Antik Stüdyo",
+   "baslik": "İlk Beşiktaş–Galatasaray derbisi: 22 Ağustos 1924 ⚽",
+   "yayin": "2027-01-01T14:30+03:00",
+   "neden": "Sıra yetişmiyor: yayın saatinden sonra yüklenecek"
+  },
+  {
    "kod": "KZ_MRK_16_KABLO",
    "kanal": "Kozmos Lab TR",
    "baslik": "Akım 2 katına çıkınca kablo kaç kat ısınır? 🔌🔥 #shorts",
@@ -138,11 +159,25 @@
    "neden": "Video dosyası sunucuda bulunamadı"
   },
   {
+   "kod": "KZ_MRK_16_KABLO",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "Akım 2 katına çıkınca kablo kaç kat ısınır? 🔌🔥 #shorts",
+   "yayin": "2027-01-01T16:00+03:00",
+   "neden": "Sıra yetişmiyor: yayın saatinden sonra yüklenecek"
+  },
+  {
    "kod": "AS_GT_TEKAUT",
    "kanal": "Antik Stüdyo",
    "baslik": "Osmanlı'da emekli maaşı: maaşın yarısı, 30 yıl şartı 👴",
    "yayin": "2027-01-01T18:15+03:00",
    "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "AS_GT_TEKAUT",
+   "kanal": "Antik Stüdyo",
+   "baslik": "Osmanlı'da emekli maaşı: maaşın yarısı, 30 yıl şartı 👴",
+   "yayin": "2027-01-01T18:15+03:00",
+   "neden": "Sıra yetişmiyor: yayın saatinden sonra yüklenecek"
   },
   {
    "kod": "AS_MIT_01_SARILMA_POV",
@@ -159,11 +194,32 @@
    "neden": "Video dosyası sunucuda bulunamadı"
   },
   {
+   "kod": "AS_MIT_01_SARILMA_POV",
+   "kanal": "Antik Stüdyo",
+   "baslik": "Gol Sevinci Pahalıya Patladı! POV: Sen O Taraftarsın | Mit mi Gerçek mi?",
+   "yayin": "2027-01-01T19:30+03:00",
+   "neden": "Sıra yetişmiyor: yayın saatinden sonra yüklenecek"
+  },
+  {
+   "kod": "KZ_HAYAT_01_ARABA",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "32 yıllık Jeep, 3 dolarlık kartla muayeneden geçti 🚙",
+   "yayin": "2027-01-01T19:30+03:00",
+   "neden": "Sıra yetişmiyor: yayın saatinden sonra yüklenecek"
+  },
+  {
    "kod": "KZ_MRK_15_JUPITER",
    "kanal": "Kozmos Lab TR",
    "baslik": "Jüpiter'in içine kaç Dünya sığar? 🪐 #shorts",
    "yayin": "2027-01-01T21:00+03:00",
    "neden": "Video dosyası sunucuda bulunamadı"
+  },
+  {
+   "kod": "KZ_MRK_15_JUPITER",
+   "kanal": "Kozmos Lab TR",
+   "baslik": "Jüpiter'in içine kaç Dünya sığar? 🪐 #shorts",
+   "yayin": "2027-01-01T21:00+03:00",
+   "neden": "Sıra yetişmiyor: yayın saatinden sonra yüklenecek"
   },
   {
    "kod": "KZ_HAYAT_04_AILE",

@@ -65,11 +65,11 @@ def katman(L, f, k):
     elif i == 8:
         g, h = Q(('kenara', 'tahtaya'), 0, .4), Q('duvara', 0, .6); e = Q(('ölçü', 'böylece'), 0, .85); q = B(g - .3, .3); q > 0 and L.ciz(lambda c: sifir(c, N('sif'), N('sif2'), q)); q > 0 and L.yazi('SIFIR', N('sif2')[0], N('sif2')[1] + 40, 46, KIR, q, 900, 'mm'); damga(L, 'OYNAMA = KANCA KALINLIĞI', SARI, B(.3, .3) * (s < g - .35), 80, 80); damga(L, 'TAHTADA: ÖNE ÇIKAR', TURC, B(g, .3) * (s < h - .15), 80, 92); damga(L, 'DUVARDA: GERİ GİDER', MAVI, B(h, .3) * (s < e - .05), 80, 88); damga(L, 'İKİSİNDE DE DOĞRU', YES, B(e, .3), 80, 96)
     elif i == 9:
-        g = Q(('kancayı', 'onu'), 0, .55); q = B(.15, .35) * (s < g - .05); sayac(L, '≈ 1,5 mm', 'kancanın oynaması (1/16 inç)', SARI, q, 70, 150); damga(L, 'hareket büyütülerek gösterildi', BEY, B(.5, .3) * (s < g - .05), 1290, 44, 80); damga(L, 'SAKIN ÇAKMA!', KIR, B(g, .3), 80, 110); z = k['cek'] % .62 - .28 if k['cek'] >= 0 else -1
+        g = Q(('kancayı', 'onu'), 0, .55); o = Q('yaklaşık', 0, .2); damga(L, 'NE KADAR OYNAR?', BEY, B(.1, .3) * (s < o - .05), 80, 100); q = B(o, .35) * (s < g - .05); sayac(L, '≈ 1,5 mm', 'kancanın oynaması (1/16 inç)', SARI, q, 70, 150); damga(L, 'hareket büyütülerek gösterildi', BEY, B(.5, .3) * (s < g - .05), 1290, 44, 80); damga(L, 'SAKIN ÇAKMA!', KIR, B(g, .3), 80, 110); z = k['cek'] % .62 - .28 if k['cek'] >= 0 else -1
         if 0 < z < .3: x, y = N('per'); L.ciz(lambda c: [(c.set_source_rgba(1, .85, .3, 1 - z * 3.3), c.set_line_width(8), c.move_to(x + 60 * math.cos(j), y + 60 * math.sin(j)), c.line_to(x + (90 + 300 * z) * math.cos(j), y + (90 + 300 * z) * math.sin(j)), c.stroke()) for j in np.arange(10) * .628])
         e = B(g + .9, .3); e > 0 and L.ciz(lambda c: carpi(c, 540, 1180, 120, e))
     elif i == 10:
-        g, h = Q(('kutuyu', 'kutunun'), 0, .45), Q(('üstünde', 'okuduğun'), 0, .7); damga(L, 'KÖŞEDE BÜKME', KIR, B(.2, .3) * (s < g - .05), 80, 104); damga(L, 'KUTUYU DUVARA DAYA', YES, B(g, .3) * (s < h - .05), 80, 92); sayac(L, '43 + 7 = 50 cm', 'okunan sayı + kutunun boyu (örnek)', SARI, B(h, .3), 70, 120)
+        g, h = Q(('kutuyu', 'kutunun'), 0, .45), Q(('üstünde', 'okuduğun'), 0, .7); damga(L, 'DOLABIN İÇİ', SARI, B(.2, .3) * (s < g - .05), 80, 104); damga(L, 'KUTUYU DUVARA DAYA', YES, B(g, .3) * (s < h - .05), 80, 92); sayac(L, '43 + 7 = 50 cm', 'okunan sayı + kutunun boyu (örnek)', SARI, B(h, .3), 70, 120)
     elif i == 11:
         uyari(L, s); h = Q(('yavaş', 'onu'), 0, .75); damga(L, 'BİRDEN BIRAKMA', KIR, B(.35, .3) * (s < Q(('kenarı', 'keskin'), 0, .35) - .05), 80, 100); damga(L, 'KENARI KESKİN!', KIR, B(Q(('kenarı', 'keskin'), 0, .35), .3) * (s < h - .05), 80, 104); damga(L, 'YAVAŞÇA SAR', YES, B(h, .3), 80, 110)
     elif i == 12: kapanis(L, s)

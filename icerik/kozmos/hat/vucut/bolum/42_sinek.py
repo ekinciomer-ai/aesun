@@ -137,20 +137,26 @@ class Kurt:
         for j,x in enumerate(o.sol):koy(x,P[-3]+T[-3]*.03*R+X[-3]*(j*2-1)*.145*R,(.085*R*(a1>=1)+1e-4,.085*R*(a1>=1)+1e-4,.028*R*(a1>=1)+1e-4))
         for j,x in enumerate(o.kn):koy(x,P[2]-T[2]*.05*R+X[2]*(j*2-1)*.13*R,.22*R*(a0<=0)+1e-4,Vector((-T[2]).tolist()).to_track_quat('-Z','Y').to_euler())
 def mx_c(a,b,k):k=np.asarray(k,float);return a*(1-k)+b*k
+def saydam_():
+    m=bpy.data.materials.new('yok');m.use_nodes=True;n=m.node_tree;n.nodes.clear();n.links.new(n.nodes.new('ShaderNodeBsdfTransparent').outputs[0],n.nodes.new('ShaderNodeOutputMaterial').inputs[0]);return m
 class Oyuk:
     """Blok'ta x=0, y=0'da kurtçuk yuvası. kur(wz: z->yarı genişlik, H şişlik, gen)"""
     def __init__(o,b,D=14.5):
-        o.b,o.D=b,D
+        bpy.context.scene.cycles.transparent_max_bounces=96;o.b,o.D,o.y=b,D,[]  # y: x=0'ı kesen yüzler; yalnız oyuğun o anki derinliğine kadar saydam olur
         for p in b.p:
             if p is b.ust:yuz_sil(p,lambda q:(np.hypot(q[...,0].mean(1),q[...,1].mean(1))<.17))
-            else:yuz_sil(p,lambda q:(q[...,0].min(1)<0)&(q[...,0].max(1)>0)&(q[...,2].max(1)>-D))
+            else:
+                me=p.o.data;F=np.zeros(len(me.loops),np.int32);me.loops.foreach_get('vertex_index',F);ls=np.zeros(len(me.polygons),np.int32);me.polygons.foreach_get('loop_start',ls);x=p.v[F][:,0];z=p.v[F][:,2];R_=lambda f,q:f.reduceat(q,ls);zt=R_(np.maximum,z);zb=R_(np.minimum,z);s=np.where((R_(np.minimum,x)<0)&(R_(np.maximum,x)>0)&(zt>-D))[0]
+                if len(s):me.materials.append(saydam_());o.y.append((me,s,zb[s],zt[s]))
         nz,na=90,40;o.nz,o.na=nz,na;o.z=-np.linspace(0,1,nz)**1.1*D;o.a=np.linspace(0,math.pi,na);c=np.repeat(mx_c(C('#8c1a20'),C('#c03a38'),np.linspace(1,0,nz)[:,None]),na,0);o.l=ob(mesh('yuva',np.zeros((nz*na,3)),izgara(nz,na),vet('#ff8a78',.30,.2,.03,.45,1.6,1.),col=c))
     def kur(o,wz,H=0.,gen=6.5):
+        zz=np.linspace(0,-o.D,300);ac=wz(zz)>.004;d=-zz[ac].min() if ac.any() else 0.
+        for me,s,zb,zt in o.y:i=np.zeros(len(me.polygons),np.int32);i[s[zt>-d]]=1;me.polygons.foreach_set('material_index',i);me.update()
         k_=lambda v:H*np.exp(-(np.abs(v[:,0])/gen)**2.4)*np.exp(-(np.maximum(v[:,1]-4,0)/5.)**2)*(1-ss_(-v[:,2],2.,10.))
-        def fn(v):w=v.copy();a=np.abs(v[:,0]);s=np.where(v[:,0]<0,-1.,1.);w[:,0]=s*(a*ss_(a,.10,.42)+wz(v[:,2])*np.exp(-a/(3.+.25*np.clip(-v[:,2],0,14))));w[:,2]+=k_(v);return w
+        def fn(v):w=v.copy();a=np.abs(v[:,0]);s=np.where(v[:,0]<0,-1.,1.);m=ss_(-v[:,2],d+.15,d+.7);w[:,0]=s*(a*(ss_(a,.10,.42)*(1-m)+m)+wz(v[:,2])*np.exp(-a/(3.+.25*np.clip(-v[:,2],0,14))));w[:,2]+=k_(v);return w
         def ust(v):w=v.copy();r=np.hypot(v[:,0],v[:,1])+1e-6;e=wz(np.zeros(1))[0]*np.exp(-r/3.);w[:,0]+=v[:,0]/r*e;w[:,1]+=v[:,1]/r*e*(v[:,1]>1e-4);w[:,2]+=k_(v)-.35*e*np.exp(-(r/.9)**2);return w
         for p in o.b.p:p.def_(ust if p is o.b.ust else fn)
-        w=wz(o.z)+.02;z=o.z+H*(1-ss_(-o.z,2.,10.));upd(o.l,np.stack([w[:,None]*np.cos(o.a)[None],.05+w[:,None]*1.0*np.sin(o.a)[None],np.repeat(z[:,None],o.na,1)],-1).reshape(-1,3))
+        w=wz(o.z);w=w+.02*(w>0);z=o.z+H*(1-ss_(-o.z,2.,10.));upd(o.l,np.stack([w[:,None]*np.cos(o.a)[None],.05+w[:,None]*1.0*np.sin(o.a)[None],np.repeat(z[:,None],o.na,1)],-1).reshape(-1,3))
 def kurt_yuva(L,R,z0=0.,bol=1.07,pay=.10,dz=0.):
     """kurtçuğun biçimine uyan yuva: kuyruk z0'da, baş z0-L'de"""
     def wz(z):s=1+(z-z0)/max(L,.05);return np.where(s>-.05,kurt_r(np.clip(s,0,.985))*R*bol+pay,0)*ss_(s,-.06,.03)
@@ -199,7 +205,7 @@ def v3():
     return kare
 def v4():
     """kurtçuk ısırık deliğinden içeri girer"""
-    lens(32);gok(2.);b=Blok(kil=True);O_=Oyuk(b,6.5);L=Kurt(220,44,True,20);Y=_yolk([(8.8,.9,.50),(5.,.5,.50),(2.2,.1,.62),(.7,-.15,.55),(.05,-.25,-.6),(0,-.25,-2.2),(.0,-.25,-4.3)],400)
+    lens(32);gok(2.);b=Blok(kil=True);O_=Oyuk(b,5.0);L=Kurt(220,44,True,20);Y=_yolk([(8.8,.9,.50),(5.,.5,.50),(2.2,.1,.62),(.7,-.15,.55),(.05,-.25,-.6),(0,-.25,-2.2),(.0,-.25,-4.3)],400)
     def kare(u,t):
         k=ss(.02,.62,u);q=k*.72+.02*math.sin(t*6)*(1-k);P=[yol(Y,q+.28*(1-x)) for x in np.linspace(0,1,7)];bz=P[0][2];d=max(0,-bz+.35);wz=lambda z:(.30*np.exp(np.minimum(z,0)/.8)+np.where(-z<d,.66,0)*ss_(-z,d+.1,d-.9)*ss(0,.5,d));sis=ss(.62,.95,u);O_.kur(lambda z:wz(z),.55*sis,4.);yaralan(b,.45*ss(.1,.4,u)+.35*sis,3.5,3.);L.kare(P,.62,t,.10,hiz=8)
         kamera(lerp(lerp(34,24,ss(0,.35,u)),38,ss(.60,.98,u)),lerp(.45,-.05,ss(0,.6,u))-.1*ss(.6,1,u),lerp(.34,.10,ss(.05,.55,u))+.34*ss(.60,.95,u),(lerp(2.8,0,ss(0,.4,u)),0,lerp(.4,-1.3,ss(.2,.6,u))));anc('kurt',(.0,-.6,.1))

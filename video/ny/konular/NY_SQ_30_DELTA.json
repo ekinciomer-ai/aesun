@@ -1,0 +1,119 @@
+{
+ "kanal": "NY",
+ "seri": "Bilgi Şıklı Soru",
+ "dil": "tr",
+ "kod": "NY_SQ_30_DELTA",
+ "baslik_bant": "BU DELTA HANGİ İLDE?",
+ "tip": "quiz",
+ "abartma": 11,
+ "tema": "illustre",
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "DELTA",
+   "ust": "BİNLERCE FLAMİNGONUN DOĞDUĞU",
+   "alt": "HANGİ İLDE? CEVAP SONDA",
+   "alt_kelime": "hangi"
+  },
+  {
+   "id": "s02",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "GÖKSU DELTASI HANGİ İLDE?",
+   "siklar": [
+    "Antalya",
+    "Adana",
+    "Mersin",
+    "Hatay"
+   ],
+   "dogru": 2,
+   "bekle": 3,
+   "il": "Mersin"
+  },
+  {
+   "id": "s03",
+   "sahne": "q_cevap",
+   "il": "Mersin"
+  },
+  {
+   "id": "s04",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "KIZILIRMAK DELTASI HANGİ İLDE?",
+   "siklar": [
+    "Sinop",
+    "Samsun",
+    "Ordu",
+    "Kastamonu"
+   ],
+   "dogru": 1,
+   "bekle": 3,
+   "il": "Samsun"
+  },
+  {
+   "id": "s05",
+   "sahne": "q_cevap",
+   "il": "Samsun"
+  },
+  {
+   "id": "s06",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "GEDİZ DELTASI HANGİ İLDE?",
+   "siklar": [
+    "Manisa",
+    "Aydın",
+    "Balıkesir",
+    "İzmir"
+   ],
+   "dogru": 3,
+   "bekle": 3,
+   "il": "İzmir"
+  },
+  {
+   "id": "s07",
+   "sahne": "q_cevap",
+   "il": "İzmir"
+  },
+  {
+   "id": "s08",
+   "sahne": "kapanis",
+   "cta": "KAÇ DOĞRU YAPTIN?",
+   "cta_alt": "PUANINI YORUMA YAZ ↓"
+  }
+ ],
+ "kaynaklar": [
+  "Vikipedi – Göksu Deltası: Mersin ili, Silifke ilçesi; Ramsar alanı, belirleme 13 Temmuz 1994, ref. no 657; Akdeniz kıyısında Çukurova'dan sonra ikinci büyük delta https://tr.wikipedia.org/wiki/G%C3%B6ksu_Deltas%C4%B1",
+  "Ramsar Sites Information Service – Göksu Delta (site no 657) https://rsis.ramsar.org/ris/657",
+  "Vikipedi – Kızılırmak Deltası: Samsun ili Ondokuzmayıs, Bafra ve Alaçam; '2016 yılında UNESCO Dünya Mirası Geçici listesine alınmıştır' https://tr.wikipedia.org/wiki/K%C4%B1z%C4%B1l%C4%B1rmak_Deltas%C4%B1",
+  "Daily Sabah (10.06.2016) – UNESCO selects Kızılırmak Bird Sanctuary as temporary world heritage site (Samsun) https://www.dailysabah.com/life/2016/06/10/unesco-selects-kizilirmak-bird-sanctuary-as-temporary-world-heritage-site",
+  "UNESCO WHC – Tentative list: Kızılırmak Delta Wetland and Bird Sanctuary https://whc.unesco.org/en/tentativelists/6125",
+  "Vikipedi – Gediz Deltası: İzmir'in Çiğli, Menemen ve Foça ilçeleri; 'Gediz Deltası flamingoların Türkiye'de ürediği iki alandan biridir' https://tr.wikipedia.org/wiki/Gediz_Deltas%C4%B1",
+  "DHA (18.06.2025) – İzmir Kuş Cenneti, yaklaşık 13 bin flamingo yavrusu; 'flamingoların Türkiye'deki iki üreme sahasından biri' (diğeri Tuz Gölü) https://www.dha.com.tr/foto-galeri/izmir-kus-cenneti-yaklasik-13-bin-flamingo-yavrusuna-ev-sahipligi-yapiyor-2661180",
+  "CNN Türk (13.12.2021) – 'Yılda 18-20 bin flamingonun kuluçkaya yattığı İzmir'deki Gediz Deltası' https://www.cnnturk.com/turkiye/3-kustan-1i-gedizde-1734204",
+  "Not: Deltalarda gözlenen kuş türü sayıları (Kızılırmak 352/365/478, Gediz 300/304) ve dünya flamingo nüfusundaki pay (%10 / Avrupa %30) kaynaklara göre değişiyor, kullanılmadı. Gediz'in UNESCO süreci tamamlanmadığı için anılmadı.",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Büyükşehrin yanında binlerce flamingo doğuyor! Bu delta hangi ilde?",
+  "aciklama": "Türkiye'nin üç önemli deltası: Göksu, Kızılırmak ve Gediz. Hangisi hangi ilde? Şıklardan birini seç, cevaplar her sorudan sonra.\n\n💬 Kaç doğru yaptın? Puanını yorumlara yaz.",
+  "etiketler": [
+   "delta",
+   "gediz deltası",
+   "kızılırmak deltası",
+   "göksu deltası",
+   "flamingo",
+   "kuş cenneti",
+   "hangi ilde",
+   "bilgi yarışması",
+   "türkiye",
+   "shorts"
+  ],
+  "tiktok_metin": "Büyükşehrin yanında binlerce flamingo doğuyor 🦩 Bu delta hangi ilde? #türkiye #bilgiyarışması #coğrafya",
+  "amac": "Bilgi Şıklı Soru serisi; izleyici katılımı + puan yorumu",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

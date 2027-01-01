@@ -1,0 +1,117 @@
+{
+ "kanal": "NY",
+ "seri": "İllere Göre Yemekler",
+ "dil": "tr",
+ "kod": "NY_YM_26_TUZ",
+ "baslik_bant": "TAHMİN ET: HANGİ İLİN?",
+ "tip": "quiz",
+ "abartma": 11,
+ "tema": "illustre",
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "SADECE TUZ",
+   "ust": "BU KÖFTEDE BAHARAT YOK",
+   "alt": "HANGİ İLİN? CEVAP SONDA",
+   "alt_kelime": "hangi"
+  },
+  {
+   "id": "s02",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU YER FISTIĞI HANGİ İLİN?",
+   "siklar": [
+    "Adana",
+    "Osmaniye",
+    "Hatay",
+    "Kahramanmaraş"
+   ],
+   "dogru": 1,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/osmaniye_fistik.jpg"
+  },
+  {
+   "id": "s03",
+   "sahne": "q_cevap",
+   "il": "Osmaniye"
+  },
+  {
+   "id": "s04",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU PESTİL VE KÖME HANGİ İLİN?",
+   "siklar": [
+    "Trabzon",
+    "Bayburt",
+    "Erzincan",
+    "Gümüşhane"
+   ],
+   "dogru": 3,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/gumushane_pestili.jpg"
+  },
+  {
+   "id": "s05",
+   "sahne": "q_cevap",
+   "il": "Gümüşhane"
+  },
+  {
+   "id": "s06",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "BU KÖFTE HANGİ İLİN?",
+   "siklar": [
+    "Tokat",
+    "Yozgat",
+    "Sivas",
+    "Kayseri"
+   ],
+   "dogru": 2,
+   "bekle": 3,
+   "gorsel": "gorsel/yemek/sivas_kofte.jpg"
+  },
+  {
+   "id": "s07",
+   "sahne": "q_cevap",
+   "il": "Sivas"
+  },
+  {
+   "id": "s08",
+   "sahne": "kapanis",
+   "cta": "KAÇ DOĞRU YAPTIN?",
+   "cta_alt": "PUANINI YORUMA YAZ ↓"
+  }
+ ],
+ "kaynaklar": [
+  "AB Türkiye Delegasyonu (19.09.2024) – 'Osmaniye Yer Fıstığı' AB'de Korumalı Menşe Adı (PDO) aldı; 'the first peanut from Türkiye' https://www.eeas.europa.eu/delegations/t%C3%BCrkiye/first-eu-registered-peanut-t%C3%BCrkiye_en",
+  "KÜRE Ansiklopedi – Osmaniye Yer Fıstığı: menşe adı, tescil 18.06.2003, coğrafi sınır Osmaniye il sınırları https://kureansiklopedi.com/tr/detay/osmaniye-yer-fistigi-2c394",
+  "Anadolu Ajansı (23.08.2017) – Türkiye'nin pestil ve kömesi Gümüşhane'den: ana maddesi dut, fındık ya da ceviz ilave edilerek kurutuluyor; coğrafi işaretli https://aa.com.tr/tr/ekonomi/turkiyenin-pestil-ve-komesi-gumushaneden/891710",
+  "Milliyet (29.12.2018) – 'coğrafi işaretli Gümüşhane Dut Pestili ve kömesi'; ceviz ve fındıkla yapılışı https://www.milliyet.com.tr/galeri/yapimi-10-gun-suruyor-guneste-8-saat-bekletiliyor-2803069",
+  "Kültür ve Turizm Bakanlığı Sivas İl Müdürlüğü – Sivas Köftesi coğrafi işaret belgesi: 'tuz haricinde (salça, sebze, karabiber, iç yağı ve benzeri) hiçbir madde kullanılmaz', mahreç işareti, tescil no 140, 31.01.2011 https://sivas.ktb.gov.tr/Eklenti/135221,sivas-koftesipdf.pdf",
+  "KÜRE Ansiklopedi – Sivas Köftesi: yalnızca tuz kullanılıyor, baharat, un, soğan yok; 2011 mahreç işareti https://kureansiklopedi.com/tr/detay/sivas-koftesi-9743d",
+  "Wikimedia Commons – File:Sivas Şehir Müzesi Preparing köfte 1640.jpg (Sivas Şehir Müzesi köfteci canlandırması, CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:Sivas_%C5%9Eehir_M%C3%BCzesi_Preparing_k%C3%B6fte_1640.jpg",
+  "Not: Gümüşhane'nin Türkiye pestil pazarındaki payı (%90, tek kaynak/beyan) ve coğrafi işaret yılı (2004, tek kaynak), Osmaniye'nin Türkiye üretimindeki payı kullanılmadı.",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Bu köftede tuzdan başka hiçbir şey yok! Hangi ilin? 3 soruda bil",
+  "aciklama": "AB tescilli yer fıstığı, dutla yapılan pestil ve içine sadece tuz giren bir köfte... Fotoğraflara bak, hangi ilin olduğunu bul! Cevaplar her sorudan sonra.\n\n💬 Kaç doğru yaptın? Puanını yorumlara yaz.",
+  "etiketler": [
+   "hangi ilin",
+   "yöresel lezzetler",
+   "coğrafi işaret",
+   "osmaniye yer fıstığı",
+   "gümüşhane pestili",
+   "sivas köftesi",
+   "bilgi yarışması",
+   "türkiye",
+   "shorts"
+  ],
+  "tiktok_metin": "Bu köftede tuzdan başka hiçbir şey yok 🤯 Hangi ilin? #türkiye #yöresellezzetler #bilgiyarışması",
+  "amac": "İllere Göre Yemekler serisi; izleyici katılımı + puan yorumu",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

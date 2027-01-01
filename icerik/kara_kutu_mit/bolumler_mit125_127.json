@@ -1,0 +1,207 @@
+[
+ {
+  "N": 125,
+  "kod": "KK_MIT_124",
+  "havuz": "KK_MIT_124_KURSIYER",
+  "hookNo": "MİT #124",
+  "src": "Yargıtay",
+  "sahne": "S[58].upd (01.01 yeni buildS59: gündüz şehir içi iki yönlü çok eğimli yol; sağ kaldırım kenarında park hâlinde beyaz kamyonet; direksiyonda kursiyer, yan koltukta öğreten; kamyonet kendiliğinden ~7 m ilerler, 16 cm kaldırım kenarını aşar, kaldırımdaki küçük çocuğa çarpar; çarpma siyah ekran, sonrasında çocuk gösterilmez; araç içi/çocuğun konumu kararda ayrıntılı değil, TEMSİLİ)",
+  "pollQ": "YAN KOLTUKTAKİ SORUMLU MU?",
+  "opts": [
+   [
+    "A",
+    "Hayır, direksiyonda değildi"
+   ],
+   [
+    "B",
+    "Sadece kursiyer mahkûm"
+   ],
+   [
+    "C",
+    "İkisi de hapis cezası aldı"
+   ]
+  ],
+  "dogru": "Doğru şık: C",
+  "sonuc": "SONUÇ: İKİSİNE DE HAPİS CEZASI",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Direksiyondaki henüz öğreniyordu"
+   ],
+   [
+    "İkinci ipucu",
+    "Yol, ders için fazla eğimliydi"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Araç uygun yere çekilmedi"
+   ]
+  ],
+  "reasons": [
+   [
+    "aynı derecede kusurlu",
+    "İkisi de aynı derecede kusurlu"
+   ],
+   [
+    "ders vermeye kalkmıştı",
+    "Yetersizliği bile bile eğimli yolda ders"
+   ],
+   [
+    "biri üç yıl",
+    "Cezalar: 3 yıl ve 2 yıl 6 ay hapis"
+   ]
+  ],
+  "hukumKey": "hapis cezası aldı",
+  "ders1": "Yan koltukta oturmak <b style=\"color:#ffb15c\">sorumluluktan kurtarmaz.</b>",
+  "ders2": "⚠️ Ders vereceksen<br><b style=\"color:#34c759\">güvenli, düz ve boş bir yer seç.</b>",
+  "black": "KAMYONET<br><span style=\"color:#ff453a\">KALDIRIMA ÇIKTI</span>",
+  "sc": 58,
+  "upd": "upd",
+  "tiL": 9.0,
+  "v3pre": 4.6,
+  "impKey": "çocuğa çarpıyor",
+  "camKaza": "P=new THREE.Vector3(7,6,5);L=new THREE.Vector3(-2.2,-2,24);f=48;",
+  "camRest": "P=new THREE.Vector3(7,6,5);L=new THREE.Vector3(-2.2,-2,24);f=48;",
+  "camKarar": "P=new THREE.Vector3(8,6.5,5);L=new THREE.Vector3(-2.5,-2,25);f=48;",
+  "chips": "",
+  "tagsK": "if(st.dt<-1.6){tg+=tag3(st.PK,2.9,'DİREKSİYONDA: KURSİYER','#ffd60a','#111');tg+=tag3(st.PK,2.3,'YAN KOLTUKTA: ÖĞRETEN','#5ac8fa','#111')}if(st.dt<0&&st.dt>-6)tg+=tag3(st.KID,1.4,'KALDIRIMDA ÇOCUK','#ffffff','#111')",
+  "tagsS": "if(st.dt<0)tg+=tag3(st.PK,2.6,'YAN KOLTUKTAKİ DE SORUMLU MU?','#ff453a')",
+  "hookMain": "“YAN KOLTUKTAN<br>ÖĞRETİYORSAN<br><span style=\"color:#ffb15c;font-size:1.25em\">SUÇ SENDE</span><br>DEĞİLDİR”",
+  "kararRest": true,
+  "capFix": []
+ },
+ {
+  "N": 126,
+  "kod": "KK_MIT_125",
+  "havuz": "KK_MIT_125_KIRALIK_ARAC",
+  "hookNo": "MİT #125",
+  "src": "Yargıtay",
+  "sahne": "S[4].upd14 (01.01 yeni: gündüz şehir caddesi; OTO KİRALAMA panosunun önünden kalkan beyaz kiralık otomobil, ehliyetsiz sürücüyle sağ şeritte ilerler, sağa kayıp kaldırıma çıkar, yolcu durağına ve elektrik direğine çarpar; durakta kimse yok; kazanın yeri/biçimi kararda yok, TEMSİLİ)",
+  "pollQ": "ZARARI ARAÇ SAHİBİ ŞİRKET ÖDER Mİ?",
+  "opts": [
+   [
+    "A",
+    "Hayır, kiracı sorumlu"
+   ],
+   [
+    "B",
+    "Sadece ehliyetsiz sürücü"
+   ],
+   [
+    "C",
+    "Evet: 12.796 TL"
+   ]
+  ],
+  "dogru": "Doğru şık: C",
+  "sonuc": "SONUÇ: ŞİRKET ÖDER · 12.796 TL",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Aracın sahibi kiralama şirketi"
+   ],
+   [
+    "İkinci ipucu",
+    "Sürücünün ehliyeti yoktu"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Sigorta zararı önce ödedi"
+   ]
+  ],
+  "reasons": [
+   [
+    "davayı kabul etti",
+    "Bilirkişi raporu: dava kabul"
+   ],
+   [
+    "kiralama şirketinden",
+    "12.796 TL araç sahibi şirketten"
+   ]
+  ],
+  "hukumKey": "sonucu değiştirmedi",
+  "ders1": "Aracını kiraya vermek <b style=\"color:#ffb15c\">sorumluluğu tamamen devretmez.</b>",
+  "ders2": "⚠️ Direksiyona ehliyetsiz biri geçerse<br><b style=\"color:#34c759\">sigorta parayı araç sahibinden isteyebilir.</b>",
+  "black": "ARAÇ<br><span style=\"color:#ff453a\">DURAĞA ÇARPTI</span>",
+  "sc": 4,
+  "upd": "upd14",
+  "tiL": 8.0,
+  "v3pre": 2.4,
+  "impKey": "yolcu durağına",
+  "camKaza": "{const z=Math.min(st.C.position.z,st.M.IP.z-6);P=new THREE.Vector3(3,7,z-14);L=new THREE.Vector3(-6,0,z+6);f=48;}",
+  "camRest": "{const z=Math.min(st.C.position.z,st.M.IP.z-6);P=new THREE.Vector3(3,7,z-14);L=new THREE.Vector3(-6,0,z+6);f=48;}",
+  "camKarar": "{const z=st.M.IP.z-6;P=new THREE.Vector3(3.5,7.5,z-13);L=new THREE.Vector3(-6,0,z+6);f=48;}",
+  "chips": "",
+  "tagsK": "if(st.dt<0){tg+=tag3(st.C,2.5,'KİRALIK ARAÇ','#5ac8fa','#111');tg+=tag3(st.C,1.8,'EHLİYETSİZ SÜRÜCÜ','#ffd60a','#111')}if(st.dt>-3){tg+=tag3(st.SH,2.9,'YOLCU DURAĞI','#ffffff','#111');tg+=tag3(st.EP,6.5,'ELEKTRİK DİREĞİ','#ffffff','#111')}",
+  "tagsS": "if(st.dt<0)tg+=tag3(st.C,1.9,'ARAÇ SAHİBİ ÖDER Mİ?','#ff453a')",
+  "hookMain": "“ARACINI<br>KİRAYA VERDİYSEN<br><span style=\"color:#ffb15c;font-size:1.25em\">KAZADAN</span><br>SORUMLU OLMAZSIN”",
+  "kararRest": true,
+  "capFix": []
+ },
+ {
+  "N": 127,
+  "kod": "KK_MIT_126",
+  "havuz": "KK_MIT_126_SATIH_KAPLAMA",
+  "hookNo": "MİT #126",
+  "src": "Danıştay",
+  "stamp": "'DANIŞTAY<br>ONADI'",
+  "sahne": "S[11].upd8 (01.01 yeni: kuru gündüz, hafif virajlı il yolu; virajda yeni dökülmüş satıh kaplama malzemesi (gevşek mıcır) + yol kenarında malzeme yığınları, hiçbir uyarı işareti yok; gri sedan malzemeye kapılıp yoldan çıkar (upd5 hareketi); araç tipi/çıkış biçimi kararda yok, TEMSİLİ; çıkış siyah ekran)",
+  "pollQ": "İDARE TAZMİNAT ÖDEDİ Mİ?",
+  "opts": [
+   [
+    "A",
+    "Hayır, sürücü hızlıydı"
+   ],
+   [
+    "B",
+    "Kusur yarı yarıya"
+   ],
+   [
+    "C",
+    "İdare %70 kusurlu"
+   ]
+  ],
+  "dogru": "Doğru şık: C",
+  "sonuc": "SONUÇ: İDARE %70 KUSURLU · 8.000 TL",
+  "clues": [
+   [
+    "Birinci ipucu",
+    "Yola yeni malzeme dökülmüştü"
+   ],
+   [
+    "İkinci ipucu",
+    "Çalışma yerinde işaret yoktu"
+   ],
+   [
+    "Üçüncü ipucu",
+    "Sürücü de hızını azaltmamıştı"
+   ]
+  ],
+  "reasons": [
+   [
+    "yüzde otuz kusurluydu",
+    "Sürücü: %30 kusurlu"
+   ],
+   [
+    "yüzde yetmiş kusurlu",
+    "İşaret koymayan idare: %70 kusurlu"
+   ]
+  ],
+  "hukumKey": "sekiz bin lira",
+  "ders1": "Senin kusurun <b style=\"color:#ffb15c\">idarenin sorumluluğunu silmez.</b>",
+  "ders2": "⚠️ Yolda çalışma varsa<br><b style=\"color:#34c759\">işaret koymak idarenin görevidir.</b>",
+  "black": "OTOMOBİL<br><span style=\"color:#ff453a\">YOLDAN ÇIKTI</span>",
+  "sc": 11,
+  "upd": "upd8",
+  "tiL": 8.6,
+  "impKey": "yoldan çıkıyor",
+  "camKaza": "{const c=st.car.position;P=new THREE.Vector3(c.x-11,15,c.z-15);L=new THREE.Vector3(c.x+3,0,c.z+4);f=50;}",
+  "camRest": "{const c=st.car.position;P=new THREE.Vector3(c.x-11,15,c.z-15);L=new THREE.Vector3(c.x+3,0,c.z+4);f=50;}",
+  "camKarar": "const c=st.car.position;P=new THREE.Vector3(c.x-11,15,c.z-15);L=new THREE.Vector3(c.x+3,0,c.z+4);f=50;",
+  "chips": "",
+  "tagsK": "if(st.dt<-3.2)tg+=tag3(st.car,2.3,'ÇALIŞMA VAR · İŞARET YOK','#ff453a');else if(st.dt<0)tg+=tag3(st.car,2.3,'YENİ DÖKÜLMÜŞ MALZEME','#ffd60a','#111')",
+  "tagsS": "if(st.dt<0)tg+=tag3(st.car,2.3,'İŞARET KİMİN GÖREVİ?','#ff453a')",
+  "hookMain": "“VİRAJDA HIZINI<br>AZALTMADIYSAN<br><span style=\"color:#ffb15c;font-size:1.25em\">İDAREDEN</span><br>BİR ŞEY ALAMAZSIN”",
+  "kararRest": true,
+  "capFix": []
+ }
+]

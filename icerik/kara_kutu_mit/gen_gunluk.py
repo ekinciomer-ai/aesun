@@ -32,6 +32,7 @@ mk_tl.DISP.update({'elli kilometre':'50 km','elliydi':"50'ydi",'dört tekerinden
 mk_tl.DISP.update({'bir virgül yetmiş altı promil':'1,76 promil','doksan altı bin lira':'96.000 lira','yirmi dokuz bin iki yüz on bir lira':'29.211 lira','kırk dokuz bin iki yüz on bir lirayı':'49.211 lirayı','dört yüz elli bin lira':'450.000 lira','ehliyeti de iki yıl':'ehliyeti de 2 yıl','Yirmi dokuz bin iki yüz on bir lira':'29.211 lira'})
 mk_tl.DISP.update({'iki yıl on bir ay':'2 yıl 11 ay','altı yıl üç ay':'6 yıl 3 ay','yirmi dokuz bin iki yüz seksen dört lira':'29.284 lira','otuz beş bin lira':'35.000 lira','sekiz bin yüz altmış dokuz lira':'8.169 lira','Sekiz bin yüz altmış dokuz liranın':'8.169 liranın','sekiz bin yüz altmış dokuz liranın':'8.169 liranın'})
 mk_tl.DISP.update({'dört yıl sekiz ay':'4 yıl 8 ay','bir yıl altı ay':'1 yıl 6 ay','on sekiz yaşından':'18 yaşından','yüz on üç bin beş yüz on dokuz lira':'113.519 lira','iki yüz doksan altı lira':'296 lira','on yedi bin beş yüz doksan lira':'17.590 lira','on yedi bin lira':'17.000 lira','beş yüz doksan lira':'590 lira'})
+mk_tl.DISP.update({'yedi metre':'7 metre','on iki bin yedi yüz doksan altı lira':'12.796 lira','sekiz bin lira':'8.000 lira','sekiz bin lira manevi':'8.000 lira manevi','iki yolcu':'2 yolcu'})
 mk_tl.DISP=dict(sorted(mk_tl.DISP.items(),key=lambda kv:-len(kv[0])))
 def disp(x):
   for a,b in mk_tl.DISP.items(): x=x.replace(a,b)

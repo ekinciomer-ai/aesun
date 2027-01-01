@@ -1,6 +1,6 @@
 {
- "son_mit_no": 123,
- "son_render_no": 124,
+ "son_mit_no": 126,
+ "son_render_no": 127,
  "not": "Yeni bölüm: mit_no=son_mit_no+1 (ekrandaki MİT #), render_no=son_render_no+1 (renderMit<N>, tl/mit<N>_tl.json), TTS kodu KK_MIT_<mit_no 2 hane> | 24.11.2026: MİT #15-17 için render_no 16-18 kullanıldı (iptal edilen eski #15/#16'nın render 16/17 numaraları sahnede hiç kullanılmamıştı); TTS kodları KK_MIT_15/16/17 (tamam/ içindeki eski KK_MIT_15.json üzerine yazıldı).",
  "bolumler": [
   {
@@ -1177,11 +1177,41 @@
    "sahne": "S[55].upd2 (31.12 yeni: buildS56 yolu; refüjde patlak sulama borusu (JET sprite), sol şeritlerde buz (ICE), otomobil buzda döner, sağ kaldırımdaki ağaca çarpar)",
    "ses": "KK_MIT_123__V1..V7 (gemini-3.1-flash-tts-preview/charon, model kilitli; 7/7)",
    "teslim": "2026-12-31 (islem_havuz_kk_gunluk_20261231)"
+  },
+  {
+   "kaynak": "Yargıtay 12. Ceza Dairesi, E. 2020/11999, K. 2024/6863 (T. 27.11.2024) — onama, oybirliği (eğimli yolda park hâlindeki kamyonet; kursiyer direksiyonda, öğreten yan koltukta; ~7 m ilerleyip 16 cm banketi aşarak kaldırımdaki çocuğa çarptı, ölüm; aynı derecede kusur; 3 yıl ve 2 yıl 6 ay hapis) — https://lexara.com.tr/karar/1546404",
+   "kod": "KK_MIT_124_KURSIYER",
+   "mit": "Yan koltuktan araba kullanmayı öğretiyorsan kaza olursa suç sende değildir",
+   "mit_no": 124,
+   "render_no": 125,
+   "sahne": "S[58].upd (01.01 yeni buildS59: gündüz çok eğimli iki yönlü mahalle yolu, basamaklı istinat duvarı; park hâlindeki kamyonet kayıp kaldırıma çıkar; çarpma siyah ekran; TEMSİLİ)",
+   "ses": "KK_MIT_124 · Gemini gemini-3.1-flash-tts-preview / Charon (model kilitli), V1-V7",
+   "teslim": "2027-01-01"
+  },
+  {
+   "kaynak": "Yargıtay 17. Hukuk Dairesi, E. 2016/13037, K. 2017/5878 (T. 24.05.2017) — onama, oybirliği (rent a car aracı; kiracı ehliyetsiz sürücüye kullandırdı; durak + elektrik direği; ZMMS 12.796 TL rücu, dava kabul) — https://lexara.com.tr/karar/3456685",
+   "kod": "KK_MIT_125_KIRALIK_ARAC",
+   "mit": "Aracını kiraya verdiysen kiracının kazasından sorumlu olmazsın",
+   "mit_no": 125,
+   "render_no": 126,
+   "sahne": "S[4].upd14 (01.01 yeni: OTO KİRALAMA panosundan kalkan kiralık otomobil sağa kayıp durağa ve elektrik direğine çarpar; TEMSİLİ)",
+   "ses": "KK_MIT_125 · Gemini gemini-3.1-flash-tts-preview / Charon (model kilitli), V1-V7",
+   "teslim": "2027-01-01"
+  },
+  {
+   "kaynak": "Danıştay 15. Daire, E. 2014/648, K. 2017/1051 (T. 06.03.2017) — onama, oybirliği (hafif virajlı il yolunda yeni satıh kaplama malzemesi, işaretleme yok; sürücü %30, idare %70; 8.000 TL manevi) — https://lexara.com.tr/karar/18748318",
+   "kod": "KK_MIT_126_SATIH_KAPLAMA",
+   "mit": "Virajda hızını azaltmadıysan kazada idareden hiçbir şey alamazsın",
+   "mit_no": 126,
+   "render_no": 127,
+   "sahne": "S[11].upd8 (01.01 yeni: virajda gevşek kaplama malzemesi + yığınlar, işaret yok; upd5 hareketi; TEMSİLİ)",
+   "ses": "KK_MIT_126 · Gemini gemini-3.1-flash-tts-preview / Charon (model kilitli), V1-V7",
+   "teslim": "2027-01-01"
   }
  ],
  "ertelenen": [],
  "ertelenen_not": "10.12.2026: #55-#57 tamamlandı ve teslim edildi.",
- "son_gun": "2026-12-31: 3 yeni bölüm (#121-#123) teslim edildi.",
+ "son_gun": "2027-01-01: 3 yeni bölüm (#124-#126) teslim edildi.",
  "iptal": [
   {
    "kod": "KK_MIT_15_KACMAK",

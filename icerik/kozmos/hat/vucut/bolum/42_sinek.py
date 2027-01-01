@@ -201,7 +201,7 @@ def v3():
     def kare(u,t):
         s=ss(.02,.22,u);isi_yaz([b.ust],lambda v:.55*s*np.exp(-((v[:,0]-uc[0])/7)**2-((v[:,1]-3)/5)**2)*(.85+.15*math.sin(t*4)));Y.kare(1,.22*s*(1-.5*ss(.5,.7,u))*(.8+.2*math.sin(t*5)));ym.node_tree.nodes['P'].inputs['Emission Strength'].default_value=.06+.34*s*(1-.6*ss(.5,.7,u));q=(sf+t*.45)%1;SI.kare(np.c_[sx,.2+3.8*q],.10*np.sin(q*math.pi)*s*(1-.7*ss(.5,.7,u))+1e-4)
         K_.rotation_euler=(0,-2.1*ss(.38,.48,u)-.12*abs(math.sin(t*14))*ss(.30,.34,u)*(1-ss(.38,.44,u)),0);c_=ss(.42,.63,u)*.105+ss(.62,.76,u)*.655+ss(.76,1.,u)*.09;bas=c_;ln=.115;P=[yol(YOL_,bas+ln-ln*x) for x in np.linspace(0,1,6)];L.kare(P,.19*ss(.36,.42,u)+.002,t,.10,hiz=9);z=ss(.60,.77,u);h=(W0+[.25,0,-.1])*(1-z)+(np.array(P[2])+[-.2,0,.5])*z
-        kamera(lerp(lerp(18,6.0,ss(0,.34,u)),9.,z),lerp(-.32,.12,ss(0,.6,u))+.14*z,lerp(-.02,.16,z),h);anc('isi',(uc[0]+.1,lerp(9.,16.,ss(.1,.38,u)),.1));anc('kurt',P[2])
+        kamera(lerp(lerp(18,6.0,ss(0,.34,u)),9.,z),lerp(-.32,.12,ss(0,.6,u))+.14*z,lerp(-.02,.16,z),h);anc('isi',(uc[0]+.1,lerp(9.,16.,ss(.1,.38,u)),.9+2.2*ss(.0,.26,u)));anc('kurt',P[2])
     return kare
 def v4():
     """kurtçuk ısırık deliğinden içeri girer"""
@@ -227,7 +227,7 @@ def v6():
     def kare(u,t):
         k=ss(.45,.85,u);H=1.5+1.1*k;O_.kur(kurt_yuva(ln,R,pay=.10+.10*k),H,6.5+1.*k);yaralan(b,.75+.25*k,6.5+2*k);L.kare(dik_yol(ln,H+.08,0,t,.34),R,t,.04)
         for (a,s,z,f,_),i in zip(A_,range(99)):
-            q=ss(f,f+.42,u);w=kurt_yuva(ln,R)(np.array([z-.0]))[0];x1=s*(w*1.42+1.15);x=lerp(s*(11+i%3*1.5),x1,q);aky_kare(a,(x,-1.1-.25*(i%3),z+H*.3+.25*math.sin(t*1.3+i)),t+i,np.max(np.abs(a[1])),(-s,0,0),.55*q*(1+.2*math.sin(t*3+i)))
+            q=ss(f*.8-.20,f*.8+.20,u);w=kurt_yuva(ln,R)(np.array([z-.0]))[0];x1=s*(w*1.42+1.15);x=lerp(s*(11+i%3*1.5),x1,q);aky_kare(a,(x,-1.1-.25*(i%3),z+H*.3+.25*math.sin(t*1.3+i)),t+i,np.max(np.abs(a[1])),(-s,0,0),.55*q*(1+.2*math.sin(t*3+i)))
         q=(hf+t*.5)%1;HL.kare(hp+np.c_[0*q,0*q,.8*q],.16*np.sin(q*math.pi)*ss(.15,.4,u)+1e-4);a=ss(.60,.95,u);koy(DM,(.55,-.30,H-.02+.05*a),(1.05*a+1e-3,.85*a+1e-3,.55*a+1e-3));w=ss(.74,1.,u);koy(D2,(1.1+2.6*w,-.40,H*math.exp(-((1.1+2.6*w)/7.5)**2.4)+.02),(1.15*min(1,w*3)+1e-3,.65*min(1,w*3)+1e-3,.36*min(1,w*3)+1e-3))
         kamera(lerp(lerp(58,46,ss(0,.45,u)),50,ss(.5,.95,u)),lerp(.22,-.20,u),lerp(.06,.24,ss(.5,.95,u)),(0,0,lerp(-6.3,-2.2,ss(.45,.9,u))));anc('ak',Vector(A_[1][0][0].location))
     return kare

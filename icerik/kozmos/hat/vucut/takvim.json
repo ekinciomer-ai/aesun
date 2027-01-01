@@ -216,7 +216,7 @@
    "en": "2027-01-07 16:00",
    "durum": "render",
    "kaynak_denetimi": "tamam",
-   "not": "31.12 21:35: render koşuyor (53010052654). Bitince indir, kurgula, teslim.sh."
+   "not": "01.01 07:50: render bitti, TR ses temiz, kurgu çalışıyor."
   },
   {
    "no": "20",
@@ -227,7 +227,7 @@
    "en": "2027-01-08 00:00",
    "durum": "render",
    "kaynak_denetimi": "tamam",
-   "not": "31.12 21:35: render sırada (53010599106). Koşmaya başlayınca 21'i gönder."
+   "not": "01.01 07:40: render ikinci turda (53010599106), bitmek üzere."
   },
   {
    "no": "21",
@@ -236,9 +236,9 @@
    "gorunen": "Kandaki azot kabarcığa dönüşür, damarı tıkar",
    "tr": "2027-01-08 12:00",
    "en": "2027-01-08 16:00",
-   "durum": "uretimde",
+   "durum": "render",
    "kaynak_denetimi": "tamam",
-   "not": "31.12 21:15: her şey TAMAM (TR ses seçildi). 20 koşmaya başlayınca gonder_render.sh 21_vurgun. TR ses son denetimi temiz (31.12 21:27)."
+   "not": "01.01 07:42: render gönderildi, sırada. Koşmaya başlayınca 22."
   },
   {
    "no": "22",
@@ -282,7 +282,7 @@
    "en": "2027-01-10 16:00",
    "durum": "uretimde",
    "kaynak_denetimi": "tamam",
-   "not": "31.12 21:15: kaynak, metin, EN ses, 12 sahne, etiket, efekt TAMAM. TR ses kuyrukta (vox koşusu 53011678378): gelince tr_ses.py + sure.py. Render sırası 24'ten sonra."
+   "not": "01.01 07:55: TR ses geldi; yalnız v4_0 yeniden okunuyor (25_yeniden.json). Render sırası 24'ten sonra."
   },
   {
    "no": "26",
@@ -293,7 +293,7 @@
    "en": "2027-01-11 00:00",
    "durum": "uretimde",
    "kaynak_denetimi": "tamam",
-   "not": "31.12 21:15: kaynak, metin, EN ses, 12 sahne, etiket, efekt TAMAM. TR ses kuyrukta (vox koşusu 53011678378): gelince tr_ses.py + sure.py. Render sırası 25'ten sonra."
+   "not": "01.01 07:55: TR ses geldi; v1_0 v4_0 v7_1 v9_1 yeniden okunuyor (26_yeniden.json). Render sırası 25'ten sonra."
   },
   {
    "no": "27",

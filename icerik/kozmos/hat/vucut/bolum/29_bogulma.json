@@ -11,8 +11,55 @@
     "Every time you swallow, your breathing stops for about a second.",
     "If the timing slips, food can go down the wrong pipe."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "hav",
+     "hava yolu",
+     "airway",
+     0.58,
+     0.72,
+     -60,
+     -330
+    ],
+    [
+     "lok",
+     "lokma",
+     "food",
+     0.76,
+     0.96,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "islak"
+    ],
+    [
+     0.34,
+     "isik"
+    ],
+    [
+     0.72,
+     "vurus"
+    ]
+   ],
+   "sayac": [
+    [
+     0.2,
+     0.48,
+     [
+      "≈1 saniye",
+      "nefes durur"
+     ],
+     [
+      "≈1 second",
+      "breathing stops"
+     ]
+    ]
+   ],
+   "yakin": false
   },
   "v2": {
    "tr": [
@@ -23,8 +70,53 @@
     "Your throat has two paths. The front one is for air, the back one for food.",
     "As you swallow, the larynx rises, and a flap tips over the airway."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "hav",
+     "soluk borusu",
+     "windpipe",
+     0.05,
+     0.22,
+     -60,
+     330
+    ],
+    [
+     "yem",
+     "yemek borusu",
+     "food pipe",
+     0.26,
+     0.44,
+     60,
+     330
+    ],
+    [
+     "kap",
+     "kapakçık",
+     "epiglottis",
+     0.68,
+     0.92,
+     -60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "tik"
+    ],
+    [
+     0.28,
+     "tik"
+    ],
+    [
+     0.55,
+     "islak"
+    ],
+    [
+     0.72,
+     "vurus"
+    ]
+   ]
   },
   "v8": {
    "tr": [
@@ -35,8 +127,40 @@
     "Below it sits a second lock. Your vocal cords snap shut.",
     "If the lock is late, food can wedge right here."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "tel",
+     "ses telleri",
+     "vocal cords",
+     0.22,
+     0.46,
+     -60,
+     330
+    ],
+    [
+     "lok",
+     "sıkışan lokma",
+     "stuck food",
+     0.74,
+     0.97,
+     60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.2,
+     "vurus"
+    ],
+    [
+     0.54,
+     "islak"
+    ],
+    [
+     0.68,
+     "yirt"
+    ]
+   ]
   },
   "v3": {
    "tr": [
@@ -47,8 +171,49 @@
     "Nerves in the larynx sound the alarm.",
     "Chest and belly muscles squeeze the air, and a cough tries to blast the food out."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "sn",
+     "gırtlak siniri",
+     "larynx nerve",
+     0.06,
+     0.27,
+     60,
+     330
+    ],
+    [
+     "dy",
+     "diyafram",
+     "diaphragm",
+     0.36,
+     0.6,
+     -60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.05,
+     "isik"
+    ],
+    [
+     0.16,
+     "isik"
+    ],
+    [
+     0.4,
+     "vurus"
+    ],
+    [
+     0.58,
+     "vurus"
+    ],
+    [
+     0.76,
+     "vurus"
+    ]
+   ],
+   "yakin": false
   },
   "v4": {
    "tr": [
@@ -59,8 +224,44 @@
     "If someone can cough, air is getting through. Let them cough.",
     "If the airway is fully blocked, there is no sound. They can't speak or breathe."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "har",
+     "geçen hava",
+     "air gets through",
+     0.1,
+     0.34,
+     60,
+     -330
+    ],
+    [
+     "tik",
+     "tam tıkandı",
+     "fully blocked",
+     0.58,
+     0.9,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "vurus"
+    ],
+    [
+     0.2,
+     "vurus"
+    ],
+    [
+     0.3,
+     "vurus"
+    ],
+    [
+     0.5,
+     "yirt"
+    ]
+   ]
   },
   "v11": {
    "tr": [
@@ -71,8 +272,45 @@
     "Oxygen in the blood drops. Tiny sensors in the neck catch it.",
     "The signal reaches the brainstem, and the brain orders the chest to breathe."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "alg",
+     "oksijen algılayıcısı",
+     "oxygen sensor",
+     0.24,
+     0.44,
+     60,
+     330
+    ],
+    [
+     "akciger",
+     "nefes emri",
+     "order to breathe",
+     0.78,
+     0.97,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "yirt"
+    ],
+    [
+     0.22,
+     "isik"
+    ],
+    [
+     0.44,
+     "isik"
+    ],
+    [
+     0.74,
+     "isik"
+    ]
+   ],
+   "yakin": false
   },
   "v12": {
    "tr": [
@@ -83,8 +321,58 @@
     "The adrenal glands release adrenaline. Heart rate and blood pressure shoot up.",
     "Blood is pulled from the kidneys and gut. The brain and heart come first."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "adr",
+     "adrenalin",
+     "adrenaline",
+     0.08,
+     0.2,
+     60,
+     -330
+    ],
+    [
+     "bgs",
+     "kan azalıyor",
+     "less blood",
+     0.58,
+     0.68,
+     60,
+     -330
+    ],
+    [
+     "beyin",
+     "öncelik beyin",
+     "brain first",
+     0.9,
+     0.99,
+     60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "isik"
+    ],
+    [
+     0.26,
+     "vurus"
+    ],
+    [
+     0.34,
+     "vurus"
+    ],
+    [
+     0.42,
+     "vurus"
+    ],
+    [
+     0.66,
+     "islak"
+    ]
+   ],
+   "yakin": false
   },
   "v13": {
    "tr": [
@@ -95,8 +383,51 @@
     "After about four minutes, the brain can start to suffer damage.",
     "The heart slows down. If the blockage stays, it stops."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "kalp",
+     "yavaşlayan kalp",
+     "slowing heart",
+     0.68,
+     0.97,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "yirt"
+    ],
+    [
+     0.3,
+     "tik"
+    ],
+    [
+     0.66,
+     "vurus"
+    ],
+    [
+     0.84,
+     "vurus"
+    ]
+   ],
+   "sayac": [
+    [
+     0.08,
+     0.44,
+     [
+      "≈4 dakika",
+      "beyin hasarı başlayabilir"
+     ],
+     [
+      "≈4 minutes",
+      "brain damage can start"
+     ],
+     "#ff8a4a"
+    ]
+   ],
+   "yakin": false
   },
   "v5": {
    "tr": [
@@ -107,8 +438,54 @@
     "Lean the person forward. Give five firm blows between the shoulder blades.",
     "Each blow sends a jolt of pressure through the chest."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "krk",
+     "kürek kemiklerinin arası",
+     "between shoulder blades",
+     0.14,
+     0.32,
+     -60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.34,
+     "vurus"
+    ],
+    [
+     0.45,
+     "vurus"
+    ],
+    [
+     0.56,
+     "vurus"
+    ],
+    [
+     0.67,
+     "vurus"
+    ],
+    [
+     0.78,
+     "vurus"
+    ]
+   ],
+   "sayac": [
+    [
+     0.36,
+     0.94,
+     [
+      "5 vuruş",
+      "sırta, sertçe"
+     ],
+     [
+      "5 back blows",
+      "firm"
+     ]
+    ]
+   ],
+   "yakin": false
   },
   "v9": {
    "tr": [
@@ -119,8 +496,63 @@
     "Still stuck? From behind, put your fist above the navel and thrust in and up, five times.",
     "The diaphragm jumps, and air from the lungs pops the food out like a cork."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "ym",
+     "göbeğin üstü",
+     "above the navel",
+     0.1,
+     0.24,
+     60,
+     -330
+    ],
+    [
+     "dy",
+     "diyafram",
+     "diaphragm",
+     0.56,
+     0.7,
+     -60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.22,
+     "vurus"
+    ],
+    [
+     0.31,
+     "vurus"
+    ],
+    [
+     0.4,
+     "vurus"
+    ],
+    [
+     0.49,
+     "vurus"
+    ],
+    [
+     0.74,
+     "patla"
+    ]
+   ],
+   "sayac": [
+    [
+     0.26,
+     0.54,
+     [
+      "5 bası",
+      "içeri ve yukarı"
+     ],
+     [
+      "5 thrusts",
+      "in and up"
+     ]
+    ]
+   ],
+   "yakin": false
   },
   "v6": {
    "tr": [
@@ -131,8 +563,76 @@
     "Never do belly thrusts on a baby. Use five back blows, then five chest thrusts.",
     "Don't sweep blindly with a finger. You could push the food deeper."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "srt",
+     "sırt vuruşu",
+     "back blows",
+     0.08,
+     0.28,
+     -60,
+     330
+    ],
+    [
+     "ggs",
+     "göğüs basısı",
+     "chest thrusts",
+     0.41,
+     0.57,
+     -60,
+     330
+    ],
+    [
+     "der",
+     "daha derine iter",
+     "pushed deeper",
+     0.84,
+     0.97,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "vurus"
+    ],
+    [
+     0.19,
+     "vurus"
+    ],
+    [
+     0.28,
+     "vurus"
+    ],
+    [
+     0.42,
+     "vurus"
+    ],
+    [
+     0.52,
+     "vurus"
+    ],
+    [
+     0.84,
+     "yirt"
+    ]
+   ],
+   "sayac": [
+    [
+     0.1,
+     0.56,
+     [
+      "5 + 5",
+      "bebekte karına basma"
+     ],
+     [
+      "5 + 5",
+      "no belly thrusts on babies"
+     ]
+    ]
+   ],
+   "yakin": false
   },
   "v7": {
    "tr": [
@@ -143,8 +643,71 @@
     "Have someone call emergency services. Repeat five and five until it clears.",
     "If they pass out, start CPR."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "msj",
+     "kalp masajı",
+     "CPR",
+     0.8,
+     0.97,
+     60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.05,
+     "isik"
+    ],
+    [
+     0.14,
+     "tik"
+    ],
+    [
+     0.24,
+     "tik"
+    ],
+    [
+     0.7,
+     "islak"
+    ],
+    [
+     0.78,
+     "vurus"
+    ],
+    [
+     0.88,
+     "vurus"
+    ]
+   ],
+   "sayac": [
+    [
+     0.06,
+     0.3,
+     [
+      "112",
+      "hemen arat"
+     ],
+     [
+      "Call for help",
+      "right away"
+     ],
+     "#ff8a4a"
+    ],
+    [
+     0.34,
+     0.6,
+     [
+      "5 + 5",
+      "açılana kadar"
+     ],
+     [
+      "5 + 5",
+      "until it clears"
+     ]
+    ]
+   ],
+   "yakin": false
   }
  },
  "baslik": {

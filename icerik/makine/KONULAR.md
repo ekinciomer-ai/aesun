@@ -25,8 +25,8 @@ Yayınlanan ya da üretilen bölüm "Durum" sütununa yazılır. Aynı mekanizma
 | 19 | Manuel vites (senkromeç) | Dişliler neden kırılmaz | planlı 31.12.2026 19:00 |
 | 20 | Bankamatik | Parayı yanlış saymadan nasıl verir | planlı 1.01.2027 13:00 |
 | 21 | Termostatik radyatör vanası | Elektriksiz sıcaklığı nasıl ayarlar | planlı 1.01.2027 18:15 (31.12 toplu onayda 19:00 yerine bu saate kondu) |
-| 22 | Marş motoru | 2 saniyede dev motoru kim döndürür | |
-| 23 | Şerit metre | Bırakınca neden fırlayıp geri sarılır | |
+| 22 | Marş motoru | 2 saniyede dev motoru kim döndürür | üretimde 2.01.2027 13:00 |
+| 23 | Şerit metre | Bırakınca neden fırlayıp geri sarılır | üretimde 2.01.2027 19:00 |
 | 24 | Mürekkep püskürtmeli yazıcı | Noktaları saç telinden ince nasıl atar | |
 | 25 | Hidrolik direksiyon | Tek parmakla teker nasıl döner | |
 | 26 | Telefonun titreşimi | Cebinde titreyen minik ağırlık | |

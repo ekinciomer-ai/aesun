@@ -84,7 +84,11 @@ GY = sarmal(3.2, 0, 1, 5, .28, YAYT, K, 0); GYN = [tuple(p.co) for p in GY.data.
 LX, LZ = 5.4, (Z + ZB) / 2 + .6; LU, LA = ZB - LZ, LZ - Z
 LV = ebeveyn('KOL', ekst('lv', [(-.75, LU + .9), (.75, LU + .9), (1.15, 0), (.8, -LA + 2.4), (-.8, -LA + 2.4), (-1.15, 0)], -3.3, -2.5, KOLM, K, .2), silx('lvp', -4.0, 1.5, .8, 0, CUBM, K, x=0, eks='Y', n=28), silx('lvu', -3.6, 1.0, .55, LU, CUBM, K, x=0, eks='Y', n=24), kutu('lvc', (-1.35, -3.35, -LA + 1.2), (1.35, -2.45, -LA + 3.3), KOLM, K, .3)); LV.location = (LX, 0, LZ); ekst('lvb', [(4.0, LZ - 1.4), (6.8, LZ - 1.4), (6.2, LZ + 1.6), (4.6, LZ + 1.6)], 1.2, 3.0, GOVD, K, .2)
 KBL = [(-27, -.3, ZB - 2.9), (-29, -.4, ZB - 4.5), (-28.6, -.3, Z + 5), (-25.5, 0, Z + 2.5), (-24, 0, Z + 2)]; AKB = [(-27, -.3, ZB + 2.9), (-30, -.5, ZB + 4.2), (-34, 0, ZB + 2), (-36.5, 1.5, ZB - 6), (-37, 2, 17.6)]
-def egri(P_, n=40): P_ = np.array(P_, float); u = np.linspace(0, len(P_) - 1, n); from scipy.interpolate import CubicSpline; return [tuple(p) for p in CubicSpline(range(len(P_)), P_)(u)]
+def egri(P_, n=40):
+    """noktalardan geçen yumuşak eğri (Catmull-Rom)"""
+    P_ = np.array(P_, float); Q_ = np.vstack([2 * P_[0] - P_[1], P_, 2 * P_[-1] - P_[-2]]); o = []
+    for u in np.linspace(0, len(P_) - 1, n): k = min(int(u), len(P_) - 2); t = u - k; a, b, c, e = Q_[k:k + 4]; o.append(tuple(.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - e) * t * t + (3 * b - a - 3 * c + e) * t ** 3)))
+    return o
 K1, K2 = egri(KBL, 24), egri(AKB, 40); boru('k1', K1, .7, KABL, K); boru('k2', K2, .8, KABL, K); kutu('ak', (-49, -6, .6), (-31.5, 8, 15), AKU, K, .6); kutu('ak2', (-49.4, -6.4, 14.4), (-31.1, 8.4, 16.4), KAPK, K, .4); silx('akp', 16.2, 18.4, 1.0, 2, CUBM, K, x=-37, eks='Z'); silx('akn', 16.2, 18.4, 1.0, 2, CUBM, K, x=-45, eks='Z'); yazi('+', 5, (-37, -6.5, 8.6), K, ISK, ex=.1); yazi('−', 5, (-45, -6.5, 8.6), K, ISK, ex=.1)
 kutu('ms', (-24, -6, 0), (8, 9, 1.4), MAS, K, .4); [kutu('ay', (x, .4, 1), (x + 2.6, 7, Z - 7.6), MAS, K, .3) for x in (-20, -5)]; ELT = [kure('el', .62, ELK, 'elk', 12) for _ in range(26)]
 # ---- KAVRAMA ÖNDEN (set 2) ---- düzlem x-z

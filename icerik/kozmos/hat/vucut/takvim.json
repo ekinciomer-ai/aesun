@@ -227,7 +227,7 @@
    "en": "2027-01-08 00:00",
    "durum": "render",
    "kaynak_denetimi": "tamam",
-   "not": "01.01 08:10: render ikinci turda (53010599106), 6 iş kaldı."
+   "not": "01.01 10:30: render bitti, TR ses denetimi temiz, kurgu sürüyor."
   },
   {
    "no": "21",
@@ -238,7 +238,7 @@
    "en": "2027-01-08 16:00",
    "durum": "render",
    "kaynak_denetimi": "tamam",
-   "not": "01.01 07:42: render gönderildi, sırada. Koşmaya başlayınca 22."
+   "not": "01.01 10:30: render koşuyor (53089935352)."
   },
   {
    "no": "22",
@@ -247,9 +247,9 @@
    "gorunen": "Eklem sıvısında boşluk oluşur",
    "tr": "2027-01-08 22:00",
    "en": "2027-01-09 00:00",
-   "durum": "uretimde",
+   "durum": "render",
    "kaynak_denetimi": "tamam",
-   "not": "31.12 21:15: her şey TAMAM (v7_0=b, v2_0 kirp). Render sırası 21'den sonra. TR ses son denetimi temiz (31.12 21:27)."
+   "not": "01.01 10:14: render gönderildi (53105505244), sırada. Koşmaya başlayınca 23."
   },
   {
    "no": "23",
@@ -282,7 +282,7 @@
    "en": "2027-01-10 16:00",
    "durum": "uretimde",
    "kaynak_denetimi": "tamam",
-   "not": "01.01 07:55: TR ses geldi; yalnız v4_0 yeniden okunuyor (25_yeniden.json). Render sırası 24'ten sonra."
+   "not": "01.01 10:30: TR ses TAMAM (v4_0=b). Render sırası 24'ten sonra."
   },
   {
    "no": "26",
@@ -293,7 +293,7 @@
    "en": "2027-01-11 00:00",
    "durum": "uretimde",
    "kaynak_denetimi": "tamam",
-   "not": "01.01 07:55: TR ses geldi; v1_0 v4_0 v7_1 v9_1 yeniden okunuyor (26_yeniden.json). Render sırası 25'ten sonra."
+   "not": "01.01 10:30: TR ses TAMAM (v1_0 v4_0 v7_1 v9_1 = a). Render sırası 25'ten sonra."
   },
   {
    "no": "27",
@@ -304,7 +304,7 @@
    "en": "2027-01-11 16:00",
    "durum": "uretimde",
    "kaynak_denetimi": "tamam",
-   "not": "01.01 08:15: kaynak, metin, EN ses, 12 sahne, etiketler, deneme kareleri TAMAM. TR ses kuyrukta (53090335971): gelince tr_ses.py + sure.py. Render sırası 26'dan sonra."
+   "not": "01.01 10:30: TR ses TAMAM (v2_1 v5_1 v7_1 sonu kirpildi). Render sırası 26'dan sonra."
   },
   {
    "no": "28",
@@ -315,7 +315,7 @@
    "en": "2027-01-12 00:00",
    "durum": "uretimde",
    "kaynak_denetimi": "tamam",
-   "not": "01.01 08:15: kaynak, metin, EN ses, 12 sahne, etiketler, deneme kareleri TAMAM. TR ses kuyrukta (53090335971): gelince tr_ses.py + sure.py. Render sırası 27'den sonra."
+   "not": "01.01 10:30: TR ses tek eksik: v7_1 \"Uyanmıyorsa\" yerine \"uyanıyorsa\" duyuluyor (anlam ters!), a/b yeniden okunuyor (28_yeniden.json); ab.py ile seç. Render sırası 27'den sonra."
   },
   {
    "no": "29",

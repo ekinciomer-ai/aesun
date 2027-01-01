@@ -1,0 +1,448 @@
+{
+ "no": "42",
+ "ad": "sinek",
+ "sahneler": {
+  "v1": {
+   "tr": [
+    "Bu sinek seni ısırmaz. Isıracak birini yakalar.",
+    "Yumurtalarını sivrisineğin gövdesine yapıştırır, sonra bırakır."
+   ],
+   "en": [
+    "This fly won't bite you. It grabs someone who will.",
+    "It glues its eggs onto a mosquito, then lets it go."
+   ],
+   "etiket": [
+    [
+     "bot",
+     "insan at sineği",
+     "human botfly",
+     0.1,
+     0.44,
+     60,
+     -330
+    ],
+    [
+     "yum",
+     "yumurtalar",
+     "eggs",
+     0.56,
+     0.92,
+     -60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.03,
+     "vurus"
+    ],
+    [
+     0.5,
+     "tik"
+    ],
+    [
+     0.62,
+     "tik"
+    ]
+   ],
+   "yakin": false
+  },
+  "v2": {
+   "tr": [
+    "Sivrisinek kan aramaya çıkar ve sana konar.",
+    "Bir dişi sinek, sekiz yüz ile bin yumurta bırakabilir."
+   ],
+   "en": [
+    "The mosquito goes looking for blood, and lands on you.",
+    "One female botfly can lay eight hundred to a thousand eggs."
+   ],
+   "etiket": [
+    [
+     "yum",
+     "taşınan yumurtalar",
+     "hitchhiking eggs",
+     0.12,
+     0.46,
+     -60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.05,
+     "isik"
+    ],
+    [
+     0.42,
+     "tik"
+    ]
+   ],
+   "sayac": [
+    [
+     0.52,
+     0.97,
+     [
+      "800–1000",
+      "bir dişinin yumurtası"
+     ],
+     [
+      "800–1,000",
+      "eggs from one female"
+     ]
+    ]
+   ],
+   "yakin": false
+  },
+  "v3": {
+   "tr": [
+    "Derinin sıcaklığı yumurtayı uyandırır.",
+    "Kapağı açılır, minik bir kurtçuk derine iner."
+   ],
+   "en": [
+    "The warmth of your skin wakes an egg.",
+    "Its lid pops open, and a tiny maggot drops onto you."
+   ],
+   "etiket": [
+    [
+     "isi",
+     "deri sıcaklığı",
+     "skin heat",
+     0.06,
+     0.38,
+     60,
+     330
+    ],
+    [
+     "kurt",
+     "kurtçuk",
+     "maggot",
+     0.6,
+     0.92,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "isik"
+    ],
+    [
+     0.44,
+     "tik"
+    ],
+    [
+     0.62,
+     "islak"
+    ]
+   ],
+   "yakin": false
+  },
+  "v4": {
+   "tr": [
+    "Isırık deliğinden ya da bir kıl kökünden içeri girer.",
+    "Sen onu sıradan bir sivrisinek ısırığı sanırsın."
+   ],
+   "en": [
+    "It slips in through the bite, or a hair follicle.",
+    "You think it's just another mosquito bite."
+   ],
+   "etiket": [
+    [
+     "kurt",
+     "giriş deliği",
+     "entry hole",
+     0.1,
+     0.48,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "islak"
+    ],
+    [
+     0.34,
+     "yirt"
+    ]
+   ]
+  },
+  "v5": {
+   "tr": [
+    "Beş ile on hafta orada büyür. Boyu iki buçuk santimi bulabilir.",
+    "Kuyruğunu deliğe dayar, oradan nefes alır."
+   ],
+   "en": [
+    "It grows in there for five to ten weeks, up to an inch long.",
+    "It keeps its tail at the hole, and breathes through it."
+   ],
+   "etiket": [
+    [
+     "sol",
+     "nefes delikleri",
+     "breathing holes",
+     0.66,
+     0.96,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.05,
+     "islak"
+    ],
+    [
+     0.3,
+     "islak"
+    ],
+    [
+     0.66,
+     "isik"
+    ]
+   ],
+   "sayac": [
+    [
+     0.06,
+     0.58,
+     [
+      "5–10 hafta",
+      "deri altında"
+     ],
+     [
+      "5–10 weeks",
+      "under the skin"
+     ]
+    ]
+   ],
+   "yakin": false
+  },
+  "v6": {
+   "tr": [
+    "Vücudun boş durmaz. Akyuvarlar çevresine yığılır.",
+    "Deri şişer, ağrır; delikten sıvı sızabilir."
+   ],
+   "en": [
+    "Your body fights back. White blood cells swarm around it.",
+    "The skin swells and hurts, and the hole may ooze."
+   ],
+   "etiket": [
+    [
+     "ak",
+     "akyuvar",
+     "white blood cell",
+     0.12,
+     0.56,
+     -60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "isik"
+    ],
+    [
+     0.3,
+     "tik"
+    ],
+    [
+     0.6,
+     "vurus"
+    ]
+   ]
+  },
+  "v8": {
+   "tr": [
+    "Çekip çıkarmak zor. Sıra sıra dikenleri onu kilitler.",
+    "Koparsa, içeride kalan parça iltihap yapabilir."
+   ],
+   "en": [
+    "Pulling it out is hard. Rows of spines lock it in place.",
+    "If it tears, the piece left behind can cause an infection."
+   ],
+   "etiket": [
+    [
+     "dik",
+     "dikenler",
+     "spines",
+     0.14,
+     0.56,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "tik"
+    ],
+    [
+     0.26,
+     "yirt"
+    ],
+    [
+     0.62,
+     "vurus"
+    ]
+   ]
+  },
+  "v9": {
+   "tr": [
+    "Doktorlar üç hastada deliği domuz yağıyla kapattı.",
+    "Hava alamayan on kurtçuğun onu da üç saatte yukarı çıktı, cımbızla alındı."
+   ],
+   "en": [
+    "Doctors covered the holes with bacon fat in three patients.",
+    "Cut off from air, all ten maggots crawled up within three hours, and were tweezed out."
+   ],
+   "etiket": [
+    [
+     "yag",
+     "domuz yağı",
+     "bacon fat",
+     0.08,
+     0.42,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "islak"
+    ],
+    [
+     0.5,
+     "islak"
+    ],
+    [
+     0.8,
+     "tik"
+    ]
+   ],
+   "sayac": [
+    [
+     0.48,
+     0.97,
+     [
+      "10 / 10",
+      "kurtçuk çıktı · 1993, 3 hasta"
+     ],
+     [
+      "10 / 10",
+      "maggots out · 1993, 3 patients"
+     ]
+    ]
+   ],
+   "yakin": false
+  },
+  "v10": {
+   "tr": [
+    "Türkiye'de yaşamaz. Orta ve Güney Amerika'dan dönen yolcularda görülür.",
+    "İyileşmeyen, delikli bir şişlik varsa kurcalama, doktora git."
+   ],
+   "en": [
+    "It lives from Mexico to Argentina, and shows up in returning travelers.",
+    "If a bump with a hole won't heal, don't dig at it. See a doctor."
+   ],
+   "etiket": [
+    [
+     "bol",
+     "yaşadığı bölge",
+     "where it lives",
+     0.06,
+     0.5,
+     -60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.05,
+     "isik"
+    ],
+    [
+     0.34,
+     "isik"
+    ],
+    [
+     0.66,
+     "tik"
+    ]
+   ],
+   "yakin": false
+  },
+  "v7": {
+   "tr": [
+    "Dokunulmazsa kendisi çıkar, toprağa düşer, sinek olur.",
+    "Ve yeni bir sivrisinek arar."
+   ],
+   "en": [
+    "Left alone, it crawls out, drops into the soil, and becomes a fly.",
+    "A fly that needs a mosquito."
+   ],
+   "etiket": [
+    [
+     "koza",
+     "koza",
+     "pupa",
+     0.3,
+     0.56,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "islak"
+    ],
+    [
+     0.52,
+     "yirt"
+    ],
+    [
+     0.78,
+     "isik"
+    ]
+   ],
+   "yakin": false
+  }
+ },
+ "baslik": {
+  "tr": "Bu sinek neden sivrisinek yakalar? 🦟 #shorts",
+  "en": "Why does this fly catch mosquitoes? 🦟 #shorts"
+ },
+ "aciklama": {
+  "tr": "İnsan at sineği (Dermatobia hominis) yumurtalarını sivrisineğe yapıştırır. Sivrisinek konunca deri sıcaklığı yumurtayı açar, kurtçuk deri altında haftalarca büyür. Meksika'dan Arjantin'in kuzeyine kadar yaşar. Domuz yağı denemesi yalnızca 3 hastalık küçük bir seridir; evde denemeyin, kurtçuk içeride ölebilir ya da parçası kalabilir. Çıkarmayı hekim yapar.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Bilgilendirme amaçlıdır, tıbbi tavsiye değildir.\nKaynaklar: CDC DPDx (Myiasis), University of Florida IFAS IN775, Animal Diversity Web (Dermatobia hominis), PMC6176541, JAMA 1993 (Bacon therapy and furuncular myiasis).",
+  "en": "The human botfly (Dermatobia hominis) glues its eggs onto a mosquito. When the mosquito lands, skin heat hatches an egg and the maggot grows under the skin for weeks. It lives from Mexico to northern Argentina. The bacon-fat result is a small series of 3 patients; do not try it at home, as the maggot can die or break inside. Removal is a job for a doctor.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. For information only, not medical advice.\nSources: CDC DPDx (Myiasis), University of Florida IFAS IN775, Animal Diversity Web (Dermatobia hominis), PMC6176541, JAMA 1993 (Bacon therapy and furuncular myiasis)."
+ },
+ "etiketler": {
+  "tr": [
+   "sivrisinek",
+   "insan at sineği",
+   "dermatobia hominis",
+   "kurtçuk",
+   "parazit",
+   "deri",
+   "biyoloji",
+   "3d animasyon",
+   "kozmos lab"
+  ],
+  "en": [
+   "botfly",
+   "mosquito",
+   "dermatobia hominis",
+   "maggot",
+   "parasite",
+   "skin",
+   "biology",
+   "3d animation",
+   "kozmos lab"
+  ]
+ },
+ "ton": -2
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Kozmos Lab · Çizim Seti · Mesajda tik</title>
+<link rel="stylesheet" href="lib/pafta.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head><body>
+<script type="module">
+import {pafta} from './lib/pafta.js';
+const KQ=new URLSearchParams(location.search).get('kare')||'kapak';
+const GECE=['okundu'];
+const P = pafta({ad:'Mesajdaki Tikler', no:'KZ-TIK-001', kart:'MESAJ · TEK TİK, ÇİFT TİK', golge:46, zemin:KQ==='kapak'?-.5:-10.2,
+  fazlar:[['GÖNDER','--in'],['BEKLET','--co'],['TESLİM','--blue'],['OKUNDU','--pw']], ticks:['mesaj','sunucu','ilk tik','ikinci tik','mavi tik']}, {
+  kapak:{on:[0], ortho:52, cam:[26,40,62], look:[-.6,5,1], sheet:'1 / 3', scale:'TEMSİLİ',
+    h1:'Tek tik, <em>küstü</em> demek değil.',
+    lede:'Yazdığın mesaj önce sunucuya gider. Sunucu onu alınca sana ilk tiki yollar. Arkadaşın daha hiçbir şey görmedi.',
+    figtag:'FIG. 01', figtxt:'Mesajın yolu · genel görünüş', figshow:'AKIŞ · MESAJ', pn:'01–04', pt:'Gönderme', pq:'"yaz, gönder, ilk tik"'},
+  bekleme:{on:[1,2], cam:[2,3,27], look:[.2,-1.2,0], fov:44, sheet:'2 / 3', scale:'TEMSİLİ',
+    h1:'Telefon açılana dek <em>bekler</em>.',
+    lede:'Telefon kapalıysa mesaj sunucuda durur. İnternet gelince teslim edilir, telefon haber yollar ve ikinci tik çıkar.',
+    figtag:'FIG. 02', figtxt:'Bekleme, teslim, ikinci tik', figshow:'SIRA · TESLİM', pn:'01–04', pt:'Teslim', pq:'"bekle, ulaştır, haber ver"'},
+  okundu:{on:[3], dark:true, cam:[2,3,27], look:[.2,-1.2,0], fov:44, sheet:'3 / 3', scale:'TEMSİLİ',
+    h1:'Mavi: <em>sohbeti açtı</em>.',
+    lede:'Arkadaşın sohbeti açınca bir haber daha gelir ve tikler mavi olur. Okundu haberi kapalıysa tikler gri kalır.',
+    figtag:'FIG. 03', figtxt:'Okundu haberi · gece paftası', figshow:'HABER · OKUNDU', pn:'01–04', pt:'Okundu', pq:'"aç, oku, mavi tik"'},
+});
+const {THREE, KARE, M, box, cyl, rod, pipe, ghost, arrow, heat, mat, add, instances} = P, T=window.__T;
+let LBL=[], NOTES=[]; let _r=23; const rnd=()=>((_r=(_r*16807)%2147483647)/2147483647);
+const ZA=[Math.PI/2,0,0], isik=(c,k=.8)=>mat(c,{emissive:c,emissiveIntensity:k}), GC=GECE.includes(KARE), ek=(c,k=.3,o={})=>mat(c,{roughness:.45,...o,...(GC?{emissive:c,emissiveIntensity:k}:{})});
+const beyaz=ek(0xf8fafc,.25), mavi=ek(0x2563eb), tur=ek(0xf08a1c), sari=ek(0xfbbf24), krem=ek(0xfde68a), yesil=ek(0x22c55e), kirmizi=ek(0xe2482d), gri=ek(0x94a3b8,.15), koyu=mat(0x1f2937,{roughness:.6}), altin=mat(0xf5b301,{metalness:.55,roughness:.3,...(GC?{}:{emissive:0x8a5a00,emissiveIntensity:.25})});
+function grup(x,y,z,rot=[0,0,0],s=1){ const g=new THREE.Group(); P.S.add(g); g.position.set(x,y,z); g.rotation.set(...rot); g.scale.setScalar(s); return g; }
+const kut=(g,w,h,d,m,p,e=.7)=>add(new THREE.BoxGeometry(w,h,d),m,p,{edge:e,parent:g});
+const sil=(g,r,h,m,p,e=.7)=>add(new THREE.CylinderGeometry(r,r,h,44),m,p,{rot:ZA,edge:e,thr:40,parent:g});
+function yazi(g,txt,w,h,p,renk='#0f1b2d'){ const c=document.createElement('canvas'); c.width=Math.round(w/h*160); c.height=160; const q=c.getContext('2d'); q.fillStyle=renk; q.textAlign='center'; q.textBaseline='middle'; let b=128; do{ q.font=`700 ${b}px "Geist Mono","DejaVu Sans Mono",monospace`; b-=6; }while(q.measureText(txt).width>c.width*.94&&b>20); q.fillText(txt,c.width/2,86); const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8; return add(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}),p,{edge:0,shadow:false,parent:g}); }
+const sekil=(g,pts,d,m,p,rot=[0,0,0],s=1)=>{ const sh=new THREE.Shape(); pts.forEach((q,i)=>sh[i?'lineTo':'moveTo'](q[0]*s,q[1]*s)); sh.closePath(); return add(new THREE.ExtrudeGeometry(sh,{depth:d,bevelEnabled:false}),m,p,{rot,edge:.6,parent:g}); };
+const UCAK=[[0,1.5],[.22,1.15],[.24,.45],[1.5,-.25],[1.5,-.58],[.24,-.2],[.2,-.95],[.58,-1.25],[.58,-1.5],[0,-1.32],[-.58,-1.5],[-.58,-1.25],[-.2,-.95],[-.24,-.2],[-1.5,-.58],[-1.5,-.25],[-.24,.45],[-.22,1.15]];
+function disli(g,r,n,d,m,p,a0=0){ const q=[]; for(let i=0;i<n;i++){ const a=a0+i/n*6.283,w=6.283/n; for(const [u,k] of [[0,.84],[.22,.84],[.3,1],[.62,1],[.7,.84]]) q.push([Math.cos(a+u*w)*r*k,Math.sin(a+u*w)*r*k]); } sekil(g,q,d,m,p); sil(g,r*.3,d+.12,M.steel,[p[0],p[1],p[2]+d/2],.7); }
+function telefon(x,y,z,s=1,rot=[0,0,0]){ const g=grup(x,y,z,rot,s); kut(g,3.8,7,.42,koyu,[0,0,0],1); kut(g,3.4,6.4,.06,beyaz,[0,0,.23],.6); kut(g,1,.16,.05,koyu,[0,2.95,.28],0); return g; }
+function plaka(x,y,z,t,w=4,h=1.1,m=krem,rot=[0,0,0],renk='#0f1b2d',s=1){ const g=grup(x,y,z,rot,s); kut(g,w,h,.24,m,[0,0,0],1); yazi(g,t,w*.92,h*.84,[0,0,.15],renk); return g; }
+function saat(x,y,z,s,rot,sa,dk,cer=M.steel){ const g=grup(x,y,z,rot,s); add(new THREE.TorusGeometry(2,.26,16,64),cer,[0,0,0],{edge:0,parent:g}); sil(g,1.95,.3,beyaz,[0,0,-.12],.6); for(let i=0;i<12;i++){ const a=i/12*6.283; kut(g,.12,i%3?.24:.44,.05,koyu,[Math.sin(a)*1.55,Math.cos(a)*1.55,.1],0).rotation.z=-a; } const kol=(a,L,w,m,zz)=>{ kut(g,w,L,.08,m,[Math.sin(a)*L*.42,Math.cos(a)*L*.42,zz],.4).rotation.z=-a; }; kol((sa+dk/60)/12*6.283,1.05,.22,koyu,.16); kol(dk/60*6.283,1.5,.15,mat(0xe2482d,{emissive:0xe2482d,emissiveIntensity:.3}),.24); sil(g,.18,.2,koyu,[0,0,.24],0); return g; }
+function anahtar(x,y,z,s,rot,m=altin){ const g=grup(x,y,z,rot,s); add(new THREE.TorusGeometry(.8,.27,16,44),m,[0,0,0],{edge:.6,thr:50,parent:g}); add(new THREE.CylinderGeometry(.21,.21,3,20),m,[2.4,0,0],{rot:[0,0,Math.PI/2],edge:.6,thr:40,parent:g}); kut(g,.34,.85,.3,m,[3.6,-.5,0],.7); kut(g,.34,.6,.3,m,[2.95,-.4,0],.7); return g; }
+function sayfa(x,y,z,s=1,rot=[0,0,0],bas=mavi){ const g=grup(x,y,z,rot,s); kut(g,5.6,4.6,.24,beyaz,[0,0,0],1); kut(g,5.6,.7,.3,bas,[0,1.95,0],.7); for(let i=0;i<3;i++) sil(g,.13,.06,beyaz,[-2.4+i*.42,1.95,.18],0); return g; }
+function carpi(x,y,z,L,k=.75,r=.24){ const c=isik(0xe2482d,.7); for(const s of [-1,1]){ const o=box(r,L,.16,c,[x,y,z],{edge:.4}); o.rotation.z=s*k; } }
+
+
+const D2=THREE.DoubleSide, celik=mat(0xcbd5e1,{metalness:.7,roughness:.3,side:D2,...(GC?{emissive:0x475569,emissiveIntensity:.3}:{})}), et=ek(0xd9434b,.35,{roughness:.45}), yag=ek(0xffe4d6,.3);
+const gmesaj=ek(0xa7efa0,.25), griT=mat(0x7b8794,{...(GC?{emissive:0x94a3b8,emissiveIntensity:.5}:{})}), maviT=isik(0x1d9bf0,.6), duvar=ek(0xefe7dc,.12), zarfM=ek(0xfff7e0,.3);
+// tek onay işareti
+function tk(g,x,y,z,s,m){ const a=kut(g,.28*s,1.0*s,.18*s,m,[x-.42*s,y-.12*s,z],.3); a.rotation.z=.78; const b=kut(g,.28*s,2.0*s,.18*s,m,[x+.38*s,y+.28*s,z],.3); b.rotation.z=-.62; }
+function tikler(g,x,y,z,s,n,m){ for(let i=0;i<n;i++) tk(g,x+i*.85*s,y,z+i*.03,s,m); }
+const yuv=(w,h,r)=>{ const q=[]; for(const [cx,cy,a0] of [[w/2-r,h/2-r,0],[-w/2+r,h/2-r,1.5708],[-w/2+r,-h/2+r,3.1416],[w/2-r,-h/2+r,4.7124]]) for(let i=0;i<=7;i++){ const a=a0+i/7*1.5708; q.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r]); } return q; };
+function balon(g,x,y,z,w,h,m,n=0,tm,s=1){ sekil(g,yuv(w,h,.28),.16,m,[x,y,z]); for(let i=0;i<2;i++) kut(g,w*(i?.42:.7),.17,.05,mat(0x64748b),[x-w*.08-(i?w*.14:0),y+h*.2-i*.4,z+.18],0); if(n) tikler(g,x+w*.5-.5-(n-1)*.42*s,y-h*.25,z+.22,.34*s,n,tm); }
+// sohbet telefonu: durum 'kapali' | 'acik' | 'liste'
+function tel(x,y,z,s,rot,durum,n=0,tm=griT){ const g=grup(x,y,z,rot,s); sekil(g,yuv(4.4,7.8,.55),.5,koyu,[0,0,-.25]); if(durum==='kapali'){ sekil(g,yuv(3.95,7.3,.4),.04,mat(0x05080f,{roughness:.2}),[0,0,.25]); return g; } sekil(g,yuv(3.95,7.3,.4),.04,duvar,[0,0,.25]); kut(g,3.95,.95,.06,ek(0x0f766e,.3),[0,2.95,.3],0); sil(g,.32,.08,beyaz,[-1.45,2.95,.34],0); kut(g,1.5,.2,.05,beyaz,[-.1,2.95,.36],0);
+  if(durum==='liste'){ for(let i=0;i<4;i++){ sil(g,.36,.06,[tur,mavi,yesil,kirmizi][i],[-1.4,1.8-i*1.25,.32],0); kut(g,1.9,.2,.05,gri,[.1,1.95-i*1.25,.31],0); kut(g,1.3,.16,.05,gri,[-.2,1.6-i*1.25,.31],0); } sil(g,.28,.08,isik(0x22c55e,.5),[1.5,1.8,.34],0); }
+  else { balon(g,-.55,1.55,.3,2.5,1.05,beyaz); balon(g,.35,-.15,.3,2.9,1.5,gmesaj,n,tm,1.35); balon(g,-.65,-1.9,.3,2.2,1.05,beyaz); } return g; }
+function zarf(x,y,z,s,rot=[0,0,0],m=zarfM){ const g=grup(x,y,z,rot,s); kut(g,3,2,.3,m,[0,0,0],1); const c=mat(0xb45309); for(const q of [-1,1]){ const o=kut(g,1.75,.1,.06,c,[q*.74,.38,.17],0); o.rotation.z=-q*-.66*-1*-1; o.rotation.z=q*.62; } return g; }
+// sunucu dolabı: üstte ışıklı raflar, ortada mektup gözleri
+function dolap(x,y,z,s,rot,dolu=[]){ const g=grup(x,y,z,rot,s); kut(g,6,9,4,ek(0x334155,.18),[0,0,0],1); for(let i=0;i<3;i++){ kut(g,5.2,.95,.3,M.motor,[0,3.6-i*1.15,2.0],.7); for(let j=0;j<5;j++) sil(g,.14,.1,isik([0x22c55e,0x22c55e,0xf59e0b,0x38bdf8,0x22c55e][(i+j)%5],1),[-2.1+j*.5,3.6-i*1.15,2.2],0); kut(g,1.6,.2,.08,gri,[1.5,3.6-i*1.15,2.2],0); } for(let i=0;i<3;i++) for(let j=0;j<2;j++){ kut(g,2.45,1.35,.2,mat(0x0b1220),[-1.3+j*2.6,-.15-i*1.55,2.0],.9); if(dolu.includes(i*2+j)){ const e=kut(g,2,1.05,.16,zarfM,[-1.3+j*2.6,-.2-i*1.55,2.16],.8); for(const q of [-1,1]){ const o=kut(g,1.12,.07,.05,mat(0xb45309),[-1.3+j*2.6+q*.48,0-i*1.55,2.27],0); o.rotation.z=q*.6; } } } return g; }
+function dalga(x,y,z,s,m){ const g=grup(x,y,z,[0,0,0],s); sil(g,.24,.2,m,[0,0,0],0); for(let i=1;i<4;i++) add(new THREE.TorusGeometry(.55*i,.13,10,30,1.5),m,[0,0,0],{rot:[0,0,.82],edge:0,parent:g}); return g; }
+function goz(x,y,z,s,m=maviT){ const g=grup(x,y,z,[0,0,0],s), q=[]; for(let i=0;i<=20;i++){ const u=-1+i*.1; q.push([u*1.7,(1-u*u)*.95]); } for(let i=19;i>0;i--){ const u=-1+i*.1; q.push([u*1.7,-(1-u*u)*.95]); } sekil(g,q,.2,beyaz,[0,0,0]); sil(g,.62,.12,m,[0,0,.24],0); sil(g,.28,.14,koyu,[0,0,.3],0); return g; }
+
+function bant(x0,x1,y,z,w=3.2){ box(x1-x0,.34,w,M.motor,[(x0+x1)/2,y,z],{edge:.7}); for(const s of [-1,1]) box(x1-x0,.5,.14,M.paint,[(x0+x1)/2,y+.02,z+s*(w/2+.1)],{edge:.5}); for(let x=x0+.8;x<=x1;x+=3.6) for(const s of [-1,1]) rod([x,y,z+s*w/2],[x,0,z+s*w/2],.15,M.frame,{edge:0}); }
+if (KARE==='kapak'){
+  box(53,.5,28,M.slab,[-.5,-.25,1],{edge:.4});
+  // sol: senin telefonun, tek tik
+  tel(-13,9.2,6.4,2.0,[-.06,.3,0],'acik',1,griT); box(10.5,1.6,5,M.concrete,[-13,.8,6],{edge:.9});
+  // zarf yolda
+  pipe([[-9.6,12.5,3.6],[-7.6,15,1],[-4.6,14.6,-1.6]],.16,tur,40); zarf(-7.8,16,1.2,1.35,[0,.3,.12]); arrow([-4.1,14.3,-2],[1,-.35,-.8],'co',.8);
+  // orta: sunucu
+  dolap(1.4,10,-5.6,1.75,[0,.12,0],[0]); box(12.6,2.1,8.4,M.concrete,[1.4,1.05,-5.6],{edge:.9});
+  // geri dönen ilk tik
+  pipe([[1.6,2.6,1.4],[-2,2.2,5.6],[-4.4,2.4,7.6],[-7,3.2,8.8]],.16,isik(0x22a06b,.4),50); { const g=grup(-.6,5.0,7.4,[0,.2,0],1); sil(g,2.3,.7,beyaz,[0,0,0],1); tk(g,-.1,-.1,.5,1.35,mat(0x22a06b,{emissive:0x22a06b,emissiveIntensity:.3})); } arrow([-7.4,3.3,8.8],[-1,.15,0],0x22a06b,.8);
+  // sağ: arkadaşının kapalı telefonu
+  tel(19,9.2,4.6,2.0,[-.06,-.22,0],'kapali'); box(10.5,1.6,5,M.concrete,[19,.8,4.2],{edge:.9}); { const g=grup(19,9.8,5.9,[-.06,-.22,0],1); kut(g,3.2,1.7,.16,mat(0x0b1220),[0,0,0],0); P.S.attach; const c=mat(0xe2482d,{emissive:0xe2482d,emissiveIntensity:.9}); kut(g,3.4,.2,.2,c,[0,.9,.1],0); kut(g,3.4,.2,.2,c,[0,-.9,.1],0); kut(g,.2,1.9,.2,c,[-1.7,0,.1],0); kut(g,.2,1.9,.2,c,[1.7,0,.1],0); kut(g,.34,.8,.2,c,[1.98,0,.1],0); kut(g,.5,1.2,.2,c,[-1.2,0,.1],0); }
+  for(let i=0;i<5;i++) ghost(new THREE.BoxGeometry(1.1,.4,.4),[8.6+i*1.75,9.4,-2.2+i*1.1],[0,-.55,0],[.35,.25]);
+  LBL=[{n:1,t:'Mesajın',a:[-13,10.6,8]},{n:2,t:'Sunucu',a:[1.4,15.6,-2]},{n:3,t:'İlk tik',a:[-.9,5.2,8]},{n:4,t:'Telefonu kapalı',a:[18.4,16.2,6]}];
+}
+if (KARE==='bekleme'){
+  const cz=(y)=>P.lines([[-10.4,y,.4],[10.6,y,.4]],0x94a3b8,2.5,.9);
+  // 1: bekliyor
+  { const Y=5.0; dolap(-5.4,Y,-1.2,.62,[0,.1,0],[0]); zarf(-1.1,Y-.2,.2,.0001); tel(6.6,Y,0,.7,[0,-.12,0],'kapali'); saat(.9,Y+.3,0,.86,[0,0,0],2,50); for(let i=0;i<3;i++) ghost(new THREE.BoxGeometry(.55,.16,.2),[3.35+i*.5-.5,Y-.0,0],[0,0,0],[.25,.15]); { const g=grup(6.5,Y,.45,[0,-.12,0],.52), c=mat(0xe2482d,{emissive:0xe2482d,emissiveIntensity:.8}); kut(g,2.6,.18,.1,c,[0,.7,0],0); kut(g,2.6,.18,.1,c,[0,-.7,0],0); kut(g,.18,1.5,.1,c,[-1.3,0,0],0); kut(g,.18,1.5,.1,c,[1.3,0,0],0); kut(g,.26,.6,.1,c,[1.52,0,0],0); kut(g,.36,.9,.1,c,[-.92,0,0],0); } }
+  cz(1.85);
+  // 2: internet geldi, teslim
+  { const Y=-1.35; dolap(-5.4,Y,-1.2,.62,[0,.1,0],[]); pipe([[-3.1,Y,.2],[3.9,Y,.2]],.12,mavi,8); zarf(.4,Y+.1,.7,.92,[0,0,.06]); arrow([4.2,Y,.3],[1,0,0],'bl',.6); tel(6.8,Y,0,.7,[0,-.12,0],'liste'); dalga(3.9,Y+1.3,.4,.62,mat(0x22a06b,{emissive:0x22a06b,emissiveIntensity:.4})); }
+  cz(-4.55);
+  // 3: aldım haberi, ikinci tik
+  { const Y=-7.5; tel(6.8,Y,0,.64,[0,-.12,0],'liste'); pipe([[4.9,Y,.2],[-1.9,Y,.2]],.12,isik(0x22a06b,.3),8); arrow([-2.3,Y,.3],[-1,0,0],0x22a06b,.6); { const g=grup(1.6,Y+.1,.6,[0,0,0],1); sekil(g,yuv(4,1.7,.4),.3,ek(0xbbf7d0),[0,0,-.1]); yazi(g,T('ALDIM'),3.3,1.1,[0,0,.25],'#065f46'); } const g=grup(-6.2,Y,0,[0,.08,0],1); sekil(g,yuv(6.6,4,.6),.4,gmesaj,[0,0,-.3]); for(let i=0;i<2;i++) kut(g,i?2.6:4.4,.3,.06,mat(0x64748b),[i?-1.4:-.5,1.1-i*.75,.14],0); tikler(g,1.0,-.95,.25,.8,2,mat(0x64748b)); }
+  LBL=[{n:1,t:'İnternet geldi',a:[4.1,.5,.5]},{n:2,t:'Teslim',a:[.2,-1.0,.9]},{n:3,t:'Aldım haberi',a:[2.6,-7.0,.9]},{n:4,t:'İkinci tik',a:[-4.3,-8.3,.5]}];
+}
+if (KARE==='okundu'){
+  const sira=(Y,acik)=>{ tel(6.6,Y,0,.84,[0,-.14,0],'acik'); goz(6.7,Y+4.15,.6,.62,acik?maviT:griT);
+    const g=grup(-5.9,Y-.1,0,[0,.1,0],1.08); sekil(g,yuv(6.8,4.4,.6),.4,gmesaj,[0,0,-.3]); for(let i=0;i<2;i++) kut(g,i?2.6:4.6,.32,.06,mat(0x64748b),[i?-1.5:-.5,1.25-i*.8,.14],0); tikler(g,.8,-.95,.28,.95,2,acik?maviT:mat(0x64748b));
+    if(acik){ pipe([[4.1,Y,.2],[-1.4,Y,.2]],.13,isik(0x1d9bf0,.8),8); arrow([-1.7,Y,.3],[-1,0,0],0x38bdf8,.6); goz(1.5,Y,.7,.8); }
+    else { pipe([[4.1,Y,.2],[2.5,Y,.2]],.13,isik(0x64748b,.5),8); const a=grup(.9,Y,.4); sekil(a,yuv(3.4,1.7,.84),.4,ek(0x475569,.4),[0,0,-.2]); sil(a,.66,.3,beyaz,[-.82,0,.35],.6); carpi(.9,Y+2,.5,1.5,.78,.3); for(let i=0;i<3;i++) ghost(new THREE.BoxGeometry(.4,.16,.2),[-1.1-i*.0-(i*.55)+.1,Y,.2],[0,0,0],[.2,.14]); } };
+  sira(3.0,true); P.lines([[-10.4,-1.05,.4],[10.6,-1.05,.4]],0x475569,2.5,.9); sira(-6.1,false);
+  LBL=[{n:1,t:'Sohbet açıldı',a:[7.4,4.9,.5]},{n:2,t:'Mavi tik',a:[-4.3,2.1,.5]},{n:3,t:'Haber kapalı',a:[1.2,-5.6,.8]},{n:4,t:'Tikler gri',a:[-4.3,-7,.5]}];
+}
+P.bitir(LBL, NOTES);
+</script>
+</body></html>

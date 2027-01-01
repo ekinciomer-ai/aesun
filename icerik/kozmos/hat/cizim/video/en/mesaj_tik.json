@@ -1,0 +1,100 @@
+{
+ "onek": "KZEN_TIK",
+ "cikti": "KZEN_CIZIM_42_MESAJ_TIK",
+ "son": [
+  "So if you see one check mark, don't worry yet. Maybe the battery just died.",
+  "And that's how."
+ ],
+ "bloklar": [
+  {
+   "kare": "kapak",
+   "sure": 4.6,
+   "z": 1.0,
+   "yazi": "You sent a message, but it's stuck on <one check mark>. Is your friend ignoring you? Maybe not.",
+   "ses": "You sent a message, but it's stuck on one check mark. Is your friend ignoring you? Maybe not."
+  },
+  {
+   "kare": "kapak",
+   "sure": 4.6,
+   "z": 2.0,
+   "isaret": [
+    1,
+    2
+   ],
+   "yazi": "Your message doesn't go straight to your friend. First, it goes to <a big computer>, called a server.",
+   "ses": "Your message doesn't go straight to your friend. First, it goes to a big computer, called a server."
+  },
+  {
+   "kare": "kapak",
+   "sure": 4.6,
+   "z": 2.0,
+   "isaret": [
+    3,
+    4
+   ],
+   "yazi": "When the server gets it, it lets you know. That's <the first check mark>.",
+   "ses": "When the server gets it, it lets you know. That's the first check mark."
+  },
+  {
+   "kare": "bekleme",
+   "sure": 4.6,
+   "z": 1.0,
+   "yazi": "If your friend's phone is off, the message <waits> on the server. Like a letter at the post office.",
+   "ses": "If your friend's phone is off, the message waits on the server. Like a letter at the post office."
+  },
+  {
+   "kare": "bekleme",
+   "sure": 4.6,
+   "z": 1.4,
+   "isaret": [
+    1,
+    2
+   ],
+   "yazi": "When the phone gets back online, the server <delivers> the message right away.",
+   "ses": "When the phone gets back online, the server delivers the message right away."
+  },
+  {
+   "kare": "bekleme",
+   "sure": 4.6,
+   "z": 1.4,
+   "isaret": [
+    3,
+    4
+   ],
+   "yazi": "Then the phone sends back a note that says, <got it>. Now you see <the second check mark>.",
+   "ses": "Then the phone sends back a note that says, got it. Now you see the second check mark."
+  },
+  {
+   "kare": "okundu",
+   "sure": 4.6,
+   "z": 1.0,
+   "yazi": "So two check marks don't mean your friend read it. They only mean it <reached the phone>.",
+   "ses": "So two check marks don't mean your friend read it. They only mean it reached the phone."
+  },
+  {
+   "kare": "okundu",
+   "sure": 4.6,
+   "z": 1.4,
+   "isaret": [
+    1,
+    2
+   ],
+   "yazi": "When your friend opens the chat, one more note comes back. The check marks turn <blue>.",
+   "ses": "When your friend opens the chat, one more note comes back. The check marks turn blue."
+  },
+  {
+   "kare": "okundu",
+   "sure": 4.6,
+   "z": 1.4,
+   "isaret": [
+    3,
+    4
+   ],
+   "yazi": "But that note can be <turned off>. Then the check marks <stay gray>, even after your friend reads it.",
+   "ses": "But that note can be turned off. Then the check marks stay gray, even after your friend reads it."
+  }
+ ],
+ "kareler_dir": "/mnt/project-files/testit3d/kareler_en",
+ "cikti_dir": "/mnt/project-files/testit3d/video/en",
+ "marka": "Kozmos Lab · Drawing Set"
+}

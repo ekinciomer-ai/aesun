@@ -296,7 +296,7 @@ def v7():
         else:Y_=_yolk([(2.2,-.9,1.),(0,-.9,1.1),(-1.6,-.9,.7),(-1.2,-.9,-1.6),(0,-.9,-5.),(0,-.9,-9.),(0,-.9,-12.6)],300);P=[yol(Y_,g_*.63+.30*(1-q)) for q in np.linspace(0,1,7)]
         kz=ss(.32,.42,u);L.kare(P,1.55*(1-.2*kz),t,.05,hiz=7);koy(PP,(0,-1.0,-9.+.0),kz);[setattr(o,'hide_render',bool(kz>.9 or u>.66)) for o in(L.o,L.d.o,*L.sol,*L.kn)];PP.rotation_euler=(0,.05*math.sin(t*16)*ss(.46,.52,u),0);CT.kare(t,ss(.50,.54,u)*(1-ss(.60,.64,u)))
         c_=ss(.54,.66,u);uc=ss(.64,.86,u);s=lerp(.45,1.,ss(.54,.72,u));z=lerp(-6.5,4.2,c_)+lerp(0,26.,uc);B.yer((lerp(0,5.2,uc)+.4*math.sin(t*2)*uc,lerp(4.,.2,uc),z+.3*math.sin(t*2.9)*uc),.25*(1-uc)*math.sin(t),-.35*(1-uc)*c_+.05,0,s);B.kare(t,1. if u>.62 else 0.,None,.25,.4);B.b.location.z-=60*(u<.535)
-        q=ss(.78,1.,u);M.yer((-13.+12.*q+.35*math.sin(t*2.1),0,17.+2.*q+.45*math.sin(t*2.9)),.06*math.sin(t*1.9),.05*math.sin(t*2.3));M.kur(t,0,0,0,1)
+        q=ss(.78,1.,u);M.yer((25.-26.*q+.35*math.sin(t*2.1),0,(17. if u>.7 else -60.)+2.*q+.45*math.sin(t*2.9)),.06*math.sin(t*1.9),.05*math.sin(t*2.3));M.kur(t,0,0,0,1)
         e=ss(.14,.34,u);y=ss(.58,.86,u);h=np.array([0,0,lerp(1.6,-7.2,e)])*(1-y)+np.array([4.6,0,26.5])*y;kamera(lerp(lerp(54,42,e),62,y),lerp(-.16,.14,ss(0,.6,u))*(1-y)-.55*y,lerp(.12,.02,e)*(1-y)+.10*y,h);anc('koza',(1.3,-2.5,-8.))
     return kare
 exec(RUN)

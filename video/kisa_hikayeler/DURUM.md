@@ -12,10 +12,10 @@
 | 09 | Dedem Yirmi Yıl Aynı Gazeteyi Okudu | 07.01 10:30 | Planlı (doğrulandı) |
 | 10 | Berber Bana Yıllarca Aynı Yalanı Söyledi | 08.01 10:30 | Planlı (doğrulandı) |
 | 11 | Dedemin Düğmesi Her Hafta Kopuyordu | 09.01 10:30 | Planlı (doğrulandı) |
-| 12 | Mavi Halıda Tek Bir Kırmızı Düğüm Vardı | 10.01 10:30 | Film hazır, havuzda onaylı, kart YouTube kuyruğunda (yükleme bekleniyor) |
+| 12 | Mavi Halıda Tek Bir Kırmızı Düğüm Vardı | 10.01 10:30 | Planlı (doğrulandı) |
 | 13 | Emekli Öğretmen Her Sabah Balkonda Yoklama Alıyordu | 11.01 10:30 | Ses ve müzik hazır, çizim yok |
 | 14 | Yaşlı Kadın Her Salı Sağlam Radyosunu Tamire Getiriyordu | 12.01 10:30 | Ses ve müzik hazır, çizim yok |
-| 15 | İstasyon Şefi Durmayan Trenlere El Sallardı | 13.01 10:30 | Ses ve müzik sırada |
+| 15 | İstasyon Şefi Durmayan Trenlere El Sallardı | 13.01 10:30 | Ses hazır (P08, P11, P12 okumalarını kontrol et), müzik sırada, çizim yok |
 | 16 | Babam Bisikletimi Çalanı Buldu Ve Bana Söylemedi | 14.01 10:30 | Sırada |
 | 17 | Yokuşun Ortasında Her Gün Boş Bir Sandalye Dururdu | 15.01 10:30 | Sırada |
 | 18 | Parkta Tek Başına Dama Oynayan Adam | 16.01 10:30 | Sırada |

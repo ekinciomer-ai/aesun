@@ -1,0 +1,529 @@
+{
+ "no": "41",
+ "ad": "suluk",
+ "sahneler": {
+  "v1": {
+   "tr": [
+    "Bu parmak kopmuştu. Şimdi onu canlı bir sülük kurtarıyor.",
+    "Masal değil. Bugünün hastanesi."
+   ],
+   "en": [
+    "This finger was cut off. Now a living leech is saving it.",
+    "Not folklore. A modern hospital."
+   ],
+   "etiket": [
+    [
+     "suluk",
+     "tıbbi sülük",
+     "medicinal leech",
+     0.16,
+     0.62,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.03,
+     "vurus"
+    ],
+    [
+     0.3,
+     "islak"
+    ]
+   ]
+  },
+  "v2": {
+   "tr": [
+    "Cerrah kemiği sabitledi, mikroskop altında atardamarı dikti.",
+    "Kan geri döndü, parmak pembeleşti."
+   ],
+   "en": [
+    "The surgeon pinned the bone, then stitched the artery under a microscope.",
+    "Blood rushed back in. The finger turned pink."
+   ],
+   "etiket": [
+    [
+     "tel",
+     "kemiği tutan tel",
+     "bone pin",
+     0.1,
+     0.4,
+     -60,
+     -330
+    ],
+    [
+     "atar",
+     "atardamar",
+     "artery",
+     0.44,
+     0.92,
+     60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "tik"
+    ],
+    [
+     0.42,
+     "tik"
+    ],
+    [
+     0.62,
+     "islak"
+    ]
+   ]
+  },
+  "v3": {
+   "tr": [
+    "Ama kanın çıkması da gerek. Bu iş toplardamarların.",
+    "Onları dikmek en zor adım. Olmazsa kan girer, çıkamaz."
+   ],
+   "en": [
+    "But blood also has to get out. That's the job of the veins.",
+    "Stitching them is the hardest step. If it fails, blood gets in, but can't leave."
+   ],
+   "etiket": [
+    [
+     "top",
+     "toplardamar",
+     "vein",
+     0.08,
+     0.5,
+     60,
+     -330
+    ],
+    [
+     "tikac",
+     "çıkış kapalı",
+     "no way out",
+     0.6,
+     0.96,
+     -60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "tik"
+    ],
+    [
+     0.62,
+     "vurus"
+    ]
+   ]
+  },
+  "v4": {
+   "tr": [
+    "Parmak şişer, morarır. Basınç artar, taze kan giremez olur.",
+    "Kan boşaltılmazsa parmak ölür."
+   ],
+   "en": [
+    "The finger swells and turns purple. Pressure builds, and fresh blood can't get in.",
+    "Without drainage, the finger dies."
+   ],
+   "etiket": [
+    [
+     "mor",
+     "biriken kan",
+     "trapped blood",
+     0.12,
+     0.56,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "islak"
+    ],
+    [
+     0.4,
+     "islak"
+    ],
+    [
+     0.7,
+     "vurus"
+    ]
+   ]
+  },
+  "v5": {
+   "tr": [
+    "Çare bu kavanozda: tıbbi sülük.",
+    "Amerika ona iki bin dörtte tıbbi cihaz izni verdi."
+   ],
+   "en": [
+    "The answer is in this jar: the medicinal leech.",
+    "In two thousand four, the US cleared it as a medical device."
+   ],
+   "etiket": [
+    [
+     "suluk",
+     "tıbbi sülük",
+     "medicinal leech",
+     0.08,
+     0.44,
+     70,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.05,
+     "islak"
+    ],
+    [
+     0.5,
+     "tik"
+    ]
+   ],
+   "sayac": [
+    [
+     0.46,
+     0.97,
+     [
+      "2004",
+      "tıbbi cihaz izni, ABD"
+     ],
+     [
+      "2004",
+      "cleared as a medical device, US"
+     ]
+    ]
+   ]
+  },
+  "v6": {
+   "tr": [
+    "Ağzındaki üç dişli çene, deriyi birlikte keser.",
+    "Salyasında uyuşturucu bir madde var. Isırık çoğu zaman acımaz."
+   ],
+   "en": [
+    "Three toothed jaws slice the skin together.",
+    "Its saliva carries a numbing agent, so the bite often doesn't hurt."
+   ],
+   "etiket": [
+    [
+     "cene",
+     "çene",
+     "jaw",
+     0.1,
+     0.46,
+     110,
+     -300
+    ],
+    [
+     "salya",
+     "uyuşturan salya",
+     "numbing saliva",
+     0.58,
+     0.95,
+     -60,
+     360
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "tik"
+    ],
+    [
+     0.34,
+     "yirt"
+    ],
+    [
+     0.58,
+     "islak"
+    ]
+   ]
+  },
+  "v8": {
+   "tr": [
+    "Artık geçici bir toplardamar gibidir. Sıkışan kanı o boşaltır.",
+    "Otuz ile doksan dakikada, en çok bir yemek kaşığı kan içer."
+   ],
+   "en": [
+    "Now it works like a temporary vein, draining the trapped blood.",
+    "In thirty to ninety minutes, it takes about a tablespoon at most."
+   ],
+   "etiket": [
+    [
+     "akis",
+     "sıkışan kan",
+     "trapped blood",
+     0.08,
+     0.46,
+     -60,
+     340
+    ]
+   ],
+   "efekt": [
+    [
+     0.05,
+     "islak"
+    ],
+    [
+     0.35,
+     "islak"
+    ]
+   ],
+   "sayac": [
+    [
+     0.5,
+     0.97,
+     [
+      "5–15 ml",
+      "bir sülüğün içtiği kan"
+     ],
+     [
+      "5–15 ml",
+      "blood taken by one leech"
+     ]
+    ]
+   ]
+  },
+  "v9": {
+   "tr": [
+    "Asıl marifet salyasında. Hirudin, pıhtıyı kuran trombini kilitler.",
+    "Sülük düşse bile yara bir gün kadar sızabilir. Basınç düşer."
+   ],
+   "en": [
+    "The real trick is its saliva. Hirudin locks up thrombin, the clot builder.",
+    "Even after the leech drops off, the wound can ooze for a day."
+   ],
+   "etiket": [
+    [
+     "hir",
+     "hirudin",
+     "hirudin",
+     0.14,
+     0.52,
+     -60,
+     -340
+    ],
+    [
+     "trom",
+     "trombin",
+     "thrombin",
+     0.24,
+     0.52,
+     60,
+     360
+    ]
+   ],
+   "efekt": [
+    [
+     0.16,
+     "tik"
+    ],
+    [
+     0.34,
+     "tik"
+    ],
+    [
+     0.56,
+     "islak"
+    ]
+   ]
+  },
+  "v10": {
+   "tr": [
+    "Bedeli de var. Sülüğün bağırsağındaki bakteriler yaraya bulaşabilir.",
+    "O yüzden çoğu kez antibiyotik verilir, sülük zorla çekilmez."
+   ],
+   "en": [
+    "There's a price. Bacteria from the leech's gut can infect the wound.",
+    "So antibiotics are common, and nobody yanks the leech off."
+   ],
+   "etiket": [
+    [
+     "bak",
+     "bağırsak bakterisi",
+     "gut bacteria",
+     0.14,
+     0.6,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "islak"
+    ],
+    [
+     0.34,
+     "vurus"
+    ],
+    [
+     0.62,
+     "tik"
+    ]
+   ]
+  },
+  "v11": {
+   "tr": [
+    "Kan kaybı birikir. Bazı hastalara kan nakli gerekir.",
+    "Böbrekler oksijenin azaldığını sezer, kemik iliğine emir yollar: alyuvar üret."
+   ],
+   "en": [
+    "The blood loss adds up. Some patients need a transfusion.",
+    "The kidneys sense low oxygen, and tell the bone marrow: make more red blood cells."
+   ],
+   "etiket": [
+    [
+     "bobrek",
+     "böbrek",
+     "kidney",
+     0.46,
+     0.68,
+     120,
+     330
+    ],
+    [
+     "ilik",
+     "kemik iliği",
+     "bone marrow",
+     0.76,
+     0.97,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "islak"
+    ],
+    [
+     0.46,
+     "isik"
+    ],
+    [
+     0.76,
+     "isik"
+    ]
+   ],
+   "yakin": false
+  },
+  "v12": {
+   "tr": [
+    "Bu sırada yeni damarlar büyür, kesiğin iki yakasını bağlar.",
+    "Tedavi çoğunlukla yedi ile on gün sürer."
+   ],
+   "en": [
+    "Meanwhile, new vessels grow and bridge the cut.",
+    "Treatment usually lasts seven to ten days."
+   ],
+   "etiket": [
+    [
+     "yeni",
+     "yeni damarlar",
+     "new vessels",
+     0.14,
+     0.56,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "isik"
+    ],
+    [
+     0.36,
+     "isik"
+    ]
+   ],
+   "sayac": [
+    [
+     0.6,
+     0.97,
+     [
+      "7–10 gün",
+      "çoğu hastada tedavi süresi"
+     ],
+     [
+      "7–10 days",
+      "typical treatment time"
+     ]
+    ]
+   ]
+  },
+  "v7": {
+   "tr": [
+    "İncelenen yüz elli dört parmağın yüz yirmi dördü kurtuldu.",
+    "Ama yalnızca hastanede. Parmak koparsa hemen yüz on ikiyi ara."
+   ],
+   "en": [
+    "Of one hundred fifty-four fingers studied, one hundred twenty-four survived.",
+    "But only in a hospital. If a finger is cut off, call emergency services."
+   ],
+   "etiket": [],
+   "efekt": [
+    [
+     0.06,
+     "isik"
+    ],
+    [
+     0.5,
+     "tik"
+    ]
+   ],
+   "sayac": [
+    [
+     0.04,
+     0.5,
+     [
+      "124 / 154",
+      "kurtulan parmak"
+     ],
+     [
+      "124 / 154",
+      "fingers saved"
+     ]
+    ]
+   ]
+  }
+ },
+ "baslik": {
+  "tr": "Kopan parmağı sülük nasıl kurtarır? 🪱 #shorts",
+  "en": "How a leech saves a severed finger 🪱 #shorts"
+ },
+ "aciklama": {
+  "tr": "Kopan parmak dikildiğinde kan atardamardan girer ama toplardamarlar bağlanamazsa çıkamaz. Tıbbi sülük sıkışan kanı boşaltır, salyasındaki hirudin pıhtılaşmayı önler; bu arada yeni damarlar büyür. Kurtulma sayısı küçük, geriye dönük vaka serilerinden derlenmiştir, kesin başarı oranı değildir. Kan kaybı ve enfeksiyon riski vardır; yalnızca hastanede uygulanır.\n\nGörüntüler tamamen kodla (Blender 3D) yapıldı, ses yapay zekâ seslendirmesidir. Bilgilendirme amaçlıdır, tıbbi tavsiye değildir.\nKaynaklar: PMC7288891 (leeches in reconstructive surgery), PMC12596621 (fingertip replantation and leeches), PMC3842354 (fingertip replantation), PMC12029263 (leech gut bacteria), FDA 510(k) K040187, Cleveland Clinic (Erythropoietin).",
+  "en": "When a severed finger is reattached, blood enters through the artery but can't leave if the veins fail. A medicinal leech drains the trapped blood, and hirudin in its saliva prevents clotting while new vessels grow. The survival figure is pooled from small, retrospective case series and is not a guaranteed success rate. Blood loss and infection are real risks; this is hospital-only care.\n\nMade entirely with code (Blender 3D); the narration is an AI-generated voice. For information only, not medical advice.\nSources: PMC7288891 (leeches in reconstructive surgery), PMC12596621 (fingertip replantation and leeches), PMC3842354 (fingertip replantation), PMC12029263 (leech gut bacteria), FDA 510(k) K040187, Cleveland Clinic (Erythropoietin)."
+ },
+ "etiketler": {
+  "tr": [
+   "sülük",
+   "tıbbi sülük",
+   "kopan parmak",
+   "mikrocerrahi",
+   "hirudin",
+   "damar",
+   "insan vücudu",
+   "biyoloji",
+   "3d animasyon",
+   "kozmos lab"
+  ],
+  "en": [
+   "leech",
+   "medicinal leech",
+   "finger replantation",
+   "microsurgery",
+   "hirudin",
+   "veins",
+   "human body",
+   "biology",
+   "3d animation",
+   "kozmos lab"
+  ]
+ },
+ "ton": -2
+}

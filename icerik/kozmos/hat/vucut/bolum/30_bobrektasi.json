@@ -5,7 +5,7 @@
   "v1": {
    "tr": [
     "Beş milimetrelik bir taş, seni iki büklüm edebilir.",
-    "Asıl acıtan, çoğu zaman arkasında biriken idrardır."
+    "Çoğu zaman asıl ağrıyı, taşın arkasında kalan idrar yapar."
    ],
    "en": [
     "A five-millimeter stone can double you over.",
@@ -54,11 +54,14 @@
      ]
     ]
    ],
-   "yakin": false
+   "yakin": false,
+   "yeniden": {
+    "1": "a"
+   }
   },
   "v2": {
    "tr": [
-    "İdrarın içinde kalsiyum ve oksalat çözünmüş halde yüzer.",
+    "İdrarında kalsiyum ve oksalat adlı maddeler erimiş olarak dolaşır.",
     "Az su içersen idrar yoğunlaşır. Bu maddeler birleşir, kristal olur."
    ],
    "en": [
@@ -119,12 +122,15 @@
      0.86,
      "isik"
     ]
-   ]
+   ],
+   "yeniden": {
+    "0": "a"
+   }
   },
   "v8": {
    "tr": [
-    "Çoğu kalsiyum taşı, böbrekteki küçük bir kireç lekesine tutunur.",
-    "Üstüne kat kat kristal eklenir. Taş böyle büyür."
+    "Kalsiyum taşlarının çoğu, böbreğin içindeki küçük bir kireç noktasında başlar.",
+    "Üstüne katman katman yeni kristaller yapışır. Taş böyle büyür."
    ],
    "en": [
     "Most calcium stones latch onto a small mineral patch inside the kidney.",
@@ -179,7 +185,11 @@
      0.81,
      "kir"
     ]
-   ]
+   ],
+   "yeniden": {
+    "0": "b",
+    "1": "a"
+   }
   },
   "v3": {
    "tr": [
@@ -631,7 +641,7 @@
   },
   "v6": {
    "tr": [
-    "Beş milimetreye kadar olan taşlar, çoğunlukla kendiliğinden düşer.",
+    "Beş milimetreden küçük taşların çoğu, kendi kendine çıkar.",
     "Daha büyükleri, şok dalgasıyla ya da lazerle kırılır."
    ],
    "en": [
@@ -702,12 +712,15 @@
      ]
     ]
    ],
-   "yakin": false
+   "yakin": false,
+   "yeniden": {
+    "0": "a"
+   }
   },
   "v7": {
    "tr": [
     "Taş düşürdüysen, günde iki buçuk litre idrar çıkaracak kadar su iç.",
-    "Ağrıya ateş ya da titreme eklenirse, hemen acile git."
+    "Ağrıyla birlikte ateşin ya da titremen varsa, hemen acil servise git."
    ],
    "en": [
     "Had one before? Drink enough to make two and a half liters of urine a day.",
@@ -764,7 +777,10 @@
      "#ff8a4a"
     ]
    ],
-   "yakin": false
+   "yakin": false,
+   "yeniden": {
+    "1": "a"
+   }
   }
  },
  "baslik": {

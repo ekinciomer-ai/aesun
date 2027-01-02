@@ -223,7 +223,7 @@
   },
   "v4": {
    "tr": [
-    "Öksürebiliyorsa hava geçiyordur. Bırak öksürsün.",
+    "Kişi öksürüyorsa, hava geçiyordur. Bırak öksürmeye devam etsin.",
     "Yol tamamen kapanırsa ses çıkmaz. Konuşamaz, nefes alamaz."
    ],
    "en": [
@@ -267,7 +267,10 @@
      0.5,
      "yirt"
     ]
-   ]
+   ],
+   "yeniden": {
+    "0": "a"
+   }
   },
   "v11": {
    "tr": [
@@ -321,7 +324,7 @@
   "v12": {
    "tr": [
     "Böbrek üstü bezleri adrenalin salar. Kalp hızlanır, tansiyon fırlar.",
-    "Kan, böbrek ve bağırsaktan çekilir. Öncelik beyin ve kalptedir."
+    "Böbreklere ve bağırsaklara daha az kan gider. Beyin ve kalp önce gelir."
    ],
    "en": [
     "The adrenal glands release adrenaline. Heart rate and blood pressure shoot up.",
@@ -378,7 +381,10 @@
      "islak"
     ]
    ],
-   "yakin": false
+   "yakin": false,
+   "yeniden": {
+    "1": "b"
+   }
   },
   "v13": {
    "tr": [
@@ -562,7 +568,7 @@
   },
   "v6": {
    "tr": [
-    "Bebeğin karnına basılmaz. Beş sırt vuruşu, beş göğüs basısı yapılır.",
+    "Bebekte karna basılmaz. Önce sırtına beş kez vurulur, sonra göğsüne beş kez basılır.",
     "Görmediğin lokmayı parmakla arama. Daha derine itebilirsin."
    ],
    "en": [
@@ -638,11 +644,14 @@
      ]
     ]
    ],
-   "yakin": false
+   "yakin": false,
+   "yeniden": {
+    "0": "b"
+   }
   },
   "v7": {
    "tr": [
-    "Hemen yüz on ikiyi arat. Beş vuruş, beş bası, açılana kadar sürdür.",
+    "Hemen yüz on ikiyi arat. Sırta beş kez vur, karna beş kez bas. Yol açılana kadar sürdür.",
     "Kişi bayılırsa kalp masajına başla."
    ],
    "en": [
@@ -719,6 +728,9 @@
      0,
      2.68
     ]
+   },
+   "yeniden": {
+    "0": "a"
    }
   }
  },

@@ -46,9 +46,47 @@
     "Acne isn't caused by dirt on your face. It starts inside your skin.",
     "About eighty-five percent of teenagers get it."
    ],
-   "etiket": [],
-   "efekt": [],
-   "yakin": false
+   "etiket": [
+    [
+     "tkc",
+     "sorun derinin içinde",
+     "trouble inside the skin",
+     0.38,
+     0.56,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "islak"
+    ],
+    [
+     0.46,
+     "vurus"
+    ],
+    [
+     0.6,
+     "tik"
+    ]
+   ],
+   "yakin": false,
+   "sayac": [
+    [
+     0.58,
+     0.97,
+     [
+      "Gençlerin ~%85'i",
+      "sivilce yaşar"
+     ],
+     [
+      "~85% of teens",
+      "get acne"
+     ],
+     "#ff8a4a"
+    ]
+   ]
   },
   "v2": {
    "tr": [
@@ -59,8 +97,44 @@
     "Next to each hair sits a tiny oil gland.",
     "Its cells fill with oil, then fall apart, and the oil rises to your skin."
    ],
-   "etiket": [],
-   "efekt": [],
+   "etiket": [
+    [
+     "bez",
+     "yağ bezi",
+     "oil gland",
+     0.16,
+     0.44,
+     -60,
+     330
+    ],
+    [
+     "yag",
+     "yağ yüzeye çıkar",
+     "oil rises",
+     0.76,
+     0.96,
+     60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "tik"
+    ],
+    [
+     0.34,
+     "islak"
+    ],
+    [
+     0.5,
+     "patla"
+    ],
+    [
+     0.68,
+     "islak"
+    ]
+   ],
    "yakin": false
   },
   "v11": {
@@ -72,9 +146,60 @@
     "At puberty, your brain gives the order through the pituitary gland.",
     "Ovaries, testes and adrenal glands release androgens, and oil production soars."
    ],
-   "etiket": [],
-   "efekt": [],
-   "yakin": false
+   "etiket": [
+    [
+     "hpf",
+     "hipofiz bezi",
+     "pituitary gland",
+     0.1,
+     0.2,
+     60,
+     330
+    ],
+    [
+     "yum",
+     "yumurtalık ya da testis",
+     "ovary or testis",
+     0.4,
+     0.56,
+     -60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "isik"
+    ],
+    [
+     0.38,
+     "patla"
+    ],
+    [
+     0.52,
+     "tik"
+    ],
+    [
+     0.78,
+     "islak"
+    ]
+   ],
+   "yakin": false,
+   "sayac": [
+    [
+     0.64,
+     0.97,
+     [
+      "Androjen artar",
+      "yağ üretimi yükselir"
+     ],
+     [
+      "Androgens rise",
+      "oil production soars"
+     ],
+     "#ffd24a"
+    ]
+   ]
   },
   "v3": {
    "tr": [
@@ -85,8 +210,44 @@
     "Inside the pore, dead skin cells start sticking together.",
     "Mixed with oil, they form a plug. Now the oil is trapped."
    ],
-   "etiket": [],
-   "efekt": [],
+   "etiket": [
+    [
+     "pul",
+     "ölü deri hücreleri",
+     "dead skin cells",
+     0.18,
+     0.44,
+     60,
+     -330
+    ],
+    [
+     "yag",
+     "yağ içeride kaldı",
+     "oil is trapped",
+     0.66,
+     0.97,
+     60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "tik"
+    ],
+    [
+     0.28,
+     "tik"
+    ],
+    [
+     0.5,
+     "vurus"
+    ],
+    [
+     0.64,
+     "islak"
+    ]
+   ],
    "yakin": false
   },
   "v8": {
@@ -98,9 +259,60 @@
     "If the pore stays open, it's a blackhead. If it closes, a whitehead.",
     "And that black isn't dirt. The mix inside darkens when it meets air."
    ],
-   "etiket": [],
-   "efekt": [],
-   "yakin": false
+   "etiket": [
+    [
+     "syh",
+     "siyah nokta",
+     "blackhead",
+     0.06,
+     0.24,
+     60,
+     330
+    ],
+    [
+     "byz",
+     "beyaz nokta",
+     "whitehead",
+     0.26,
+     0.44,
+     -60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "tik"
+    ],
+    [
+     0.26,
+     "tik"
+    ],
+    [
+     0.48,
+     "patla"
+    ],
+    [
+     0.64,
+     "isik"
+    ]
+   ],
+   "yakin": false,
+   "sayac": [
+    [
+     0.6,
+     0.97,
+     [
+      "Kir değil",
+      "havaya değince kararır"
+     ],
+     [
+      "Not dirt",
+      "it darkens in air"
+     ],
+     "#9fe0ff"
+    ]
+   ]
   },
   "v4": {
    "tr": [
@@ -111,8 +323,48 @@
     "Bacteria multiply in the blocked pore. Oil is their food.",
     "As they break it down, they leave acids that irritate the walls."
    ],
-   "etiket": [],
-   "efekt": [],
+   "etiket": [
+    [
+     "bak",
+     "bakteri",
+     "bacteria",
+     0.24,
+     0.48,
+     60,
+     330
+    ],
+    [
+     "ast",
+     "asitler duvarı tahriş eder",
+     "acids irritate the wall",
+     0.62,
+     0.96,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "islak"
+    ],
+    [
+     0.2,
+     "tik"
+    ],
+    [
+     0.34,
+     "tik"
+    ],
+    [
+     0.54,
+     "patla"
+    ],
+    [
+     0.74,
+     "kir"
+    ]
+   ],
    "yakin": false
   },
   "v9": {
@@ -124,8 +376,48 @@
     "Your immune cells spot the bacteria and sound the alarm.",
     "White blood cells pour out of the vessels. Your skin turns red and swells."
    ],
-   "etiket": [],
-   "efekt": [],
+   "etiket": [
+    [
+     "alr",
+     "alarm veren hücre",
+     "cell raising the alarm",
+     0.1,
+     0.38,
+     60,
+     330
+    ],
+    [
+     "aky",
+     "akyuvarlar",
+     "white blood cells",
+     0.58,
+     0.8,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "vurus"
+    ],
+    [
+     0.26,
+     "tik"
+    ],
+    [
+     0.44,
+     "islak"
+    ],
+    [
+     0.66,
+     "islak"
+    ],
+    [
+     0.84,
+     "vurus"
+    ]
+   ],
    "yakin": false
   },
   "v5": {
@@ -137,8 +429,44 @@
     "The swollen pore can burst, deep into your skin.",
     "Dead white cells and bacteria pile up. That is pus."
    ],
-   "etiket": [],
-   "efekt": [],
+   "etiket": [
+    [
+     "yrt",
+     "duvar yırtılır",
+     "the wall tears",
+     0.27,
+     0.42,
+     60,
+     330
+    ],
+    [
+     "irn",
+     "irin: ölü akyuvar + bakteri",
+     "pus: dead cells + bacteria",
+     0.62,
+     0.96,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "kir"
+    ],
+    [
+     0.28,
+     "yirt"
+    ],
+    [
+     0.38,
+     "islak"
+    ],
+    [
+     0.66,
+     "islak"
+    ]
+   ],
    "yakin": false
   },
   "v12": {
@@ -150,8 +478,44 @@
     "A very sugary diet may play a part. Your pancreas releases insulin.",
     "Your liver makes a growth factor, and together they push the oil glands."
    ],
-   "etiket": [],
-   "efekt": [],
+   "etiket": [
+    [
+     "pnk",
+     "pankreas: insülin",
+     "pancreas: insulin",
+     0.3,
+     0.48,
+     -60,
+     -330
+    ],
+    [
+     "krc",
+     "karaciğer: büyüme etkeni",
+     "liver: growth factor",
+     0.54,
+     0.74,
+     60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "tik"
+    ],
+    [
+     0.32,
+     "patla"
+    ],
+    [
+     0.54,
+     "patla"
+    ],
+    [
+     0.82,
+     "islak"
+    ]
+   ],
    "yakin": false
   },
   "v13": {
@@ -163,9 +527,51 @@
     "Stress may matter too. Your brain stirs up the adrenal glands.",
     "In a study of students, more stress went with worse acne."
    ],
-   "etiket": [],
-   "efekt": [],
-   "yakin": false
+   "etiket": [
+    [
+     "adrenal",
+     "böbrek üstü bezi",
+     "adrenal gland",
+     0.34,
+     0.47,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "vurus"
+    ],
+    [
+     0.34,
+     "tik"
+    ],
+    [
+     0.62,
+     "tik"
+    ],
+    [
+     0.74,
+     "tik"
+    ]
+   ],
+   "yakin": false,
+   "sayac": [
+    [
+     0.6,
+     0.97,
+     [
+      "Stres arttıkça",
+      "sivilce şiddetlendi"
+     ],
+     [
+      "More stress",
+      "worse acne"
+     ],
+     "#ff8a4a"
+    ]
+   ]
   },
   "v6": {
    "tr": [
@@ -176,8 +582,44 @@
     "Squeeze it, and you can push the inflammation deeper.",
     "Deep inflammation damages the tissue, and can leave a pitted scar."
    ],
-   "etiket": [],
-   "efekt": [],
+   "etiket": [
+    [
+     "drn",
+     "iltihap derine yayılır",
+     "spreads deeper",
+     0.26,
+     0.46,
+     60,
+     -330
+    ],
+    [
+     "iz",
+     "çukur iz",
+     "pitted scar",
+     0.7,
+     0.96,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "vurus"
+    ],
+    [
+     0.2,
+     "yirt"
+    ],
+    [
+     0.34,
+     "islak"
+    ],
+    [
+     0.575,
+     "kir"
+    ]
+   ],
    "yakin": false
   },
   "v7": {
@@ -190,8 +632,53 @@
     "Treatment takes at least two months. If your acne is deep or painful, see a doctor."
    ],
    "etiket": [],
-   "efekt": [],
-   "yakin": false
+   "efekt": [
+    [
+     0.06,
+     "islak"
+    ],
+    [
+     0.32,
+     "islak"
+    ],
+    [
+     0.54,
+     "isik"
+    ],
+    [
+     0.8,
+     "tik"
+    ]
+   ],
+   "yakin": false,
+   "sayac": [
+    [
+     0.05,
+     0.46,
+     [
+      "Günde 2 kez",
+      "nazikçe yıka, ovma"
+     ],
+     [
+      "Twice a day",
+      "wash gently, no scrubbing"
+     ],
+     "#9fe0ff"
+    ],
+    [
+     0.52,
+     0.97,
+     [
+      "En az 2 ay",
+      "tedavi sabır ister"
+     ],
+     [
+      "At least 2 months",
+      "treatment takes time"
+     ],
+     "#5cf2a0"
+    ]
+   ]
   }
  }
 }

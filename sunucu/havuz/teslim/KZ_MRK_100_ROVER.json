@@ -1,0 +1,46 @@
+{
+ "kod": "KZ_MRK_100_ROVER",
+ "kanal": "KZ_TR",
+ "platformlar": [
+  "youtube"
+ ],
+ "format": "Short",
+ "seri": "Merak Lab",
+ "dil": "tr",
+ "kategori": "27",
+ "sentetik": true,
+ "ekran_yazisi": "tasarim",
+ "ureten": "Claude",
+ "hedef_kitle": "Türkiye, 16-45, bilim/teknoloji/enerji meraklıları",
+ "konu": "Mars gezgini bir ampul kadar elektrikle nasıl çalışır? 🔴 #shorts",
+ "grup": "KZ_MRK",
+ "amac": "Merak Lab serisi: soru kancası + 3D mekanizma + adım adım hesap + net cevap (chionglab formatının Kozmos Lab uyarlaması). Ölçüt: izlemeyi seçme ≥%55, ortalama izleme ≥%70, yorum sayısı.",
+ "baslik": "Mars gezgini bir ampul kadar elektrikle nasıl çalışır? 🔴 #shorts",
+ "aciklama": "NASA'ya göre Perseverance'ın nükleer güç kaynağı (MMRTG) görevin başında yaklaşık 110 W elektrik üretir: bir ampul kadar. İçinde 4,8 kg plütonyum dioksit var; bozunma ısısı ≈ 2.000 W, bunun ≈ %6'sı termoelektrik yolla elektriğe döner, kalan ısı gezginin sistemlerini sıcak tutar.\n\n110 W × 24 sa ≈ 2,64 kWh/gün ≈ 139 telefon şarjı (19 Wh). Bilimsel etkinliklerde talep 900 W'a çıkabilir; farkı her biri ≈ 43 Ah'lik iki lityum iyon pil karşılar. En yüksek hız düz zeminde saatte 152 m: 105 m'lik bir futbol sahası ≈ 41 dk. MMRTG en az 14 yıl çalışacak şekilde tasarlandı, gücü her yıl birkaç yüzde azalır.\n\nSen olsan Mars'ta nereye sürerdin? Yorumlara yaz 👇\n\nAnimasyon şematiktir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: NASA JPL Mars 2020 basın kiti (Power); NASA MMRTG Fact Sheet; NASA Science – Perseverance Rover Components.\n\n#kozmoslab #mars #perseverance #uzay #nükleerenerji #bilim #merak #shorts",
+ "etiketler": [
+  "perseverance",
+  "mars gezgini",
+  "mars rover",
+  "nükleer pil",
+  "mmrtg",
+  "uzay",
+  "mars",
+  "merak lab",
+  "kozmos lab",
+  "shorts"
+ ],
+ "kaynaklar": [
+  "NASA JPL – Mars 2020 Perseverance basın kiti, Power: 'about 110 watts (similar to a light bulb)'; '10.6 pounds (4.8 kilograms) of plutonium dioxide'; iki lityum iyon pil, her biri 'about 43 amp-hours'; talep geçici olarak arttığında piller kullanılır; güç talebi bilimsel etkinliklerde 900 W'a çıkabilir; MMRTG 'expected to operate for at least 14 years'; fazla ısı araçları doğru sıcaklıkta tutar",
+  "NASA MMRTG Fact Sheet (2020): fırlatmada ≈ 110 W elektrik, yakıt başlangıçta ≈ 2.000 W ısı verir, sistem verimi %6 (BOL)",
+  "NASA Science – Perseverance Rover Components: 'top speed on flat, hard ground is just under 0.1 mph (152 meters per hour)'",
+  "Telefon şarjı ≈ 19 Wh (5.000 mAh × 3,85 V, #87 KZ_MRK_87_POWERBANK); futbol sahası 105 m (FIFA önerisi, #92 ile aynı)",
+  "Hesap: 110 × 24 = 2.640 Wh; 2.640 ÷ 19 ≈ 139; 110 ÷ 2.000 = %5,5 ≈ %6; 105 ÷ 152 × 60 ≈ 41 dk"
+ ],
+ "lisans": {
+  "muzik": "özgün, kodla sentez (numpy) atmosfer + efektler, telif yok",
+  "gorsel": "kodla üretilmiş özgün 3D animasyon (three.js); gezegen dokuları kodla üretildi (kara maskesi: global-land-mask/GLOBE, kamu malı veri)",
+  "ses": "Google Gemini TTS (onaylı ses kütüphanesi), yapay zekâ sesi"
+ },
+ "kaynak_dosya": "/opt/aesun/video_bekleyen/KZ_MRK_100_ROVER.mp4",
+ "kaynak_url": "https://raw.githubusercontent.com/ekinciomer-ai/aesun/video-onizleme/KZ_MRK_100_ROVER.mp4"
+}

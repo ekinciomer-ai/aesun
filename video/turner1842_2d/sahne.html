@@ -84,7 +84,7 @@ function person(x,y,s,o){o=Object.assign({robe:'#3f6b4a',robe2:null,skin:SKIN,he
 
 // ---------- başlık, sayaç, altyazı ----------
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const LATW=['new','york','times','adolph','ochs','greenwich'];const trU=s=>s.split(' ').map(w=>LATW.some(a=>w.toLowerCase().replace(/[^a-z]/g,'').startsWith(a))?w.toUpperCase():w.replace(/i/g,'İ').replace(/ı/g,'I').toUpperCase()).join(' ');
+const LATW=['new','york','times','adolph','ochs','greenwich','tate','britain'];const trU=s=>s.split(' ').map(w=>LATW.some(a=>w.toLowerCase().replace(/[^a-z]/g,'').startsWith(a))?w.toUpperCase():w.replace(/i/g,'İ').replace(/ı/g,'I').toUpperCase()).join(' ');
 function baslik(s,ts,op){const a=ease(ts/0.4)*op;let o='';let y=210;
  if(s.etiket){const w=s.etiket.length*21+50;o+=`<g opacity="${a}"><rect x="${540-w/2}" y="${y-48}" width="${w}" height="56" rx="14" fill="${INK}"/><text x="540" y="${y-10}" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="34" fill="${GOLD}">${esc(s.etiket)}</text></g>`;y+=78}
  const t1=trU(s.b1),t2=trU(s.b2),f1=Math.min(96,1750/Math.max(10,t1.length)),f2=Math.min(84,1650/Math.max(10,t2.length));
@@ -463,9 +463,9 @@ const SAHNE={
  soru(ts,u,t){return `<rect x="-10" y="420" width="1100" height="1000" fill="#c9d3d8"/>`+waves(1180,t,SEA2)+sovale(360,1360,0.9,`<rect x="-150" y="-120" width="300" height="220" fill="#fbf6e8" stroke="${INK}" stroke-width="4"/>`)+qmark(780,900,0.9,t)},
  sergi(ts,u,t){return room('#e8dcc0')+person(300,1260,0.95*pop(ts/0.4),{robe:'#3a3a44',head:'x',hair:'curly',a1:30,a2:-70,mouth:'smile'})+sovale(700,1380,1.05,`<rect x="-150" y="-120" width="300" height="220" fill="#cfc8b8" stroke="${INK}" stroke-width="4"/>`+g(0,0,0.24,girdapT(0,0,1,t)))+firca(470,1060,1,-30+Math.sin(t*4)*10)+yaprakT(780,660,0.32*pop((ts-0.3)/0.4),'LONDRA','1842','',RED)},
  girdap(ts,u,t){return `<rect x="-10" y="420" width="1100" height="1000" fill="#b9b3a6"/>`+girdapT(540,920,1.25*pop(ts/0.5),t)+vapurT(560,960,0.35,t)},
- direk(ts,u,t){return `<rect x="-10" y="420" width="1100" height="1000" fill="#9fa8b0"/>`+waves(1260,t,SEA2)+direkT(540,1290,1,t)+yagmurT(60,1020,440,1250,t,'#eef3f4')+(ts>1.8?dakika(850,680,0.8*pop((ts-1.8)/0.4),'4 sa').replace("4 sa'","4 sa"):'')},
- suphe(ts,u,t){return `<rect x="-10" y="420" width="1100" height="1000" fill="#9fa8b0"/>`+g(540,1290,0.7,direkT(0,0,1,t),0,0.55)+person(880,1280,0.7,{robe:'#5c8aa8',head:'x',hair:'curly',glasses:true,a1:20,a2:-100,mouth:'o'})+(ts>1.0?stamp(480,820,0.8*pop((ts-1.0)/0.4),'KANITSIZ'):'')},
- elestiri(ts,u,t){return room('#e8dcc0')+cerceveT(540,880,t)+kopukT(300,1300,1,t)+kovaT(780,1300,1*pop((ts-0.8)/0.4))},
+ direk(ts,u,t){return `<rect x="-10" y="420" width="1100" height="1000" fill="#9fa8b0"/>`+waves(1260,t,SEA2)+direkT(540,1290,1,t)+yagmurT(60,1020,440,1250,t,'#eef3f4')+(ts>3.3?dakika(850,680,0.8*pop((ts-3.3)/0.4),'4 sa').replace("4 sa'","4 sa"):'')},
+ suphe(ts,u,t){return `<rect x="-10" y="420" width="1100" height="1000" fill="#9fa8b0"/>`+g(540,1290,0.7,direkT(0,0,1,t),0,0.55)+person(880,1280,0.7,{robe:'#5c8aa8',head:'x',hair:'curly',glasses:true,a1:20,a2:-100,mouth:'o'})+(ts>2.2?stamp(480,820,0.8*pop((ts-2.2)/0.4),'KANITSIZ'):'')},
+ elestiri(ts,u,t){return room('#e8dcc0')+cerceveT(540,880,t)+kopukT(300,1300,1,t)+(ts>1.9?kovaT(780,1300,1*pop((ts-1.9)/0.4)):'')},
  cevap(ts,u,t){return `<rect x="-10" y="420" width="1100" height="1000" fill="#c9d3d8"/>`+waves(1250,t,SEA2)+person(260,1260,0.9,{robe:'#3a3a44',head:'x',hair:'curly',a1:40,a2:-110,mouth:'laugh'})+balonT(640,780,0.85*pop(ts/0.4),'Keşke içinde','olsalardı!')},
  muze(ts,u,t){return room('#efe6d2')+duvarT(540,860,1.15*pop(ts/0.4),t)+person(300,1330,0.6,{robe:'#6f8a4f',head:'x',hair:'curly',a1:10,a2:-10})+person(780,1330,0.6,{robe:'#b8442e',head:'scarf',a1:10,a2:-10})+yaprakT(900,1140,0.0,'','','')},
  final(ts,u,t){return room('#e8dcc0')+sovale(380,1380,0.95,`<rect x="-150" y="-120" width="300" height="220" fill="#cfc8b8" stroke="${INK}" stroke-width="4"/>`+g(0,0,0.24,girdapT(0,0,1,t)))+qmark(780,900,0.9,t)}

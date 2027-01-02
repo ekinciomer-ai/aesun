@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2027-01-02T18:59+03:00",
+ "olusturma": "2027-01-02T19:09+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -79,7 +79,7 @@
    "seri_dagilimi": {
     "Gündem + Tarih": 1,
     "İnanç & Kültür Tarihi": 1,
-    "Frase del Día": 1
+    "İnanç + Tarih": 1
    },
    "durdurulan": [
     "Tablo Serisi"
@@ -388,7 +388,7 @@
    "neden": "son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir",
    "olculen": 17,
    "erken": 3,
-   "medyan_48sa": 404,
+   "medyan_48sa": 405,
    "tutma_orani": 29,
    "izlenme_yuzde": 55,
    "en_iyi": {
@@ -652,13 +652,16 @@
    "kanal": "Estudio Antiguo",
    "seri": "İnanç + Tarih",
    "karar": "DENE",
-   "neden": "0 ölçülmüş video var, karar için en az 3 gerekli",
-   "olculen": 0,
-   "erken": 2,
-   "medyan_48sa": null,
-   "tutma_orani": null,
+   "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
+   "olculen": 1,
+   "erken": 1,
+   "medyan_48sa": 27,
+   "tutma_orani": 0,
    "izlenme_yuzde": null,
-   "en_iyi": null
+   "en_iyi": {
+    "baslik": "¿Por qué los musulmanes entierran el mismo día? | Ritos funerarios #1 #shorts",
+    "i48": 27
+   }
   },
   {
    "kanal": "Kozmos Lab",
@@ -763,7 +766,7 @@
    "neden": "videoların %58'i tuttu (eşik 253 izlenme / 48 sa)",
    "olculen": 12,
    "erken": 3,
-   "medyan_48sa": 364,
+   "medyan_48sa": 362,
    "tutma_orani": 58,
    "izlenme_yuzde": 56,
    "en_iyi": {
@@ -1120,7 +1123,7 @@
    "izlenme_yuzde": 46,
    "en_iyi": {
     "baslik": "Kombi neden su damlatır? Bozuk olmayabilir! #shorts",
-    "i48": 800
+    "i48": 801
    },
    "kaydirmadan_izleme_yuzde": 39
   },
@@ -1159,7 +1162,7 @@
    "neden": "videoların %83'i tuttu (eşik 681 izlenme / 48 sa)",
    "olculen": 6,
    "erken": 3,
-   "medyan_48sa": 1630,
+   "medyan_48sa": 1628,
    "tutma_orani": 83,
    "izlenme_yuzde": 59,
    "en_iyi": {
@@ -1350,7 +1353,7 @@
    "karar": "DURDUR",
    "neden": "son 3 videonun hiçbiri tutmadı, tutma oranı %0",
    "olculen": 4,
-   "erken": 3,
+   "erken": 4,
    "medyan_48sa": 187,
    "tutma_orani": 0,
    "izlenme_yuzde": 33,
@@ -1893,18 +1896,18 @@
   }
  ],
  "esikler": {
-  "Kozmos Lab": 253,
-  "Antik Stüdyo": 637,
-  "LVL MAX": 3315,
-  "Nasıl Yapıldı": 261,
-  "Camino Salvaje": 50,
-  "TL_TR": 50,
   "Estudio Antiguo": 238,
-  "Kozmos Lab TR": 681,
-  "Ancient Studio": 219,
+  "Kozmos Lab": 253,
   "Yolu Seç !": 75573,
+  "Nasıl Yapıldı": 261,
+  "TL_TR": 50,
+  "LVL MAX": 3315,
+  "Camino Salvaje": 50,
+  "Kozmos Lab TR": 681,
   "Wild Path": 50,
-  "Ömür Dediğin": 285
+  "Ömür Dediğin": 285,
+  "Ancient Studio": 219,
+  "Antik Stüdyo": 637
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1950,7 +1953,7 @@
    },
    "18:00": {
     "n": 28,
-    "medyan": 276
+    "medyan": 278
    },
    "19:00": {
     "n": 22,
@@ -2011,6 +2014,10 @@
    "01:00": {
     "n": 1,
     "medyan": 8
+   },
+   "03:00": {
+    "n": 1,
+    "medyan": 27
    },
    "14:00": {
     "n": 1,
@@ -2110,7 +2117,7 @@
    },
    "16:00": {
     "n": 8,
-    "medyan": 324
+    "medyan": 322
    },
    "17:00": {
     "n": 1,
@@ -2934,7 +2941,7 @@
   "Ancient Studio: son 6 Short'tan 1 tanesi tuttu (eşik 219 izlenme / 48 sa).",
   "Antik Stüdyo: son 6 Short'tan 0 tanesi tuttu (eşik 637 izlenme / 48 sa).",
   "Camino Salvaje: son 6 Short'tan 0 tanesi tuttu (eşik 50 izlenme / 48 sa).",
-  "Estudio Antiguo: son 6 Short'tan 2 tanesi tuttu (eşik 238 izlenme / 48 sa).",
+  "Estudio Antiguo: son 6 Short'tan 1 tanesi tuttu (eşik 238 izlenme / 48 sa).",
   "Kozmos Lab: son 6 Short'tan 3 tanesi tuttu (eşik 253 izlenme / 48 sa).",
   "Kozmos Lab TR: son 6 Short'tan 4 tanesi tuttu (eşik 681 izlenme / 48 sa).",
   "LVL MAX: son 6 Short'tan 0 tanesi tuttu (eşik 3315 izlenme / 48 sa).",

@@ -1,0 +1,260 @@
+{
+ "kod": "KZ_MRK_101_BEYIN",
+ "no": "MERAK #101",
+ "tema": "acik",
+ "ses": "charon",
+ "ses_modu": "enerji",
+ "soru": {
+  "ust": "MERAK LAB",
+  "t": "BEYNİN<br><i>KAÇ VAT?</i>"
+ },
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "beyin",
+   "p": {
+    "mod": "soru"
+   },
+   "metin": "Şu an bu videoyu izleyen beynin, kaç vatlık bir ampul kadar enerji yakıyor? Tahminini aklında tut.",
+   "ekran": []
+  },
+  {
+   "id": "s02",
+   "sahne": "beyin",
+   "p": {
+    "mod": "guc",
+    "kart": 57
+   },
+   "metin": "Cevap şaşırtıcı: yaklaşık yirmi vat. İki tane LED ampulden biraz fazla.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "BEYİN",
+     "say": 20,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": "W",
+     "k": "yirmi"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ 2 LED ampul 💡",
+     "k": "LED"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "sahne": "beyin",
+   "p": {
+    "mod": "kutle",
+    "kart": 57
+   },
+   "metin": "Beyin, vücut ağırlığının yalnızca yüzde ikisi kadardır.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "KÜTLE",
+     "say": 2,
+     "dec": 0,
+     "on": "%",
+     "ek": "",
+     "k": "ikisi"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "sahne": "beyin",
+   "p": {
+    "mod": "pay",
+    "kart": 57
+   },
+   "metin": "Ama vücudun harcadığı enerjinin yüzde yirmisini tek başına yer; gram başına kastan on kat pahalı.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "ENERJİ",
+     "say": 20,
+     "dec": 0,
+     "on": "%",
+     "ek": "",
+     "k": "yirmisini"
+    },
+    {
+     "tip": "etiket",
+     "y": "gram başına 10 × kas 💪",
+     "k": "kastan"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "sahne": "beyin",
+   "p": {
+    "mod": "kiyas",
+    "kart": 57
+   },
+   "metin": "Bütün vücudun yaklaşık yüz vat; yani her beş vattan biri beynine gider.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "VÜCUT",
+     "say": 100,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": "W",
+     "k": "yüz"
+    },
+    {
+     "tip": "etiket",
+     "y": "5 vattan 1'i beyne 🧠",
+     "k": "beş"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "sahne": "beyin",
+   "p": {
+    "mod": "gun",
+    "kart": 57
+   },
+   "metin": "Yirmi vat çarpı yirmi dört saat: günde dört yüz seksen vatsaat.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "20 W <em>×</em> 24 sa",
+     "k": "çarpı"
+    },
+    {
+     "tip": "sayi",
+     "ust": "GÜNDE",
+     "say": 480,
+     "dec": 0,
+     "on": "",
+     "ek": "Wh",
+     "k": "seksen"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "sahne": "beyin",
+   "p": {
+    "mod": "telefon",
+    "kart": 57
+   },
+   "metin": "Bu, her gün yaklaşık yirmi beş telefonu doldurmaya yeter.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "480 Wh <em>÷</em> 19 Wh",
+     "k": "her"
+    },
+    {
+     "tip": "sayi",
+     "ust": "TELEFON",
+     "say": 25,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": "",
+     "k": "yirmi"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "sahne": "beyin",
+   "p": {
+    "mod": "yil",
+    "kart": 57
+   },
+   "metin": "Bir yılda yüz yetmiş beş kilovatsaat: neredeyse bir buzdolabının yıllık tüketimi.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "YILDA",
+     "say": 175,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": "kWh",
+     "k": "yüz"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ 1 buzdolabı (181 kWh) 🧊",
+     "k": "buzdolabının"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "sahne": "beyin",
+   "p": {
+    "mod": "super",
+    "kart": 57
+   },
+   "metin": "Benzer hızda hesap yapan bir süper bilgisayar ise yirmi megavat ister: beynin tam bir milyon katı.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "SÜPER BİLGİSAYAR",
+     "say": 20,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": "MW",
+     "k": "yirmi"
+    },
+    {
+     "tip": "etiket",
+     "y": "× 1.000.000 ⚡",
+     "k": "milyon"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "sahne": "beyin",
+   "p": {
+    "mod": "son",
+    "kart": 61
+   },
+   "metin": "Cevap: yaklaşık yirmi vat. Belki de en tasarruflu bilgisayar kafanın içinde. Sence yapay zekâ bu verime yetişir mi? Yorumlara yaz.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "≈ 20 W 🧠",
+     "k": "Cevap:"
+    },
+    {
+     "tip": "etiket",
+     "y": "Yorumlara yaz 👇",
+     "k": "Yorumlara"
+    }
+   ]
+  }
+ ],
+ "yayin": {
+  "baslik": "Beynin kaç vatla çalışıyor? 🧠 #shorts",
+  "aciklama": "PNAS'ta yayımlanan 'Brain power' (Balasubramanian, 2021) makalesine göre insan beyni yaklaşık 20 W ile çalışır: vücut ağırlığının %2'si, ama metabolik yükün %20'si; gram başına kastan 10 kat pahalı.\n\nVücudun tamamı ≈ 100 W (2.000 kcal/gün ≈ 97 W) → her 5 vattan 1'i beyne. 20 W × 24 sa = 480 Wh/gün ≈ 25 telefon şarjı (19 Wh). Yılda ≈ 175 kWh: yılda ≈ 181 kWh harcayan bir buzdolabı kadar. NIST'e göre beyin bir exaflop eşdeğerini 20 W ile yapar; Frontier süper bilgisayarı exaflop için ≈ 20 MW, yani bir milyon kat güç ister.\n\nBeyin ile bilgisayar karşılaştırması yaklaşıktır; beyin elektrik değil besinlerden gelen kimyasal enerji kullanır. Sağlık tavsiyesi değildir.\n\nSence yapay zekâ bu verime yetişir mi? Yorumlara yaz 👇\n\nAnimasyon şematiktir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: Balasubramanian, PNAS 118(32) 2021 'Brain power'; NIST Taking Measure (A. Madhavan, 2023); Avrupa Komisyonu buzdolabı ortalaması (181 kWh/yıl).\n\n#kozmoslab #beyin #enerji #süperbilgisayar #yapayzeka #bilim #merak #shorts",
+  "etiketler": [
+   "beyin kaç watt",
+   "beyin enerjisi",
+   "süper bilgisayar",
+   "yapay zeka enerji",
+   "enerji",
+   "biyoloji",
+   "fizik",
+   "merak lab",
+   "kozmos lab",
+   "shorts"
+  ]
+ },
+ "kaynaklar": [
+  "Balasubramanian V., 'Brain power', PNAS 118(32) e2107022118 (2021): beyin '∼20 W' enerji bütçesiyle çalışır; 'The human brain is just 2% of the body's weight, but 20% of its metabolic load'; gram başına kastan 10 kat pahalı",
+  "NIST Taking Measure, A. Madhavan (15.03.2023): beyin bir exaflop eşdeğerini 'just 20 watts' ile yapar; Oak Ridge Frontier süper bilgisayarı exaflop için 'a million times more power — 20 megawatts' ister",
+  "Vücut ≈ 97 W (2.000 kcal/gün, #53 KZ_MRK_53_WATT); LED ampul 9 W (#47 KZ_MRK_47_LED); buzdolabı 181 kWh/yıl (Avrupa Komisyonu, #26); telefon şarjı ≈ 19 Wh (#87)",
+  "Hesap: 20 × 24 = 480 Wh; 480 ÷ 19 ≈ 25; 20 × 8.760 = 175,2 kWh; 20 MW ÷ 20 W = 1.000.000; 20 ÷ 97 ≈ %21 ≈ 1/5; 20 ÷ 9 ≈ 2,2 LED"
+ ]
+}

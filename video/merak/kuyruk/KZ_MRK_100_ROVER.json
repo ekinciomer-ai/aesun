@@ -1,0 +1,265 @@
+{
+ "kod": "KZ_MRK_100_ROVER",
+ "no": "MERAK #100",
+ "tema": "acik",
+ "ses": "charon",
+ "ses_modu": "uzay",
+ "soru": {
+  "ust": "MERAK LAB",
+  "t": "MARS GEZGİNİ<br><i>KAÇ VAT?</i>"
+ },
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "rover",
+   "p": {
+    "mod": "soru"
+   },
+   "metin": "Mars'taki gezgin Perseverance, tek bir ampul kadar elektrikle koca gezegeni nasıl dolaşıyor? Tahminini aklında tut.",
+   "ekran": []
+  },
+  {
+   "id": "s02",
+   "sahne": "rover",
+   "p": {
+    "mod": "guc",
+    "kart": 57
+   },
+   "metin": "Nükleer pili yalnızca yüz on vat elektrik üretir; eski bir ampul kadar.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "ELEKTRİK",
+     "say": 110,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": "W",
+     "k": "yüz"
+    },
+    {
+     "tip": "etiket",
+     "y": "≈ 1 ampul 💡",
+     "k": "ampul"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "sahne": "rover",
+   "p": {
+    "mod": "isi",
+    "kart": 57
+   },
+   "metin": "İçinde dört virgül sekiz kilo plütonyum var; bozunurken yaklaşık iki bin vat ısı verir.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "PLÜTONYUM",
+     "say": 4.8,
+     "dec": 1,
+     "on": "",
+     "ek": "kg",
+     "k": "dört"
+    },
+    {
+     "tip": "sayi",
+     "ust": "ISI",
+     "say": 2000,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": "W",
+     "k": "iki"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "sahne": "rover",
+   "p": {
+    "mod": "verim",
+    "kart": 57
+   },
+   "metin": "Bu ısının yalnızca yüzde altısı elektriğe döner; kalanı gezgini Mars'ın ayazında sıcak tutar.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "VERİM",
+     "say": 6,
+     "dec": 0,
+     "on": "%",
+     "ek": "",
+     "k": "altısı"
+    },
+    {
+     "tip": "etiket",
+     "y": "kalan ısı = kalorifer 🔥",
+     "k": "kalanı"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "sahne": "rover",
+   "p": {
+    "mod": "gun",
+    "kart": 57
+   },
+   "metin": "Yüz on vat çarpı yirmi dört saat: günde yaklaşık iki virgül altı kilovatsaat.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "110 W <em>×</em> 24 sa",
+     "k": "çarpı"
+    },
+    {
+     "tip": "sayi",
+     "ust": "GÜNDE",
+     "say": 2.64,
+     "dec": 2,
+     "on": "≈ ",
+     "ek": "kWh",
+     "k": "iki"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "sahne": "rover",
+   "p": {
+    "mod": "telefon",
+    "kart": 57
+   },
+   "metin": "Bu, her gün yaklaşık yüz otuz dokuz telefonu doldurmaya yeter.",
+   "ekran": [
+    {
+     "tip": "formul",
+     "y": "2.640 Wh <em>÷</em> 19 Wh",
+     "k": "her"
+    },
+    {
+     "tip": "sayi",
+     "ust": "TELEFON",
+     "say": 139,
+     "dec": 0,
+     "on": "≈ ",
+     "ek": "",
+     "k": "yüz"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "sahne": "rover",
+   "p": {
+    "mod": "pil",
+    "kart": 57
+   },
+   "metin": "Bilimsel deneylerde gezgin dokuz yüz vata kadar çeker; aradaki farkı iki büyük pil karşılar.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "EN ÇOK",
+     "say": 900,
+     "dec": 0,
+     "on": "",
+     "ek": "W",
+     "k": "dokuz"
+    },
+    {
+     "tip": "etiket",
+     "y": "2 pil × 43 Ah 🔋",
+     "k": "pil"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "sahne": "rover",
+   "p": {
+    "mod": "hiz",
+    "kart": 57
+   },
+   "metin": "Hızı da tasarruflu: saatte en fazla yüz elli iki metre. Bir futbol sahasını kırk bir dakikada geçer.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "EN YÜKSEK HIZ",
+     "say": 152,
+     "dec": 0,
+     "on": "",
+     "ek": "m/sa",
+     "k": "yüz"
+    },
+    {
+     "tip": "etiket",
+     "y": "105 m saha ≈ 41 dk ⚽",
+     "k": "futbol"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "sahne": "rover",
+   "p": {
+    "mod": "omur",
+    "kart": 57
+   },
+   "metin": "Pil en az on dört yıl çalışacak şekilde tasarlandı; her yıl biraz zayıflar.",
+   "ekran": [
+    {
+     "tip": "sayi",
+     "ust": "TASARIM ÖMRÜ",
+     "say": 14,
+     "dec": 0,
+     "on": "≥ ",
+     "ek": "yıl",
+     "k": "on"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "sahne": "rover",
+   "p": {
+    "mod": "son",
+    "kart": 61
+   },
+   "metin": "Cevap: bir ampul kadar güç, ama hiç sönmeyen bir ampul. Sen olsan Mars'ta nereye sürerdin? Yorumlara yaz.",
+   "ekran": [
+    {
+     "tip": "etiket",
+     "y": "110 W · gece gündüz ☢️",
+     "k": "Cevap:"
+    },
+    {
+     "tip": "etiket",
+     "y": "Yorumlara yaz 👇",
+     "k": "Yorumlara"
+    }
+   ]
+  }
+ ],
+ "yayin": {
+  "baslik": "Mars gezgini bir ampul kadar elektrikle nasıl çalışır? 🔴 #shorts",
+  "aciklama": "NASA'ya göre Perseverance'ın nükleer güç kaynağı (MMRTG) görevin başında yaklaşık 110 W elektrik üretir: bir ampul kadar. İçinde 4,8 kg plütonyum dioksit var; bozunma ısısı ≈ 2.000 W, bunun ≈ %6'sı termoelektrik yolla elektriğe döner, kalan ısı gezginin sistemlerini sıcak tutar.\n\n110 W × 24 sa ≈ 2,64 kWh/gün ≈ 139 telefon şarjı (19 Wh). Bilimsel etkinliklerde talep 900 W'a çıkabilir; farkı her biri ≈ 43 Ah'lik iki lityum iyon pil karşılar. En yüksek hız düz zeminde saatte 152 m: 105 m'lik bir futbol sahası ≈ 41 dk. MMRTG en az 14 yıl çalışacak şekilde tasarlandı, gücü her yıl birkaç yüzde azalır.\n\nSen olsan Mars'ta nereye sürerdin? Yorumlara yaz 👇\n\nAnimasyon şematiktir. 3D animasyon ve ses tasarımı kodla üretilmiştir; seslendirme yapay zekâ sesidir.\n\nKaynaklar: NASA JPL Mars 2020 basın kiti (Power); NASA MMRTG Fact Sheet; NASA Science – Perseverance Rover Components.\n\n#kozmoslab #mars #perseverance #uzay #nükleerenerji #bilim #merak #shorts",
+  "etiketler": [
+   "perseverance",
+   "mars gezgini",
+   "mars rover",
+   "nükleer pil",
+   "mmrtg",
+   "uzay",
+   "mars",
+   "merak lab",
+   "kozmos lab",
+   "shorts"
+  ]
+ },
+ "kaynaklar": [
+  "NASA JPL – Mars 2020 Perseverance basın kiti, Power: 'about 110 watts (similar to a light bulb)'; '10.6 pounds (4.8 kilograms) of plutonium dioxide'; iki lityum iyon pil, her biri 'about 43 amp-hours'; talep geçici olarak arttığında piller kullanılır; güç talebi bilimsel etkinliklerde 900 W'a çıkabilir; MMRTG 'expected to operate for at least 14 years'; fazla ısı araçları doğru sıcaklıkta tutar",
+  "NASA MMRTG Fact Sheet (2020): fırlatmada ≈ 110 W elektrik, yakıt başlangıçta ≈ 2.000 W ısı verir, sistem verimi %6 (BOL)",
+  "NASA Science – Perseverance Rover Components: 'top speed on flat, hard ground is just under 0.1 mph (152 meters per hour)'",
+  "Telefon şarjı ≈ 19 Wh (5.000 mAh × 3,85 V, #87 KZ_MRK_87_POWERBANK); futbol sahası 105 m (FIFA önerisi, #92 ile aynı)",
+  "Hesap: 110 × 24 = 2.640 Wh; 2.640 ÷ 19 ≈ 139; 110 ÷ 2.000 = %5,5 ≈ %6; 105 ÷ 152 × 60 ≈ 41 dk"
+ ]
+}

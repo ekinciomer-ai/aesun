@@ -27,8 +27,8 @@ Yayınlanan ya da üretilen bölüm "Durum" sütununa yazılır. Aynı mekanizma
 | 21 | Termostatik radyatör vanası | Elektriksiz sıcaklığı nasıl ayarlar | planlı 1.01.2027 18:15 (31.12 toplu onayda 19:00 yerine bu saate kondu) |
 | 22 | Marş motoru | 2 saniyede dev motoru kim döndürür | planlı 2.01.2027 11:45 (13:00 baraj videosuyla doluydu) |
 | 23 | Şerit metre | Bırakınca neden fırlayıp geri sarılır | planlı 2.01.2027 18:15 (19:30 baraj videosuyla doluydu) |
-| 24 | Mürekkep püskürtmeli yazıcı | Noktaları saç telinden ince nasıl atar | üretimde (2.01.2027) |
-| 25 | Hidrolik direksiyon | Tek parmakla teker nasıl döner | üretimde (2.01.2027) |
+| 24 | Mürekkep püskürtmeli yazıcı | Noktaları saç telinden ince nasıl atar | hazır, yükleme kuyruğunda: 18.01.2027 11:45 (3–17 Ocak kanal sınırı dolu) |
+| 25 | Hidrolik direksiyon | Tek parmakla teker nasıl döner | hazır, yükleme kuyruğunda: 18.01.2027 18:15 (3–17 Ocak kanal sınırı dolu) |
 | 26 | Telefonun titreşimi | Cebinde titreyen minik ağırlık | |
 | 27 | Termostat (araç) | Motoru serin tutan mum | |
 | 28 | Hava kompresörü | Havayı kim sıkıştırır | |

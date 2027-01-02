@@ -62,7 +62,7 @@ def katman(L, f, k):
         g = Q(('saniyenin',), 0, .3); h = Q('kaynar', 0, .7); evre(L, k['p'], B(.2)); damga(L, 'ISITICI YANAR', KIR, B(.1, .3) * (s < g - .05), 80, 104); damga(L, 'SANİYENİN MİLYONDA BİRİ', SARI, B(g, .3) * (s < h - .05), 80, 80); damga(L, 'KABARCIK DOĞAR', BEY, B(h, .3), 80, 100)
     elif i == 5:
         g = Q(('fırla',), 0, .8); evre(L, k['p'], cik); damga(L, 'KABARCIK İTER', BEY, B(.1, .3) * (s < g - .05), 80, 104); damga(L, 'DAMLA FIRLAR!', CYN, B(g, .3), 80, 108); x, y = N('kab'); q = B(.35 * d, .3) * (s < g); q > 0 and [L.ciz(lambda c, e=e: okdik(c, x + e, y + 20, y + 190, q, SARI, t)) for e in (-150, 150)]
-        if k['p'] > .44: z = s - g; 0 < z < 1 and patlama(L, 'PAT!', 800, 1240, z, 104)
+        if k['p'] > .44: z = s - g; 0 < z < 1 and patlama(L, 'PAT!', 850, 960, z, 100)
     elif i == 6:
         g = Q('mürekkep', 0, .5); h = Q(('delik', 'sıra'), 0, .8); evre(L, k['p'], cik); damga(L, 'KABARCIK SÖNER', BEY, B(.1, .3) * (s < g - .05), 80, 100); damga(L, 'YENİ MÜREKKEP DOLAR', CYN, B(g, .3) * (s < h - .05), 80, 86); damga(L, 'DELİK YENİDEN HAZIR', YES, B(h, .3), 80, 88)
     elif i == 7:

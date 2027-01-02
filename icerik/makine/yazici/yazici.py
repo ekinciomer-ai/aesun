@@ -9,13 +9,13 @@ q0 = Q(0, ('yazıcı', 'içinde'), 0 if Q(0, 'bu', 0, 0) < .1 else 1, .5); q1 = 
 QR = [Q(8, a, 0, v) for a, v in (('mavi', .35), ('pembe', .42), ('sarı', .48), ('siyah', .55))]; q8 = Q(8, 'gözün', 0, .75); q9 = Q(9, ('bu',), 0, .5); q10 = Q(10, ('menüden', 'yazıcının'), 0, .7); q11 = Q(11, ('düğmesinden', 'önce'), 0, .4)
 def ham(t):
     """set 0 oda · 1 kafa kesiti · 2 kartuş · 3 yazıcının içi · 4 renk noktaları · 5 saç ve delik · 6 havya ve iğne · 7 çizgili çıktı | p: damla döngüsü 0-1 · g: kafa geçişi sayısı · ck: fotoğrafın çıkışı · fis: fiş · park: kafanın parkı · tem: temizlik"""
-    i, u, s = seg(t); d = dict(i=i, u=u, s=s, set=1, p=0., g=0., ck=1., fis=0., park=0., tem=0., n=0., ter=0., uz=0., sars=0.)
+    i, u, s = seg(t); d = dict(i=i, u=u, s=s, set=1, p=0., g=0., ck=1., fis=0., park=0., tem=0., n=0., ter=0., uz=0., sars=0., uc=-1.)
     if i == 0: d.update(set=0, ck=sm(-.12, .5, u))
     elif i == 1: d.update(set=3, g=4.29 + .26 * u)
     elif i == 2: d.update(set=2)
     elif i == 4: d.update(p=ara_(u, q4 - .02, 0., q4 + .10, .07, q4b - .05, .09, 1., .22))
-    elif i == 5: d.update(p=ara_(u, 0., .22, q5b - .08, .36, q5b + .04, .46, 1., .80))
-    elif i == 6: d.update(p=ara_(u, 0., .46, q6 - .06, .47, q6 + .10, .60, q6b - .05, .66, q6c - .02, .97, q6c + .05, 1.) if u < q6c + .06 else ((s - (q6c + .06) * D[6]) / 1.5) % 1.)
+    elif i == 5: d.update(p=ara_(u, 0., .22, q5b - .08, .36, q5b + .04, .46, 1., .465), uc=cl((u - q5b - .02) / max(.05, .97 - q5b)))
+    elif i == 6: d.update(p=ara_(u, 0., .46, q6 - .06, .47, q6 + .10, .60, q6b - .05, .66, q6c - .02, .97, q6c + .05, 1.) if u < q6c + .06 else ((s - (q6c + .06) * D[6]) / 1.5) % 1., uc=1. if u < q6c + .06 else -1.)
     elif i == 7: d.update(set=3, g=1 + s / .62)
     elif i == 8: d.update(set=4, uz=sm(q8 - .04, .97, u))
     elif i == 9: d.update(set=5 if u < q9 - .01 else 6, ter=(s - q9 * D[9]))
@@ -141,13 +141,15 @@ def kur(f):
     AN = {}
     if se == 1:
         for j, x in enumerate(XC):
-            p = d['p'] if j == 0 else ((d['p'] + (.33 if j == 1 else .66)) % 1. if i == 12 else 0.); isi, kb, zb, dz, lk = durum_(p); ISI[j]['Emission Strength'].default_value = 3.2 * isi; ISI[j]['Base Color'].default_value = (lerp(.45, 1, isi), .16, .05, 1)
+            p = d['p'] if j == 0 else ((d['p'] + (.33 if j == 1 else .66)) % 1. if i == 12 else 0.); isi, kb, zb, dz, lk = durum_(p); uc = d['uc']
+            if uc >= 0: dz = None if uc <= 0 or uc >= .9 else lerp(ZP - 3.4, 3.4, (uc / .9) ** 1.1); lk = sm(.88, 1, uc)
+            ISI[j]['Emission Strength'].default_value = 3.2 * isi; ISI[j]['Base Color'].default_value = (lerp(.45, 1, isi), .16, .05, 1)
             KBO[j].hide_render = kb < .01; tt_ = .25 * math.sin(t * 20) * kb; KBO[j].location = (x, .7, ZI); KBO[j].scale = (1.2 + 8.6 * kb ** .5 + tt_, .5 + 5.2 * kb ** .7, .4 + 10.2 * kb); AGZ[j].yaz(zb); DML[j].hide_render = UYD[j].hide_render = dz is None
             if dz is not None: w = (ZP - dz) / 19; DML[j].location = (x, .9, dz); DML[j].scale = (1, 1, 1 + .5 * (1 - w)); UYD[j].location = (x, .9, min(ZP - 1, dz + 8.5 - 2 * w))
-            leke = lk if p > .5 else (1. if (i == 6 or i == 12 and s > 1.5) else 0.); LKE[j].hide_render = leke < .02; LKE[j].location = (x, .9, 2.4); LKE[j].scale = (1.5 + 3.4 * leke, 1.5 + 3.0 * leke, 1)
+            leke = 1. if i == 6 or i == 12 and s > 1.3 else lk if p > .5 or uc >= 0 else 0.; LKE[j].hide_render = leke < .02; LKE[j].location = (x, .9, 2.4); LKE[j].scale = (1.5 + 3.4 * leke, 1.5 + 3.0 * leke, 1)
         ak = sm(.60, .64, d['p']) * (1 - sm(.93, .99, d['p'])) if i in (5, 6, 12) else 0.
         for k, o in enumerate(TN): o.location = YL_[k % 6](RN[k] + (d['p'] * 1.1 if i in (6, 12) else t * .03)); o.hide_render = o.location.z > 74; o.scale = (.6 + .8 * ak,) * 3
-        isi, kb, zb, dz, lk = durum_(d['p']); AN = dict(dep=(0, 0, 68), del_=(0, 0, ZP), isit=(0, -.3, ZI + .3), kab=(0, -3, ZI - 4 - 5 * kb), dam=(0, 0, dz if dz is not None else ZP - 2), giris=(10.5, 0, 46), del2=(AR * .5, 0, ZP), ort=C1)
+        isi, kb, zb, dz, lk = durum_(d['p']); dz = lerp(ZP - 3.4, 3.4, d['uc']) if d['uc'] > 0 else dz; AN = dict(dep=(0, 0, 68), del_=(0, 0, ZP), isit=(0, -.3, ZI + .3), kab=(0, -3, ZI - 4 - 5 * kb), dam=(0, 0, dz if dz is not None else ZP - 2), giris=(10.5, 0, 46), del2=(AR * .5, 0, ZP), ort=C1)
     if se == 2:
         for k, o in enumerate(D2): v = (k * .37 + t * 1.1) % 1.; o.location = (-8.1 + 1.2 * (k % 15), -4.2, 17.2 - 16 * v * v)
         AN = dict(ort=(0, -9, 42), dep=(-6, 0, 40), del_=(0, -5, 17.5))

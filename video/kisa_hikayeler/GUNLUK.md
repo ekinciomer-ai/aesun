@@ -58,3 +58,4 @@
 - 31.12: Müzik motoru aynı kartta hep hata verirse tarifi sadeleştir (tek çalgı + yaylı) ve `seed` değiştir; kh_13 böyle çıktı.
 - 01.01: Hazır çizimler kh_12'de: `ilm` (ilmek ilmek halı, yakınlaşır), `hali`, `kdg` (kırmızı düğüm), `dokuma` (sahneyi dokunmuş gösteren süzgeç), `TZ` (tezgâhın arkasından, çözgü ipleri arasından kişi), `araba`, `rulo`, `yumak`, `yol`/`ipYol`, `kar`. Tek kol çizerken `ks` değil `ki` + `yalnizKol` kullan (`ks` kolu siler).
 - 01.01: Sunucu işlemi sıra beklerken "Connection reset / Broken pipe" ile düşerse kapı reddi değildir: aynı işlemi yeniden gönder (havuzda varsa atlar).
+- 02.01: Hazır çizimler kh_13'te: `defter` (kapalı/açılan/arkadan, `ac` 0-1), `bos` (kesik çizgili çocuk yeri), `tahta` (karatahta), `gozluk` (burunda aşağı kayar), `tik`, `YK`+`ya` (on dört ak saçlı), `ks`'de `ara` (gövde ile kol arasına nesne). Yan yana duranlarda kalkan kolu herkes çizildikten sonra ayrıca çiz, yoksa komşunun arkasında kalır.

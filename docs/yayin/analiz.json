@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2027-01-02T07:06+03:00",
+ "olusturma": "2027-01-02T08:03+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -100,7 +100,7 @@
   "Kozmos Lab": {
    "gunluk_short_kotasi": 2,
    "seri_dagilimi": {
-    "Kozmos Lab · Inside the Body": 2
+    "Kozmos Lab · Science in 3D": 2
    },
    "durdurulan": [
     "Energy Sources",
@@ -757,11 +757,11 @@
    "kanal": "Kozmos Lab",
    "seri": "Kozmos Lab · Inside the Body",
    "karar": "ARTIR",
-   "neden": "videoların %50'i tuttu (eşik 253 izlenme / 48 sa)",
-   "olculen": 10,
-   "erken": 4,
-   "medyan_48sa": 331,
-   "tutma_orani": 50,
+   "neden": "videoların %55'i tuttu (eşik 253 izlenme / 48 sa)",
+   "olculen": 11,
+   "erken": 3,
+   "medyan_48sa": 280,
+   "tutma_orani": 55,
    "izlenme_yuzde": 56,
    "en_iyi": {
     "baslik": "Let's Build a Pair of Lungs From Scratch 🫁 #shorts",
@@ -1878,18 +1878,18 @@
   }
  ],
  "esikler": {
-  "Ömür Dediğin": 285,
-  "Ancient Studio": 219,
-  "Camino Salvaje": 50,
-  "TL_TR": 50,
-  "LVL MAX": 3315,
   "Antik Stüdyo": 637,
-  "Kozmos Lab TR": 681,
+  "Nasıl Yapıldı": 261,
+  "Ancient Studio": 219,
+  "LVL MAX": 3315,
   "Yolu Seç !": 75573,
   "Wild Path": 50,
+  "TL_TR": 50,
   "Estudio Antiguo": 238,
-  "Nasıl Yapıldı": 261,
-  "Kozmos Lab": 253
+  "Ömür Dediğin": 285,
+  "Camino Salvaje": 50,
+  "Kozmos Lab": 253,
+  "Kozmos Lab TR": 681
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -2094,8 +2094,8 @@
     "medyan": 1322
    },
    "16:00": {
-    "n": 7,
-    "medyan": 331
+    "n": 8,
+    "medyan": 312
    },
    "17:00": {
     "n": 1,
@@ -2914,7 +2914,7 @@
   "Antik Stüdyo: son 6 Short'tan 0 tanesi tuttu (eşik 637 izlenme / 48 sa).",
   "Camino Salvaje: son 6 Short'tan 0 tanesi tuttu (eşik 50 izlenme / 48 sa).",
   "Estudio Antiguo: son 6 Short'tan 2 tanesi tuttu (eşik 238 izlenme / 48 sa).",
-  "Kozmos Lab: son 6 Short'tan 2 tanesi tuttu (eşik 253 izlenme / 48 sa).",
+  "Kozmos Lab: son 6 Short'tan 3 tanesi tuttu (eşik 253 izlenme / 48 sa).",
   "Kozmos Lab TR: son 6 Short'tan 3 tanesi tuttu (eşik 681 izlenme / 48 sa).",
   "LVL MAX: son 6 Short'tan 0 tanesi tuttu (eşik 3315 izlenme / 48 sa).",
   "Nasıl Yapıldı: son 6 Short'tan 1 tanesi tuttu (eşik 261 izlenme / 48 sa).",
@@ -2936,7 +2936,7 @@
   "Estudio Antiguo · İnanç & Kültür Tarihi: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
   "Kozmos Lab · ASCII System Tour: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Kozmos Lab · Energy Sources: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
-  "Kozmos Lab · Kozmos Lab · Inside the Body: ARTIR — videoların %50'i tuttu (eşik 253 izlenme / 48 sa).",
+  "Kozmos Lab · Kozmos Lab · Inside the Body: ARTIR — videoların %55'i tuttu (eşik 253 izlenme / 48 sa).",
   "Kozmos Lab · Kozmos Lab · Science in 3D: ARTIR — videoların %62'i tuttu (eşik 253 izlenme / 48 sa).",
   "Kozmos Lab TR · 8-Bit Bilim: Hayatımızdaki Sistemler: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
   "Kozmos Lab TR · 8-Bit Bilim: Vücudumuzda Ne Oluyor?: ARTIR — videoların %100'i tuttu (eşik 681 izlenme / 48 sa).",

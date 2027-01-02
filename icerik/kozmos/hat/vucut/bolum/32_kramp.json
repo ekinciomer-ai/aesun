@@ -208,7 +208,7 @@
   "v3": {
    "tr": [
     "Krampta motor sinirler susmaz. Saniyede yaklaşık on beş kez ateş eder.",
-    "Kalsiyum hep içeride kalır. Lif gevşeyemez."
+    "Kalsiyum hücrenin içinde kalır, bu yüzden kas lifi gevşeyemez."
    ],
    "en": [
     "In a cramp, motor nerves keep firing, about fifteen times a second.",
@@ -272,6 +272,9 @@
      0,
      4.5
     ]
+   },
+   "yeniden": {
+    "1": "a"
    }
   },
   "v4": {
@@ -322,7 +325,7 @@
   "v9": {
    "tr": [
     "Kas yorulunca bu denge bozulabilir.",
-    "Ayak ucun aşağı bakınca baldırın kısalır, kiriş gevşer. Fren de zayıflar."
+    "Ayağın aşağı uzanınca baldır kısalır, kiriş gevşer ve fren zayıflar."
    ],
    "en": [
     "A tired muscle can lose that balance.",
@@ -368,6 +371,9 @@
      0,
      2.2
     ]
+   },
+   "yeniden": {
+    "1": "b"
    }
   },
   "v11": {
@@ -455,7 +461,7 @@
   },
   "v13": {
    "tr": [
-    "Karaciğer hastalarında kramp sık görülür.",
+    "Karaciğeri hasta olan kişilerde kramplar daha sık görülür.",
     "Susuz kalmak, gebelik ve bazı ilaçlar da krampa yol açabilir."
    ],
    "en": [
@@ -495,7 +501,10 @@
       "and some medicines"
      ]
     ]
-   ]
+   ],
+   "yeniden": {
+    "0": "a"
+   }
   },
   "v5": {
    "tr": [
@@ -548,7 +557,7 @@
   },
   "v6": {
    "tr": [
-    "Çözüm germek. Ayak ucunu kendine doğru çek.",
+    "Kası esneterek çözersin. Ayak ucunu kendine doğru çek.",
     "Kiriş gerilir, fren yeniden çalışır ve kas bırakır."
    ],
    "en": [
@@ -593,12 +602,15 @@
      "tik"
     ]
    ],
-   "yakin": false
+   "yakin": false,
+   "yeniden": {
+    "0": "b"
+   }
   },
   "v7": {
    "tr": [
     "Kramp, en fazla on dakika kadar sürer. Ayağa kalkıp üstüne basmak da işe yarayabilir.",
-    "Daha uzun sürerse ya da bacağın şiş ve uyuşuksa, doktora git."
+    "Kramp daha uzun sürüyorsa ya da bacağında şişlik ve uyuşma varsa, doktora git."
    ],
    "en": [
     "Most cramps end within ten minutes. Standing on that leg may help.",
@@ -647,7 +659,10 @@
      ],
      "#ff8a4a"
     ]
-   ]
+   ],
+   "yeniden": {
+    "1": "a"
+   }
   }
  }
 }

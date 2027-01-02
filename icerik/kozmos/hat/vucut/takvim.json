@@ -282,7 +282,7 @@
    "en": "2027-01-10 16:00",
    "durum": "render",
    "kaynak_denetimi": "tamam",
-   "not": "02.01: render sırasında (41'den sonra)."
+   "not": "02.01 akşam: render bitti, kurgu sürüyor."
   },
   {
    "no": "26",
@@ -291,9 +291,9 @@
    "gorunen": "Beynin termostatı yükselir, damarlar büzülür, titreme başlar",
    "tr": "2027-01-10 22:00",
    "en": "2027-01-11 00:00",
-   "durum": "uretimde",
+   "durum": "render",
    "kaynak_denetimi": "tamam",
-   "not": "02.01: TR ses TAMAM. Render: önce 42 (sinek, başka sohbet) gönderilecek; kozmos-vucut-render-42 koşmaya başlayınca 26'yı gönder. 42 hiç gönderilmediyse ve 03.01 08:00 geçtiyse bekleme, 26'yı gönder."
+   "not": "02.01 20:40: render sırasına gönderildi (42 koşuyor)."
   },
   {
    "no": "27",
@@ -346,9 +346,9 @@
    "gorunen": "Kornea sinirleri uyarılır, gözyaşı parçayı yıkar",
    "tr": "2027-01-13 12:00",
    "en": "2027-01-13 16:00",
-   "durum": "ses_bekliyor",
+   "durum": "uretimde",
    "kaynak_denetimi": "tamam",
-   "not": "02.01 öğle: sahneler tamam; TR ses geldi, v1_1 v3_0 v7_0 v7_1 a/b yeniden okunuyor (31_yeniden.json): seç, \"yeniden\" + metni yaz, tr_ses.py. Render sırası 30'dan sonra."
+   "not": "02.01 akşam: TR ses TAMAM. Render sırası 30'dan sonra."
   },
   {
    "no": "32",
@@ -357,9 +357,9 @@
    "gorunen": "Lifler gevşeyemez, kilitli kalır",
    "tr": "2027-01-13 22:00",
    "en": "2027-01-14 00:00",
-   "durum": "ses_bekliyor",
+   "durum": "uretimde",
    "kaynak_denetimi": "tamam",
-   "not": "02.01 öğle: sahneler tamam; TR ses geldi, v3_1 v6_0 v7_1 v9_1 v13_0 a/b yeniden okunuyor (32_yeniden.json): seç, \"yeniden\" + metni yaz, tr_ses.py. Render sırası 31'den sonra."
+   "not": "02.01 akşam: TR ses TAMAM. Render sırası 31'den sonra."
   },
   {
    "no": "33",
@@ -368,8 +368,9 @@
    "gorunen": "Diskin jöle merkezi taşar, sinire basar",
    "tr": "2027-01-14 12:00",
    "en": "2027-01-14 16:00",
-   "durum": "planli",
-   "kaynak_denetimi": "bekliyor"
+   "durum": "ses_bekliyor",
+   "kaynak_denetimi": "tamam",
+   "not": "02.01 akşam: metin + EN ses hazır, TR ses işi kuyrukta, sahneler kuruluyor."
   },
   {
    "no": "34",
@@ -378,8 +379,9 @@
    "gorunen": "Gözenek tıkanır, yağ ve bakteri birikir, şişer",
    "tr": "2027-01-14 22:00",
    "en": "2027-01-15 00:00",
-   "durum": "planli",
-   "kaynak_denetimi": "bekliyor"
+   "durum": "ses_bekliyor",
+   "kaynak_denetimi": "tamam",
+   "not": "02.01 akşam: metin + EN ses hazır, TR ses işi kuyrukta, sahneler sırada."
   },
   {
    "no": "35",

@@ -46,8 +46,49 @@
     "One tiny speck in your eye sets off an alarm in your brain.",
     "The front of your eye is the most nerve-packed surface in your body."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "toz",
+     "minicik toz",
+     "tiny speck",
+     0.2,
+     0.42,
+     60,
+     330
+    ],
+    [
+     "sin",
+     "sinir ağı",
+     "nerve web",
+     0.66,
+     0.96,
+     -60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.19,
+     "tik"
+    ],
+    [
+     0.23,
+     "vurus"
+    ],
+    [
+     0.3,
+     "isik"
+    ],
+    [
+     0.48,
+     "isik"
+    ],
+    [
+     0.6,
+     "islak"
+    ]
+   ],
+   "yakin": false
   },
   "v2": {
    "tr": [
@@ -58,8 +99,54 @@
     "This clear window is the cornea.",
     "Each square millimeter holds about seven thousand pain endings."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "kor",
+     "kornea",
+     "cornea",
+     0.06,
+     0.36,
+     -200,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "isik"
+    ],
+    [
+     0.44,
+     "islak"
+    ],
+    [
+     0.62,
+     "tik"
+    ],
+    [
+     0.72,
+     "tik"
+    ],
+    [
+     0.82,
+     "tik"
+    ]
+   ],
+   "sayac": [
+    [
+     0.58,
+     0.97,
+     [
+      "~7.000 ağrı ucu",
+      "her milimetrekarede"
+     ],
+     [
+      "~7,000 pain endings",
+      "per square millimeter"
+     ]
+    ]
+   ],
+   "yakin": false
   },
   "v8": {
    "tr": [
@@ -70,8 +157,62 @@
     "As the speck scrapes, tiny gates in the nerve open.",
     "Sodium and calcium rush in, and an electrical signal is born."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "kap",
+     "iyon kapısı",
+     "ion gate",
+     0.26,
+     0.44,
+     60,
+     -330
+    ],
+    [
+     "na",
+     "sodyum",
+     "sodium",
+     0.54,
+     0.7,
+     -60,
+     330
+    ],
+    [
+     "ca",
+     "kalsiyum",
+     "calcium",
+     0.72,
+     0.92,
+     60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "yirt"
+    ],
+    [
+     0.2,
+     "yirt"
+    ],
+    [
+     0.34,
+     "tik"
+    ],
+    [
+     0.5,
+     "islak"
+    ],
+    [
+     0.7,
+     "isik"
+    ],
+    [
+     0.82,
+     "isik"
+    ]
+   ],
+   "yakin": false
   },
   "v11": {
    "tr": [
@@ -82,8 +223,62 @@
     "The signal races to the brainstem.",
     "It sends back two orders at once: blink, and make tears."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "sap",
+     "beyin sapı",
+     "brainstem",
+     0.36,
+     0.5,
+     60,
+     330
+    ],
+    [
+     "kap",
+     "göz kırp",
+     "blink",
+     0.66,
+     0.82,
+     -60,
+     330
+    ],
+    [
+     "bez",
+     "gözyaşı üret",
+     "make tears",
+     0.8,
+     0.98,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "isik"
+    ],
+    [
+     0.2,
+     "isik"
+    ],
+    [
+     0.36,
+     "vurus"
+    ],
+    [
+     0.52,
+     "isik"
+    ],
+    [
+     0.68,
+     "tik"
+    ],
+    [
+     0.8,
+     "tik"
+    ]
+   ],
+   "yakin": false
   },
   "v3": {
    "tr": [
@@ -94,8 +289,54 @@
     "Even if only one eye is hit, both eyes blink.",
     "The lid works like a wiper, spreading fluid across the eye."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "kap",
+     "kapak = silecek",
+     "lid = wiper",
+     0.58,
+     0.92,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.15,
+     "tik"
+    ],
+    [
+     0.31,
+     "tik"
+    ],
+    [
+     0.44,
+     "islak"
+    ],
+    [
+     0.67,
+     "islak"
+    ],
+    [
+     0.89,
+     "islak"
+    ]
+   ],
+   "sayac": [
+    [
+     0.1,
+     0.44,
+     [
+      "2 göz birden",
+      "aynı refleks"
+     ],
+     [
+      "Both eyes",
+      "one reflex"
+     ]
+    ]
+   ],
+   "yakin": false
   },
   "v4": {
    "tr": [
@@ -106,8 +347,58 @@
     "The tear gland sits above the outer corner of the eye.",
     "Nerves release acetylcholine, and the gland lets its fluid go."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "bez",
+     "gözyaşı bezi",
+     "tear gland",
+     0.2,
+     0.46,
+     -160,
+     330
+    ],
+    [
+     "ach",
+     "asetilkolin",
+     "acetylcholine",
+     0.5,
+     0.68,
+     -120,
+     -330
+    ],
+    [
+     "yas",
+     "gözyaşı",
+     "tears",
+     0.78,
+     0.97,
+     60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "isik"
+    ],
+    [
+     0.32,
+     "isik"
+    ],
+    [
+     0.5,
+     "tik"
+    ],
+    [
+     0.56,
+     "islak"
+    ],
+    [
+     0.74,
+     "islak"
+    ]
+   ],
+   "yakin": false
   },
   "v9": {
    "tr": [
@@ -118,8 +409,75 @@
     "Tears are not just water. Lysozyme breaks open bacterial walls.",
     "Lactoferrin grabs iron and starves the germs."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "lz",
+     "lizozim",
+     "lysozyme",
+     0.16,
+     0.36,
+     60,
+     -330
+    ],
+    [
+     "dv",
+     "bakteri duvarı",
+     "bacterial wall",
+     0.34,
+     0.5,
+     -60,
+     330
+    ],
+    [
+     "lf",
+     "laktoferrin",
+     "lactoferrin",
+     0.62,
+     0.78,
+     -60,
+     -330
+    ],
+    [
+     "fe",
+     "demir",
+     "iron",
+     0.8,
+     0.97,
+     60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "tik"
+    ],
+    [
+     0.24,
+     "kir"
+    ],
+    [
+     0.34,
+     "kir"
+    ],
+    [
+     0.46,
+     "patla"
+    ],
+    [
+     0.7,
+     "tik"
+    ],
+    [
+     0.8,
+     "tik"
+    ],
+    [
+     0.88,
+     "tik"
+    ]
+   ],
+   "yakin": false
   },
   "v13": {
    "tr": [
@@ -130,8 +488,62 @@
     "Tears drain through small holes into your nose and throat.",
     "Extra tears make your nose run. The rest spills down your cheek."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "dlk",
+     "küçük delikler",
+     "tiny drain holes",
+     0.1,
+     0.28,
+     60,
+     -330
+    ],
+    [
+     "knl",
+     "gözyaşı kanalı",
+     "tear duct",
+     0.34,
+     0.52,
+     160,
+     330
+    ],
+    [
+     "yan",
+     "taşan gözyaşı",
+     "overflow",
+     0.78,
+     0.97,
+     -60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "islak"
+    ],
+    [
+     0.24,
+     "islak"
+    ],
+    [
+     0.4,
+     "islak"
+    ],
+    [
+     0.56,
+     "tik"
+    ],
+    [
+     0.66,
+     "tik"
+    ],
+    [
+     0.76,
+     "islak"
+    ]
+   ],
+   "yakin": false
   },
   "v5": {
    "tr": [
@@ -142,8 +554,53 @@
     "Irritated nerves also release substance P around the eye.",
     "It acts on blood vessels, which is one reason eyes turn red."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "sp",
+     "P maddesi",
+     "substance P",
+     0.16,
+     0.4,
+     60,
+     -330
+    ],
+    [
+     "dmr",
+     "genişleyen damar",
+     "widening vessel",
+     0.5,
+     0.74,
+     160,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "isik"
+    ],
+    [
+     0.16,
+     "tik"
+    ],
+    [
+     0.36,
+     "islak"
+    ],
+    [
+     0.52,
+     "vurus"
+    ],
+    [
+     0.66,
+     "vurus"
+    ],
+    [
+     0.8,
+     "vurus"
+    ]
+   ],
+   "yakin": false
   },
   "v12": {
    "tr": [
@@ -154,8 +611,68 @@
     "Never press hard on your eye. Pressure can trigger the vagus nerve.",
     "Your heart can suddenly slow down. It is called the oculocardiac reflex."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "goz",
+     "baskı",
+     "pressure",
+     0.03,
+     0.2,
+     60,
+     -330
+    ],
+    [
+     "vagus",
+     "vagus siniri",
+     "vagus nerve",
+     0.38,
+     0.5,
+     120,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.04,
+     "vurus"
+    ],
+    [
+     0.16,
+     "isik"
+    ],
+    [
+     0.34,
+     "isik"
+    ],
+    [
+     0.56,
+     "vurus"
+    ],
+    [
+     0.72,
+     "vurus"
+    ],
+    [
+     0.9,
+     "vurus"
+    ]
+   ],
+   "sayac": [
+    [
+     0.64,
+     0.97,
+     [
+      "Kalp yavaşlar",
+      "göz kalp refleksi"
+     ],
+     [
+      "Heart slows",
+      "oculocardiac reflex"
+     ],
+     "#ff8a4a"
+    ]
+   ],
+   "yakin": false
   },
   "v6": {
    "tr": [
@@ -166,8 +683,68 @@
     "Rub it, and the speck can scratch the cornea.",
     "Cells at the edge slide in to close it. Pain usually fades within two days."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "ciz",
+     "çizik",
+     "scratch",
+     0.28,
+     0.46,
+     -60,
+     -330
+    ],
+    [
+     "hcr",
+     "kayan hücreler",
+     "sliding cells",
+     0.56,
+     0.78,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "yirt"
+    ],
+    [
+     0.2,
+     "yirt"
+    ],
+    [
+     0.3,
+     "yirt"
+    ],
+    [
+     0.54,
+     "islak"
+    ],
+    [
+     0.7,
+     "islak"
+    ],
+    [
+     0.88,
+     "isik"
+    ]
+   ],
+   "sayac": [
+    [
+     0.8,
+     0.98,
+     [
+      "1-2 gün",
+      "ağrı çoğu zaman diner"
+     ],
+     [
+      "1-2 days",
+      "pain usually fades"
+     ],
+     "#5affb0"
+    ]
+   ],
+   "yakin": false
   },
   "v7": {
    "tr": [
@@ -179,7 +756,61 @@
     "If something pierced your eye or your sight is blurry, get emergency care."
    ],
    "etiket": [],
-   "efekt": []
+   "efekt": [
+    [
+     0.06,
+     "tik"
+    ],
+    [
+     0.14,
+     "islak"
+    ],
+    [
+     0.26,
+     "islak"
+    ],
+    [
+     0.4,
+     "islak"
+    ],
+    [
+     0.62,
+     "vurus"
+    ],
+    [
+     0.76,
+     "vurus"
+    ]
+   ],
+   "sayac": [
+    [
+     0.06,
+     0.52,
+     [
+      "Ovma, yıka",
+      "temiz suyla"
+     ],
+     [
+      "Don't rub",
+      "rinse with clean water"
+     ],
+     "#5affb0"
+    ],
+    [
+     0.6,
+     0.97,
+     [
+      "Hemen acile",
+      "batma ya da bulanık görme"
+     ],
+     [
+      "Get emergency care",
+      "piercing or blurry vision"
+     ],
+     "#ff8a4a"
+    ]
+   ],
+   "yakin": false
   }
  }
 }

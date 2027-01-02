@@ -164,6 +164,9 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 129. Yan koltuktan araba kullanmayı öğretiyorsan kaza olursa suç sende değildir (eski bekleyen #60) — KK_MIT_124 · teslim 01.01 (Yargıtay 12. CD E.2020/11999 K.2024/6863, onama: eğimli yolda park hâlindeki kamyonet, kursiyer direksiyonda, öğreten yan koltukta; araç kaldırıma çıkıp çocuğa çarptı; ikisi aynı derecede kusurlu, 3 yıl ve 2 yıl 6 ay hapis) https://lexara.com.tr/karar/1546404
 130. Aracını kiraya verdiysen kiracının kazasından sorumlu olmazsın (eski bekleyen #61) — KK_MIT_125 · teslim 01.01 (Yargıtay 17. HD E.2016/13037 K.2017/5878, onama: kiracı aracı ehliyetsiz sürücüye verdi, durak + elektrik direği; sigorta 12.796 TL'yi rent a car şirketinden rücuen aldı) https://lexara.com.tr/karar/3456685
 131. Virajda hızını azaltmadıysan kazada idareden hiçbir şey alamazsın — KK_MIT_126 · teslim 01.01 (Danıştay 15. D E.2014/648 K.2017/1051, onama: yeni satıh kaplama malzemesi, işaretleme yok; sürücü %30, idare %70; 8.000 TL manevi) https://lexara.com.tr/karar/18748318
+132. Yerinden çıkan mazgal aracına zarar verdiyse kimse ödemez (eski bekleyen #63) — KK_MIT_127 · teslim 02.01 (Danıştay 15. D E.2016/445 K.2017/2348, onama: alt geçit tünel girişinde atık su mazgalı yerinden çıktı, sürücü kusursuz; 11.215,50 TL hasar + 3.000 TL değer kaybı = 14.215,50 TL idareden) https://lexara.com.tr/karar/18748857
+133. Traktörün çamurluğunda adam taşımak sadece trafik cezasıdır — KK_MIT_128 · teslim 02.01 (Yargıtay 12. CD E.2023/5599 K.2023/5361, onama: ehliyetsiz sürücü, çamurluklarda 2 yolcu, virajlı köy yolunda uçuruma düştü, 2 ölü; bilinçli taksir 6 yıl 8 ay, kazanılmış hak nedeniyle 4 yıl 2 ay infaz) https://lexara.com.tr/karar/320596
+134. Kazada bakıma muhtaç kaldıysan ama ailen bakıyorsa bakıcı parası alamazsın — KK_MIT_129 · teslim 02.01 (Yargıtay 4. HD E.2024/1537 K.2024/3555, onama: ambulans-traktör çarpışması, yolcu görevli kusursuz, %62 malul; aile içi bakım indirimi yok, 1.185.654,28 TL bakıcı gideri) https://lexara.com.tr/karar/255994
 
 ## Bekleyen (öncelik sırası)
 <!-- 30.12: Konu seçerken uretilenler.json'daki karar/<id> bağlantılarıyla da karşılaştır; bu 'Yapıldı' listesi eksik (ör. #45 ağaç dalı burada yok). -->
@@ -180,5 +183,4 @@ Her satır: toplumda yaygın inanç · Lexara arama ipucu. Kullanılan konu "Yap
 62. Sokak köpekleri kovaladı, düştüysen kimse ödemez — sahipsiz hayvan, belediye hizmet kusuru (31.12 eklendi; Danıştay 8. D kararları var ama trafik/araç olayı değil; motosiklet/bisiklet + köpek onama kararı ara; not 01.01: yeni aramada da araçlı/bisikletli köpek kararı çıkmadı, yalnız yaya saldırıları)
 
 
-63. Tünel girişinde yerinden çıkan mazgala çarptıysan zarar sana kalır — mazgal, idare hizmet kusuru (01.01 eklendi; aday Danıştay 15. D E.2016/445 K.2017/2348 onama: tünel girişinde atık su mazgalı yerinden çıktı, sürücü kusursuz, 14.215,50 TL; #35 rögar kapağına yakın, farklı açıyla kullan)
 64. Sinyal lambaları yanmıyorsa kavşak kazasında idare sorumlu olmaz — sinyalizasyon bakımı (01.01 eklendi; aday Danıştay 15. D E.2017/1342 K.2017/5062 onama: idare 6/8 kusurlu, 9.459 TL; #92'ye yakın, farklı açıyla kullan)

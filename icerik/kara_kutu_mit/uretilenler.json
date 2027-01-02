@@ -1,6 +1,6 @@
 {
- "son_mit_no": 126,
- "son_render_no": 127,
+ "son_mit_no": 129,
+ "son_render_no": 130,
  "not": "Yeni bölüm: mit_no=son_mit_no+1 (ekrandaki MİT #), render_no=son_render_no+1 (renderMit<N>, tl/mit<N>_tl.json), TTS kodu KK_MIT_<mit_no 2 hane> | 24.11.2026: MİT #15-17 için render_no 16-18 kullanıldı (iptal edilen eski #15/#16'nın render 16/17 numaraları sahnede hiç kullanılmamıştı); TTS kodları KK_MIT_15/16/17 (tamam/ içindeki eski KK_MIT_15.json üzerine yazıldı).",
  "bolumler": [
   {
@@ -1207,11 +1207,41 @@
    "sahne": "S[11].upd8 (01.01 yeni: virajda gevşek kaplama malzemesi + yığınlar, işaret yok; upd5 hareketi; TEMSİLİ)",
    "ses": "KK_MIT_126 · Gemini gemini-3.1-flash-tts-preview / Charon (model kilitli), V1-V7",
    "teslim": "2027-01-01"
+  },
+  {
+   "kaynak": "Danıştay 15. Daire, E. 2016/445, K. 2017/2348 (T. 09.05.2017) — onama, oybirliği (alt geçit tünel girişinde atık su mazgalının bir kısmı çıktı; tutanak: sürücü kusursuz; 11.215,50 TL hasar + 3.000 TL değer kaybı = 14.215,50 TL yasal faiziyle idareden; şerit/araç tipi kararda yok TEMSİLİ) — https://lexara.com.tr/karar/18748857",
+   "kod": "KK_MIT_127_MAZGAL",
+   "mit": "Yerinden çıkan mazgal aracına zarar verdiyse kimse ödemez",
+   "mit_no": 127,
+   "render_no": 128,
+   "sahne": "S[59].upd (02.01 yeni buildS60: gündüz alt geçit tünel girişi, tek yönlü 2 şerit, girişte enine atık su mazgalı; sağ şeritteki ızgara parçası yerinden çıkmış; gri otomobil çarpar, parça savrulur; çarpma siyah ekran; araç tipi/şerit kararda yok, TEMSİLİ)",
+   "ses": "KK_MIT_127 · Gemini gemini-3.1-flash-tts-preview / Charon (model kilitli), V1-V7",
+   "teslim": "2027-01-02"
+  },
+  {
+   "kaynak": "Yargıtay 12. Ceza Dairesi, E. 2023/5599, K. 2023/5361 (T. 05.12.2023) — onama, oybirliği (ehliyetsiz sürücü, traktör çamurluklarında 2 yolcu; dar virajlı eğimli köy yolunda çukurlar, yolcu direksiyona düştü, soldan uçuruma; 2 ölü; sanık asli, ölenler tali; bilinçli taksir TCK 85/2, 22/3: 6 yıl 8 ay, kazanılmış hak 4 yıl 2 ay infaz; paraya çevrilmedi) — https://lexara.com.tr/karar/320596",
+   "kod": "KK_MIT_128_TRAKTOR_CAMURLUK",
+   "mit": "Traktörün çamurluğunda adam taşımak sadece trafik cezasıdır",
+   "mit_no": 128,
+   "render_no": 129,
+   "sahne": "S[60].upd (02.01 yeni buildS61: gündüz dar (4,5 m), eğimli, sağa dönen virajlı asfalt köy yolu, solda uçurum; römorksuz traktör, ehliyetsiz sürücü, iki tekerlek çamurluğunda birer yolcu (yüzsüz manken); çukurlarda sıçrar, sağ çamurluktaki yolcu direksiyona devrilir, traktör soldan yoldan çıkar; düşüş siyah ekran, sonrasında yolcular gösterilmez, traktör vadi dibinde ters; TEMSİLİ)",
+   "ses": "KK_MIT_128 · Gemini gemini-3.1-flash-tts-preview / Charon (model kilitli), V1-V7",
+   "teslim": "2027-01-02"
+  },
+  {
+   "kaynak": "Yargıtay 4. Hukuk Dairesi, E. 2024/1537, K. 2024/3555 (T. 18.04.2024) — onama, oybirliği (ambulans-traktör çarpışması; ambulansta yolcu görevli kusursuz, traktör %80, ambulans şoförü %20; %62 malul, sürekli bakıma muhtaç; aile içi bakım indirimi yapılamaz; 1.185.654,28 TL bakıcı gideri kaza tarihinden yasal faiziyle; kaza biçimi kararda yok TEMSİLİ) — https://lexara.com.tr/karar/255994",
+   "kod": "KK_MIT_129_BAKICI_GIDERI",
+   "mit": "Kazada bakıma muhtaç kaldıysan ama ailen bakıyorsa bakıcı parası alamazsın",
+   "mit_no": 129,
+   "render_no": 130,
+   "sahne": "S[61].upd (02.01 yeni buildS62: gündüz iki yönlü kırsal yol, tarlalar; soldaki tarla yolundan yola çıkan römorksuz traktör, sağ şeritte gelen ambulansla (tepe lambası kapalı) çarpışır; çarpma siyah ekran; ambulanstaki yolcu gösterilmez; kaza yeri/biçimi kararda yok, TEMSİLİ)",
+   "ses": "KK_MIT_129 · Gemini gemini-3.1-flash-tts-preview / Charon (model kilitli), V1-V7",
+   "teslim": "2027-01-02"
   }
  ],
  "ertelenen": [],
  "ertelenen_not": "10.12.2026: #55-#57 tamamlandı ve teslim edildi.",
- "son_gun": "2027-01-01: 3 yeni bölüm (#124-#126) teslim edildi.",
+ "son_gun": "2027-01-02: 3 yeni bölüm (#127-#129) teslim edildi.",
  "iptal": [
   {
    "kod": "KK_MIT_15_KACMAK",

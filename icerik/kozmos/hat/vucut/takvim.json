@@ -260,7 +260,7 @@
    "en": "2027-01-09 16:00",
    "durum": "render",
    "kaynak_denetimi": "tamam",
-   "not": "01.01 20:55: render gönderildi, sırada. Koşmaya başlayınca 24."
+   "not": "Render TAMAM (cikti-23). 02.01 sabah: 4 TR cümle (v3_1 v5_1 v11_1 v12_0) a/b yeniden okunuyor (23_yeniden.json); seç, kurgula, teslim et."
   },
   {
    "no": "24",
@@ -324,9 +324,9 @@
    "gorunen": "Soluk yolu tıkanır, karın basısı havayla fırlatır",
    "tr": "2027-01-12 12:00",
    "en": "2027-01-12 16:00",
-   "durum": "ses_bekliyor",
+   "durum": "uretimde",
    "kaynak_denetimi": "tamam",
-   "not": "TR sesi geldi; 4 cümle a/b yeniden okunuyor (29_yeniden.json). Seç, sonra render."
+   "not": "02.01: TR ses TAMAM. Render sırası 28'den sonra."
   },
   {
    "no": "30",
@@ -335,9 +335,9 @@
    "gorunen": "Kristal büyür, dar kanalda sıkışır",
    "tr": "2027-01-12 22:00",
    "en": "2027-01-13 00:00",
-   "durum": "ses_bekliyor",
+   "durum": "uretimde",
    "kaynak_denetimi": "tamam",
-   "not": "TR sesi geldi; 6 cümle a/b yeniden okunuyor (30_yeniden.json). Seç, sonra render."
+   "not": "02.01: TR ses TAMAM. Render sırası 29'dan sonra."
   },
   {
    "no": "31",
@@ -346,8 +346,9 @@
    "gorunen": "Kornea sinirleri uyarılır, gözyaşı parçayı yıkar",
    "tr": "2027-01-13 12:00",
    "en": "2027-01-13 16:00",
-   "durum": "planli",
-   "kaynak_denetimi": "bekliyor"
+   "durum": "ses_bekliyor",
+   "kaynak_denetimi": "tamam",
+   "not": "02.01: kaynak ve metin tamam, TR ses kuyrukta, sahneler yapılıyor."
   },
   {
    "no": "32",
@@ -356,8 +357,9 @@
    "gorunen": "Lifler gevşeyemez, kilitli kalır",
    "tr": "2027-01-13 22:00",
    "en": "2027-01-14 00:00",
-   "durum": "planli",
-   "kaynak_denetimi": "bekliyor"
+   "durum": "ses_bekliyor",
+   "kaynak_denetimi": "tamam",
+   "not": "02.01: kaynak ve metin tamam, TR ses kuyrukta, sahneler yapılıyor."
   },
   {
    "no": "33",

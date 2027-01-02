@@ -172,7 +172,7 @@ def v9():
         P=P0+NR*(kop*(2.+5*B_)*(.4+.6*((np.arange(len(P0))*37%100)/100)))[:,None]+.05*np.sin(t*3+P0);dv.kare(P,.40*(1-.7*kop*B_)*(1-.0*hz)*(1-ss(.5,.64,u)*.999*(kop>.5))+1e-4);s=1+.28*B_;I_.scale=(s*(1-.5*ss(.5,.62,u)),s*(1-.5*ss(.5,.62,u)),1-.35*ss(.5,.62,u));im.node_tree.nodes['GEN'].inputs[1].default_value=1-ss(.52,.66,u);dz.kare(d0+dd*(6*ss(.46,.72,u))+.1*np.sin(t*4+d0*5),.24*(1-ss(.62,.78,u))+1e-4)
         for o,p,i in FX:koy(o,p+np.array([8*(1-ss(.54,.68,u))*(1 if p[0]>0 else -1),0,.4*math.sin(t*1.4+i)]),ss(.53,.62,u)*1.05+1e-3,(t*.3,i,t*.2))
         for o,p,h,i in FE:q=ss(.64+.011*i,.80+.008*i,u);a=FX[h][1]+np.array([.95*(1 if i<9 else -1),-.7,.4*math.sin(t*1.4+h)]);koy(o,(p+.5*np.sin(t*1.1+i+p))*(1-q)+a*q,ss(.54,.64,u)+1e-3)
-        kamera(lerp(38,30,ss(0,.45,u))-2*ss(.55,.75,u),lerp(-.5,.15,u),lerp(.22,.06,u),(0,0,0));anc('lz',LZ[3][0].location);anc('dv',P0[10*na+20]);anc('lf',np.array(FX[5][0].location)+[0,-.8,0]);anc('fe',np.array(FE[14][0].location))
+        kamera(lerp(38,30,ss(0,.45,u))-2*ss(.55,.75,u),lerp(-.5,.15,u),lerp(.22,.06,u),(0,0,0));anc('lz',LZ[3][0].location);anc('dv',P0[10*na+20]);anc('lf',np.array(FX[5][0].location)+[0,-.8,0]);anc('fe',np.array(FE[5][0].location))
     return kare
 def v13():
     """gözyaşı iç köşedeki deliklerden kese, kanal, burun, boğaz; fazlası yanaktan"""

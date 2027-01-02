@@ -46,8 +46,45 @@
     "In the middle of the night, your calf turns to stone.",
     "You are not doing it. Your nerves are firing without you."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "sin",
+     "motor sinir",
+     "motor nerve",
+     0.62,
+     0.94,
+     -60,
+     -330
+    ],
+    [
+     "kas",
+     "baldır kası",
+     "calf muscle",
+     0.66,
+     0.96,
+     60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.2,
+     "patla"
+    ],
+    [
+     0.46,
+     "kir"
+    ],
+    [
+     0.6,
+     "tik"
+    ],
+    [
+     0.72,
+     "tik"
+    ]
+   ],
+   "yakin": false
   },
   "v2": {
    "tr": [
@@ -58,8 +95,54 @@
     "Every contraction starts with a nerve order from the spinal cord.",
     "Calcium floods the fiber, and its filaments grab and slide."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "sin",
+     "motor sinir",
+     "motor nerve",
+     0.08,
+     0.3,
+     60,
+     -330
+    ],
+    [
+     "ca",
+     "kalsiyum",
+     "calcium",
+     0.54,
+     0.72,
+     -60,
+     -330
+    ],
+    [
+     "kln",
+     "kas iplikleri",
+     "muscle filaments",
+     0.72,
+     0.96,
+     60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "tik"
+    ],
+    [
+     0.24,
+     "patla"
+    ],
+    [
+     0.44,
+     "tik"
+    ],
+    [
+     0.62,
+     "kir"
+    ]
+   ],
+   "yakin": false
   },
   "v8": {
    "tr": [
@@ -70,8 +153,45 @@
     "To relax, all that calcium must be pumped back.",
     "Tiny pumps spend one energy molecule for every two calcium."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "ca2",
+     "2 kalsiyum",
+     "2 calcium",
+     0.18,
+     0.33,
+     60,
+     -330
+    ],
+    [
+     "atp",
+     "1 enerji molekülü (ATP)",
+     "1 energy molecule (ATP)",
+     0.66,
+     0.77,
+     -60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.12,
+     "tik"
+    ],
+    [
+     0.38,
+     "tik"
+    ],
+    [
+     0.56,
+     "tik"
+    ],
+    [
+     0.8,
+     "tik"
+    ]
+   ],
+   "yakin": false
   },
   "v3": {
    "tr": [
@@ -82,8 +202,59 @@
     "In a cramp, motor nerves keep firing, about fifteen times a second.",
     "Calcium keeps pouring in, so the fiber cannot let go."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "sin",
+     "motor sinir",
+     "motor nerve",
+     0.08,
+     0.34,
+     60,
+     -330
+    ],
+    [
+     "ca",
+     "kalsiyum",
+     "calcium",
+     0.62,
+     0.92,
+     -60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "kir"
+    ],
+    [
+     0.22,
+     "kir"
+    ],
+    [
+     0.34,
+     "kir"
+    ],
+    [
+     0.6,
+     "tik"
+    ]
+   ],
+   "yakin": false,
+   "sayac": [
+    [
+     0.12,
+     0.48,
+     [
+      "~15 / saniye",
+      "sinir ateşi"
+     ],
+     [
+      "~15 / second",
+      "nerve firing"
+     ]
+    ]
+   ]
   },
   "v4": {
    "tr": [
@@ -94,8 +265,41 @@
     "Inside the muscle, spindles shout: contract.",
     "In the tendon, the Golgi organ is the brake. It says: relax."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "igc",
+     "kas iğciği: kasıl",
+     "spindle: contract",
+     0.14,
+     0.42,
+     60,
+     -330
+    ],
+    [
+     "glg",
+     "Golgi organı: gevşe",
+     "Golgi organ: relax",
+     0.62,
+     0.94,
+     60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "tik"
+    ],
+    [
+     0.24,
+     "kir"
+    ],
+    [
+     0.58,
+     "tik"
+    ]
+   ],
+   "yakin": false
   },
   "v9": {
    "tr": [
@@ -106,8 +310,41 @@
     "A tired muscle can lose that balance.",
     "Point your toes, and the calf shortens, the tendon slackens, and the brake fades."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "glg",
+     "Golgi organı",
+     "Golgi organ",
+     0.06,
+     0.3,
+     60,
+     330
+    ],
+    [
+     "krs",
+     "kiriş gevşer",
+     "slack tendon",
+     0.7,
+     0.95,
+     -60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "tik"
+    ],
+    [
+     0.46,
+     "kir"
+    ],
+    [
+     0.7,
+     "tik"
+    ]
+   ],
+   "yakin": false
   },
   "v11": {
    "tr": [
@@ -118,8 +355,32 @@
     "Acid and waste build up in the locked muscle and set off pain nerves.",
     "The message climbs the spinal cord to the brain, and you wake up."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "art",
+     "asit ve artıklar",
+     "acid and waste",
+     0.12,
+     0.36,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.08,
+     "tik"
+    ],
+    [
+     0.4,
+     "patla"
+    ],
+    [
+     0.78,
+     "tik"
+    ]
+   ],
+   "yakin": false
   },
   "v12": {
    "tr": [
@@ -131,7 +392,36 @@
     "Vessels to the kidneys can tighten too."
    ],
    "etiket": [],
-   "efekt": []
+   "efekt": [
+    [
+     0.14,
+     "tik"
+    ],
+    [
+     0.34,
+     "patla"
+    ],
+    [
+     0.8,
+     "tik"
+    ]
+   ],
+   "yakin": false,
+   "sayac": [
+    [
+     0.2,
+     0.56,
+     [
+      "Kalp hızlanır",
+      "tansiyon yükselir"
+     ],
+     [
+      "Heart speeds up",
+      "blood pressure rises"
+     ],
+     "#ff8a4a"
+    ]
+   ]
   },
   "v13": {
    "tr": [
@@ -143,7 +433,39 @@
     "Dehydration, pregnancy and some medicines can also bring them on."
    ],
    "etiket": [],
-   "efekt": []
+   "efekt": [
+    [
+     0.12,
+     "tik"
+    ],
+    [
+     0.5,
+     "tik"
+    ],
+    [
+     0.76,
+     "tik"
+    ],
+    [
+     0.86,
+     "tik"
+    ]
+   ],
+   "yakin": false,
+   "sayac": [
+    [
+     0.56,
+     0.97,
+     [
+      "Susuzluk, gebelik",
+      "ve bazı ilaçlar"
+     ],
+     [
+      "Dehydration, pregnancy",
+      "and some medicines"
+     ]
+    ]
+   ]
   },
   "v5": {
    "tr": [
@@ -155,7 +477,44 @@
     "In one trial, thirteen athletes drank as much as they sweated. Nine still cramped."
    ],
    "etiket": [],
-   "efekt": []
+   "efekt": [
+    [
+     0.1,
+     "tik"
+    ],
+    [
+     0.52,
+     "kir"
+    ],
+    [
+     0.62,
+     "kir"
+    ],
+    [
+     0.72,
+     "kir"
+    ],
+    [
+     0.82,
+     "patla"
+    ]
+   ],
+   "yakin": false,
+   "sayac": [
+    [
+     0.62,
+     0.98,
+     [
+      "13 sporcudan 9'u",
+      "yine kramp yaşadı"
+     ],
+     [
+      "9 of 13 athletes",
+      "still cramped"
+     ],
+     "#ff8a4a"
+    ]
+   ]
   },
   "v6": {
    "tr": [
@@ -166,8 +525,45 @@
     "The fix is to stretch. Pull your toes toward you.",
     "The tendon tightens, the brake kicks back in, and the muscle lets go."
    ],
-   "etiket": [],
-   "efekt": []
+   "etiket": [
+    [
+     "kas",
+     "kasılı kas",
+     "locked muscle",
+     0.06,
+     0.24,
+     60,
+     -330
+    ],
+    [
+     "glg",
+     "Golgi organı: fren",
+     "Golgi organ: brake",
+     0.64,
+     0.95,
+     -60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "tik"
+    ],
+    [
+     0.3,
+     "kir"
+    ],
+    [
+     0.5,
+     "tik"
+    ],
+    [
+     0.7,
+     "tik"
+    ]
+   ],
+   "yakin": false
   },
   "v7": {
    "tr": [
@@ -179,7 +575,49 @@
     "If it lasts longer, or your leg is swollen or numb, see a doctor."
    ],
    "etiket": [],
-   "efekt": []
+   "efekt": [
+    [
+     0.1,
+     "tik"
+    ],
+    [
+     0.24,
+     "tik"
+    ],
+    [
+     0.62,
+     "patla"
+    ]
+   ],
+   "yakin": false,
+   "sayac": [
+    [
+     0.05,
+     0.5,
+     [
+      "En fazla ~10 dk",
+      "ayağa kalkmak rahatlatabilir"
+     ],
+     [
+      "Under ~10 minutes",
+      "standing may help"
+     ],
+     "#5affb0"
+    ],
+    [
+     0.6,
+     0.97,
+     [
+      "Doktora git",
+      "uzun sürerse, şiş ya da uyuşuksa"
+     ],
+     [
+      "See a doctor",
+      "if it lasts, swells or goes numb"
+     ],
+     "#ff8a4a"
+    ]
+   ]
   }
  }
 }

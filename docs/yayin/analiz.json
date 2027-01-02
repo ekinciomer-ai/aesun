@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2027-01-02T19:20+03:00",
+ "olusturma": "2027-01-02T19:30+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -388,7 +388,7 @@
    "neden": "son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir",
    "olculen": 17,
    "erken": 3,
-   "medyan_48sa": 404,
+   "medyan_48sa": 405,
    "tutma_orani": 29,
    "izlenme_yuzde": 55,
    "en_iyi": {
@@ -766,7 +766,7 @@
    "neden": "videoların %58'i tuttu (eşik 253 izlenme / 48 sa)",
    "olculen": 12,
    "erken": 3,
-   "medyan_48sa": 364,
+   "medyan_48sa": 362,
    "tutma_orani": 58,
    "izlenme_yuzde": 56,
    "en_iyi": {
@@ -1123,7 +1123,7 @@
    "izlenme_yuzde": 46,
    "en_iyi": {
     "baslik": "Kombi neden su damlatır? Bozuk olmayabilir! #shorts",
-    "i48": 801
+    "i48": 797
    },
    "kaydirmadan_izleme_yuzde": 39
   },
@@ -1145,7 +1145,7 @@
    "karar": "DENE",
    "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 2,
-   "erken": 0,
+   "erken": 1,
    "medyan_48sa": 424,
    "tutma_orani": 0,
    "izlenme_yuzde": 41,
@@ -1162,7 +1162,7 @@
    "neden": "videoların %83'i tuttu (eşik 681 izlenme / 48 sa)",
    "olculen": 6,
    "erken": 3,
-   "medyan_48sa": 1630,
+   "medyan_48sa": 1628,
    "tutma_orani": 83,
    "izlenme_yuzde": 59,
    "en_iyi": {
@@ -1359,7 +1359,7 @@
    "izlenme_yuzde": 33,
    "en_iyi": {
     "baslik": "Bir Mıknatıs Havayı Nasıl Müziğe Çevirir? 🔊🧲 #shorts",
-    "i48": 236
+    "i48": 235
    },
    "kaydirmadan_izleme_yuzde": 27
   },
@@ -1493,7 +1493,7 @@
    "karar": "DENE",
    "neden": "0 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 0,
-   "erken": 2,
+   "erken": 3,
    "medyan_48sa": null,
    "tutma_orani": null,
    "izlenme_yuzde": null,
@@ -1869,7 +1869,7 @@
    "neden": "2 ölçülmüş video var, karar için en az 3 gerekli",
    "olculen": 2,
    "erken": 2,
-   "medyan_48sa": 160,
+   "medyan_48sa": 161,
    "tutma_orani": 0,
    "izlenme_yuzde": 43,
    "en_iyi": {
@@ -1896,18 +1896,18 @@
   }
  ],
  "esikler": {
-  "Yolu Seç !": 75573,
-  "Ancient Studio": 219,
-  "Ömür Dediğin": 285,
-  "Kozmos Lab": 253,
-  "Nasıl Yapıldı": 261,
-  "Kozmos Lab TR": 681,
-  "Camino Salvaje": 50,
-  "Estudio Antiguo": 238,
-  "LVL MAX": 3315,
   "TL_TR": 50,
-  "Wild Path": 50,
-  "Antik Stüdyo": 637
+  "Ömür Dediğin": 285,
+  "Yolu Seç !": 75573,
+  "Kozmos Lab": 253,
+  "Estudio Antiguo": 238,
+  "Antik Stüdyo": 637,
+  "Ancient Studio": 219,
+  "Kozmos Lab TR": 681,
+  "LVL MAX": 3315,
+  "Camino Salvaje": 50,
+  "Nasıl Yapıldı": 261,
+  "Wild Path": 50
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1953,7 +1953,7 @@
    },
    "18:00": {
     "n": 28,
-    "medyan": 276
+    "medyan": 278
    },
    "19:00": {
     "n": 22,
@@ -2117,7 +2117,7 @@
    },
    "16:00": {
     "n": 8,
-    "medyan": 324
+    "medyan": 322
    },
    "17:00": {
     "n": 1,

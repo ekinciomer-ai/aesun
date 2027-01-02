@@ -16,7 +16,7 @@
 | 13 | Emekli Öğretmen Her Sabah Balkonda Yoklama Alıyordu | 11.01 10:30 | Film hazır, sunucuda yayın sırasına giriyor |
 | 14 | Yaşlı Kadın Her Salı Sağlam Radyosunu Tamire Getiriyordu | 12.01 10:30 | Ses ve müzik hazır, çizim yok |
 | 15 | İstasyon Şefi Durmayan Trenlere El Sallardı | 13.01 10:30 | Ses hazır (P08, P11, P12 okumalarını kontrol et), müzik sırada, çizim yok |
-| 16 | Babam Bisikletimi Çalanı Buldu Ve Bana Söylemedi | 14.01 10:30 | Ses ve müzik sırada, çizim yok |
+| 16 | Babam Bisikletimi Çalanı Buldu Ve Bana Söylemedi | 14.01 10:30 | Ses ve müzik hazır, çizim yok |
 | 17 | Yokuşun Ortasında Her Gün Boş Bir Sandalye Dururdu | 15.01 10:30 | Sırada |
 | 18 | Parkta Tek Başına Dama Oynayan Adam | 16.01 10:30 | Sırada |
 | 19 | Karşıdaki Terzi Her Gece Lambasını Açık Unutuyordu | 17.01 10:30 | Sırada |

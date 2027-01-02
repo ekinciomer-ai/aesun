@@ -1,0 +1,47 @@
+name: Yolu Seç · Blender render
+# YAYINLAMAZ. icerik/yolusec/<bolum>/<betik>.py sahnesini Cycles ile parçalara bölüp ücretsiz GitHub makinelerinde render eder.
+# Parça mp4'leri iş eseri (artifact) olarak kalır; kurgu sohbet tarafında yapılır.
+on:
+  workflow_dispatch:
+    inputs:
+      bolum: {description: "icerik/yolusec altındaki klasör", required: true, default: "tavsan"}
+      betik: {description: "sahne betiği", required: true, default: "tavsan.py"}
+      genislik: {description: "render genişliği", required: false, default: "720"}
+      ornek: {description: "örnek sayısı", required: false, default: "32"}
+      parca: {description: "makine sayısı", required: false, default: "16"}
+permissions: {contents: read}
+concurrency: {group: yolusec-blender, cancel-in-progress: false}
+jobs:
+  hazirla:
+    runs-on: ubuntu-24.04
+    outputs: {liste: "${{ steps.a.outputs.liste }}"}
+    steps:
+      - id: a
+        run: python3 -c "n=int('${{ inputs.parca }}');print('liste='+str(list(range(n))))" >> $GITHUB_OUTPUT
+  render:
+    needs: hazirla
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix: {p: "${{ fromJSON(needs.hazirla.outputs.liste) }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "icerik/yolusec/${{ inputs.bolum }}"}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - name: Kur
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libxi6 libxkbcommon0 libsm6 libgl1 libxrender1 libxxf86vm1 libxfixes3 >/dev/null
+          pip install -q bpy==5.3.1 numpy
+      - name: Render
+        run: |
+          cd icerik/yolusec/${{ inputs.bolum }}
+          NF=$(python3 -c "import json;d=json.load(open('zaman.json'));print(int(round((d['segs'][-1][1]+1.6)*24)))")
+          P=${{ matrix.p }}; S=${{ inputs.parca }}; A=$(( P*NF/S + 1 )); B=$(( (P+1)*NF/S )); echo "kareler $A-$B / $NF"
+          python3 ${{ inputs.betik }} zaman.json $A $B /tmp/k ${{ inputs.genislik }} ${{ inputs.ornek }} 2>&1 | grep -E '^NOT:|Error|Traceback' | tail -5
+          [ $(ls /tmp/k | wc -l) -eq $((B-A+1)) ]
+          ffmpeg -loglevel error -y -framerate 24 -start_number $A -i /tmp/k/f_%05d.png -c:v libx264 -preset slow -crf 12 -pix_fmt yuv420p /tmp/parca_$(printf %02d $P).mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: "yolusec-parca-${{ matrix.p }}", path: "/tmp/parca_*.mp4", retention-days: 5}

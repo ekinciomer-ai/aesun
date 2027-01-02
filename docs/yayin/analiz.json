@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2027-01-02T17:47+03:00",
+ "olusturma": "2027-01-02T18:07+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -65,9 +65,9 @@
   "Ancient Studio": {
    "gunluk_short_kotasi": 3,
    "seri_dagilimi": {
+    "İnanç + Tarih": 1,
     "Spor + Tarih": 1,
-    "Gündem + Tarih": 1,
-    "Tablo Serisi": 1
+    "Gündem + Tarih": 1
    },
    "durdurulan": [
     "Tarihi Magazin",
@@ -212,7 +212,7 @@
    "karar": "SÜRDÜR",
    "neden": "tutma oranı %27",
    "olculen": 45,
-   "erken": 2,
+   "erken": 3,
    "medyan_48sa": 32,
    "tutma_orani": 27,
    "izlenme_yuzde": 62,
@@ -258,13 +258,16 @@
    "kanal": "Ancient Studio",
    "seri": "İnanç + Tarih",
    "karar": "DENE",
-   "neden": "0 ölçülmüş video var, karar için en az 3 gerekli",
-   "olculen": 0,
-   "erken": 2,
-   "medyan_48sa": null,
-   "tutma_orani": null,
+   "neden": "1 ölçülmüş video var, karar için en az 3 gerekli",
+   "olculen": 1,
+   "erken": 1,
+   "medyan_48sa": 96,
+   "tutma_orani": 0,
    "izlenme_yuzde": null,
-   "en_iyi": null
+   "en_iyi": {
+    "baslik": "Why Muslims Are Buried the Same Day | How Religions Bury Their Dead #1 #shorts",
+    "i48": 96
+   }
   },
   {
    "kanal": "Antik Stüdyo",
@@ -496,7 +499,7 @@
    "karar": "DEĞİŞTİR",
    "neden": "son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir",
    "olculen": 28,
-   "erken": 2,
+   "erken": 3,
    "medyan_48sa": 95,
    "tutma_orani": 25,
    "izlenme_yuzde": 57,
@@ -695,7 +698,7 @@
    "karar": "SÜRDÜR",
    "neden": "kanalın ana izlenme/saat lokomotifi (son 3 video eşik altında, en yüksek izlenmeli konular öncelikli)",
    "olculen": 34,
-   "erken": 2,
+   "erken": 3,
    "medyan_48sa": 71,
    "tutma_orani": 18,
    "izlenme_yuzde": 52,
@@ -760,7 +763,7 @@
    "neden": "videoların %58'i tuttu (eşik 253 izlenme / 48 sa)",
    "olculen": 12,
    "erken": 3,
-   "medyan_48sa": 362,
+   "medyan_48sa": 364,
    "tutma_orani": 58,
    "izlenme_yuzde": 56,
    "en_iyi": {
@@ -1156,7 +1159,7 @@
    "neden": "videoların %83'i tuttu (eşik 681 izlenme / 48 sa)",
    "olculen": 6,
    "erken": 3,
-   "medyan_48sa": 1625,
+   "medyan_48sa": 1630,
    "tutma_orani": 83,
    "izlenme_yuzde": 59,
    "en_iyi": {
@@ -1267,7 +1270,7 @@
    "karar": "SÜRDÜR",
    "neden": "Ömer kararıyla sürüyor (seri_muaf.json); son 3 videonun hiçbiri tutmadı, tutma oranı %0",
    "olculen": 12,
-   "erken": 0,
+   "erken": 1,
    "medyan_48sa": 134,
    "tutma_orani": 0,
    "izlenme_yuzde": 37,
@@ -1348,7 +1351,7 @@
    "neden": "son 3 videonun hiçbiri tutmadı, tutma oranı %0",
    "olculen": 4,
    "erken": 3,
-   "medyan_48sa": 188,
+   "medyan_48sa": 187,
    "tutma_orani": 0,
    "izlenme_yuzde": 33,
    "en_iyi": {
@@ -1766,7 +1769,7 @@
    "karar": "SÜRDÜR",
    "neden": "kanalın ana izlenme/saat lokomotifi (son 3 video eşik altında, en yüksek izlenmeli konular öncelikli)",
    "olculen": 29,
-   "erken": 1,
+   "erken": 2,
    "medyan_48sa": 1339,
    "tutma_orani": 7,
    "izlenme_yuzde": 81,
@@ -1890,18 +1893,18 @@
   }
  ],
  "esikler": {
-  "LVL MAX": 3315,
-  "Nasıl Yapıldı": 261,
-  "Kozmos Lab": 253,
-  "Antik Stüdyo": 637,
-  "Yolu Seç !": 75573,
-  "Wild Path": 50,
-  "Kozmos Lab TR": 681,
-  "Estudio Antiguo": 238,
-  "TL_TR": 50,
   "Ancient Studio": 219,
+  "LVL MAX": 3315,
+  "Kozmos Lab": 253,
+  "Kozmos Lab TR": 681,
+  "Antik Stüdyo": 637,
+  "Wild Path": 50,
   "Camino Salvaje": 50,
-  "Ömür Dediğin": 285
+  "Ömür Dediğin": 285,
+  "TL_TR": 50,
+  "Estudio Antiguo": 238,
+  "Yolu Seç !": 75573,
+  "Nasıl Yapıldı": 261
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -1976,8 +1979,8 @@
     "medyan": 55
    },
    "02:00": {
-    "n": 1,
-    "medyan": 1321
+    "n": 2,
+    "medyan": 708
    },
    "14:00": {
     "n": 2,
@@ -2107,7 +2110,7 @@
    },
    "16:00": {
     "n": 8,
-    "medyan": 321
+    "medyan": 324
    },
    "17:00": {
     "n": 1,
@@ -2995,7 +2998,7 @@
   "Yolu Seç ! · İlginç Anlar: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Ömür Dediğin · Toprak Uğruna: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
   "Antik Stüdyo: en iyi yayın saati şimdilik 02:00 (medyan 1060 izlenme, 3 video).",
-  "Ancient Studio: en iyi yayın saati şimdilik 23:00 (medyan 213 izlenme, 2 video).",
+  "Ancient Studio: en iyi yayın saati şimdilik 02:00 (medyan 708 izlenme, 2 video).",
   "Estudio Antiguo: en iyi yayın saati şimdilik 18:00 (medyan 158 izlenme, 12 video).",
   "Kozmos Lab TR: en iyi yayın saati şimdilik 22:00 (medyan 1415 izlenme, 3 video).",
   "Kozmos Lab: en iyi yayın saati şimdilik 03:00 (medyan 443 izlenme, 2 video).",

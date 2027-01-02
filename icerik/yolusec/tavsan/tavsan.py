@@ -91,7 +91,12 @@ def soil_mat():
     gm.inputs['To Min'].default_value = .8; gm.inputs['To Max'].default_value = 1.0; L.new(gr.outputs['Distance'], gm.inputs['Value'])
     mx3 = N.new('ShaderNodeMix'); mx3.data_type = 'RGBA'; mx3.blend_type = 'MULTIPLY'; mx3.inputs[0].default_value = 1
     L.new(mx2.outputs[2], mx3.inputs[6]); L.new(gm.outputs[0], mx3.inputs[7])
-    L.new(mx3.outputs[2], b.inputs['Base Color']); b.inputs['Roughness'].default_value = .92
+    ao = N.new('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value = 3.0; ao.samples = 8
+    aor = N.new('ShaderNodeMapRange'); aor.inputs['To Min'].default_value = .28; aor.inputs['To Max'].default_value = 1.0
+    L.new(ao.outputs['AO'], aor.inputs['Value'])
+    mx4 = N.new('ShaderNodeMix'); mx4.data_type = 'RGBA'; mx4.blend_type = 'MULTIPLY'; mx4.inputs[0].default_value = 1
+    L.new(mx3.outputs[2], mx4.inputs[6]); L.new(aor.outputs[0], mx4.inputs[7])
+    L.new(mx4.outputs[2], b.inputs['Base Color']); b.inputs['Roughness'].default_value = .92
     bm = N.new('ShaderNodeBump'); bm.inputs['Strength'].default_value = .8; bm.inputs['Distance'].default_value = .25
     hsum = N.new('ShaderNodeMath'); hsum.operation = 'ADD'; L.new(fine.outputs[0], hsum.inputs[0]); L.new(vr.outputs[0], hsum.inputs[1])
     L.new(hsum.outputs[0], bm.inputs['Height']); L.new(bm.outputs[0], b.inputs['Normal'])
@@ -140,6 +145,11 @@ for a_, b_ in zip(TUN, TUN[1:]):
         e2 = mb.elements.new(); e2.co = a_.lerp(b_, k / 14); e2.radius = 1.25; e2.stiffness = 1.0
 bpy.context.view_layer.objects.active = mbo; mbo.select_set(True)
 bpy.ops.object.convert(target='MESH'); cut = bpy.context.object; cut.hide_render = True; cut.display_type = 'WIRE'
+OYUK = soil_mat(); OYUK.name = 'oyuk'
+_b = OYUK.node_tree.nodes['Principled BSDF']; _in = _b.inputs['Base Color'].links[0].from_socket
+_dk = OYUK.node_tree.nodes.new('ShaderNodeMix'); _dk.data_type = 'RGBA'; _dk.blend_type = 'MULTIPLY'; _dk.inputs[0].default_value = 1
+OYUK.node_tree.links.new(_in, _dk.inputs[6]); _dk.inputs[7].default_value = (.52, .4, .32, 1); OYUK.node_tree.links.new(_dk.outputs[2], _b.inputs['Base Color'])
+cut.data.materials.append(OYUK)
 # odanın tabanını düzleştir: tabandaki noktaları kes
 import bmesh
 bm = bmesh.new(); bm.from_mesh(cut.data)
@@ -147,8 +157,8 @@ for v in bm.verts:
     if v.co.z < CH.z - 1.6 and abs(v.co.x - CH.x) < 6: v.co.z = CH.z - 1.6 - (v.co.z - (CH.z - 1.6)) * .15
 bm.to_mesh(cut.data); bm.free()
 bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 20, -18)); soil = bpy.context.object; soil.name = 'toprak'
-soil.scale = (120, 40, 36); soil.data.materials.append(SOIL)
-bo = soil.modifiers.new('b', 'BOOLEAN'); bo.operation = 'DIFFERENCE'; bo.object = cut; bo.solver = 'EXACT'
+soil.scale = (120, 40, 36); soil.data.materials.append(SOIL); soil.data.materials.append(OYUK)
+bo = soil.modifiers.new('b', 'BOOLEAN'); bo.operation = 'DIFFERENCE'; bo.object = cut; bo.solver = 'EXACT'; bo.use_self = False
 bpy.context.view_layer.objects.active = soil; bpy.ops.object.modifier_apply(modifier='b')
 for p in soil.data.polygons: p.use_smooth = False
 
@@ -312,9 +322,10 @@ CK = [
     (s[1] + .2, CH.x + 1.4, CH.z - .8, 7.5, 0), (s[2] - .2, CH.x + 1.6, CH.z - .8, 6.8, 0),          # yavru yakın
     (s[2] + .3, 16, 1.8, 26, 0), (s[3] - .2, 17, 1.6, 23, 0),                                          # uzakta anne
     (s[3] + .3, -4, -1, 42, 0), (s[4] - .2, -3, -1.5, 40, 0),                                         # geniş: tilki uzakta
-    (s[4] + .3, -3, -5, 22, 0), (e_[4] - .2, CH.x - 1, CH.z + .5, 17, 0),                             # anne geliyor, emzirir
-    (s[5] + .2, HOLE.x + 1.5, -2.2, 16, 0), (e_[5], HOLE.x + 1.5, -2.0, 15, 0),                       # girişi kapatır
-    (s[6] + .3, HOLE.x + 2, 1.6, 26, 0), (e_[6], HOLE.x + 1, 0.6, 20, 0),                             # gece, tilki
+    (s[4] + .3, -3, -4, 26, 0), (s[4] + 2.6, -2, -5.5, 24, 0),                                        # anne tünelden iniyor
+    (s[4] + 3.4, CH.x - 1, CH.z + .4, 15, 0), (e_[4] - .1, CH.x - .5, CH.z + .4, 14, 0),               # emzirir
+    (s[5] + .2, HOLE.x + 2, -1.0, 18, 0), (e_[5], HOLE.x + 2, -0.8, 17, 0),                           # girişi kapatır
+    (s[6] + .3, HOLE.x + 1, 2.2, 26, 0), (e_[6], HOLE.x + 1, 1.2, 22, 0),                             # gece, tilki
     (s[7] + .2, HOLE.x + 4, -3.5, 30, 0), (T_END, CH.x - 1, CH.z + .5, 18, 0),                        # bulamadı: aşağı iniş
 ]
 def camera(t):
@@ -369,7 +380,7 @@ def pose(t):
     bg.inputs[1].default_value = .12; wmix.inputs[0].default_value = n; sky.sun_elevation = math.radians(lerp(9, -4, n))
     sun_d.energy = lerp(3.0, 1.6, n); sun_d.color = lerpv((1, .86, .66), (.55, .68, 1), n)
     fill_d.energy = lerp(180, 90, n); fill_d.color = lerpv((1, .93, .84), (.6, .7, 1), n)
-    glow_d.energy = lerp(160, 140, n) * (1 + .04 * math.sin(t * 2.3))
+    glow_d.energy = lerp(160, 220, n) * (1 + .04 * math.sin(t * 2.3))
     rim_d.energy = lerp(300, 260, n); rim_d.color = lerpv((1, .8, .6), (.6, .75, 1), n)
     # --- kamera
     cx, cz, dist = camera(t); cx += .08 * math.sin(t * .9); cz += .05 * math.sin(t * 1.3)

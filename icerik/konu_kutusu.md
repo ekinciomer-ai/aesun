@@ -143,3 +143,7 @@ Yazım: `- [tarih verildi] konu · (varsa not)`
 - [01.01.2027] 2027 gelir vergisi dilimleri (beklenti) ↔ Pitt'in savaş vergisi 9 Ocak 1799, Peel 1842 · AS_GT_PITT1799 · önerilen 02.01 13:00 (gündem, otomatik, 2D)
 - [01.01.2027] Turkcell Süper Kupa (4-5 Ocak yarı final, 9 Ocak final) ↔ ilk Cumhurbaşkanlığı Kupası 1966 · AS_SP_KUPA1966 · önerilen 02.01 16:30 (gündem, otomatik, eskiz)
 - [01.01.2027] Milli hızlı tren testleri tamam (36.200 km, 225 km/sa) ↔ Rainhill yarışları Ekim 1829, Rocket · AS_GT_RAINHILL1829 · önerilen 02.01 19:30 (gündem, otomatik, 2D)
+- [02.01.2027] İstanbul gıda toptancıları Ramazan sonuna kadar zam yapmıyor ↔ Diocletianus'un Azami Fiyat Fermanı 301, Afrodisias kopyası · AS_GT_FIYAT301 · önerilen 03.01 10:00 (gündem, otomatik, eskiz)
+- [02.01.2027] Fiber abone ilk kez 11 milyonu aştı ↔ Chappe optik telgrafı, Paris–Lille 1794 · AS_GT_CHAPPE1794 · önerilen 03.01 13:00 (gündem, otomatik, 2D)
+- [02.01.2027] İngiltere'de 2009 sonrası doğanlara ömür boyu tütün yasağı ↔ I. James, A Counterblaste to Tobacco 1604 · AS_GT_TUTUN1604 · önerilen 03.01 16:30 (gündem, otomatik, eskiz)
+- [02.01.2027] Marmara ve Ege'de sağanak, 60 km/sa rüzgâr uyarısı ↔ Turner, Kar Fırtınası 1842 · AS_TB_TURNER1842 · önerilen 03.01 19:30 (gündem, otomatik, 2D)

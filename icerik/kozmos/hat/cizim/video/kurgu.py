@@ -70,13 +70,20 @@ def sonkart(satirlar, dark=False):
     im=Image.new('RGB',(W,H),(244,247,251)); d=ImageDraw.Draw(im)
     for x in range(0,W,48): d.line([(x,0),(x,H)],fill=(228,234,243) if x%192 else (214,223,236))
     for y in range(0,H,48): d.line([(0,y),(W,y)],fill=(228,234,243) if y%192 else (214,223,236))
-    bp=96
-    while max(ImageFont.truetype(FB,bp).getlength(s) for s in satirlar)>W-110: bp-=2   # uzun satır taşmasın
-    f1=ImageFont.truetype(FB,bp)
-    for i,s in enumerate(satirlar):
-        d.text(((W-f1.getlength(s))/2,800+i*120),s,font=f1,fill=ACCD if i==len(satirlar)-1 else INK)
+    def sar(f):   # uzun satırı küçültmek yerine alt satıra böl (telefonda okunsun)
+        L=[]
+        for i,s in enumerate(satirlar):
+            q=''
+            for w in s.split():
+                if q and f.getlength(q+' '+w)>W-130: L.append((q,i)); q=w
+                else: q=(q+' '+w).strip()
+            L.append((q,i))
+        return L
+    f1=ImageFont.truetype(FB,76); L=sar(f1); y=900-len(L)*52
+    for k,(s,i) in enumerate(L):
+        y+=(36 if k and i!=L[k-1][1] else 0); d.text(((W-f1.getlength(s))/2,y),s,font=f1,fill=ACCD if i==len(satirlar)-1 else INK); y+=100
     f2=ImageFont.truetype(FM,34); t=B.get('marka','Kozmos Lab · Çizim Seti')
-    d.text(((W-f2.getlength(t))/2,1120),t,font=f2,fill=(95,110,133))
+    d.text(((W-f2.getlength(t))/2,y+70),t,font=f2,fill=(95,110,133))
     return im
 
 # seslendirme (isteğe bağlı): bloklara bölünür, blok süreleri sese göre uzar

@@ -191,7 +191,7 @@ class S5(Scene):
 class S6(Scene):
     dur = 14.0; maxd = 70.0; rg = np.random.default_rng(4); NB = 22
     BX = rg.uniform(-9.6, -5.9, NB); BY = np.sort(rg.uniform(0, 1, NB)); BZ = rg.uniform(-1.6, 0.6, NB); YK = np.array([0.5+2.3*b*max(0.1, 1-abs(x+7.6)/2.3) for x, b in zip(BX, BY)])
-    def _son(self): return self.dur-4.0
+    def _son(self): return self.dur-3.0
     def _ac(self, t): return 1.35*ease((t-0.05*self.dur)/(0.16*self.dur))
     def _q(self, t): a = 0.27*self.dur; return ease((t-a)/max(1, self._son()-a))
     def _w(self, t): return 2.8-6.1*self._q(t)

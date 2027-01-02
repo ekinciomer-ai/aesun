@@ -8,7 +8,7 @@
   "kosul": "7 günlük izlenme 200'ü geçince DENE (günde 1); 1.000'i geçince plan YouTube ile aynı kotaya çıkar.",
   "sunucudan_yapilamayan": "Hesabın ilk dağıtıma girmesi için telefondaki TikTok uygulamasından birkaç gün izleme/beğeni/takip ve 1 videonun uygulamadan yüklenmesi gerekir; bu sunucudan yapılamaz."
  },
- "olusturma": "2027-01-02T11:20+03:00",
+ "olusturma": "2027-01-02T11:30+03:00",
  "aciklama": "Otomatik yol haritası. Üretim/planlama yapan her ajan (Claude, Antigravity, CutkodA) önce buna uyar.",
  "kurallar": [
   "ODAK DÖNEMİ (2026-12-12'e kadar, Ömer kararı 12 Kas 2026): Antik Stüdyo günde 2 Short (12 Kas 20:20 kararı): her gün 1 Gündem + Tarih 19:00 + gün aşırı Tablo Serisi / Tarihi Magazin 18:00; Spor + Tarih yalnız önemli maç haftalarında Gündem slotunda. Diğer kanallar haftada en fazla 2 Short. Yeni seri açılmaz. 12 Kas'ta zaten planlı videolar (yayin/odak_istisna.json) silinmez; Antik Stüdyo'dakiler günde 2 olacak şekilde ileri günlere yayıldı (islem_yt_gunde2), diğer kanallardakiler olduğu gibi yayınlanır.",
@@ -100,7 +100,7 @@
   "Kozmos Lab": {
    "gunluk_short_kotasi": 2,
    "seri_dagilimi": {
-    "Kozmos Lab · Inside the Body": 2
+    "Kozmos Lab · Science in 3D": 2
    },
    "durdurulan": [
     "Energy Sources",
@@ -760,7 +760,7 @@
    "neden": "videoların %55'i tuttu (eşik 253 izlenme / 48 sa)",
    "olculen": 11,
    "erken": 3,
-   "medyan_48sa": 306,
+   "medyan_48sa": 300,
    "tutma_orani": 55,
    "izlenme_yuzde": 56,
    "en_iyi": {
@@ -1109,11 +1109,11 @@
    "kanal": "Kozmos Lab TR",
    "seri": "Kozmos Lab · Aslında Nasıl Çalışır?",
    "karar": "ARTIR",
-   "neden": "videoların %67'i tuttu (eşik 681 izlenme / 48 sa)",
-   "olculen": 3,
-   "erken": 2,
-   "medyan_48sa": 754,
-   "tutma_orani": 67,
+   "neden": "videoların %75'i tuttu (eşik 681 izlenme / 48 sa)",
+   "olculen": 4,
+   "erken": 1,
+   "medyan_48sa": 758,
+   "tutma_orani": 75,
    "izlenme_yuzde": 46,
    "en_iyi": {
     "baslik": "Doğalgazın kokusu yok! O kokuyu biz ekliyoruz #shorts",
@@ -1833,9 +1833,9 @@
    "seri": "Eskiden Nasıl Yapılırdı?",
    "karar": "SÜRDÜR",
    "neden": "tutma oranı %34",
-   "olculen": 58,
-   "erken": 4,
-   "medyan_48sa": 81,
+   "olculen": 59,
+   "erken": 3,
+   "medyan_48sa": 76,
    "tutma_orani": 34,
    "izlenme_yuzde": 44,
    "en_iyi": {
@@ -1878,18 +1878,18 @@
   }
  ],
  "esikler": {
-  "Camino Salvaje": 50,
-  "Wild Path": 50,
-  "Nasıl Yapıldı": 261,
-  "Ancient Studio": 219,
-  "Kozmos Lab": 253,
-  "Ömür Dediğin": 285,
-  "Antik Stüdyo": 637,
-  "Estudio Antiguo": 238,
-  "Kozmos Lab TR": 681,
   "LVL MAX": 3315,
   "Yolu Seç !": 75573,
-  "TL_TR": 50
+  "Ancient Studio": 219,
+  "Kozmos Lab": 253,
+  "TL_TR": 50,
+  "Camino Salvaje": 50,
+  "Antik Stüdyo": 637,
+  "Estudio Antiguo": 238,
+  "Ömür Dediğin": 285,
+  "Wild Path": 50,
+  "Nasıl Yapıldı": 261,
+  "Kozmos Lab TR": 681
  },
  "saatler": {
   "Antik Stüdyo": {
@@ -2060,8 +2060,8 @@
     "medyan": 162
    },
    "19:00": {
-    "n": 45,
-    "medyan": 432
+    "n": 46,
+    "medyan": 440
    },
    "20:00": {
     "n": 15,
@@ -2095,7 +2095,7 @@
    },
    "16:00": {
     "n": 8,
-    "medyan": 318
+    "medyan": 316
    },
    "17:00": {
     "n": 1,
@@ -2128,8 +2128,8 @@
     "medyan": 247
    },
    "19:00": {
-    "n": 34,
-    "medyan": 80
+    "n": 35,
+    "medyan": 74
    },
    "22:00": {
     "n": 9,
@@ -2946,7 +2946,7 @@
   "Kozmos Lab TR · Enerji Üretim Kaynakları: DURDUR — son 3 videonun hiçbiri tutmadı, tutma oranı %0.",
   "Kozmos Lab TR · Gezegen Kartları: ARTIR — videoların %60'i tuttu (eşik 681 izlenme / 48 sa).",
   "Kozmos Lab TR · Kozmos Lab · 3B Bilim Kesiti: ARTIR — videoların %50'i tuttu (eşik 681 izlenme / 48 sa).",
-  "Kozmos Lab TR · Kozmos Lab · Aslında Nasıl Çalışır?: ARTIR — videoların %67'i tuttu (eşik 681 izlenme / 48 sa).",
+  "Kozmos Lab TR · Kozmos Lab · Aslında Nasıl Çalışır?: ARTIR — videoların %75'i tuttu (eşik 681 izlenme / 48 sa).",
   "Kozmos Lab TR · Kozmos Lab · Vücudun İçinde: ARTIR — videoların %80'i tuttu (eşik 681 izlenme / 48 sa).",
   "Kozmos Lab TR · Merak Lab: DEĞİŞTİR — son 3 video tutmadı (önceden tutanlar vardı): kanca/konu seçimini değiştir.",
   "Kozmos Lab TR · Uzay Akışı: ARTIR — videoların %75'i tuttu (eşik 681 izlenme / 48 sa).",

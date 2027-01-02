@@ -271,7 +271,7 @@ def v7():
     def kare(u,t):
         k=u<.47;A.gor(k);B.gor(not k)
         if k:
-            w=u/.47;s=np.clip((ss(0,.34,w)*1.4-f_)*4,0,1)*.92;so=ss(.40,.58,w);P=PZ+np.c_[0*i,0*i,.06*np.sin(t*3+i)];K1.kare(P[iyi],s[iyi]*(1+.10*so)+1e-4);T1.kare(P[iyi],s[iyi]*(1+.10*so)+1e-4);q=s[~iyi]*(1-.14*so)+1e-4;K0.kare(P[~iyi],q*(so>.5)+1e-4);T0.kare(P[~iyi],q+1e-4);KA.kare(P[~iyi],q*(so<=.5)+1e-4);bak((6*math.sin(-.5+w),-lerp(78,68,w),0),(0,0,-3.2))
+            w=u/.47;s=np.clip((ss(0,.34,w)*1.4-f_)*4,0,1)*.92;so=ss(.40,.58,w);P=PZ+np.c_[0*i,0*i,.06*np.sin(t*3+i)];K1.kare(P[iyi],s[iyi]*(1+.10*so)+1e-4);T1.kare(P[iyi],s[iyi]*(1+.10*so)+1e-4);q=s[~iyi]*(1-.14*so)+1e-4;K0.kare(P[~iyi],q*(so>.5)+1e-4);T0.kare(P[~iyi],q+1e-4);KA.kare(P[~iyi],q*(so<=.5)+1e-4);bak((8*math.sin(-.5+w),-lerp(106,97,w),0),(0,0,-2.1))
         else:
             w=(u-.47)/.53;F_.kare(0,0,0,.55,dik=.14,t=t,dikis=False);cek(lerp(72,112,ss(0,.9,w)),lerp(-.25,.22,w),lerp(.18,.26,w),(lerp(-1.,1.5,w),0,.6),-.14)
         anc('x',(0,0,0))

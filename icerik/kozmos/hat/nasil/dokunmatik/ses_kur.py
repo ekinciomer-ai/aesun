@@ -67,5 +67,9 @@ for ti in range(len(P)):
             bit = max(bit, bas+0.08)
             parca = ' '.join((f"{{\\c{TUR}}}{y[1]}{{\\c&H00FFFFFF&}}" if y is x else y[1]) for y in g)
             sat.append(f"Dialogue: 0,{ts(bas)},{ts(bit)},Alt,,0,0,0,,{parca}")
+# kelimenin en kısa süresi bir sonrakinin başına taşmasın (çift alt yazı satırı)
+_c=[x.split(',',3) for x in sat]; _i=[i for i,x in enumerate(_c) if x[3].startswith('Alt')]
+for i,j in zip(_i,_i[1:]): _c[i][2]=min(_c[i][2],_c[j][1])
+sat=[','.join(x) for x in _c]
 open(f'{O}/altyazi.ass', 'w').write(ust+'\n'.join(sat)+'\n')
 print(dil, 'sahne', sahne, 'toplam', round(toplam, 2))

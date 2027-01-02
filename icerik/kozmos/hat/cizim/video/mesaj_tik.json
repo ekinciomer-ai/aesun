@@ -2,7 +2,7 @@
  "onek": "KZ_TIK",
  "cikti": "KozmosLab_CizimSeti_42_MesajTik",
  "son": [
-  "Yani tek tik görünce hemen üzülme. Belki yalnızca şarjı bitmiştir.",
+  "Yani tek bir tik görünce, hemen üzülme. Belki de telefonunun şarjı bitmiştir.",
   "İşte böyle."
  ],
  "bloklar": [
@@ -50,8 +50,8 @@
     1,
     2
    ],
-   "yazi": "Telefon internete bağlanınca, sunucu mesajı hemen <teslim eder>.",
-   "ses": "Telefon internete bağlanınca, sunucu mesajı hemen teslim eder."
+   "yazi": "Telefon internete bağlanınca, sunucu mesajı hemen <gönderir>.",
+   "ses": "Telefon internete bağlanınca, sunucu mesajı hemen gönderir."
   },
   {
    "kare": "bekleme",
@@ -68,8 +68,8 @@
    "kare": "okundu",
    "sure": 4.6,
    "z": 1.0,
-   "yazi": "Yani iki tik, okudu demek değildir. Yalnız <telefona ulaştı> demektir.",
-   "ses": "Yani iki tik, okudu demek değildir. Yalnız telefona ulaştı demektir."
+   "yazi": "Yani iki tik, mesajı okudu anlamına gelmez. Yalnız <telefona ulaştı> demektir.",
+   "ses": "Yani iki tik, mesajı okudu anlamına gelmez. Yalnız telefona ulaştı demektir."
   },
   {
    "kare": "okundu",
@@ -79,8 +79,8 @@
     1,
     2
    ],
-   "yazi": "Arkadaşın sohbeti açınca, bir haber daha gelir. Tikler <mavi> olur.",
-   "ses": "Arkadaşın sohbeti açınca, bir haber daha gelir. Tikler mavi olur."
+   "yazi": "Arkadaşın sohbeti açınca, bir haber daha gelir. İşte o zaman, iki tik de <mavi> olur.",
+   "ses": "Arkadaşın sohbeti açınca, bir haber daha gelir. İşte o zaman, iki tik de mavi olur."
   },
   {
    "kare": "okundu",
@@ -90,8 +90,8 @@
     3,
     4
    ],
-   "yazi": "Ama bu haber <kapatılabilir>. O zaman mesajı okusa bile, tikler <gri kalır>.",
-   "ses": "Ama bu haber kapatılabilir. O zaman mesajı okusa bile, tikler gri kalır."
+   "yazi": "Ama bu haber <kapatılabilir>. O zaman mesajı okusa bile, tiklerin rengi <değişmez>.",
+   "ses": "Ama bu haber kapatılabilir. O zaman mesajı okusa bile, tiklerin rengi değişmez."
   }
  ]
 }

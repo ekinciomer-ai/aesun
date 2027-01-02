@@ -97,7 +97,7 @@ document.getElementById('chips').innerHTML=M.chips.map((c,i)=>`<div class="chip"
 const ar=(t,a,b,g=.8,c=.8)=>E.inOutCubic(seg(t,a,a+g))*(1-E.inOutCubic(seg(t,b,b+c)));
 function Z_(k,u){ const s=[...OLD,END]; return s[k]+u*(s[k+1]-s[k]); }
 // olay anları (bölüm içi oran, dile göre): söz ile aynı an
-const U=EN?{dur:0.55,don:0.68,neden:0.8,alt:0.1,pen:0.3,isi:0.6,gor:0.85,car:0.3,dnr:0.42,goz:0.6,vari:0.9,uza:0.35,yok:0.55,bil:0.75,drd:0.82,ger:0.15,ile:0.4,gri:0.55,yer:0.72,bas:0.88,hal:0.07,yut:0.15,bos:0.38,toz:0.48,sil:0.68}:{dur:0.55,don:0.63,neden:0.8,alt:0.05,pen:0.35,isi:0.6,gor:0.75,car:0.25,dnr:0.35,goz:0.5,vari:0.85,uza:0.3,yok:0.55,bil:0.7,drd:0.88,ger:0.18,ile:0.4,gri:0.5,yer:0.68,bas:0.85,hal:0.08,yut:0.18,bos:0.38,toz:0.48,sil:0.78};
+const U=EN?{dur:0.664,don:0.745,neden:0.836,alt:0.104,pen:0.315,isi:0.614,gor:0.825,car:0.23,dnr:0.299,goz:0.475,vari:0.666,uza:0.362,yok:0.53,bil:0.701,drd:0.795,ger:0.17,ile:0.43,gri:0.572,yer:0.717,bas:0.848,hal:0.072,yut:0.097,bos:0.283,toz:0.364,sil:0.561}:{dur:0.591,don:0.657,neden:0.73,alt:0.04,pen:0.328,isi:0.537,gor:0.571,car:0.211,dnr:0.281,goz:0.445,vari:0.767,uza:0.286,yok:0.534,bil:0.669,drd:0.857,ger:0.126,ile:0.376,gri:0.451,yer:0.686,bas:0.809,hal:0.062,yut:0.107,bos:0.256,toz:0.393,sil:0.667};
 const at=(k,u)=>Z_(k,U[u]);
 const DUR=at(0,'dur'), DON=at(0,'don'), NE=at(0,'neden'), AL=at(1,'alt'), PE=at(1,'pen'), IK=at(1,'isi'), GO=at(1,'gor'), CA=at(2,'car'), DN=at(2,'dnr'), GZ=at(2,'goz'), VA=at(2,'vari'), UZ=at(3,'uza'), YO=at(3,'yok'), BL=at(3,'bil'), DD=at(3,'drd'), GE=at(4,'ger'), IL=at(4,'ile'), GR=at(4,'gri'), YE=at(4,'yer'), BS=at(4,'bas'), HA=at(5,'hal'), YU=at(5,'yut'), BO=at(5,'bos'), TO=at(5,'toz'), SI=at(5,'sil');
 const yol=(t,K)=>{ let v=K[0][1]; for(let i=1;i<K.length;i++) if(t>=K[i-1][0]) v=K[i-1][1]+(K[i][1]-K[i-1][1])*(K[i][2]?seg(t,K[i-1][0],K[i][0]):E.inOutCubic(seg(t,K[i-1][0],K[i][0]))); return v; };
@@ -169,7 +169,7 @@ window.kare = async (tr)=>{
   Y('gor', P(cx+8,6,4), [150,-330], G(GO,16));
   Y('car', P(cx+8.1*Math.cos(PW[2]),.1,8.1*Math.sin(PW[2])), [150,170], G(CA-.2,GZ-.1));
   Y('goz', W(2,7.5,GY-.5), [-200,190], G(GZ-.1,VA-.1));
-  Y('vari', P(cx+11,0,6), [60,170], G(VA-.2,26));
+  Y('vari', P(cx+11,0,6), [190,80], G(VA-.2,26));
   Y('uza', P(KX+2,-8,4), [170,-120], G(UZ-.2,YO-.1));
   Y('yok', P(KX+1,-4,4), [200,-110], G(YO-.1,BL-.1));
   Y('bil', C(-2.4,GY+6.6,0), [-60,-230], G(BL-.1,36.2));

@@ -1,0 +1,119 @@
+{
+ "kanal": "NY",
+ "seri": "Bilgi Şıklı Soru",
+ "dil": "tr",
+ "kod": "NY_SQ_31_SARDES",
+ "baslik_bant": "BU ANTİK KENT HANGİ İLDE?",
+ "tip": "quiz",
+ "abartma": 11,
+ "tema": "illustre",
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "İLK PARA",
+   "ust": "TARİHTE İLK MADENİ PARA",
+   "alt": "HANGİ İLDE BASILDI? CEVAP SONDA",
+   "alt_kelime": "hangi"
+  },
+  {
+   "id": "s02",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "SAGALASSOS HANGİ İLDE?",
+   "siklar": [
+    "Isparta",
+    "Antalya",
+    "Burdur",
+    "Denizli"
+   ],
+   "dogru": 2,
+   "bekle": 3,
+   "il": "Burdur"
+  },
+  {
+   "id": "s03",
+   "sahne": "q_cevap",
+   "il": "Burdur"
+  },
+  {
+   "id": "s04",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "ASSOS HANGİ İLDE?",
+   "siklar": [
+    "Balıkesir",
+    "Çanakkale",
+    "Tekirdağ",
+    "İzmir"
+   ],
+   "dogru": 1,
+   "bekle": 3,
+   "il": "Çanakkale"
+  },
+  {
+   "id": "s05",
+   "sahne": "q_cevap",
+   "il": "Çanakkale"
+  },
+  {
+   "id": "s06",
+   "sahne": "q_soru",
+   "gizli": 1,
+   "soru": "SARDES HANGİ İLDE?",
+   "siklar": [
+    "İzmir",
+    "Manisa",
+    "Uşak",
+    "Aydın"
+   ],
+   "dogru": 1,
+   "bekle": 3,
+   "il": "Manisa"
+  },
+  {
+   "id": "s07",
+   "sahne": "q_cevap",
+   "il": "Manisa"
+  },
+  {
+   "id": "s08",
+   "sahne": "kapanis",
+   "cta": "KAÇ DOĞRU YAPTIN?",
+   "cta_alt": "PUANINI YORUMA YAZ ↓"
+  }
+ ],
+ "kaynaklar": [
+  "UNESCO WHC Tentative List – Sagalassos: 'near the present town of Ağlasun (Burdur province)', başvuru tarihi 06/02/2009 https://whc.unesco.org/en/tentativelists/5409",
+  "CNN Türk – 'Sagalassos'un gözdesi Antoninler Çeşmesi': Burdur'un Ağlasun ilçesi; çeşme MS 160-180 arasında, Roma imparator sülalesi Antoninler'in adını taşıyor https://www.cnnturk.com/seyahat/sagalassosun-gozdesi-antoninler-cesmesi-1564895",
+  "Wikipedia – Assos: Çanakkale, Ayvacık, Behramkale; Aristoteles MÖ 348'de geldi, Assos'ta bir akademi kurdu https://en.wikipedia.org/wiki/Assos",
+  "Milliyet (23.07.2018) – 'Rüzgar ve felsefe diyarı Assos': Aristo'nun da ders verdiği bir akademi https://www.milliyet.com.tr/galeri/ruzgar-ve-felsefe-diyari-assos-2711495",
+  "GoTürkiye – Assos: Ayvacık ilçesi Behramkale köyü; Aristoteles bir süre Assos'ta yaşadı https://goturkiye.com/culturaljourneys/assos",
+  "NTV (05.08.2026) – 'Madeni paranın ilk basıldığı yer': Manisa'nın Salihli ilçesindeki, tarihte ilk madeni parayı basan Lidya Krallığı'nın başkenti Sardes https://www.ntv.com.tr/yasam/galeri-madeni-paranin-ilk-basildigi-yer-manisadaki-antik-kente-7-ayda-60-bin-ziyaretci-1736082",
+  "KÜRE Ansiklopedi – Sardes: Salihli Sart; Lidya başkenti; 'Lidyalılar burada dünyanın ilk madeni parasını bastı' https://kureansiklopedi.com/tr/cocuk-detay/sardes-antik-kenti-25842",
+  "Kültür ve Turizm Bakanlığı – Sardes (Salihli, Manisa; Lidya başkenti) https://ktb.gov.tr/EN-113735/sardes.html",
+  "Not: Sardes'in kuruluş tarihi (MÖ 1200'ler / MÖ 9. yy), Sagalassos'un İskender tarafından alınış yılı (MÖ 333/332), Assos Athena tapınağının 'tek Dor tapınağı' iddiası ve Aristoteles'in kalış süresi kaynaklarda farklı; kullanılmadı. Patara (Kaş/Fethiye sınırı) il belirsizliği nedeniyle çıkarıldı.",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Tarihte ilk madeni para bu antik kentte basıldı! Hangi ilde? 3 soruda bil",
+  "aciklama": "Üç antik kent: Sagalassos, Assos ve Sardes. Hangisi hangi ilde? Şıklardan birini seç, cevaplar her sorudan sonra. Sonuncusu, tarihte ilk madeni parayı basan Lidya Krallığı'nın başkenti!\n\n💬 Kaç doğru yaptın? Puanını yorumlara yaz.",
+  "etiketler": [
+   "antik kent",
+   "sardes",
+   "sagalassos",
+   "assos",
+   "lidya",
+   "ilk para",
+   "hangi ilde",
+   "bilgi yarışması",
+   "türkiye",
+   "shorts"
+  ],
+  "tiktok_metin": "Tarihte ilk madeni para bu antik kentte basıldı 🪙 Hangi ilde? #türkiye #bilgiyarışması #tarih",
+  "amac": "Bilgi Şıklı Soru serisi; izleyici katılımı + puan yorumu",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

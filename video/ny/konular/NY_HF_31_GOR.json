@@ -1,0 +1,138 @@
+{
+ "kanal": "NY",
+ "seri": "Görsel Hafıza",
+ "dil": "tr",
+ "kod": "NY_HF_31_GOR",
+ "baslik_bant": "5 SANİYE BAK, AKLINDA TUT",
+ "tip": "quiz",
+ "abartma": 11,
+ "tema": "illustre",
+ "parcalar": [
+  {
+   "id": "s01",
+   "sahne": "kanca",
+   "buyuk": "5 SANİYE",
+   "ust": "5 İL · 5 RENK",
+   "alt": "SONRA 3 SORU!",
+   "alt_kelime": "soru"
+  },
+  {
+   "id": "s02",
+   "sahne": "h_goster",
+   "iller": [
+    {
+     "ad": "Zonguldak",
+     "renk": "#ffd23f"
+    },
+    {
+     "ad": "Erzincan",
+     "renk": "#3f8cff"
+    },
+    {
+     "ad": "Hatay",
+     "renk": "#b45cff"
+    },
+    {
+     "ad": "Aydın",
+     "renk": "#ff8a1f"
+    },
+    {
+     "ad": "Isparta",
+     "renk": "#2fe05a"
+    }
+   ],
+   "bekle": 5
+  },
+  {
+   "id": "s03",
+   "sahne": "h_sor",
+   "soru": "MOR OLAN İL HANGİSİYDİ?",
+   "siklar": [
+    "Osmaniye",
+    "Hatay",
+    "Adana",
+    "Gaziantep"
+   ],
+   "dogru": 1,
+   "bekle": 3
+  },
+  {
+   "id": "s04",
+   "sahne": "q_cevap",
+   "il": "Hatay"
+  },
+  {
+   "id": "s05",
+   "sahne": "h_sor",
+   "soru": "SARI OLAN İL HANGİSİYDİ?",
+   "siklar": [
+    "Bartın",
+    "Düzce",
+    "Karabük",
+    "Zonguldak"
+   ],
+   "dogru": 3,
+   "bekle": 3
+  },
+  {
+   "id": "s06",
+   "sahne": "q_cevap",
+   "il": "Zonguldak"
+  },
+  {
+   "id": "s07",
+   "sahne": "h_sor",
+   "soru": "YEŞİL OLAN İL HANGİSİYDİ?",
+   "siklar": [
+    "Isparta",
+    "Burdur",
+    "Afyonkarahisar",
+    "Konya"
+   ],
+   "dogru": 0,
+   "bekle": 3
+  },
+  {
+   "id": "s08",
+   "sahne": "q_cevap",
+   "il": "Isparta"
+  },
+  {
+   "id": "s09",
+   "sahne": "kapanis",
+   "cta": "KAÇINI BİLDİN?",
+   "cta_alt": "PUANINI YORUMA YAZ ↓"
+  }
+ ],
+ "kaynaklar": [
+  "Kültür ve Turizm Bakanlığı Hatay İl Kültür ve Turizm Müdürlüğü – Titus Tüneli broşürü: Samandağ (Seleukeia Pieria); şehir ve limanı sel baskınlarından kurtarmak için; Vespasianus döneminde başlandı, Titus döneminde MS 81'de tamamlandı; 1.380 m https://hatay.ktb.gov.tr/Eklenti/103875,titus-tuneli-brosur-turkcepdf.pdf?0",
+  "NTV – 'Bin esire yaptırılan Titus Tüneli': Hatay'ın Samandağ ilçesinde; sel sularının taşıdığı kum ve çakılın limanı doldurmasını engellemek için https://www.ntv.com.tr/seyahat/galeri-antik-donemin-muhendislik-harikasi-bin-esire-yaptirilan-titus-tuneline-turist-akini,ApXVYwbbW0W84qLGSmozeg",
+  "TRT Haber – Uzun Mehmet'in 8 Kasım 1829'da taş kömürünü bulması; II. Mahmut 50 altınla ödüllendirdi https://www.trthaber.com/haber/ekonomi/uzun-mehmetin-kara-elmasindan-ekonomiye-172-yillik-katki-529004.html",
+  "Timeturk – 'Kara elması ülke ekonomisine kazandıran Uzun Mehmet'in öyküsü': 8 Kasım 1829; ilk 8 Kasım Kömür Bayramı 1932 https://www.timeturk.com/kultur/kara-elmas-i-ulke-ekonomisine-kazandiran-uzun-mehmet-in-oykusu/haber-1709368",
+  "TÜRKPATENT – Isparta Gülyağı başarı hikâyesi: 7 Mart 2019'da coğrafi işaret (menşe adı, tescil no 421); 3-4 ton taze çiçekten 1 kg gül yağı https://ci.turkpatent.gov.tr/uploads/files/Basari_Hikayesi_IspartaGulYagi2023.pdf",
+  "KÜRE Ansiklopedi – Isparta Gülyağı: tescil 07.03.2019, no 421; ortalama 3-4 ton taze gül çiçeğinden 1 kg gülyağı https://kureansiklopedi.com/tr/detay/isparta-gulyagi-5e0ad",
+  "Not: Titus Tüneli başlangıç yılı (MÖ/MS 69 yazımı), 'bin esir' ifadesi, UNESCO geçici liste yılı; Uzun Mehmet'in ölüm hikâyesi ve Isparta gülyağının AB süreci doğrulanamadı ya da çelişkili, kullanılmadı.",
+  "Harita: Natural Earth (kamu malı)"
+ ],
+ "yayin": {
+  "baslik": "Haritaya sadece 5 saniye bak! Mor olan il hangisiydi? Hafızanı test et",
+  "aciklama": "Haritada 5 il, 5 renk. Sadece 5 saniye bak, sonra 3 soruyu cevapla! Cevaplarda Romalıların kayaya oydurduğu bir tünel, 1829'da bulunan kara elmas ve 1 kilosu için tonlarca çiçek gereken gül yağı var.\n\n💬 Kaçını bildin? Puanını yorumlara yaz.",
+  "etiketler": [
+   "hafıza testi",
+   "harita",
+   "türkiye haritası",
+   "iller",
+   "hatay",
+   "zonguldak",
+   "isparta",
+   "titus tüneli",
+   "gül yağı",
+   "shorts"
+  ],
+  "tiktok_metin": "Haritaya sadece 5 saniye bak 🧠 Mor olan ili hatırlayabilecek misin? #türkiye #hafızatesti #harita",
+  "amac": "Görsel Hafıza serisi; izleyici katılımı + puan yorumu",
+  "platformlar": [
+   "youtube"
+  ]
+ }
+}

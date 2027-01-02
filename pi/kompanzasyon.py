@@ -165,6 +165,11 @@ def main(kuru=False):
     yil = simdi.year
     rk, _ = gh(f"{yil}_osos_reaktif.json")
     en, _ = gh(f"{yil}_osos_endeks.json")
+    # 2027+: toplayıcı yeni yılı da 2026 dosyalarına yazıyor; yıl dosyası yoksa onlara düş (2.1.2027: 2027_* yok → abone analizi boş)
+    if not rk:
+        rk, _ = gh("2026_osos_reaktif.json")
+    if not en:
+        en, _ = gh("2026_osos_endeks.json")
     fs, _ = gh("n8n/fusionsolar_son.json")
     sg, _ = gh("n8n/sungrow_detay.json")
     eski, sha = gh(DURUM_YOL)

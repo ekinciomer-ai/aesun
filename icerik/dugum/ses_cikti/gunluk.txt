@@ -1,130 +1,191 @@
-model hazır (12 sn)
-NY_MAKINE_MARS/K00 (tr) d1: puan=1.00 skor=1.00 fark=+0 | anahtarı çevirdin koca motor iki saniyede uyandı peki onu ilk kim döndürdü
-NY_MAKINE_MARS/K00 tamam puan 1.00 (5.8 sn, 75 sn)
-NY_MAKINE_MARS/K00B (tr) d1: puan=1.00 skor=1.00 fark=+0 | anahtarı çevirdin ve koca motor hemen çalıştı peki duran motoru ilk kim döndürdü
-NY_MAKINE_MARS/K00B tamam puan 1.00 (5.9 sn, 60 sn)
-toplam 147 sn
-model hazır (10 sn)
-NY_MAKINE_MARS/K10B (tr) d1: puan=1.00 skor=1.00 fark=+0 | araba çalışmıyor sadece tık diye ses mi geliyor çoğu zaman akü zayıftır çubuk çekilir ama motor dönemez
-NY_MAKINE_MARS/K10B tamam puan 1.00 (11.1 sn, 101 sn)
-NY_MAKINE_MARS/K11 (tr) d1: puan=1.00 skor=1.00 fark=+0 | dikkat anahtarı on beş saniyeden uzun tutma araba çalışmazsa biraz bekle yoksa küçük motor aşırı ısınır
-NY_MAKINE_MARS/K11 tamam puan 1.00 (7.7 sn, 63 sn)
-toplam 174 sn
 model hazır (8 sn)
-NY_MAKINE_MARS/K11B (tr) d1: puan=1.00 skor=1.00 fark=+0 | dikkat anahtarı uzun süre çevirip tutma on saniye dene sonra biraz bekle yoksa küçük motor aşırı ısınır
-NY_MAKINE_MARS/K11B tamam puan 1.00 (7.4 sn, 47 sn)
-NY_MAKINE_MARS/K10C (tr) d1: puan=0.91 skor=0.91 fark=-1 | anahtarı çevirdin ama yalnızca tık diye ses geldi çoğu zaman sebep sayıfakıdır çubuk çekilir ama motor dönemez
-NY_MAKINE_MARS/K10C (tr) d2: puan=0.94 skor=0.94 fark=+0 | anahtarı çevirdin ama yalnızca tık diye ses geldi çoğu zaman sebep zayıf akıdır çubuk çekilir ama motor dönemez
-NY_MAKINE_MARS/K10C tamam puan 0.94 (8.2 sn, 96 sn)
-toplam 152 sn
-model hazır (10 sn)
-NY_MAKINE_MARS/K01B (tr) d1: puan=1.00 skor=1.00 fark=+0 | duran bir motor kendi kendine uyanamaz eskiden insanlar onu kolla çevirirdi bugün bu işi küçük bir elektrik motoru yapıyor
-NY_MAKINE_MARS/K01B tamam puan 1.00 (9.6 sn, 90 sn)
-NY_MAKINE_MARS/K02 (tr) d1: puan=0.90 skor=0.90 fark=+0 | marş motorunu ortadan keselim içine açalım bakalım orada ne var
-NY_MAKINE_MARS/K02 (tr) d2: puan=0.90 skor=0.90 fark=+0 | maaş motorunu ortadan keselim içini açalım bakalım orada ne var
-NY_MAKINE_MARS/K02 (tr) d3: puan=1.00 skor=1.00 fark=+0 | marş motorunu ortadan keselim içini açalım bakalım orada ne var
-NY_MAKINE_MARS/K02 tamam puan 1.00 (5.4 sn, 161 sn)
-toplam 261 sn
-model hazır (7 sn)
-NY_MAKINE_MARS/K02B (tr) d1: puan=0.78 skor=0.46 fark=-4 | bu küçük motoru ortadan keselim içini açalım
-NY_MAKINE_MARS/K02B (tr) d2: puan=1.00 skor=1.00 fark=+0 | bu küçük motoru ortadan keselim içini açalım bakalım orada ne var
-NY_MAKINE_MARS/K02B tamam puan 1.00 (4.1 sn, 67 sn)
-NY_MAKINE_MARS/K03 (tr) d1: puan=0.94 skor=0.94 fark=+0 | üste bir bobin var altta elektrik motoru duruyor önde küçük bir dişli ve onu iten bir kol var
-NY_MAKINE_MARS/K03 tamam puan 0.94 (7.1 sn, 43 sn)
-toplam 118 sn
+NY_MAKINE_DIREKSIYON/K00 (tr) d1: puan=1.00 skor=1.00 fark=+0 | koca araba duruyor direksiyonu tek parmakla çevirdin bu gücü sana kim verdi
+NY_MAKINE_DIREKSIYON/K00 tamam puan 1.00 (5.5 sn, 54 sn)
+NY_MAKINE_DIREKSIYON/K06 (tr) d1: puan=1.00 skor=1.00 fark=+0 | yağ pistonun bir yanına dolar piston çubuğu iter ve tekerlekler döner ağır işi yağ yapar
+NY_MAKINE_DIREKSIYON/K06 tamam puan 1.00 (6.8 sn, 48 sn)
+NY_MAKINE_DIREKSIYON/K00B (tr) d1: puan=1.00 skor=1.00 fark=+0 | tek parmağınla koca arabanın tekerleklerini çevirdin sana kim yardım etti
+NY_MAKINE_DIREKSIYON/K00B tamam puan 1.00 (5.6 sn, 42 sn)
+NY_MAKINE_DIREKSIYON/K06B (tr) d1: puan=1.00 skor=1.00 fark=+0 | basınçlı yağ pistonun tek tarafına dolar piston itilir çubuk kayar tekerlekler döner asıl işi yağ yapar
+NY_MAKINE_DIREKSIYON/K06B tamam puan 1.00 (7.4 sn, 53 sn)
+toplam 205 sn
+model hazır (33 sn)
+NY_MAKINE_DIREKSIYON/K01 (tr) d1: puan=0.94 skor=0.94 fark=+0 | bu güç senin kolundan gelmiyor eskiden park ederken insanlar ter dükerdi bugün sana yağ yardım ediyor
+NY_MAKINE_DIREKSIYON/K01 tamam puan 0.94 (7.4 sn, 54 sn)
+NY_MAKINE_DIREKSIYON/K07 (tr) d1: puan=0.93 skor=0.93 fark=+0 | direksiyonu ne kadar zorlarsan yol o kadar açılır bırakınca ince çubuk cüzelir ve yardım kesilir
+NY_MAKINE_DIREKSIYON/K07 tamam puan 0.93 (6.9 sn, 42 sn)
+NY_MAKINE_DIREKSIYON/K01B (tr) d1: puan=0.94 skor=0.94 fark=+0 | kolun o kadar güçlü değil eskiden park etmek insanı terletirdi şimdi gizli bir yardımcım var yağ
+NY_MAKINE_DIREKSIYON/K01B tamam puan 0.94 (6.6 sn, 40 sn)
+NY_MAKINE_DIREKSIYON/K07B (tr) d1: puan=0.94 skor=0.94 fark=+0 | çok zorlarsan çok yardım gelir az zorlarsan az bırakınca ince çubuk düzelir yağ iğne eşit basar
+NY_MAKINE_DIREKSIYON/K07B tamam puan 0.94 (7.8 sn, 46 sn)
+toplam 220 sn
+model hazır (31 sn)
+NY_MAKINE_DIREKSIYON/K02 (tr) d1: puan=0.90 skor=0.90 fark=+0 | direksiyon kutusunu ortadan keselim içine açalım bakalım orada ne var
+NY_MAKINE_DIREKSIYON/K02 (tr) d2: puan=0.90 skor=0.90 fark=+0 | direksiyon kutusunu ortadan keselim içine açalım bakalım orada ne var
+NY_MAKINE_DIREKSIYON/K02 (tr) d3: puan=1.00 skor=1.00 fark=+0 | direksiyon kutusunu ortadan keselim içini açalım bakalım orada ne var
+NY_MAKINE_DIREKSIYON/K02 tamam puan 1.00 (5.8 sn, 128 sn)
+NY_MAKINE_DIREKSIYON/K08 (tr) d1: puan=1.00 skor=1.00 fark=+0 | ya yağ boşalırsa direksiyon yine döner çünkü dişliler hala birbirine bağlı ama çok ağırlaşır
+NY_MAKINE_DIREKSIYON/K08 tamam puan 1.00 (7.3 sn, 50 sn)
+NY_MAKINE_DIREKSIYON/K02B (tr) d1: puan=1.00 skor=1.00 fark=+0 | ön tekerleklerin arasındaki kutuyu keselim bakalım içinde ne var
+NY_MAKINE_DIREKSIYON/K02B tamam puan 1.00 (7.4 sn, 49 sn)
+NY_MAKINE_DIREKSIYON/K08B (tr) d1: puan=0.94 skor=0.94 fark=+0 | yağ biterse ne olur araba yine döner çünkü dişliler birbirine bağlıdır pakat direksiyon çok ağır gelir
+NY_MAKINE_DIREKSIYON/K08B tamam puan 0.94 (7.1 sn, 48 sn)
+toplam 310 sn
 model hazır (11 sn)
-NY_MAKINE_MARS/K03B (tr) d1: puan=0.72 skor=0.56 fark=-2 | yukarıda bakır telli bir bobbing var aşağıda elektrik motoru öndeyse küçük bir dişte ve onu iten kolduruyor
-NY_MAKINE_MARS/K03B (tr) d2: puan=0.83 skor=0.67 fark=-2 | yukarıda bakır telli bir bobin var aşağıda elektrik motoru öndeyse küçük bir dişli ve onu iten kolduruyor
-NY_MAKINE_MARS/K03B (tr) d3: puan=0.78 skor=0.62 fark=-2 | yukarıda bakır teli bir bobin var aşağıda elektrik motoru öndeyse küçük bir dişli ve onu iten kolduruyor
-NY_MAKINE_MARS/K03B (tr) d4: puan=0.83 skor=0.67 fark=-2 | yukarıda bakır telli bir bobin var aşağıda elektrik motoru öndeyse küçük bir dişli ve onu iten kolduruyor
-NY_MAKINE_MARS/K03B (tr) d5: puan=0.78 skor=0.62 fark=-2 | yukarıda bakar telli bir bobin var aşağıda elektrik motoru öndeyse küçük bir dişli ve onu iten kolduruyor
-NY_MAKINE_MARS/K03B KONTROL puan 0.83 (8.2 sn, 296 sn)
-NY_MAKINE_MARS/K04B (tr) d1: puan=0.87 skor=0.87 fark=-1 | anahtarı çevirdiğinde bobingüçlü bir mıknatıs olur ve demir çubuğu içeri çeker
-NY_MAKINE_MARS/K04B (tr) d2: puan=0.75 skor=0.75 fark=+0 | anahtarı çevirdiğinde bobing güçlü bir mıknatı solur ve demir çubuğu içeri çeker
-NY_MAKINE_MARS/K04B (tr) d3: puan=0.92 skor=0.92 fark=+0 | anahtarı çevirdiğinde bobing güçlü bir mıknatıs olur ve demir çubuğu içeri çeker
-NY_MAKINE_MARS/K04B (tr) d4: puan=0.83 skor=0.83 fark=+0 | anahtarı çevirdiğinde bobin güçlü bir mıknatı soluf ve demir çubuğu içeri çeker
-NY_MAKINE_MARS/K04B (tr) d5: puan=1.00 skor=1.00 fark=+0 | anahtarı çevirdiğinde bobin güçlü bir mıknatıs olur ve demir çubuğu içeri çeker
-NY_MAKINE_MARS/K04B tamam puan 1.00 (6.6 sn, 228 sn)
-toplam 536 sn
-model hazır (10 sn)
-NY_MAKINE_MARS/K05 (tr) d1: puan=0.85 skor=0.85 fark=+0 | çubuk kolu çeker kol küçük dişliği ileri yeter ve büyük çarkın dişlerine sokar
-NY_MAKINE_MARS/K05 (tr) d2: puan=0.92 skor=0.92 fark=+0 | çubuk kolu çeker kol küçük dişliği ileri iter ve büyük çarkın dişlerine sokar
-NY_MAKINE_MARS/K05 (tr) d3: puan=0.77 skor=0.77 fark=+0 | çubuk kolu çeker kol küçük dişliği ileri yiter ve büyük çarkın dişlerini sokar
-NY_MAKINE_MARS/K05 (tr) d4: puan=0.92 skor=0.92 fark=+0 | çubuk kolu çeker kol küçük dişliği ileri iter ve büyük çarkın dişlerine sokar
-NY_MAKINE_MARS/K05 (tr) d5: puan=0.81 skor=0.81 fark=+1 | çubuk kolu çeker kol küçük piştiği ileri iter ve büyük çarkın diş serine sokar
-NY_MAKINE_MARS/K05 tamam puan 0.92 (7.3 sn, 283 sn)
-NY_MAKINE_MARS/K05B (tr) d1: puan=0.72 skor=0.72 fark=-1 | çubuk kolu çeker kolda küçük dişliği öne yıter dişli büyük çarka geçer
-NY_MAKINE_MARS/K05B (tr) d2: puan=0.92 skor=0.92 fark=+0 | çubuk kolu çeker kol da küçük dişliği öne iter dişli büyük çarka geçer
-NY_MAKINE_MARS/K05B (tr) d3: puan=0.92 skor=0.92 fark=+0 | çubuk kolu çeker kol da küçük dişliği öne iter dişli büyük çarka geçer
-NY_MAKINE_MARS/K05B (tr) d4: puan=0.92 skor=0.92 fark=+0 | çubuk kolu çeker kol da küçük dişliği öne iter dişli büyük çarka geçer
-NY_MAKINE_MARS/K05B (tr) d5: puan=0.92 skor=0.92 fark=+0 | çubuk kolu çeker kol da küçük dişliği öne iter dişli büyük çarka geçer
-NY_MAKINE_MARS/K05B tamam puan 0.92 (6.2 sn, 261 sn)
-toplam 554 sn
-model hazır (10 sn)
-NY_MAKINE_MARS/K06 (tr) d1: puan=1.00 skor=1.00 fark=+0 | çubuk yolun sonunda iki kalın ucu birleştirir akım geçer ve küçük motor dönmeye başlar
-NY_MAKINE_MARS/K06 tamam puan 1.00 (6.6 sn, 69 sn)
-NY_MAKINE_MARS/K06B (tr) d1: puan=1.00 skor=1.00 fark=+0 | çubuk sona gelince iki bakır ucu birbirine bağlar akım geçer ve küçük motor dönmeye başlar
-NY_MAKINE_MARS/K06B tamam puan 1.00 (6.6 sn, 56 sn)
-toplam 136 sn
-model hazır (10 sn)
-NY_MAKINE_MARS/K07B (tr) d1: puan=0.94 skor=0.94 fark=+0 | büyük çarp bir kez dönsün diye küçük dişli on kezden fazla döner hız azalır ama kuvvet büyür
-NY_MAKINE_MARS/K07B tamam puan 0.94 (7.8 sn, 80 sn)
-NY_MAKINE_MARS/K08 (tr) d1: puan=0.75 skor=0.75 fark=+0 | motor çalışınca büyük çarp çok hızlanır tek yönlüğü kavrama dişiyi boşta bırakır yoksa çuküçük motor parçalanır
-NY_MAKINE_MARS/K08 (tr) d2: puan=0.75 skor=0.75 fark=+0 | motor çalışınca büyük çarp çok hızlanır tek yönlük avrıma diştiği boşta bırakır yoksa küçük motor parçalanır
-NY_MAKINE_MARS/K08 (tr) d3: puan=0.81 skor=0.81 fark=+0 | motor çalışınca büyüt çerk çok hızlanır tek yönlü kavrama dişliği boşta bırakır yoksa küçük motor parçalanır
-NY_MAKINE_MARS/K08 (tr) d4: puan=0.88 skor=0.88 fark=+0 | motor çalışınca büyük çark çok hızlanır tek yönlü kavrama dişliği boşta bırakır yoksa küçük motor parçadanız
-NY_MAKINE_MARS/K08 (tr) d5: puan=0.57 skor=0.25 fark=-4 | motor çalışınca büyük çarp çok hızlanır tek yönlük avrama diştiği boşta bırakır
-NY_MAKINE_MARS/K08 KONTROL puan 0.88 (7.4 sn, 447 sn)
-toplam 537 sn
+NY_MAKINE_DIREKSIYON/K03 (tr) d1: puan=1.00 skor=1.00 fark=+0 | direksiyonun ucunda küçük bir dişli var altında uzun bir dişli çubuk duruyor çubuğun üstünde bir de piston var
+NY_MAKINE_DIREKSIYON/K03 tamam puan 1.00 (7.0 sn, 53 sn)
+NY_MAKINE_DIREKSIYON/K09 (tr) d1: puan=0.67 skor=0.35 fark=-4 | bu sistem 1926 da icat edildi seri otomobile girmesi tam 25 yıl sürdü
+NY_MAKINE_DIREKSIYON/K09 (tr) d2: puan=0.67 skor=0.35 fark=-4 | bu sistem 1926 da icat edildi seri otomobile girmesi tam 25 yıl sürdü
+NY_MAKINE_DIREKSIYON/K09 (tr) d3: puan=0.60 skor=0.28 fark=-4 | bu sistem 1926 da icat edildi seri otomobile gelmesi tam 25 yıl sürdü
+NY_MAKINE_DIREKSIYON/K09 (tr) d4: puan=0.67 skor=0.35 fark=-4 | bu sistem 1926 da icat edildi seri otomobile girmesi tam 25 yıl sürdü
+NY_MAKINE_DIREKSIYON/K09 (tr) d5: puan=0.67 skor=0.35 fark=-4 | bu sistem 1926 de icat edildi seri otomobile girmesi tam 25 yıl sürdü
+NY_MAKINE_DIREKSIYON/K09 KONTROL puan 0.67 (7.8 sn, 215 sn)
+NY_MAKINE_DIREKSIYON/K03B (tr) d1: puan=0.89 skor=0.89 fark=+0 | direksiyon küçük bir dişliği döndürür dişli uzun bir çubuğu sağa sola yıter aynı çubuğun üstünde bir piston bulunur
+NY_MAKINE_DIREKSIYON/K03B (tr) d2: puan=0.73 skor=0.25 fark=-6 | direksiyon küçük bir dişliği döndürür dişli uzun bir çubuğu sağa sola iter
+NY_MAKINE_DIREKSIYON/K03B (tr) d3: puan=0.83 skor=0.83 fark=+0 | direksiyon küçük bir dişliği döndürür dişli uvun bir çubuğu sağa sola yıter aynı çubuğun üstünde bir piston bulunur
+NY_MAKINE_DIREKSIYON/K03B (tr) d4: puan=0.83 skor=0.83 fark=+0 | direksiyon küçük bir dişliği döndürür dişliğe uzun bir çubuğu sağa sola yıter aynı çubuğun üstünde bir piston bulunur
+NY_MAKINE_DIREKSIYON/K03B (tr) d5: puan=0.94 skor=0.94 fark=+0 | direksiyon küçük bir dişliği döndürür dişli uzun bir çubuğu sağa sola iter aynı çubuğun üstünde bir piston bulunur
+NY_MAKINE_DIREKSIYON/K03B tamam puan 0.94 (7.7 sn, 260 sn)
+NY_MAKINE_DIREKSIYON/K09B (tr) d1: puan=0.64 skor=0.32 fark=-4 | bu buluş 1926 de gösterildi ama satılan otomobillere girmesi 25 yıl sürdü
+NY_MAKINE_DIREKSIYON/K09B (tr) d2: puan=0.57 skor=0.25 fark=-4 | bu buluş 1926 de gösterirdi ama satılan otomobillere girmesi 25 yıl sürdü
+NY_MAKINE_DIREKSIYON/K09B (tr) d3: puan=0.62 skor=0.38 fark=-3 | bu buluş 1926 ı da gösterildi ama satılan otomobillere girmesi 25 yıl sürdü
+NY_MAKINE_DIREKSIYON/K09B (tr) d4: puan=0.64 skor=0.32 fark=-4 | bu buluş 1926 da gösterildi ama satılan otomobillere girmesi 25 yıl sürdü
+NY_MAKINE_DIREKSIYON/K09B (tr) d5: puan=0.64 skor=0.32 fark=-4 | bu buluş 1926 da gösterildi ama satılan otomobillere girmesi 25 yıl sürdü
+NY_MAKINE_DIREKSIYON/K09B KONTROL puan 0.62 (9.4 sn, 224 sn)
+toplam 763 sn
 model hazır (9 sn)
-NY_MAKINE_MARS/K08B (tr) d1: puan=1.00 skor=1.00 fark=+0 | motor çalışınca çark çok hızlanır o anda dişli boşta döner ve küçük motoru zorlamaz yoksa küçük motor parçalanır
-NY_MAKINE_MARS/K08B tamam puan 1.00 (7.5 sn, 46 sn)
-NY_MAKINE_MARS/K09 (tr) d1: puan=0.73 skor=0.73 fark=-1 | bu iş için akü den 100 ile 300 amper arası akım çekilir evindeki priz ise en çok 16 amper verir
-NY_MAKINE_MARS/K09 (tr) d2: puan=0.85 skor=0.69 fark=-2 | bu iş için aküden yüz ile üç yüz amper arası akım çekilir evindeki prizise en çok on altı ampervedir
-NY_MAKINE_MARS/K09 (tr) d3: puan=0.95 skor=0.95 fark=+0 | bu iş için aküden yüz ile üç yüz amper arası akım çekilir evindeki pliz ise en çok on altı amper verir
-NY_MAKINE_MARS/K09 tamam puan 0.95 (7.0 sn, 112 sn)
-toplam 167 sn
+NY_MAKINE_DIREKSIYON/K04 (tr) d1: puan=0.90 skor=0.90 fark=-1 | motor çalışınca pompayağı dolaştırır düz giderken yağ iki yandan eşit basar piston yerinde kalır
+NY_MAKINE_DIREKSIYON/K04 (tr) d2: puan=0.90 skor=0.90 fark=-1 | motor çalışınca pompayı dolaştırır düz giderken yağ iki yandan eşit basar piston yerinde kalır
+NY_MAKINE_DIREKSIYON/K04 (tr) d3: puan=0.90 skor=0.90 fark=-1 | motor çalışınca pompayı dolaştırır düz giderken yağ iki yandan eşit basar piston yerinde kalır
+NY_MAKINE_DIREKSIYON/K04 (tr) d4: puan=0.90 skor=0.90 fark=-1 | motor çalışınca pompayağı dolaştırır düz giderken yağ iki yandan eşit basar piston yerinde kalır
+NY_MAKINE_DIREKSIYON/K04 (tr) d5: puan=0.90 skor=0.90 fark=-1 | motor çalışınca pompayalı dolaştırır düz giderken yağ iki yandan eşit basar piston yerinde kalır
+NY_MAKINE_DIREKSIYON/K04 tamam puan 0.90 (9.8 sn, 208 sn)
+NY_MAKINE_DIREKSIYON/K10 (tr) d1: puan=0.83 skor=0.83 fark=+0 | direksiyonun çevirince vınnamı mı duyuyorsun yağ azalmış olabilir ustana yağı kontrol ettir
+NY_MAKINE_DIREKSIYON/K10 (tr) d2: puan=0.78 skor=0.78 fark=-1 | dileksiyonu çevirince vınlamamı duyuyorsun yağ azalmış olabilir ustana yağı kontrol ettir
+NY_MAKINE_DIREKSIYON/K10 (tr) d3: puan=0.92 skor=0.92 fark=+0 | direksiyonu çevirince vınlama mı duyuyorsun yağ azalmış olabilir ustana yayı kontrol ettir
+NY_MAKINE_DIREKSIYON/K10 (tr) d4: puan=1.00 skor=1.00 fark=+0 | direksiyonu çevirince vınlama mı duyuyorsun yağ azalmış olabilir ustana yağı kontrol ettir
+NY_MAKINE_DIREKSIYON/K10 tamam puan 1.00 (6.5 sn, 168 sn)
+NY_MAKINE_DIREKSIYON/K04B (tr) d1: puan=1.00 skor=1.00 fark=+0 | pompayı arabanın motoru döndürür ve yağ dolaşır düz giderken iki tarafta basınç eşittir piston hiç kıpırdamaz
+NY_MAKINE_DIREKSIYON/K04B tamam puan 1.00 (7.6 sn, 39 sn)
+NY_MAKINE_DIREKSIYON/K10B (tr) d1: puan=0.85 skor=0.85 fark=+0 | direksiyonu çevirirken kapıdan inleme sesi mi geliyor yağı azalmış olabilir hemen kontrol ettir
+NY_MAKINE_DIREKSIYON/K10B (tr) d2: puan=0.85 skor=0.85 fark=+0 | direksiyonu çevirirken kapıttan inleme sesi mi geliyor ya azalmış olabilir hemen kontrol ettir
+NY_MAKINE_DIREKSIYON/K10B (tr) d3: puan=0.78 skor=0.54 fark=-3 | direksiyonu çevirirken kapıdan inleme sesi mi geliyor hemen kontrol ettir
+NY_MAKINE_DIREKSIYON/K10B (tr) d4: puan=0.80 skor=0.80 fark=-1 | direksiyonu çevirirken kaputtan indime sesimi geliyor yağ azalmış olabilir hemen kontrol ettir
+NY_MAKINE_DIREKSIYON/K10B (tr) d5: puan=0.85 skor=0.85 fark=+0 | direksiyonu çevirirken kapıdan inleme sesi mi geliyor yağı azalmış olabilir hemen kontrol ettir
+NY_MAKINE_DIREKSIYON/K10B KONTROL puan 0.85 (7.7 sn, 213 sn)
+toplam 637 sn
+model hazır (12 sn)
+NY_MAKINE_DIREKSIYON/K05 (tr) d1: puan=0.77 skor=0.77 fark=+0 | direksiyonu çevirince içerideki ince çubuk hafifçe vuruldur bu küçük vurulma yalın yolunu açar
+NY_MAKINE_DIREKSIYON/K05 (tr) d2: puan=0.96 skor=0.96 fark=-1 | direksiyonu çevirince içerideki ince çubuk hafifçe burulur bu küçük burulma yolunu açar
+NY_MAKINE_DIREKSIYON/K05 tamam puan 0.96 (6.4 sn, 139 sn)
+NY_MAKINE_DIREKSIYON/K11 (tr) d1: puan=1.00 skor=1.00 fark=+0 | dikkat araba giderken motoru kapatma pompa durur ve direksiyon bir anda ağırlaşır
+NY_MAKINE_DIREKSIYON/K11 tamam puan 1.00 (7.3 sn, 68 sn)
+NY_MAKINE_DIREKSIYON/K05B (tr) d1: puan=0.83 skor=0.83 fark=+1 | direksiyonu çevirdin içeride ki ince çelik çubuk azıcık büküldü işte bu hareket yağ yol açar
+NY_MAKINE_DIREKSIYON/K05B (tr) d2: puan=0.71 skor=0.71 fark=+0 | direksiyonu çevirdin içerideki ince çelik çubuk azıcık mükürdü işte bu hareket yağ yola çar
+NY_MAKINE_DIREKSIYON/K05B (tr) d3: puan=0.93 skor=0.93 fark=+0 | direksiyonu çevirdin içerideki ince çelik çubuk azıcık büküldü işte bu hareket yağ yol açar
+NY_MAKINE_DIREKSIYON/K05B (tr) d4: puan=0.93 skor=0.93 fark=+0 | direksiyonu çevirdin içerideki ince çelik çubuk azıcık büküldü işte bu hareket yağ yol açar
+NY_MAKINE_DIREKSIYON/K05B (tr) d5: puan=0.76 skor=0.76 fark=+1 | direksiyonu çevirdin içeride ki ince çelik çubuk azıcak büküldü işte bu hareket yağ yol açar
+NY_MAKINE_DIREKSIYON/K05B tamam puan 0.93 (6.8 sn, 322 sn)
+NY_MAKINE_DIREKSIYON/K11B (tr) d1: puan=1.00 skor=1.00 fark=+0 | dikkat yokuş aşağı inerken motoru sakın kapatma pompa durur direksiyon birden ağırlaşır
+NY_MAKINE_DIREKSIYON/K11B tamam puan 1.00 (6.6 sn, 64 sn)
+toplam 604 sn
 model hazır (9 sn)
-NY_MAKINE_MARS/K09B (tr) d1: puan=0.82 skor=0.66 fark=-2 | küçük motor aküden yüz ile 300 amper arası akım çeker evindeki prizin sınırı ise 16 amperdir
-NY_MAKINE_MARS/K09B (tr) d2: puan=0.76 skor=0.60 fark=-2 | küçük motor aküden yüz ile 300 amper arası akım çekeş evindeki prizin sınırı ise 16 amperdir
-NY_MAKINE_MARS/K09B (tr) d3: puan=0.73 skor=0.49 fark=-3 | küçük motoraküden yüz ile 300 amper arası akım çeker evindeki prizin sınırı ise 16 amperdir
-NY_MAKINE_MARS/K09B (tr) d4: puan=0.82 skor=0.66 fark=-2 | küçük motor aküden yüz ile 300 amper arası akım çeker evindeki prizin sınırı ise 16 amperdir
-NY_MAKINE_MARS/K09B (tr) d5: puan=0.82 skor=0.66 fark=-2 | küçük motor aküden yüz ile 300 amper arası akım çeker evindeki prizin sınırı ise 16 amperdir
-NY_MAKINE_MARS/K09B KONTROL puan 0.82 (7.3 sn, 255 sn)
-NY_MAKINE_MARS/K10 (tr) d1: puan=0.81 skor=0.81 fark=+1 | anahtarı çevirince yalnızca tık sesi mi geliyor çoğu zaman aküze yiftir bob in çeker ama motoru döndürecek akım kalmaz
-NY_MAKINE_MARS/K10 (tr) d2: puan=0.91 skor=0.91 fark=-1 | anahtarı çevirince yalnızca tık sesimi geliyor çoğu zaman akü zayıftır bobin çeker ama motoru döndürecek akım kalmaz
-NY_MAKINE_MARS/K10 (tr) d3: puan=0.81 skor=0.81 fark=+1 | anahtarı çevirince yalnızca tık sesi mi giriyor çoğu zaman akü zayıftır bob in çeker ama motoru döndürecek akın kalmaz
-NY_MAKINE_MARS/K10 (tr) d4: puan=0.78 skor=0.78 fark=+0 | anahtarı çevirince yalnızca tık sesi geliyor çoğu zaman akı zayıftır bob un çeker ama motoru döndürecek akın kalmaz
-NY_MAKINE_MARS/K10 (tr) d5: puan=0.61 skor=0.61 fark=+0 | anahtarı çevirince yalnız yatık sesimi geliyor çoğu zaman akı zayıftır bob in çeker ama motoru döndürecek akın kalmaz
-NY_MAKINE_MARS/K10 tamam puan 0.91 (8.4 sn, 251 sn)
-toplam 516 sn
+NY_MAKINE_YAZICI/K00 (tr) d1: puan=0.92 skor=0.92 fark=+0 | bu fotoğraf milyonlarca minik danladan oluştu yazıcı onları tek tek nasıl attı
+NY_MAKINE_YAZICI/K00 (tr) d2: puan=1.00 skor=1.00 fark=+0 | bu fotoğraf milyonlarca minik damladan oluştu yazıcı onları tek tek nasıl attı
+NY_MAKINE_YAZICI/K00 tamam puan 1.00 (5.8 sn, 72 sn)
+NY_MAKINE_YAZICI/K06 (tr) d1: puan=1.00 skor=1.00 fark=+0 | sonra kabarcık söner boşalan yere depodan yeni mürekkep dolar delik yeniden hazırdır
+NY_MAKINE_YAZICI/K06 tamam puan 1.00 (7.8 sn, 39 sn)
+NY_MAKINE_YAZICI/K00B (tr) d1: puan=0.92 skor=0.92 fark=+0 | yazıcıdan bir fotoğraf çıktı içinde milyonlarca damla var yazıcı bu damaları nasıl attı
+NY_MAKINE_YAZICI/K00B (tr) d2: puan=0.85 skor=0.85 fark=+0 | yazıcıdan bir fotoğraf çıktı içinde milyonlarca danla var yazıcı bu danlaları nasıl attı
+NY_MAKINE_YAZICI/K00B (tr) d3: puan=0.85 skor=0.85 fark=+0 | yazıcıdan bir fotoğraf çıktı içinde milyonlarca danla var yazıcı bu danlıları nasıl attı
+NY_MAKINE_YAZICI/K00B (tr) d4: puan=1.00 skor=1.00 fark=+0 | yazıcıdan bir fotoğraf çıktı içinde milyonlarca damla var yazıcı bu damlaları nasıl attı
+NY_MAKINE_YAZICI/K00B tamam puan 1.00 (6.8 sn, 192 sn)
+NY_MAKINE_YAZICI/K06B (tr) d1: puan=0.62 skor=0.50 fark=+3 | ardından kabarcı kaybolur yukarıdan yeni bir ekep gelir ve boşluğu doldurur pak saldı ye yeydi damlada
+NY_MAKINE_YAZICI/K06B (tr) d2: puan=1.00 skor=1.00 fark=+0 | ardından kabarcık kaybolur yukarıdan yeni mürekkep gelir ve boşluğu doldurur sıra yeni damlada
+NY_MAKINE_YAZICI/K06B tamam puan 1.00 (12.8 sn, 133 sn)
+toplam 446 sn
+model hazır (11 sn)
+NY_MAKINE_YAZICI/K01 (tr) d1: puan=0.91 skor=0.91 fark=+0 | yazıcı mürekkebi kağıdı sürmez kafası kağıda hiç değmez damlaları havadan fırlatır
+NY_MAKINE_YAZICI/K01 (tr) d2: puan=0.70 skor=0.70 fark=+1 | yazıcı mürekki bir kağıdı sürmez kafası kağıdı hiç değmez damlaları havadan fırlatır
+NY_MAKINE_YAZICI/K01 (tr) d3: puan=1.00 skor=1.00 fark=+0 | yazıcı mürekkebi kağıda sürmez kafası kağıda hiç değmez damlaları havadan fırlatır
+NY_MAKINE_YAZICI/K01 tamam puan 1.00 (6.2 sn, 156 sn)
+NY_MAKINE_YAZICI/K07 (tr) d1: puan=1.00 skor=1.00 fark=+0 | kafa sağa sola gider kağıt adım adım ilerler yüzlerce delik doğru anda damla atar resim şerit şerit ortaya çıkar
+NY_MAKINE_YAZICI/K07 tamam puan 1.00 (15.7 sn, 97 sn)
+NY_MAKINE_YAZICI/K01B (tr) d1: puan=0.92 skor=0.92 fark=+0 | yazıcı kalem gibi çizer sanırsın hayır kağıda hiç değmez damlıları havadan fırlatır
+NY_MAKINE_YAZICI/K01B (tr) d2: puan=1.00 skor=1.00 fark=+0 | yazıcı kalem gibi çizer sanırsın hayır kağıda hiç değmez damlaları havadan fırlatır
+NY_MAKINE_YAZICI/K01B tamam puan 1.00 (6.4 sn, 100 sn)
+NY_MAKINE_YAZICI/K07B (tr) d1: puan=0.85 skor=0.85 fark=+0 | kafa bir sağ bir sola koşar kağıt her seferinde biraz ilerler yüzlerce derik danını atar ve resim şerit şerit oluşur
+NY_MAKINE_YAZICI/K07B (tr) d2: puan=1.00 skor=1.00 fark=+0 | kafa bir sağa bir sola koşar kağıt her seferinde biraz ilerler yüzlerce delik damla atar ve resim şerit şerit oluşur
+NY_MAKINE_YAZICI/K07B tamam puan 1.00 (11.1 sn, 129 sn)
+toplam 493 sn
 model hazır (9 sn)
-NY_MAKINE_METRE/K03B (tr) d1: puan=0.88 skor=0.88 fark=+0 | burada büyük bir makara var şelit makaranın üstüne sarılmış ortasında ise yası bir çelik yay duruyor
-NY_MAKINE_METRE/K03B (tr) d2: puan=1.00 skor=1.00 fark=+0 | burada büyük bir makara var şerit makaranın üstüne sarılmış ortasında ise yassı bir çelik yay duruyor
-NY_MAKINE_METRE/K03B tamam puan 1.00 (7.9 sn, 135 sn)
-NY_MAKINE_METRE/K06B (tr) d1: puan=0.83 skor=0.83 fark=+0 | kelit düğmesini itince bir takol şeridi sıkıştırır yay çeker ama şerit kıpırdamaz
-NY_MAKINE_METRE/K06B (tr) d2: puan=0.83 skor=0.83 fark=+0 | kelit düğmesini itince bir takol şeridi sıkıştırır yay çeker ama şerit kıpırdamaz
-NY_MAKINE_METRE/K06B (tr) d3: puan=0.92 skor=0.92 fark=+0 | kilit düğmesini itince bir takos şeridi sıkıştırır yay çeker ama şerit kıpırdamaz
-NY_MAKINE_METRE/K06B (tr) d4: puan=0.92 skor=0.92 fark=+0 | kilit düğmesini itince bir takol şeridi sıkıştırır yay çeker ama şerit kıpırdamaz
-NY_MAKINE_METRE/K06B (tr) d5: puan=0.92 skor=0.92 fark=+0 | kilit düğmesini itince bir takol şeridi sıkıştırır yay çeker ama şerit kıpırdamaz
-NY_MAKINE_METRE/K06B tamam puan 0.92 (6.4 sn, 275 sn)
-toplam 420 sn
-model hazır (10 sn)
-NY_MAKINE_METRE/K08 (tr) d1: puan=0.89 skor=0.89 fark=+0 | kanca tam kendi kalınlığı kadar oynars kenara takınca öne çıkar duvara dayayınca geri gider ölcü hep doğru kalır
-NY_MAKINE_METRE/K08 (tr) d2: puan=0.94 skor=0.94 fark=+0 | kanca tam kendi kalındığı kadar oynar kenara takınca öne çıkar duvara dayayınca geri gider ölçü hep doğru kalır
-NY_MAKINE_METRE/K08 tamam puan 0.94 (13.0 sn, 187 sn)
-NY_MAKINE_METRE/K09B (tr) d1: puan=0.86 skor=0.86 fark=+0 | kanca ne kadar oynar yaklaşık bir 5 mm onu sıkıştırıp sabitlersen ölçülerin yanlış çıkar
-NY_MAKINE_METRE/K09B (tr) d2: puan=0.79 skor=0.79 fark=+0 | kanca ne kadar oynar yaklaşık bir 5 mm onu sıkıştırıp sabitlersen ölçüden yanlış çıkar
-NY_MAKINE_METRE/K09B (tr) d3: puan=0.86 skor=0.86 fark=+0 | kanca ne kadar oynar yaklaşık bir 5 mm onu sıkıştırıp sabitlersen ölçülerin yanlış çıkar
-NY_MAKINE_METRE/K09B (tr) d4: puan=0.93 skor=0.93 fark=+0 | kanca ne kadar oynar yaklaşıp bir buçuk milimetre onu sıkıştırıp sabitlersen ölçülerin yanlış çıkar
-NY_MAKINE_METRE/K09B (tr) d5: puan=0.86 skor=0.86 fark=+0 | kanca ne kadar oynar yaklaşık bir 5 mm onu sıkıştırıp sabitlersen ölçülerin yanlış çıkar
-NY_MAKINE_METRE/K09B tamam puan 0.93 (6.9 sn, 288 sn)
-toplam 485 sn
+NY_MAKINE_YAZICI/K02 (tr) d1: puan=0.40 skor=0.16 fark=-3 | kart tuşu ortadan keselim içine açalım
+NY_MAKINE_YAZICI/K02 (tr) d2: puan=1.00 skor=1.00 fark=+0 | kartuşu ortadan keselim içini açalım bakalım orada ne var
+NY_MAKINE_YAZICI/K02 tamam puan 1.00 (4.9 sn, 88 sn)
+NY_MAKINE_YAZICI/K08 (tr) d1: puan=1.00 skor=1.00 fark=+0 | peki renkler nasıl oluşur mavi pembe sarı ve siyah noktalar yan yana düşer gözün onları karışmış görür
+NY_MAKINE_YAZICI/K08 tamam puan 1.00 (8.2 sn, 47 sn)
+NY_MAKINE_YAZICI/K02B (tr) d1: puan=1.00 skor=1.00 fark=+0 | yazıcının kafasını ortadan keselim bakalım içinde ne var
+NY_MAKINE_YAZICI/K02B tamam puan 1.00 (4.1 sn, 29 sn)
+NY_MAKINE_YAZICI/K08B (tr) d1: puan=0.86 skor=0.86 fark=+1 | yazıcı da yalnızca dört renk var mabi pembe sarı ve siyah noktalar yan yana düşer gözün onları karıştırır
+NY_MAKINE_YAZICI/K08B (tr) d2: puan=0.94 skor=0.94 fark=+0 | yazıcıda yalnızca 4 renk var mavi pembe sarı ve siyah noktalar yan yana düşer gözün onları karıştırır
+NY_MAKINE_YAZICI/K08B tamam puan 0.94 (8.4 sn, 99 sn)
+toplam 274 sn
+model hazır (31 sn)
+NY_MAKINE_YAZICI/K03 (tr) d1: puan=0.87 skor=0.87 fark=+0 | üstemire kep deposu var altta incecik delikler sıralanır her deliğin başında minik bir ısıtıcı durur
+NY_MAKINE_YAZICI/K03 (tr) d2: puan=0.80 skor=0.80 fark=+0 | üste mürekket deposu var altta incecik delikler sıralanır her deliğin başında minik bir ısıdıcı durur
+NY_MAKINE_YAZICI/K03 (tr) d3: puan=0.93 skor=0.93 fark=+0 | üste mürekkep deposu var altta incecik delikler sıralanır her deliğin başında minik bir ısıtıcı durur
+NY_MAKINE_YAZICI/K03 tamam puan 0.93 (7.8 sn, 200 sn)
+NY_MAKINE_YAZICI/K09 (tr) d1: puan=0.89 skor=0.89 fark=+0 | bir delik saç terinin onda biri kadar incedir bu fikir sıcak bir havya mürekkepli iğneye kazara deyince doğdu
+NY_MAKINE_YAZICI/K09 (tr) d2: puan=0.89 skor=0.89 fark=+0 | bir delik saç terinin onda biri kadar incedir bu fikir sıcak bir havya mürekkepli iğneye kazara deyince doğdu
+NY_MAKINE_YAZICI/K09 (tr) d3: puan=0.89 skor=0.89 fark=+0 | bir delik saç telinin onda biri kadar incedir bu fikir sıcak bir havya mürekkepli iğneye kazarı deyince doğdu
+NY_MAKINE_YAZICI/K09 (tr) d4: puan=0.92 skor=0.92 fark=+1 | bir delik saç telinin onda biri kadar incedir bu fikir sıcak bir havya mürekkepli iğneye kazara de ince doğdu
+NY_MAKINE_YAZICI/K09 (tr) d5: puan=0.83 skor=0.83 fark=+0 | bir delik saç telinin onda biri kadar incedir bu fikir sıcak bir habya mürekkepli iğneye kazarı deyince doğdu
+NY_MAKINE_YAZICI/K09 tamam puan 0.92 (8.0 sn, 322 sn)
+NY_MAKINE_YAZICI/K03B (tr) d1: puan=0.77 skor=0.77 fark=+1 | yukarıdan bir rekkepte posu duruyor aşağıda incecik delikler var her deliğin üstünde küçük bir ısıtıcı bekliyor
+NY_MAKINE_YAZICI/K03B (tr) d2: puan=1.00 skor=1.00 fark=+0 | yukarıda mürekkep deposu duruyor aşağıda incecik delikler var her deliğin üstünde küçük bir ısıtıcı bekliyor
+NY_MAKINE_YAZICI/K03B tamam puan 1.00 (7.6 sn, 131 sn)
+NY_MAKINE_YAZICI/K09B (tr) d1: puan=0.89 skor=0.89 fark=+0 | delik ne kadar ince saç dilinin onda biri kadar bu buluş sıcak bir aletin mürekipli iğneye kazara değmesiyle başladı
+NY_MAKINE_YAZICI/K09B (tr) d2: puan=0.89 skor=0.89 fark=+0 | delit ne kadar ince saç telinin onda biri kadar bu buğuş sıcak bir aletin mürekkepli iğneye kazara değmesiyle başladı
+NY_MAKINE_YAZICI/K09B (tr) d3: puan=0.79 skor=0.79 fark=+0 | delik ne kadar ince saç terinin onda biri kadar bu buluş sıcak bir areti mürekkepli iğneye kazar edemesiyle başladı
+NY_MAKINE_YAZICI/K09B (tr) d4: puan=1.00 skor=1.00 fark=+0 | delik ne kadar ince saç telinin onda biri kadar bu buluş sıcak bir aletin mürekkepli iğneye kazara değmesiyle başladı
+NY_MAKINE_YAZICI/K09B tamam puan 1.00 (8.6 sn, 271 sn)
+toplam 959 sn
+model hazır (35 sn)
+NY_MAKINE_YAZICI/K04 (tr) d1: puan=0.85 skor=0.85 fark=+0 | istıtıcı saniyenin mizyonda biri kadar yanar mürekkep bir anda kaynar ve kabarcık doğar
+NY_MAKINE_YAZICI/K04 (tr) d2: puan=1.00 skor=1.00 fark=+0 | isıtıcı saniyenin milyonda biri kadar yanar mürekkep bir anda kaynar ve kabarcık doğar
+NY_MAKINE_YAZICI/K04 tamam puan 1.00 (6.5 sn, 93 sn)
+NY_MAKINE_YAZICI/K10 (tr) d1: puan=0.89 skor=0.89 fark=+1 | çıktı da beyaz çizgiler mi var bazı deliklerde mürekkep kurumuştur menüden kafa temizliğini çalıştır
+NY_MAKINE_YAZICI/K10 (tr) d2: puan=0.81 skor=0.81 fark=+1 | çıktı da beyaz çizgiler ne var bazı deliklerde mürekkep kurumuştur menüden kafa temizliğini çalıştır
+NY_MAKINE_YAZICI/K10 (tr) d3: puan=0.89 skor=0.89 fark=+1 | çıktı da beyaz çizgiler mi var bazı deliklerde mürekkep kurumuştur menüden kafa temizliğini çalıştır
+NY_MAKINE_YAZICI/K10 (tr) d4: puan=0.89 skor=0.89 fark=+1 | çıktı da beyaz çizgiler mi var bazı deliklerde mürekkep kurumuştur menüden kafa temizliğini çalıştır
+NY_MAKINE_YAZICI/K10 (tr) d5: puan=0.89 skor=0.89 fark=+1 | çıktı da beyaz çizgiler mi var bazı deliklerde mürekkep kurumuştur menüden kafa temizliğini çalıştır
+NY_MAKINE_YAZICI/K10 tamam puan 0.89 (7.3 sn, 236 sn)
+NY_MAKINE_YAZICI/K04B (tr) d1: puan=0.79 skor=0.79 fark=+1 | istitçi çok kısa bir an yanar saniyenin milyonunda biri kadar bürek kep kaynar ve bir kabarcık oluşur
+NY_MAKINE_YAZICI/K04B (tr) d2: puan=0.75 skor=0.75 fark=+0 | istitiri çok kısa bir anyanar saniyenin milyon da biri kadar mürekkep kaynar ve bir kabarcık oluşur
+NY_MAKINE_YAZICI/K04B (tr) d3: puan=0.94 skor=0.94 fark=+0 | istitici çok kısa bir an yanar saniyenin milyonda biri kadar mürekkep kaynar ve bir kabarcık oluşur
+NY_MAKINE_YAZICI/K04B tamam puan 0.94 (7.3 sn, 138 sn)
+NY_MAKINE_YAZICI/K10B (tr) d1: puan=0.92 skor=0.92 fark=+0 | kağıtta beyaz çizgilen mi görüyorsun delikler kurumuş olabilir yazıcının menüsünden kafa temizliğini seç
+NY_MAKINE_YAZICI/K10B (tr) d2: puan=1.00 skor=1.00 fark=+0 | kağıtta beyaz çizgiler mi görüyorsun delikler kurumuş olabilir yazıcının menüsünden kafa temizliğini seç
+NY_MAKINE_YAZICI/K10B tamam puan 1.00 (7.1 sn, 119 sn)
+toplam 625 sn
 model hazır (9 sn)
-NY_MAKINE_METRE/K09C (tr) d1: puan=0.77 skor=0.77 fark=+0 | kanca yaklaşık bir 5 mm oynar onu çakıp sabitlersem bütün ölçülerin yanlış çıkar
-NY_MAKINE_METRE/K09C (tr) d2: puan=0.77 skor=0.77 fark=+0 | kanca yaklaşık bir 5 mm oynar onu çekip sabitlersen bütün ölçülerin yanlış çıkar
-NY_MAKINE_METRE/K09C (tr) d3: puan=0.69 skor=0.69 fark=+0 | kanca yaklaşık bir 5 mm oynar onu çekip sabitlersem bütün ölçülerin yanlış çıkar
-NY_MAKINE_METRE/K09C (tr) d4: puan=0.77 skor=0.77 fark=+0 | kanca yaklaşıp bir buçuk mm oynar onu çekip sabitlersen bütün ölçülerin yanlış çıkar
-NY_MAKINE_METRE/K09C (tr) d5: puan=0.85 skor=0.85 fark=+0 | kanca yaklaşık bir 5 mm oynar onu çakıp sabitlersen bütün ölçülerin yanlış çıkar
-NY_MAKINE_METRE/K09C KONTROL puan 0.85 (7.1 sn, 181 sn)
-toplam 190 sn
+NY_MAKINE_YAZICI/K05 (tr) d1: puan=0.92 skor=0.92 fark=+0 | kabarcık hızla büyür ve mürekkibi aşağı iter delikten tek bir damla fırlar
+NY_MAKINE_YAZICI/K05 (tr) d2: puan=0.64 skor=0.64 fark=+1 | kavarcı kızla büyür ve mürek gibi aşağı yıter delikten tek bir damla fırlar
+NY_MAKINE_YAZICI/K05 (tr) d3: puan=0.88 skor=0.88 fark=+1 | kabarcık hızla büyür ve mürekki bir aşağı iter delikten tek bir damla fırlar
+NY_MAKINE_YAZICI/K05 (tr) d4: puan=0.64 skor=0.64 fark=+1 | kabarcı kızla büyür ve mürekki bir aşağı yeter delikten tek bir damla fırlar
+NY_MAKINE_YAZICI/K05 (tr) d5: puan=0.67 skor=0.67 fark=+0 | kabarcı kızla büyür ve mürekkebi aşağı iter dedikten tek biz damla fırlar
+NY_MAKINE_YAZICI/K05 tamam puan 0.92 (9.8 sn, 182 sn)
+NY_MAKINE_YAZICI/K11 (tr) d1: puan=0.76 skor=0.76 fark=+1 | dikkat yazıcı yı fişten çekerek kapatma düğmesinden kapat böylece dirikler kapalın altına girer ve kurumaz
+NY_MAKINE_YAZICI/K11 (tr) d2: puan=0.79 skor=0.79 fark=+0 | dikkat yazıcı ifişten çekerek kapatma düğmesinden kapat böylece delikler kapalın altına girer ve kurumaz
+NY_MAKINE_YAZICI/K11 (tr) d3: puan=0.86 skor=0.86 fark=+0 | dikkat yazıcıyı fişten çekerek kapatma düğmesinden kapat böylece delikler kapalın altına girer ve korumaz
+NY_MAKINE_YAZICI/K11 (tr) d4: puan=0.93 skor=0.93 fark=+0 | dikkat yazıcıyı fişten çekerek kapatma düğmesinden kapat böylece delikler kapağın altına girer ve kurmaz
+NY_MAKINE_YAZICI/K11 (tr) d5: puan=0.79 skor=0.79 fark=+0 | dikkat yazıcı efişten çekerek kapatma düğmesinden kapat böylece delikler kapalın altına girer ve kurumaz
+NY_MAKINE_YAZICI/K11 tamam puan 0.93 (8.0 sn, 223 sn)
+NY_MAKINE_YAZICI/K05B (tr) d1: puan=0.75 skor=0.75 fark=+0 | kabarcık bir anda şişer altındaki mürekki biter ve delikten bir danla fırlatır
+NY_MAKINE_YAZICI/K05B (tr) d2: puan=0.88 skor=0.88 fark=+1 | kabarcık bir anda şişer altındaki mürekkebi iter ve delikten bir de anla fırlatır
+NY_MAKINE_YAZICI/K05B (tr) d3: puan=0.78 skor=0.78 fark=-1 | kabarcık bir anda şişer altındaki mürekkebi ter vedelikten bir damla fırlatır
+NY_MAKINE_YAZICI/K05B (tr) d4: puan=0.75 skor=0.75 fark=+0 | kabarcık bir anda şişer altındaki mürekkevi iter ve derikten bir danla fırlatır
+NY_MAKINE_YAZICI/K05B (tr) d5: puan=1.00 skor=1.00 fark=+0 | kabarcık bir anda şişer altındaki mürekkebi iter ve delikten bir damla fırlatır
+NY_MAKINE_YAZICI/K05B tamam puan 1.00 (5.8 sn, 166 sn)
+NY_MAKINE_YAZICI/K11B (tr) d1: puan=0.94 skor=0.94 fark=+0 | dikkat yazıcının fişini birden çekme önce düğmesinden kapat kafa yerine döner kapak delikleri örter ve mürekkep kurmaz
+NY_MAKINE_YAZICI/K11B tamam puan 0.94 (8.8 sn, 45 sn)
+toplam 624 sn

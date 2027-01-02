@@ -46,8 +46,44 @@
     "A slipped disc doesn't actually slip. Its inside bulges out.",
     "The trouble is in your back, but the pain can reach your foot."
    ],
-   "etiket": [],
-   "efekt": [],
+   "etiket": [
+    [
+     "jl",
+     "diskin içi taşıyor",
+     "disc core bulging",
+     0.2,
+     0.48,
+     60,
+     330
+    ],
+    [
+     "ayk",
+     "ağrı ayağa iner",
+     "pain reaches the foot",
+     0.84,
+     0.97,
+     -60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.2,
+     "islak"
+    ],
+    [
+     0.34,
+     "kir"
+    ],
+    [
+     0.56,
+     "vurus"
+    ],
+    [
+     0.8,
+     "tik"
+    ]
+   ],
    "yakin": false
   },
   "v2": {
@@ -59,8 +95,40 @@
     "Between the bones of your spine sit soft cushions called discs.",
     "Walking, sitting, bending: they take the load."
    ],
-   "etiket": [],
-   "efekt": [],
+   "etiket": [
+    [
+     "omr",
+     "omur",
+     "vertebra",
+     0.06,
+     0.28,
+     -60,
+     -330
+    ],
+    [
+     "dsk",
+     "disk",
+     "disc",
+     0.3,
+     0.62,
+     60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "tik"
+    ],
+    [
+     0.3,
+     "tik"
+    ],
+    [
+     0.6,
+     "patla"
+    ]
+   ],
    "yakin": false
   },
   "v8": {
@@ -72,9 +140,47 @@
     "The outside is a tough ring of fibers, wrapped layer on layer.",
     "The core is like jelly, roughly three quarters water."
    ],
-   "etiket": [],
-   "efekt": [],
-   "yakin": false
+   "etiket": [
+    [
+     "hlk",
+     "lifli halka katları",
+     "fibre ring layers",
+     0.28,
+     0.5,
+     60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "islak"
+    ],
+    [
+     0.28,
+     "tik"
+    ],
+    [
+     0.54,
+     "patla"
+    ]
+   ],
+   "yakin": false,
+   "sayac": [
+    [
+     0.56,
+     0.97,
+     [
+      "Ortası jöle",
+      "yaklaşık 4'te 3'ü su"
+     ],
+     [
+      "Jelly core",
+      "about three quarters water"
+     ],
+     "#7fe4ff"
+    ]
+   ]
   },
   "v3": {
    "tr": [
@@ -85,8 +191,44 @@
     "Aging, bad lifting and long hours of sitting strain the disc.",
     "The ring cracks, and the jelly pushes out."
    ],
-   "etiket": [],
-   "efekt": [],
+   "etiket": [
+    [
+     "cat",
+     "halka çatlar",
+     "the ring cracks",
+     0.34,
+     0.6,
+     -60,
+     330
+    ],
+    [
+     "jl",
+     "jöle dışarı taşar",
+     "jelly pushes out",
+     0.72,
+     0.97,
+     60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "tik"
+    ],
+    [
+     0.24,
+     "kir"
+    ],
+    [
+     0.4,
+     "kir"
+    ],
+    [
+     0.62,
+     "islak"
+    ]
+   ],
    "yakin": false
   },
   "v4": {
@@ -98,8 +240,44 @@
     "The bulge can press on the nerve root right behind it.",
     "That nerve runs down your leg, so that's where you feel the pain."
    ],
-   "etiket": [],
-   "efekt": [],
+   "etiket": [
+    [
+     "kok",
+     "sinir kökü",
+     "nerve root",
+     0.14,
+     0.48,
+     -60,
+     330
+    ],
+    [
+     "bck",
+     "ağrı bacakta",
+     "pain in the leg",
+     0.77,
+     0.97,
+     -60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.2,
+     "kir"
+    ],
+    [
+     0.34,
+     "vurus"
+    ],
+    [
+     0.56,
+     "patla"
+    ],
+    [
+     0.72,
+     "tik"
+    ]
+   ],
    "yakin": false
   },
   "v9": {
@@ -111,8 +289,44 @@
     "Pressure isn't the only problem. The jelly also leaks inflammatory chemicals.",
     "They lower the nerve's pain threshold, so it fires more easily."
    ],
-   "etiket": [],
-   "efekt": [],
+   "etiket": [
+    [
+     "jl",
+     "taşan jöle",
+     "leaked jelly",
+     0.04,
+     0.24,
+     60,
+     -330
+    ],
+    [
+     "snr",
+     "sinir artık çok hassas",
+     "nerve now oversensitive",
+     0.62,
+     0.96,
+     -60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "islak"
+    ],
+    [
+     0.34,
+     "tik"
+    ],
+    [
+     0.56,
+     "vurus"
+    ],
+    [
+     0.78,
+     "kir"
+    ]
+   ],
    "yakin": false
   },
   "v11": {
@@ -124,8 +338,44 @@
     "The pain signal climbs your spinal cord to your brain.",
     "The amygdala sounds the alarm, and the hypothalamus starts a stress chain."
    ],
-   "etiket": [],
-   "efekt": [],
+   "etiket": [
+    [
+     "amg",
+     "korku merkezi (amigdala)",
+     "fear centre (amygdala)",
+     0.52,
+     0.72,
+     -60,
+     330
+    ],
+    [
+     "hip",
+     "hipotalamus",
+     "hypothalamus",
+     0.76,
+     0.97,
+     -60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.06,
+     "isik"
+    ],
+    [
+     0.4,
+     "patla"
+    ],
+    [
+     0.52,
+     "vurus"
+    ],
+    [
+     0.76,
+     "tik"
+    ]
+   ],
    "yakin": false
   },
   "v12": {
@@ -137,9 +387,47 @@
     "Your adrenal glands release adrenaline and cortisol.",
     "Your heart speeds up, you breathe faster, and your blood pressure rises."
    ],
-   "etiket": [],
-   "efekt": [],
-   "yakin": false
+   "etiket": [
+    [
+     "adrenal",
+     "böbrek üstü bezi",
+     "adrenal gland",
+     0.06,
+     0.26,
+     60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "islak"
+    ],
+    [
+     0.4,
+     "vurus"
+    ],
+    [
+     0.66,
+     "tik"
+    ]
+   ],
+   "yakin": false,
+   "sayac": [
+    [
+     0.44,
+     0.96,
+     [
+      "Nabız, nefes, tansiyon",
+      "yükselir"
+     ],
+     [
+      "Pulse, breathing, pressure",
+      "all rise"
+     ],
+     "#ff8a4a"
+    ]
+   ]
   },
   "v5": {
    "tr": [
@@ -151,8 +439,40 @@
     "About sixty percent of pain-free fifty-year-olds have one."
    ],
    "etiket": [],
-   "efekt": [],
-   "yakin": false
+   "efekt": [
+    [
+     0.08,
+     "tik"
+    ],
+    [
+     0.48,
+     "patla"
+    ],
+    [
+     0.62,
+     "tik"
+    ],
+    [
+     0.76,
+     "tik"
+    ]
+   ],
+   "yakin": false,
+   "sayac": [
+    [
+     0.46,
+     0.97,
+     [
+      "Ağrısı olmayan 50 yaş",
+      "10 kişiden 6'sında taşma"
+     ],
+     [
+      "Pain-free at age 50",
+      "6 in 10 have a bulge"
+     ],
+     "#ff8a4a"
+    ]
+   ]
   },
   "v6": {
    "tr": [
@@ -163,9 +483,51 @@
     "Your body can even clean it up. Macrophages eat the bulge, bite by bite.",
     "In about two thirds of patients, the hernia shrinks over time."
    ],
-   "etiket": [],
-   "efekt": [],
-   "yakin": false
+   "etiket": [
+    [
+     "mak",
+     "temizlikçi hücre (makrofaj)",
+     "clean-up cell (macrophage)",
+     0.12,
+     0.36,
+     -60,
+     -330
+    ]
+   ],
+   "efekt": [
+    [
+     0.14,
+     "islak"
+    ],
+    [
+     0.34,
+     "islak"
+    ],
+    [
+     0.5,
+     "islak"
+    ],
+    [
+     0.84,
+     "isik"
+    ]
+   ],
+   "yakin": false,
+   "sayac": [
+    [
+     0.54,
+     0.97,
+     [
+      "Yaklaşık 3'te 2'si",
+      "zamanla küçülür"
+     ],
+     [
+      "About two in three",
+      "shrink over time"
+     ],
+     "#5cf2a0"
+    ]
+   ]
   },
   "v13": {
    "tr": [
@@ -176,9 +538,56 @@
     "The nerve bundle in your lower back also controls your bladder.",
     "If a large hernia crushes it, you may not be able to pee. That's an emergency."
    ],
-   "etiket": [],
-   "efekt": [],
-   "yakin": false
+   "etiket": [
+    [
+     "ms",
+     "idrar kesesi",
+     "bladder",
+     0.12,
+     0.38,
+     -60,
+     330
+    ],
+    [
+     "ft",
+     "demet eziliyor",
+     "nerves crushed",
+     0.52,
+     0.7,
+     60,
+     330
+    ]
+   ],
+   "efekt": [
+    [
+     0.1,
+     "isik"
+    ],
+    [
+     0.46,
+     "vurus"
+    ],
+    [
+     0.74,
+     "vurus"
+    ]
+   ],
+   "yakin": false,
+   "sayac": [
+    [
+     0.74,
+     0.98,
+     [
+      "İdrar yapamıyorsan",
+      "bu acil bir durumdur"
+     ],
+     [
+      "If you can't pee",
+      "it is an emergency"
+     ],
+     "#ff6a4a"
+    ]
+   ]
   },
   "v7": {
    "tr": [
@@ -190,8 +599,49 @@
     "Numb groin, can't pee, or no feeling in a leg? Go to the emergency room now."
    ],
    "etiket": [],
-   "efekt": [],
-   "yakin": false
+   "efekt": [
+    [
+     0.06,
+     "tik"
+    ],
+    [
+     0.5,
+     "vurus"
+    ],
+    [
+     0.66,
+     "tik"
+    ]
+   ],
+   "yakin": false,
+   "sayac": [
+    [
+     0.05,
+     0.44,
+     [
+      "Yatma, yürü",
+      "elinden geldiğince hareket et"
+     ],
+     [
+      "Keep moving",
+      "as much as you can"
+     ],
+     "#5cf2a0"
+    ],
+    [
+     0.5,
+     0.98,
+     [
+      "Acile git",
+      "kasık uyuşursa, idrar durursa"
+     ],
+     [
+      "Go to the ER",
+      "numb groin, can't pee"
+     ],
+     "#ff6a4a"
+    ]
+   ]
   }
  }
 }
